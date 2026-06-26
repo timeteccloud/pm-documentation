@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<!--
+  Mailer template index.
+
+  Sidebar lists every template; clicking one loads it in the iframe.
+  When you add a new template, append a line to TEMPLATES below
+  (file + label + optional category).
+
+  Categories are just visual groupings in the sidebar. Use whatever
+  groups make sense as the set grows (Auth, Lifecycle, Notifications, ...).
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SentriTec Mailer Templates</title>
+  <style>
+    :root {
+      --bg: #F9F9F9;
+      --sidebar-bg: #FFFFFF;
+      --border: #E5E7EB;
+      --border-strong: #D1D5DB;
+      --text: #111827;
+      --text-secondary: #6B7280;
+      --text-muted: #9CA3AF;
+      --accent: #000000;
+      --accent-hover: #1F2937;
+      --highlight: #F3F4F6;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      height: 100vh;
+    }
+
+    /* ------- Sidebar ------- */
+    .sidebar {
+      background: var(--sidebar-bg);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .sidebar-header {
+      padding: 14px 20px;
+      min-height: 66px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar-title {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      color: var(--text);
+      margin: 0 0 4px 0;
+    }
+
+    .sidebar-subtitle {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    .sidebar-search {
+      padding: 10px 16px;
+    }
+
+    .sidebar-search input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 7px 10px;
+      font-size: 13px;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--highlight);
+      border: 1px solid transparent;
+      border-radius: 6px;
+      outline: none;
+      transition: background-color 0.12s, border-color 0.12s;
+    }
+
+    .sidebar-search input:focus {
+      background: #FFFFFF;
+      border-color: var(--border-strong);
+    }
+
+    .sidebar-search input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .sidebar-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 0;
+    }
+
+    .sidebar-empty {
+      padding: 24px 20px;
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .category {
+      padding: 12px 20px 4px 20px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .template-link {
+      display: block;
+      padding: 8px 20px;
+      font-size: 13px;
+      color: var(--text);
+      text-decoration: none;
+      border: none;
+      background: none;
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background-color 0.12s;
+    }
+
+    .template-link:hover {
+      background: var(--highlight);
+    }
+
+    .template-link.active {
+      background: var(--highlight);
+      font-weight: 600;
+      border-right: 3px solid var(--accent);
+      padding-right: 17px;
+    }
+
+    /* Search-match highlighting in the sidebar */
+    .template-link mark {
+      background: rgba(0, 0, 0, 0.08);
+      color: inherit;
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+    .template-link.active mark {
+      background: rgba(0, 0, 0, 0.12);
+    }
+
+    .template-link .file {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+    }
+
+    .sidebar-footer {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* ------- Main pane ------- */
+    .main {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      min-height: 66px;
+      box-sizing: border-box;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .toolbar-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .toolbar-meta {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn {
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--text);
+      border-radius: 6px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.12s;
+    }
+
+    .btn:hover {
+      background: var(--highlight);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    /* Segmented two-pill view toggle */
+    .segmented {
+      display: inline-flex;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+
+    .segmented button {
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      font-family: inherit;
+      color: var(--text-secondary);
+      background: #FFFFFF;
+      border: 0;
+      cursor: pointer;
+      transition: background-color 0.12s, color 0.12s;
+    }
+
+    .segmented button + button {
+      border-left: 1px solid var(--border-strong);
+    }
+
+    .segmented button:hover {
+      background: var(--highlight);
+      color: var(--text);
+    }
+
+    .segmented button.active {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-icon {
+      width: 32px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    .preview {
+      flex: 1;
+      background: var(--bg);
+      overflow: auto;
+      display: flex;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .preview iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: var(--bg);
+    }
+
+    .empty {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      color: var(--text-muted);
+      font-size: 14px;
+      gap: 4px;
+    }
+
+    .empty strong {
+      color: var(--text-secondary);
+      font-size: 16px;
+    }
+
+    /* Responsive — stack on narrow screens */
+    @media (max-width: 720px) {
+      .layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+      }
+      .sidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        max-height: 40vh;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="layout">
+    <!-- ===== Sidebar ===== -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h1 class="sidebar-title">Mailer Templates</h1>
+      </div>
+
+      <div class="sidebar-search">
+        <input
+          type="search"
+          id="search-input"
+          placeholder="Search templates…"
+          autocomplete="off"
+          spellcheck="false"
+        >
+      </div>
+
+      <nav class="sidebar-list" id="sidebar-list">
+        <!-- populated by JS -->
+      </nav>
+
+      <div class="sidebar-footer">
+        Click a template to preview. Edit <code>TEMPLATES</code> in this file to add more.
+      </div>
+    </aside>
+
+    <!-- ===== Preview pane ===== -->
+    <main class="main">
+      <div class="toolbar">
+        <div>
+          <div class="toolbar-title" id="toolbar-title">No template selected</div>
+          <div class="toolbar-meta" id="toolbar-meta">&mdash;</div>
+        </div>
+        <div class="toolbar-actions">
+          <div class="segmented" role="tablist" aria-label="Preview mode">
+            <button type="button" id="view-template" class="active" role="tab" aria-selected="true">Template</button>
+            <button type="button" id="view-example" role="tab" aria-selected="false">Example</button>
+          </div>
+          <a class="btn" id="open-new-tab" href="#" target="_blank" rel="noopener">Open in new tab</a>
+          <button class="btn btn-icon" id="reload-btn" type="button" title="Reload preview" aria-label="Reload">&#x21bb;</button>
+        </div>
+      </div>
+
+      <div class="preview" id="preview">
+        <div class="empty">
+          <strong>Pick a template from the left</strong>
+          <span>Each one opens here in an iframe.</span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // =====================================================================
+    // TEMPLATES — edit this list as you add new mailers.
+    //
+    // Each entry:
+    //   - file:        relative path from this index.html
+    //   - label:       human name shown in the sidebar
+    //   - category:    grouping header in the sidebar (optional)
+    //   - description: small caption under the file name (optional)
+    //   - example:    Optional companion file with placeholders already
+    //                 substituted. By convention name it `<base>.example.html`
+    //                 so you can spot it in the folder. If omitted, the
+    //                 Example toggle is disabled for that row.
+    // =====================================================================
+    const TEMPLATES = [
+      // --- Onboarding ---
+      {
+        category: 'Onboarding',
+        file: 'admin-invitation.html',
+        example: 'admin-invitation.example.html',
+        label: 'User Admin Invitation',
+        description: 'Invitation to a new User Admin from SentriTec or a Partner. CTA: Activate Now.',
+      },
+      {
+        category: 'Onboarding',
+        file: 'user-invitation.html',
+        example: 'user-invitation.example.html',
+        label: 'Pass User Invitation',
+        description: 'Invitation to a SentriTec Pass mobile-app user. No CTA — download app block with QR + store badges.',
+      },
+
+      // --- Auth ---
+      {
+        category: 'Auth',
+        file: 'magic-link.html',
+        example: 'magic-link.example.html',
+        label: 'Magic Sign-In Link',
+        description: 'Passwordless sign-in for admins and Pass users. 10-min expiry, single-use. CTA: Sign In.',
+      },
+      {
+        category: 'Auth',
+        file: 'password-reset.html',
+        example: 'password-reset.example.html',
+        label: 'Password Reset',
+        description: 'Reset link from /login/forgot-password. 10-min expiry, single-use. CTA: Reset Password.',
+      },
+
+      // --- Auth (add as you create them) ---
+      // { category: 'Auth', file: 'magic-link.html',     example: 'magic-link.example.html',     label: 'Magic Link Sign-In' },
+      // { category: 'Auth', file: 'password-reset.html', example: 'password-reset.example.html', label: 'Password Reset' },
+      // { category: 'Auth', file: 'verify-email.html',   example: 'verify-email.example.html',   label: 'Verify Email' },
+
+      // --- Lifecycle ---
+      // { category: 'Lifecycle', file: 'welcome.html',           label: 'Welcome new user' },
+      // { category: 'Lifecycle', file: 'account-suspended.html', label: 'Account suspended' },
+    ];
+
+    // ---------------------------------------------------------------------
+    // Render
+    // ---------------------------------------------------------------------
+    const list = document.getElementById('sidebar-list');
+    const preview = document.getElementById('preview');
+    const toolbarTitle = document.getElementById('toolbar-title');
+    const toolbarMeta = document.getElementById('toolbar-meta');
+    const openNewTab = document.getElementById('open-new-tab');
+    const reloadBtn = document.getElementById('reload-btn');
+    const searchInput = document.getElementById('search-input');
+    const viewTemplateBtn = document.getElementById('view-template');
+    const viewExampleBtn = document.getElementById('view-example');
+
+    let activeIndex = -1;
+    let viewMode = 'template'; // 'template' | 'example'
+
+    function renderSidebar(query = '') {
+      const q = query.trim().toLowerCase();
+
+      // Filter templates by label / file / category / description match.
+      const filtered = TEMPLATES
+        .map((t, i) => ({ ...t, _idx: i }))
+        .filter((t) => {
+          if (!q) return true;
+          const haystack = [
+            t.label, t.file, t.category, t.description,
+          ].filter(Boolean).join(' ').toLowerCase();
+          return haystack.includes(q);
+        });
+
+      list.innerHTML = '';
+
+      if (filtered.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'sidebar-empty';
+        empty.textContent = `No templates match "${query}"`;
+        list.appendChild(empty);
+        return;
+      }
+
+      // Group filtered templates by category, preserving original order.
+      const groups = new Map();
+      filtered.forEach((t) => {
+        const key = t.category || 'Uncategorized';
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(t);
+      });
+
+      groups.forEach((items, cat) => {
+        const heading = document.createElement('div');
+        heading.className = 'category';
+        heading.textContent = cat;
+        list.appendChild(heading);
+
+        items.forEach((t) => {
+          const btn = document.createElement('button');
+          btn.className = 'template-link';
+          btn.dataset.idx = t._idx;
+          if (t._idx === activeIndex) btn.classList.add('active');
+          btn.innerHTML = `
+            ${highlightMatch(t.label, q)}
+            <span class="file">${highlightMatch(t.file, q)}</span>
+          `;
+          btn.addEventListener('click', () => select(t._idx));
+          list.appendChild(btn);
+        });
+      });
+    }
+
+    function select(idx) {
+      const tpl = TEMPLATES[idx];
+      if (!tpl) return;
+      activeIndex = idx;
+
+      // Update active state in sidebar.
+      list.querySelectorAll('.template-link').forEach((el) => {
+        el.classList.toggle('active', Number(el.dataset.idx) === idx);
+      });
+
+      // Update toolbar.
+      toolbarTitle.textContent = tpl.label;
+      toolbarMeta.textContent = tpl.description || tpl.file;
+      openNewTab.href = tpl.file;
+
+      // Disable Example toggle when no companion example file is declared.
+      const hasExample = Boolean(tpl.example);
+      viewExampleBtn.disabled = !hasExample;
+      viewExampleBtn.style.opacity = hasExample ? '' : '0.4';
+      viewExampleBtn.style.cursor = hasExample ? 'pointer' : 'not-allowed';
+      if (!hasExample && viewMode === 'example') {
+        setViewMode('template', { silent: true });
+      }
+
+      loadIntoIframe(tpl);
+
+      // Track in URL hash so a refresh keeps the selection.
+      history.replaceState(null, '', `#${encodeURIComponent(tpl.file)}`);
+    }
+
+    function loadIntoIframe(tpl) {
+      preview.innerHTML = '';
+      const iframe = document.createElement('iframe');
+      iframe.title = tpl.label;
+      // Paired-file convention: Template view loads tpl.file directly,
+      // Example view loads its tpl.example sibling (already substituted).
+      iframe.src = (viewMode === 'example' && tpl.example) ? tpl.example : tpl.file;
+      preview.appendChild(iframe);
+    }
+
+    function setViewMode(mode, opts = {}) {
+      viewMode = mode;
+      viewTemplateBtn.classList.toggle('active', mode === 'template');
+      viewExampleBtn.classList.toggle('active', mode === 'example');
+      viewTemplateBtn.setAttribute('aria-selected', mode === 'template');
+      viewExampleBtn.setAttribute('aria-selected', mode === 'example');
+      // Update "Open in new tab" to point at the currently-active view.
+      if (activeIndex >= 0) {
+        const tpl = TEMPLATES[activeIndex];
+        openNewTab.href = (mode === 'example' && tpl.example) ? tpl.example : tpl.file;
+      }
+      if (!opts.silent && activeIndex >= 0) {
+        loadIntoIframe(TEMPLATES[activeIndex]);
+      }
+    }
+
+    function reloadPreview() {
+      if (activeIndex < 0) return;
+      loadIntoIframe(TEMPLATES[activeIndex]);
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;',
+      }[c]));
+    }
+
+    /** Escapes the string for HTML and wraps every case-insensitive
+     *  match of `query` in <mark> tags. Query may be empty (returns
+     *  the plain escaped string). */
+    function highlightMatch(s, query) {
+      const escaped = escapeHtml(s);
+      const q = (query || '').trim();
+      if (!q) return escaped;
+      // Escape regex specials in the query, then match case-insensitively.
+      const safe = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return escaped.replace(new RegExp(`(${safe})`, 'gi'), '<mark>$1</mark>');
+    }
+
+    function selectFromHash() {
+      const file = decodeURIComponent((location.hash || '').replace(/^#/, ''));
+      if (!file) return;
+      const idx = TEMPLATES.findIndex((t) => t.file === file);
+      if (idx >= 0) select(idx);
+    }
+
+    reloadBtn.addEventListener('click', reloadPreview);
+    viewTemplateBtn.addEventListener('click', () => setViewMode('template'));
+    viewExampleBtn.addEventListener('click', () => {
+      if (!viewExampleBtn.disabled) setViewMode('example');
+    });
+    window.addEventListener('hashchange', selectFromHash);
+    searchInput.addEventListener('input', (e) => renderSidebar(e.target.value));
+
+    // Keyboard shortcut: "/" focuses the search box.
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '/' && document.activeElement !== searchInput) {
+        e.preventDefault();
+        searchInput.focus();
+        searchInput.select();
+      }
+    });
+
+    renderSidebar();
+    if (location.hash) {
+      selectFromHash();
+    } else if (TEMPLATES.length === 1) {
+      // Auto-select if there's only one template.
+      select(0);
+    }
+  </script>
+
+</body>
+</html>
