@@ -1,13 +1,13 @@
-<!--
+﻿<!--
   magic-link.html — Passwordless sign-in email.
 
   Sent when a user clicks "Send me a link" on the login page. Contains
-  a single Sign In button that signs them into their SentriTec account
-  (either SentriTec One for admins or SentriTec Pass for Pass users) —
+  a single Sign In button that signs them into their Sentritec account
+  (either Sentritec One for admins or Sentritec Pass for Pass users) —
   the back end routes to the correct destination based on role.
 
   Because this email serves both admins and Pass users, the copy stays
-  generic ("SentriTec account") instead of naming a specific product.
+  generic ("Sentritec account") instead of naming a specific product.
 
   Variables:
     EMAIL_TITLE       — browser/tab title
@@ -26,7 +26,7 @@
   <meta name="x-apple-disable-message-reformatting">
   <meta name="color-scheme" content="light dark">
   <meta name="supported-color-schemes" content="light dark">
-  <title>{{EMAIL_TITLE}} — SentriTec</title>
+  <title>{{EMAIL_TITLE}} — Sentritec</title>
 
   <!--[if mso]>
   <noscript>
@@ -80,7 +80,7 @@
           <tr>
             <td align="left" valign="middle" style="padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 14px; line-height: 22px; color: #374151;" class="padding-mobile">
               <a href="https://www.sentritec.com" target="_blank" style="text-decoration: none; vertical-align: middle;">
-                <img src="../../frontend/public/images/brand/sentritec.svg" alt="SentriTec" width="110" style="display: inline-block; width: 110px; max-width: 110px; height: auto; border: 0; vertical-align: middle;">
+                <img src="../../frontend/public/images/brand/sentritec.svg" alt="Sentritec" width="110" style="display: inline-block; width: 110px; max-width: 110px; height: auto; border: 0; vertical-align: middle;">
               </a>
             </td>
             <td align="right" valign="middle" style="padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 12px; line-height: 20px;" class="padding-mobile">
@@ -110,7 +110,7 @@
           <!-- Body -->
           <tr>
             <td align="left" style="padding: 16px 40px 24px 40px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 16px; line-height: 24px; color: #4B5563;" class="padding-mobile text-secondary">
-              Hi {{USER_NAME}} &mdash; click the button below to sign in to SentriTec.
+              Hi {{USER_NAME}} &mdash; click the button below to sign in to Sentritec.
             </td>
           </tr>
 
@@ -185,7 +185,7 @@
         <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="600" style="max-width: 600px; width: 100%;" class="email-container">
           <tr>
             <td align="center" style="padding: 24px 16px 8px 16px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 13px; line-height: 20px; color: #9CA3AF;" class="text-secondary">
-              SentriTec &copy; {{COPYRIGHT_YEAR}}. All Rights Reserved.
+              Sentritec &copy; {{COPYRIGHT_YEAR}}. All Rights Reserved.
             </td>
           </tr>
         </table>
