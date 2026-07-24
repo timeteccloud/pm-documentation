@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 40 40">
+  <defs>
+    <clipPath id="clippath">
+      <rect x="4.39" y="4.33" width="31.23" height="31.35" style="fill: none;"/>
+    </clipPath>
+  </defs>
+  <g style="clip-path: url(#clippath);">
+    <path id="path1551" d="M24.64,20H5.61" style="fill: none; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.5px;"/>
+  </g>
+  <path id="path1555" d="M20.98,16.32l3.66,3.67-3.66,3.67" style="fill: none; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.5px;"/>
+  <rect x="4.39" y="4.33" width="31.23" height="31.35" style="fill: none;"/>
+  <path id="path1567" d="M14.88,15.1v-4.65c0-2.71,2.18-4.9,4.88-4.9h9.76c2.69,0,4.88,2.19,4.88,4.9v19.1c0,2.71-2.18,4.9-4.88,4.9h-9.76c-2.69,0-4.88-2.19-4.88-4.9v-4.65" style="fill: none; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.5px;"/>
+</svg>
