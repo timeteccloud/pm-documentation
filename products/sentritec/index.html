@@ -430,14 +430,21 @@
         file: 'mailers/magic-link.html',
         example: 'mailers/magic-link.example.html',
         label: 'Magic Sign-In Link',
-        description: 'Passwordless sign-in for admins and Pass users. 10-min expiry, single-use. CTA: Sign In.',
+        description: 'Passwordless sign-in for admins and Pass users. 15-min expiry, single-use. CTA: Sign In.',
       },
       {
         category: 'Auth',
         file: 'mailers/password-reset.html',
         example: 'mailers/password-reset.example.html',
         label: 'Password Reset',
-        description: 'Reset link from /login/forgot-password. 10-min expiry, single-use. CTA: Reset Password.',
+        description: 'Reset link from /login/forgot-password. 15-min expiry, single-use. CTA: Reset Password.',
+      },
+      {
+        category: 'Auth',
+        file: 'mailers/verify-password.html',
+        example: 'mailers/verify-password.example.html',
+        label: 'Password Verification',
+        description: 'Confirms a password set inside Sentritec Pass — the tap only verifies; the password isn\'t active without it. 15-min expiry, single-use. CTA: Verify Password.',
       },
 
       // --- Auth (add as you create them) ---
