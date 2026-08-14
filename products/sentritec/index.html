@@ -53,7 +53,7 @@
     }
 
     .sidebar-header {
-      padding: 14px 20px;
+      position: relative;
       min-height: 66px;
       box-sizing: border-box;
       display: flex;
@@ -68,7 +68,81 @@
       letter-spacing: 0.3px;
       text-transform: uppercase;
       color: var(--text);
-      margin: 0 0 4px 0;
+      margin: 0;
+    }
+
+    /* Folder switcher — the header itself is the trigger */
+    .folder-switch {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 20px;
+      min-height: 66px;
+      background: none;
+      border: 0;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background-color 0.12s;
+    }
+
+    .folder-switch:hover {
+      background: var(--highlight);
+    }
+
+    .folder-switch .chevron {
+      flex: none;
+      color: var(--text-secondary);
+      transition: transform 0.15s;
+    }
+
+    .folder-switch[aria-expanded="true"] .chevron {
+      transform: rotate(180deg);
+    }
+
+    .folder-menu {
+      position: absolute;
+      top: calc(100% - 6px);
+      left: 12px;
+      right: 12px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      padding: 4px;
+      z-index: 5;
+    }
+
+    .folder-menu button {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-family: inherit;
+      color: var(--text);
+      background: none;
+      border: 0;
+      border-radius: 6px;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.12s;
+    }
+
+    .folder-menu button:hover {
+      background: var(--highlight);
+    }
+
+    .folder-menu button.active {
+      font-weight: 600;
+    }
+
+    .folder-menu button.active::after {
+      content: '\2713';
+      font-size: 12px;
+      color: var(--text-secondary);
     }
 
     .sidebar-subtitle {
@@ -336,7 +410,14 @@
     <!-- ===== Sidebar ===== -->
     <aside class="sidebar">
       <div class="sidebar-header">
-        <h1 class="sidebar-title">Mailer Templates</h1>
+        <button class="folder-switch" id="folder-switch" type="button" aria-haspopup="listbox" aria-expanded="false">
+          <h1 class="sidebar-title" id="folder-title">Mailer Templates</h1>
+          <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="folder-menu" id="folder-menu" role="listbox" hidden>
+          <button type="button" data-folder="mailers" class="active" role="option">Mailer Templates</button>
+          <button type="button" data-folder="others" role="option">Others</button>
+        </div>
       </div>
 
       <div class="sidebar-search">
@@ -456,6 +537,15 @@
         description: 'DEPRECATED — no longer sent. Confirmed a password set inside Sentritec Pass; the tap only verified. Kept for reference. CTA: Verify Password.',
       },
 
+      // --- Others (folder: standalone pages and reference material, not mailers) ---
+      {
+        folder: 'others',
+        category: 'Device',
+        file: 'others/device_login_fallback.html',
+        label: 'Device Login Fallback',
+        description: 'Standalone page shown on a managed device: points to the Sentritec One web portal for configuration, with a local-network access fallback.',
+      },
+
       // --- Auth (add as you create them) ---
       // { category: 'Auth', file: 'mailers/magic-link.html',     example: 'mailers/magic-link.example.html',     label: 'Magic Link Sign-In' },
       // { category: 'Auth', file: 'mailers/password-reset.html', example: 'mailers/password-reset.example.html', label: 'Password Reset' },
@@ -482,12 +572,55 @@
     let activeIndex = -1;
     let viewMode = 'template'; // 'template' | 'example'
 
+    // ------- Folder switcher (sidebar header dropdown) -------
+    const FOLDERS = { mailers: 'Mailer Templates', others: 'Others' };
+    let currentFolder = 'mailers';
+    const folderSwitch = document.getElementById('folder-switch');
+    const folderMenu = document.getElementById('folder-menu');
+    const folderTitle = document.getElementById('folder-title');
+
+    function folderOf(t) {
+      return t.folder || 'mailers';
+    }
+
+    function setFolder(folder) {
+      if (!FOLDERS[folder]) return;
+      currentFolder = folder;
+      folderTitle.textContent = FOLDERS[folder];
+      folderMenu.querySelectorAll('button').forEach((b) => {
+        b.classList.toggle('active', b.dataset.folder === folder);
+      });
+      renderSidebar(searchInput.value);
+    }
+
+    function toggleFolderMenu(open) {
+      const willOpen = open ?? folderMenu.hidden;
+      folderMenu.hidden = !willOpen;
+      folderSwitch.setAttribute('aria-expanded', String(willOpen));
+    }
+
+    folderSwitch.addEventListener('click', () => toggleFolderMenu());
+    folderMenu.querySelectorAll('button').forEach((b) => {
+      b.addEventListener('click', () => {
+        setFolder(b.dataset.folder);
+        toggleFolderMenu(false);
+      });
+    });
+    document.addEventListener('click', (e) => {
+      if (!folderMenu.hidden && !e.target.closest('.sidebar-header')) toggleFolderMenu(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !folderMenu.hidden) toggleFolderMenu(false);
+    });
+
     function renderSidebar(query = '') {
       const q = query.trim().toLowerCase();
 
-      // Filter templates by label / file / category / description match.
+      // Filter to the active folder, then by label / file / category /
+      // description match.
       const filtered = TEMPLATES
         .map((t, i) => ({ ...t, _idx: i }))
+        .filter((t) => folderOf(t) === currentFolder)
         .filter((t) => {
           if (!q) return true;
           const haystack = [
@@ -539,6 +672,10 @@
       const tpl = TEMPLATES[idx];
       if (!tpl) return;
       activeIndex = idx;
+
+      // Deep links can point into the other folder — switch to it so the
+      // sidebar shows the selection.
+      if (folderOf(tpl) !== currentFolder) setFolder(folderOf(tpl));
 
       // Update active state in sidebar.
       list.querySelectorAll('.template-link').forEach((el) => {
