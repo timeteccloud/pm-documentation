@@ -29,6 +29,20 @@
     }
 
     * { box-sizing: border-box; }
+
+    /* Thin scrollbars matching the prototype (6px, transparent track,
+       rounded grey thumb). Firefox equivalent via scrollbar-width. */
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(0, 0, 0, 0.25) transparent;
+    }
+    *::-webkit-scrollbar { width: 6px; height: 6px; }
+    *::-webkit-scrollbar-track { background: transparent; }
+    *::-webkit-scrollbar-thumb {
+      background: rgba(0, 0, 0, 0.18);
+      border-radius: 3px;
+    }
+    *::-webkit-scrollbar-thumb:hover { background: rgba(0, 0, 0, 0.35); }
     html, body {
       margin: 0; padding: 0;
       height: 100%;
@@ -40,13 +54,20 @@
     .layout {
       display: grid;
       grid-template-columns: 280px 1fr;
+      gap: 12px;
       height: 100vh;
+      padding: 12px;
     }
 
     /* ------- Sidebar ------- */
+    /* Floating-card treatment matching the prototype's DashboardLayout:
+       12px gutter, 16px radius, divider border, soft shadow. */
     .sidebar {
       background: var(--sidebar-bg);
-      border-right: 1px solid var(--border);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       min-height: 0;
@@ -256,9 +277,11 @@
     .main {
       display: flex;
       flex-direction: column;
+      gap: 12px;
       min-width: 0;
     }
 
+    /* Same floating-card treatment as the sidebar (prototype TopNav). */
     .toolbar {
       display: flex;
       align-items: center;
@@ -268,7 +291,9 @@
       min-height: 66px;
       box-sizing: border-box;
       background: #FFFFFF;
-      border-bottom: 1px solid var(--border);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
     }
 
     .toolbar-title {
@@ -397,8 +422,6 @@
         grid-template-rows: auto 1fr;
       }
       .sidebar {
-        border-right: none;
-        border-bottom: 1px solid var(--border);
         max-height: 40vh;
       }
     }
@@ -709,6 +732,26 @@
       // Paired-file convention: Template view loads tpl.file directly,
       // Example view loads its tpl.example sibling (already substituted).
       iframe.src = (viewMode === 'example' && tpl.example) ? tpl.example : tpl.file;
+      // Viewer-only cosmetics: thin the previewed document's scrollbar
+      // to match the shell. Same-origin, so we can inject a style tag —
+      // the template files on disk are never touched.
+      iframe.addEventListener('load', () => {
+        try {
+          const doc = iframe.contentDocument;
+          if (!doc || !doc.head) return;
+          const style = doc.createElement('style');
+          style.textContent = `
+            * { scrollbar-width: thin; scrollbar-color: rgba(0,0,0,0.25) transparent; }
+            *::-webkit-scrollbar { width: 6px; height: 6px; }
+            *::-webkit-scrollbar-track { background: transparent; }
+            *::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.18); border-radius: 3px; }
+            *::-webkit-scrollbar-thumb:hover { background: rgba(0,0,0,0.35); }
+          `;
+          doc.head.appendChild(style);
+        } catch (_) {
+          // Cross-origin or sandboxed — leave the native scrollbar.
+        }
+      });
       preview.appendChild(iframe);
     }
 
