@@ -1,0 +1,327 @@
+<!--
+  reseller-preview.html — Reseller preview-test invitation.
+
+  Sent to reseller / partner contacts when a preview build is opened
+  for hands-on testing. Two products under test:
+    1. Sentritec One (web portal) — six ready module areas, one
+       shallow task each, plus a skip-list for unfinished modules.
+    2. Sentritec Pass (mobile app) — Download App block (QR + store
+       badges, same pattern as user-invitation.html).
+
+  Deliberately general — no recipient name or login details, so one
+  blast serves the whole reseller list. The CTA links straight to
+  https://sentritec.io/ (hardcoded, not a variable).
+
+  Variables:
+    EMAIL_TITLE        — browser/tab title (e.g. "Preview the new Sentritec portal")
+    PREHEADER          — inbox preview snippet
+    SENDER_ORG         — who is running the preview (e.g. "Sentritec")
+    APP_QR_URL         — scannable QR linking to the Pass download page
+    PLAY_STORE_URL     — Google Play product page
+    APP_STORE_URL      — App Store product page
+    FEEDBACK_EMAIL     — where impressions / screenshots go
+    VIEW_ONLINE_URL    — hosted version of this email
+    COPYRIGHT_YEAR     — footer year
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="x-apple-disable-message-reformatting">
+  <title>{{EMAIL_TITLE}} — Sentritec</title>
+
+  <!--[if mso]>
+  <noscript>
+    <xml>
+      <o:OfficeDocumentSettings>
+        <o:AllowPNG/>
+        <o:PixelsPerInch>96</o:PixelsPerInch>
+      </o:OfficeDocumentSettings>
+    </xml>
+  </noscript>
+  <![endif]-->
+
+  <style>
+    body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+    table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+    img { -ms-interpolation-mode: bicubic; border: 0; height: auto; line-height: 100%; outline: none; text-decoration: none; }
+    body { margin: 0; padding: 0; width: 100% !important; height: 100% !important; }
+
+    @media only screen and (max-width: 480px) {
+      .email-container { width: 100% !important; max-width: 100% !important; }
+      .fluid { width: 100% !important; max-width: 100% !important; height: auto !important; }
+      .padding-mobile { padding-left: 16px !important; padding-right: 16px !important; }
+    }
+  </style>
+</head>
+<body style="margin: 0; padding: 0; background-color: #F9F9F9; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+
+  <!-- Preheader -->
+  <div style="display: none; font-size: 1px; line-height: 1px; max-height: 0px; max-width: 0px; opacity: 0; overflow: hidden; mso-hide: all;">
+    {{PREHEADER}}
+    &#847; &#847; &#847; &#847; &#847; &#847; &#847; &#847; &#847; &#847;
+    &#847; &#847; &#847; &#847; &#847; &#847; &#847; &#847; &#847; &#847;
+    &#847; &#847; &#847; &#847; &#847; &#847; &#847; &#847; &#847; &#847;
+  </div>
+
+  <!-- ====== UTILITY BAR ====== -->
+  <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="background-color: #F9F9F9;" class="email-bg">
+    <tr>
+      <td align="center" style="padding: 20px 0 0 0;">
+        <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="600" style="max-width: 600px; width: 100%;" class="email-container">
+          <tr>
+            <td align="left" valign="middle" style="padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 14px; line-height: 22px; color: #374151;" class="padding-mobile">
+              <a href="https://www.sentritec.io" target="_blank" style="text-decoration: none; vertical-align: middle;">
+                <img src="../images/brand/sentritec.svg" alt="Sentritec" width="110" style="display: inline-block; width: 110px; max-width: 110px; height: auto; border: 0; vertical-align: middle;">
+              </a>
+            </td>
+            <td align="right" valign="middle" style="padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 12px; line-height: 20px;" class="padding-mobile">
+              <a href="{{VIEW_ONLINE_URL}}" target="_blank" style="color: #1B75BC; text-decoration: none;">View Online</a>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+
+  <!-- Full-width wrapper -->
+  <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="background-color: #F9F9F9;" class="email-bg">
+    <tr>
+      <td align="center" style="padding: 16px 0 40px 0;">
+
+        <!-- Email container: 600px -->
+        <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="600" class="email-container" style="max-width: 600px; width: 100%; background-color: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 8px; overflow: hidden;">
+
+          <!-- Heading -->
+          <tr>
+            <td align="center" style="padding: 40px 40px 8px 40px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 22px; font-weight: 700; line-height: 30px; color: #111827;" class="padding-mobile text-primary">
+              The new Sentritec, first in your hands
+            </td>
+          </tr>
+
+          <!-- Greeting + body — deliberately general: one blast
+               serves the whole reseller list. -->
+          <tr>
+            <td align="left" style="padding: 16px 40px 20px 40px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 16px; line-height: 24px; color: #4B5563;" class="padding-mobile text-secondary">
+              Here's an early preview of <strong style="color: #111827;">Sentritec One</strong> (web) and <strong style="color: #111827;">Sentritec Pass</strong> (mobile) &mdash; yours to try first.
+            </td>
+          </tr>
+
+          <!-- ====== SECTION: WHAT TO TRY (WEB + APP) ====== -->
+          <tr>
+            <td align="left" style="padding: 4px 40px 12px 40px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: #6B7280;" class="padding-mobile">
+              What to Try
+            </td>
+          </tr>
+
+          <!-- Test areas — one shared card covering BOTH products:
+               six Sentritec One rows + the Sentritec Pass row.
+               Icon + uppercase label + task per row, hairline
+               dividers between rows. -->
+          <tr>
+            <td style="padding: 0 40px 20px 40px;" class="padding-mobile">
+              <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="background-color: #F9FAFB; border: 1px solid #E5E7EB; border-radius: 6px;">
+                <tr>
+                  <td valign="middle" width="52" style="padding: 13px 10px 13px 16px; border-bottom: 1px solid #E5E7EB;">
+                    <img src="../images/mailer_icons/sites.svg" alt="" width="32" height="32" style="display: block; width: 32px; height: 32px; border: 0;">
+                  </td>
+                  <td valign="middle" style="padding: 12px 16px 12px 4px; border-bottom: 1px solid #E5E7EB; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+                    <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: #9CA3AF;">Sites</div>
+                    <div style="font-size: 14px; color: #374151; line-height: 21px; margin-top: 2px;">Add your physical access locations &mdash; site, buildings, and floors.</div>
+                  </td>
+                </tr>
+                <tr>
+                  <td valign="middle" width="52" style="padding: 13px 10px 13px 16px; border-bottom: 1px solid #E5E7EB;">
+                    <img src="../images/mailer_icons/devices.svg" alt="" width="32" height="32" style="display: block; width: 32px; height: 32px; border: 0;">
+                  </td>
+                  <td valign="middle" style="padding: 12px 16px 12px 4px; border-bottom: 1px solid #E5E7EB; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+                    <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: #9CA3AF;">Devices</div>
+                    <div style="font-size: 14px; color: #374151; line-height: 21px; margin-top: 2px;">Add access devices into your organization.</div>
+                  </td>
+                </tr>
+                <tr>
+                  <td valign="middle" width="52" style="padding: 13px 10px 13px 16px; border-bottom: 1px solid #E5E7EB;">
+                    <img src="../images/mailer_icons/users.svg" alt="" width="32" height="32" style="display: block; width: 32px; height: 32px; border: 0;">
+                  </td>
+                  <td valign="middle" style="padding: 12px 16px 12px 4px; border-bottom: 1px solid #E5E7EB; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+                    <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: #9CA3AF;">Users</div>
+                    <div style="font-size: 14px; color: #374151; line-height: 21px; margin-top: 2px;">Add a user, put them in a group, and give them credentials.</div>
+                    <div style="font-size: 12px; color: #9CA3AF; line-height: 18px; margin-top: 4px;">Using an identity provider? Try SSO and auto-provisioning.</div>
+                  </td>
+                </tr>
+                <tr>
+                  <td valign="middle" width="52" style="padding: 13px 10px 13px 16px; border-bottom: 1px solid #E5E7EB;">
+                    <img src="../images/mailer_icons/doors.svg" alt="" width="32" height="32" style="display: block; width: 32px; height: 32px; border: 0;">
+                  </td>
+                  <td valign="middle" style="padding: 12px 16px 12px 4px; border-bottom: 1px solid #E5E7EB; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+                    <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: #9CA3AF;">Doors &amp; Access Levels</div>
+                    <div style="font-size: 14px; color: #374151; line-height: 21px; margin-top: 2px;">Add doors, create access levels, and assign user groups.</div>
+                  </td>
+                </tr>
+                <tr>
+                  <td valign="middle" width="52" style="padding: 13px 10px 13px 16px; border-bottom: 1px solid #E5E7EB;">
+                    <img src="../images/mailer_icons/temp-key.svg" alt="" width="32" height="32" style="display: block; width: 32px; height: 32px; border: 0;">
+                  </td>
+                  <td valign="middle" style="padding: 12px 16px 12px 4px; border-bottom: 1px solid #E5E7EB; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+                    <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: #9CA3AF;">Temporary Keys</div>
+                    <div style="font-size: 14px; color: #374151; line-height: 21px; margin-top: 2px;">Issue a temporary key and share it with a visitor or contractor.</div>
+                    <div style="font-size: 12px; color: #9CA3AF; line-height: 18px; margin-top: 4px;">Works on QR-capable readers &mdash; Access Core Pro and Face Core.</div>
+                  </td>
+                </tr>
+                <tr>
+                  <td valign="middle" width="52" style="padding: 13px 10px 13px 16px; border-bottom: 1px solid #E5E7EB;">
+                    <img src="../images/mailer_icons/settings.svg" alt="" width="32" height="32" style="display: block; width: 32px; height: 32px; border: 0;">
+                  </td>
+                  <td valign="middle" style="padding: 12px 16px 12px 4px; border-bottom: 1px solid #E5E7EB; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+                    <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: #9CA3AF;">Settings</div>
+                    <div style="font-size: 14px; color: #374151; line-height: 21px; margin-top: 2px;">Explore company info, app rules, and sign-in options.</div>
+                    <div style="font-size: 12px; color: #9CA3AF; line-height: 18px; margin-top: 4px;">Set up geofencing and WiFi networks to limit where mobile unlock works.</div>
+                  </td>
+                </tr>
+                <tr>
+                  <td valign="middle" width="52" style="padding: 13px 10px 13px 16px;">
+                    <img src="../images/mailer_icons/pass.svg" alt="" width="32" height="32" style="display: block; width: 32px; height: 32px; border: 0;">
+                  </td>
+                  <td valign="middle" style="padding: 12px 16px 12px 4px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+                    <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: #9CA3AF;">Sentritec Pass &mdash; Mobile App</div>
+                    <div style="font-size: 14px; color: #374151; line-height: 21px; margin-top: 2px;">Download the app and unlock a door with your phone.</div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Skip-for-now note — plain text, no box. -->
+          <tr>
+            <td align="left" style="padding: 4px 40px 24px 40px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 14px; line-height: 22px; color: #4B5563;" class="padding-mobile text-secondary">
+              <strong style="color: #111827;">Please skip for now:</strong> Dashboard, Schedules, Lockdowns, Event Log, Audit Trail, and Reports &mdash; we're still putting the finishing touches on these, and they'll be worth the wait.
+            </td>
+          </tr>
+
+          <!-- Download App block — same pattern as user-invitation:
+               QR on the left, store badges on the right, OR divider. -->
+          <tr>
+            <td style="padding: 0 40px 24px 40px;" class="padding-mobile">
+              <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="background-color: #F9FAFB; border: 1px solid #E5E7EB; border-radius: 8px;">
+                <!-- Download App title -->
+                <tr>
+                  <td align="center" style="padding: 24px 24px 8px 24px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 18px; font-weight: 700; color: #111827;" class="text-primary">
+                    Download App
+                  </td>
+                </tr>
+                <!-- Body: QR | OR | Badges -->
+                <tr>
+                  <td style="padding: 8px 24px 24px 24px;">
+                    <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" class="download-stack">
+                      <tr>
+                        <!-- Left: QR -->
+                        <td align="center" valign="top" width="42%" style="padding: 12px 0;">
+                          <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 14px; color: #374151; line-height: 22px; margin-bottom: 12px;">
+                            Scan QR code
+                          </div>
+                          <img src="{{APP_QR_URL}}" alt="Scan to download Sentritec Pass" width="140" height="140" style="display: inline-block; width: 140px; height: 140px; border: 0;">
+                        </td>
+                        <!-- Middle: OR divider -->
+                        <td align="center" valign="middle" width="16%" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; color: #9CA3AF; letter-spacing: 0.5px;">
+                          OR
+                        </td>
+                        <!-- Right: Store badges -->
+                        <td align="center" valign="middle" width="42%" style="padding: 12px 0;">
+                          <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 14px; color: #374151; line-height: 22px; margin-bottom: 12px;">
+                            Click any to get started
+                          </div>
+                          <!-- Google Play badge -->
+                          <a href="{{PLAY_STORE_URL}}" target="_blank" style="text-decoration: none; display: inline-block; margin-bottom: 10px;">
+                            <img src="../images/badges/google-play-badge.svg" alt="Get it on Google Play" width="160" style="display: block; width: 160px; max-width: 160px; height: auto; border: 0;">
+                          </a>
+                          <br>
+                          <!-- App Store badge -->
+                          <a href="{{APP_STORE_URL}}" target="_blank" style="text-decoration: none; display: inline-block;">
+                            <img src="../images/badges/app-store-badge.svg" alt="Download on the App Store" width="160" style="display: block; width: 160px; max-width: 160px; height: auto; border: 0;">
+                          </a>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- CTA -->
+          <tr>
+            <td align="center" style="padding: 0 40px 20px 40px;" class="padding-mobile">
+              <table role="presentation" cellspacing="0" cellpadding="0" border="0">
+                <tr>
+                  <td style="border-radius: 24px; background-color: #000000;">
+                    <!--[if mso]>
+                    <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml"
+                                 xmlns:w="urn:schemas-microsoft-com:office:word"
+                                 href="https://sentritec.io/"
+                                 style="height:48px;v-text-anchor:middle;width:240px;"
+                                 arcsize="13%"
+                                 strokecolor="#000000"
+                                 fillcolor="#000000">
+                      <w:anchorlock/>
+                      <center style="color:#FFFFFF;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:16px;font-weight:600;">
+                        Start Exploring
+                      </center>
+                    </v:roundrect>
+                    <![endif]-->
+                    <!--[if !mso]><!-->
+                    <a href="https://sentritec.io/" target="_blank" style="display: inline-block; padding: 14px 40px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 600; line-height: 20px; color: #FFFFFF; text-decoration: none; border-radius: 24px; background-color: #000000; -webkit-text-size-adjust: none;">
+                      Start Exploring
+                    </a>
+                    <!--<![endif]-->
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Feedback ask -->
+          <tr>
+            <td align="center" style="padding: 0 40px 24px 40px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 14px; line-height: 22px; color: #4B5563;" class="padding-mobile text-secondary">
+              Loved something? Stuck somewhere? Tell us everything:
+              <a href="mailto:{{FEEDBACK_EMAIL}}" style="color: #000000; text-decoration: underline;">{{FEEDBACK_EMAIL}}</a>.
+            </td>
+          </tr>
+
+          <!-- ====== DIVIDER ====== -->
+          <tr>
+            <td style="padding: 0 40px;" class="padding-mobile">
+              <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                <tr>
+                  <td style="border-top: 1px solid #E5E7EB; font-size: 1px; line-height: 1px;">&nbsp;</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- In-card footer -->
+          <tr>
+            <td align="center" style="padding: 24px 40px 32px 40px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 13px; line-height: 20px; color: #9CA3AF;" class="padding-mobile text-secondary">
+              This message was sent on behalf of <strong style="color: #6B7280; font-weight: 600;">{{SENDER_ORG}}</strong>. Please do not reply to this email.
+            </td>
+          </tr>
+
+        </table>
+        <!-- End email container -->
+
+        <!-- Out-of-card copyright -->
+        <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="600" style="max-width: 600px; width: 100%;" class="email-container">
+          <tr>
+            <td align="center" style="padding: 24px 16px 8px 16px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 13px; line-height: 20px; color: #9CA3AF;" class="text-secondary">
+              Sentritec &copy; {{COPYRIGHT_YEAR}}. All Rights Reserved.
+            </td>
+          </tr>
+        </table>
+
+      </td>
+    </tr>
+  </table>
+
+</body>
+</html>

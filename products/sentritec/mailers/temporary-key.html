@@ -18,8 +18,15 @@
     RECIPIENT_NAME     — first name of the person receiving the key
     HOST_ORG           — the organization the recipient is entering
     ACCESS_PURPOSE     — short label ("Personal", "Delivery", "Interview", "Meeting", "Contractor")
-    VALIDITY_START     — human-readable start ("1 Jan, 00:00")
-    VALIDITY_END       — human-readable end ("31 Dec, 23:59")
+    VALIDITY_RANGE     — pre-formatted validity window, matching the
+                         portal's format: same-date keys read
+                         "10 Jun 2026 (09:00 AM - 06:00 PM)"; cross-
+                         date keys read "10 Jun 2026 (09:00 AM) -
+                         12 Jun 2026 (06:00 PM)". Midnight (00:00)
+                         boundaries drop their time parens (date-only
+                         calendar policy).
+    VALIDITY_END       — end stamp alone, for the safety note
+                         ("31 Dec 2026 (11:59 PM)")
     QR_URL             — URL to the QR PNG (server generates + hosts it;
                          the QR encodes the signed access token)
     PIN_DIGITS         — the 6-digit PIN as a string; the template
@@ -113,7 +120,7 @@
           <!-- Greeting + body -->
           <tr>
             <td align="left" style="padding: 16px 40px 8px 40px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 16px; line-height: 24px; color: #4B5563;" class="padding-mobile text-secondary">
-              Hi {{RECIPIENT_NAME}},
+              Dear {{RECIPIENT_NAME}},
             </td>
           </tr>
           <tr>
@@ -142,7 +149,7 @@
                 <!-- Purpose + validity on one muted line. -->
                 <tr>
                   <td align="center" style="padding: 0 24px 20px 24px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 13px; line-height: 20px; color: #6B7280;" class="text-secondary">
-                    {{ACCESS_PURPOSE}} &middot; {{VALIDITY_START}} &ndash; {{VALIDITY_END}}
+                    {{ACCESS_PURPOSE}} &middot; {{VALIDITY_RANGE}}
                   </td>
                 </tr>
 
