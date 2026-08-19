@@ -158,44 +158,6 @@
   }
 
   .sync { -webkit-user-select: none; user-select: none; }
-
-  .local-access {
-    max-height: 0;
-    overflow: hidden;
-    opacity: 0;
-    transition: max-height 0.35s ease, opacity 0.35s ease, margin-top 0.35s ease;
-    margin-top: 0;
-  }
-
-  .local-access.show {
-    max-height: 60px;
-    opacity: 1;
-    margin-top: 16px;
-  }
-
-  .local-access a {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12px;
-    color: var(--text-muted);
-    text-decoration: none;
-    padding: 6px 12px;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    transition: color 0.15s ease, border-color 0.15s ease;
-  }
-
-  .local-access a:hover {
-    color: var(--text);
-    border-color: var(--text-muted);
-  }
-
-  .local-access svg {
-    width: 13px;
-    height: 13px;
-    flex-shrink: 0;
-  }
 </style>
 </head>
 <body>
@@ -245,24 +207,17 @@
       </svg>
     </a>
 
-    <div class="local-access" id="localAccess">
-      <a href="https://192.168.3.150/#/">
-        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="3" y="4" width="18" height="12" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
-          <path d="M8 20h8M12 16v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-        </svg>
-        Local device access
-      </a>
-    </div>
-
   </div>
 
   <div class="footer">Sentritec &copy; 2026. All Rights Reserved.</div>
 
   <script>
+    // Hidden maintenance entry: tapping the device icon 5 times
+    // within 1.5s goes straight to the device's local login page.
+    // No visible affordance — technicians know the gesture.
     (function () {
       var trigger = document.getElementById('deviceIcon');
-      var panel = document.getElementById('localAccess');
+      var LOCAL_LOGIN_URL = 'https://192.168.3.150/#/';
       var taps = 0, timer = null;
       trigger.style.cursor = 'default';
       trigger.addEventListener('click', function () {
@@ -272,7 +227,7 @@
         if (taps >= 5) {
           taps = 0;
           clearTimeout(timer);
-          panel.classList.add('show');
+          window.location.href = LOCAL_LOGIN_URL;
         }
       });
     })();
