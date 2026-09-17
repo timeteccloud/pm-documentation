@@ -13,7 +13,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SentriTec Mailer Templates</title>
+  <title>Sentritec | Knowledge Base</title>
+  <link rel="icon" type="image/svg+xml" href="images/brand/sentritec-docs-icon.svg">
   <style>
     :root {
       --bg: #F9F9F9;
@@ -116,6 +117,21 @@
       flex: none;
       color: var(--text-secondary);
       transition: transform 0.15s;
+    }
+
+    /* Brand mark + folder title, grouped left of the chevron. */
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      flex: none;
+      display: block;
     }
 
     .folder-switch[aria-expanded="true"] .chevron {
@@ -434,7 +450,10 @@
     <aside class="sidebar">
       <div class="sidebar-header">
         <button class="folder-switch" id="folder-switch" type="button" aria-haspopup="listbox" aria-expanded="false">
-          <h1 class="sidebar-title" id="folder-title">Mailer Templates</h1>
+          <span class="brand-group">
+            <img class="brand-icon" src="images/brand/sentritec-docs-icon.svg" alt="SentriTec Docs">
+            <h1 class="sidebar-title" id="folder-title">Mailer Templates</h1>
+          </span>
           <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
         </button>
         <div class="folder-menu" id="folder-menu" role="listbox" hidden>
