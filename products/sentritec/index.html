@@ -79,9 +79,27 @@
       min-height: 66px;
       box-sizing: border-box;
       display: flex;
-      flex-direction: column;
-      justify-content: center;
+      align-items: center;
       border-bottom: 1px solid var(--border);
+      padding-left: 14px;
+    }
+
+    /* Brand icon doubles as the sidebar collapse/expand toggle. */
+    .brand-toggle {
+      border: 0;
+      background: none;
+      padding: 7px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      line-height: 0;
+      color: var(--text-secondary);
+      transition: background-color 0.12s, color 0.12s;
+    }
+
+    .brand-toggle:hover {
+      background: var(--highlight);
+      color: var(--text);
     }
 
     .sidebar-title {
@@ -91,19 +109,24 @@
       text-transform: uppercase;
       color: var(--text);
       margin: 0;
+      flex: 1;
+      min-width: 0;
+      padding: 14px 8px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
-    /* Folder switcher — the header itself is the trigger */
+    /* Folder switcher — only the change icon opens the selection. */
     .folder-switch {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      width: 100%;
-      padding: 14px 20px;
-      min-height: 66px;
+      justify-content: center;
+      padding: 7px;
+      margin-right: 14px;
       background: none;
       border: 0;
+      border-radius: 8px;
       font-family: inherit;
       cursor: pointer;
       transition: background-color 0.12s;
@@ -117,14 +140,6 @@
       flex: none;
       color: var(--text-secondary);
       transition: transform 0.15s;
-    }
-
-    /* Brand mark + folder title, grouped left of the chevron. */
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
     }
 
     .brand-icon {
@@ -190,12 +205,22 @@
 
     .sidebar-search {
       padding: 10px 16px;
+      position: relative;
+    }
+
+    .sidebar-search .search-icon {
+      position: absolute;
+      left: 27px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
     }
 
     .sidebar-search input {
       width: 100%;
       box-sizing: border-box;
-      padding: 7px 10px;
+      padding: 7px 10px 7px 32px;
       font-size: 13px;
       font-family: inherit;
       color: var(--text);
@@ -297,11 +322,42 @@
       min-width: 0;
     }
 
+    /* Collapsible sidebar — collapsed, the card disappears and only
+       the toggle icon remains as a small floating button. */
+    .layout { transition: grid-template-columns 0.2s ease; }
+    .sidebar { min-width: 0; }
+    body.sb-collapsed .layout { grid-template-columns: 0 1fr; gap: 0; }
+    body.sb-collapsed .sidebar { background: transparent; border: 0; box-shadow: none; overflow: visible; }
+    body.sb-collapsed .sidebar-header { padding-left: 0; border-bottom: 0; }
+    /* The toggle floats below the toolbar; when the previewed document
+       shows its sticky contents bar (it posts a message up), the
+       toggle slides further down to sit under that bar. */
+    body.sb-collapsed.tocbar-below .brand-toggle { top: 144px; }
+    /* Hidden entirely while the document's image/flow-chart viewer is open. */
+    body.sb-collapsed.lightbox-open .brand-toggle { opacity: 0; visibility: hidden; pointer-events: none; }
+    body.sb-collapsed .brand-toggle {
+      position: fixed;
+      transition: top 0.18s ease, background-color 0.12s, opacity 0.15s, visibility 0.15s;
+      top: 90px;
+      left: 12px;
+      z-index: 20;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+      padding: 11px;
+    }
+    body.sb-collapsed .brand-toggle:hover { background: var(--highlight); }
+    body.sb-collapsed .folder-switch,
+    body.sb-collapsed .sidebar-title,
+    body.sb-collapsed .folder-menu,
+    body.sb-collapsed .sidebar-search,
+    body.sb-collapsed .sidebar-list { display: none; }
+
     /* Same floating-card treatment as the sidebar (prototype TopNav). */
     .toolbar {
       display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: 12px;
       padding: 14px 20px;
       min-height: 66px;
@@ -424,11 +480,30 @@
       color: var(--text-muted);
       font-size: 14px;
       gap: 4px;
+      /* Own background so the illustration's multiply blend has a
+         backdrop inside the animated stacking context. */
+      background: var(--bg);
     }
 
     .empty strong {
       color: var(--text-secondary);
       font-size: 16px;
+    }
+
+    .empty .empty-img {
+      width: 170px;
+      height: auto;
+      margin-bottom: 4px;
+    }
+
+    /* Re-triggered on every folder switch. */
+    .empty.rise {
+      animation: emptyRise 0.35s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+    }
+
+    @keyframes emptyRise {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     /* Responsive — stack on narrow screens */
@@ -449,24 +524,26 @@
     <!-- ===== Sidebar ===== -->
     <aside class="sidebar">
       <div class="sidebar-header">
-        <button class="folder-switch" id="folder-switch" type="button" aria-haspopup="listbox" aria-expanded="false">
-          <span class="brand-group">
-            <img class="brand-icon" src="images/brand/sentritec-docs-icon.svg" alt="SentriTec Docs">
-            <h1 class="sidebar-title" id="folder-title">Mailer Templates</h1>
-          </span>
-          <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        <button class="brand-toggle" id="sidebar-toggle" type="button" title="Collapse sidebar" aria-label="Toggle sidebar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9H9.5V20H5.5A2.5 2.5 0 0 1 3 17.5V9Z" fill="#616794" stroke="none"></path><rect x="3" y="4" width="18" height="16" rx="2.5"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9.5" y1="9" x2="9.5" y2="20"></line></svg>
+        </button>
+        <h1 class="sidebar-title" id="folder-title">SRS</h1>
+        <button class="folder-switch" id="folder-switch" type="button" title="Change folder" aria-haspopup="listbox" aria-expanded="false">
+          <svg class="chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 4 4-4 4"></path><path d="M20 7H4"></path><path d="m8 21-4-4 4-4"></path><path d="M4 17h16"></path></svg>
         </button>
         <div class="folder-menu" id="folder-menu" role="listbox" hidden>
-          <button type="button" data-folder="mailers" class="active" role="option">Mailer Templates</button>
+          <button type="button" data-folder="srs" class="active" role="option">SRS (Software Requirement)</button>
+          <button type="button" data-folder="mailers" role="option">Mailer Templates</button>
           <button type="button" data-folder="others" role="option">Others</button>
         </div>
       </div>
 
       <div class="sidebar-search">
+        <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
         <input
           type="search"
           id="search-input"
-          placeholder="Search templates…"
+          placeholder="Search"
           autocomplete="off"
           spellcheck="false"
         >
@@ -476,20 +553,17 @@
         <!-- populated by JS -->
       </nav>
 
-      <div class="sidebar-footer">
-        Click a template to preview. Edit <code>TEMPLATES</code> in this file to add more.
-      </div>
     </aside>
 
     <!-- ===== Preview pane ===== -->
     <main class="main">
       <div class="toolbar">
-        <div>
+        <div style="flex: 1; min-width: 0;">
           <div class="toolbar-title" id="toolbar-title">No template selected</div>
           <div class="toolbar-meta" id="toolbar-meta">&mdash;</div>
         </div>
         <div class="toolbar-actions">
-          <div class="segmented" role="tablist" aria-label="Preview mode">
+          <div class="segmented" id="view-segmented" role="tablist" aria-label="Preview mode" style="display: none;">
             <button type="button" id="view-template" class="active" role="tab" aria-selected="true">Template</button>
             <button type="button" id="view-example" role="tab" aria-selected="false">Example</button>
           </div>
@@ -499,9 +573,10 @@
       </div>
 
       <div class="preview" id="preview">
-        <div class="empty">
-          <strong>Pick a template from the left</strong>
-          <span>Each one opens here in an iframe.</span>
+        <div class="empty rise" id="empty-state">
+          <img class="empty-img" src="images/no-doc-selected.svg" alt="" aria-hidden="true">
+          <strong id="empty-title">No document selected</strong>
+          <span id="empty-sub">Select a document from the sidebar to preview it here.</span>
         </div>
       </div>
     </main>
@@ -579,6 +654,17 @@
         description: 'DEPRECATED — no longer sent. Confirmed a password set inside Sentritec Pass; the tap only verified. Kept for reference. CTA: Verify Password.',
       },
 
+      // --- Software Requirement Specification (folder: formal specs) ---
+      {
+        folder: 'srs',
+        category: 'User Admin Portal',
+        file: 'srs/org-admin-dashboard-srs.html',
+        label: 'Dashboard SRS',
+        // Formal document name — shown as the hover tooltip.
+        fullName: 'ST220926-1 - SentriTec One - (Dashboard) SRS',
+        description: 'Software Requirement Specification for the organization admin dashboard.',
+      },
+
       // --- Others (folder: standalone pages and reference material, not mailers) ---
       {
         folder: 'others',
@@ -615,14 +701,27 @@
     let viewMode = 'template'; // 'template' | 'example'
 
     // ------- Folder switcher (sidebar header dropdown) -------
-    const FOLDERS = { mailers: 'Mailer Templates', others: 'Others' };
-    let currentFolder = 'mailers';
+    // Header shows the short name; the dropdown carries the longer
+    // "SRS (Software Requirement)" label in its button text.
+    const FOLDERS = { mailers: 'Mailer Templates', srs: 'SRS', others: 'Others' };
+    // SRS is the hub's default view; switch folders via the header.
+    let currentFolder = 'srs';
     const folderSwitch = document.getElementById('folder-switch');
     const folderMenu = document.getElementById('folder-menu');
     const folderTitle = document.getElementById('folder-title');
 
     function folderOf(t) {
       return t.folder || 'mailers';
+    }
+
+    // One generic empty state for every folder — the folder switch
+    // just replays the entrance animation.
+    function updateEmptyState() {
+      const el = document.getElementById('empty-state');
+      if (!el) return; // a preview has already replaced it
+      el.classList.remove('rise');
+      void el.offsetWidth; // restart the animation
+      el.classList.add('rise');
     }
 
     function setFolder(folder) {
@@ -633,6 +732,7 @@
         b.classList.toggle('active', b.dataset.folder === folder);
       });
       renderSidebar(searchInput.value);
+      updateEmptyState(folder);
     }
 
     function toggleFolderMenu(open) {
@@ -699,11 +799,11 @@
           const btn = document.createElement('button');
           btn.className = 'template-link';
           btn.dataset.idx = t._idx;
+          btn.title = t.fullName || t.label;
           if (t._idx === activeIndex) btn.classList.add('active');
-          btn.innerHTML = `
-            ${highlightMatch(t.label, q)}
-            <span class="file">${highlightMatch(t.file, q)}</span>
-          `;
+          // Document name only — file paths are developer noise in
+          // every folder (SRS, mailers and others alike).
+          btn.innerHTML = highlightMatch(t.label, q);
           btn.addEventListener('click', () => select(t._idx));
           list.appendChild(btn);
         });
@@ -725,7 +825,12 @@
       });
 
       // Update toolbar.
-      toolbarTitle.textContent = tpl.label;
+      // Toolbar shows the formal document name when one exists.
+      toolbarTitle.textContent = tpl.fullName || tpl.label;
+      // Template/Example toggle is a mailer concept — hidden for the
+      // SRS and Others folders.
+      document.getElementById('view-segmented').style.display =
+        folderOf(tpl) === 'mailers' ? '' : 'none';
       toolbarMeta.textContent = tpl.description || tpl.file;
       openNewTab.href = tpl.file;
 
@@ -831,6 +936,29 @@
     });
     window.addEventListener('hashchange', selectFromHash);
     searchInput.addEventListener('input', (e) => renderSidebar(e.target.value));
+
+    // ------- Sidebar collapse (state survives reloads) -------
+    const sidebarToggle = document.getElementById('sidebar-toggle');
+    if (localStorage.getItem('docs.sidebarCollapsed') === '1') {
+      document.body.classList.add('sb-collapsed');
+    }
+    sidebarToggle.addEventListener('click', () => {
+      const on = document.body.classList.toggle('sb-collapsed');
+      localStorage.setItem('docs.sidebarCollapsed', on ? '1' : '0');
+      sidebarToggle.title = on ? 'Expand sidebar' : 'Collapse sidebar';
+    });
+
+    // Previewed documents post {sentritecTocbar:true/false} when their
+    // sticky contents bar shows/hides — shift the collapsed toggle
+    // down so it never sits on top of that bar.
+    window.addEventListener('message', (e) => {
+      if (e.data && typeof e.data.sentritecTocbar === 'boolean') {
+        document.body.classList.toggle('tocbar-below', e.data.sentritecTocbar);
+      }
+      if (e.data && typeof e.data.sentritecLightbox === 'boolean') {
+        document.body.classList.toggle('lightbox-open', e.data.sentritecLightbox);
+      }
+    });
 
     // Keyboard shortcut: "/" focuses the search box.
     document.addEventListener('keydown', (e) => {
