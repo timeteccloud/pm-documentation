@@ -791,7 +791,9 @@ def ul(items): return '<ul>' + ''.join(f'<li>{x}</li>' for x in items) + '</ul>'
 TOC = [('s1', '1', 'Introduction'), ('s2', '2', 'System Overview'), ('s3', '3', 'Module Specification'),
        ('flows', '3.3', 'Key Flows')]
 
-parts = [f'<title>{DOC_TITLE}</title>',
+parts = ['<!doctype html><html lang="en"><head><meta charset="utf-8">'
+         '<meta name="viewport" content="width=device-width,initial-scale=1">'
+         f'<title>{DOC_TITLE}</title></head><body>',
          '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
          '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">',
          f'<style>{CSS}</style>', glossary_widget(GLOSSARY), '<div class="wrap">']
@@ -960,7 +962,7 @@ def _expand_toc(html):
         for hid, hnum, hlabel in subs:
             if hnum.split('.')[0] == num:
                 rows.append('<a href="#%s" class="sub"><span class="k">%s</span>%s</a>' % (hid, hnum, hlabel))
-    flows = _re.findall(r'<h4 id="(fr-\\d+)"><span class="fid">(FR-\\d+)</span>(.*?)</h4>', html)
+    flows = _re.findall(r'<h4 id="(fr-\d+)"><span class="fid">(FR-\d+)</span>(.*?)</h4>', html)
     flow_rows = ''.join('<a href="#%s" class="sub2"><span class="k">%s</span>%s</a>'
                         % (i, c, _re.sub(r'<[^>]+>', '', n).strip()) for i, c, n in flows)
     nav = ('<nav class="toc" aria-label="Table of Contents">'
@@ -1003,13 +1005,29 @@ def _move_legend(html):
     legend = _re.sub(r'style="[^"]*"', 'style="margin:14px 0 4px"', legend, count=1)
     return html.replace('<figure class="fig"', legend + '<figure class="fig"')
 
+def _embed_images(html, base_dir):
+    """Inline ui/*.webp references as base64 data URIs."""
+    import re as _re, base64 as _b64, os as _os
+    cache = {}
+    def repl(m):
+        attr, rel = m.group(1), m.group(2)
+        if rel not in cache:
+            p = _os.path.join(base_dir, rel)
+            with open(p, 'rb') as fh:
+                cache[rel] = 'data:image/webp;base64,' + _b64.b64encode(fh.read()).decode('ascii')
+        return '%s="%s"' % (attr, cache[rel])
+    html = _re.sub(r'(href|src)="(ui/[^"]+\.webp)"', repl, html)
+    return html.replace(' target="_blank" rel="noopener"', '')
+
 import os, sys
-out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), 'dashboard-srs.html')
+out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'srs', 'org-admin-dashboard-srs.html')
 _html = _expand_toc('\n'.join(parts))
 # Each flow becomes its own A4 sheet - section 3 alone would run ~7 pages.
 _html = _html.replace('<div class="flow-block"', '</section><section class="sec flow-sheet"><div class="flow-block"')
 _html = _move_legend(_html)
 _html = _diagram_first(_html)
 _html = _one_card(_html)
+_html = _embed_images(_html, os.path.dirname(os.path.abspath(__file__)))
+_html += '</body></html>'
 open(out, 'w', encoding='utf-8').write(_html)
 print('ok', out)
