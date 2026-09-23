@@ -1,7 +1,15 @@
 # SRS template
 
-`gen_srs_template.py` generates a module SRS: numbered sections, then one page per
-functional requirement with its flow diagram, screens, data model and business rules.
+Four files. Two you use here, two you carry to another machine or account.
+
+| File | What it is |
+| --- | --- |
+| `gen_srs_template.py` | The generator. Copy it per module. |
+| `srs-template-preview.html` | What the unfilled template produces. |
+| `writing-srs-skill.zip` | The same generator plus a SKILL.md that teaches the method — for another Claude account. |
+| `README.md` | This file. |
+
+## Writing an SRS
 
 ```bash
 cp gen_srs_template.py ../gen_users_srs.py
@@ -14,8 +22,30 @@ No dependencies. Python 3.8+. Fill in the DOCUMENT CONTENT block at the top of t
 copy; nothing below "PAGE" needs editing. The conventions are in a comment above
 that block — read them first. Sections you leave empty are skipped.
 
-`srs-template-preview.html` shows what the unfilled template produces.
-`../org-admin-dashboard-srs.html` and its generator are the worked example.
+`../org-admin-dashboard-srs.html`, `../org-admin-users-srs.html` and
+`../org-admin-admins-roles-srs.html` are the worked examples, with their generators
+beside them. Screenshots for all three live in `../ui/`.
 
-Edit the generator, never the generated HTML — otherwise the next run overwrites
+**Edit the generator, never the generated HTML** — otherwise the next run overwrites
 your changes.
+
+## House rules baked into the shell
+
+Change these in the generator only, and apply the change to every SRS at once so the
+set stays consistent:
+
+- Masthead title on one line, 22.5px in every document — the size the longest title
+  (ST220926-3) needs. A script shrinks it further if a future title is longer.
+- Figures, screenshots and their captions centred. A lone half-width screenshot spans
+  both columns, centred, capped at 560px.
+- A4-proportioned sheets, light theme only, glossary with a search box, KIV highlighted
+  amber wherever it appears.
+
+## Using it in another Claude account
+
+Unzip `writing-srs-skill.zip` and read its README. Shortest path: attach
+`gen_srs_template.py` to the chat there and say "write the SRS for *module* using this
+generator". The zip also contains a SKILL.md that can be installed as a skill where
+that account keeps skills on disk.
+
+Keep the zip in step by hand if you change the generator — it carries its own copy.
