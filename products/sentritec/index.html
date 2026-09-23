@@ -289,15 +289,13 @@
     .draft-badge {
       display: inline-block;
       margin-left: 8px;
-      padding: 1px 8px;
-      font-size: 10px;
+      padding: 1px 6px;
+      font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: #8A5A00;
-      background: #FDF0CD;
-      border: 1px solid #F2DC9B;
-      border-radius: 999px;
+      color: #191919;
+      background: #F3F4F6;
+      border: 1px solid #D1D5DB;
+      border-radius: 4px;
       vertical-align: 1px;
     }
 
@@ -859,6 +857,7 @@
           // carry an amber badge.
           btn.innerHTML = highlightMatch(t.label, q)
             + (t.draft ? '<span class="draft-badge">Draft</span>' : '');
+          // (tag style — squared corners, sentence case)
           btn.addEventListener('click', () => select(t._idx));
           list.appendChild(btn);
         });
