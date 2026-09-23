@@ -1,0 +1,1041 @@
+#!/usr/bin/env python3
+"""Sentritec SRS — Admins, Roles & Permissions. One page per functional
+requirement, each with its diagram, screens, data model and business rules.
+
+Run:
+    python3 gen_admins_roles_srs.py admins-roles-srs.html            # screenshots read from ui/
+    python3 gen_admins_roles_srs.py admins-roles-srs.html --inline   # one self-contained file
+Built from docs/srs/_template/gen_srs_template.py. Edit this file, never the HTML.
+"""
+import html
+COL_W = 208
+GRID_COLS = 7
+ROW_H = 96
+NODE_W = 172
+LANE_LABEL_W = 90
+PAD_X = 16
+PAD_TOP = 14
+
+class Flow:
+    def __init__(self, lanes, cols):
+        self.lanes = lanes          # list of lane names (row index -> name)
+        self.cols = cols
+        # Every figure is drawn on the same GRID_COLS-wide canvas so the type
+        # renders at one scale across the whole page. A flow with fewer columns
+        # spreads its own columns out to fill that width — longer connectors
+        # rather than a band of dead lane on the right. Capped at 1.8x the
+        # normal pitch so a three-node flow doesn't read as a train timetable.
+        self.pitch = COL_W
+        if 1 < cols < GRID_COLS:
+            self.pitch = min(COL_W * 1.8, ((GRID_COLS - 1) * COL_W) / (cols - 1))
+        self.nodes = {}
+        self.edges = []
+        self.notes = []
+
+    def n(self, nid, col, row, lines, kind='step'):
+        out = [lines[0]]
+        for ln in lines[1:]:
+            out.extend(wrap(ln, 27))
+        self.nodes[nid] = dict(col=col, row=row, lines=out, kind=kind)
+        return nid
+
+    def e(self, a, b, label=None, via=None, kind=None, side='right'):
+        self.edges.append(dict(a=a, b=b, label=label, via=via, kind=kind, side=side))
+
+    def node_h(self, nd):
+        return 32 + 16 * len(nd['lines'])
+
+    def row_heights(self):
+        hs = [ROW_H] * len(self.lanes)
+        for nd in self.nodes.values():
+            hs[nd['row']] = max(hs[nd['row']], self.node_h(nd) + 28)
+        return hs
+
+    def row_top(self, r):
+        return PAD_TOP + sum(self.row_heights()[:r])
+
+    def geom(self, nid):
+        nd = self.nodes[nid]
+        h = self.node_h(nd)
+        rh = self.row_heights()[nd['row']]
+        cx = LANE_LABEL_W + PAD_X + nd['col'] * self.pitch + NODE_W / 2
+        cy = self.row_top(nd['row']) + rh / 2
+        return dict(x=cx - NODE_W/2, y=cy - h/2, w=NODE_W, h=h, cx=cx, cy=cy)
+
+    def render(self, title):
+        # Draw on the common grid, not on this flow's own column count — otherwise a
+        # 4-column figure stretches to the same box as a 7-column one and its text
+        # renders larger. Narrow flows simply leave empty lane to the right.
+        W = LANE_LABEL_W + PAD_X * 2 + max(self.cols, GRID_COLS) * COL_W
+        rhs = self.row_heights()
+        H = PAD_TOP * 2 + sum(rhs)
+        out = []
+        out.append(f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="{esc(title)}" '
+                   f'xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Sans, sans-serif">')
+        out.append('<defs>'
+                   '<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">'
+                   '<path d="M0,0 L10,5 L0,10 z" fill="#454B6B"/></marker>'
+                   '<marker id="ah-dead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">'
+                   '<path d="M0,0 L10,5 L0,10 z" fill="#ED5145"/></marker>'
+                   '<marker id="ah-mock" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">'
+                   '<path d="M0,0 L10,5 L0,10 z" fill="#F28F3B"/></marker>'
+                   '</defs>')
+        # lanes
+        for i, name in enumerate(self.lanes):
+            y = self.row_top(i); rh = rhs[i]
+            fill = '#FAF9F7' if i % 2 == 0 else '#F3F1ED'
+            out.append(f'<rect x="0" y="{y}" width="{W}" height="{rh}" fill="{fill}"/>')
+            out.append(f'<line x1="0" y1="{y}" x2="{W}" y2="{y}" stroke="#E3E0D9" stroke-width="1"/>')
+            out.append(f'<text x="14" y="{y + rh/2 + 4}" font-size="10.5" font-family="IBM Plex Mono, monospace" '
+                       f'letter-spacing="1.2" fill="#6E6B66">{esc(name.upper())}</text>')
+        out.append(f'<line x1="{LANE_LABEL_W}" y1="{PAD_TOP}" x2="{LANE_LABEL_W}" y2="{H-PAD_TOP}" stroke="#E3E0D9"/>')
+        # edges first (under nodes)
+        for ed in self.edges:
+            A, B = self.geom(ed['a']), self.geom(ed['b'])
+            kind = ed['kind'] or 'norm'
+            color = {'stop': '#ED5145', 'alt': '#F28F3B'}.get(kind, '#454B6B')
+            marker = {'stop': 'ah-dead', 'alt': 'ah-mock'}.get(kind, 'ah')
+            dash = ' stroke-dasharray="4 4"' if kind in ('alt', 'ghost') else ''
+            if kind == 'ghost': color = '#B5B1A8'; marker = 'ah'
+            pts = []
+            na, nb = self.nodes[ed['a']], self.nodes[ed['b']]
+            if ed['via'] == 'down':      # vertical, same column
+                pts = [(A['cx'], A['y'] + A['h']), (B['cx'], B['y'])]
+            elif ed['via'] == 'up':
+                pts = [(A['cx'], A['y']), (B['cx'], B['y'] + B['h'])]
+            elif nb['col'] > na['col']:
+                sx, sy = A['x'] + A['w'], A['cy']
+                ex, ey = B['x'], B['cy']
+                if na['row'] == nb['row']:
+                    pts = [(sx, sy), (ex, ey)]
+                else:
+                    mx = sx + (self.pitch - NODE_W) / 2
+                    pts = [(sx, sy), (mx, sy), (mx, ey), (ex, ey)]
+            elif nb['col'] < na['col']:   # backward: go under
+                sx, sy = A['cx'], A['y'] + A['h']
+                ex, ey = B['cx'], B['y'] + B['h']
+                my = max(sy, ey) + 22
+                pts = [(sx, sy), (sx, my), (ex, my), (ex, ey)]
+            else:  # same column, different row
+                if nb['row'] > na['row']:
+                    pts = [(A['cx'], A['y'] + A['h']), (B['cx'], B['y'])]
+                else:
+                    pts = [(A['cx'], A['y']), (B['cx'], B['y'] + B['h'])]
+            d = 'M' + ' L'.join(f'{x:.1f},{y:.1f}' for x, y in pts)
+            out.append(f'<path d="{d}" fill="none" stroke="{color}" stroke-width="1.4"{dash} marker-end="url(#{marker})"/>')
+            if ed['label']:
+                # label at the middle segment
+                if len(pts) == 2:
+                    lx = (pts[0][0] + pts[1][0]) / 2; ly = (pts[0][1] + pts[1][1]) / 2 - 6
+                    if pts[0][0] == pts[1][0]:  # vertical
+                        lx += 8; ly += 6
+                        anchor = 'start'
+                    else:
+                        anchor = 'middle'
+                else:
+                    # elbow: put label beside the vertical run
+                    (x1, y1), (x2, y2) = pts[1], pts[2]
+                    lx = x1 + 6; ly = (y1 + y2) / 2 + 4
+                    anchor = 'start'
+                    if ed.get('side') == 'left': lx = x1 - 6; anchor = 'end'
+                    if abs(y2 - y1) < 30:
+                        lx = (pts[0][0] + pts[-1][0]) / 2; ly = min(y1, y2) - 6; anchor = 'middle'
+                out.append(f'<text x="{lx:.1f}" y="{ly:.1f}" font-size="11" fill="{color}" text-anchor="{anchor}" '
+                           f'paint-order="stroke" stroke="#FAF9F7" stroke-width="3">{esc(ed["label"])}</text>')
+        # nodes
+        for nid, nd in self.nodes.items():
+            g = self.geom(nid)
+            fill, stroke, tcol, dash = KIND_STYLE[nd['kind']]
+            rx = 23 if nd['kind'] == 'decision' else 7
+            dsh = f' stroke-dasharray="{dash}"' if dash else ''
+            sw = 1.3
+            out.append(f'<rect x="{g["x"]:.1f}" y="{g["y"]:.1f}" width="{g["w"]}" height="{g["h"]}" rx="{rx}" '
+                       f'fill="{fill}" stroke="{stroke}" stroke-width="{sw}"{dsh}/>')
+            n = len(nd['lines'])
+            start_y = g['cy'] - (n - 1) * 8 + 4.5
+            for i, line in enumerate(nd['lines']):
+                weight = '600' if i == 0 and nd['kind'] not in ('system','ghost') else '400'
+                size = 13 if i == 0 else 11.5
+                fill_t = tcol if i == 0 else ('#6E6B66' if nd['kind'] in ('step','start','decision','system','ghost','email') else tcol)
+                out.append(f'<text x="{g["cx"]:.1f}" y="{start_y + i*16:.1f}" font-size="{size}" font-weight="{weight}" '
+                           f'text-anchor="middle" fill="{fill_t}">{esc(line)}</text>')
+        out.append('</svg>')
+        return '\n'.join(out)
+
+KIND_STYLE = {
+    # kind: (fill, stroke, text, dash)
+    'start':   ('#EDEEF4', '#454B6B', '#191919', None),
+    'step':    ('#FFFFFF', '#191919', '#191919', None),
+    'system':  ('#F1EFEB', '#8389B5', '#3E3E3C', None),
+    'decision':('#FFFFFF', '#454B6B', '#454B6B', None),
+    'ok':      ('#E8F5F0', '#059669', '#046B4C', None),
+    'alt':     ('#FDF2E6', '#F28F3B', '#96540F', '5 4'),
+    'stop':    ('#FDEDEB', '#ED5145', '#A32A20', None),
+    'email':   ('#EEF1F8', '#616794', '#2F3550', None),
+    'ghost':   ('#FFFFFF', '#CFCBC2', '#8B877F', '3 4'),
+}
+
+def esc(s): return html.escape(s, quote=True)
+
+def wrap(text, limit):
+    if len(text) <= limit: return [text]
+    cut = text.rfind(' · ', 0, limit + 1)
+    if cut > 6:
+        return [text[:cut]] + wrap(text[cut+3:], limit)
+    cut = text.rfind(' ', 0, limit + 1)
+    if cut > 6:
+        return [text[:cut]] + wrap(text[cut+1:], limit)
+    return [text]
+
+
+# ================================================================ DOCUMENT CONTENT
+# ----------------------------------------------------------------------------
+# Generated from gen_srs_template.py. Edit this block, not the page below.
+# Conventions: one FR per behaviour; plain product language; 1.1 starts
+# "This document specifies ...", 3.1 starts "To ..."; anything unsettled is
+# wrapped in KIV(...). Diagrams: keep the first line of a node short, and use
+# via='down' only when both nodes sit in the same column.
+# ----------------------------------------------------------------------------
+
+MODULE = 'Admins, Roles & Permissions'
+FR_PREFIX = 'FR'
+DOC_TITLE = 'ST220926-3 - SentriTec One - (Admins, Roles &amp; Permissions) SRS'
+DOC_TITLE_PLAIN = 'ST220926-3 - SentriTec One - (Admins, Roles & Permissions) SRS'
+BYLINE = 'Prepared (by Siti Aisyah) 22/09/2026; Last Updated 22/09/2026, 9:10 AM'
+
+B = '→'
+KIV = lambda t: f'<span class="kiv-inline">{t}<span class="kiv-tag">KIV</span></span>'
+
+# ---------------------------------------------------------------- 1 Introduction
+PURPOSE = ('This document specifies Admins &amp; Roles in Sentritec One: who operates the portal, what each role '
+           'lets them see and do, and how a role is written and handed out.')
+SCOPE = [
+    'The Admins &amp; Roles page under Settings, and its two tabs: Admins and Roles &amp; Permissions.',
+    'Promoting an existing person to admin, inviting them, and taking their portal access away.',
+    'Writing a role: the modules it reaches, the actions it allows, and the personal information it may see.',
+    'Assigning admins to a role, and what happens to a role that is in use.',
+    'Adding people, groups and credentials is specified separately, in the Users &amp; User Groups document.',
+    'What each permission actually stops on the page it guards is defined in that module&rsquo;s own document; this one defines the permissions themselves.',
+]
+GLOSSARY = [
+    ('Admin', 'A person who operates the portal. Every admin is also a person in Users.'),
+    ('Admin role', 'A named set of permissions. An admin holds exactly one.'),
+    ('Danger permission', 'A permission with a real-world consequence — opening a door, running a lockdown, changing who else is an admin. Marked with an amber warning so it is granted on purpose.'),
+    ('Full Access', 'Every module in the catalogue is switched on for the role.'),
+    ('Full Access Admin', 'The system role. It reaches everything and cannot be changed or deleted.'),
+    ('Module', 'One section of the portal, matching the sidebar: Organization, Devices, Users, Doors / Access Levels, Schedules, Temporary Keys, Reports, Settings.'),
+    ('Partial', 'At least one module in the catalogue is switched off for the role.'),
+    ('Permission', 'One tick: a View or an Edit on a sub-module, or an Allow on an action.'),
+    ('Personal information', 'What a role may see and change about a person: their email, photo, credentials, app settings and door history.'),
+    ('Portal access', 'The right to sign in to Sentritec One and operate it. Separate from door access.'),
+    ('Sub-module', 'A page or tab inside a module, for example Doors inside Doors / Access Levels.'),
+    ('KIV', 'Keep in view — a point still to be confirmed.'),
+]
+
+# ---------------------------------------------------------------- 2 System Overview
+PERSPECTIVE = ('Sentritec One is the web portal organisations use to manage access control. Admins &amp; Roles is where '
+               'an organisation decides who may operate that portal and how far each of them reaches. It grants portal '
+               'rights only; door access is never bundled into an admin role and is managed with everyone else in Users.')
+OVERVIEW_SHOT = None
+ROLES = [
+    ('Full Access Admin', 'Reaches every module. The only role that can add or remove other admins and write new roles. Cannot be edited or deleted.'),
+    ('Custom admin', 'Holds a role written here. Reaches only the modules that role switches on, and may act only where that role allows it.'),
+    ('Person (not an admin)', 'Has no portal access. Appears here only as a candidate when an admin is being added.'),
+]
+CONSTRAINTS = [
+    'Web only. Roles cannot be written or changed from the Sentritec app.',
+    'An admin holds exactly one role. Roles are not stacked.',
+    'A role grants portal rights only. Doors, credentials and the Sentritec app are never part of a role.',
+    'Full Access Admin is fixed. It cannot be renamed, trimmed or deleted.',
+    'The Dashboard is not in the permission catalogue: it only shows what the role can already reach elsewhere.',
+    '[KIV] An admin editing their own role, or deleting the last Full Access Admin, is not blocked today. Whether it should be is still to be confirmed.',
+]
+
+# ---------------------------------------------------------------- 3 Module Specification
+MODULE_ONE_LINE = ('Admins &amp; Roles decides who can operate Sentritec One and how far each of them reaches.')
+MODULE_PURPOSE = ('To let an organisation hand out exactly as much of the portal as each person needs, and no more.')
+_ul = lambda items: '<ul>' + ''.join(f'<li>{x}</li>' for x in items) + '</ul>'
+ACTORS = [
+    ('Full Access Admin', 'View', 'Both tabs, every role, and the admins holding each one.'),
+    ('Full Access Admin', 'Create / edit', 'Admins, roles, the permissions on a role, and who holds it.'),
+    ('Custom admin', 'View', _ul(['Only the modules their own role switches on',
+                                  'This page at all only if their role allows Settings &rarr; Admins or Settings &rarr; Roles &amp; Permissions'])),
+    ('Person being promoted', 'Receive invitation', 'By email. The link opens the portal sign-in; their door access is untouched.'),
+]
+FRS_HINT = ('Seven requirements. FR-01 to FR-03 cover the admins, FR-04 to FR-07 the roles. Each block carries its own '
+            'diagram, the screens it appears on, the records it writes and the rules that the steps alone do not make obvious.')
+
+# ---------------------------------------------------------------- diagrams, one per FR
+figures = []
+
+f = Flow(['Admin', 'System'], 6)
+f.n('open', 0, 0, ['Settings → Admins'], 'start')
+f.n('tab', 1, 0, ['Admins tab', 'two tabs on the page'])
+f.n('rows', 1, 1, ['Everyone with portal access'], 'system')
+f.n('state', 2, 1, ['Account state worked out', 'Active · Pending · Inactive'], 'system')
+f.n('list', 3, 0, ['List shown', 'name · email · role · state'])
+f.n('detail', 4, 0, ['Person opened'], 'ok')
+f.e('open', 'tab'); f.e('tab', 'rows', via='down'); f.e('rows', 'state')
+f.e('state', 'list'); f.e('list', 'detail')
+figures.append(dict(id='fr1', svg=f.render('An admin opens the Admins tab; the system works out each account state and shows the list, from which a person can be opened.')))
+
+f = Flow(['Admin', 'System', 'Person'], 6)
+f.n('start', 0, 0, ['Admins → Add Admin'], 'start')
+f.n('pick', 1, 0, ['Existing person picked', 'email fills in'])
+f.n('role', 2, 0, ['Role chosen'])
+f.n('made', 3, 1, ['Portal access granted', 'door access untouched'], 'system')
+f.n('mail', 4, 2, ['Invitation emailed'], 'email')
+f.n('pending', 5, 1, ['Pending until first sign-in'], 'ok')
+f.e('start', 'pick'); f.e('pick', 'role'); f.e('role', 'made')
+f.e('made', 'mail'); f.e('mail', 'pending')
+figures.append(dict(id='fr2', svg=f.render('An existing person is picked, given a role and invited; they stay Pending until their first sign-in.')))
+
+f = Flow(['Admin', 'Person', 'System'], 6)
+f.n('row', 0, 0, ['Row action chosen'], 'start')
+f.n('which', 1, 0, ['Send or remove?'], 'decision')
+f.n('confirm', 1, 2, ['Confirmation asked', 'warns what is lost'], 'alt')
+f.n('send', 2, 1, ['Invitation resent'], 'email')
+f.n('gone', 2, 2, ['Portal access removed', 'person record deleted'], 'system')
+f.n('end', 3, 0, ['List updated'], 'ok')
+f.e('row', 'which'); f.e('which', 'send', 'send'); f.e('which', 'confirm', 'remove', via='down', kind='alt')
+f.e('confirm', 'gone'); f.e('gone', 'end'); f.e('send', 'end')
+figures.append(dict(id='fr3', svg=f.render('A row action either resends the invitation or, behind a confirmation, removes the person and their portal access.')))
+
+f = Flow(['Admin', 'System'], 6)
+f.n('open', 0, 0, ['Roles & Permissions'], 'start')
+f.n('rows', 1, 1, ['Roles listed', 'system role first'], 'system')
+f.n('tier', 2, 1, ['Reach summarised', 'Full or Partial'], 'system')
+f.n('list', 3, 0, ['List shown', 'modules on · admins holding it'])
+f.n('view', 4, 0, ['Role opened'], 'ok')
+f.e('open', 'rows'); f.e('rows', 'tier'); f.e('tier', 'list'); f.e('list', 'view')
+figures.append(dict(id='fr4', svg=f.render('The Roles and Permissions tab lists every role with its reach summarised as Full or Partial, and opens one on click.')))
+
+f = Flow(['Admin', 'System'], 7)
+f.n('new', 0, 0, ['New Role'], 'start')
+f.n('all', 1, 1, ['Everything switched on', 'the starting point'], 'system')
+f.n('name', 2, 0, ['Role named'])
+f.n('trim', 3, 0, ['Modules trimmed', 'sub-modules · actions'])
+f.n('priv', 4, 0, ['Personal info set', 'what it may see'])
+f.n('save', 5, 1, ['Role saved', 'Full or Partial · who changed it'], 'system')
+f.n('done', 6, 0, ['Ready to assign'], 'ok')
+f.e('new', 'all'); f.e('all', 'name'); f.e('name', 'trim'); f.e('trim', 'priv')
+f.e('priv', 'save'); f.e('save', 'done')
+figures.append(dict(id='fr5', svg=f.render('A new role starts with everything switched on and is trimmed down, then saved with its reach summarised.')))
+
+f = Flow(['Admin', 'System', 'Other admin'], 6)
+f.n('edit', 0, 0, ['Role opened'], 'start')
+f.n('pane', 1, 0, ['Assigned Admin pane'])
+f.n('pick', 2, 0, ['Ticked or unticked', 'any user can be picked'])
+f.n('save', 3, 1, ['Saved with the role'], 'system')
+f.n('effect', 4, 2, ['Reach changes', 'on their next page load'], 'ok')
+f.e('edit', 'pane'); f.e('pane', 'pick'); f.e('pick', 'save'); f.e('save', 'effect')
+figures.append(dict(id='fr6', svg=f.render('Admins are ticked on the role Assigned Admin pane; the change is written when the role is saved.')))
+
+f = Flow(['Admin', 'System', 'Holders'], 6)
+f.n('menu', 0, 0, ['Row menu opened'], 'start')
+f.n('sys', 1, 0, ['System role?'], 'decision')
+f.n('block', 1, 1, ['No menu offered', 'view only'], 'stop')
+f.n('what', 2, 0, ['Edit or delete?'], 'decision')
+f.n('edit', 3, 1, ['Permissions rewritten', 'stamped with who and when'], 'system')
+f.n('del', 3, 2, ['Role removed'], 'alt')
+f.n('now', 4, 1, ['Holders follow at once'], 'ok')
+f.e('menu', 'sys'); f.e('sys', 'what', 'no'); f.e('sys', 'block', 'yes', via='down', kind='stop')
+f.e('what', 'edit', 'edit'); f.e('what', 'del', 'delete', kind='alt', side='left'); f.e('edit', 'now')
+figures.append(dict(id='fr7', svg=f.render('A custom role can be edited or deleted from its row menu; the system role offers neither and its holders follow any change at once.')))
+
+# ---------------------------------------------------------------- FR definitions
+FRS = {
+ 'fr1': dict(fid='FR-01', name='View the admin list',
+    claim='This list answers who operates the portal, not who opens doors. An admin who also badges in appears here and on the Users page, and the two lists report different things about them.',
+    actor='Full Access Admin',
+    surface='Web',
+    trigger='The admin opens Settings &rarr; Admins &amp; Roles.',
+    pre=['The admin is signed in and their role allows Settings &rarr; Admins.'],
+    steps=['Admin opens Settings &rarr; Admins &amp; Roles. The <b>Admins</b> tab opens first.',
+           'The list shows everyone who holds portal access, with their name, email, admin role and account state.',
+           'Admin narrows the list with the search box or a column filter.',
+           'Admin clicks a name to open that person&rsquo;s page, where their credentials and door access are managed.'],
+    post='The admin can see who operates the portal and which role each of them holds.',
+    alt=[f'The person has never signed in {B} their state reads <b>Pending</b>, whether or not the invitation went out.',
+         f'The person was switched off in Users {B} their state reads <b>Inactive</b> here too; the account is off everywhere.',
+         f'An admin holds no named role {B} the row reads <b>Full Access Admin</b>, which is what the account actually gets.',
+         f'A name is clicked {B} the back button on the person&rsquo;s page returns here, not to the Users list.']),
+
+ 'fr2': dict(fid='FR-02', name='Add an admin',
+    claim='Portal access is granted to someone who already exists. Nobody is created here, and nothing about their doors, credentials or app changes when they become an admin.',
+    actor='Full Access Admin',
+    surface='Web',
+    trigger='The admin clicks <b>Add Admin</b> on the Admins tab.',
+    pre=['The person already exists in Users.',
+         'The person is not already an admin.'],
+    steps=['Admin clicks <b>Add Admin</b>.',
+           'Admin types at least three letters of a name. The list of people who are not yet admins opens, and picking one fills in their email for confirmation.',
+           'Admin chooses the role the invitation carries. Full Access Admin is offered first.',
+           'Admin clicks <b>Invite</b>. The person appears on the Admins list holding that role.'],
+    post='The person holds portal access under the chosen role, and stays Pending until they sign in for the first time.',
+    alt=[f'No person is picked {B} the field is outlined in red and nothing is created.',
+         f'Fewer than three letters are typed {B} the list stays closed, so the field reads as a search and not as a directory.',
+         f'The person is already an admin {B} they are not offered in the list.',
+         f'The invitation has not been sent yet {B} the row carries a highlighted send icon until it goes.']),
+
+ 'fr3': dict(fid='FR-03', name='Invite or remove an admin',
+    claim='Removing an admin removes the person. Their portal access, their group memberships and their credentials go together, so this is never a way to demote somebody.',
+    actor='Full Access Admin',
+    surface='Web',
+    trigger='The admin clicks the send or the delete icon on an admin row.',
+    pre=['The row exists on the Admins list.'],
+    steps=['Admin clicks the send icon to issue or reissue the portal invitation. The send is stamped on the record.',
+           'To take portal access away, admin clicks the delete icon instead.',
+           'A confirmation names the person and warns that their group memberships and credential records go with them, and that this cannot be undone.',
+           'Admin confirms. The row leaves the list and the page reports what happened.'],
+    post='The person has been invited, or has been removed from both the Admins list and the Users list.',
+    alt=[f'The person was invited before {B} the icon reads Resend and sending again replaces the recorded send time.',
+         f'The admin cancels the confirmation {B} nothing is written and the row stays.',
+         f'The person is deleted from their own page instead {B} the page returns here and reports the deletion.',
+         f'Only the portal rights should go, not the person {B} not supported today. See BR-08.']),
+
+ 'fr4': dict(fid='FR-04', name='View the roles list',
+    claim='The list summarises reach, it does not define it. Full means every module is switched on; Partial means at least one is off, and says nothing about how much of the rest the role can actually do.',
+    actor='Full Access Admin',
+    surface='Web',
+    trigger='The admin opens the <b>Roles &amp; Permissions</b> tab.',
+    pre=['The admin is signed in and their role allows Settings &rarr; Roles &amp; Permissions.'],
+    steps=['Admin opens the <b>Roles &amp; Permissions</b> tab beside Admins.',
+           'The list shows every role with its reach as Full or Partial, how many of the nine modules it switches on, how many admins hold it, and who changed it last.',
+           'Hovering the reach chip names the modules the role reaches.',
+           'Admin opens a role to read it in full, or clicks the row to edit it.'],
+    post='The admin can compare the roles in the organisation and open any of them.',
+    alt=[f'The role is Full Access Admin {B} a crown marks it, the row opens read-only, and no row menu is offered.',
+         f'A role is opened from the eye icon {B} it opens read-only whichever role it is, with a Close button and no Save.',
+         f'A role holds no admins {B} the count reads 0; the role still exists and can be assigned later.']),
+
+ 'fr5': dict(fid='FR-05', name='Create a role',
+    claim='A new role starts with everything switched on and is trimmed down. That is deliberate: the author decides what to take away, which reads more honestly than building up from nothing and forgetting something.',
+    actor='Full Access Admin',
+    surface='Web',
+    trigger='The admin clicks <b>New Role</b> on the Roles &amp; Permissions tab.',
+    pre=['The admin is on the Roles &amp; Permissions tab.'],
+    steps=['Admin clicks <b>New Role</b>. The editor opens with every module and every permission switched on.',
+           'Admin names the role.',
+           'On <b>Modules</b>, admin switches whole modules off, or opens one and trims it: each sub-module carries a View and an Edit, and each action carries a single Allow.',
+           'On <b>Privacy &amp; Personal Info</b>, admin sets what the role may see and change about a person.',
+           'Admin clicks <b>Create</b>. The role appears on the list, summarised as Full or Partial and stamped with who created it and when.'],
+    post='The role exists and can be given to an admin.',
+    alt=[f'No name {B} the field is outlined in red and nothing is created.',
+         f'A permission is hard to find {B} the search box narrows the list to matching modules and sub-modules and opens them as it goes.',
+         f'The whole role should start empty {B} <b>Disable All</b> clears every module, and <b>Enable All</b> puts them all back.',
+         f'A module is switched off {B} its permissions stop counting and the card greys out; switching it back on restores what was ticked.',
+         f'A permission carries an amber warning {B} it has a real-world consequence, such as opening a door, running a lockdown or changing who else is an admin.']),
+
+ 'fr6': dict(fid='FR-06', name='Assign admins to a role',
+    claim='The assignment pane is also how somebody becomes an admin. Ticking a person who is not one yet grants them portal access when the role is saved.',
+    actor='Full Access Admin',
+    surface='Web',
+    trigger='The admin opens a role and picks <b>Assigned Admin</b>.',
+    pre=['The role already exists. The pane is not offered while a role is being created.'],
+    steps=['Admin opens the role and picks <b>Assigned Admin</b>. The admins holding it are listed by name and email.',
+           'Admin clicks the edit icon. A search field and a tick box against every row appear.',
+           'Admin searches any person and picks them to add, or unticks a listed admin to take the role away.',
+           'Admin clicks <b>Save</b>. The role, its permissions and its assignment are written together.'],
+    post='Everyone ticked holds this role, and everyone unticked no longer does.',
+    alt=[f'The role is opened read-only {B} the pane lists who holds it and offers no edit.',
+         f'Nobody holds the role yet {B} the pane says so and points at the edit icon.',
+         f'The admin closes the editor without saving {B} nothing is written; the assignment is not applied on the tick.',
+         f'A person who is not yet an admin is ticked {B} they become one when the role is saved.']),
+
+ 'fr7': dict(fid='FR-07', name='Edit or delete a role',
+    claim='A role is live. Rewriting it changes what every admin holding it can reach, and deleting it takes their reach with it.',
+    actor='Full Access Admin',
+    surface='Web',
+    trigger='The admin opens the row menu on a role, or clicks the row itself.',
+    pre=['The role is not the system role.'],
+    steps=['Admin opens the row menu on the role and picks <b>Edit role</b>, or clicks the row to open the editor directly.',
+           'Admin renames the role, changes which modules and permissions it carries, or changes who holds it.',
+           'Admin clicks <b>Save</b>. The list reports the role was updated and stamps who changed it and when.',
+           'To remove the role entirely, admin picks <b>Delete role</b> from the same menu.'],
+    post='The role carries the new permissions, or no longer exists.',
+    alt=[f'The role is Full Access Admin {B} no row menu is offered. The row opens read-only and nothing on it can be changed.',
+         f'The role is deleted while admins still hold it {B} it leaves the list at once. What those admins fall back to is not decided. See BR-19.',
+         f'The role was written before a new permission was added to the portal {B} the new permission opens switched on, so a saved role is never left with a gap in it.']),
+}
+
+# ---------------------------------------------------------------- screenshots per FR
+UI_DIR = 'ui'
+UI = {
+ 'fr1': [('a1.webp', 'Settings → Admins & Roles, Admins tab. Five admins, one still Pending.', 'wide')],
+ 'fr2': [('a2.webp', 'Add Admin. The name field searches people who are not yet admins; the email fills in read-only.', '')],
+ 'fr3': [],
+ 'fr4': [('a3.webp', 'The Roles & Permissions tab. The crown marks the system role, which carries no row menu.', 'wide')],
+ 'fr5': [('a4.webp', 'New Role — every module switched on, with its permission tally on the right.', 'wide'),
+         ('a4b.webp', 'The Users module opened: two sub-modules, each with its own actions beneath it.', 'wide'),
+         ('a8.webp', 'Searching the catalogue. Amber marks a permission with a real-world consequence; an action carries one Allow, not a View and an Edit.', 'wide'),
+         ('a5.webp', 'Privacy & Personal Info — what the role may see and change about a person.', 'wide')],
+ 'fr6': [('a6.webp', 'The Assigned Admin pane of a custom role.', 'wide')],
+ 'fr7': [('a7.webp', 'The system role opened read-only: no Save, no assignment changes, Close only.', 'wide')],
+}
+
+# ---------------------------------------------------------------- data model per FR
+DATA_MODEL = {
+ 'fr1': [
+    ('Admin', 'One person who may operate the portal. Not a record of its own: it is a person in Users carrying a role.', [
+        ('Person', 'Link to Person', 'Yes', '&mdash;', 'The same record the Users page manages. Name and email come from there.'),
+        ('Admin role', 'Link to Admin role', 'Yes', 'Full Access Admin', 'Exactly one. An admin with none set is treated as Full Access Admin.'),
+        ('Invitation sent', 'Date and time', 'No', '&mdash;', 'Stamped on each send; only the most recent send is kept.'),
+        ('First signed in', 'Date and time', 'No', '&mdash;', 'Set on the first sign-in. Until it is set, the account state reads Pending.'),
+        ('Account state', 'Choice', 'Yes', 'Derived', 'Derived, never stored: Active &middot; Pending &middot; Inactive. See BR-01.'),
+    ]),
+ ],
+ 'fr2': [],
+ 'fr3': [],
+ 'fr4': [
+    ('Admin role', 'A named set of permissions. One role reaches as much of the portal as its permissions allow.', [
+        ('Name', 'Text', 'Yes', '&mdash;', 'Shown on the roles list and as a chip on every admin row.'),
+        ('System role', 'Yes / No', 'Yes', 'No', 'Yes only for Full Access Admin. A system role cannot be edited or deleted.'),
+        ('Modules on', 'Number', 'Yes', 'Derived', 'How many of the nine modules the role switches on. Reported as n/9.'),
+        ('Reach', 'Choice', 'Yes', 'Derived', 'Derived: Full when every module is on, otherwise Partial.'),
+        ('Permissions', 'List', 'Yes', 'All on', 'Link to Permission. One entry per module, carrying its sub-modules and actions.'),
+        ('Admins holding it', 'Number', 'Yes', 'Derived', 'Counted from the admins who carry this role.'),
+        ('Last updated by', 'Text', 'Yes', 'On create', 'The admin who last saved the role. Reads System for the system role.'),
+        ('Last updated on', 'Date', 'Yes', 'On create', 'Moves on every save.'),
+    ]),
+ ],
+ 'fr5': [
+    ('Permission', 'One entry of the catalogue. A module carries sub-modules; a sub-module carries either a View and an Edit, or a single Allow.', [
+        ('Module', 'Choice', 'Yes', '&mdash;', 'Organization &middot; Devices &middot; Users &middot; Doors / Access Levels &middot; Schedules &middot; Temporary Keys &middot; Reports &middot; Settings &middot; Privacy &amp; Personal Info.'),
+        ('Module switched on', 'Yes / No', 'Yes', 'Yes', 'Off hides the module and stops every permission under it counting.'),
+        ('Sub-module', 'Text', 'Yes', '&mdash;', 'A page or tab under the module, e.g. Doors, Access Levels, Lockdowns.'),
+        ('View', 'Yes / No', 'No', 'Yes', 'The role may open the sub-module and read it. Not offered on an action.'),
+        ('Edit', 'Yes / No', 'No', 'Yes', 'The role may add, change and remove there. On an action this is the single Allow.'),
+        ('Kind', 'Choice', 'Yes', 'Data', 'Data, carrying View and Edit &middot; Action, carrying Allow only &middot; Read-only, carrying View only.'),
+        ('Danger', 'Yes / No', 'Yes', 'No', 'Marked amber in the editor. Remote unlock, lockdown, binding access levels, data retention, admins, roles and single sign-on.'),
+    ]),
+ ],
+ 'fr6': [],
+ 'fr7': [],
+}
+
+# ---------------------------------------------------------------- business rules per FR
+RULES = {
+ 'fr1': [
+    ('Account state is worked out, not typed',
+     'A person switched off in Users reads Inactive. Otherwise an admin who has signed in reads Active, and one who never has reads Pending.'),
+    ('This list and the Users list answer different questions',
+     'Admins reports the portal account; Users reports door access. An admin with a group or a credential appears on both, with a different state on each.'),
+    ('No role means Full Access',
+     'An admin record with no role set is treated as Full Access Admin everywhere, so an account can never end up reaching nothing by accident.'),
+ ],
+ 'fr2': [
+    ('Only an existing person can be made an admin',
+     'Promoting somebody never creates a person. They are added in Users first, and their doors, credentials and app access are untouched by the promotion.'),
+    ('The picker opens on the third letter',
+     'Typing fewer than three letters leaves it closed, so the field reads as a search and never as a list of everybody in the organisation.'),
+ ],
+ 'fr3': [
+    ('Removing an admin removes the person',
+     'There is no demote. The confirmation says so, and the row leaves both this list and the Users list.'),
+    ('Taking portal rights away without deleting the person',
+     KIV('Changing an admin back to an ordinary person, keeping their doors and credentials, is not supported today and is still to be confirmed.')),
+ ],
+ 'fr4': [
+    ('Full and Partial describe modules only',
+     'Full means all nine modules are switched on. A Partial role may still hold nearly every permission, and a Full role may still have permissions trimmed inside its modules.'),
+    ('The system role is read-only everywhere it appears',
+     'It opens with a Close button and no Save, and it carries no row menu, so it can be inspected but never changed.'),
+    ('The Dashboard is not a permission',
+     'It shows only what the role can already reach on other pages, so a tick for it would be meaningless.'),
+ ],
+ 'fr5': [
+    ('A new role starts fully on',
+     'The author trims it down. Disable All is there for a role that is easier to build up.'),
+    ('Ticks are independent',
+     'View does not gate Edit and Edit does not imply View. Each tick is granted on its own.'),
+    ('An action carries one tick, not two',
+     'Sending an invitation, rebooting a device or running a lockdown is a verb, so it carries a single Allow. A read-only page such as the Audit Trail carries a View only.'),
+    ('A danger permission is marked, not blocked',
+     'The amber warning makes the author grant it deliberately. It does not stop them.'),
+    ('A switched-off module keeps its ticks',
+     'Its permissions stop counting while it is off, and come back as they were when it is switched on again.'),
+ ],
+ 'fr6': [
+    ('Assignment is written with the role',
+     'Ticking somebody changes nothing until Save. Closing the editor discards it.'),
+    ('Assigning is also promoting',
+     'Anyone in the organisation can be ticked here. A person who is not yet an admin becomes one when the role is saved.'),
+ ],
+ 'fr7': [
+    ('A change to a role reaches its holders at once',
+     'There is no publish step and no sign-out. The next page an affected admin opens follows the new permissions.'),
+    ('A new permission arrives switched on',
+     'When the portal gains a permission, roles saved before it treat it as on, so a saved role is never left with a hole in it.'),
+    ('Deleting a role that is in use',
+     KIV('The role leaves the list at once. What its holders fall back to — Full Access, no access, or a blocked delete — is still to be confirmed.')),
+ ],
+}
+
+LEGEND = [('step', 'Actor action'), ('decision', 'Check'), ('system', 'System response'),
+          ('ok', 'End point'), ('alt', 'Other outcome'), ('stop', 'Refused')]
+
+FOOTER = ''
+# Page shell taken verbatim from the reviewed SRS (styles, glossary widget, page badge).
+# Edit the document content above, not this.
+SHELL_HEAD = r'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{DOC_TITLE_PLAIN}</title></head><body>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--ground:#FFFFFF;--surface:#FFFFFF;--sunk:#F1EFEB;--ink:#191919;--ink-soft:#3E3E3C;--muted:#6E6B66;--rule:#E3E0D9;--rule-strong:#CFCBC2;--surface-sunk:#F1EFEB;--chrome:#454B6B;--chrome-soft:#8389B5;--blocker:#ED5145;--blocker-ink:#A32A20;--conflict:#F28F3B;--conflict-ink:#96540F;--ok:#059669;--ok-ink:#046B4C;--shadow:0 1px 2px rgba(25,25,25,.05),0 8px 24px -16px rgba(25,25,25,.28)}
+*{box-sizing:border-box}
+*{scrollbar-width:thin;scrollbar-color:rgba(0,0,0,.25) transparent}
+*::-webkit-scrollbar{width:6px;height:6px}
+*::-webkit-scrollbar-track{background:transparent}
+*::-webkit-scrollbar-thumb{background:rgba(0,0,0,.18);border-radius:3px}
+*::-webkit-scrollbar-thumb:hover{background:rgba(0,0,0,.35)}
+body{margin:0;background:#F9F9F9;color:var(--ink);font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:794px;margin:28px auto 56px;padding:0;display:flex;flex-direction:column;gap:24px}
+h1,h2,h3{font-family:Archivo,"IBM Plex Sans",sans-serif;text-wrap:balance;margin:0}
+h1{font-size:clamp(22px,2.6vw,28px);font-weight:700;letter-spacing:-.022em;line-height:1.05}
+h2{font-size:21px;font-weight:650;letter-spacing:-.012em}
+p{margin:0}
+code,.ref{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px}
+code{background:#EDEEF4;color:var(--chrome);padding:0 4px;border-radius:3px}
+.ref{color:var(--chrome);background:#EDEEF4;padding:1px 5px;border-radius:3px;white-space:nowrap;font-size:11.5px}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.masthead{padding:76px 56px 56px}
+.masthead,section.sec{background:var(--surface);border:1px solid var(--rule);border-radius:6px;box-shadow:var(--shadow);min-height:1123px}
+.wrap{counter-reset:sheet}
+.masthead,section.sec{position:relative;counter-increment:sheet}
+.masthead::after,section.sec::after{content:"Page " counter(sheet);position:absolute;top:26px;right:32px;font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted)}
+.masthead::before,section.sec::before{content:"Confidential";position:absolute;top:26px;left:32px;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;color:var(--muted)}
+.masthead .eyebrow{display:flex;flex-wrap:wrap;gap:10px 18px;margin-bottom:22px}
+.dot{width:5px;height:5px;border-radius:50%;background:var(--blocker);display:inline-block;margin-right:7px;vertical-align:middle}
+.lede{margin-top:20px;max-width:66ch;font-size:18px;line-height:1.58;color:var(--ink-soft)}
+.lede b{font-weight:600;color:var(--ink);box-shadow:inset 0 -.42em 0 rgba(242,143,59,.26)}
+.gloss-fab{position:fixed;top:18px;right:18px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.gloss-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 14px 9px 11px;border:1px solid var(--rule-strong);border-radius:999px;background:var(--surface);color:var(--ink);font:inherit;font-size:13px;font-weight:600;font-family:Archivo,"IBM Plex Sans",sans-serif;cursor:pointer;box-shadow:var(--shadow);transition:border-color .15s,transform .15s,background .15s,color .15s}
+.gloss-btn:hover{border-color:var(--chrome-soft);transform:translateY(-1px)}
+.gloss-btn:focus-visible{outline:2px solid var(--chrome);outline-offset:2px}
+.gloss-btn svg{width:17px;height:17px;flex:none;color:var(--chrome);transition:color .15s}
+.gloss-btn[aria-expanded=true]{background:var(--chrome);color:#fff;border-color:var(--chrome)}
+.gloss-btn[aria-expanded=true] svg{color:#fff}
+.gloss-panel{width:min(380px,calc(100vw - 36px));max-height:min(70vh,560px);overflow:auto;padding:16px 18px;background:var(--surface);border:1px solid var(--rule-strong);border-radius:12px;box-shadow:0 2px 6px rgba(25,25,25,.06),0 18px 44px -18px rgba(25,25,25,.4);animation:glossIn .18s cubic-bezier(.2,.7,.3,1) both}
+@keyframes glossIn{from{opacity:0;transform:translateY(-6px) scale(.985)}to{opacity:1;transform:none}}
+.gloss-panel>b{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.gloss-search{position:sticky;top:-16px;margin:12px -2px 0;padding:4px 2px 6px;background:var(--surface);display:flex;align-items:center}
+.gloss-search svg{position:absolute;left:12px;width:15px;height:15px;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round}
+.gloss-search input{width:100%;padding:8px 10px 8px 32px;border:1px solid var(--rule-strong);border-radius:8px;font:inherit;font-size:13.5px;color:var(--ink);background:var(--ground);transition:border-color .15s,box-shadow .15s}
+.gloss-search input:focus{outline:none;border-color:var(--chrome-soft);box-shadow:0 0 0 3px #EDEEF4;background:var(--surface)}
+.gloss-panel dt[hidden],.gloss-panel dd[hidden]{display:none}
+.gloss-empty{margin:12px 0 2px;font-size:13px;color:var(--muted)}
+.gloss-panel dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:7px 14px;font-size:13.2px;line-height:1.5}
+.gloss-panel dt{font-weight:600;color:var(--ink);white-space:nowrap}
+.gloss-panel dd{margin:0;color:var(--muted)}
+@media (max-width:620px){.gloss-fab{top:12px;right:12px}.gloss-btn span{display:none}.gloss-btn{padding:10px;gap:0}.gloss-panel dl{grid-template-columns:1fr;gap:2px}.gloss-panel dd{margin-bottom:9px}}
+@media print{.gloss-fab{display:none}}
+.legend{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;font-size:12.5px;color:var(--ink-soft)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.sw{width:26px;height:16px;border-radius:4px;border:1.3px solid;display:inline-block}
+.sw.step{background:#fff;border-color:#191919}.sw.system{background:#F1EFEB;border-color:#8389B5}
+.sw.decision{background:#fff;border-color:#454B6B;border-radius:8px}.sw.ok{background:#E8F5F0;border-color:#059669}
+.sw.mock{background:#FDF2E6;border-color:#F28F3B;border-style:dashed}.sw.dead{background:#FDEDEB;border-color:#ED5145;border-style:dashed}
+.sw.ghost{background:#fff;border-color:#CFCBC2;border-style:dotted}.sw.alt{background:#FDF2E6;border-color:#F28F3B;border-style:dashed}.sw.stop{background:#FDEDEB;border-color:#ED5145}.sw.email{background:#EEF1F8;border-color:#616794}
+.assume{margin-top:56px;padding:22px 24px;background:var(--surface);border:1px solid var(--rule);border-radius:12px}.assume h2{font-size:17px;margin-bottom:10px}.assume ul{margin:0;padding-left:18px;color:var(--ink-soft);font-size:13.8px;line-height:1.6}.assume li+li{margin-top:4px}
+.toc{margin-top:34px}
+.toc .toc-title{font-family:Archivo,"IBM Plex Sans",sans-serif;font-size:17px;font-weight:700;margin-bottom:12px}
+.toc a{display:flex;align-items:baseline;gap:10px;padding:5px 0;text-decoration:none;color:var(--ink);font-size:14.5px;line-height:1.5;transition:color .15s}
+.toc a::after{content:"";flex:1;margin-left:10px;border-bottom:1.5px dotted var(--rule-strong);transform:translateY(-3px)}
+.toc a:hover{color:var(--chrome);text-shadow:0 0 .6px currentColor,0 0 .6px currentColor}
+.toc a:hover::after{border-bottom-color:var(--chrome-soft)}
+.toc a:focus-visible{outline:2px solid var(--chrome);outline-offset:2px}
+.toc a.sub{padding-left:26px}
+.toc a.sub2{padding-left:52px}
+.toc a.sub2 .k{min-width:52px}
+.toc .k{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--chrome);min-width:32px}
+figure{margin:0;padding-top:56px;animation:rise .5s cubic-bezier(.2,.7,.3,1) both}
+.fig-head{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.fig-num{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--chrome-soft);border:1px solid var(--rule-strong);border-radius:4px;padding:2px 7px}
+.who{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--chrome);background:#EDEEF4;border-radius:3px;padding:2px 7px;font-weight:500}
+.claim{margin-top:10px;max-width:70ch;color:var(--muted);font-size:14.5px}
+.canvas{margin-top:18px;background:var(--surface);border:1px solid var(--rule);border-radius:12px;box-shadow:var(--shadow);overflow-x:auto;padding:6px}
+/* Legend + flow diagram share one card. */
+.flow-card{margin-top:14px;background:var(--surface);border:1px solid var(--rule);border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
+.flow-card .legend{margin:0;padding:8px 14px;border-top:1px solid var(--rule);font-size:11px;gap:6px 14px}
+.flow-card .legend .sw{width:19px;height:12px;border-radius:3px}
+.flow-card .legend .sw.decision{border-radius:999px}
+.flow-card .canvas{margin:0;border:0;border-radius:0;box-shadow:none}
+/* Canvas scrollbar appears only while hovering the diagram. */
+.canvas{scrollbar-color:transparent transparent}
+.canvas:hover{scrollbar-color:rgba(0,0,0,.25) transparent}
+.canvas::-webkit-scrollbar-thumb{background:transparent}
+.canvas:hover::-webkit-scrollbar-thumb{background:rgba(0,0,0,.18)}
+.canvas:hover::-webkit-scrollbar-thumb:hover{background:rgba(0,0,0,.35)}
+.canvas svg{display:block;min-width:900px;width:100%;height:auto}
+figcaption{margin-top:18px;overflow-x:auto}
+table.spec{width:100%;border-collapse:collapse;font-size:13.3px;line-height:1.5;background:var(--surface);border:1px solid var(--rule-strong)}
+table.spec>thead th{background:var(--chrome);color:#fff;text-align:left;padding:9px 12px;font-family:Archivo,sans-serif;font-weight:600;font-size:13px;letter-spacing:.01em;border:1px solid var(--chrome)}
+table.spec>tbody>tr>th{width:190px;text-align:left;vertical-align:top;padding:11px 12px;background:var(--surface-sunk,#F1EFEB);border:1px solid var(--rule-strong);font-family:Archivo,sans-serif;font-weight:600;font-size:13.5px;color:var(--ink)}
+table.spec>tbody>tr>td{vertical-align:top;padding:10px 12px;border:1px solid var(--rule-strong);color:var(--ink-soft)}
+table.spec ul,table.spec ol{margin:0;padding-left:18px}
+table.spec li+li{margin-top:4px}
+table.sub{width:100%;border-collapse:collapse;font-size:13px}
+table.sub th{text-align:left;font-weight:600;color:var(--ink);background:#F7F6F3;padding:6px 10px;border:1px solid var(--rule)}
+table.sub td{vertical-align:top;padding:6px 10px;border:1px solid var(--rule);color:var(--ink-soft)}
+table.sub td:first-child{width:30%;font-weight:600;color:var(--ink)}
+table.sub td p{margin:0 0 6px}
+.cell-note{display:block;margin-top:7px;padding:6px 10px;background:#F7F6F3;border-left:2px solid var(--chrome-soft);border-radius:0 4px 4px 0;color:var(--muted);font-size:12.4px;line-height:1.5}
+.cell-note b{font-weight:600;color:var(--ink-soft)}
+.col-list{margin:7px 0 2px;padding-left:20px}
+.col-list li{margin-bottom:5px}
+.col-list li::marker{color:var(--chrome-soft);font-weight:600}
+.state-list{margin:5px 0 2px;padding-left:18px;list-style:disc}
+.state-list li{margin-bottom:2px}
+table.sub td p.note{margin:6px 0 0;font-size:12.3px;color:var(--muted)}
+table.sub td ul{margin:0;padding-left:16px}
+table.sub td li+li{margin-top:3px}
+table.mini{width:100%;border-collapse:collapse;font-size:12.6px;margin:2px 0}
+table.mini th{text-align:left;font-weight:600;color:var(--muted);background:#FAF9F7;padding:4px 8px;border:1px solid var(--rule)}
+table.mini td{padding:4px 8px;border:1px solid var(--rule);vertical-align:top;color:var(--ink-soft)}
+table.mini td:first-child{width:44%;font-weight:500;color:var(--ink)}
+table.sub tr.kiv td,table.mini tr.kiv td{background:#FFF3B0}
+.lu{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:#67718a;background:#fff;border:1px solid var(--rule);border-radius:999px;padding:3px 11px;white-space:nowrap}
+.lu.amber{color:#96540F;background:#FDF2E6;border-color:#F5C58F}
+.lu.red{color:#A32A20;background:#FDEDEB;border-color:#F3A79F}
+.lu-spin{width:11px;height:11px;border:2px solid #CFCBC2;border-top-color:#454B6B;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+table.states td:first-child{width:16%}table.states td:nth-child(2){width:34%}
+.ui-label{margin-top:18px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.14em;color:var(--muted)}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:8px}
+figure.shot{margin:0;animation:none;padding:0}
+figure.shot.wide{grid-column:1/-1}
+.sec>figure.shot{margin-top:16px}
+figure.shot img{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:10px;box-shadow:var(--shadow);background:#fff;transition:transform .2s}
+figure.shot a:hover img{transform:translateY(-2px)}
+figure.shot figcaption{margin-top:7px;font-size:12.8px;color:var(--muted)}
+figure.shot figcaption b{color:var(--ink-soft)}
+@media (max-width:760px){.shots{grid-template-columns:1fr}}
+li.kiv-li{background:#FFF3B0;padding:2px 6px;margin-left:-6px;border-radius:3px}
+.kiv-inline{background:#FFF3B0;padding:1px 5px;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+table.spec li ol{margin:6px 0 2px;padding-left:20px}
+table.spec li ol li{margin-top:4px}
+.kiv-tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.08em;font-weight:500;color:#7A5A00;background:#FFE27A;border-radius:3px;padding:1px 5px;margin-left:6px;vertical-align:middle}
+@media (max-width:820px){table.spec>tbody>tr>th{width:120px}}
+footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--muted);max-width:74ch}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (max-width:760px){.wrap{margin:0;gap:0}.masthead,section.sec{border:0;border-radius:0;box-shadow:none;min-height:0;padding:24px 16px 48px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.sw.stop{border-style:solid}
+.doc-code{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--chrome);margin-bottom:10px}
+.doc-kind{margin-top:10px;font-size:17px;color:var(--muted);font-weight:500}
+.meta{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border:1px solid var(--rule);border-radius:10px;background:var(--surface);overflow:hidden}
+.masthead h1{text-align:center;white-space:nowrap;font-size:22.5px}
+/* figures, screenshots and their captions sit centred on the sheet */
+.fig figcaption,figure.shot figcaption{text-align:center}
+.shots{justify-items:center}
+.shots>.shot:not(.wide):only-child,.shots>.shot:not(.wide):last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:100%;max-width:min(100%,560px)}
+.meta-line{margin:14px 0 0;font-size:13px;color:var(--muted);text-align:center;font-style:italic}
+.meta div{padding:10px 14px;border-right:1px solid var(--rule)}
+.meta div:last-child{border-right:0}
+.meta dt{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.meta dd{margin:2px 0 0;font-weight:600;font-size:14px}
+.status{display:inline-block;background:#FDF2E6;color:var(--conflict-ink);border-radius:999px;padding:0 9px;font-size:12.5px}
+section.sec{padding:76px 56px 64px;animation:rise .5s cubic-bezier(.2,.7,.3,1) both}
+/* A flow-block opening its own sheet drops the in-flow divider. */
+section.flow-sheet>.flow-block{margin-top:0;padding-top:0;border-top:0}
+section.sec>h2{font-size:26px;padding-bottom:10px;border-bottom:2px solid var(--chrome)}
+.sec h3{font-size:18px;font-weight:650;margin:30px 0 10px}
+.sec h4{font-size:15.5px;font-weight:650;margin:26px 0 8px;font-family:Archivo,sans-serif}
+.num{font-family:"IBM Plex Mono",monospace;color:var(--chrome-soft);font-weight:500;margin-right:8px}
+.sec p.body{max-width:76ch;color:var(--ink-soft)}
+.sec p.hint{max-width:76ch;color:var(--muted);font-size:13.5px;margin-bottom:10px}
+.sec ul.body{margin:0;padding-left:20px;max-width:80ch;color:var(--ink-soft)}
+.sec ul.body li+li{margin-top:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:14px 16px}
+.box b.t{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.box.in b.t{color:var(--ok-ink)}.box.out b.t{color:var(--blocker-ink)}
+.box ul{margin:0;padding-left:18px;font-size:14px;color:var(--ink-soft)}
+.box li+li{margin-top:4px}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+.module{margin-top:26px;padding:20px 22px;background:#EDEEF4;border-radius:12px}
+.module h3{margin:0 0 4px}
+.flow-block{margin-top:34px;padding-top:6px;border-top:1px dashed var(--rule-strong)}
+.flow-block h4 .fid{font-family:"IBM Plex Mono",monospace;font-size:12px;color:#fff;background:var(--chrome);border-radius:4px;padding:2px 7px;margin-right:9px;vertical-align:2px}
+table.flow{table-layout:fixed}table.flow thead th:first-child{width:170px}
+table.br td:first-child{width:76px;white-space:nowrap;font-family:"IBM Plex Mono",monospace;font-size:12px}table.br td:nth-child(2){width:24%;font-weight:600;color:var(--ink)}
+figure.fig{padding-top:14px}
+figure.fig figcaption{margin-top:8px;font-size:12.8px;color:var(--muted);overflow:visible}
+figure.fig figcaption b{color:var(--ink-soft)}
+.entity{margin-top:20px}
+.entity h4{margin:0 0 2px}
+.entity p{font-size:12.8px;color:var(--muted);margin-bottom:6px}
+table.dm td:first-child{font-weight:600;color:var(--ink)}
+table.dm td:nth-child(2),table.dm td:nth-child(3),table.dm td:nth-child(4){white-space:nowrap}
+tr.kiv td{background:#FFF3B0}
+.ui-label{margin-top:18px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.14em;color:var(--muted)}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:8px}
+figure.shot{margin:0;animation:none;padding:0}
+figure.shot.wide{grid-column:1/-1}
+.sec>figure.shot{margin-top:16px}
+figure.shot img{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:10px;box-shadow:var(--shadow);background:#fff;transition:transform .2s}
+figure.shot a:hover img{transform:translateY(-2px)}
+figure.shot figcaption{margin-top:7px;font-size:12.8px;color:var(--muted)}
+figure.shot figcaption b{color:var(--ink-soft)}
+@media (max-width:760px){.shots{grid-template-columns:1fr}}
+.toc a .k{letter-spacing:.04em}
+</style>
+<div class="gloss-fab">
+  <button type="button" class="gloss-btn" id="glossBtn" aria-expanded="false" aria-controls="glossPanel">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H19v3H6.5A2.5 2.5 0 0 1 4 20.5z"/><path d="M8 7.5h7M8 11h5"/></svg>
+    <span>Glossary</span>
+  </button>
+  <div class="gloss-panel" id="glossPanel" hidden>
+    <b>Definitions &amp; Acronyms</b>
+    <div class="gloss-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="glossQ" placeholder="Search terms" aria-label="Search definitions and acronyms" autocomplete="off"></div>
+    <dl id="glossList">{GLOSS_DL}</dl>
+    <p class="gloss-empty" id="glossEmpty" hidden>No matching term.</p>
+  </div>
+</div>
+<script>
+(function(){
+  var b=document.getElementById('glossBtn'),p=document.getElementById('glossPanel');
+  if(!b||!p)return;
+  function set(open){b.setAttribute('aria-expanded',open?'true':'false');p.hidden=!open;}
+  var q=document.getElementById('glossQ'),empty=document.getElementById('glossEmpty');
+  var dts=[].slice.call(p.querySelectorAll('dt'));
+  q.addEventListener('input',function(){
+    var t=q.value.trim().toLowerCase(),n=0;
+    dts.forEach(function(dt){var dd=dt.nextElementSibling;
+      var hit=!t||(dt.textContent+' '+dd.textContent).toLowerCase().indexOf(t)>-1;
+      dt.hidden=dd.hidden=!hit;if(hit)n++;});
+    empty.hidden=n>0;
+  });
+  b.addEventListener('click',function(e){e.stopPropagation();set(p.hidden);if(!p.hidden)q.focus();});
+  document.addEventListener('click',function(e){if(!p.hidden&&!p.contains(e.target)&&!b.contains(e.target))set(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden){set(false);b.focus();}});
+})();
+</script>
+<div class="wrap">
+'''
+
+SHELL_TAIL = r'''
+</div>
+
+<style>
+.toc-bar{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);border:1px solid var(--rule);border-top:0;border-radius:0 0 12px 12px;box-shadow:0 6px 20px rgba(25,25,25,.08);transform:translateY(calc(-100% - 4px));visibility:hidden;transition:transform .18s ease,visibility .18s}
+.toc-bar .in{max-width:794px;margin:0 auto;display:flex;gap:20px;align-items:center;height:40px;padding:0 20px;white-space:nowrap}
+.toc-bar .tb-item{position:relative;display:inline-flex;align-items:center;height:38px}
+.toc-bar .tb-menu{position:absolute;top:calc(100% + 5px);left:-10px;display:none;flex-direction:column;min-width:260px;background:#fff;border:1px solid var(--rule);border-radius:10px;box-shadow:0 14px 30px rgba(0,0,0,.14);padding:6px;z-index:51}
+.toc-bar .tb-item::after{content:"";position:absolute;left:0;right:0;top:100%;height:8px}
+.toc-bar .tb-item:hover .tb-menu{display:flex}
+.toc-bar .tb-menu a{padding:7px 10px;border-radius:5px}
+.toc-bar .tb-menu a:hover{background:var(--surface-sunk)}
+.toc-bar .tb-menu .k{min-width:40px}
+.toc-bar a{text-decoration:none;color:var(--ink-soft);font-size:12.5px;display:inline-flex;gap:6px;align-items:baseline;flex:none}
+.toc-bar a:hover{color:var(--chrome);text-shadow:0 0 .6px currentColor,0 0 .6px currentColor}
+.toc-bar .k{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--chrome)}
+.toc-bar .lbl{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);flex:none}
+body.tocbar-on .toc-bar{transform:translateY(0);visibility:visible}
+body.tocbar-on .gloss-fab{top:50px}
+.gloss-fab{transition:top .18s ease}
+@media print{.toc-bar{display:none}
+@page{size:A4;margin:16mm 14mm;@top-right{content:"Page " counter(page);font-family:"IBM Plex Mono",monospace;font-size:10px;color:#6E6B66}@top-left{content:"Confidential";font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.08em;color:#6E6B66}}
+body{background:#fff}
+.wrap{margin:0;max-width:none;gap:0}
+.masthead,section.sec{border:0;border-radius:0;box-shadow:none;min-height:0;padding:0 0 24px}
+.masthead::after,section.sec::after,.masthead::before,section.sec::before{display:none}
+section.sec{break-before:page}}
+</style>
+<script>
+(function(){var t=document.querySelector('nav.toc');if(!t)return;new IntersectionObserver(function(e){var r=e[0];var on=!r.isIntersecting&&r.boundingClientRect.top<0;document.body.classList.toggle('tocbar-on',on);try{parent.postMessage({sentritecTocbar:on},'*')}catch(err){}},{threshold:0}).observe(t)})();
+</script>
+
+<div class="lightbox" id="lightbox" hidden><img alt=""></div>
+<style>
+.lightbox{position:fixed;inset:0;z-index:80;background:rgba(20,19,17,.85);display:flex;align-items:center;justify-content:center;padding:28px;cursor:zoom-out}
+.lightbox[hidden]{display:none}
+.lightbox img{max-width:96%;max-height:96%;border-radius:6px;box-shadow:0 12px 48px rgba(0,0,0,.5);background:#fff}
+figure a{cursor:zoom-in}
+figure.fig .canvas{cursor:zoom-in}
+.lightbox .lb-svg{width:min(96vw,1500px);height:auto;max-height:94vh;background:#fff;border-radius:6px;box-shadow:0 12px 48px rgba(0,0,0,.5);padding:18px;box-sizing:border-box}
+@media print{.lightbox{display:none}}
+</style>
+<script>
+(function(){var lb=document.getElementById('lightbox'),im=lb.querySelector('img');
+function show(){lb.hidden=false;document.body.style.overflow='hidden';try{parent.postMessage({sentritecLightbox:true},'*')}catch(err){}}
+document.addEventListener('click',function(e){
+var a=e.target.closest('figure a');
+if(a){e.preventDefault();var img=a.querySelector('img');if(!img)return;im.src=img.src;im.alt=img.alt||'';im.style.display='';show();return}
+var cv=e.target.closest('figure.fig .canvas');
+if(cv){var svg=cv.querySelector('svg');if(!svg)return;var cl=svg.cloneNode(true);cl.setAttribute('class','lb-svg');im.style.display='none';lb.appendChild(cl);show()}
+});
+function close(){lb.hidden=true;im.removeAttribute('src');im.style.display='';var cl=lb.querySelector('.lb-svg');if(cl)cl.remove();document.body.style.overflow='';try{parent.postMessage({sentritecLightbox:false},'*')}catch(err){}}
+lb.addEventListener('click',close);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!lb.hidden)close()});
+})();
+</script>
+
+<div class="page-badge" id="page-badge" aria-hidden="true">Page 1</div>
+<style>
+.page-badge{position:fixed;right:28px;top:50%;transform:translateY(-50%);background:rgba(25,25,25,.85);color:#fff;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.04em;padding:6px 13px;border-radius:999px;opacity:0;transition:opacity .18s;pointer-events:none;z-index:70}
+.page-badge.on{opacity:1}
+@media print{.page-badge{display:none}}
+</style>
+<script>
+(function(){var sheets=Array.prototype.slice.call(document.querySelectorAll('.masthead,section.sec'));
+if(!sheets.length)return;var badge=document.getElementById('page-badge'),t;
+addEventListener('scroll',function(){var mid=innerHeight/2,idx=-1;
+for(var i=0;i<sheets.length;i++){var r=sheets[i].getBoundingClientRect();if(r.top<=mid&&r.bottom>=mid){idx=i;break}}
+if(idx<0){idx=(sheets[0].getBoundingClientRect().top>mid)?0:sheets.length-1}
+badge.textContent='Page '+(idx+1);badge.classList.add('on');
+clearTimeout(t);t=setTimeout(function(){badge.classList.remove('on')},900)},{passive:true});
+})();
+</script>
+<script>
+/* Masthead title always sits on one line: shrink it until it fits the sheet. */
+(function(){var h=document.querySelector('.masthead h1');if(!h)return;
+function fit(){h.style.fontSize='';var s=parseFloat(getComputedStyle(h).fontSize);
+while(h.scrollWidth>h.clientWidth&&s>13){s-=0.5;h.style.fontSize=s+'px'}}
+fit();if(document.fonts&&document.fonts.ready){document.fonts.ready.then(fit)}
+addEventListener('resize',fit);})();
+</script>
+</body></html>'''
+
+# ================================================================ PAGE (no edits needed below)
+def li(t):
+    if t.startswith('[KIV] '):
+        return f'<li class="kiv-li">{t[6:]} <span class="kiv-tag">KIV</span></li>'
+    return f'<li>{t}</li>'
+
+def table(headers, rows, cls='sub'):
+    def row(r):
+        kiv = any('kiv-tag' in c for c in r)
+        cls_ = ' class="kiv"' if kiv else ''
+        return f'<tr{cls_}><td>' + '</td><td>'.join(r) + '</td></tr>'
+    return (f'<table class="{cls}"><thead><tr>' + ''.join(f'<th>{h}</th>' for h in headers) + '</tr></thead><tbody>' +
+            ''.join(row(r) for r in rows) + '</tbody></table>')
+
+def ol(items): return '<ol>' + ''.join(f'<li>{x}</li>' for x in items) + '</ol>'
+def ul(items): return '<ul>' + ''.join(f'<li>{x}</li>' for x in items) + '</ul>'
+
+FIG = [0]
+def shot(file, caption, cls=''):
+    FIG[0] += 1
+    return (f'<figure class="shot {cls}"><a href="{UI_DIR}/{file}" target="_blank" rel="noopener">'
+            f'<img src="{UI_DIR}/{file}" alt="{esc(caption)}" loading="lazy"></a>'
+            f'<figcaption><b>Figure {FIG[0]}</b> — {esc(caption)}</figcaption></figure>')
+
+NAV = [('s1', '1', 'Introduction', [('n1-1', '1.1', 'Purpose'), ('n1-2', '1.2', 'Scope')]),
+       ('s2', '2', 'System Overview', [('n2-1', '2.1', 'Product Perspective'), ('n2-2', '2.2', 'User Roles'),
+                                       ('n2-3', '2.3', 'Assumptions &amp; Constraints')]),
+       ('s3', '3', 'Module Specification', [('n3-1', '3.1', 'Purpose'), ('n3-2', '3.2', 'Actors'),
+                                            ('frs', '3.3', 'Functional Requirements')]),
+       ('frs', '3.3', 'Functional Requirements',
+        [(f"fr-{i + 1:02d}", FRS[fg['id']]['fid'], esc(FRS[fg['id']]['name'])) for i, fg in enumerate(figures)])]
+
+gloss_dl = ''.join(f'<dt>{esc(k)}</dt><dd>{esc(v)}</dd>' for k, v in GLOSSARY)
+parts = [SHELL_HEAD.replace('{GLOSS_DL}', gloss_dl).replace('{DOC_TITLE_PLAIN}', DOC_TITLE_PLAIN)]
+
+toc = ['<div class="toc-title">Table of Contents</div>']
+for a, n, t, kids in NAV[:3]:
+    toc.append(f'<a href="#{a}"><span class="k">{n}</span>{t}</a>')
+    for ka, kn, kt in kids:
+        toc.append(f'<a href="#{ka}" class="sub"><span class="k">{kn}</span>{kt}</a>')
+for ka, kn, kt in NAV[3][3]:
+    toc.append(f'<a href="#{ka}" class="sub2"><span class="k">{kn}</span>{kt}</a>')
+parts.append(f'''<header class="masthead">
+  <h1>{DOC_TITLE}</h1>
+  <p class="meta-line">{esc(BYLINE)}</p>
+  <nav class="toc" aria-label="Table of Contents">{''.join(toc)}</nav></header>''')
+
+# 1 Introduction
+parts.append(f'''<section class="sec" id="s1"><h2><span class="num">1</span>Introduction</h2>
+<h3 id="n1-1"><span class="num">1.1</span>Purpose</h3><p class="body">{PURPOSE}</p>
+<h3 id="n1-2"><span class="num">1.2</span>Scope</h3>
+<ul class="body">{''.join(li(x) for x in SCOPE)}</ul>
+</section>''')
+
+# 2 System Overview
+parts.append(f'''<section class="sec" id="s2"><h2><span class="num">2</span>System Overview</h2>
+<h3 id="n2-1"><span class="num">2.1</span>Product Perspective</h3><p class="body">{PERSPECTIVE}</p>
+{shot(*OVERVIEW_SHOT) if OVERVIEW_SHOT else ''}
+<h3 id="n2-2"><span class="num">2.2</span>User Roles</h3>
+<p class="hint">Every role that interacts with this module and what it does here.</p>
+{table(['Role', 'Primary responsibilities'], ROLES)}
+<h3 id="n2-3"><span class="num">2.3</span>Assumptions &amp; Constraints</h3>
+<ul class="body">{''.join(li(x) for x in CONSTRAINTS)}</ul>
+</section>''')
+
+# 3 Module Specification
+parts.append(f'''<section class="sec" id="s3"><h2><span class="num">3</span>Module Specification</h2>
+<div class="module"><h3>{esc(MODULE)}</h3><p class="body">{MODULE_ONE_LINE}</p></div>
+<h3 id="n3-1"><span class="num">3.1</span>Purpose</h3><p class="body">{MODULE_PURPOSE}</p>
+<h3 id="n3-2"><span class="num">3.2</span>Actors</h3>
+{table(['Role', 'Interaction', 'Where'], ACTORS)}
+<h3 id="frs"><span class="num">3.3</span>Functional Requirements</h3>
+<p class="hint">{FRS_HINT}</p>
+</section>''')
+
+# one sheet per functional requirement: table, diagram, screens, data model, rules
+legend = ''.join(f'<span><i class="sw {k}"></i>{esc(v)}</span>' for k, v in LEGEND)
+BR = [0]
+for i, fg in enumerate(figures):
+    fr = FRS[fg['id']]
+    rows = [('Actor', fr['actor']), ('Surface', fr['surface']), ('Trigger', fr['trigger']),
+            ('Preconditions', ul(fr['pre'])), ('Main steps', ol(fr['steps'])),
+            ('Postcondition', fr['post']), ('Alternate paths', ul(fr['alt']))]
+    body = ''.join(f'<tr><th>{k}</th><td>{v}</td></tr>' for k, v in rows)
+    FIG[0] += 1; fignum = FIG[0]
+
+    shots = ''.join(shot(*u) for u in UI.get(fg['id'], []))
+    shots_html = f'<p class="ui-label">SCREENS</p><div class="shots">{shots}</div>' if shots else ''
+
+    ents = ''.join(
+        f'<div class="entity"><h4>{esc(nm)}</h4><p>{note}</p><div style="overflow-x:auto">'
+        + table(['Field', 'Type', 'Required', 'Default', 'Rules'], rws, 'sub dm') + '</div></div>'
+        for nm, note, rws in DATA_MODEL.get(fg['id'], []))
+    data_html = f'<p class="ui-label">DATA MODEL</p>{ents}' if ents else ''
+
+    brs = []
+    for case, beh in RULES.get(fg['id'], []):
+        BR[0] += 1
+        brs.append((f'BR-{BR[0]:02d}', esc(case), beh))
+    rules_html = ('<p class="ui-label">BUSINESS RULES &amp; EDGE CASES</p><div style="overflow-x:auto">'
+                  + table(['ID', 'Rule', 'Behaviour'], brs, 'sub br') + '</div>') if brs else ''
+
+    parts.append(f'''<section class="sec flow-sheet"><div class="flow-block" id="{fg['id']}">
+<h4 id="fr-{i + 1:02d}"><span class="fid">{fr['fid']}</span>{esc(fr['name'])}</h4>
+<p class="claim">{esc(fr['claim'])}</p>
+<figure class="fig" style="animation-delay:{0.04 * i:.2f}s"><div class="flow-card"><div class="canvas">{fg['svg']}</div><div class="legend" style="margin:14px 0 4px">{legend}</div></div>
+<figcaption><b>Figure {fignum}</b> — {esc(fr['name'])} — flow</figcaption></figure><div style="margin-top:12px;overflow-x:auto"><table class="spec flow"><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>{body}</tbody></table></div>
+{shots_html}
+{data_html}
+{rules_html}
+</div></section>''')
+
+# sticky contents bar, then the shell's styles and scripts
+bar = ['<div class="toc-bar" id="toc-bar"><div class="in"><span class="lbl">Contents</span>']
+for a, n, t, kids in NAV:
+    menu = ''.join(f'<a href="#{ka}"><span class="k">{kn}</span>{kt}</a>' for ka, kn, kt in kids)
+    bar.append(f'<span class="tb-item"><a href="#{a}"><span class="k">{n}</span>{t}</a>'
+               f'<span class="tb-menu">{menu}</span></span>')
+bar.append('</div></div>')
+parts.append(''.join(bar))
+parts.append(SHELL_TAIL)
+
+import os, sys, base64, mimetypes
+args = [a for a in sys.argv[1:] if not a.startswith('-')]
+inline = '--inline' in sys.argv          # embed the screenshots, for a single sendable file
+here = os.path.dirname(os.path.abspath(__file__))
+out = args[0] if args else os.path.join(here, 'srs.html')
+html = '\n'.join(parts)
+if inline:
+    base = os.path.dirname(os.path.abspath(out)) or here
+    def embed(m):
+        path = os.path.join(base, m.group(1))
+        if not os.path.exists(path):
+            print('  ! missing', m.group(1)); return m.group(1)
+        kind = mimetypes.guess_type(path)[0] or 'image/webp'
+        return 'data:' + kind + ';base64,' + base64.b64encode(open(path, 'rb').read()).decode()
+    import re as _re
+    html = _re.sub(r'(' + _re.escape(UI_DIR) + r'/[^"\']+)', embed, html)
+open(out, 'w', encoding='utf-8').write(html)
+print('ok', out, f'({len(html)//1024} KB)')

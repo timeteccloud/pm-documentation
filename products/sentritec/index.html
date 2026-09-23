@@ -286,6 +286,21 @@
       background: var(--highlight);
     }
 
+    .draft-badge {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 1px 8px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #8A5A00;
+      background: #FDF0CD;
+      border: 1px solid #F2DC9B;
+      border-radius: 999px;
+      vertical-align: 1px;
+    }
+
     .template-link.active {
       background: var(--highlight);
       font-weight: 600;
@@ -670,6 +685,24 @@
         fullName: 'ST220926-1 - SentriTec One - (Dashboard) SRS',
         description: 'Software Requirement Specification for the organization admin dashboard.',
       },
+      {
+        folder: 'srs',
+        category: 'User Admin Portal',
+        file: 'srs/org-admin-users-srs.html',
+        label: 'Users & User Groups SRS',
+        draft: true,
+        fullName: 'ST220926-2 - SentriTec One - (Users & User Groups) SRS',
+        description: 'Software Requirement Specification for the Users module: the user list, adding and importing people, credentials, invitations, bulk actions, and user groups.',
+      },
+      {
+        folder: 'srs',
+        category: 'User Admin Portal',
+        file: 'srs/org-admin-admins-roles-srs.html',
+        label: 'Admins, Roles & Permissions SRS',
+        draft: true,
+        fullName: 'ST220926-3 - SentriTec One - (Admins, Roles & Permissions) SRS',
+        description: 'Software Requirement Specification for portal admins and admin roles: adding admins, writing a role, the permission catalogue, and assigning roles.',
+      },
 
       // --- Others (folder: standalone pages and reference material, not mailers) ---
       {
@@ -822,8 +855,10 @@
           btn.title = t.fullName || t.label;
           if (t._idx === activeIndex) btn.classList.add('active');
           // Document name only — file paths are developer noise in
-          // every folder (SRS, mailers and others alike).
-          btn.innerHTML = highlightMatch(t.label, q);
+          // every folder (SRS, mailers and others alike). Draft docs
+          // carry an amber badge.
+          btn.innerHTML = highlightMatch(t.label, q)
+            + (t.draft ? '<span class="draft-badge">Draft</span>' : '');
           btn.addEventListener('click', () => select(t._idx));
           list.appendChild(btn);
         });

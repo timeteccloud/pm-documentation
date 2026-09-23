@@ -1,26 +1,37 @@
-# Flow-document template
+# Flow and SRS document templates
 
-Two ways to make another document that looks like *Sentritec Onboarding Flows*.
-Pick one per document — don't mix them, or the two copies drift.
+Four ways to make a Sentritec document. All of them draw swimlane diagrams from the
+same code, so figures look the same wherever they appear. Pick one per document —
+don't mix them, or two copies drift apart.
 
-| File | Use it when |
-| --- | --- |
-| `gen_flow.py` | You want more figures, or you'll revise them repeatedly. Diagram geometry is calculated, so nothing can end up misaligned. |
-| `flow-doc-template.html` | One or two figures, or a shape the generator can't draw. You write the SVG by hand. |
+| File | Makes | Use it when |
+| --- | --- | --- |
+| `gen_flow_template.py` | A flow document: one figure per flow, each with its roles, assumptions, steps, states and business rules. | Agreeing behaviour before an SRS, or recording how something works today. |
+| `../../srs/_template/gen_srs_template.py` | A module SRS: numbered sections, one page per functional requirement, each with its diagram, screens, data model and business rules. | Specifying a module for development. |
+| `gen_flow.py` | The original *Sentritec Onboarding Flows* page, with all eight figures. | A worked example to copy figures from. Older page style. |
+| `flow-doc-template.html` | A hand-written page with one figure. | One or two figures, or a shape the generator can't draw. You write the SVG yourself. Older page style. |
 
-Both produce the same design: same fonts, colours, figure layout, spec tables,
-KIV highlighting, floating glossary.
+Previews of the two templates sit beside them: `flow-template-preview.html` here,
+`srs-template-preview.html` in `docs/srs/_template`.
 
 ---
 
-## 1. The generator — `gen_flow.py`
+## Using either generator
 
 ```bash
-python3 gen_flow.py          # writes onboarding-flows.html next to the script
+cp gen_srs_template.py ../../srs/gen_users_srs.py   # or gen_flow_template.py
+python3 gen_users_srs.py out.html                   # screenshots read from ui/
+python3 gen_users_srs.py out.html --inline          # one self-contained file
 ```
 
-No dependencies. Python 3.8+. It ships with all eight Sentritec figures, so it
-doubles as a worked example — delete the ones you don't want.
+No dependencies. Python 3.8+. Fill in the DOCUMENT CONTENT block at the top;
+nothing below "PAGE" needs editing. Each file starts with its own conventions —
+read those first, they carry the house rules (how a Purpose starts, when to fill
+a data model, when a business rule is worth writing).
+
+Output is a full HTML page. `--inline` embeds the screenshots as data URIs, which
+makes one file you can email at the cost of size (the Dashboard SRS is 1.2 MB).
+Without it, keep the page and its `ui/` folder together.
 
 ### A figure is two things
 
@@ -41,6 +52,7 @@ f.e('created', 'mail', 'unique', kind='alt')   # labelled, dashed orange
 
 - **`kind`** — `start` `step` (default) `decision` `system` `email` `ok` `alt` `stop`.
   Matches the legend swatches.
+- **Keep the first line short**, about 24 characters. Only the sub-lines wrap.
 - **`via='down'`** — vertical drop. **Only when both nodes share a column**;
   otherwise it draws a diagonal. Leave it off and the router does an orthogonal
   dog-leg (right, down, right), which is what you want for a lane change.
@@ -48,92 +60,34 @@ f.e('created', 'mail', 'unique', kind='alt')   # labelled, dashed orange
   spreads to fill the canvas width; every figure is drawn on the same 7-column
   grid, so type is the same size in all of them. Don't change `GRID_COLS`.
 
-**The spec table.** One entry in the `specs` dict, five keys, all optional:
-
-```python
-specs['myflow'] = {
-    'roles':       [('Role name', 'What they do here.')],
-    'assumptions': ['A given the drawing depends on.'],
-    'flow':        ['Numbered happy path, one step per box.'],
-    'data':        [('Record', 'State · State — lifetimes and caps')],
-    'rules':       [('The case', 'What the system does.')],
-}
-```
-
-Values are HTML, so `<b>`, `<ul>`, `<table class="mini">`, `<p class="note">`
-and `<div class="cell-note">` all work inside a cell.
-
-**Then register it:**
-
-```python
-figures.append(dict(
-    id='myflow',                       # anchor; must match the TOC href
-    who='Who does it · start to finish',
-    title='Name of the flow',
-    claim='Two or three short sentences. Under 40 words.',
-    svg=f.render('One sentence for screen readers'),
-    spec=specs['myflow'],
-))
-```
-
-Figures render in `figures` order and the table of contents is built from it.
+**The text beside it.** In the SRS template that is the requirement table plus the
+optional screens, data model and rules; in the flow template it is the spec table.
+Both are plain Python lists, so `<b>`, `<ul>` and `KIV(...)` work inside a cell.
 
 ### Marking what isn't settled
 
-- Whole spec row — add its label to `KIV` (applies in every figure) or
-  `KIV_FIG` (`('figure_id', 'Row label')`).
-- List item — prefix the string with `[KIV] `.
-- Mid-sentence — `<span class="kiv-inline">text<span class="kiv-tag">KIV</span></span>`.
-
-### Two gotchas
-
-1. **Escapes.** Older strings in the file contain literal `—` / `·`
-   text; newer ones contain real `—` / `·`. Check with
-   `grep -n … | cat -v` before a find-and-replace, or match both forms.
-2. **Output is a fragment** — no doctype, no `<meta charset>`. That's what the
-   Artifact platform wants (it adds the shell). To open it as a local file,
-   wrap it:
-
-```python
-frag = open('onboarding-flows.html', encoding='utf-8').read()
-frag = frag.replace('<title>Sentritec Onboarding Flows</title>', '', 1)
-open('standalone.html', 'w', encoding='utf-8').write(
-    '<!doctype html><html lang="en"><head><meta charset="utf-8">'
-    '<meta name="viewport" content="width=device-width,initial-scale=1">'
-    '<title>Your title</title></head><body>' + frag + '</body></html>')
-```
-
----
-
-## 2. The hand-written shell — `flow-doc-template.html`
-
-Standalone and openable as-is. It contains the full stylesheet, the glossary
-button and its script, a masthead, **one** complete figure, the decisions
-section and the footer. Comments in the file give the diagram geometry:
-
-```
-lane band   108px tall, first at y=14      lane centre  band top + 54
-column x    106, 314, 522, 730, 938, 1146, 1354   (pitch 208)
-node        172 wide; 48 / 64 / 80 / 96 tall (one line per 16px)
-node y      lane centre − height/2
-title       lane centre + 4.5 · 13px · weight 600
-sub lines   title + 16, then +16 … · 11.5px · #6E6B66
-```
-
-Copy the whole `<figure>` per flow, bump `animation-delay` by 0.05s, and add a
-matching `<a>` to the TOC. Draw arrows **before** boxes so the boxes paint over
-the arrowheads, and route orthogonally — never diagonally.
+Wrap text in `KIV('…')`, or prefix a list item with `[KIV] `. Both highlight the
+row and add the KIV tag.
 
 ---
 
 ## Conventions worth keeping
 
-- **`claim` is not a summary.** It states what a reader would otherwise get
-  wrong. Two or three sentences.
-- **No `GET` / `POST`, no field-level validation.** Stakeholders read these.
+- **The claim is not a summary.** It states what a reader would otherwise get
+  wrong. Two or three sentences, under 40 words.
+- **1.1 Purpose** starts "This document specifies …". **3.1 Purpose** starts
+  "To …". One sentence each.
+- **No page addresses, no code names, no file paths.** Stakeholders read these.
 - **One word per state, everywhere.** A state called Inactive in one figure and
   Suspended in another reads as two different products.
-- **Derived vs set.** Say which states the system works out and which an admin
+- **Derived vs set.** Say which states the system works out and which a person
   types, or every reader will assume the wrong one.
-- **Fonts come from Google Fonts.** Offline, both files fall back to system
-  sans. Inline the font files if that matters.
+- **Fonts come from Google Fonts.** Offline, the page falls back to system sans.
+
+---
+
+## What lives where
+
+- `docs/flows` — flow documents and this template folder.
+- `docs/srs` — module SRS documents, their `ui/` screenshots, and the SRS template.
+  `org-admin-dashboard-srs.html` and its generator are the worked example.
