@@ -312,7 +312,7 @@ GLOSSARY = [
 # ---------------------------------------------------------------- 2 System Overview
 PERSPECTIVE = ('Sentritec One is the web portal organisations use to manage access control. The Dashboard is the '
                'first page a User Admin sees after signing in.')
-OVERVIEW_SHOT = ('full.webp', 'Dashboard showing All sites', 'wide')
+OVERVIEW_SHOT = ('overview.webp', 'Dashboard showing All sites', 'wide')
 ROLES = [
     ('User Admin', 'Monitors the organisation, narrows the view to a site or building, reviews door alarms, and opens '
                    'the relevant page to act. Every User Admin sees every card on the Dashboard.'),
@@ -426,17 +426,17 @@ FRS = {
     alt=[f'A site or building is chosen {B} chart, summary and totals cover that scope only.']),
 }
 
-UI_DIR = 'ui'
+UI_DIR = 'ui/dashboard'
 UI = {
- 'scope': [('d1.webp', 'Dashboard filtered to KL HQ › Tower B', 'wide')],
- 'device': [('d2.webp', 'Device card, pointing at Offline', '')],
- 'alarms': [('d3a.webp', 'Door alarms pop-up (prototype). The video on the left of each row is hidden in this release', 'wide')],
- 'doors': [('d4a.webp', 'Door card, pointing at Opened', 'wide'),
-           ('d4b.webp', 'Held open pop-up (prototype). The video on the left of each row is hidden in this release', 'wide')],
- 'events': [('d5a.webp', 'Live Events at All sites', ''),
-            ('d5b.webp', 'Live Events shortly after choosing a building', '')],
- 'trends': [('d6a.webp', 'Occupancy Trends, 7 days', 'wide'),
-            ('d6b.webp', 'System Usage', 'wide')],
+ 'scope': [('01-scope-filter.webp', 'Dashboard filtered to KL HQ › Tower B', 'wide')],
+ 'device': [('02-device-card.webp', 'Device card, pointing at Offline', '')],
+ 'alarms': [('03-door-alarms.webp', 'Door alarms pop-up (prototype). The video on the left of each row is hidden in this release', 'wide')],
+ 'doors': [('04-door-card.webp', 'Door card, pointing at Opened', 'wide'),
+           ('04-held-open.webp', 'Held open pop-up (prototype). The video on the left of each row is hidden in this release', 'wide')],
+ 'events': [('05-live-events.webp', 'Live Events at All sites', ''),
+            ('05-live-events-building.webp', 'Live Events shortly after choosing a building', '')],
+ 'trends': [('06-occupancy-trends.webp', 'Occupancy Trends, 7 days', 'wide'),
+            ('06-system-usage.webp', 'System Usage', 'wide')],
 }
 
 LEGEND = [('step', 'Admin action'), ('decision', 'Check'), ('system', 'Dashboard response'),
@@ -761,6 +761,12 @@ function fit(){h.style.fontSize='';var s=parseFloat(getComputedStyle(h).fontSize
 while(h.scrollWidth>h.clientWidth&&s>13){s-=0.5;h.style.fontSize=s+'px'}}
 fit();if(document.fonts&&document.fonts.ready){document.fonts.ready.then(fit)}
 addEventListener('resize',fit);})();
+</script>
+<script>
+(function(){var k='srs.scroll:'+location.pathname;
+try{var y=parseFloat(localStorage.getItem(k));if(!isNaN(y)&&y>0)requestAnimationFrame(function(){window.scrollTo(0,y)})}catch(e){}
+var t;addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(function(){try{localStorage.setItem(k,window.scrollY)}catch(e){}},150)},{passive:true})
+})();
 </script>
 </body></html>'''
 

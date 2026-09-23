@@ -225,6 +225,27 @@ def wrap(text, limit):
 #     derived value ('Online = total minus offline minus degraded'), or an open
 #     decision (wrap it in KIV). A rule that repeats an alternate path is two
 #     things to keep in step — drop it.
+#
+# WRITING FOR READABILITY — every sentence must survive these checks:
+#   * One idea per sentence. If a sentence needs a second read, rewrite it —
+#     don't polish it.
+#   * Concrete subject + active verb. 'The admin picks a site', never 'a site
+#     may be selected'. Name the actor (admin, user, system, directory).
+#   * Name what the reader can see. 'the records in this module', not 'the
+#     records kept here'; 'the user groups that decide which doors each person
+#     can open', not 'the groups that carry their access'. If a phrase is a
+#     metaphor (carry, hold, live, drive), replace it with the literal action.
+#   * At most two sentences per purpose or perspective paragraph. Cut the
+#     second sentence if the first already says it.
+#   * Three or more actions in one sentence -> a bullet list, one action per
+#     bullet ('Adds people; enrols credentials; sends invitations' becomes
+#     three bullets).
+#   * Delete rather than explain. A sentence that restates the heading, the
+#     table beside it, or another section is a maintenance burden — remove it.
+#   * No double negatives, no nominalisations ('the selection of a site' ->
+#     'choosing a site'), no forward references ('as described below').
+#   * Read the sentence aloud. If you would not say it to a colleague at the
+#     next desk, it does not go in the document.
 # ----------------------------------------------------------------------------
 
 MODULE = 'Module name'                        # e.g. 'Users & User Groups'
@@ -329,9 +350,11 @@ FRS = {
 }
 
 # ---------------------------------------------------------------- screenshots per FR
-# Put image files in a folder next to the generated page (default: ui/).
+# Screenshots live in their own folder per module, so a file can be traced back to
+# the document that uses it:  ui/<module>/NN-what-it-shows.webp
+# NN is the FR number the screen belongs to, so the folder sorts in reading order.
 # ('file.webp', 'caption', 'wide')  — 'wide' spans both columns, '' is half width.
-UI_DIR = 'ui'
+UI_DIR = 'ui/[ module ]'
 UI = {
  # 'fr1': [('fr1-main.webp', '[ What this screen shows ]', 'wide'),
  #         ('fr1-empty.webp', '[ The empty or error state ]', '')],

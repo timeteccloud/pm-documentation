@@ -29,6 +29,21 @@ beside them. Screenshots for all three live in `../ui/`.
 **Edit the generator, never the generated HTML** — otherwise the next run overwrites
 your changes.
 
+## Writing style
+
+The generator's CONVENTIONS comment carries the full checklist ("WRITING FOR
+READABILITY") — read it before filling content. The short version:
+
+- One idea per sentence, concrete subject, active verb. Name the actor.
+- Say what the reader can see on screen; replace metaphors (carry, hold,
+  drive) with the literal action.
+- Purpose and perspective paragraphs: two sentences at most.
+- Three or more actions in one sentence become a bullet list.
+- Delete rather than explain — a sentence that restates a heading or a
+  nearby table gets removed, not compressed.
+- If a sentence needs a second read, rewrite it. If you wouldn't say it to
+  a colleague at the next desk, it doesn't go in.
+
 ## House rules baked into the shell
 
 Change these in the generator only, and apply the change to every SRS at once so the

@@ -772,6 +772,9 @@
       toolbarMeta.textContent = '—';
       openNewTab.setAttribute('href', '#');
       document.getElementById('view-segmented').style.display = 'none';
+      // Drop the deep link too — a refresh after switching folders
+      // should land on the empty state, not reopen the old document.
+      history.replaceState(null, '', location.pathname + location.search);
     }
 
     function setFolder(folder) {

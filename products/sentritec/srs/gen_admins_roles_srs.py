@@ -460,18 +460,18 @@ FRS = {
 }
 
 # ---------------------------------------------------------------- screenshots per FR
-UI_DIR = 'ui'
+UI_DIR = 'ui/admins-roles'
 UI = {
- 'fr1': [('a1.webp', 'Settings → Admins & Roles, Admins tab. Five admins, one still Pending.', 'wide')],
- 'fr2': [('a2.webp', 'Add Admin. The name field searches people who are not yet admins; the email fills in read-only.', '')],
+ 'fr1': [('01-admin-list.webp', 'Settings → Admins & Roles, Admins tab. Five admins, one still Pending.', 'wide')],
+ 'fr2': [('02-add-admin.webp', 'Add Admin. The name field searches people who are not yet admins; the email fills in read-only.', '')],
  'fr3': [],
- 'fr4': [('a3.webp', 'The Roles & Permissions tab. The crown marks the system role, which carries no row menu.', 'wide')],
- 'fr5': [('a4.webp', 'New Role — every module switched on, with its permission tally on the right.', 'wide'),
-         ('a4b.webp', 'The Users module opened: two sub-modules, each with its own actions beneath it.', 'wide'),
-         ('a8.webp', 'Searching the catalogue. Amber marks a permission with a real-world consequence; an action carries one Allow, not a View and an Edit.', 'wide'),
-         ('a5.webp', 'Privacy & Personal Info — what the role may see and change about a person.', 'wide')],
- 'fr6': [('a6.webp', 'The Assigned Admin pane of a custom role.', 'wide')],
- 'fr7': [('a7.webp', 'The system role opened read-only: no Save, no assignment changes, Close only.', 'wide')],
+ 'fr4': [('04-roles-list.webp', 'The Roles & Permissions tab. The crown marks the system role, which carries no row menu.', 'wide')],
+ 'fr5': [('05-new-role.webp', 'New Role — every module switched on, with its permission tally on the right.', 'wide'),
+         ('05-new-role-users-module.webp', 'The Users module opened: two sub-modules, each with its own actions beneath it.', 'wide'),
+         ('05-new-role-search.webp', 'Searching the catalogue. Amber marks a permission with a real-world consequence; an action carries one Allow, not a View and an Edit.', 'wide'),
+         ('05-privacy-pane.webp', 'Privacy & Personal Info — what the role may see and change about a person.', 'wide')],
+ 'fr6': [('06-assigned-admin.webp', 'The Assigned Admin pane of a custom role.', 'wide')],
+ 'fr7': [('07-view-role.webp', 'The system role opened read-only: no Save, no assignment changes, Close only.', 'wide')],
 }
 
 # ---------------------------------------------------------------- data model per FR
@@ -896,6 +896,12 @@ function fit(){h.style.fontSize='';var s=parseFloat(getComputedStyle(h).fontSize
 while(h.scrollWidth>h.clientWidth&&s>13){s-=0.5;h.style.fontSize=s+'px'}}
 fit();if(document.fonts&&document.fonts.ready){document.fonts.ready.then(fit)}
 addEventListener('resize',fit);})();
+</script>
+<script>
+(function(){var k='srs.scroll:'+location.pathname;
+try{var y=parseFloat(localStorage.getItem(k));if(!isNaN(y)&&y>0)requestAnimationFrame(function(){window.scrollTo(0,y)})}catch(e){}
+var t;addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(function(){try{localStorage.setItem(k,window.scrollY)}catch(e){}},150)},{passive:true})
+})();
 </script>
 </body></html>'''
 

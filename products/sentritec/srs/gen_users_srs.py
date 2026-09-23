@@ -226,10 +226,11 @@ GLOSSARY = [
     ('CSV', 'A spreadsheet saved as plain text, one person per row. The format used for import.'),
     ('Filter', 'A choice made above a column that hides every row that does not match it.'),
     ('Geofence', 'The area drawn around a building. Remote unlock works only inside it.'),
+    ('Group membership', 'The link that places one person in one user group, giving them that group’s door access.'),
     ('Invitation', 'The email that lets a person set up the Sentritec app on their phone.'),
     ('SCIM', 'The standard Sentritec One uses to keep people and groups in step with the company directory. Records that arrived that way are marked SCIM.'),
     ('Source', 'Where a record came from: Manual, typed in Sentritec One, or SCIM, synced from the company directory.'),
-    ('User group', 'A named set of people that carries the access levels its members get.'),
+    ('User group', 'A named set of people. Access levels are bound to the group, so joining it grants those doors.'),
     ('Validity period', 'The dates between which a person may open doors.'),
     ('KIV', 'Keep in view — a point still to be confirmed.'),
 ]
@@ -237,26 +238,25 @@ GLOSSARY = [
 # ---------------------------------------------------------------- 2 System Overview
 PERSPECTIVE = ('Sentritec One is the web portal organisations use to manage access control. The Users module is '
                'where an admin decides who exists, which groups they belong to, and what they carry to open a door. '
-               'Everything the rest of the portal reports about people starts from the records kept here.')
+               '')
 OVERVIEW_SHOT = None
 ROLES = [
-    ('User Admin', 'Adds, edits and removes people and groups; enrols credentials; sends invitations; binds access levels to groups. Cannot grant portal rights here.'),
-    ('Access user', 'Appears on the list. Receives the invitation, sets up the app, and presents a credential at a door. Does not open this page.'),
+    ('User Admin', '<ul style="margin:0;padding-left:18px"><li>Adds, edits and removes people and groups</li><li>Enrols credentials</li><li>Sends invitations</li><li>Binds access levels to groups</li></ul>'),
+    ('Access user', 'Appears on the list. Receives the invitation, sets up the app, and presents a credential at a door.'),
     ('Company directory', 'Supplies the people and groups marked SCIM. Their names and membership are kept in step from the directory and cannot be changed here.'),
 ]
 CONSTRAINTS = [
     'Web only. The module is not available in the Sentritec app.',
     'The table shows ten rows at a time; the admin can change the page size.',
-    'A spreadsheet import only ever adds people and memberships. It can never remove a person from a group.',
+    'A spreadsheet import only ever adds — people, group memberships or credentials. It can never remove a person from a group or revoke a credential.',
     'Dates are shown as DD MMM YYYY on screen and written DD-MM-YYYY in a spreadsheet.',
     'Portal rights are never granted here. A person becomes an admin only in Settings &rarr; Admins &amp; Roles.',
-    '[KIV] Deleting a person takes effect at once and cannot be undone. Whether a grace period or a restore is needed is still to be confirmed.',
 ]
 
 # ---------------------------------------------------------------- 3 Module Specification
-MODULE_ONE_LINE = ('Users holds the people an organisation lets through its doors, and the groups that carry their access.')
-MODULE_PURPOSE = ('To give an admin one place to add people, group them, give them something to open a door with, and see '
-                  'at a glance who cannot get in yet.')
+MODULE_ONE_LINE = ('The Users module keeps the list of everyone who can use the organisation’s doors, and the user groups that decide which doors each person can open.')
+MODULE_PURPOSE = ('To give the admin a single place to add people, organise them into groups, issue their door '
+                  'credentials, and see who does not yet have access.')
 _ul = lambda items: '<ul>' + ''.join(f'<li>{x}</li>' for x in items) + '</ul>'
 ACTORS = [
     ('User Admin', 'View', 'Both tabs, a person&rsquo;s page and a group&rsquo;s page.'),
@@ -525,20 +525,20 @@ FRS = {
 }
 
 # ---------------------------------------------------------------- screenshots per FR
-UI_DIR = 'ui'
+UI_DIR = 'ui/users'
 UI = {
- 'fr1': [('u1.webp', 'The Users page, User tab. Each column carries its own filter above the rows.', 'wide')],
- 'fr2': [('u3.webp', 'Add User. Name and email are required; groups and the validity period are not.', '')],
- 'fr3': [('u4.webp', 'Import users, step 1. Every column is listed with its example, whether it is required, and whether it can overwrite an existing value.', 'wide')],
- 'fr4': [('u5.webp', 'A person’s page, Credentials tab — PIN, three keycards, face unlock and the Sentritec app.', 'wide'),
-         ('u10.webp', 'The same card for someone with nothing enrolled yet.', 'wide')],
+ 'fr1': [('01-user-list.webp', 'The Users page, User tab. Each column carries its own filter above the rows.', 'wide')],
+ 'fr2': [('02-add-user.webp', 'Add User. Name and email are required; groups and the validity period are not.', '')],
+ 'fr3': [('03-import-users.webp', 'Import users, step 1. Every column is listed with its example, whether it is required, and whether it can overwrite an existing value.', 'wide')],
+ 'fr4': [('04-credentials.webp', 'A person’s page, Credentials tab — PIN, three keycards, face unlock and the Sentritec app.', 'wide'),
+         ('04-credentials-empty.webp', 'The same card for someone with nothing enrolled yet.', 'wide')],
  'fr5': [],
- 'fr6': [('u6.webp', 'Three rows ticked. The bulk bar sits above the table, with delete kept apart from the rest.', 'wide')],
- 'fr7': [('u2.webp', 'The Group tab. One row per group, with its member count, source, access levels and when it last changed.', 'wide'),
-         ('u7.webp', 'New Group — people on the left, access levels on the right.', 'wide')],
- 'fr8': [('u11.webp', 'Editing a group created here: people move between Available and Members.', 'wide'),
-         ('u8.webp', 'Editing a group from the company directory: the members are locked, the access levels are not.', 'wide')],
- 'fr9': [('u9.webp', 'Add SCIM group. The groups on the left are the ones the directory knows about and Sentritec One has not taken in.', 'wide')],
+ 'fr6': [('06-bulk-actions.webp', 'Three rows ticked. The bulk bar sits above the table, with delete kept apart from the rest.', 'wide')],
+ 'fr7': [('07-group-list.webp', 'The Group tab. One row per group, with its member count, source, access levels and when it last changed.', 'wide'),
+         ('07-new-group.webp', 'New Group — people on the left, access levels on the right.', 'wide')],
+ 'fr8': [('08-edit-group.webp', 'Editing a group created here: people move between Available and Members.', 'wide'),
+         ('08-edit-group-scim.webp', 'Editing a group from the company directory: the members are locked, the access levels are not.', 'wide')],
+ 'fr9': [('09-add-scim-group.webp', 'Add SCIM group. The groups on the left are the ones the directory knows about and Sentritec One has not taken in.', 'wide')],
 }
 
 # ---------------------------------------------------------------- data model per FR
@@ -999,6 +999,12 @@ function fit(){h.style.fontSize='';var s=parseFloat(getComputedStyle(h).fontSize
 while(h.scrollWidth>h.clientWidth&&s>13){s-=0.5;h.style.fontSize=s+'px'}}
 fit();if(document.fonts&&document.fonts.ready){document.fonts.ready.then(fit)}
 addEventListener('resize',fit);})();
+</script>
+<script>
+(function(){var k='srs.scroll:'+location.pathname;
+try{var y=parseFloat(localStorage.getItem(k));if(!isNaN(y)&&y>0)requestAnimationFrame(function(){window.scrollTo(0,y)})}catch(e){}
+var t;addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(function(){try{localStorage.setItem(k,window.scrollY)}catch(e){}},150)},{passive:true})
+})();
 </script>
 </body></html>'''
 
