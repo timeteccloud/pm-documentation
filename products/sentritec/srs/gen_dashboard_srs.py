@@ -271,7 +271,7 @@ f.e('rows', 'all'); f.e('all', 'log', via='down')
 figures.append(dict(id='events', svg=f.render('Live events: new events arrive, the admin filters by result, matching events or an empty message, View All opens the event log')))
 
 f = Flow(['Admin', 'Dashboard', 'Module page'], 6)
-f.n('occ', 0, 0, ['Occupancy Trends', 'entries · exits · people on site'], 'start')
+f.n('occ', 0, 0, ['Occupancy Trends', 'entries · exits · users on site'], 'start')
 f.n('range', 1, 0, ['Choose a period', 'Today · 7 days · 30 days'])
 f.n('draw', 1, 1, ['Draw the chart', 'with a summary line and 4 totals'], 'system')
 f.n('read', 2, 0, ['Point at the chart', 'values for that hour or day'], 'ok')
@@ -305,7 +305,7 @@ GLOSSARY = [
     ('Uptime', 'the share of time devices were online.'),
     ('CCTV', 'security cameras linked to doors. Not implemented yet.'),
     ('Unassigned device', 'a device in stock that is not yet installed at a door.'),
-    ('Occupancy', 'the number of people on site at a point in time.'),
+    ('Occupancy', 'the number of users on site at a point in time.'),
     ('KIV', 'keep in view — a point still to be confirmed.'),
 ]
 
@@ -347,7 +347,7 @@ FLOWS_HINT = ('The six actions a User Admin performs on the Dashboard, FR-01 to 
 
 # ---------------------------------------------------------------- functional requirements
 FRS = {
- 'scope': dict(fid='FR-01', name='Open the Dashboard and choose a scope',
+ 'scope': dict(fid='FR-01', name='Choose a scope',
     claim='One site and building filter controls every card and the alarm indicator. The choice is not kept: reopening the Dashboard starts at All sites.',
     actor='User Admin', surface='Web',
     trigger='Admin opens Sentritec One, or changes the site or building filter.',
@@ -362,7 +362,7 @@ FRS = {
     alt=[f'Admin switches to another site {B} the building list shows that site’s buildings, with All buildings selected.',
          f'Admin opens another page {B} the indicator counts the whole organisation again.',
          f'Admin reloads or returns to the Dashboard {B} it starts again at All sites.']),
- 'device': dict(fid='FR-02', name='Review device status',
+ 'device': dict(fid='FR-02', name='Review devices',
     claim='Each status colour and the Unassigned devices row open the Devices page already filtered.',
     actor='User Admin', surface='Web',
     trigger='Admin points at or clicks part of the Device card.',
@@ -388,7 +388,7 @@ FRS = {
          f'Admin clicks the indicator on any other page {B} the Door alarms pop-up opens on that page, covering all sites. Closing it leaves the admin where they were.',
          f'The door cannot be found {B} the door list opens instead.',
          f'Admin clicks Close, × or presses Esc {B} the pop-up closes and nothing else changes.']),
- 'doors': dict(fid='FR-04', name='Review door status and held-open doors',
+ 'doors': dict(fid='FR-04', name='Review door status',
     claim='Opened covers doors unlocked on schedule as well as forced doors, so it does not mean trouble on its own. Held-open doors have their own pop-up.',
     actor='User Admin', surface='Web',
     trigger='Admin points at or clicks part of the Door card, or clicks “doors held open”.',
@@ -405,7 +405,7 @@ FRS = {
     actor='User Admin', surface='Web',
     trigger='The Dashboard is open (events arrive by themselves), or the admin chooses a result filter.',
     pre=['The Dashboard is open.'],
-    steps=['Admin sees today’s event count and the six latest events in the scope: result, time, door, person and how they identified themselves.',
+    steps=['Admin sees today’s event count and the six latest events in the scope: result, time, door, user and how they identified themselves.',
            'A new matching event appears at the top and the sixth row drops off the bottom.',
            'Admin chooses Denied or Granted. The card shows the six most recent events of that result.',
            'Choosing All shows the six most recent events of any result.',
@@ -413,8 +413,8 @@ FRS = {
     post='The Event log page is open.',
     alt=[f'Fewer than six matching events exist today {B} show those; do not pad the list.',
          f'No matching event at all {B} “No matching events right now.”']),
- 'trends': dict(fid='FR-06', name='Review occupancy and system totals',
-    claim='Occupancy shows people coming and going over the chosen period. System Usage totals are shortcuts to the page behind each number.',
+ 'trends': dict(fid='FR-06', name='Review occupancy',
+    claim='Occupancy shows users coming and going over the chosen period. System Usage totals are shortcuts to the page behind each number.',
     actor='User Admin', surface='Web',
     trigger='Admin chooses a period, points at the chart, or clicks a System Usage total.',
     pre=['The Dashboard is open.'],
@@ -633,7 +633,8 @@ figure.fig figcaption b{color:var(--ink-soft)}
 .entity h4{margin:0 0 2px}
 .entity p{font-size:12.8px;color:var(--muted);margin-bottom:6px}
 table.dm td:first-child{font-weight:600;color:var(--ink)}
-table.dm td:nth-child(2),table.dm td:nth-child(3),table.dm td:nth-child(4){white-space:nowrap}
+table.dm td:nth-child(2),table.dm td:nth-child(3){white-space:nowrap}
+table.dm th:last-child,table.dm td:last-child{width:38%;min-width:220px}
 tr.kiv td{background:#FFF3B0}
 .ui-label{margin-top:18px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.14em;color:var(--muted)}
 .shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:8px}
@@ -698,6 +699,8 @@ SHELL_TAIL = r'''
 .toc-bar a:hover{color:var(--chrome);text-shadow:0 0 .6px currentColor,0 0 .6px currentColor}
 .toc-bar .k{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--chrome)}
 .toc-bar .lbl{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);flex:none}
+.toc-bar .tb-close{order:99;margin-left:auto;border:0;background:none;cursor:pointer;font-size:16px;line-height:1;color:var(--muted);padding:4px 8px;border-radius:6px}
+.toc-bar .tb-close:hover{color:var(--ink);background:var(--surface-sunk)}
 body.tocbar-on .toc-bar{transform:translateY(0);visibility:visible}
 body.tocbar-on .gloss-fab{top:50px}
 .gloss-fab{transition:top .18s ease}
@@ -710,7 +713,7 @@ body{background:#fff}
 section.sec{break-before:page}}
 </style>
 <script>
-(function(){var t=document.querySelector('nav.toc');if(!t)return;new IntersectionObserver(function(e){var r=e[0];var on=!r.isIntersecting&&r.boundingClientRect.top<0;document.body.classList.toggle('tocbar-on',on);try{parent.postMessage({sentritecTocbar:on},'*')}catch(err){}},{threshold:0}).observe(t)})();
+(function(){var t=document.querySelector('nav.toc');if(!t)return;function sync(on){document.body.classList.toggle('tocbar-on',on);try{parent.postMessage({sentritecTocbar:on},'*')}catch(err){}}new IntersectionObserver(function(e){var r=e[0];sync(!r.isIntersecting&&r.boundingClientRect.top<0&&!window.__tocbarHidden)},{threshold:0}).observe(t);var c=document.getElementById('tb-close');if(c)c.addEventListener('click',function(){window.__tocbarHidden=true;sync(false)});})();
 </script>
 
 <div class="lightbox" id="lightbox" hidden><img alt=""></div>
@@ -750,7 +753,7 @@ if(!sheets.length)return;var badge=document.getElementById('page-badge'),t;
 addEventListener('scroll',function(){var mid=innerHeight/2,idx=-1;
 for(var i=0;i<sheets.length;i++){var r=sheets[i].getBoundingClientRect();if(r.top<=mid&&r.bottom>=mid){idx=i;break}}
 if(idx<0){idx=(sheets[0].getBoundingClientRect().top>mid)?0:sheets.length-1}
-badge.textContent='Page '+(idx+1);badge.classList.add('on');
+var h=sheets[idx]?sheets[idx].querySelector('h4[id^="fr-"]'):null;var fr=h?h.id:null;if(fr!==window.__lastFr){window.__lastFr=fr;try{parent.postMessage({sentritecActiveFr:fr},'*')}catch(e){}}badge.textContent='Page '+(idx+1);badge.classList.add('on');
 clearTimeout(t);t=setTimeout(function(){badge.classList.remove('on')},900)},{passive:true});
 })();
 </script>
@@ -764,7 +767,7 @@ addEventListener('resize',fit);})();
 </script>
 <script>
 (function(){var k='srs.scroll:'+location.pathname;
-try{var y=parseFloat(localStorage.getItem(k));if(!isNaN(y)&&y>0)requestAnimationFrame(function(){window.scrollTo(0,y)})}catch(e){}
+if(!location.hash)try{var y=parseFloat(localStorage.getItem(k));if(!isNaN(y)&&y>0)requestAnimationFrame(function(){window.scrollTo(0,y)})}catch(e){}
 var t;addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(function(){try{localStorage.setItem(k,window.scrollY)}catch(e){}},150)},{passive:true})
 })();
 </script>
@@ -891,7 +894,7 @@ for i, fg in enumerate(figures):
 </div></section>''')
 
 # sticky contents bar, then the shell's styles and scripts
-bar = ['<div class="toc-bar" id="toc-bar"><div class="in"><span class="lbl">Contents</span>']
+bar = ['<div class="toc-bar" id="toc-bar"><div class="in"><button type="button" class="tb-close" id="tb-close" title="Hide contents bar" aria-label="Hide contents bar">×</button><span class="lbl">Contents</span>']
 for a, n, t, kids in NAV:
     menu = ''.join(f'<a href="#{ka}"><span class="k">{kn}</span>{kt}</a>' for ka, kn, kt in kids)
     bar.append(f'<span class="tb-item"><a href="#{a}"><span class="k">{n}</span>{t}</a>'

@@ -246,6 +246,8 @@ def wrap(text, limit):
 #     'choosing a site'), no forward references ('as described below').
 #   * Read the sentence aloud. If you would not say it to a colleague at the
 #     next desk, it does not go in the document.
+#   * Examples use ONE persona across every SRS: Ali, a user in the Finance
+#     group. Short and memorable; do not invent other example names.
 # ----------------------------------------------------------------------------
 
 MODULE = 'Module name'                        # e.g. 'Users & User Groups'
@@ -589,7 +591,8 @@ figure.fig figcaption b{color:var(--ink-soft)}
 .entity h4{margin:0 0 2px}
 .entity p{font-size:12.8px;color:var(--muted);margin-bottom:6px}
 table.dm td:first-child{font-weight:600;color:var(--ink)}
-table.dm td:nth-child(2),table.dm td:nth-child(3),table.dm td:nth-child(4){white-space:nowrap}
+table.dm td:nth-child(2),table.dm td:nth-child(3){white-space:nowrap}
+table.dm th:last-child,table.dm td:last-child{width:38%;min-width:220px}
 tr.kiv td{background:#FFF3B0}
 .ui-label{margin-top:18px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.14em;color:var(--muted)}
 .shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:8px}
@@ -809,10 +812,14 @@ for i, fg in enumerate(figures):
     shots = ''.join(shot(*u) for u in UI.get(fg['id'], []))
     shots_html = f'<p class="ui-label">SCREENS</p><div class="shots">{shots}</div>' if shots else ''
 
-    ents = ''.join(
-        f'<div class="entity"><h4>{esc(nm)}</h4><p>{note}</p><div style="overflow-x:auto">'
-        + table(['Field', 'Type', 'Required', 'Default', 'Rules'], rws, 'sub dm') + '</div></div>'
-        for nm, note, rws in DATA_MODEL.get(fg['id'], []))
+    # An entity may carry its own headers as a 4th element. Default is the
+    # form-style set; list/record entities use Field/Type/Filter/Rules.
+    def _ent(e):
+        nm, note, rws = e[0], e[1], e[2]
+        hdrs = e[3] if len(e) > 3 else ['Field', 'Type', 'Required', 'Default', 'Rules']
+        return (f'<div class="entity"><h4>{esc(nm)}</h4><p>{note}</p><div style="overflow-x:auto">'
+                + table(hdrs, rws, 'sub dm') + '</div></div>')
+    ents = ''.join(_ent(e) for e in DATA_MODEL.get(fg['id'], []))
     data_html = f'<p class="ui-label">DATA MODEL</p>{ents}' if ents else ''
 
     brs = []

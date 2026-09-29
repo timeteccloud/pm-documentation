@@ -43,6 +43,8 @@ READABILITY") — read it before filling content. The short version:
   nearby table gets removed, not compressed.
 - If a sentence needs a second read, rewrite it. If you wouldn't say it to
   a colleague at the next desk, it doesn't go in.
+- Examples always use the same persona: **Ali**, a user in the **Finance**
+  group. Short and memorable; don't invent other example names.
 
 ## House rules baked into the shell
 

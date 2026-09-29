@@ -211,14 +211,14 @@ PURPOSE = ('This document specifies Admins &amp; Roles in Sentritec One: who ope
            'lets them see and do, and how a role is written and handed out.')
 SCOPE = [
     'The Admins &amp; Roles page under Settings, and its two tabs: Admins and Roles &amp; Permissions.',
-    'Promoting an existing person to admin, inviting them, and taking their portal access away.',
+    'Promoting an existing user to admin, inviting them, and taking their portal access away.',
     'Writing a role: the modules it reaches, the actions it allows, and the personal information it may see.',
     'Assigning admins to a role, and what happens to a role that is in use.',
-    'Adding people, groups and credentials is specified separately, in the Users &amp; User Groups document.',
+    'Adding users, groups and credentials is specified separately, in the Users &amp; User Groups document.',
     'What each permission actually stops on the page it guards is defined in that module&rsquo;s own document; this one defines the permissions themselves.',
 ]
 GLOSSARY = [
-    ('Admin', 'A person who operates the portal. Every admin is also a person in Users.'),
+    ('Admin', 'A user who operates the portal. Every admin is also a user in Users.'),
     ('Admin role', 'A named set of permissions. An admin holds exactly one.'),
     ('Danger permission', 'A permission with a real-world consequence — opening a door, running a lockdown, changing who else is an admin. Marked with an amber warning so it is granted on purpose.'),
     ('Full Access', 'Every module in the catalogue is switched on for the role.'),
@@ -226,7 +226,7 @@ GLOSSARY = [
     ('Module', 'One section of the portal, matching the sidebar: Organization, Devices, Users, Doors / Access Levels, Schedules, Temporary Keys, Reports, Settings.'),
     ('Partial', 'At least one module in the catalogue is switched off for the role.'),
     ('Permission', 'One tick: a View or an Edit on a sub-module, or an Allow on an action.'),
-    ('Personal information', 'What a role may see and change about a person: their email, photo, credentials, app settings and door history.'),
+    ('Personal information', 'What a role may see and change about a user: their email, photo, credentials, app settings and door history.'),
     ('Portal access', 'The right to sign in to Sentritec One and operate it. Separate from door access.'),
     ('Sub-module', 'A page or tab inside a module, for example Doors inside Doors / Access Levels.'),
     ('KIV', 'Keep in view — a point still to be confirmed.'),
@@ -240,12 +240,12 @@ OVERVIEW_SHOT = None
 ROLES = [
     ('Full Access Admin', 'Reaches every module. The only role that can add or remove other admins and write new roles. Cannot be edited or deleted.'),
     ('Custom admin', 'Holds a role written here. Reaches only the modules that role switches on, and may act only where that role allows it.'),
-    ('Person (not an admin)', 'Has no portal access. Appears here only as a candidate when an admin is being added.'),
+    ('User (not an admin)', 'Has no portal access. Appears here only as a candidate when an admin is being added.'),
 ]
 CONSTRAINTS = [
-    'Web only. Roles cannot be written or changed from the Sentritec app.',
+    'Web only. Roles cannot be written or changed from the Sentritec Pass app.',
     'An admin holds exactly one role. Roles are not stacked.',
-    'A role grants portal rights only. Doors, credentials and the Sentritec app are never part of a role.',
+    'A role grants portal rights only. Doors, credentials and the Sentritec Pass app are never part of a role.',
     'Full Access Admin is fixed. It cannot be renamed, trimmed or deleted.',
     'The Dashboard is not in the permission catalogue: it only shows what the role can already reach elsewhere.',
     '[KIV] An admin editing their own role, or deleting the last Full Access Admin, is not blocked today. Whether it should be is still to be confirmed.',
@@ -253,14 +253,14 @@ CONSTRAINTS = [
 
 # ---------------------------------------------------------------- 3 Module Specification
 MODULE_ONE_LINE = ('Admins &amp; Roles decides who can operate Sentritec One and how far each of them reaches.')
-MODULE_PURPOSE = ('To let an organisation hand out exactly as much of the portal as each person needs, and no more.')
+MODULE_PURPOSE = ('To let an organisation hand out exactly as much of the portal as each user needs, and no more.')
 _ul = lambda items: '<ul>' + ''.join(f'<li>{x}</li>' for x in items) + '</ul>'
 ACTORS = [
     ('Full Access Admin', 'View', 'Both tabs, every role, and the admins holding each one.'),
     ('Full Access Admin', 'Create / edit', 'Admins, roles, the permissions on a role, and who holds it.'),
     ('Custom admin', 'View', _ul(['Only the modules their own role switches on',
                                   'This page at all only if their role allows Settings &rarr; Admins or Settings &rarr; Roles &amp; Permissions'])),
-    ('Person being promoted', 'Receive invitation', 'By email. The link opens the portal sign-in; their door access is untouched.'),
+    ('User being promoted', 'Receive invitation', 'By email. The link opens the portal sign-in; their door access is untouched.'),
 ]
 FRS_HINT = ('Seven requirements. FR-01 to FR-03 cover the admins, FR-04 to FR-07 the roles. Each block carries its own '
             'diagram, the screens it appears on, the records it writes and the rules that the steps alone do not make obvious.')
@@ -274,32 +274,32 @@ f.n('tab', 1, 0, ['Admins tab', 'two tabs on the page'])
 f.n('rows', 1, 1, ['Everyone with portal access'], 'system')
 f.n('state', 2, 1, ['Account state worked out', 'Active · Pending · Inactive'], 'system')
 f.n('list', 3, 0, ['List shown', 'name · email · role · state'])
-f.n('detail', 4, 0, ['Person opened'], 'ok')
+f.n('detail', 4, 0, ['User opened'], 'ok')
 f.e('open', 'tab'); f.e('tab', 'rows', via='down'); f.e('rows', 'state')
 f.e('state', 'list'); f.e('list', 'detail')
-figures.append(dict(id='fr1', svg=f.render('An admin opens the Admins tab; the system works out each account state and shows the list, from which a person can be opened.')))
+figures.append(dict(id='fr1', svg=f.render('An admin opens the Admins tab; the system works out each account state and shows the list, from which a user can be opened.')))
 
-f = Flow(['Admin', 'System', 'Person'], 6)
+f = Flow(['Admin', 'System', 'User'], 6)
 f.n('start', 0, 0, ['Admins → Add Admin'], 'start')
-f.n('pick', 1, 0, ['Existing person picked', 'email fills in'])
+f.n('pick', 1, 0, ['Existing user picked', 'email fills in'])
 f.n('role', 2, 0, ['Role chosen'])
 f.n('made', 3, 1, ['Portal access granted', 'door access untouched'], 'system')
 f.n('mail', 4, 2, ['Invitation emailed'], 'email')
 f.n('pending', 5, 1, ['Pending until first sign-in'], 'ok')
 f.e('start', 'pick'); f.e('pick', 'role'); f.e('role', 'made')
 f.e('made', 'mail'); f.e('mail', 'pending')
-figures.append(dict(id='fr2', svg=f.render('An existing person is picked, given a role and invited; they stay Pending until their first sign-in.')))
+figures.append(dict(id='fr2', svg=f.render('An existing user is picked, given a role and invited; they stay Pending until their first sign-in.')))
 
-f = Flow(['Admin', 'Person', 'System'], 6)
+f = Flow(['Admin', 'User', 'System'], 6)
 f.n('row', 0, 0, ['Row action chosen'], 'start')
 f.n('which', 1, 0, ['Send or remove?'], 'decision')
 f.n('confirm', 1, 2, ['Confirmation asked', 'warns what is lost'], 'alt')
 f.n('send', 2, 1, ['Invitation resent'], 'email')
-f.n('gone', 2, 2, ['Portal access removed', 'person record deleted'], 'system')
+f.n('gone', 2, 2, ['Portal access removed', 'user record deleted'], 'system')
 f.n('end', 3, 0, ['List updated'], 'ok')
 f.e('row', 'which'); f.e('which', 'send', 'send'); f.e('which', 'confirm', 'remove', via='down', kind='alt')
 f.e('confirm', 'gone'); f.e('gone', 'end'); f.e('send', 'end')
-figures.append(dict(id='fr3', svg=f.render('A row action either resends the invitation or, behind a confirmation, removes the person and their portal access.')))
+figures.append(dict(id='fr3', svg=f.render('A row action either resends the invitation or, behind a confirmation, removes the user and their portal access.')))
 
 f = Flow(['Admin', 'System'], 6)
 f.n('open', 0, 0, ['Roles & Permissions'], 'start')
@@ -345,7 +345,7 @@ figures.append(dict(id='fr7', svg=f.render('A custom role can be edited or delet
 
 # ---------------------------------------------------------------- FR definitions
 FRS = {
- 'fr1': dict(fid='FR-01', name='View the admin list',
+ 'fr1': dict(fid='FR-01', name='View admin list',
     claim='This list answers who operates the portal, not who opens doors. An admin who also badges in appears here and on the Users page, and the two lists report different things about them.',
     actor='Full Access Admin',
     surface='Web',
@@ -354,47 +354,47 @@ FRS = {
     steps=['Admin opens Settings &rarr; Admins &amp; Roles. The <b>Admins</b> tab opens first.',
            'The list shows everyone who holds portal access, with their name, email, admin role and account state.',
            'Admin narrows the list with the search box or a column filter.',
-           'Admin clicks a name to open that person&rsquo;s page, where their credentials and door access are managed.'],
+           'Admin clicks a name to open that user&rsquo;s page, where their credentials and door access are managed.'],
     post='The admin can see who operates the portal and which role each of them holds.',
-    alt=[f'The person has never signed in {B} their state reads <b>Pending</b>, whether or not the invitation went out.',
-         f'The person was switched off in Users {B} their state reads <b>Inactive</b> here too; the account is off everywhere.',
+    alt=[f'The user has never signed in {B} their state reads <b>Pending</b>, whether or not the invitation went out.',
+         f'The user was switched off in Users {B} their state reads <b>Inactive</b> here too; the account is off everywhere.',
          f'An admin holds no named role {B} the row reads <b>Full Access Admin</b>, which is what the account actually gets.',
-         f'A name is clicked {B} the back button on the person&rsquo;s page returns here, not to the Users list.']),
+         f'A name is clicked {B} the back button on the user&rsquo;s page returns here, not to the Users list.']),
 
- 'fr2': dict(fid='FR-02', name='Add an admin',
+ 'fr2': dict(fid='FR-02', name='Add admin',
     claim='Portal access is granted to someone who already exists. Nobody is created here, and nothing about their doors, credentials or app changes when they become an admin.',
     actor='Full Access Admin',
     surface='Web',
     trigger='The admin clicks <b>Add Admin</b> on the Admins tab.',
-    pre=['The person already exists in Users.',
-         'The person is not already an admin.'],
+    pre=['The user already exists in Users.',
+         'The user is not already an admin.'],
     steps=['Admin clicks <b>Add Admin</b>.',
-           'Admin types at least three letters of a name. The list of people who are not yet admins opens, and picking one fills in their email for confirmation.',
+           'Admin types at least three letters of a name. The list of users who are not yet admins opens, and picking one fills in their email for confirmation.',
            'Admin chooses the role the invitation carries. Full Access Admin is offered first.',
-           'Admin clicks <b>Invite</b>. The person appears on the Admins list holding that role.'],
-    post='The person holds portal access under the chosen role, and stays Pending until they sign in for the first time.',
-    alt=[f'No person is picked {B} the field is outlined in red and nothing is created.',
+           'Admin clicks <b>Invite</b>. The user appears on the Admins list holding that role.'],
+    post='The user holds portal access under the chosen role, and stays Pending until they sign in for the first time.',
+    alt=[f'No user is picked {B} the field is outlined in red and nothing is created.',
          f'Fewer than three letters are typed {B} the list stays closed, so the field reads as a search and not as a directory.',
-         f'The person is already an admin {B} they are not offered in the list.',
+         f'The user is already an admin {B} they are not offered in the list.',
          f'The invitation has not been sent yet {B} the row carries a highlighted send icon until it goes.']),
 
- 'fr3': dict(fid='FR-03', name='Invite or remove an admin',
-    claim='Removing an admin removes the person. Their portal access, their group memberships and their credentials go together, so this is never a way to demote somebody.',
+ 'fr3': dict(fid='FR-03', name='Invite / remove admin',
+    claim='Removing an admin removes the user. Their portal access, their group memberships and their credentials go together, so this is never a way to demote somebody.',
     actor='Full Access Admin',
     surface='Web',
     trigger='The admin clicks the send or the delete icon on an admin row.',
     pre=['The row exists on the Admins list.'],
     steps=['Admin clicks the send icon to issue or reissue the portal invitation. The send is stamped on the record.',
            'To take portal access away, admin clicks the delete icon instead.',
-           'A confirmation names the person and warns that their group memberships and credential records go with them, and that this cannot be undone.',
+           'A confirmation names the user and warns that their group memberships and credential records go with them, and that this cannot be undone.',
            'Admin confirms. The row leaves the list and the page reports what happened.'],
-    post='The person has been invited, or has been removed from both the Admins list and the Users list.',
-    alt=[f'The person was invited before {B} the icon reads Resend and sending again replaces the recorded send time.',
+    post='The user has been invited, or has been removed from both the Admins list and the Users list.',
+    alt=[f'The user was invited before {B} the icon reads Resend and sending again replaces the recorded send time.',
          f'The admin cancels the confirmation {B} nothing is written and the row stays.',
-         f'The person is deleted from their own page instead {B} the page returns here and reports the deletion.',
-         f'Only the portal rights should go, not the person {B} not supported today. See BR-08.']),
+         f'The user is deleted from their own page instead {B} the page returns here and reports the deletion.',
+         f'Only the portal rights should go, not the user {B} not supported today. See BR-08.']),
 
- 'fr4': dict(fid='FR-04', name='View the roles list',
+ 'fr4': dict(fid='FR-04', name='View roles list',
     claim='The list summarises reach, it does not define it. Full means every module is switched on; Partial means at least one is off, and says nothing about how much of the rest the role can actually do.',
     actor='Full Access Admin',
     surface='Web',
@@ -409,7 +409,7 @@ FRS = {
          f'A role is opened from the eye icon {B} it opens read-only whichever role it is, with a Close button and no Save.',
          f'A role holds no admins {B} the count reads 0; the role still exists and can be assigned later.']),
 
- 'fr5': dict(fid='FR-05', name='Create a role',
+ 'fr5': dict(fid='FR-05', name='Create role',
     claim='A new role starts with everything switched on and is trimmed down. That is deliberate: the author decides what to take away, which reads more honestly than building up from nothing and forgetting something.',
     actor='Full Access Admin',
     surface='Web',
@@ -418,7 +418,7 @@ FRS = {
     steps=['Admin clicks <b>New Role</b>. The editor opens with every module and every permission switched on.',
            'Admin names the role.',
            'On <b>Modules</b>, admin switches whole modules off, or opens one and trims it: each sub-module carries a View and an Edit, and each action carries a single Allow.',
-           'On <b>Privacy &amp; Personal Info</b>, admin sets what the role may see and change about a person.',
+           'On <b>Privacy &amp; Personal Info</b>, admin sets what the role may see and change about a user.',
            'Admin clicks <b>Create</b>. The role appears on the list, summarised as Full or Partial and stamped with who created it and when.'],
     post='The role exists and can be given to an admin.',
     alt=[f'No name {B} the field is outlined in red and nothing is created.',
@@ -427,23 +427,23 @@ FRS = {
          f'A module is switched off {B} its permissions stop counting and the card greys out; switching it back on restores what was ticked.',
          f'A permission carries an amber warning {B} it has a real-world consequence, such as opening a door, running a lockdown or changing who else is an admin.']),
 
- 'fr6': dict(fid='FR-06', name='Assign admins to a role',
-    claim='The assignment pane is also how somebody becomes an admin. Ticking a person who is not one yet grants them portal access when the role is saved.',
+ 'fr6': dict(fid='FR-06', name='Assign role',
+    claim='The assignment pane is also how somebody becomes an admin. Ticking a user who is not one yet grants them portal access when the role is saved.',
     actor='Full Access Admin',
     surface='Web',
     trigger='The admin opens a role and picks <b>Assigned Admin</b>.',
     pre=['The role already exists. The pane is not offered while a role is being created.'],
     steps=['Admin opens the role and picks <b>Assigned Admin</b>. The admins holding it are listed by name and email.',
            'Admin clicks the edit icon. A search field and a tick box against every row appear.',
-           'Admin searches any person and picks them to add, or unticks a listed admin to take the role away.',
+           'Admin searches any user and picks them to add, or unticks a listed admin to take the role away.',
            'Admin clicks <b>Save</b>. The role, its permissions and its assignment are written together.'],
     post='Everyone ticked holds this role, and everyone unticked no longer does.',
     alt=[f'The role is opened read-only {B} the pane lists who holds it and offers no edit.',
          f'Nobody holds the role yet {B} the pane says so and points at the edit icon.',
          f'The admin closes the editor without saving {B} nothing is written; the assignment is not applied on the tick.',
-         f'A person who is not yet an admin is ticked {B} they become one when the role is saved.']),
+         f'A user who is not yet an admin is ticked {B} they become one when the role is saved.']),
 
- 'fr7': dict(fid='FR-07', name='Edit or delete a role',
+ 'fr7': dict(fid='FR-07', name='Edit / delete role',
     claim='A role is live. Rewriting it changes what every admin holding it can reach, and deleting it takes their reach with it.',
     actor='Full Access Admin',
     surface='Web',
@@ -463,13 +463,13 @@ FRS = {
 UI_DIR = 'ui/admins-roles'
 UI = {
  'fr1': [('01-admin-list.webp', 'Settings → Admins & Roles, Admins tab. Five admins, one still Pending.', 'wide')],
- 'fr2': [('02-add-admin.webp', 'Add Admin. The name field searches people who are not yet admins; the email fills in read-only.', '')],
+ 'fr2': [('02-add-admin.webp', 'Add Admin. The name field searches users who are not yet admins; the email fills in read-only.', '')],
  'fr3': [],
  'fr4': [('04-roles-list.webp', 'The Roles & Permissions tab. The crown marks the system role, which carries no row menu.', 'wide')],
  'fr5': [('05-new-role.webp', 'New Role — every module switched on, with its permission tally on the right.', 'wide'),
          ('05-new-role-users-module.webp', 'The Users module opened: two sub-modules, each with its own actions beneath it.', 'wide'),
          ('05-new-role-search.webp', 'Searching the catalogue. Amber marks a permission with a real-world consequence; an action carries one Allow, not a View and an Edit.', 'wide'),
-         ('05-privacy-pane.webp', 'Privacy & Personal Info — what the role may see and change about a person.', 'wide')],
+         ('05-privacy-pane.webp', 'Privacy & Personal Info — what the role may see and change about a user.', 'wide')],
  'fr6': [('06-assigned-admin.webp', 'The Assigned Admin pane of a custom role.', 'wide')],
  'fr7': [('07-view-role.webp', 'The system role opened read-only: no Save, no assignment changes, Close only.', 'wide')],
 }
@@ -477,8 +477,8 @@ UI = {
 # ---------------------------------------------------------------- data model per FR
 DATA_MODEL = {
  'fr1': [
-    ('Admin', 'One person who may operate the portal. Not a record of its own: it is a person in Users carrying a role.', [
-        ('Person', 'Link to Person', 'Yes', '&mdash;', 'The same record the Users page manages. Name and email come from there.'),
+    ('Admin', 'One user who may operate the portal. Not a record of its own: it is a user in Users carrying a role.', [
+        ('User', 'Link to User', 'Yes', '&mdash;', 'The same record the Users page manages. Name and email come from there.'),
         ('Admin role', 'Link to Admin role', 'Yes', 'Full Access Admin', 'Exactly one. An admin with none set is treated as Full Access Admin.'),
         ('Invitation sent', 'Date and time', 'No', '&mdash;', 'Stamped on each send; only the most recent send is kept.'),
         ('First signed in', 'Date and time', 'No', '&mdash;', 'Set on the first sign-in. Until it is set, the account state reads Pending.'),
@@ -518,23 +518,23 @@ DATA_MODEL = {
 RULES = {
  'fr1': [
     ('Account state is worked out, not typed',
-     'A person switched off in Users reads Inactive. Otherwise an admin who has signed in reads Active, and one who never has reads Pending.'),
+     'A user switched off in Users reads Inactive. Otherwise an admin who has signed in reads Active, and one who never has reads Pending.'),
     ('This list and the Users list answer different questions',
      'Admins reports the portal account; Users reports door access. An admin with a group or a credential appears on both, with a different state on each.'),
     ('No role means Full Access',
      'An admin record with no role set is treated as Full Access Admin everywhere, so an account can never end up reaching nothing by accident.'),
  ],
  'fr2': [
-    ('Only an existing person can be made an admin',
-     'Promoting somebody never creates a person. They are added in Users first, and their doors, credentials and app access are untouched by the promotion.'),
+    ('Only an existing user can be made an admin',
+     'Promoting somebody never creates a user. They are added in Users first, and their doors, credentials and app access are untouched by the promotion.'),
     ('The picker opens on the third letter',
      'Typing fewer than three letters leaves it closed, so the field reads as a search and never as a list of everybody in the organisation.'),
  ],
  'fr3': [
-    ('Removing an admin removes the person',
+    ('Removing an admin removes the user',
      'There is no demote. The confirmation says so, and the row leaves both this list and the Users list.'),
-    ('Taking portal rights away without deleting the person',
-     KIV('Changing an admin back to an ordinary person, keeping their doors and credentials, is not supported today and is still to be confirmed.')),
+    ('Taking portal rights away without deleting the user',
+     KIV('Changing an admin back to an ordinary user, keeping their doors and credentials, is not supported today and is still to be confirmed.')),
  ],
  'fr4': [
     ('Full and Partial describe modules only',
@@ -560,7 +560,7 @@ RULES = {
     ('Assignment is written with the role',
      'Ticking somebody changes nothing until Save. Closing the editor discards it.'),
     ('Assigning is also promoting',
-     'Anyone in the organisation can be ticked here. A person who is not yet an admin becomes one when the role is saved.'),
+     'Anyone in the organisation can be ticked here. A user who is not yet an admin becomes one when the role is saved.'),
  ],
  'fr7': [
     ('A change to a role reaches its holders at once',
@@ -768,7 +768,8 @@ figure.fig figcaption b{color:var(--ink-soft)}
 .entity h4{margin:0 0 2px}
 .entity p{font-size:12.8px;color:var(--muted);margin-bottom:6px}
 table.dm td:first-child{font-weight:600;color:var(--ink)}
-table.dm td:nth-child(2),table.dm td:nth-child(3),table.dm td:nth-child(4){white-space:nowrap}
+table.dm td:nth-child(2),table.dm td:nth-child(3){white-space:nowrap}
+table.dm th:last-child,table.dm td:last-child{width:38%;min-width:220px}
 tr.kiv td{background:#FFF3B0}
 .ui-label{margin-top:18px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.14em;color:var(--muted)}
 .shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:8px}
@@ -833,6 +834,8 @@ SHELL_TAIL = r'''
 .toc-bar a:hover{color:var(--chrome);text-shadow:0 0 .6px currentColor,0 0 .6px currentColor}
 .toc-bar .k{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--chrome)}
 .toc-bar .lbl{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);flex:none}
+.toc-bar .tb-close{order:99;margin-left:auto;border:0;background:none;cursor:pointer;font-size:16px;line-height:1;color:var(--muted);padding:4px 8px;border-radius:6px}
+.toc-bar .tb-close:hover{color:var(--ink);background:var(--surface-sunk)}
 body.tocbar-on .toc-bar{transform:translateY(0);visibility:visible}
 body.tocbar-on .gloss-fab{top:50px}
 .gloss-fab{transition:top .18s ease}
@@ -845,7 +848,7 @@ body{background:#fff}
 section.sec{break-before:page}}
 </style>
 <script>
-(function(){var t=document.querySelector('nav.toc');if(!t)return;new IntersectionObserver(function(e){var r=e[0];var on=!r.isIntersecting&&r.boundingClientRect.top<0;document.body.classList.toggle('tocbar-on',on);try{parent.postMessage({sentritecTocbar:on},'*')}catch(err){}},{threshold:0}).observe(t)})();
+(function(){var t=document.querySelector('nav.toc');if(!t)return;function sync(on){document.body.classList.toggle('tocbar-on',on);try{parent.postMessage({sentritecTocbar:on},'*')}catch(err){}}new IntersectionObserver(function(e){var r=e[0];sync(!r.isIntersecting&&r.boundingClientRect.top<0&&!window.__tocbarHidden)},{threshold:0}).observe(t);var c=document.getElementById('tb-close');if(c)c.addEventListener('click',function(){window.__tocbarHidden=true;sync(false)});})();
 </script>
 
 <div class="lightbox" id="lightbox" hidden><img alt=""></div>
@@ -885,7 +888,7 @@ if(!sheets.length)return;var badge=document.getElementById('page-badge'),t;
 addEventListener('scroll',function(){var mid=innerHeight/2,idx=-1;
 for(var i=0;i<sheets.length;i++){var r=sheets[i].getBoundingClientRect();if(r.top<=mid&&r.bottom>=mid){idx=i;break}}
 if(idx<0){idx=(sheets[0].getBoundingClientRect().top>mid)?0:sheets.length-1}
-badge.textContent='Page '+(idx+1);badge.classList.add('on');
+var h=sheets[idx]?sheets[idx].querySelector('h4[id^="fr-"]'):null;var fr=h?h.id:null;if(fr!==window.__lastFr){window.__lastFr=fr;try{parent.postMessage({sentritecActiveFr:fr},'*')}catch(e){}}badge.textContent='Page '+(idx+1);badge.classList.add('on');
 clearTimeout(t);t=setTimeout(function(){badge.classList.remove('on')},900)},{passive:true});
 })();
 </script>
@@ -899,7 +902,7 @@ addEventListener('resize',fit);})();
 </script>
 <script>
 (function(){var k='srs.scroll:'+location.pathname;
-try{var y=parseFloat(localStorage.getItem(k));if(!isNaN(y)&&y>0)requestAnimationFrame(function(){window.scrollTo(0,y)})}catch(e){}
+if(!location.hash)try{var y=parseFloat(localStorage.getItem(k));if(!isNaN(y)&&y>0)requestAnimationFrame(function(){window.scrollTo(0,y)})}catch(e){}
 var t;addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(function(){try{localStorage.setItem(k,window.scrollY)}catch(e){}},150)},{passive:true})
 })();
 </script>
@@ -1018,10 +1021,14 @@ for i, fg in enumerate(figures):
     shots = ''.join(shot(*u) for u in UI.get(fg['id'], []))
     shots_html = f'<p class="ui-label">SCREENS</p><div class="shots">{shots}</div>' if shots else ''
 
-    ents = ''.join(
-        f'<div class="entity"><h4>{esc(nm)}</h4><p>{note}</p><div style="overflow-x:auto">'
-        + table(['Field', 'Type', 'Required', 'Default', 'Rules'], rws, 'sub dm') + '</div></div>'
-        for nm, note, rws in DATA_MODEL.get(fg['id'], []))
+    # An entity may carry its own headers as a 4th element. Default is the
+    # form-style set; list/record entities use Field/Type/Filter/Rules.
+    def _ent(e):
+        nm, note, rws = e[0], e[1], e[2]
+        hdrs = e[3] if len(e) > 3 else ['Field', 'Type', 'Required', 'Default', 'Rules']
+        return (f'<div class="entity"><h4>{esc(nm)}</h4><p>{note}</p><div style="overflow-x:auto">'
+                + table(hdrs, rws, 'sub dm') + '</div></div>')
+    ents = ''.join(_ent(e) for e in DATA_MODEL.get(fg['id'], []))
     data_html = f'<p class="ui-label">DATA MODEL</p>{ents}' if ents else ''
 
     brs = []
@@ -1042,7 +1049,7 @@ for i, fg in enumerate(figures):
 </div></section>''')
 
 # sticky contents bar, then the shell's styles and scripts
-bar = ['<div class="toc-bar" id="toc-bar"><div class="in"><span class="lbl">Contents</span>']
+bar = ['<div class="toc-bar" id="toc-bar"><div class="in"><button type="button" class="tb-close" id="tb-close" title="Hide contents bar" aria-label="Hide contents bar">×</button><span class="lbl">Contents</span>']
 for a, n, t, kids in NAV:
     menu = ''.join(f'<a href="#{ka}"><span class="k">{kn}</span>{kt}</a>' for ka, kn, kt in kids)
     bar.append(f'<span class="tb-item"><a href="#{a}"><span class="k">{n}</span>{t}</a>'

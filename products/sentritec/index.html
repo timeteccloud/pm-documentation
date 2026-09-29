@@ -286,24 +286,122 @@
       background: var(--highlight);
     }
 
-    .draft-badge {
-      display: inline-block;
-      margin-left: 8px;
-      padding: 1px 6px;
-      font-size: 11px;
+    .doc-row {
+      display: flex;
+      align-items: center;
+    }
+
+    .doc-row .template-link {
+      flex: 1;
+      width: auto;
+      min-width: 0;
+    }
+
+    .sec-toggle {
+      border: 0;
+      background: none;
+      cursor: pointer;
+      color: var(--text-muted);
+      padding: 6px 14px 6px 8px;
+      line-height: 0;
+    }
+
+    .sec-toggle:hover { color: var(--text); }
+    .sec-toggle svg { transition: transform 0.15s; }
+    .sec-toggle.open svg { transform: rotate(180deg); }
+
+    /* Functional-requirement rows under an SRS document. */
+    .fr-link {
+      position: relative;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      width: 100%;
+      padding: 6px 20px 6px 34px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      background: none;
+      border: 0;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background-color 0.12s;
+    }
+
+    .fr-link:hover {
+      background: var(--highlight);
+      color: var(--text);
+    }
+
+    /* Indent rail — continuous line beside the FR list; the active
+       row's segment takes the selected colour. */
+    .fr-link::before {
+      content: "";
+      position: absolute;
+      left: 22px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--border);
+    }
+
+    .fr-link.active::before {
+      background: #616794;
+    }
+
+    .fr-link.active {
       font-weight: 600;
-      color: #191919;
-      background: #F3F4F6;
-      border: 1px solid #D1D5DB;
-      border-radius: 4px;
-      vertical-align: 1px;
+      color: #616794;
+    }
+
+    /* Breathing room where an FR list meets the next document. */
+    .fr-link + .doc-row,
+    .fr-link + .template-link {
+      margin-top: 7px;
+    }
+
+    .fr-link.active .fr-code {
+      color: #616794;
+    }
+
+    .fr-code {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      flex: none;
+    }
+
+    .draft-badge {
+      display: inline-flex;
+      margin-left: auto;
+      padding-left: 8px;
+      color: var(--text-muted);
+      line-height: 0;
+      flex: none;
+    }
+
+    /* Doc rows lay out as label | draft icon (right-aligned). */
+    .doc-row .template-link {
+      display: flex;
+      align-items: center;
+    }
+
+    .doc-label {
+      min-width: 0;
     }
 
     .template-link.active {
       background: var(--highlight);
       font-weight: 600;
-      border-right: 3px solid var(--accent);
-      padding-right: 17px;
+    }
+
+    /* In a doc-row the highlight spans the FULL row (title + chevron). */
+    .doc-row:has(.template-link.active) {
+      background: var(--highlight);
+    }
+
+    .doc-row .template-link.active {
+      background: none;
     }
 
     /* Search-match highlighting in the sidebar */
@@ -682,6 +780,15 @@
         // Formal document name — shown as the hover tooltip.
         fullName: 'ST220926-1 - SentriTec One - (Dashboard) SRS',
         description: 'Software Requirement Specification for the organization admin dashboard.',
+        // Functional requirements — keep in step with the generator.
+        sections: [
+          { id: 'fr-01', code: 'FR-01', label: 'Choose a scope', full: 'Choose a scope' },
+          { id: 'fr-02', code: 'FR-02', label: 'Review devices', full: 'Review devices' },
+          { id: 'fr-03', code: 'FR-03', label: 'Review door alarms', full: 'Review door alarms' },
+          { id: 'fr-04', code: 'FR-04', label: 'Review door status', full: 'Review door status' },
+          { id: 'fr-05', code: 'FR-05', label: 'Monitor live events', full: 'Monitor live events' },
+          { id: 'fr-06', code: 'FR-06', label: 'Review occupancy', full: 'Review occupancy' },
+        ],
       },
       {
         folder: 'srs',
@@ -690,7 +797,18 @@
         label: 'Users & User Groups SRS',
         draft: true,
         fullName: 'ST220926-2 - SentriTec One - (Users & User Groups) SRS',
-        description: 'Software Requirement Specification for the Users module: the user list, adding and importing people, credentials, invitations, bulk actions, and user groups.',
+        description: 'Software Requirement Specification for the Users module: the user list, adding and importing users, credentials, invitations, bulk actions, and user groups.',
+        sections: [
+          { id: 'fr-01', code: 'FR-01', label: 'View user list', full: 'View user list' },
+          { id: 'fr-02', code: 'FR-02', label: 'Add user', full: 'Add user' },
+          { id: 'fr-03', code: 'FR-03', label: 'Import users', full: 'Import users' },
+          { id: 'fr-04', code: 'FR-04', label: 'Manage credentials', full: 'Manage credentials' },
+          { id: 'fr-05', code: 'FR-05', label: 'Send invitation', full: 'Send invitation' },
+          { id: 'fr-06', code: 'FR-06', label: 'Edit users in bulk', full: 'Edit users in bulk' },
+          { id: 'fr-07', code: 'FR-07', label: 'Create user group', full: 'Create user group' },
+          { id: 'fr-08', code: 'FR-08', label: 'Edit user group', full: 'Edit user group' },
+          { id: 'fr-09', code: 'FR-09', label: 'Import SCIM groups', full: 'Import SCIM groups' },
+        ],
       },
       {
         folder: 'srs',
@@ -700,6 +818,15 @@
         draft: true,
         fullName: 'ST220926-3 - SentriTec One - (Admins, Roles & Permissions) SRS',
         description: 'Software Requirement Specification for portal admins and admin roles: adding admins, writing a role, the permission catalogue, and assigning roles.',
+        sections: [
+          { id: 'fr-01', code: 'FR-01', label: 'View admin list', full: 'View admin list' },
+          { id: 'fr-02', code: 'FR-02', label: 'Add admin', full: 'Add admin' },
+          { id: 'fr-03', code: 'FR-03', label: 'Invite / remove admin', full: 'Invite / remove admin' },
+          { id: 'fr-04', code: 'FR-04', label: 'View roles list', full: 'View roles list' },
+          { id: 'fr-05', code: 'FR-05', label: 'Create role', full: 'Create role' },
+          { id: 'fr-06', code: 'FR-06', label: 'Assign role', full: 'Assign role' },
+          { id: 'fr-07', code: 'FR-07', label: 'Edit / delete role', full: 'Edit / delete role' },
+        ],
       },
 
       // --- Others (folder: standalone pages and reference material, not mailers) ---
@@ -821,6 +948,7 @@
           if (!q) return true;
           const haystack = [
             t.label, t.file, t.category, t.description,
+            ...(t.sections || []).map((s) => s.code + ' ' + s.label + ' ' + (s.full || '')),
           ].filter(Boolean).join(' ').toLowerCase();
           return haystack.includes(q);
         });
@@ -858,19 +986,83 @@
           // Document name only — file paths are developer noise in
           // every folder (SRS, mailers and others alike). Draft docs
           // carry an amber badge.
-          btn.innerHTML = highlightMatch(t.label, q)
-            + (t.draft ? '<span class="draft-badge">Draft</span>' : '');
-          // (tag style — squared corners, sentence case)
+          btn.innerHTML = '<span class="doc-label">' + highlightMatch(t.label, q) + '</span>'
+            + (t.draft ? '<span class="draft-badge" title="Draft - PDT In Review">'
+              + '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 22H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v9.5"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M13.378 15.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"></path></svg></span>' : '');
           btn.addEventListener('click', () => select(t._idx));
-          list.appendChild(btn);
+
+          if (!t.sections) {
+            list.appendChild(btn);
+          } else {
+            // Row = document button + collapse chevron for its FR list.
+            const row = document.createElement('div');
+            row.className = 'doc-row';
+            row.appendChild(btn);
+            const open = expandedDocs.has(t._idx);
+            const tg = document.createElement('button');
+            tg.className = 'sec-toggle' + (open ? ' open' : '');
+            tg.title = open ? 'Hide functions' : 'Show functions';
+            tg.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>';
+            tg.addEventListener('click', (e) => {
+              e.stopPropagation();
+              if (expandedDocs.has(t._idx)) expandedDocs.delete(t._idx);
+              else expandedDocs.add(t._idx);
+              renderSidebar(searchInput.value);
+            });
+            row.appendChild(tg);
+            list.appendChild(row);
+          }
+
+          // Functional requirements under an SRS document — shown when
+          // expanded, and always for search hits so a reader can find
+          // a function without knowing which SRS holds it.
+          (t.sections || []).forEach((sec) => {
+            const hay = (sec.code + ' ' + sec.label + ' ' + (sec.full || '')).toLowerCase();
+            const hit = q && hay.includes(q);
+            if (q ? !hit : !expandedDocs.has(t._idx)) return;
+            const fb = document.createElement('button');
+            fb.className = 'fr-link';
+            fb.title = sec.code + ' — ' + (sec.full || sec.label);
+            if (t._idx === activeIndex && sec.id === activeSection) fb.classList.add('active');
+            fb.innerHTML = '<span class="fr-code">' + escapeHtml(sec.code) + '</span>'
+              + highlightMatch(sec.label, q);
+            fb.addEventListener('click', () => jumpToSection(t._idx, sec.id));
+            list.appendChild(fb);
+          });
         });
       });
+    }
+
+    // Which documents show their FR list. The open document is
+    // expanded automatically; the chevron toggles any of them.
+    const expandedDocs = new Set();
+
+    // Open (if needed) and scroll the document to one FR heading.
+    let pendingAnchor = null;
+    let activeSection = null;
+    function jumpToSection(idx, secId) {
+      activeSection = secId;
+      if (activeIndex !== idx) {
+        pendingAnchor = secId;
+        select(idx);
+        renderSidebar(searchInput.value);
+        return;
+      }
+      const iframe = preview.querySelector('iframe');
+      const tpl = TEMPLATES[idx];
+      if (iframe && tpl) {
+        const base = (viewMode === 'example' && tpl.example) ? tpl.example : tpl.file;
+        iframe.src = base + '#' + secId;
+      }
+      renderSidebar(searchInput.value);
     }
 
     function select(idx) {
       const tpl = TEMPLATES[idx];
       if (!tpl) return;
       activeIndex = idx;
+      // A plain document click clears any highlighted FR.
+      if (!pendingAnchor) activeSection = null;
 
       // Deep links can point into the other folder — switch to it so the
       // sidebar shows the selection.
@@ -904,6 +1096,10 @@
 
       // Track in URL hash so a refresh keeps the selection.
       history.replaceState(null, '', `#${encodeURIComponent(tpl.file)}`);
+
+      // Rebuild the list so the document's FR rows appear under it.
+      expandedDocs.add(idx);
+      renderSidebar(searchInput.value);
     }
 
     function loadIntoIframe(tpl) {
@@ -912,7 +1108,9 @@
       iframe.title = tpl.label;
       // Paired-file convention: Template view loads tpl.file directly,
       // Example view loads its tpl.example sibling (already substituted).
-      iframe.src = (viewMode === 'example' && tpl.example) ? tpl.example : tpl.file;
+      iframe.src = ((viewMode === 'example' && tpl.example) ? tpl.example : tpl.file)
+        + (pendingAnchor ? '#' + pendingAnchor : '');
+      pendingAnchor = null;
       // Viewer-only cosmetics: thin the previewed document's scrollbar
       // to match the shell. Same-origin, so we can inject a style tag —
       // the template files on disk are never touched.
@@ -1014,6 +1212,15 @@
       }
       if (e.data && typeof e.data.sentritecLightbox === 'boolean') {
         document.body.classList.toggle('lightbox-open', e.data.sentritecLightbox);
+      }
+      // Scroll-spy: the document reports which FR is in view, and the
+      // sidebar's bold row follows the reader.
+      if (e.data && 'sentritecActiveFr' in e.data) {
+        const fr = e.data.sentritecActiveFr;
+        if (fr !== activeSection) {
+          activeSection = fr;
+          renderSidebar(searchInput.value);
+        }
       }
     });
 
