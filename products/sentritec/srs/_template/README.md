@@ -46,6 +46,12 @@ READABILITY") — read it before filling content. The short version:
 - Examples always use the same persona: **Ali Rahman**, a user in the **Finance**
   group. Short and memorable; don't invent other example names.
 
+The worked reference for tone is the Users SRS's **FR-01 (View user list)** —
+match it: an actor-led claim that inventories the screen, steps that are
+actions only, "—" postconditions for view-only FRs, per-value bullet lists for
+status rules (value — cause; effect), vocabulary identical to the UI, and
+every fact checked against the running code.
+
 ## House rules baked into the shell
 
 Change these in the generator only, and apply the change to every SRS at once so the

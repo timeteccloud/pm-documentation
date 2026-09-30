@@ -263,7 +263,7 @@ ACTORS = [
                                   'This page at all only if their role allows Settings &rarr; Admins or Settings &rarr; Roles &amp; Permissions'])),
     ('User being promoted', 'Receive invitation', 'By email. The link opens the portal sign-in; their door access is untouched.'),
 ]
-FRS_HINT = ('Seven requirements. FR-01 to FR-03 cover the admins, FR-04 to FR-07 the roles. Each block carries its own '
+FRS_HINT = ('Seven requirements: FR-01 to FR-03 cover the admins, FR-04 to FR-07 cover the roles. Each has its own '
             'diagram, the screens it appears on, the records it writes and the rules that the steps alone do not make obvious.')
 
 # ---------------------------------------------------------------- diagrams, one per FR
@@ -273,7 +273,7 @@ f = Flow(['Admin', 'System'], 6)
 f.n('open', 0, 0, ['Settings → Admins'], 'start')
 f.n('tab', 1, 0, ['Admins tab', 'two tabs on the page'])
 f.n('rows', 1, 1, ['Everyone with portal access'], 'system')
-f.n('state', 2, 1, ['Account state worked out', 'Active · Pending · Inactive'], 'system')
+f.n('state', 2, 1, ['Account state set', 'Active · Pending · Inactive'], 'system')
 f.n('list', 3, 0, ['List shown', 'name · email · role · state'])
 f.n('detail', 4, 0, ['User opened'], 'ok')
 f.e('open', 'tab'); f.e('tab', 'rows', via='down'); f.e('rows', 'state')
@@ -377,7 +377,7 @@ FRS = {
     alt=[f'No user is picked {B} the field is outlined in red and nothing is created.',
          f'Fewer than three letters are typed {B} the list stays closed, so the field reads as a search and not as a directory.',
          f'The user is already an admin {B} they are not offered in the list.',
-         f'The invitation has not been sent yet {B} the row carries a highlighted send icon until it goes.']),
+         f'The invitation has not been sent yet {B} the row shows a highlighted send icon until it is sent.']),
 
  'fr3': dict(fid='FR-03', name='Invite / remove admin',
     claim='Removing an admin removes the user. Their portal access, their group memberships and their credentials go together, so this is never a way to demote somebody.',
@@ -418,7 +418,7 @@ FRS = {
     pre=['The admin is on the Roles &amp; Permissions tab.'],
     steps=['Admin clicks <b>New Role</b>. The editor opens with every module and every permission switched on.',
            'Admin names the role.',
-           'On <b>Modules</b>, admin switches whole modules off, or opens one and trims it: each sub-module carries a View and an Edit, and each action carries a single Allow.',
+           'On <b>Modules</b>, admin switches whole modules off, or opens one and trims it: each sub-module has a View and an Edit, and each action has a single Allow.',
            'On <b>Privacy &amp; Personal Info</b>, admin sets what the role may see and change about a user.',
            'Admin clicks <b>Create</b>. The role appears on the list, summarised as Full or Partial and stamped with who created it and when.'],
     post='The role exists and can be given to an admin.',
@@ -426,7 +426,7 @@ FRS = {
          f'A permission is hard to find {B} the search box narrows the list to matching modules and sub-modules and opens them as it goes.',
          f'The whole role should start empty {B} <b>Disable All</b> clears every module, and <b>Enable All</b> puts them all back.',
          f'A module is switched off {B} its permissions stop counting and the card greys out; switching it back on restores what was ticked.',
-         f'A permission carries an amber warning {B} it has a real-world consequence, such as opening a door, running a lockdown or changing who else is an admin.']),
+         f'A permission is marked amber {B} it has a real-world consequence, such as opening a door, running a lockdown or changing who else is an admin.']),
 
  'fr6': dict(fid='FR-06', name='Assign role',
     claim='The assignment pane is also how somebody becomes an admin. Ticking a user who is not one yet grants them portal access when the role is saved.',
@@ -454,7 +454,7 @@ FRS = {
            'Admin renames the role, changes which modules and permissions it carries, or changes who holds it.',
            'Admin clicks <b>Save</b>. The list reports the role was updated and stamps who changed it and when.',
            'To remove the role entirely, admin picks <b>Delete role</b> from the same menu.'],
-    post='The role carries the new permissions, or no longer exists.',
+    post='The role has the new permissions, or no longer exists.',
     alt=[f'The role is Full Access Admin {B} no row menu is offered. The row opens read-only and nothing on it can be changed.',
          f'The role is deleted while admins still hold it {B} it leaves the list at once. What those admins fall back to is not decided. See <a href="#br-19">BR-19</a>.',
          f'The role was written before a new permission was added to the portal {B} the new permission opens switched on, so a saved role is never left with a gap in it.']),
@@ -466,10 +466,10 @@ UI = {
  'fr1': [('01-admin-list.webp', 'Settings → Admins & Roles, Admins tab. Five admins, one still Pending.', 'wide')],
  'fr2': [('02-add-admin.webp', 'Add Admin. The name field searches users who are not yet admins; the email fills in read-only.', '')],
  'fr3': [],
- 'fr4': [('04-roles-list.webp', 'The Roles & Permissions tab. The crown marks the system role, which carries no row menu.', 'wide')],
+ 'fr4': [('04-roles-list.webp', 'The Roles & Permissions tab. The crown marks the system role, which has no row menu.', 'wide')],
  'fr5': [('05-new-role.webp', 'New Role — every module switched on, with its permission tally on the right.', 'wide'),
          ('05-new-role-users-module.webp', 'The Users module opened: two sub-modules, each with its own actions beneath it.', 'wide'),
-         ('05-new-role-search.webp', 'Searching the catalogue. Amber marks a permission with a real-world consequence; an action carries one Allow, not a View and an Edit.', 'wide'),
+         ('05-new-role-search.webp', 'Searching the catalogue. Amber marks a permission with a real-world consequence; an action has one Allow, not a View and an Edit.', 'wide'),
          ('05-privacy-pane.webp', 'Privacy & Personal Info — what the role may see and change about a user.', 'wide')],
  'fr6': [('06-assigned-admin.webp', 'The Assigned Admin pane of a custom role.', 'wide')],
  'fr7': [('07-view-role.webp', 'The system role opened read-only: no Save, no assignment changes, Close only.', 'wide')],
@@ -518,8 +518,8 @@ DATA_MODEL = {
 # ---------------------------------------------------------------- business rules per FR
 RULES = {
  'fr1': [
-    ('Account state is worked out, not typed',
-     'A user switched off in Users reads Inactive. Otherwise an admin who has signed in reads Active, and one who never has reads Pending.'),
+    ('Account state',
+     '<ul><li><b>Inactive</b> &mdash; the user is switched off in Users; they cannot sign in.</li><li><b>Active</b> &mdash; the admin has signed in to the portal at least once.</li><li><b>Pending</b> &mdash; invited as an admin but has never signed in.</li></ul>The system sets it; an admin cannot type it.'),
     ('This list and the Users list answer different questions',
      'Admins reports the portal account; Users reports door access. An admin with a group or a credential appears on both, with a different state on each.'),
     ('No role means Full Access',
@@ -679,7 +679,7 @@ table.spec li+li{margin-top:4px}
 table.sub{width:100%;border-collapse:collapse;font-size:13px}
 table.sub th{text-align:left;font-weight:600;color:var(--ink);background:#F7F6F3;padding:6px 10px;border:1px solid var(--rule)}
 table.sub td{vertical-align:top;padding:6px 10px;border:1px solid var(--rule);color:var(--ink-soft)}
-table.sub td:first-child{width:30%;font-weight:600;color:var(--ink)}table.sub tr.cont td:first-child{width:auto;font-weight:400;color:var(--ink-soft)}table.sub td a,table.spec td a{color:var(--chrome);font-weight:500;text-decoration:underline;text-underline-offset:2px}table.sub td a:hover,table.spec td a:hover{color:var(--chrome-soft)}figure[id^="fig-"],span[id^="br-"]{scroll-margin-top:64px}
+table.sub td:first-child{width:30%;font-weight:600;color:var(--ink)}table.sub tr.cont td:first-child{width:auto;font-weight:400;color:var(--ink-soft)}table.sub td a,table.spec td a{color:var(--chrome);font-weight:500;text-decoration:underline;text-underline-offset:2px}table.sub td a:hover,table.spec td a:hover{color:var(--chrome-soft)}figure[id^="fig-"],span[id^="br-"],h4[id^="ent-"]{scroll-margin-top:64px}
 table.sub td p{margin:0 0 6px}
 .cell-note{display:block;margin-top:7px;padding:6px 10px;background:#F7F6F3;border-left:2px solid var(--chrome-soft);border-radius:0 4px 4px 0;color:var(--muted);font-size:12.4px;line-height:1.5}
 .cell-note b{font-weight:600;color:var(--ink-soft)}
@@ -707,7 +707,7 @@ table.states td:first-child{width:16%}table.states td:nth-child(2){width:34%}
 figure.shot{margin:0;animation:none;padding:0}
 figure.shot.wide{grid-column:1/-1}
 .sec>figure.shot{margin-top:16px}
-figure.shot img{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:10px;box-shadow:var(--shadow);background:#fff;transition:transform .2s}
+figure.shot img{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:10px;box-shadow:var(--shadow);background:#fff;transition:transform .2s}figure.shot.modal img{width:auto;max-width:min(100%,400px);margin:0 auto}
 figure.shot a:hover img{transform:translateY(-2px)}
 figure.shot figcaption{margin-top:7px;font-size:12.8px;color:var(--muted)}
 figure.shot figcaption b{color:var(--ink-soft)}
@@ -769,7 +769,7 @@ figure.fig figcaption b{color:var(--ink-soft)}
 .entity h4{margin:0 0 2px}
 .entity p{font-size:12.8px;color:var(--muted);margin-bottom:6px}
 table.dm td:first-child{font-weight:600;color:var(--ink);width:16%}.dm-foot{margin:8px 0 0;font-size:12.8px;color:var(--muted)}
-table.dm td:nth-child(2),table.dm td:nth-child(3):not(:last-child){white-space:nowrap}table.dm .enum-vals{white-space:normal;max-width:200px;font-size:12.3px;line-height:1.5;color:var(--muted);margin-top:3px}
+table.dm td:nth-child(2),table.dm td:nth-child(3):not(:last-child){white-space:nowrap}table.dm .enum-vals{white-space:normal;max-width:200px;font-size:12.3px;line-height:1.5;color:var(--muted);margin-top:3px}.car{position:relative;margin-top:8px}.car-vp{overflow:hidden}.car-track{display:flex;transition:transform .35s cubic-bezier(.2,.7,.3,1)}.car-track>figure{flex:0 0 100%;min-width:100%;margin:0;padding-top:8px;animation:none}.car-btn{position:absolute;top:45%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:1px solid var(--rule-strong);background:var(--surface);color:var(--chrome);font-size:20px;line-height:1;cursor:pointer;box-shadow:var(--shadow);z-index:2;display:flex;align-items:center;justify-content:center;padding:0}.car-prev{left:10px}.car-next{right:10px}.car-btn:hover:not(:disabled){background:var(--sunk);border-color:var(--chrome-soft);color:var(--chrome)}.car-btn:disabled{opacity:.3;cursor:default}.car-dots{display:flex;gap:7px;justify-content:center;margin-top:10px}.car-dots span{width:8px;height:8px;border-radius:50%;background:var(--rule-strong);cursor:pointer}.car-dots span.on{background:var(--chrome)}
 table.dm th:last-child,table.dm td:last-child{width:38%;min-width:220px}
 tr.kiv td{background:#FFF3B0}
 .ui-label{margin-top:18px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.14em;color:var(--muted)}
@@ -857,23 +857,40 @@ section.sec{break-before:page}}
 .lightbox{position:fixed;inset:0;z-index:80;background:rgba(20,19,17,.85);display:flex;align-items:center;justify-content:center;padding:28px;cursor:zoom-out}
 .lightbox[hidden]{display:none}
 .lightbox img{max-width:96%;max-height:96%;border-radius:6px;box-shadow:0 12px 48px rgba(0,0,0,.5);background:#fff}
-figure a{cursor:zoom-in}
+figure a:has(img){cursor:zoom-in}a.zoom{cursor:zoom-in;display:block}figcaption a{cursor:pointer}
 figure.fig .canvas{cursor:zoom-in}
-.lightbox .lb-svg{width:min(96vw,1500px);height:auto;max-height:94vh;background:#fff;border-radius:6px;box-shadow:0 12px 48px rgba(0,0,0,.5);padding:18px;box-sizing:border-box}
+.lightbox .lb-svg{width:min(96vw,1500px);height:auto;max-height:94vh;background:#fff;border-radius:6px;box-shadow:0 12px 48px rgba(0,0,0,.5);padding:18px;box-sizing:border-box}.lightbox .lb-nav{position:fixed;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.45);color:#fff;font-size:26px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:81;padding:0}.lightbox .lb-prev{left:22px}.lightbox .lb-next{right:22px}.lightbox .lb-nav:hover:not(:disabled){background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.6)}.lightbox .lb-nav:disabled{opacity:.3;cursor:default}
 @media print{.lightbox{display:none}}
 </style>
 <script>
 (function(){var lb=document.getElementById('lightbox'),im=lb.querySelector('img');
+var gal=null,gi=0;
+var prev=document.createElement('button');prev.type='button';prev.className='lb-nav lb-prev';prev.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>';
+var next=document.createElement('button');next.type='button';next.className='lb-nav lb-next';next.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';
+lb.appendChild(prev);lb.appendChild(next);
+function sync(){var has=!!(gal&&gal.length>1);prev.style.display=has?'':'none';next.style.display=has?'':'none';
+if(has){prev.disabled=gi===0;next.disabled=gi===gal.length-1}}
+function openAt(n){gi=Math.max(0,Math.min(gal.length-1,n));var g=gal[gi];im.src=g.src;im.alt=g.alt||'';sync()}
 function show(){lb.hidden=false;document.body.style.overflow='hidden';try{parent.postMessage({sentritecLightbox:true},'*')}catch(err){}}
 document.addEventListener('click',function(e){
-var a=e.target.closest('figure a');
-if(a){e.preventDefault();var img=a.querySelector('img');if(!img)return;im.src=img.src;im.alt=img.alt||'';im.style.display='';show();return}
+var a=e.target.closest('figure a, a.zoom');
+if(a){var img=a.querySelector('img');if(!img)return;e.preventDefault();
+var track=a.closest('.car-track');
+if(track){gal=Array.prototype.slice.call(track.querySelectorAll('figure a img'));gi=gal.indexOf(img)}else{gal=null}
+im.src=img.src;im.alt=img.alt||'';im.style.display='';sync();show();return}
 var cv=e.target.closest('figure.fig .canvas');
-if(cv){var svg=cv.querySelector('svg');if(!svg)return;var cl=svg.cloneNode(true);cl.setAttribute('class','lb-svg');im.style.display='none';lb.appendChild(cl);show()}
+if(cv){var svg=cv.querySelector('svg');if(!svg)return;var cl=svg.cloneNode(true);cl.setAttribute('class','lb-svg');im.style.display='none';gal=null;sync();lb.appendChild(cl);show()}
 });
-function close(){lb.hidden=true;im.removeAttribute('src');im.style.display='';var cl=lb.querySelector('.lb-svg');if(cl)cl.remove();document.body.style.overflow='';try{parent.postMessage({sentritecLightbox:false},'*')}catch(err){}}
+prev.addEventListener('click',function(e){e.stopPropagation();if(gal)openAt(gi-1)});
+next.addEventListener('click',function(e){e.stopPropagation();if(gal)openAt(gi+1)});
+function close(){lb.hidden=true;im.removeAttribute('src');im.style.display='';gal=null;var cl=lb.querySelector('.lb-svg');if(cl)cl.remove();document.body.style.overflow='';try{parent.postMessage({sentritecLightbox:false},'*')}catch(err){}}
 lb.addEventListener('click',close);
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!lb.hidden)close()});
+document.addEventListener('keydown',function(e){
+if(lb.hidden)return;
+if(e.key==='Escape')close();
+if(gal&&e.key==='ArrowRight')openAt(gi+1);
+if(gal&&e.key==='ArrowLeft')openAt(gi-1);
+});
 })();
 </script>
 
@@ -931,7 +948,7 @@ document.getElementById('zoom-val').addEventListener('click',function(){z=1;appl
 apply();
 })();
 </script>
-</body></html>'''
+<script>document.querySelectorAll(".car").forEach(function(car){var track=car.querySelector(".car-track");var slides=track.children.length;var prev=car.querySelector(".car-prev"),next=car.querySelector(".car-next");var dots=car.querySelectorAll(".car-dots span");var i=0;function go(n){i=Math.max(0,Math.min(slides-1,n));track.style.transform="translateX(-"+(i*100)+"%)";prev.disabled=i===0;next.disabled=i===slides-1;dots.forEach(function(d,k){d.classList.toggle("on",k===i)});}prev.addEventListener("click",function(){go(i-1)});next.addEventListener("click",function(){go(i+1)});dots.forEach(function(d,k){d.addEventListener("click",function(){go(k)})});go(0);});</script></body></html>'''
 
 # ================================================================ PAGE (no edits needed below)
 def li(t):
@@ -1027,8 +1044,11 @@ BR = [0]
 for i, fg in enumerate(figures):
     fr = FRS[fg['id']]
     rows = [('Actor', fr['actor']), ('Surface', fr['surface']), ('Trigger', fr['trigger']),
-            ('Preconditions', ul(fr['pre'])), ('Main steps', ol(fr['steps'])),
-            ('Postcondition', fr['post']), ('Alternate paths', ul(fr['alt']))]
+            # A one-item list renders as plain text — no lone bullet.
+            ('Preconditions', ul(fr['pre']) if len(fr['pre']) > 1 else fr['pre'][0]),
+            ('Main steps', ol(fr['steps'])),
+            ('Postcondition', fr['post']),
+            ('Alternate paths', ul(fr['alt']) if len(fr['alt']) > 1 else fr['alt'][0])]
     body = ''.join(f'<tr><th>{k}</th><td>{v}</td></tr>' for k, v in rows)
     FIG[0] += 1; fignum = FIG[0]
 
@@ -1041,10 +1061,24 @@ for i, fg in enumerate(figures):
         nm, note, rws = e[0], e[1], e[2]
         hdrs = e[3] if len(e) > 3 else ['Field', 'Type', 'Required', 'Default', 'Rules']
         foot = f'<p class="dm-foot">{e[4]}</p>' if len(e) > 4 else ''
-        return (f'<div class="entity"><h4>{esc(nm)}</h4><p>{note}</p><div style="overflow-x:auto">'
+        # slug id so prose can deep-link an entity table ("see ...")
+        import re as _slugre
+        slug = _slugre.sub(r'[^a-z0-9]+', '-', _slugre.sub(r'<[^>]*>', '', nm).lower()).strip('-')
+        return (f'<div class="entity"><h4 id="ent-{slug}">{esc(nm)}</h4><p>{note}</p><div style="overflow-x:auto">'
                 + table(hdrs, rws, 'sub dm') + '</div>' + foot + '</div>')
-    ents = ''.join(_ent(e) for e in DATA_MODEL.get(fg['id'], []))
-    data_html = f'<p class="ui-label">DATA MODEL</p>{ents}' if ents else ''
+    # A table with a Required column specifies a form's inputs, not a
+    # stored record — label the section accordingly.
+    def _kind(e):
+        nm = e[0].lower()
+        return 'FORM FIELDS' if ('form' in nm or 'spreadsheet' in nm or 'file' in nm) else 'DATA MODEL'
+    ents, last_kind = '', None
+    for e in DATA_MODEL.get(fg['id'], []):
+        k = _kind(e)
+        if k != last_kind:
+            ents += f'<p class="ui-label">{k}</p>'
+            last_kind = k
+        ents += _ent(e)
+    data_html = ents
 
     brs = []
     for case, beh in RULES.get(fg['id'], []):

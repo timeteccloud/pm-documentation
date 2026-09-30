@@ -218,8 +218,8 @@ SCOPE = [
 GLOSSARY = [
     ('Access level', 'A named set of doors and the times they may be opened. A group reaches doors only through an access level.'),
     ('Access user', 'A user who opens doors but does not operate the portal.'),
-    ('App access', 'Whether a user has been invited to the Sentritec Pass app, is using it, or has had it withdrawn.'),
-    ('Bulk-actions bar', 'The toolbar that appears above the table when rows are ticked. An action on it applies to every ticked row at once.'),
+    ('App access', 'Whether a user has been invited to the Sentritec Pass app, is using it, or has had it revoked.'),
+    ('Bulk-actions bar', 'The toolbar that appears above the table when rows are selected. An action on it applies to every selected row at once.'),
     ('Company directory', "The organisation's identity provider (IdP), such as Microsoft Entra ID or Google Workspace. Sentritec One syncs users and groups from it over SCIM."),
     ('Credential', 'What a user presents at a door: a PIN, a keycard, their face, or the Sentritec Pass app on their phone.'),
     ('Credential gap', 'The user can reach a door through a group but does not hold the credential that door asks for.'),
@@ -249,6 +249,7 @@ ROLES = [
 CONSTRAINTS = [
     'Web only. The module is not available in the Sentritec Pass app.',
     'This module cannot make a user an admin. Admins are created in Settings &rarr; Admins &amp; Roles.',
+    'The CCTV footage cards on the Events tab (<a href="#fr-04">FR-04</a>) are a visual preview only. They will not be implemented until the CCTV product line is available.',
 ]
 
 # ---------------------------------------------------------------- 3 Module Specification
@@ -260,6 +261,9 @@ MODULE_ONE_LINE = (
     'For example, Ali is in:</p>'
     '<ul class="body" style="margin-top:4px"><li><b>All Employees</b>, which gives him access to the main doors</li>'
     '<li><b>Finance</b>, which also gives him access to the finance office</li></ul>'
+    '<p class="body" style="margin-top:10px">Groups decide which doors a user may open. To actually open one, '
+    'the user presents a credential they hold — a PIN, a keycard, a face, or the Sentritec Pass app (remote or Bluetooth unlock). '
+    'A user without a credential opens nothing, whatever groups they are in.</p>'
 )
 MODULE_PURPOSE = ('To give the admin a single place to add users, organise them into groups, '
                   'and issue their door credentials.')
@@ -271,8 +275,8 @@ ACTORS = [
                                            'Where: (1) the send icon on the row, (2) the bulk-actions bar for several users at once, or (3) the Mobile App section on the user&rsquo;s page'])),
     ('Access user', 'Receive invitation', 'By the <a href="../mailers/user-invitation.html" target="_blank" rel="noopener">Pass User Invitation</a> email. It shows how to get the Sentritec Pass app.'),
 ]
-FRS_HINT = ('Nine requirements: FR-01 to FR-06 cover users, FR-07 to FR-09 cover user groups. '
-            'Each has its own diagram, screens, records and rules.')
+FRS_HINT = ('Ten requirements: FR-01 to FR-07 cover users, FR-08 to FR-10 cover user groups. '
+            'Each has its own screens, records and rules; a flow diagram appears only where the flow branches.')
 
 # ---------------------------------------------------------------- diagrams, one per FR
 figures = []
@@ -280,99 +284,62 @@ figures = []
 # FR-01 is view-only — no flow diagram; the sheet renders without a figure.
 figures.append(dict(id='fr1', svg=None))
 
-f = Flow(['Admin', 'System'], 6)
-f.n('start', 0, 0, ['Users → Add User'], 'start')
-f.n('form', 1, 0, ['Name and email', 'groups and dates optional'])
-f.n('check', 2, 0, ['Fields complete?'], 'decision')
-f.n('reject', 2, 1, ['Field outlined red', 'nothing created'], 'alt')
-f.n('create', 3, 0, ['User created', 'Active · not invited'], 'system')
-f.n('top', 4, 0, ['Top of the list'], 'ok')
-f.e('start', 'form'); f.e('form', 'check'); f.e('check', 'create', 'complete')
-f.e('check', 'reject', 'missing', via='down', kind='alt'); f.e('create', 'top')
-figures.append(dict(id='fr2', svg=f.render('An admin fills the Add User form; complete fields create the user, incomplete fields are refused.')))
+# FR-02 is a straight form submit — no flow diagram.
+figures.append(dict(id='fr2', svg=None))
 
-f = Flow(['Admin', 'System'], 7)
-f.n('open', 0, 0, ['Import → Users (CSV)'], 'start')
-f.n('file', 1, 0, ['File dropped'])
-f.n('config', 2, 0, ['Add or update', 'who gets invited'])
-f.n('check', 3, 1, ['Every row checked'], 'system')
-f.n('review', 4, 0, ['Review shown', 'failed rows marked'])
-f.n('write', 5, 1, ['Accepted rows created', 'failed rows skipped'], 'system')
-f.n('done', 6, 0, ['Imported and skipped', 'counts reported'], 'ok')
+f = Flow(['Admin', 'System'], 10)
+f.n('open', 0, 0, ['Import → Import users (CSV)'], 'start')
+f.n('file', 1, 0, ['CSV dropped', 'or browsed'])
+f.n('config', 2, 0, ['Options set', 'overwrite · invitation'])
+f.n('check', 3, 1, ['Every row checked', 'matches classified'], 'system')
+f.n('review', 4, 0, ['Review shown', 'Update marks · failure reasons'])
+f.n('ow', 5, 1, ['Overwrite on?'], 'decision')
+f.n('upd', 6, 1, ['New users created', 'matched users updated'], 'system')
+f.n('ins', 6, 0, ['New users created', 'matched rows not imported'], 'alt')
+f.n('invite', 7, 1, ['Invitation option?'], 'decision')
+f.n('mail', 8, 1, ['Invitation mailer sent', 'to all · to new users only'], 'system')
+f.n('nomail', 8, 0, ['No mailer sent'], 'alt')
+f.n('done', 9, 0, ['Result pop-up', 'counts · error CSV'], 'ok')
 f.e('open', 'file'); f.e('file', 'config'); f.e('config', 'check')
-f.e('check', 'review'); f.e('review', 'write', 'confirm'); f.e('write', 'done')
-figures.append(dict(id='fr3', svg=f.render('A spreadsheet is uploaded, every row is checked, the admin reviews the result and only the rows that passed are created.')))
+f.e('check', 'review'); f.e('review', 'ow', 'confirm')
+f.e('ow', 'upd', 'yes'); f.e('ow', 'ins', 'no', via='up', kind='alt')
+f.e('upd', 'invite'); f.e('ins', 'invite', via='down', kind='alt')
+f.e('invite', 'mail', 'send'); f.e('invite', 'nomail', 'don’t send', via='up', kind='alt')
+f.e('mail', 'done'); f.e('nomail', 'done', kind='alt')
+figures.append(dict(id='fr3', svg=f.render('The admin uploads the CSV, confirms the review, and the overwrite and invitation options decide what happens to matched rows and who is emailed.')))
 
-f = Flow(['Admin', 'System', 'Door'], 6)
-f.n('open', 0, 0, ['Name clicked'], 'start')
-f.n('page', 1, 0, ['Credentials tab', 'PIN · keycard · face · app'])
-f.n('set', 2, 0, ['Credential set', 'or withdrawn'])
-f.n('store', 2, 1, ['Record updated', 'list column follows'], 'system')
-f.n('door', 4, 2, ['Door opens', 'if a group grants it'], 'ok')
-f.n('gap', 4, 1, ['Credential gap', 'flagged on the list'], 'alt')
-f.e('open', 'page'); f.e('page', 'set'); f.e('set', 'store', via='down')
-f.e('store', 'door', 'credential matches'); f.e('store', 'gap', 'none matches', kind='alt')
-figures.append(dict(id='fr4', svg=f.render('An admin opens a user and sets their credentials; a door opens only when the user holds the credential it asks for.')))
+# FR-04 is view-only — no flow diagram; the sheet renders without a figure.
+figures.append(dict(id='fr4', svg=None))
+
+# FR-05 is linear — no flow diagram.
+figures.append(dict(id='fr5', svg=None))
 
 f = Flow(['Admin', 'System', 'User'], 6)
-f.n('click', 0, 0, ['Send icon clicked'], 'start')
-f.n('mail', 1, 1, ['Invitation emailed', 'send time stamped'], 'email')
+f.n('click', 0, 0, ['Send invitation clicked', 'row icon · bulk bar · Mobile App section'], 'start')
+f.n('mail', 1, 1, ['Invitation emailed', 'send time recorded'], 'email')
 f.n('invited', 2, 1, ['App access: Invited'], 'system')
-f.n('setup', 3, 2, ['Link opened', 'signed in · phone paired'])
+f.n('setup', 3, 2, ['Link opened', 'user signs in to the app'])
 f.n('inuse', 4, 1, ['App access: In use'], 'ok')
-f.e('click', 'mail'); f.e('mail', 'invited', via='down'); f.e('invited', 'setup')
+f.e('click', 'mail'); f.e('mail', 'invited'); f.e('invited', 'setup')
 f.e('setup', 'inuse')
-figures.append(dict(id='fr5', svg=f.render('The admin sends the invitation, the user signs in to the app and their app access moves from Invited to In use.')))
+figures.append(dict(id='fr6', svg=f.render('The admin sends the invitation, the user signs in to the app and their app access moves from Invited to In use.')))
 
-f = Flow(['Admin', 'System'], 6)
-f.n('tick', 0, 0, ['Rows ticked'], 'start')
-f.n('bar', 1, 1, ['Bulk-actions bar appears', 'count shown'], 'system')
-f.n('pick', 2, 0, ['Action chosen'])
-f.n('ask', 3, 0, ['Deleting?'], 'decision')
-f.n('confirm', 3, 1, ['Confirmation asked', 'names who is removed'], 'alt')
-f.n('apply', 4, 1, ['Applied in one pass', 'rows already set are skipped'], 'system')
-f.n('done', 5, 0, ['Count reported', 'selection cleared'], 'ok')
-f.e('tick', 'bar'); f.e('bar', 'pick'); f.e('pick', 'ask')
-f.e('ask', 'apply', 'no'); f.e('ask', 'confirm', 'yes', via='down', kind='alt')
-f.e('confirm', 'apply'); f.e('apply', 'done')
-figures.append(dict(id='fr6', svg=f.render('Ticked rows raise a bulk-actions bar; the chosen action is applied to every row at once, with a confirmation only for delete.')))
+# FR-07 is linear — no flow diagram.
+figures.append(dict(id='fr7', svg=None))
 
-f = Flow(['Admin', 'System', 'Members'], 6)
-f.n('start', 0, 0, ['Group → New Group'], 'start')
-f.n('name', 1, 0, ['Name and users'])
-f.n('levels', 2, 0, ['Access levels ticked', 'doors shown per level'])
-f.n('create', 3, 1, ['Group created', 'last modified stamped'], 'system')
-f.n('gain', 4, 2, ['Members gain the doors', 'at once'], 'ok')
-f.e('start', 'name'); f.e('name', 'levels'); f.e('levels', 'create')
-f.e('create', 'gain')
-figures.append(dict(id='fr7', svg=f.render('An admin names a group, picks its users and its access levels; on create the members gain those doors at once.')))
+# FR-08 is a straight form submit — no flow diagram.
+figures.append(dict(id='fr8', svg=None))
 
-f = Flow(['Admin', 'System', 'Members'], 6)
-f.n('edit', 0, 0, ['Edit icon clicked'], 'start')
-f.n('source', 1, 0, ['From the directory?'], 'decision')
-f.n('locked', 1, 1, ['Members locked', 'access still editable'], 'alt')
-f.n('change', 2, 0, ['Name · members', 'access levels'])
-f.n('save', 3, 1, ['Saved', 'what changed reported'], 'system')
-f.n('effect', 4, 2, ['Doors gained or lost', 'at once'], 'ok')
-f.e('edit', 'source'); f.e('source', 'change', 'no'); f.e('source', 'locked', 'yes', via='down', kind='alt')
-f.e('locked', 'change'); f.e('change', 'save'); f.e('save', 'effect')
-figures.append(dict(id='fr8', svg=f.render('An admin edits a group; a directory group keeps its members locked, and saving moves every member door access at once.')))
+# FR-09 is linear — no flow diagram.
+figures.append(dict(id='fr9', svg=None))
 
-f = Flow(['Admin', 'System', 'Directory'], 6)
-f.n('open', 0, 0, ['Add SCIM Group'], 'start')
-f.n('ask', 1, 2, ['Groups not yet taken in', 'with member counts'], 'system')
-f.n('pick', 2, 0, ['Groups ticked'])
-f.n('policy', 3, 0, ['Access levels ticked', 'applied to all of them'])
-f.n('made', 4, 1, ['Groups created', 'marked SCIM'], 'system')
-f.n('sync', 5, 1, ['Membership kept in step'], 'ok')
-f.e('open', 'ask'); f.e('ask', 'pick'); f.e('pick', 'policy')
-f.e('policy', 'made'); f.e('made', 'sync')
-figures.append(dict(id='fr9', svg=f.render('The admin picks groups the company directory knows about, gives them a shared access policy, and their membership is then kept in step.')))
+# FR-10 is linear — no flow diagram.
+figures.append(dict(id='fr10', svg=None))
 
 # ---------------------------------------------------------------- FR definitions
 FRS = {
  'fr1': dict(fid='FR-01', name='View user list',
-    claim='The admin can see every user in one table, whether or not they have door access yet — their role, source, validity period, credentials, door access and app access. Each row also has actions to send the app invitation or delete the user.',
+    claim='An admin can see every user in one table, whether or not they have door access yet — their role, source, validity period, credentials, door access and app access. Each row also has actions to send the app invitation or delete the user.',
     actor='User Admin',
     surface='Web',
     trigger='The admin opens Users from the sidebar, or returns to the page.',
@@ -380,111 +347,126 @@ FRS = {
          'At least one user exists; otherwise the page shows its empty state.'],
     steps=['Admin opens Users. The page opens on the tab used last; on the first visit it opens the User tab.',
            'Admin narrows the list with the search box, a column filter, or by sorting a column.',
-           'Admin clicks a name to open that user&rsquo;s details page, or uses a row action: send the app invitation (FR-05) or delete the user.'],
+           'Admin clicks a name to open that user&rsquo;s details page, or uses a row action: send the app invitation (<a href="#fr-06">FR-06</a>) or delete the user.'],
     post='&mdash;',
     alt=[f'No users yet {B} the page shows its empty state, with <b>Add a user</b> and <b>Import from CSV</b> in place of the table.',
-         f'The list is exported {B} the spreadsheet columns are First Name, Last Name, Email, Role, Source, Validity, Pin, Keycard, Face Unlock, Bluetooth Unlock, Remote Unlock, Door Access and App Access (refer to <a href="#fig-3">Figure 3</a>).']),
+         f'The list is exported {B} the spreadsheet columns are First Name, Last Name, Email, Role, Source, Validity, Pin, Keycard, Face Unlock, Bluetooth Unlock, Remote Unlock, Door Access and App Access (refer to <a href="#fig-4">Figure 4</a>).']),
 
  'fr2': dict(fid='FR-02', name='Add user',
-    claim='Adding a user creates the record only. No invitation goes out, no credential is enrolled, and no door opens until the user is in a group that carries an access level.',
+    claim='An admin can add a user record with a first name, last name and email, and optionally assign user groups and a validity period. The invitation and credentials are set separately afterwards.',
     actor='User Admin',
     surface='Web',
     trigger='The admin clicks <b>Add User</b> on the User tab.',
     pre=['The admin is on the Users page, User tab.'],
     steps=['Admin clicks <b>Add User</b>.',
            'Admin types a first name, a last name and an email address. All three are required.',
-           'Admin may tick one or more groups the user joins straight away.',
-           'Admin may switch on a validity period and give the dates their access runs between.',
-           'Admin clicks <b>Create</b>. The user appears at the top of the list.'],
-    post='The user exists with door access Enabled. A door still opens only once they hold a credential and belong to a group that grants one.',
+           'Admin may assign the user to one or more user groups.',
+           'Admin may set a validity period with a start and end date.',
+           'Admin clicks <b>Create</b>. The user appears on the list.'],
+    post='The user exists with door access enabled. A user can access a door once they hold a credential and belong to a group that has access to that door.',
     alt=[f'A required field is empty, or the email is not a valid address {B} the field is outlined in red and nothing is created.',
-         f'A validity period is switched on with no end date {B} the end date is required before Create will save.',
-         f'An end date earlier than the start date {B} refused, with the message on the end date.',
-         f'No group is ticked {B} the user is created with no doors; groups can be added later from the list or their own page.',
-         f'The user needs portal rights {B} not done here. They are promoted in Settings &rarr; Admins &amp; Roles.']),
+         f'A validity period is checked with no end date {B} the end date field is outlined in red and nothing is created.',
+         f'No group is selected {B} the user is created without access to any door; groups can be added later from the list or their respective details page.',
+         f'The user needs access to the web portal {B} assign the user as an admin in Settings &rarr; Admins &amp; Roles.']),
 
  'fr3': dict(fid='FR-03', name='Import users',
-    claim='An import only ever adds. A row can put a user into a group, but no import can take a user out of one, because losing access by accident is the worse mistake.',
+    claim='An admin can import multiple users at once from a CSV spreadsheet.',
     actor='User Admin',
     surface='Web',
-    trigger='The admin picks <b>Import</b> &rarr; <b>Import users (CSV)</b> on the User tab.',
-    pre=['A spreadsheet saved as CSV, carrying the columns listed on the first step.'],
-    steps=['Admin opens <b>Import</b> and picks <b>Import users (CSV)</b>. The first step lists every column, which of them are required, and which can be used to recognise someone who already exists.',
+    trigger='The admin clicks <b>Import</b> &rarr; <b>Import users (CSV)</b> on the User tab.',
+    pre=['A spreadsheet saved as CSV. A ready-made file can be downloaded via <b>Import</b> &rarr; <b>Import users (CSV)</b> &rarr; <b>Download template</b>.'],
+    steps=['Admin clicks <b>Import</b> &rarr; <b>Import users (CSV)</b>.',
            'Admin downloads the template, fills it in, and drops the file on the page.',
-           'Admin chooses whether the file only adds users or also updates users who already exist, and who receives an invitation: everyone in the file, only the new users, or nobody.',
-           'Every row is checked. The review step lists them and marks the ones that cannot be imported, with the reason.',
-           'Admin confirms. Only the rows that passed are created, and the page reports how many were imported and how many were skipped.'],
-    post='The users in the accepted rows exist, are Active, carry whichever groups the file named, and have been invited if the admin chose that.',
-    alt=[f'A row is missing a first name, last name, email or role {B} the row is marked and skipped; the rest still import.',
-         f'The email is already in use, or appears twice in the file {B} the row is skipped.',
-         f'A date is not written DD-MM-YYYY, or the end date falls before the start date {B} the row is skipped.',
-         f'A group name in the file does not exist {B} the row is skipped and the unknown name is named in the reason.',
-         f'Nobody is invited {B} the users exist and the invitations are sent later (FR-05).']),
+           'Admin toggles <b>Overwrite existing users</b> on or off. New users are created either way.<ul><li><b>On</b> &mdash; a row that matches an existing user updates that user&rsquo;s record.</li><li><b>Off</b> &mdash; a row that matches an existing user is not imported.</li></ul>',
+           'Admin selects one option under <b>Send invitation mailer</b>:<ul><li><b>Send to all users in the CSV</b></li><li><b>Send to new users only</b></li><li><b>Don&rsquo;t send invitations</b></li></ul>',
+           'The system checks every row and marks the ones that cannot be imported, with the reason.',
+           'Admin confirms. Only the rows that passed are imported, and a result pop-up reports the counts; with failures it offers the error CSV to fix and reupload.'],
+    post='The users in the accepted rows are created with door access enabled. Their groups and invitations follow what was set in the import.',
+    alt=[f'A row is missing a required field (first_name, last_name or email) {B} that row is flagged in the review step and not imported; the other rows still import.',
+         f'A row matches an existing user (same email or external ID) {B} <b>Overwrite existing users</b> decides:<ul><li><b>On</b> &mdash; the existing user is updated.</li><li><b>Off</b> &mdash; the row is skipped and not imported.</li></ul>',
+         f'An email or external ID appears twice in the file {B} the second row is not imported.',
+         f'A date is not written DD-MM-YYYY, or the end date falls before the start date {B} the row is not imported.',
+         f'A group name in the file does not exist {B} the row is not imported and the unknown name is given in the reason.',
+         f'Nobody is invited {B} the users exist and the invitations are sent later (<a href="#fr-06">FR-06</a>).']),
 
- 'fr4': dict(fid='FR-04', name='Manage credentials',
-    claim='A group decides which doors a user may open; the credential decides whether the door actually opens. A user can hold every credential and still open nothing.',
+ 'fr4': dict(fid='FR-04', name='View user details',
+    claim='An admin can open a user’s details page to review everything about one user: the profile header with the Door Access toggle, and the Credentials, Door Access and Events tabs.',
     actor='User Admin',
     surface='Web',
-    trigger='The admin clicks a name on the User tab.',
+    trigger='The admin clicks a name on the user list.',
     pre=['The user exists.'],
-    steps=['Admin clicks a name. The user&rsquo;s page opens on <b>Credentials</b>.',
-           'The page lists the four credentials &mdash; PIN, keycard, face and the Sentritec Pass app &mdash; and what the user holds today.',
-           'Admin sets or replaces a PIN, adds or deactivates a keycard, uploads a reference photo for face unlock, or switches remote unlock and Bluetooth unlock on or off.',
-           'Admin switches to <b>Door Access</b> to see every door the user can open and which group grants it, or to <b>Events</b> for their own door history.'],
-    post='The user holds the credentials the admin set, and the Credentials column on the list follows.',
-    alt=[f'The record came from the company directory {B} the header says so, and profile changes made here are overwritten on the next sync.',
-         f'A keycard is deactivated rather than removed {B} it stops working at once but stays on the record with its last use, so the history still reads.',
-         f'Remote unlock and Bluetooth unlock are switched separately {B} the app counts as a held credential while either one is on.',
-         f'The user holds a door but not the credential it asks for {B} the row is reported as a credential gap and can be filtered for.']),
+    steps=['Admin clicks a name on the user list. The details page opens on the <b>Credentials</b> tab.',
+           'Admin views the <b>User Details</b> card:<ul><li>Email</li><li>Role</li><li>Joined and last seen dates</li><li>User groups</li><li>Active credentials &mdash; a purple icon marks a credential the user holds; a grey icon marks one they do not</li><li><b>Door Access</b> toggle (<a href="#br-01">BR-01</a>)</li></ul>',
+           'Admin clicks the <b>Door Access</b> tab to see every door the user can open and which group grants it.',
+           'Admin clicks the <b>Events</b> tab for the user’s door history.'],
+    post='&mdash;',
+    alt=[f'The record came from the company directory {B} the header shows a SCIM badge; profile fields sync from the directory and cannot be edited here.',
+         f'The admin clicks the delete icon {B} a confirmation pop-up appears; confirming deletes the user and returns to the user list.']),
 
- 'fr5': dict(fid='FR-05', name='Send invitation',
-    claim='The invitation is about the app, not about doors. A user who never opens it can still badge in, and holding it back does not hold back their access.',
+ 'fr5': dict(fid='FR-05', name='Manage credentials',
+    claim='An admin can manage a user’s credentials — PIN, keycard, face and the Sentritec Pass app — on the Credentials tab. A credential only opens the doors the user’s groups and their access levels grant: a user can hold all credentials and still open nothing.',
     actor='User Admin',
     surface='Web',
-    trigger='The admin clicks the send icon on a row, on the bulk-actions bar, or on the Mobile App section of the user&rsquo;s page.',
+    trigger='The admin opens the <b>Credentials</b> tab (<a href="#fr-04">FR-04</a>).',
+    pre=['The user exists.'],
+    steps=[           'Admin manages the credential:<ul><li><b>PIN</b> &mdash; sets or replaces it.</li><li><b>Keycard</b> &mdash; adds, deletes or deactivates one.</li><li><b>Face</b> &mdash; uploads user photo.</li><li><b>Sentritec Pass app</b> &mdash; toggles remote unlock and Bluetooth unlock on or off.</li></ul>'],
+    post='The credential changes are saved to the user&rsquo;s record, and the Credentials column on the user list reflects them.',
+    alt=[         f'A keycard is deactivated rather than deleted {B} it stops working immediately but stays on the record with its last-used time.',
+         f'Several users need the same credential change {B} the bulk-actions bar applies it to every selected row (<a href="#fr-07">FR-07</a>).',
+         f'The user has permission to unlock a door but lacks the credential it requires {B} a credential gap:<ul><li>The user list&rsquo;s Credentials filter can show the <b>Has credential gap</b> rows.</li><li>The details page shows an amber <b>Action needed &middot; Credential gap</b> banner naming how many doors are affected.</li></ul>']),
+
+ 'fr6': dict(fid='FR-06', name='Send invitation',
+    claim='An admin can send a user the invitation email for the Sentritec Pass app. The invitation affects only the app: a user who never signs in can still open doors with their other credentials, and their door access does not change.',
+    actor='User Admin',
+    surface='Web',
+    trigger='The admin clicks one of:<ul><li>The send icon on a user&rsquo;s row.<img src="ui/users/06-trigger-row.webp" alt="Row send icon" style="display:block;margin:6px 0 2px;max-width:120px;border:1px solid var(--rule);border-radius:8px;background:#fff"></li><li>The send action on the bulk-actions bar, for several users at once.<img src="ui/users/06-trigger-bulk.webp" alt="Bulk-actions bar" style="display:block;margin:6px 0 2px;max-width:100%;border:1px solid var(--rule);border-radius:8px;background:#fff"></li><li><b>Send invitation</b> in the Mobile App section of the user&rsquo;s details page.<img src="ui/users/06-trigger-mobile.webp" alt="Mobile App section" style="display:block;margin:6px 0 2px;max-width:100%;border:1px solid var(--rule);border-radius:8px;background:#fff"></li></ul>',
     pre=['The user has an email address.'],
     steps=['Admin clicks the send icon on the user&rsquo;s row.',
-           'The invitation is emailed and the send time is stamped on the record.',
-           'App access moves from <b>Not invited</b> to <b>Invited</b>.',
-           'The user opens the link, signs in to the app and pairs a phone. App access then reads <b>In use</b>.'],
-    post='The user has been invited and the record carries when.',
-    alt=[f'The user was invited before {B} the icon reads Resend, and sending again replaces the recorded send time.',
-         f'Several rows are ticked {B} the bulk-actions bar sends to all of them in one pass and reports the count.',
-         f'App access was withdrawn {B} the row reads <b>Revoked</b> and stays there until an admin restores it. Door credentials are untouched.']),
+           'The system emails the invitation and records the send time.',
+           'App access changes from <b>Not invited</b> to <b>Invited</b>.',
+           'The user opens the link and signs in to the app. App access then changes to <b>In use</b>.'],
+    post='The invitation is sent and the send time is recorded on the user.',
+    alt=[f'The user was invited before {B} the icon&rsquo;s tooltip says <b>Resend invitation</b>, and sending again replaces the recorded send time.',
+         f'Several users are selected {B} the bulk-actions bar sends the invitation to all of them.',
+         f'App access was revoked {B} the row shows <b>Revoked</b> until an admin restores it.']),
 
- 'fr6': dict(fid='FR-06', name='Edit users in bulk',
-    claim='The bulk-actions bar changes only what it names. Enrolling a credential for twenty users does not touch their groups, and disabling door access does not delete anyone.',
+ 'fr7': dict(fid='FR-07', name='Edit users',
+    claim='An admin can edit one user from their details page, or many at once from the bulk-actions bar.',
     actor='User Admin',
     surface='Web',
-    trigger='The admin ticks one or more rows on the User tab.',
-    pre=['At least one row is ticked.'],
-    steps=['Admin ticks the rows to change. A bar appears above the table with the count and the actions.',
-           'Admin picks an action: enrol or withdraw a credential, set PINs, upload face photos, switch an app permission, add the users to groups, send invitations, enable or disable door access, or delete.',
-           'For a credential or an app permission the admin chooses enrol or withdraw, then confirms.',
-           'The change is applied to every ticked row in one pass, and the page reports how many rows actually changed.'],
-    post='Every ticked user carries the change and the selection is cleared.',
-    alt=[f'Every ticked user is already in the state the action would set {B} nothing changes and the page says so.',
-         f'Delete is chosen {B} a confirmation names who will be removed and warns that their group memberships and credential records go with them.',
-         f'A ticked user is a portal admin {B} the delete confirmation also warns that their portal access goes.',
-         f'Users are added to a group they are already in {B} the existing membership is left as it is.']),
+    trigger='The admin does one of:<ul><li>Clicks the edit icon on the <b>User Details</b> card.<img src="ui/users/07-trigger-edit.webp" alt="User Details card edit icon" style="display:block;margin:6px 0 2px;max-width:420px;border:1px solid var(--rule);border-radius:8px;background:#fff"></li><li>Selects one or more rows on the <b>user list</b>.<img src="ui/users/07-trigger-rows.webp" alt="Rows selected on the user list" style="display:block;margin:6px 0 2px;max-width:100%;border:1px solid var(--rule);border-radius:8px;background:#fff"></li></ul>',
+    pre=['The user exists.'],
+    steps='<b>EDIT ONE USER</b><ol>'
+          '<li>Admin clicks the edit icon on the <b>User Details</b> card. The <b>Edit User</b> dialog opens with the same fields as <a href="#fig-5">Add User</a>.</li>'
+          '<li>Admin updates the fields and saves.</li>'
+          '</ol>'
+          '<b style="display:block;margin-top:18px">EDIT MANY USERS AT ONCE</b><ol>'
+          '<li>Admin selects the rows to change. The bulk-actions bar appears above the table.</li>'
+          '<li>Admin clicks an action: enrol or revoke a credential, set PINs, upload face photos, switch an app permission, add the users to groups, send invitations, enable or disable door access, or delete.<img src="ui/users/07-step-actions.webp" alt="Bulk-actions bar" style="display:block;margin:6px 0 2px;max-width:420px;border:1px solid var(--rule);border-radius:8px;background:#fff">Each action opens its own pop-up:<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 2px;max-width:560px"><div><span style="display:block;font-size:11px;font-weight:600;color:#6B7280;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:3px">Enroll Pin</span><a class="zoom" href="ui/users/07-action-pin.webp" target="_blank" rel="noopener"><img src="ui/users/07-action-pin.webp" alt="Enroll Pin" style="width:100%;border:1px solid var(--rule);border-radius:8px;background:#fff"></a></div><div><span style="display:block;font-size:11px;font-weight:600;color:#6B7280;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:3px">Enroll Face Unlock</span><a class="zoom" href="ui/users/07-action-face.webp" target="_blank" rel="noopener"><img src="ui/users/07-action-face.webp" alt="Enroll Face Unlock" style="width:100%;border:1px solid var(--rule);border-radius:8px;background:#fff"></a></div><div><span style="display:block;font-size:11px;font-weight:600;color:#6B7280;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:3px">Assign to group</span><a class="zoom" href="ui/users/07-action-group.webp" target="_blank" rel="noopener"><img src="ui/users/07-action-group.webp" alt="Assign to group" style="width:100%;border:1px solid var(--rule);border-radius:8px;background:#fff"></a></div><div><span style="display:block;font-size:11px;font-weight:600;color:#6B7280;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:3px">Send invitation</span><a class="zoom" href="ui/users/07-action-send.webp" target="_blank" rel="noopener"><img src="ui/users/07-action-send.webp" alt="Send invitation" style="width:100%;border:1px solid var(--rule);border-radius:8px;background:#fff"></a></div><div><span style="display:block;font-size:11px;font-weight:600;color:#6B7280;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:3px">Door access status</span><a class="zoom" href="ui/users/07-action-status.webp" target="_blank" rel="noopener"><img src="ui/users/07-action-status.webp" alt="Door access status" style="width:100%;border:1px solid var(--rule);border-radius:8px;background:#fff"></a></div><div><span style="display:block;font-size:11px;font-weight:600;color:#6B7280;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:3px">Delete users</span><a class="zoom" href="ui/users/07-action-delete.webp" target="_blank" rel="noopener"><img src="ui/users/07-action-delete.webp" alt="Delete users" style="width:100%;border:1px solid var(--rule);border-radius:8px;background:#fff"></a></div></div></li>'
+          '<li>For a credential or an app permission, the admin selects <b>Enroll</b> or <b>Revoke</b> and confirms.<img src="ui/users/07-step-enroll.webp" alt="Enroll or Revoke menu" style="display:block;margin:6px 0 2px;max-width:260px;border:1px solid var(--rule);border-radius:8px;background:#fff"></li>'
+          '<li>The system applies the change to every selected row.</li>'
+          '</ol>',
+    post='The change is saved to every selected user.',
+    alt=[f'The user is a SCIM record {B} the edit icon is hidden and the profile syncs from the company directory.',
+         f'Delete is clicked {B} a confirmation shows the number of users to be removed and warns that they lose access immediately. SCIM users are excluded from the deletion.']),
 
- 'fr7': dict(fid='FR-07', name='Create user group',
-    claim='A group is the access policy, not just a list of names. Doors reach a user only through the access levels bound to a group they belong to.',
+ 'fr8': dict(fid='FR-08', name='Create user group',
+    claim='A group is the access policy, not just a list of names. A user opens doors only through the access levels of the groups they belong to.',
     actor='User Admin',
     surface='Web',
     trigger='The admin clicks <b>New Group</b> on the Group tab.',
     pre=['At least one user exists; otherwise the tab offers Add Users first.'],
     steps=['Admin opens the Group tab and clicks <b>New Group</b>.',
-           'Admin names the group and ticks the users who join it.',
-           'Admin ticks the access levels the group grants. Each one can be opened to see the doors it covers.',
-           'Admin clicks <b>Create</b>. The group appears at the top of the list with its member count, its access levels and when it was last changed.'],
+           'Admin names the group and selects the users who join it.',
+           'Admin selects the access levels the group grants. Each one can be opened to see the doors it covers.',
+           'Admin clicks <b>Create</b>. The group appears at the top of the list.'],
     post='The group exists and its members carry its access levels.',
     alt=[f'No name {B} the field is outlined in red and nothing is created.',
-         f'No access level is ticked {B} the group is created and reads <b>No access levels</b>; it groups users without granting doors.',
-         f'There are no users at all {B} the tab offers <b>Go to Add Users</b> in place of the table.',
-         f'There are users but no groups {B} the tab offers <b>Add a group</b>.']),
+         f'No access level is selected {B} the group is created and shows <b>No access levels</b>; it groups users without granting doors.',
+         f'There are no users at all {B} the tab shows its empty state, with <b>Go to Add Users</b> in place of the table.',
+         f'There are users but no groups {B} the tab shows its empty state, with <b>Add a group</b>.']),
 
- 'fr8': dict(fid='FR-08', name='Edit user group',
+ 'fr9': dict(fid='FR-09', name='Edit user group',
     claim='A group that came from the company directory can still be given doors here. Its name and its members belong to the directory; its access levels do not.',
     actor='User Admin',
     surface='Web',
@@ -492,28 +474,28 @@ FRS = {
     pre=['The group exists.'],
     steps=['Admin clicks the edit icon. The group opens with its users on the left and its access levels on the right.',
            'Admin renames the group, moves users in and out, or both.',
-           'Admin ticks or unticks the access levels the group grants.',
-           'Admin clicks <b>Save</b>. The page reports what changed &mdash; renamed, added, removed, access updated &mdash; and the row&rsquo;s Last Modified moves.'],
+           'Admin selects or deselects the access levels the group grants.',
+           'Admin clicks <b>Save</b>. The page reports what changed &mdash; renamed, added, removed, access updated &mdash; and the row&rsquo;s Last Modified updates.'],
     post='The group carries the new name, members and access levels, and every member gains or loses those doors at once.',
     alt=[f'The group came from the company directory {B} the name and the member list are locked with a note saying so; the access levels stay editable.',
          f'Nothing was actually changed {B} nothing is written and Last Modified stays where it was.',
-         f'A user is taken out of their only group {B} they keep their credentials but lose every door; their door access stays Enabled.',
-         f'A group is no longer wanted {B} it is deleted from the bulk-actions bar after ticking its row.']),
+         f'A user is taken out of their only group {B} they keep their credentials but lose every door; their door access stays enabled.',
+         f'A group is no longer wanted {B} it is deleted from the bulk-actions bar after selecting its row.']),
 
- 'fr9': dict(fid='FR-09', name='Import SCIM groups',
-    claim='Taking a directory group in brings its name and its users, not its doors. What the group grants is decided here, and the same policy can be given to every group taken in at once.',
+ 'fr10': dict(fid='FR-10', name='Import SCIM groups',
+    claim='Importing a directory group brings its name and its members, not its doors. The access levels are selected here, and one shared set can be given to every imported group at once.',
     actor='User Admin',
     surface='Web',
-    trigger='The admin opens the menu beside <b>New Group</b> and picks <b>Add SCIM Group</b>.',
+    trigger='The admin opens the menu beside <b>New Group</b> and clicks <b>Add SCIM Group</b>.',
     pre=['The company directory is connected in Settings &rarr; SCIM Provisioning.'],
-    steps=['Admin opens the menu beside <b>New Group</b> and picks <b>Add SCIM Group</b>.',
-           'The page lists the groups the directory knows about that Sentritec One has not taken in yet, with how many users each holds.',
-           'Admin ticks the groups to bring in.',
-           'Admin ticks the access levels every group taken in will start with.',
+    steps=['Admin opens the menu beside <b>New Group</b> and clicks <b>Add SCIM Group</b>.',
+           'The page lists the directory groups not yet in Sentritec One, with each group&rsquo;s user count.',
+           'Admin selects the groups to import.',
+           'Admin selects the access levels every imported group starts with.',
            'Admin clicks <b>Create</b>. The groups appear on the list marked SCIM, and the page reports how many arrived.'],
-    post='Each group exists, carries the chosen access levels, and its membership is kept in step with the directory.',
+    post='Each group exists with the selected access levels, and its membership syncs from the directory.',
     alt=[f'A group is already in Sentritec One {B} it is not offered again.',
-         f'No access level is ticked {B} the groups arrive with no doors and read <b>No access levels</b> until an admin sets them.',
+         f'No access level is selected {B} the groups arrive with no doors and read <b>No access levels</b> until an admin sets them.',
          f'The access levels of one group are changed afterwards {B} only that group changes; the others keep what they were given.']),
 }
 
@@ -523,16 +505,30 @@ UI = {
  'fr1': [('01-user-list.webp', 'The Users page, User tab. Each column carries its own filter above the rows.', 'wide'),
          ('01-export-spreadsheet.webp', 'The exported list opened in Excel.', 'wide')],
  'fr2': [('02-add-user.webp', 'Add User. Name and email are required; groups and the validity period are not.', '')],
- 'fr3': [('03-import-users.webp', 'Import users, step 1. Every column is listed with its example, whether it is required, and whether it can overwrite an existing value.', 'wide')],
- 'fr4': [('04-credentials.webp', 'A user’s page, Credentials tab — PIN, three keycards, face unlock and the Sentritec Pass app.', 'wide'),
-         ('04-credentials-empty.webp', 'The same card for someone with nothing enrolled yet.', 'wide')],
- 'fr5': [],
- 'fr6': [('06-bulk-actions.webp', 'Three rows ticked. The bulk-actions bar sits above the table, with delete kept apart from the rest.', 'wide')],
- 'fr7': [('07-group-list.webp', 'The Group tab. One row per group, with its member count, source, access levels and when it last changed.', 'wide'),
-         ('07-new-group.webp', 'New Group — users on the left, access levels on the right.', 'wide')],
- 'fr8': [('08-edit-group.webp', 'Editing a group created here: users move between Available and Members.', 'wide'),
-         ('08-edit-group-scim.webp', 'Editing a group from the company directory: the members are locked, the access levels are not.', 'wide')],
- 'fr9': [('09-add-scim-group.webp', 'Add SCIM group. The groups on the left are the ones the directory knows about and Sentritec One has not taken in.', 'wide')],
+ 'fr3': [('03-import-1-upload.webp', 'Step 1 — Upload. The CSV columns are listed with their examples; the template downloads from here.', 'wide'),
+         ('03-import-2-configure.webp', 'Step 2 — Configure. The Overwrite existing users toggle (shown on, with its match rules) and the Send invitation mailer options.', 'wide'),
+         ('03-import-3-review.webp', 'Step 3 — Review. A row that updates an existing user is marked Update; a failed row carries its reason.', 'wide'),
+         ('03-import-3b-review-errors.webp', 'Step 3 — Review with errors. A failed row shows the column, the value and the reason; the admin can still proceed with the valid rows.', 'wide'),
+         ('03-import-result-loading.webp', 'Result pop-up — while the import commits.', 'modal'),
+         ('03-import-result-success.webp', 'Result pop-up — after a clean import.', 'modal'),
+         ('03-import-result-errors.webp', 'Result pop-up — with failures: the counts, and the error CSV to fix and reupload.', 'modal')],
+ 'fr4': [('04-user-details.webp', 'The details page header and the Credentials tab.', 'wide group'),
+         ('04-door-access-tab.webp', 'The Door Access tab: every door the user can open and the group that grants it.', 'wide group'),
+         ('04-events-tab.webp', 'The Events tab: the user’s door history.', 'wide group', 'CCTV preview only &mdash; see <a href="#n2-3">2.3 Assumptions &amp; Constraints</a>.')],
+ 'fr5': [('05-credentials.webp', 'The Credentials tab — PIN, three keycards, face unlock and the Sentritec Pass app.', 'wide group'),
+         ('05-credentials-empty.webp', 'The Credentials tab before anything is enrolled.', 'wide group'),
+         ('05-set-pin.webp', 'The Set Pin dialog — 4–6 digits typed at the keypad.', 'modal group'),
+         ('05-add-keycard.webp', 'The Add keycard dialog.', 'modal group'),
+         ('05-upload-face.webp', 'The Upload photo dialog for face unlock.', 'modal group'),
+         ('05-send-invitation.webp', 'The Send invitation confirmation.', 'modal group')],
+ 'fr6': [],
+ 'fr7': [('07-edit-user.webp', 'The Edit User dialog — the same fields as Add User.', 'modal group'),
+         ('07-bulk-actions.webp', 'Three rows selected. The bulk-actions bar sits above the table, with delete kept apart from the rest.', 'wide group')],
+ 'fr8': [('08-group-list.webp', 'The Group tab. One row per group, with its member count, source, access levels and when it last changed.', 'wide'),
+         ('08-new-group.webp', 'New Group — users on the left, access levels on the right.', 'wide')],
+ 'fr9': [('09-edit-group.webp', 'Editing a group created here: users move between Available and Members.', 'wide'),
+         ('09-edit-group-scim.webp', 'Editing a group from the company directory: the members are locked, the access levels are not.', 'wide')],
+ 'fr10': [('10-add-scim-group.webp', 'Add SCIM group. The groups on the left are the ones the directory knows about and Sentritec One has not taken in.', 'wide')],
 }
 
 # ---------------------------------------------------------------- data model per FR
@@ -540,7 +536,7 @@ SCIM_LOCK = '<span style="color:#ED5145;font-weight:700">*</span>'
 
 DATA_MODEL = {
  'fr1': [
-    ('User', 'One record per user. A user can be added manually, imported from a spreadsheet, or synced from the company directory.', [
+    ('User', 'One record per user. A user can be added manually, imported from a spreadsheet, or synced from the company directory. This record underlies every FR in this document.', [
         ('First name ' + SCIM_LOCK, 'Text', 'Ali', 'Shown with the last name wherever the user appears.'),
         ('Last name ' + SCIM_LOCK, 'Text', 'Rahman', '&mdash;'),
         ('Email ' + SCIM_LOCK, 'Text', 'ali.rahman@example.com', 'Unique across the organisation. The invitation goes here.'),
@@ -548,8 +544,8 @@ DATA_MODEL = {
         ('Groups ' + SCIM_LOCK, 'List', 'All Employees; Finance', 'Link to User group. A user may belong to any number of groups.'),
         ('Role', 'Enum<div class="enum-vals">(Access user &middot; Admin)</div>', 'Access user', 'Every user starts as an Access user. Admins are assigned in Settings &rarr; Admins &amp; Roles, and their row shows the admin role they hold.'),
         ('Source', 'Enum<div class="enum-vals">(Manual &middot; SCIM)</div>', 'Manual', '<ul><li><b>Manual</b> &mdash; created in this portal.</li><li><b>SCIM</b> &mdash; syncs automatically from the company directory; cannot be edited or deleted inside portal.</li></ul>'),
-        ('Valid from', 'Date', '01-06-2026', 'Blank means the user is effective as soon as the record exists.'),
-        ('Valid until', 'Date', '31-12-2026', 'Blank means no end date. Access stops the day after this date.'),
+        ('Start date', 'Date', '01-06-2026', 'Blank means the user is effective as soon as the record exists. With the end date it forms the validity period shown in the Validity column.'),
+        ('End date', 'Date', '31-12-2026', 'Blank when no validity period is set; within one, the end date is required. Access stops the day after this date.'),
         ('Credentials', 'List', 'Keycard; Sentritec Pass app', 'Link to Credential. PIN &middot; Keycard &middot; Face &middot; Sentritec Pass app.'),
         ('Door access', 'Enum<div class="enum-vals">(Enabled &middot; Disabled)</div>', 'Enabled', 'Set by the toggle on the user details page. Disabled blocks the user at every door. See <a href="#br-01">BR-01</a> for the status change rule.<img src="ui/users/01-door-access-toggle.webp" alt="The Door Access toggle on the user details page" style="display:block;margin-top:8px;max-width:280px;width:100%;border:1px solid var(--rule);border-radius:8px;padding:6px 10px;background:#fff">'),
         ('App access', 'Enum<div class="enum-vals">(In use &middot; Invited &middot; Not invited &middot; Revoked)</div>', 'In use', 'See <a href="#br-02">BR-02</a> for the status change rule.'),
@@ -562,43 +558,44 @@ DATA_MODEL = {
     ('Add User form', 'The fields of the dialog. A missing required field is outlined in red; there is no helper text.', [
         ('First name', 'Text', 'Yes', '&mdash;', 'Outlined red when left empty.'),
         ('Last name', 'Text', 'Yes', '&mdash;', 'Outlined red when left empty.'),
-        ('Email', 'Text', 'Yes', '&mdash;', 'Must be a valid email address; stored lowercased.'),
-        ('User groups', 'Multi-select', 'No', 'Empty', 'Any number of groups. Can also be assigned later, singly or in bulk.'),
-        ('Set validity period', 'Checkbox', 'No', 'Off', 'Ticking reveals the two dates; unticking clears them.'),
-        ('Start date', 'Date', 'No', 'Today', 'Filled in when the period is switched on; can be cleared for an open start.'),
+        ('Email', 'Text', 'Yes', '&mdash;', 'Must be a valid email address.'),
+        ('User groups', 'Multi-select', 'No', 'Empty', 'Any number of groups. Can be assigned later.'),
+        ('Set validity period', 'Checkbox', 'No', 'Off', 'Checking it shows the two date fields; unchecking it hides them.'),
+        ('Start date', 'Date', 'No', 'Today', 'Filled in when the period is checked. It can be changed but not cleared.'),
         ('End date', 'Date', 'When the period is on', '&mdash;', 'Must be on or after the start date.'),
     ]),
  ],
  'fr3': [
+    ('Import Users form', 'Every input across the wizard, with the step it belongs to.', [
+        ('CSV file', '1 &mdash; Upload', 'File', 'Yes', '&mdash;', 'Dropped on the page or picked via <b>Browse files</b>. Must parse as CSV and contain the first_name, last_name and email columns.'),
+        ('Overwrite existing users', '2 &mdash; Configure', 'Toggle', 'No', 'Off', '<ul><li><b>On</b> &mdash; a row that matches an existing user updates that user&rsquo;s record.</li><li><b>Off</b> &mdash; a row that matches an existing user is not imported.</li></ul>New users are created either way.'),
+        ("Send invitation mailer", '2 &mdash; Configure', 'Enum<div class="enum-vals">(Send to all users in the CSV &middot; Send to new users only &middot; Don&rsquo;t send invitations)</div>', 'Yes', 'Send to new users only', '<ul><li><b>Send to all users in the CSV</b> &mdash; every user in the file will receive the invitation email, new or existing.</li><li><b>Send to new users only</b> &mdash; only newly created users will receive the invitation email.</li><li><b>Don&rsquo;t send invitations</b> &mdash; no invitation email is sent; users can be invited later (<a href="#fr-06">FR-06</a>).</li></ul>'),
+    ], ['Field', 'Step', 'Type', 'Required', 'Default', 'Rules']),
     ('Spreadsheet row', 'One row of the import file. One user per row; the column names are fixed.', [
-        ('first_name', 'Text', 'Yes', '&mdash;', 'Given name.'),
-        ('last_name', 'Text', 'Yes', '&mdash;', 'Family name.'),
-        ('role', 'Enum<div class="enum-vals">(Admin &middot; Access User)</div>', 'Yes', '&mdash;', 'Any other value fails the row.'),
-        ('email', 'Text', 'Yes', '&mdash;', 'Must not already be in use and must not repeat within the file. Also the key that recognises an existing user.'),
-        ('external_id', 'Text', 'No', '&mdash;', "The organisation's own identifier. Also a key, and never overwritten once set."),
+        ('first_name', 'Text', 'Yes', '&mdash;', '&mdash;'),
+        ('last_name', 'Text', 'Yes', '&mdash;', '&mdash;'),
+        ('email', 'Text', 'Yes', '&mdash;', 'Identifies the user: an email that matches an existing user makes the row an update (see <a href="#ent-import-users-form"><b>Overwrite existing users</b></a>).'),
+        ('external_id', 'Text', 'No', '&mdash;', 'A stable identifier from the HRIS or IdP. Also recognises an existing user, and is never overwritten once set.'),
         ('groups', 'Text', 'No', '&mdash;', 'Group names separated by a semicolon. Every name must already exist.'),
-        ('start_date', 'Date', 'No', '&mdash;', 'Written DD-MM-YYYY. Stored as the user&rsquo;s Valid from.'),
-        ('end_date', 'Date', 'No', '&mdash;', 'Written DD-MM-YYYY, on or after start_date. Stored as Valid until.'),
+        ('start_date', 'Date', 'No', '&mdash;', 'Written DD-MM-YYYY. Stored as the user&rsquo;s start date.'),
+        ('end_date', 'Date', 'No', '&mdash;', 'Written DD-MM-YYYY, on or after start_date. Stored as the user&rsquo;s end date.'),
     ]),
  ],
- 'fr4': [
-    ('Credential', 'One thing a user can present at a door. A user may hold several of each kind of keycard and one of everything else.', [
-        ('Kind', 'Enum<div class="enum-vals">(PIN &middot; Keycard &middot; Face &middot; Sentritec Pass app)</div>', 'Yes', '&mdash;', '&mdash;'),
-        ('PIN', 'Number', 'No', '&mdash;', 'Digits. One per user; replacing it takes effect at once.'),
-        ('Card number', 'Text', 'No', '&mdash;', 'Keycard only. Unique across the organisation.'),
-        ('Card type', 'Enum<div class="enum-vals">(MIFARE Classic &middot; MIFARE DESFire &amp; FeliCa)</div>', 'No', '&mdash;', 'Keycard only.'),
-        ('Card label', 'Text', 'No', '&mdash;', 'Keycard only. How the admin recognises the card, e.g. Office Card.'),
-        ('Card state', 'Enum<div class="enum-vals">(Active &middot; Deactivated)</div>', 'No', 'Active', 'Keycard only. A deactivated card is kept for the record.'),
-        ('Face enrolled on', 'Date and time', 'No', '&mdash;', 'Face only. Set when the user enrols from the app or an admin uploads a photo.'),
-        ('Remote unlock', 'Yes / No', 'No', 'No', 'App only. The user may open a door from the app, and only inside the building geofence.'),
-        ('Bluetooth unlock', 'Yes / No', 'No', 'No', 'App only. Nearby doors open without opening the app.'),
-        ('Paired phone', 'List', 'No', 'Empty', 'App only. The phones the user has set the app up on, with when each was last used.'),
-        ('Last used', 'Date and time', 'No', '&mdash;', 'Derived. The last time this credential opened a door.'),
-    ]),
+ 'fr5': [
+    ('Credential', 'One thing a user can present at a door: a PIN, a keycard, a face, or the Sentritec Pass app. A user may hold several keycards and one of everything else. The Credential column names which kind each field belongs to.', [
+        ('PIN', 'PIN', 'Number', '&mdash;', '4&ndash;6 digits. One per user; replacing it takes effect at once.'),
+        ('Card UID', 'Keycard', 'Text', '&mdash;', 'The card&rsquo;s UID, typed in or scanned; unique across the organisation.'),
+        ('Card status', 'Keycard', 'Enum<div class="enum-vals">(Active &middot; Deactivated)</div>', 'Active', 'A deactivated card is kept for the record.'),
+        ('Card last used', 'Keycard', 'Date and time', '&mdash;', 'Shown on each card tile: the last time that card opened a door.'),
+        ('Face photo', 'Face', 'Image', '&mdash;', 'The reference photo matched at the reader &mdash; enrolled by the user from the app, or uploaded by an admin.'),
+        ('Face enrolled on', 'Face', 'Date and time', '&mdash;', 'Set when the face photo is enrolled.'),
+        ('Remote unlock', 'App', 'Yes / No', 'No', 'The user may open a door from the app, subject to the restrictions in Settings &rarr; Mobile Restriction:<ul><li><b>Geofence</b> &mdash; the phone must be inside the drawn area.</li><li><b>Wi-Fi</b> &mdash; the phone must be on an approved network.</li></ul>'),
+        ('Bluetooth unlock', 'App', 'Yes / No', 'No', 'The user&rsquo;s phone unlocks a nearby door over Bluetooth automatically, without the app being opened.'),
+    ], ['Field', 'Credential', 'Type', 'Default', 'Rules']),
  ],
- 'fr5': [],
  'fr6': [],
- 'fr7': [
+ 'fr7': [],
+ 'fr8': [
     ('User group', 'A named set of users that carries the access levels its members get.', [
         ('Name', 'Text', 'Yes', '&mdash;', 'Shown on the list and on every member&rsquo;s page.'),
         ('Source', 'Enum<div class="enum-vals">(Manual &middot; SCIM)</div>', 'Yes', 'Manual', '&mdash;'),
@@ -607,8 +604,8 @@ DATA_MODEL = {
         ('Last modified', 'Date and time', 'Yes', 'On create', 'Moves whenever the name, the members or the access levels change. For a SCIM group, also on each successful sync.'),
     ]),
  ],
- 'fr8': [],
  'fr9': [],
+ 'fr10': [],
 }
 
 # ---------------------------------------------------------------- business rules per FR
@@ -627,43 +624,29 @@ RULES = {
      'Every user in the organisation, admins included. An admin row differs only in the Role column.'), ],
  'fr2': [
     ('What a new user starts with',
-     'Door access Enabled, no credentials, no invitation sent, and whichever groups were ticked. The memberships carry no dates of their own.'),
+     'Door access enabled, no credentials, no invitation sent, and assigned to whichever groups were selected.'),
     ('A validity period needs an end date',
-     'With the toggle on, the end date is what makes the period temporary and is required. The start date may be left blank, which means the user starts straight away.'),
+     'When checked, the end date is required. The start date defaults to today and can be changed, but not cleared.'),
  ],
  'fr3': [
     ('Groups are only ever added',
-     'A file can put a user into a group. It can never take one out.'),
-    ('Everything imported lands Enabled',
-     'The file carries no door-access column; a user is switched off afterwards from their details page if needed.'),
+     'An import can add a user to groups, but it never removes a user from a group they are already in.'),
     ('The whole file is checked before anything is written',
-     'Rows that failed stay on screen with their reason, so the admin can correct the file and upload it again.'),
-    ('Updating users who already exist',
-     KIV('Only adding is checked today. Recognising an existing user by email or external ID and updating them from the file is still to be confirmed.')),
- ],
- 'fr4': [
-    ('A credential on its own opens nothing',
-     'Enrolling a credential never grants access. The doors come from the groups the user belongs to.'),
-    ('The app counts as held while either switch is on',
-     'Switching both remote unlock and Bluetooth unlock off leaves the user with no app credential.'),
-    ('PINs readable in the portal',
-     KIV('The PIN is shown in the portal today so an admin can pass it on. Whether an admin should be able to set one but never read it back is still to be confirmed.')),
+     'Rows that failed stay on screen with their reason, so the admin can correct the file and reupload.'),
  ],
  'fr5': [
-    ('App access is worked out, not typed',
-     'A paired phone reads In use. Otherwise the invitation decides Invited or Not invited. Revoked is the only value an admin sets.'),
-    ('Only the most recent send is kept',
-     'Resending replaces the recorded time, and the row reports how long ago it went.'),
+    ('A credential on its own opens nothing',
+     'Enrolling a credential never grants access. The doors come from the groups the user belongs to and the access levels those groups hold.'),
  ],
  'fr6': [
-    ('Every bulk action can be repeated safely',
-     'Applying the same action twice leaves the same result; rows already in the target state are skipped.'),
-    ('The count reports what changed',
-     'The message names the rows that actually changed, not the rows that were ticked.'),
-    ('Delete cannot be undone',
-     'A deleted user loses access at once, and their group memberships and credential records go with them.'),
  ],
  'fr7': [
+    ('Every bulk action can be repeated safely',
+     'Applying the same action twice leaves the same result; rows already in the target state are skipped.'),
+    ('Delete cannot be undone',
+     'A deleted user loses access immediately. Their group memberships and credential records are removed with them.'),
+ ],
+ 'fr8': [
     ('Doors are granted only through an access level',
      'A group cannot be given a door directly, so every door a group opens is visible on the Access Levels page.'),
     ('A user may belong to several groups',
@@ -671,15 +654,15 @@ RULES = {
     ('Being in a group is not enough',
      'A member still needs a credential and a live validity period before a door actually opens for them.'),
  ],
- 'fr8': [
-    ('Membership changes take effect at once',
-     'There is no publish step. The next badge read uses the new access.'),
-    ('The directory owns what it owns',
-     'For a group taken in from the company directory, the name and the member list come from the directory; only the access levels are set here.'),
- ],
  'fr9': [
+    ('Membership changes take effect at once',
+     'There is no publish step. The very next credential presented at a reader uses the new access.'),
+    ('What the directory owns',
+     'For a group imported from the company directory, the name and the member list come from the directory; only the access levels are set here.'),
+ ],
+ 'fr10': [
     ('The directory owns users, Sentritec One owns doors',
-     'Membership is kept in step from the directory. The access levels bound to the group are never sent back to it.'),
+     'Membership syncs from the directory. The access levels bound to the group are never sent back to it.'),
     ('The shared policy is a starting point',
      'It is applied once, when the groups arrive. Each group is edited on its own afterwards.'),
  ],
@@ -791,7 +774,7 @@ table.spec li+li{margin-top:4px}
 table.sub{width:100%;border-collapse:collapse;font-size:13px}
 table.sub th{text-align:left;font-weight:600;color:var(--ink);background:#F7F6F3;padding:6px 10px;border:1px solid var(--rule)}
 table.sub td{vertical-align:top;padding:6px 10px;border:1px solid var(--rule);color:var(--ink-soft)}
-table.sub td:first-child{width:30%;font-weight:600;color:var(--ink)}table.sub tr.cont td:first-child{width:auto;font-weight:400;color:var(--ink-soft)}table.sub td a,table.spec td a{color:var(--chrome);font-weight:500;text-decoration:underline;text-underline-offset:2px}table.sub td a:hover,table.spec td a:hover{color:var(--chrome-soft)}figure[id^="fig-"],span[id^="br-"]{scroll-margin-top:64px}
+table.sub td:first-child{width:30%;font-weight:600;color:var(--ink)}table.sub tr.cont td:first-child{width:auto;font-weight:400;color:var(--ink-soft)}table.sub td a,table.spec td a,figcaption a{color:var(--chrome);font-weight:500;text-decoration:underline;text-underline-offset:2px}table.sub td a:hover,table.spec td a:hover{color:var(--chrome-soft)}figure[id^="fig-"],span[id^="br-"],h4[id^="fr-"],h4[id^="ent-"],h3[id]{scroll-margin-top:64px}
 table.sub td p{margin:0 0 6px}
 .cell-note{display:block;margin-top:7px;padding:6px 10px;background:#F7F6F3;border-left:2px solid var(--chrome-soft);border-radius:0 4px 4px 0;color:var(--muted);font-size:12.4px;line-height:1.5}
 .cell-note b{font-weight:600;color:var(--ink-soft)}
@@ -819,7 +802,7 @@ table.states td:first-child{width:16%}table.states td:nth-child(2){width:34%}
 figure.shot{margin:0;animation:none;padding:0}
 figure.shot.wide{grid-column:1/-1}
 .sec>figure.shot{margin-top:16px}
-figure.shot img{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:10px;box-shadow:var(--shadow);background:#fff;transition:transform .2s}
+figure.shot img{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:10px;box-shadow:var(--shadow);background:#fff;transition:transform .2s}figure.shot.modal img{width:auto;max-width:min(100%,400px);margin:0 auto}
 figure.shot a:hover img{transform:translateY(-2px)}
 figure.shot figcaption{margin-top:7px;font-size:12.8px;color:var(--muted)}
 figure.shot figcaption b{color:var(--ink-soft)}
@@ -881,7 +864,7 @@ figure.fig figcaption b{color:var(--ink-soft)}
 .entity h4{margin:0 0 2px}
 .entity p{font-size:12.8px;color:var(--muted);margin-bottom:6px}
 table.dm td:first-child{font-weight:600;color:var(--ink);width:16%}.dm-foot{margin:8px 0 0;font-size:12.8px;color:var(--muted)}
-table.dm td:nth-child(2),table.dm td:nth-child(3):not(:last-child){white-space:nowrap}table.dm .enum-vals{white-space:normal;max-width:200px;font-size:12.3px;line-height:1.5;color:var(--muted);margin-top:3px}
+table.dm td:nth-child(2),table.dm td:nth-child(3):not(:last-child){white-space:nowrap}table.dm .enum-vals{white-space:normal;max-width:200px;font-size:12.3px;line-height:1.5;color:var(--muted);margin-top:3px}.car{position:relative;margin-top:8px}.car-vp{overflow:hidden}.car-track{display:flex;transition:transform .35s cubic-bezier(.2,.7,.3,1)}.car-track>figure{flex:0 0 100%;min-width:100%;margin:0;padding-top:8px;animation:none}.car-btn{position:absolute;top:45%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:1px solid var(--rule-strong);background:var(--surface);color:var(--chrome);font-size:20px;line-height:1;cursor:pointer;box-shadow:var(--shadow);z-index:2;display:flex;align-items:center;justify-content:center;padding:0}.car-prev{left:10px}.car-next{right:10px}.car-btn:hover:not(:disabled){background:var(--sunk);border-color:var(--chrome-soft);color:var(--chrome)}.car-btn:disabled{opacity:.3;cursor:default}.car-dots{display:flex;gap:7px;justify-content:center;margin-top:10px}.car-dots span{width:8px;height:8px;border-radius:50%;background:var(--rule-strong);cursor:pointer}.car-dots span.on{background:var(--chrome)}
 table.dm th:last-child,table.dm td:last-child{width:38%;min-width:220px}
 tr.kiv td{background:#FFF3B0}
 .ui-label{margin-top:18px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.14em;color:var(--muted)}
@@ -969,23 +952,40 @@ section.sec{break-before:page}}
 .lightbox{position:fixed;inset:0;z-index:80;background:rgba(20,19,17,.85);display:flex;align-items:center;justify-content:center;padding:28px;cursor:zoom-out}
 .lightbox[hidden]{display:none}
 .lightbox img{max-width:96%;max-height:96%;border-radius:6px;box-shadow:0 12px 48px rgba(0,0,0,.5);background:#fff}
-figure a{cursor:zoom-in}
+figure a:has(img){cursor:zoom-in}a.zoom{cursor:zoom-in;display:block}figcaption a{cursor:pointer}
 figure.fig .canvas{cursor:zoom-in}
-.lightbox .lb-svg{width:min(96vw,1500px);height:auto;max-height:94vh;background:#fff;border-radius:6px;box-shadow:0 12px 48px rgba(0,0,0,.5);padding:18px;box-sizing:border-box}
+.lightbox .lb-svg{width:min(96vw,1500px);height:auto;max-height:94vh;background:#fff;border-radius:6px;box-shadow:0 12px 48px rgba(0,0,0,.5);padding:18px;box-sizing:border-box}.lightbox .lb-nav{position:fixed;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.45);color:#fff;font-size:26px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:81;padding:0}.lightbox .lb-prev{left:22px}.lightbox .lb-next{right:22px}.lightbox .lb-nav:hover:not(:disabled){background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.6)}.lightbox .lb-nav:disabled{opacity:.3;cursor:default}
 @media print{.lightbox{display:none}}
 </style>
 <script>
 (function(){var lb=document.getElementById('lightbox'),im=lb.querySelector('img');
+var gal=null,gi=0;
+var prev=document.createElement('button');prev.type='button';prev.className='lb-nav lb-prev';prev.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>';
+var next=document.createElement('button');next.type='button';next.className='lb-nav lb-next';next.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';
+lb.appendChild(prev);lb.appendChild(next);
+function sync(){var has=!!(gal&&gal.length>1);prev.style.display=has?'':'none';next.style.display=has?'':'none';
+if(has){prev.disabled=gi===0;next.disabled=gi===gal.length-1}}
+function openAt(n){gi=Math.max(0,Math.min(gal.length-1,n));var g=gal[gi];im.src=g.src;im.alt=g.alt||'';sync()}
 function show(){lb.hidden=false;document.body.style.overflow='hidden';try{parent.postMessage({sentritecLightbox:true},'*')}catch(err){}}
 document.addEventListener('click',function(e){
-var a=e.target.closest('figure a');
-if(a){e.preventDefault();var img=a.querySelector('img');if(!img)return;im.src=img.src;im.alt=img.alt||'';im.style.display='';show();return}
+var a=e.target.closest('figure a, a.zoom');
+if(a){var img=a.querySelector('img');if(!img)return;e.preventDefault();
+var track=a.closest('.car-track');
+if(track){gal=Array.prototype.slice.call(track.querySelectorAll('figure a img'));gi=gal.indexOf(img)}else{gal=null}
+im.src=img.src;im.alt=img.alt||'';im.style.display='';sync();show();return}
 var cv=e.target.closest('figure.fig .canvas');
-if(cv){var svg=cv.querySelector('svg');if(!svg)return;var cl=svg.cloneNode(true);cl.setAttribute('class','lb-svg');im.style.display='none';lb.appendChild(cl);show()}
+if(cv){var svg=cv.querySelector('svg');if(!svg)return;var cl=svg.cloneNode(true);cl.setAttribute('class','lb-svg');im.style.display='none';gal=null;sync();lb.appendChild(cl);show()}
 });
-function close(){lb.hidden=true;im.removeAttribute('src');im.style.display='';var cl=lb.querySelector('.lb-svg');if(cl)cl.remove();document.body.style.overflow='';try{parent.postMessage({sentritecLightbox:false},'*')}catch(err){}}
+prev.addEventListener('click',function(e){e.stopPropagation();if(gal)openAt(gi-1)});
+next.addEventListener('click',function(e){e.stopPropagation();if(gal)openAt(gi+1)});
+function close(){lb.hidden=true;im.removeAttribute('src');im.style.display='';gal=null;var cl=lb.querySelector('.lb-svg');if(cl)cl.remove();document.body.style.overflow='';try{parent.postMessage({sentritecLightbox:false},'*')}catch(err){}}
 lb.addEventListener('click',close);
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!lb.hidden)close()});
+document.addEventListener('keydown',function(e){
+if(lb.hidden)return;
+if(e.key==='Escape')close();
+if(gal&&e.key==='ArrowRight')openAt(gi+1);
+if(gal&&e.key==='ArrowLeft')openAt(gi-1);
+});
 })();
 </script>
 
@@ -1043,7 +1043,7 @@ document.getElementById('zoom-val').addEventListener('click',function(){z=1;appl
 apply();
 })();
 </script>
-</body></html>'''
+<script>document.querySelectorAll(".car").forEach(function(car){var track=car.querySelector(".car-track");var slides=track.children.length;var prev=car.querySelector(".car-prev"),next=car.querySelector(".car-next");var dots=car.querySelectorAll(".car-dots span");var i=0;function go(n){i=Math.max(0,Math.min(slides-1,n));track.style.transform="translateX(-"+(i*100)+"%)";prev.disabled=i===0;next.disabled=i===slides-1;dots.forEach(function(d,k){d.classList.toggle("on",k===i)});}prev.addEventListener("click",function(){go(i-1)});next.addEventListener("click",function(){go(i+1)});dots.forEach(function(d,k){d.addEventListener("click",function(){go(k)})});go(0);});</script></body></html>'''
 
 # ================================================================ PAGE (no edits needed below)
 def li(t):
@@ -1075,12 +1075,13 @@ def table(headers, rows, cls='sub', merge_first=False):
 def ol(items): return '<ol>' + ''.join(f'<li>{x}</li>' for x in items) + '</ol>'
 def ul(items): return '<ul>' + ''.join(f'<li>{x}</li>' for x in items) + '</ul>'
 
-FIG = [1]  # Figure 1 is the module Users/Groups diagram in section 3
-def shot(file, caption, cls=''):
+FIG = [2]  # Figures 1 and 2 are the hand-drawn module diagrams in section 3
+def shot(file, caption, cls='', note=''):
     FIG[0] += 1
+    tail = f' {note}' if note else ''
     return (f'<figure class="shot {cls}" id="fig-{FIG[0]}"><a href="{UI_DIR}/{file}" target="_blank" rel="noopener">'
             f'<img src="{UI_DIR}/{file}" alt="{esc(caption)}" loading="lazy"></a>'
-            f'<figcaption><b>Figure {FIG[0]}</b> — {esc(caption)}</figcaption></figure>')
+            f'<figcaption><b>Figure {FIG[0]}</b> — {esc(caption)}{tail}</figcaption></figure>')
 
 NAV = [('s1', '1', 'Introduction', [('n1-1', '1.1', 'Purpose'), ('n1-2', '1.2', 'Scope')]),
        ('s2', '2', 'System Overview', [('n2-1', '2.1', 'Product Perspective'), ('n2-2', '2.2', 'User Roles'),
@@ -1125,7 +1126,7 @@ parts.append(f'''<section class="sec" id="s2"><h2><span class="num">2</span>Syst
 
 # 3 Module Specification
 parts.append(f'''<section class="sec" id="s3"><h2><span class="num">3</span>Module Specification</h2>
-<div class="module"><h3>Who gets access?</h3>{MODULE_ONE_LINE}<figure class="fig" id="fig-1" style="margin:18px 0 0"><div class="canvas" style="max-width:660px;margin:0 auto;padding:18px"><svg viewBox="0 0 720 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Users on the left are organised into user groups on the right; Ali appears in All Employees and Finance" font-family="IBM Plex Sans, sans-serif" style="min-width:0"><text x="96" y="34" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" letter-spacing="2" fill="#6E6B66">USERS</text><text x="520" y="34" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" letter-spacing="2" fill="#6E6B66">GROUPS</text><circle cx="72" cy="68" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M62 91 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="120" cy="68" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M110 91 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="72" cy="126" r="7.5" fill="#191919"/><path d="M61 150 a11 11 0 0 1 22 0 z" fill="#191919"/><circle cx="120" cy="126" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M110 149 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="72" cy="184" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M62 207 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="120" cy="184" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M110 207 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="72" cy="242" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M62 265 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="120" cy="242" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M110 265 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="72" cy="300" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M62 323 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="120" cy="300" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M110 323 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="72" cy="358" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M62 381 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="120" cy="358" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M110 381 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><text x="72" y="168" text-anchor="middle" font-size="12" fill="#191919" font-weight="600">Ali</text><path d="M172 220 h64" stroke="#CFCBC2" stroke-width="8" stroke-linecap="round"/><path d="M232 204 L260 220 L232 236 Z" fill="#CFCBC2"/><rect x="296" y="52" width="128" height="340" rx="14" fill="none" stroke="#8389B5" stroke-width="1.8" stroke-dasharray="5 5"/><text x="360.0" y="414" text-anchor="middle" font-size="13" fill="#3E3E3C">All Employees</text><circle cx="338" cy="78" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M328 101 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="382" cy="78" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M372 101 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="338" cy="131" r="7.5" fill="#191919"/><path d="M327 155 a11 11 0 0 1 22 0 z" fill="#191919"/><circle cx="382" cy="131" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M372 154 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="338" cy="184" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M328 207 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="382" cy="184" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M372 207 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="338" cy="237" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M328 260 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="382" cy="237" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M372 260 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="338" cy="290" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M328 313 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="382" cy="290" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M372 313 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="338" cy="343" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M328 366 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="382" cy="343" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M372 366 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><rect x="462" y="52" width="168" height="118" rx="14" fill="none" stroke="#8389B5" stroke-width="1.8" stroke-dasharray="5 5"/><text x="546.0" y="192" text-anchor="middle" font-size="13" fill="#3E3E3C">Finance</text><circle cx="502" cy="96" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M492 119 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="546" cy="96" r="7.5" fill="#191919"/><path d="M535 120 a11 11 0 0 1 22 0 z" fill="#191919"/><circle cx="590" cy="96" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M580 119 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><rect x="462" y="232" width="168" height="118" rx="14" fill="none" stroke="#8389B5" stroke-width="1.8" stroke-dasharray="5 5"/><text x="546.0" y="372" text-anchor="middle" font-size="13" fill="#3E3E3C">HR</text><circle cx="514" cy="276" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M504 299 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="578" cy="276" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M568 299 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/></svg></div><figcaption><b>Figure 1</b> — users are organised into user groups; Ali belongs to All Employees and Finance</figcaption></figure></div>
+<div class="module"><h3>Who gets access?</h3>{MODULE_ONE_LINE}<figure class="fig" id="fig-1" style="margin:18px 0 0"><div class="canvas" style="max-width:660px;margin:0 auto;padding:18px"><svg viewBox="0 0 720 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Users on the left are organised into user groups on the right; Ali appears in All Employees and Finance" font-family="IBM Plex Sans, sans-serif" style="min-width:0"><text x="96" y="34" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" letter-spacing="2" fill="#6E6B66">USERS</text><text x="520" y="34" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" letter-spacing="2" fill="#6E6B66">GROUPS</text><circle cx="72" cy="68" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M62 91 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="120" cy="68" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M110 91 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="72" cy="126" r="7.5" fill="#191919"/><path d="M61 150 a11 11 0 0 1 22 0 z" fill="#191919"/><circle cx="120" cy="126" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M110 149 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="72" cy="184" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M62 207 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="120" cy="184" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M110 207 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="72" cy="242" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M62 265 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="120" cy="242" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M110 265 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="72" cy="300" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M62 323 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="120" cy="300" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M110 323 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="72" cy="358" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M62 381 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="120" cy="358" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M110 381 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><text x="72" y="168" text-anchor="middle" font-size="12" fill="#191919" font-weight="600">Ali</text><path d="M172 220 h64" stroke="#CFCBC2" stroke-width="8" stroke-linecap="round"/><path d="M232 204 L260 220 L232 236 Z" fill="#CFCBC2"/><rect x="296" y="52" width="128" height="340" rx="14" fill="none" stroke="#8389B5" stroke-width="1.8" stroke-dasharray="5 5"/><text x="360.0" y="414" text-anchor="middle" font-size="13" fill="#3E3E3C">All Employees</text><circle cx="338" cy="78" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M328 101 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="382" cy="78" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M372 101 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="338" cy="131" r="7.5" fill="#191919"/><path d="M327 155 a11 11 0 0 1 22 0 z" fill="#191919"/><circle cx="382" cy="131" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M372 154 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="338" cy="184" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M328 207 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="382" cy="184" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M372 207 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="338" cy="237" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M328 260 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="382" cy="237" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M372 260 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="338" cy="290" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M328 313 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="382" cy="290" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M372 313 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="338" cy="343" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M328 366 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="382" cy="343" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M372 366 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><rect x="462" y="52" width="168" height="118" rx="14" fill="none" stroke="#8389B5" stroke-width="1.8" stroke-dasharray="5 5"/><text x="546.0" y="192" text-anchor="middle" font-size="13" fill="#3E3E3C">Finance</text><circle cx="502" cy="96" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M492 119 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="546" cy="96" r="7.5" fill="#191919"/><path d="M535 120 a11 11 0 0 1 22 0 z" fill="#191919"/><circle cx="590" cy="96" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M580 119 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><rect x="462" y="232" width="168" height="118" rx="14" fill="none" stroke="#8389B5" stroke-width="1.8" stroke-dasharray="5 5"/><text x="546.0" y="372" text-anchor="middle" font-size="13" fill="#3E3E3C">HR</text><circle cx="514" cy="276" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M504 299 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="578" cy="276" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M568 299 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/></svg></div><figcaption><b>Figure 1</b> — users are organised into user groups; Ali belongs to All Employees and Finance</figcaption></figure><figure class="fig" id="fig-2" style="margin:18px 0 0"><div class="canvas" style="max-width:660px;margin:0 auto;padding:18px"><svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A user holds credentials — PIN, keycard, face or the Sentritec Pass app — and presents one at the door" font-family="IBM Plex Sans, sans-serif" style="min-width:0"><text x="100" y="34" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" letter-spacing="2" fill="#6E6B66">USER</text><text x="360" y="34" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" letter-spacing="2" fill="#6E6B66">CREDENTIALS</text><text x="630" y="34" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" letter-spacing="2" fill="#6E6B66">DOOR</text><circle cx="100" cy="130" r="11" fill="#191919"/><path d="M83 167 a17 17 0 0 1 34 0 z" fill="#191919"/><text x="100" y="196" text-anchor="middle" font-size="13" fill="#191919" font-weight="600">Ali</text><path d="M140 150 L280 80" stroke="#CFCBC2" stroke-width="2" fill="none"/><path d="M140 150 L280 138" stroke="#CFCBC2" stroke-width="2" fill="none"/><path d="M140 150 L280 196" stroke="#CFCBC2" stroke-width="2" fill="none"/><path d="M140 150 L280 254" stroke="#CFCBC2" stroke-width="2" fill="none"/><text x="205" y="122" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1.5" fill="#6E6B66">HOLDS</text><rect x="280" y="58" width="160" height="44" rx="10" fill="none" stroke="#8389B5" stroke-width="1.8"/><text x="360" y="85" text-anchor="middle" font-size="12.5" fill="#3E3E3C">PIN</text><path d="M440 80 L505 150" stroke="#CFCBC2" stroke-width="2" fill="none"/><rect x="280" y="116" width="160" height="44" rx="10" fill="none" stroke="#8389B5" stroke-width="1.8"/><text x="360" y="143" text-anchor="middle" font-size="12.5" fill="#3E3E3C">Keycard</text><path d="M440 138 L505 150" stroke="#CFCBC2" stroke-width="2" fill="none"/><rect x="280" y="174" width="160" height="44" rx="10" fill="none" stroke="#8389B5" stroke-width="1.8"/><text x="360" y="201" text-anchor="middle" font-size="12.5" fill="#3E3E3C">Face</text><path d="M440 196 L505 150" stroke="#CFCBC2" stroke-width="2" fill="none"/><rect x="280" y="232" width="160" height="44" rx="10" fill="none" stroke="#8389B5" stroke-width="1.8"/><text x="360" y="252" text-anchor="middle" font-size="12.5" fill="#3E3E3C">Sentritec Pass app</text><text x="360" y="267" text-anchor="middle" font-size="10.5" fill="#6E6B66">Remote or Bluetooth unlock</text><path d="M440 254 L505 150" stroke="#CFCBC2" stroke-width="2" fill="none"/><path d="M512 150 h34" stroke="#CFCBC2" stroke-width="8" stroke-linecap="round"/><path d="M542 134 L570 150 L542 166 Z" fill="#CFCBC2"/><text x="528" y="122" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1.5" fill="#6E6B66">PRESENTS</text><rect x="598" y="95" width="64" height="115" rx="6" fill="none" stroke="#191919" stroke-width="2"/><circle cx="612" cy="155" r="3.5" fill="#191919"/></svg></div><figcaption><b>Figure 2</b> — a user holds credentials and presents one at the door; their groups decide which doors open</figcaption></figure></div>
 <h3 id="n3-1"><span class="num">3.1</span>Purpose</h3><p class="body">{MODULE_PURPOSE}</p>
 <h3 id="n3-2"><span class="num">3.2</span>Actors</h3>
 {table(['Role', 'Interaction', 'Where'], ACTORS, merge_first=True)}
@@ -1139,8 +1140,12 @@ BR = [0]
 for i, fg in enumerate(figures):
     fr = FRS[fg['id']]
     rows = [('Actor', fr['actor']), ('Surface', fr['surface']), ('Trigger', fr['trigger']),
-            ('Preconditions', ul(fr['pre'])), ('Main steps', ol(fr['steps'])),
-            ('Postcondition', fr['post']), ('Alternate paths', ul(fr['alt']))]
+            # A one-item list renders as plain text — no lone bullet.
+            ('Preconditions', ul(fr['pre']) if len(fr['pre']) > 1 else fr['pre'][0]),
+            # A string passes through as-is — used when the steps carry their own headed sub-lists.
+            ('Main steps', fr['steps'] if isinstance(fr['steps'], str) else ol(fr['steps'])),
+            ('Postcondition', fr['post']),
+            ('Alternate paths', ul(fr['alt']) if len(fr['alt']) > 1 else fr['alt'][0])]
     body = ''.join(f'<tr><th>{k}</th><td>{v}</td></tr>' for k, v in rows)
 
     # A view-only FR may carry no flow diagram (svg=None) — skip the figure
@@ -1153,19 +1158,75 @@ for i, fg in enumerate(figures):
                     f'<div class="legend" style="margin:14px 0 4px">{legend}</div></div>'
                     f'<figcaption><b>Figure {FIG[0]}</b> — {esc(fr["name"])} — flow</figcaption></figure>')
 
-    shots = ''.join(shot(*u) for u in UI.get(fg['id'], []))
-    shots_html = f'<p class="ui-label">SCREENS</p><div class="shots">{shots}</div>' if shots else ''
-
     # An entity may carry its own headers as a 4th element. Default is the
     # form-style set; list/record entities use Field/Type/Filter/Rules.
     def _ent(e):
         nm, note, rws = e[0], e[1], e[2]
         hdrs = e[3] if len(e) > 3 else ['Field', 'Type', 'Required', 'Default', 'Rules']
         foot = f'<p class="dm-foot">{e[4]}</p>' if len(e) > 4 else ''
-        return (f'<div class="entity"><h4>{esc(nm)}</h4><p>{note}</p><div style="overflow-x:auto">'
+        # slug id so prose can deep-link an entity table ("see ...")
+        import re as _slugre
+        slug = _slugre.sub(r'[^a-z0-9]+', '-', _slugre.sub(r'<[^>]*>', '', nm).lower()).strip('-')
+        return (f'<div class="entity"><h4 id="ent-{slug}">{esc(nm)}</h4><p>{note}</p><div style="overflow-x:auto">'
                 + table(hdrs, rws, 'sub dm') + '</div>' + foot + '</div>')
-    ents = ''.join(_ent(e) for e in DATA_MODEL.get(fg['id'], []))
-    data_html = f'<p class="ui-label">DATA MODEL</p>{ents}' if ents else ''
+    # A table with a Required column specifies a form's inputs, not a
+    # stored record — label the section accordingly.
+    def _kind(e):
+        nm = e[0].lower()
+        return 'FORM FIELDS' if ('form' in nm or 'spreadsheet' in nm or 'file' in nm) else 'DATA MODEL'
+
+    # Two or more screenshots captioned "Step N ..." render as one
+    # carousel — a single frame with left/right arrows and dots —
+    # instead of stacked figures. Other screenshots keep the grid.
+    import re as _sre
+    ui_list = UI.get(fg['id'], [])
+    # Consecutive screenshots captioned "Step N ..." or "Result pop-up ..."
+    # group into a carousel (one frame, arrows + dots); everything else
+    # keeps the grid.
+    def _grp(u):
+        cls = (u[2] if len(u) > 2 else '')
+        if 'group' in cls.split():
+            return 'group'
+        if _sre.match(r'Step \d', u[1]):
+            return 'step'
+        if u[1].startswith('Result pop-up'):
+            return 'result'
+        return None
+    def _shot(u):
+        # strip the grouping marker before it reaches the figure class
+        cls = (u[2] if len(u) > 2 else '')
+        return shot(u[0], u[1], ' '.join(c for c in cls.split() if c != 'group'),
+                    u[3] if len(u) > 3 else '')
+    segs = []
+    for u in ui_list:
+        k = _grp(u)
+        if segs and segs[-1][0] == k:
+            segs[-1][1].append(u)
+        else:
+            segs.append([k, [u]])
+    CHEV_L = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>'
+    CHEV_R = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>'
+    parts_html = ''
+    for k, us in segs:
+        if k is not None and len(us) > 1:
+            figs = ''.join(_shot(u) for u in us)
+            dots = ''.join('<span></span>' for _ in us)
+            parts_html += ('<div class="car"><div class="car-vp"><div class="car-track">' + figs + '</div></div>'
+                           '<button type="button" class="car-btn car-prev" aria-label="Previous">' + CHEV_L + '</button>'
+                           '<button type="button" class="car-btn car-next" aria-label="Next">' + CHEV_R + '</button>'
+                           '<div class="car-dots">' + dots + '</div></div>')
+        else:
+            parts_html += '<div class="shots">' + ''.join(_shot(u) for u in us) + '</div>'
+    shots_html = ('<p class="ui-label">SCREENS</p>' + parts_html) if parts_html else ''
+
+    ents, last_kind = '', None
+    for e in DATA_MODEL.get(fg['id'], []):
+        k = _kind(e)
+        if k != last_kind:
+            ents += f'<p class="ui-label">{k}</p>'
+            last_kind = k
+        ents += _ent(e)
+    data_html = ents
 
     brs = []
     for case, beh in RULES.get(fg['id'], []):
