@@ -795,12 +795,11 @@
         category: 'User Admin Portal',
         file: 'srs/org-admin-users-srs.html',
         label: 'Users & User Groups SRS',
-        draft: true,
         fullName: 'ST220926-2 - SentriTec One - (Users & User Groups) SRS',
         description: 'Software Requirement Specification for the Users module: the user list, adding and importing users, credentials, invitations, bulk actions, and user groups.',
         sections: [
           { id: 'fr-01', code: 'FR-01', label: 'View user list', full: 'View user list' },
-          { id: 'fr-02', code: 'FR-02', label: 'Add user', full: 'Add user' },
+          { id: 'fr-02', code: 'FR-02', label: 'Add user', full: 'Add user', draft: true },
           { id: 'fr-03', code: 'FR-03', label: 'Import users', full: 'Import users' },
           { id: 'fr-04', code: 'FR-04', label: 'Manage credentials', full: 'Manage credentials' },
           { id: 'fr-05', code: 'FR-05', label: 'Send invitation', full: 'Send invitation' },
@@ -1036,7 +1035,12 @@
             fb.title = sec.code + ' — ' + (sec.full || sec.label);
             if (t._idx === activeIndex && sec.id === activeSection) fb.classList.add('active');
             fb.innerHTML = '<span class="fr-code">' + escapeHtml(sec.code) + '</span>'
-              + highlightMatch(sec.label, q);
+              + highlightMatch(sec.label, q)
+              + (sec.draft ? '<span class="draft-badge" title="In Progress">'
+                + '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="butt">'
+                + '<circle cx="12" cy="12" r="8.5" pathLength="32" stroke-width="2" stroke-dasharray="3 1" stroke-dashoffset="1.5"></circle>'
+                + '<circle cx="12" cy="12" r="8.5" pathLength="32" stroke-width="3.6" stroke-dasharray="3 1 3 1 3 21" stroke-dashoffset="1.5"></circle>'
+                + '</svg></span>' : '');
             fb.addEventListener('click', () => jumpToSection(t._idx, sec.id));
             list.appendChild(fb);
           });
