@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sentritec One &mdash; Empty States</title>
+<link rel="icon" type="image/svg+xml" href="https://prototype.sentritec.io/images/brand/sentritec-icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Roboto:wght@400;500;600;700&display=swap">
+<style>
+  :root {
+    --ground: #F7F6F3;
+    --surface: #FFFFFF;
+    --ink: #191919;
+    --ink-soft: #3E3E3C;
+    --muted: #6E6B66;
+    --rule: #E3E0D9;
+    --rule-strong: #CFCBC2;
+    --chrome: #454B6B;
+    --chrome-soft: #8389B5;
+    --primary: #616794;
+    --error: #ED5145;
+    /* app-side greys (MUI palette the portal renders with) */
+    --app-text: #191919;
+    --app-text2: #6B7280;
+    --app-border: #E5E7EB;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: "IBM Plex Sans", sans-serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 56px 28px 96px; }
+
+  /* ---- doc chrome ---- */
+  .kicker {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px; letter-spacing: 2.5px; color: var(--muted);
+    text-transform: uppercase; margin-bottom: 10px;
+  }
+  h1 { font-size: 30px; margin: 0 0 10px; letter-spacing: -0.01em; }
+  .lede { color: var(--ink-soft); max-width: 72ch; margin: 0 0 8px; }
+  h2 {
+    font-size: 20px; margin: 64px 0 6px; letter-spacing: -0.01em;
+    padding-top: 20px; border-top: 1px solid var(--rule-strong);
+  }
+  h3.mod {
+    font-family: "IBM Plex Mono", monospace; font-size: 12.5px;
+    letter-spacing: 2px; text-transform: uppercase; color: var(--chrome);
+    margin: 42px 0 14px;
+  }
+  .sub { color: var(--muted); font-size: 14.5px; max-width: 72ch; margin: 0 0 22px; }
+  code {
+    font-family: "IBM Plex Mono", monospace; font-size: 0.9em;
+    background: #EFEDE8; border-radius: 4px; padding: 1px 5px;
+  }
+
+  /* ---- preview card = the app's list-card wrapper ---- */
+  .state { margin-bottom: 30px; }
+  .meta {
+    display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline;
+    font-size: 13.5px; color: var(--muted); margin: 0 0 8px;
+  }
+  .meta .where { font-weight: 600; color: var(--ink-soft); }
+  .meta .cond::before { content: "shown when "; color: var(--muted); }
+  .meta .cond { color: var(--ink-soft); }
+  .card {
+    background: var(--surface); border: 1px solid var(--app-border);
+    border-radius: 12px; overflow: hidden;
+  }
+
+  /* ---- faithful EmptyState anatomy (Roboto, like the app) ---- */
+  .es {
+    font-family: Roboto, Helvetica, Arial, sans-serif;
+    display: flex; flex-direction: column; align-items: center;
+    text-align: center; padding: 48px 24px 52px; color: var(--app-text);
+  }
+  .es .icon { color: var(--app-text); line-height: 0; margin-bottom: 24px; }
+  .es .icon svg { width: 64px; height: 64px; }
+  .es .hint {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 14px; margin: -6px 0 16px; border-radius: 999px;
+    background: #FFFAEB; border: 1px solid #FDE68A; color: #B45309;
+    font-size: 14px; font-weight: 600; line-height: 1;
+  }
+  .es .hint svg { width: 16px; height: 16px; }
+  .es .title { font-size: 26px; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 10px; }
+  .es .desc {
+    color: var(--app-text2); font-size: 15.5px; line-height: 1.65;
+    max-width: 640px; margin: 0;
+  }
+  .es .desc strong { color: var(--app-text); }
+  .es .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    border-radius: 999px; padding: 9px 24px; font-size: 15px; font-weight: 600;
+    font-family: inherit; border: 1px solid transparent; cursor: default;
+  }
+  .btn svg { width: 18px; height: 18px; }
+  .btn.contained { background: var(--primary); color: #fff; }
+  .btn.outlined { background: transparent; color: var(--primary); border-color: rgba(97, 103, 148, 0.5); }
+  .btn.error { background: var(--error); color: #fff; }
+
+  /* ---- anatomy annotations ---- */
+  .anatomy { position: relative; }
+  .anatomy .es > .pin { position: relative; }
+  .pin::after {
+    content: attr(data-n);
+    position: absolute; top: 50%; transform: translateY(-50%);
+    right: -52px;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--chrome); color: #fff;
+    font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 500;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .legend { margin: 14px 0 0; padding: 0; list-style: none; font-size: 14.5px; color: var(--ink-soft); }
+  .legend li { display: flex; gap: 10px; padding: 4px 0; }
+  .legend .n {
+    flex: none; width: 22px; height: 22px; border-radius: 50%;
+    background: var(--chrome); color: #fff; margin-top: 2px;
+    font-family: "IBM Plex Mono", monospace; font-size: 12px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .legend b { color: var(--ink); }
+
+  /* ---- rules table ---- */
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 14px 0 0; }
+  th { text-align: left; font-weight: 600; background: #F1EFEB; }
+  th, td { padding: 8px 12px; border: 1px solid var(--rule); vertical-align: top; }
+  td:first-child { white-space: nowrap; font-weight: 500; }
+
+  .note {
+    background: var(--surface); border: 1px solid var(--rule);
+    border-left: 3px solid var(--chrome-soft); border-radius: 8px;
+    padding: 12px 16px; font-size: 14.5px; color: var(--ink-soft); margin: 18px 0;
+  }
+  .plainfall {
+    font-family: Roboto, Helvetica, Arial, sans-serif;
+    color: var(--app-text2); font-size: 14.5px; text-align: center; padding: 34px 24px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="kicker">Sentritec One · User Admin Portal · UI Reference</p>
+  <h1>Empty States</h1>
+  <p class="lede">Every zero-data screen in the User Admin portal, rendered from one shared
+  component (<code>EmptyState</code>). This page documents the anatomy, the dependency
+  variant, and each instance with the condition that shows it.</p>
+
+  <!-- ============================================================ -->
+  <h2>1 &nbsp;Anatomy</h2>
+  <p class="sub">One centred stack, four optional layers. The component is body-only:
+  each page keeps its own card wrapper, so tabs, filter rows and pagination stay put.</p>
+
+  <div class="state anatomy">
+    <div class="card"><div class="es">
+      <div class="icon pin" data-n="1"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M38 8 18 12v40l20 4V8Z"/><path d="M42 12h4v40h-4"/><circle cx="32" cy="32" r="1.6" fill="currentColor" stroke="none"/></svg></div>
+      <span class="hint pin" data-n="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>Register a device first</span>
+      <p class="title pin" data-n="3">No doors registered yet</p>
+      <p class="desc pin" data-n="4">A door is the thing a device controls — a lock, a turnstile, a barrier — so it needs hardware to attach to. Register your devices, then define a door for each entry point.</p>
+      <div class="actions pin" data-n="5"><span class="btn contained"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>Go to Devices</span></div>
+    </div></div>
+    <ul class="legend">
+      <li><span class="n">1</span><span><b>Icon</b> — 64&nbsp;px outline glyph for the module.</span></li>
+      <li><span class="n">2</span><span><b>Dependency hint</b> (optional) — amber chip naming the module that must exist first. Only on the dependency variant.</span></li>
+      <li><span class="n">3</span><span><b>Title</b> — always <i>&ldquo;No &lt;things&gt; yet&rdquo;</i>, except a filter miss, which names the filter.</span></li>
+      <li><span class="n">4</span><span><b>Explainer</b> — two to three lines, centred, grey, max-width 640&nbsp;px. Says what the record is and why it&rsquo;s worth creating.</span></li>
+      <li><span class="n">5</span><span><b>Actions</b> — pill buttons. Primary is filled; a secondary action is outlined.</span></li>
+    </ul>
+  </div>
+
+  <table>
+    <thead><tr><th>Rule</th><th>Behaviour</th></tr></thead>
+    <tbody>
+      <tr><td>Two variants</td><td><b>Plain:</b> the module can be used right away — the primary action is the create verb with a plus (or upload for import). <b>Dependency:</b> the module needs another set up first — the amber hint names it, and the primary action is a &ldquo;Go&nbsp;to&nbsp;&lt;module&gt;&rdquo; arrow button.</td></tr>
+      <tr><td>Button glyphs</td><td><code>plus</code> for create verbs, <code>arrow</code> for go-to-module hand-offs, <code>upload</code> for import, <code>none</code> for everything else.</td></tr>
+      <tr><td>Red pill</td><td>Reserved for Lockdowns — the one create action with incident weight.</td></tr>
+      <tr><td>Filter miss ≠ empty</td><td>&ldquo;No data yet&rdquo; and &ldquo;your filter matched nothing&rdquo; are different states with different fixes; a filter miss offers to widen or clear the filter, never to create data.</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ============================================================ -->
+  <h2>2 &nbsp;Catalogue</h2>
+  <p class="sub">Every instance, grouped by module. The condition line states when the portal shows it.</p>
+
+  <!-- ------------------------------------------------ Users -->
+  <h3 class="mod">Users</h3>
+
+  <div class="state">
+    <p class="meta"><span class="where">Users &rarr; User tab</span><span class="cond">no users exist yet</span></p>
+    <div class="card"><div class="es">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+      <p class="title">No users yet</p>
+      <p class="desc">Add the people who need to get through your doors. You can add them now — they simply won&rsquo;t be able to open anything until an access level exists and you assign one.</p>
+      <div class="actions">
+        <span class="btn contained"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Add a user</span>
+        <span class="btn outlined"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>Import from CSV</span>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="state">
+    <p class="meta"><span class="where">Users &rarr; Group tab</span><span class="cond">no users exist yet — groups need members before they mean anything</span></p>
+    <div class="card"><div class="es">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+      <p class="title">No users yet</p>
+      <p class="desc">Add the people who need to get through your doors. You can add them now — they simply won&rsquo;t be able to open anything until an access level exists and you assign one.</p>
+      <div class="actions"><span class="btn contained"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>Go to Add Users</span></div>
+    </div></div>
+  </div>
+
+  <div class="state">
+    <p class="meta"><span class="where">Users &rarr; Group tab</span><span class="cond">users exist but no user group has been created</span></p>
+    <div class="card"><div class="es">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+      <p class="title">No user groups yet</p>
+      <p class="desc">A group bundles people who share the same doors, so access is granted once instead of person by person. Most sites start with All Staff.</p>
+      <div class="actions"><span class="btn contained"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Add a group</span></div>
+    </div></div>
+  </div>
+
+  <!-- ------------------------------------------------ Organization -->
+  <h3 class="mod">Organization</h3>
+
+  <div class="state">
+    <p class="meta"><span class="where">Organization</span><span class="cond">the organisation has no sites</span></p>
+    <div class="card"><div class="es">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg></div>
+      <p class="title">No sites yet</p>
+      <p class="desc">A site is one physical location — an office, a tower, a campus. Everything else in Sentritec hangs off it: buildings and floors, the devices you install, the doors they control, and who is allowed to open them.</p>
+      <div class="actions"><span class="btn contained"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Add your first site</span></div>
+    </div></div>
+  </div>
+
+  <!-- ------------------------------------------------ Doors -->
+  <h3 class="mod">Doors &amp; Access</h3>
+
+  <div class="state">
+    <p class="meta"><span class="where">Access &rarr; Doors tab</span><span class="cond">no doors and no devices — the dependency variant</span></p>
+    <div class="card"><div class="es">
+      <div class="icon"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M38 8 18 12v40l20 4V8Z"/><path d="M42 12h4v40h-4"/><circle cx="32" cy="32" r="1.6" fill="currentColor" stroke="none"/></svg></div>
+      <span class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>Register a device first</span>
+      <p class="title">No doors registered yet</p>
+      <p class="desc">A door is the thing a device controls — a lock, a turnstile, a barrier — so it needs hardware to attach to. Register your devices, then define a door for each entry point.</p>
+      <div class="actions"><span class="btn contained"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>Go to Devices</span></div>
+    </div></div>
+  </div>
+
+  <div class="state">
+    <p class="meta"><span class="where">Access &rarr; Doors tab</span><span class="cond">devices exist but no door has been defined</span></p>
+    <div class="card"><div class="es">
+      <div class="icon"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M38 8 18 12v40l20 4V8Z"/><path d="M42 12h4v40h-4"/><circle cx="32" cy="32" r="1.6" fill="currentColor" stroke="none"/></svg></div>
+      <p class="title">No doors registered yet</p>
+      <p class="desc">Create a door for each entry point and name it the way people will read it back on a report.</p>
+      <div class="actions"><span class="btn contained"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Add a door</span></div>
+    </div></div>
+  </div>
+
+  <div class="state">
+    <p class="meta"><span class="where">Access &rarr; Access Levels tab</span><span class="cond">no levels and no doors — the dependency variant</span></p>
+    <div class="card"><div class="es">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1 1 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></div>
+      <span class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>Create doors first</span>
+      <p class="title">No access levels yet</p>
+      <p class="desc">An access level is a set of doors plus a schedule, so it needs doors to point at. Create your doors, then group them into the three or four levels most sites run on.</p>
+      <div class="actions"><span class="btn contained"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>Go to Doors</span></div>
+    </div></div>
+  </div>
+
+  <div class="state">
+    <p class="meta"><span class="where">Access &rarr; Access Levels tab</span><span class="cond">doors exist but no access level has been created</span></p>
+    <div class="card"><div class="es">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1 1 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></div>
+      <p class="title">No access levels yet</p>
+      <p class="desc">Access levels are how you avoid granting permissions one person at a time. Most sites run on three or four — something like All Staff, After Hours, Contractors and Facilities.</p>
+      <div class="actions"><span class="btn contained"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>New level</span></div>
+    </div></div>
+  </div>
+
+  <!-- ------------------------------------------------ Lockdowns -->
+  <h3 class="mod">Lockdowns</h3>
+
+  <div class="state">
+    <p class="meta"><span class="where">Access &rarr; Lockdowns tab</span><span class="cond">no scenarios and no doors — the dependency variant</span></p>
+    <div class="card"><div class="es">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1 1 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><circle cx="12" cy="11" r="2"/><path d="M12 13v3"/></svg></div>
+      <span class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>Create doors first</span>
+      <p class="title">No lockdown scenarios yet</p>
+      <p class="desc">A scenario is a saved list of doors and what happens to each one during an incident, so it needs doors to act on.</p>
+      <div class="actions"><span class="btn contained"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>Go to Doors</span></div>
+    </div></div>
+  </div>
+
+  <div class="state">
+    <p class="meta"><span class="where">Access &rarr; Lockdowns tab</span><span class="cond">doors exist but no scenario has been defined — the one red create pill</span></p>
+    <div class="card"><div class="es">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1 1 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><circle cx="12" cy="11" r="2"/><path d="M12 13v3"/></svg></div>
+      <p class="title">No lockdown scenarios yet</p>
+      <p class="desc">A scenario is a decision made calmly in advance so nobody has to make it during an incident. Define which doors seal, which release for evacuation, and who can trigger it — then it&rsquo;s one action instead of fourteen.</p>
+      <div class="actions"><span class="btn error"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>New lockdown</span></div>
+    </div></div>
+  </div>
+
+  <!-- ------------------------------------------------ Schedules -->
+  <h3 class="mod">Schedules</h3>
+
+  <div class="state">
+    <p class="meta"><span class="where">Schedules &rarr; Exceptions tab</span><span class="cond">no door exception or holiday exists</span></p>
+    <div class="card"><div class="es">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg></div>
+      <p class="title">No door exceptions yet</p>
+      <p class="desc">Exceptions override a normal schedule for a specific date — a public holiday, a Saturday audit, a late handover. The regular schedule resumes on its own afterwards, so there&rsquo;s nothing to remember to undo.</p>
+      <div class="actions">
+        <span class="btn contained"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Add a door exception</span>
+        <span class="btn outlined"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Add a holiday</span>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- ------------------------------------------------ Temporary keys -->
+  <h3 class="mod">Temporary Keys</h3>
+
+  <div class="state">
+    <p class="meta"><span class="where">Temporary Keys</span><span class="cond">no keys and no access level to borrow from — the dependency variant</span></p>
+    <div class="card"><div class="es">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m21 2-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777Zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></div>
+      <span class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>Create an access level first</span>
+      <p class="title">No temporary keys yet</p>
+      <p class="desc">A temporary key borrows an existing access level and puts an expiry on it, so it needs a level to borrow from.</p>
+      <div class="actions"><span class="btn contained"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>Go to Access Levels</span></div>
+    </div></div>
+  </div>
+
+  <div class="state">
+    <p class="meta"><span class="where">Temporary Keys</span><span class="cond">access levels exist but no key has been issued</span></p>
+    <div class="card"><div class="es">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m21 2-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777Zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></div>
+      <p class="title">No temporary keys yet</p>
+      <p class="desc">Temp keys are how you avoid the permanent badge nobody ever collects back. Set a guest, a host, an access level and a window — access ends by itself when the window closes.</p>
+      <div class="actions"><span class="btn contained"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Issue a key</span></div>
+    </div></div>
+  </div>
+
+  <!-- ------------------------------------------------ Access logs -->
+  <h3 class="mod">Access Logs</h3>
+
+  <div class="state">
+    <p class="meta"><span class="where">Access Logs</span><span class="cond">no device has ever reported an event</span></p>
+    <div class="card"><div class="es">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg></div>
+      <p class="title">No events recorded yet</p>
+      <p class="desc">Devices report access attempts here within seconds of coming online. Nothing has reached Sentritec so far.</p>
+      <div class="actions"><span class="btn contained">Go to Devices</span></div>
+    </div></div>
+  </div>
+
+  <div class="state">
+    <p class="meta"><span class="where">Access Logs</span><span class="cond">events exist, but none inside the selected date range — a filter miss, so the actions fix the filter</span></p>
+    <div class="card"><div class="es">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13.013 3H2l8 9.46V19l4 2v-8.54l.9-1.06"/><path d="m22 3-5 5"/><path d="m17 3 5 5"/></svg></div>
+      <p class="title">No access events in this date range</p>
+      <p class="desc">Nothing was recorded between <strong>12 Sep – 19 Sep</strong>. You have 4,182 events outside this range.</p>
+      <div class="actions">
+        <span class="btn contained">Widen to last 30 days</span>
+        <span class="btn outlined">Clear date filter</span>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- ------------------------------------------------ Reports -->
+  <h3 class="mod">Reports</h3>
+
+  <div class="state">
+    <p class="meta"><span class="where">Reports &rarr; History</span><span class="cond">no report has been generated</span></p>
+    <div class="card"><div class="es">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg></div>
+      <p class="title">No reports generated yet</p>
+      <p class="desc">Every report you run is kept here with the exact filters it used, so you can re-download or re-run it later without rebuilding the configuration.</p>
+      <div class="actions"><span class="btn contained">Generate a report</span></div>
+    </div></div>
+  </div>
+
+  <div class="state">
+    <p class="meta"><span class="where">Reports &rarr; Schedules</span><span class="cond">no scheduled report exists</span></p>
+    <div class="card"><div class="es">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg></div>
+      <p class="title">No scheduled reports yet</p>
+      <p class="desc">A schedule runs a report on its own and emails it out. Most sites set one up during handover and never open the Reports tab again — the report finds them instead.</p>
+      <div class="actions"><span class="btn contained"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>New schedule</span></div>
+    </div></div>
+  </div>
+
+  <!-- ============================================================ -->
+  <h2>3 &nbsp;Table-level fallbacks</h2>
+  <p class="sub">Inside a populated table, a filter that matches nothing shows a one-line
+  fallback instead of the full empty state — the data exists, only the view is empty.</p>
+
+  <div class="state">
+    <p class="meta"><span class="where">Every DataTable</span><span class="cond">column filters or search match no rows</span></p>
+    <div class="card"><p class="plainfall">No rows match the current filters.</p></div>
+  </div>
+
+  <div class="state">
+    <p class="meta"><span class="where">Devices</span><span class="cond">the device list or its search comes up empty</span></p>
+    <div class="card"><p class="plainfall">No devices yet. &nbsp;/&nbsp; No devices match your search.</p></div>
+  </div>
+
+  <p class="note"><b>Known gap:</b> the Devices page uses plain one-line text instead of the
+  shared <code>EmptyState</code> component — the one module not yet on the pattern.</p>
+
+</div>
+</body>
+</html>

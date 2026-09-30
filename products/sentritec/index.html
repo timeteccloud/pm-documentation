@@ -380,8 +380,8 @@
       flex: none;
     }
 
-    /* Doc rows lay out as label | draft icon (right-aligned). */
-    .doc-row .template-link {
+    /* Every row lays out as label | draft icon (right-aligned). */
+    .template-link {
       display: flex;
       align-items: center;
     }
@@ -837,6 +837,14 @@
         label: 'Device Login Fallback',
         description: 'Standalone page shown on a managed device: points to the Sentritec One web portal for configuration, with a local-network access fallback.',
       },
+      {
+        folder: 'others',
+        category: 'UI Patterns',
+        file: 'others/empty-states.html',
+        label: 'Empty States',
+        draft: true,
+        description: 'Catalogue of every zero-data screen in the User Admin portal — the shared anatomy, the dependency variant, and each instance with the condition that shows it.',
+      },
 
       // --- Auth (add as you create them) ---
       // { category: 'Auth', file: 'mailers/magic-link.html',     example: 'mailers/magic-link.example.html',     label: 'Magic Link Sign-In' },
@@ -987,8 +995,11 @@
           // every folder (SRS, mailers and others alike). Draft docs
           // carry an amber badge.
           btn.innerHTML = '<span class="doc-label">' + highlightMatch(t.label, q) + '</span>'
-            + (t.draft ? '<span class="draft-badge" title="Draft - PDT In Review">'
-              + '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 22H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v9.5"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M13.378 15.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"></path></svg></span>' : '');
+            + (t.draft ? '<span class="draft-badge" title="In Progress">'
+              + '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="butt">'
+              + '<circle cx="12" cy="12" r="8.5" pathLength="32" stroke-width="2" stroke-dasharray="3 1" stroke-dashoffset="1.5"></circle>'
+              + '<circle cx="12" cy="12" r="8.5" pathLength="32" stroke-width="3.6" stroke-dasharray="3 1 3 1 3 21" stroke-dashoffset="1.5"></circle>'
+              + '</svg></span>' : '');
           btn.addEventListener('click', () => select(t._idx));
 
           if (!t.sections) {

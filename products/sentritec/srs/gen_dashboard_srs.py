@@ -543,7 +543,7 @@ table.spec li+li{margin-top:4px}
 table.sub{width:100%;border-collapse:collapse;font-size:13px}
 table.sub th{text-align:left;font-weight:600;color:var(--ink);background:#F7F6F3;padding:6px 10px;border:1px solid var(--rule)}
 table.sub td{vertical-align:top;padding:6px 10px;border:1px solid var(--rule);color:var(--ink-soft)}
-table.sub td:first-child{width:30%;font-weight:600;color:var(--ink)}
+table.sub td:first-child{width:30%;font-weight:600;color:var(--ink)}table.sub tr.cont td:first-child{width:auto;font-weight:400;color:var(--ink-soft)}table.sub td a,table.spec td a{color:var(--chrome);font-weight:500;text-decoration:underline;text-underline-offset:2px}table.sub td a:hover,table.spec td a:hover{color:var(--chrome-soft)}figure[id^="fig-"],span[id^="br-"]{scroll-margin-top:64px}
 table.sub td p{margin:0 0 6px}
 .cell-note{display:block;margin-top:7px;padding:6px 10px;background:#F7F6F3;border-left:2px solid var(--chrome-soft);border-radius:0 4px 4px 0;color:var(--muted);font-size:12.4px;line-height:1.5}
 .cell-note b{font-weight:600;color:var(--ink-soft)}
@@ -632,8 +632,8 @@ figure.fig figcaption b{color:var(--ink-soft)}
 .entity{margin-top:20px}
 .entity h4{margin:0 0 2px}
 .entity p{font-size:12.8px;color:var(--muted);margin-bottom:6px}
-table.dm td:first-child{font-weight:600;color:var(--ink)}
-table.dm td:nth-child(2),table.dm td:nth-child(3){white-space:nowrap}
+table.dm td:first-child{font-weight:600;color:var(--ink);width:16%}.dm-foot{margin:8px 0 0;font-size:12.8px;color:var(--muted)}
+table.dm td:nth-child(2),table.dm td:nth-child(3):not(:last-child){white-space:nowrap}table.dm .enum-vals{white-space:normal;max-width:200px;font-size:12.3px;line-height:1.5;color:var(--muted);margin-top:3px}
 table.dm th:last-child,table.dm td:last-child{width:38%;min-width:220px}
 tr.kiv td{background:#FFF3B0}
 .ui-label{margin-top:18px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.14em;color:var(--muted)}
@@ -803,13 +803,26 @@ def li(t):
         return f'<li class="kiv-li">{t[6:]} <span class="kiv-tag">KIV</span></li>'
     return f'<li>{t}</li>'
 
-def table(headers, rows, cls='sub'):
-    def row(r):
+def table(headers, rows, cls='sub', merge_first=False):
+    # merge_first: consecutive rows sharing the first cell share it via rowspan.
+    body, i, rows = [], 0, list(rows)
+    while i < len(rows):
+        r = rows[i]
         kiv = any('kiv-tag' in c for c in r)
         cls_ = ' class="kiv"' if kiv else ''
-        return f'<tr{cls_}><td>' + '</td><td>'.join(r) + '</td></tr>'
+        span = 1
+        if merge_first:
+            while i + span < len(rows) and rows[i + span][0] == r[0]:
+                span += 1
+        first = f'<td rowspan="{span}">{r[0]}</td>' if span > 1 else f'<td>{r[0]}</td>'
+        body.append(f'<tr{cls_}>' + first + ''.join(f'<td>{c}</td>' for c in r[1:]) + '</tr>')
+        for j in range(1, span):
+            rj = rows[i + j]
+            kivj = ' kiv' if any('kiv-tag' in c for c in rj) else ''
+            body.append(f'<tr class="cont{kivj}">' + ''.join(f'<td>{c}</td>' for c in rj[1:]) + '</tr>')
+        i += span
     return (f'<table class="{cls}"><thead><tr>' + ''.join(f'<th>{h}</th>' for h in headers) + '</tr></thead><tbody>' +
-            ''.join(row(r) for r in rows) + '</tbody></table>')
+            ''.join(body) + '</tbody></table>')
 
 def ol(items): return '<ol>' + ''.join(f'<li>{x}</li>' for x in items) + '</ol>'
 def ul(items): return '<ul>' + ''.join(f'<li>{x}</li>' for x in items) + '</ul>'
@@ -869,7 +882,7 @@ parts.append(f'''<section class="sec" id="s3"><h2><span class="num">3</span>Modu
 <div class="module"><h3>{esc(MODULE)}</h3><p class="body">{MODULE_ONE_LINE}</p></div>
 <h3 id="n3-1"><span class="num">3.1</span>Purpose</h3><p class="body">{MODULE_PURPOSE}</p>
 <h3 id="n3-2"><span class="num">3.2</span>Actors</h3>
-{table(['Role', 'Interaction', 'Where'], ACTORS)}
+{table(['Role', 'Interaction', 'Where'], ACTORS, merge_first=True)}
 <h3 id="flows"><span class="num">3.3</span>Key Flows</h3>
 <p class="hint">{FLOWS_HINT}</p>
 </section>''')

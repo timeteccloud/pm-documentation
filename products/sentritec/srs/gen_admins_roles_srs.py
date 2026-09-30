@@ -220,6 +220,7 @@ SCOPE = [
 GLOSSARY = [
     ('Admin', 'A user who operates the portal. Every admin is also a user in Users.'),
     ('Admin role', 'A named set of permissions. An admin holds exactly one.'),
+    ('Enum', 'A field that holds exactly one value from a fixed list. The valid values are named in the Rules column.'),
     ('Danger permission', 'A permission with a real-world consequence — opening a door, running a lockdown, changing who else is an admin. Marked with an amber warning so it is granted on purpose.'),
     ('Full Access', 'Every module in the catalogue is switched on for the role.'),
     ('Full Access Admin', 'The system role. It reaches everything and cannot be changed or deleted.'),
@@ -392,7 +393,7 @@ FRS = {
     alt=[f'The user was invited before {B} the icon reads Resend and sending again replaces the recorded send time.',
          f'The admin cancels the confirmation {B} nothing is written and the row stays.',
          f'The user is deleted from their own page instead {B} the page returns here and reports the deletion.',
-         f'Only the portal rights should go, not the user {B} not supported today. See BR-08.']),
+         f'Only the portal rights should go, not the user {B} not supported today. See <a href="#br-08">BR-08</a>.']),
 
  'fr4': dict(fid='FR-04', name='View roles list',
     claim='The list summarises reach, it does not define it. Full means every module is switched on; Partial means at least one is off, and says nothing about how much of the rest the role can actually do.',
@@ -455,7 +456,7 @@ FRS = {
            'To remove the role entirely, admin picks <b>Delete role</b> from the same menu.'],
     post='The role carries the new permissions, or no longer exists.',
     alt=[f'The role is Full Access Admin {B} no row menu is offered. The row opens read-only and nothing on it can be changed.',
-         f'The role is deleted while admins still hold it {B} it leaves the list at once. What those admins fall back to is not decided. See BR-19.',
+         f'The role is deleted while admins still hold it {B} it leaves the list at once. What those admins fall back to is not decided. See <a href="#br-19">BR-19</a>.',
          f'The role was written before a new permission was added to the portal {B} the new permission opens switched on, so a saved role is never left with a gap in it.']),
 }
 
@@ -482,7 +483,7 @@ DATA_MODEL = {
         ('Admin role', 'Link to Admin role', 'Yes', 'Full Access Admin', 'Exactly one. An admin with none set is treated as Full Access Admin.'),
         ('Invitation sent', 'Date and time', 'No', '&mdash;', 'Stamped on each send; only the most recent send is kept.'),
         ('First signed in', 'Date and time', 'No', '&mdash;', 'Set on the first sign-in. Until it is set, the account state reads Pending.'),
-        ('Account state', 'Choice', 'Yes', 'Derived', 'Derived, never stored: Active &middot; Pending &middot; Inactive. See BR-01.'),
+        ('Account state', 'Enum<div class="enum-vals">(Active &middot; Pending &middot; Inactive)</div>', 'Yes', 'Derived', 'Derived, never stored. See <a href="#br-01">BR-01</a>.'),
     ]),
  ],
  'fr2': [],
@@ -492,7 +493,7 @@ DATA_MODEL = {
         ('Name', 'Text', 'Yes', '&mdash;', 'Shown on the roles list and as a chip on every admin row.'),
         ('System role', 'Yes / No', 'Yes', 'No', 'Yes only for Full Access Admin. A system role cannot be edited or deleted.'),
         ('Modules on', 'Number', 'Yes', 'Derived', 'How many of the nine modules the role switches on. Reported as n/9.'),
-        ('Reach', 'Choice', 'Yes', 'Derived', 'Derived: Full when every module is on, otherwise Partial.'),
+        ('Reach', 'Enum<div class="enum-vals">(Full &middot; Partial)</div>', 'Yes', 'Derived', 'Derived: Full when every module is on, otherwise Partial.'),
         ('Permissions', 'List', 'Yes', 'All on', 'Link to Permission. One entry per module, carrying its sub-modules and actions.'),
         ('Admins holding it', 'Number', 'Yes', 'Derived', 'Counted from the admins who carry this role.'),
         ('Last updated by', 'Text', 'Yes', 'On create', 'The admin who last saved the role. Reads System for the system role.'),
@@ -501,12 +502,12 @@ DATA_MODEL = {
  ],
  'fr5': [
     ('Permission', 'One entry of the catalogue. A module carries sub-modules; a sub-module carries either a View and an Edit, or a single Allow.', [
-        ('Module', 'Choice', 'Yes', '&mdash;', 'Organization &middot; Devices &middot; Users &middot; Doors / Access Levels &middot; Schedules &middot; Temporary Keys &middot; Reports &middot; Settings &middot; Privacy &amp; Personal Info.'),
+        ('Module', 'Enum<div class="enum-vals">(Organization &middot; Devices &middot; Users &middot; Doors / Access Levels &middot; Schedules &middot; Temporary Keys &middot; Reports &middot; Settings &middot; Privacy &amp; Personal Info)</div>', 'Yes', '&mdash;', '&mdash;'),
         ('Module switched on', 'Yes / No', 'Yes', 'Yes', 'Off hides the module and stops every permission under it counting.'),
         ('Sub-module', 'Text', 'Yes', '&mdash;', 'A page or tab under the module, e.g. Doors, Access Levels, Lockdowns.'),
         ('View', 'Yes / No', 'No', 'Yes', 'The role may open the sub-module and read it. Not offered on an action.'),
         ('Edit', 'Yes / No', 'No', 'Yes', 'The role may add, change and remove there. On an action this is the single Allow.'),
-        ('Kind', 'Choice', 'Yes', 'Data', 'Data, carrying View and Edit &middot; Action, carrying Allow only &middot; Read-only, carrying View only.'),
+        ('Kind', 'Enum<div class="enum-vals">(Data &middot; Action &middot; Read-only)</div>', 'Yes', 'Data', 'Data carries View and Edit; Action carries Allow only; Read-only carries View only.'),
         ('Danger', 'Yes / No', 'Yes', 'No', 'Marked amber in the editor. Remote unlock, lockdown, binding access levels, data retention, admins, roles and single sign-on.'),
     ]),
  ],
@@ -678,7 +679,7 @@ table.spec li+li{margin-top:4px}
 table.sub{width:100%;border-collapse:collapse;font-size:13px}
 table.sub th{text-align:left;font-weight:600;color:var(--ink);background:#F7F6F3;padding:6px 10px;border:1px solid var(--rule)}
 table.sub td{vertical-align:top;padding:6px 10px;border:1px solid var(--rule);color:var(--ink-soft)}
-table.sub td:first-child{width:30%;font-weight:600;color:var(--ink)}
+table.sub td:first-child{width:30%;font-weight:600;color:var(--ink)}table.sub tr.cont td:first-child{width:auto;font-weight:400;color:var(--ink-soft)}table.sub td a,table.spec td a{color:var(--chrome);font-weight:500;text-decoration:underline;text-underline-offset:2px}table.sub td a:hover,table.spec td a:hover{color:var(--chrome-soft)}figure[id^="fig-"],span[id^="br-"]{scroll-margin-top:64px}
 table.sub td p{margin:0 0 6px}
 .cell-note{display:block;margin-top:7px;padding:6px 10px;background:#F7F6F3;border-left:2px solid var(--chrome-soft);border-radius:0 4px 4px 0;color:var(--muted);font-size:12.4px;line-height:1.5}
 .cell-note b{font-weight:600;color:var(--ink-soft)}
@@ -767,8 +768,8 @@ figure.fig figcaption b{color:var(--ink-soft)}
 .entity{margin-top:20px}
 .entity h4{margin:0 0 2px}
 .entity p{font-size:12.8px;color:var(--muted);margin-bottom:6px}
-table.dm td:first-child{font-weight:600;color:var(--ink)}
-table.dm td:nth-child(2),table.dm td:nth-child(3){white-space:nowrap}
+table.dm td:first-child{font-weight:600;color:var(--ink);width:16%}.dm-foot{margin:8px 0 0;font-size:12.8px;color:var(--muted)}
+table.dm td:nth-child(2),table.dm td:nth-child(3):not(:last-child){white-space:nowrap}table.dm .enum-vals{white-space:normal;max-width:200px;font-size:12.3px;line-height:1.5;color:var(--muted);margin-top:3px}
 table.dm th:last-child,table.dm td:last-child{width:38%;min-width:220px}
 tr.kiv td{background:#FFF3B0}
 .ui-label{margin-top:18px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.14em;color:var(--muted)}
@@ -938,13 +939,26 @@ def li(t):
         return f'<li class="kiv-li">{t[6:]} <span class="kiv-tag">KIV</span></li>'
     return f'<li>{t}</li>'
 
-def table(headers, rows, cls='sub'):
-    def row(r):
+def table(headers, rows, cls='sub', merge_first=False):
+    # merge_first: consecutive rows sharing the first cell share it via rowspan.
+    body, i, rows = [], 0, list(rows)
+    while i < len(rows):
+        r = rows[i]
         kiv = any('kiv-tag' in c for c in r)
         cls_ = ' class="kiv"' if kiv else ''
-        return f'<tr{cls_}><td>' + '</td><td>'.join(r) + '</td></tr>'
+        span = 1
+        if merge_first:
+            while i + span < len(rows) and rows[i + span][0] == r[0]:
+                span += 1
+        first = f'<td rowspan="{span}">{r[0]}</td>' if span > 1 else f'<td>{r[0]}</td>'
+        body.append(f'<tr{cls_}>' + first + ''.join(f'<td>{c}</td>' for c in r[1:]) + '</tr>')
+        for j in range(1, span):
+            rj = rows[i + j]
+            kivj = ' kiv' if any('kiv-tag' in c for c in rj) else ''
+            body.append(f'<tr class="cont{kivj}">' + ''.join(f'<td>{c}</td>' for c in rj[1:]) + '</tr>')
+        i += span
     return (f'<table class="{cls}"><thead><tr>' + ''.join(f'<th>{h}</th>' for h in headers) + '</tr></thead><tbody>' +
-            ''.join(row(r) for r in rows) + '</tbody></table>')
+            ''.join(body) + '</tbody></table>')
 
 def ol(items): return '<ol>' + ''.join(f'<li>{x}</li>' for x in items) + '</ol>'
 def ul(items): return '<ul>' + ''.join(f'<li>{x}</li>' for x in items) + '</ul>'
@@ -1002,7 +1016,7 @@ parts.append(f'''<section class="sec" id="s3"><h2><span class="num">3</span>Modu
 <div class="module"><h3>{esc(MODULE)}</h3><p class="body">{MODULE_ONE_LINE}</p></div>
 <h3 id="n3-1"><span class="num">3.1</span>Purpose</h3><p class="body">{MODULE_PURPOSE}</p>
 <h3 id="n3-2"><span class="num">3.2</span>Actors</h3>
-{table(['Role', 'Interaction', 'Where'], ACTORS)}
+{table(['Role', 'Interaction', 'Where'], ACTORS, merge_first=True)}
 <h3 id="frs"><span class="num">3.3</span>Functional Requirements</h3>
 <p class="hint">{FRS_HINT}</p>
 </section>''')
@@ -1026,15 +1040,16 @@ for i, fg in enumerate(figures):
     def _ent(e):
         nm, note, rws = e[0], e[1], e[2]
         hdrs = e[3] if len(e) > 3 else ['Field', 'Type', 'Required', 'Default', 'Rules']
+        foot = f'<p class="dm-foot">{e[4]}</p>' if len(e) > 4 else ''
         return (f'<div class="entity"><h4>{esc(nm)}</h4><p>{note}</p><div style="overflow-x:auto">'
-                + table(hdrs, rws, 'sub dm') + '</div></div>')
+                + table(hdrs, rws, 'sub dm') + '</div>' + foot + '</div>')
     ents = ''.join(_ent(e) for e in DATA_MODEL.get(fg['id'], []))
     data_html = f'<p class="ui-label">DATA MODEL</p>{ents}' if ents else ''
 
     brs = []
     for case, beh in RULES.get(fg['id'], []):
         BR[0] += 1
-        brs.append((f'BR-{BR[0]:02d}', esc(case), beh))
+        brs.append((f'<span id="br-{BR[0]:02d}">BR-{BR[0]:02d}</span>', esc(case), beh))
     rules_html = ('<p class="ui-label">BUSINESS RULES &amp; EDGE CASES</p><div style="overflow-x:auto">'
                   + table(['ID', 'Rule', 'Behaviour'], brs, 'sub br') + '</div>') if brs else ''
 

@@ -98,7 +98,7 @@ table.spec li+li{margin-top:4px}
 table.sub{width:100%;border-collapse:collapse;font-size:13px}
 table.sub th{text-align:left;font-weight:600;color:var(--ink);background:#F7F6F3;padding:6px 10px;border:1px solid var(--rule)}
 table.sub td{vertical-align:top;padding:6px 10px;border:1px solid var(--rule);color:var(--ink-soft)}
-table.sub td:first-child{width:30%;font-weight:600;color:var(--ink)}
+table.sub td:first-child{width:30%;font-weight:600;color:var(--ink)}table.sub tr.cont td:first-child{width:auto;font-weight:400;color:var(--ink-soft)}table.sub td a,table.spec td a{color:var(--chrome);font-weight:500;text-decoration:underline;text-underline-offset:2px}table.sub td a:hover,table.spec td a:hover{color:var(--chrome-soft)}figure[id^="fig-"],span[id^="br-"]{scroll-margin-top:64px}
 table.sub td p{margin:0 0 6px}
 .cell-note{display:block;margin-top:7px;padding:6px 10px;background:#F7F6F3;border-left:2px solid var(--chrome-soft);border-radius:0 4px 4px 0;color:var(--muted);font-size:12.4px;line-height:1.5}
 .cell-note b{font-weight:600;color:var(--ink-soft)}
@@ -187,8 +187,8 @@ figure.fig figcaption b{color:var(--ink-soft)}
 .entity{margin-top:20px}
 .entity h4{margin:0 0 2px}
 .entity p{font-size:12.8px;color:var(--muted);margin-bottom:6px}
-table.dm td:first-child{font-weight:600;color:var(--ink)}
-table.dm td:nth-child(2),table.dm td:nth-child(3){white-space:nowrap}
+table.dm td:first-child{font-weight:600;color:var(--ink);width:16%}.dm-foot{margin:8px 0 0;font-size:12.8px;color:var(--muted)}
+table.dm td:nth-child(2),table.dm td:nth-child(3):not(:last-child){white-space:nowrap}table.dm .enum-vals{white-space:normal;max-width:200px;font-size:12.3px;line-height:1.5;color:var(--muted);margin-top:3px}
 table.dm th:last-child,table.dm td:last-child{width:38%;min-width:220px}
 tr.kiv td{background:#FFF3B0}
 .ui-label{margin-top:18px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.14em;color:var(--muted)}
@@ -258,7 +258,7 @@ figure.shot figcaption b{color:var(--ink-soft)}
 <div class="module"><h3>Dashboard</h3><p class="body">An at-a-glance view of devices, doors, alarms, access activity and occupancy for the chosen scope.</p></div>
 <h3 id="n3-1"><span class="num">3.1</span>Purpose</h3><p class="body">To give the User Admin an at-a-glance view of devices, doors, alarms and access activity — for the organisation, a site or a building — and lead them straight to the page where they can act.</p>
 <h3 id="n3-2"><span class="num">3.2</span>Actors</h3>
-<table class="sub"><thead><tr><th>Role</th><th>Interaction</th><th>Where</th></tr></thead><tbody><tr><td>User Admin</td><td>View</td><td>Every card, tooltip and pop-up.</td></tr><tr><td>User Admin</td><td>Filter</td><td>Site, building, event result and chart period.</td></tr><tr><td>User Admin</td><td>Open</td><td>Devices, Doors, door details, Event log and each System Usage page.</td></tr><tr><td>User Admin</td><td>Receive alert — doors on alarm</td><td><ul><li>When: a door is forced open or tampered with</li><li>Top bar: alarm indicator (red)</li><li>Door card: “doors on alarm” banner (red)</li></ul></td></tr><tr><td>User Admin</td><td>Receive alert — doors held open</td><td><ul><li>When: a door stays open past its limit</li><li>Door card: “doors held open” banner (amber)</li><li>Top bar: not shown</li></ul></td></tr></tbody></table>
+<table class="sub"><thead><tr><th>Role</th><th>Interaction</th><th>Where</th></tr></thead><tbody><tr><td rowspan="5">User Admin</td><td>View</td><td>Every card, tooltip and pop-up.</td></tr><tr class="cont"><td>Filter</td><td>Site, building, event result and chart period.</td></tr><tr class="cont"><td>Open</td><td>Devices, Doors, door details, Event log and each System Usage page.</td></tr><tr class="cont"><td>Receive alert — doors on alarm</td><td><ul><li>When: a door is forced open or tampered with</li><li>Top bar: alarm indicator (red)</li><li>Door card: “doors on alarm” banner (red)</li></ul></td></tr><tr class="cont"><td>Receive alert — doors held open</td><td><ul><li>When: a door stays open past its limit</li><li>Door card: “doors held open” banner (amber)</li><li>Top bar: not shown</li></ul></td></tr></tbody></table>
 <h3 id="flows"><span class="num">3.3</span>Key Flows</h3>
 <p class="hint">The six actions a User Admin performs on the Dashboard, FR-01 to FR-06. Each action shows the steps as a flow diagram, followed by its details and the screens involved.</p>
 </section>
