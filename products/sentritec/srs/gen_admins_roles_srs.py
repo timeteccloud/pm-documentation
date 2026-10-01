@@ -221,12 +221,12 @@ GLOSSARY = [
     ('Admin', 'A user who operates the portal. Every admin is also a user in Users.'),
     ('Admin role', 'A named set of permissions. An admin holds exactly one.'),
     ('Enum', 'A field that holds exactly one value from a fixed list. The valid values are named in the Rules column.'),
-    ('Danger permission', 'A permission with a real-world consequence — opening a door, running a lockdown, changing who else is an admin. Marked with an amber warning so it is granted on purpose.'),
-    ('Full Access', 'Every module in the catalogue is switched on for the role.'),
+    ('Danger permission', 'A permission with a real-world consequence, such as opening a door or running a lockdown; marked amber so it is granted deliberately.'),
+    ('Full Access', 'Every module in the catalogue is enabled for the role.'),
     ('Full Access Admin', 'The system role. It reaches everything and cannot be changed or deleted.'),
     ('Module', 'One section of the portal, matching the sidebar: Organization, Devices, Users, Doors / Access Levels, Schedules, Temporary Keys, Reports, Settings.'),
-    ('Partial', 'At least one module in the catalogue is switched off for the role.'),
-    ('Permission', 'One tick: a View or an Edit on a sub-module, or an Allow on an action.'),
+    ('Partial', 'At least one module in the catalogue is disabled for the role.'),
+    ('Permission', 'One grant: a View or an Edit on a sub-module, or an Allow on an action.'),
     ('Personal information', 'What a role may see and change about a user: their email, photo, credentials, app settings and door history.'),
     ('Portal access', 'The right to sign in to Sentritec One and operate it. Separate from door access.'),
     ('Sub-module', 'A page or tab inside a module, for example Doors inside Doors / Access Levels.'),
@@ -253,7 +253,16 @@ CONSTRAINTS = [
 ]
 
 # ---------------------------------------------------------------- 3 Module Specification
-MODULE_ONE_LINE = ('Admins &amp; Roles decides who can operate Sentritec One and how far each of them reaches.')
+MODULE_QUESTION = 'Who has access to the web portal?'
+MODULE_INTRO = (
+    '<p class="body">Door access and portal access are separate rights. This module manages the second: '
+    'who may sign in to Sentritec One, and which parts of it they may operate.</p>'
+    '<p class="body" style="margin-top:10px">Each admin holds exactly one admin role, and the role lists the '
+    'modules they may open and the actions they may take. For example, Ali is:</p>'
+    '<ul class="body" style="margin-top:4px"><li>a user in <b>Finance</b>, which opens doors for him \u2014 managed in Users</li>'
+    '<li>an admin holding <b>Full Access Admin</b>, which lets him operate every module of the portal — managed here, in Settings &rarr; Admins &amp; Roles</li></ul>'
+)
+CONCEPT_FIG = '<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="An admin holds one role; the role decides which modules of the portal they may operate" font-family="IBM Plex Sans, sans-serif" style="min-width:0"><text x="100" y="34" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" letter-spacing="2" fill="#6E6B66">ADMIN</text><text x="360" y="34" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" letter-spacing="2" fill="#6E6B66">ROLE</text><text x="600" y="34" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" letter-spacing="2" fill="#6E6B66">PORTAL MODULES</text><circle cx="100" cy="130" r="11" fill="#191919"/><path d="M83 167 a17 17 0 0 1 34 0 z" fill="#191919"/><text x="100" y="196" text-anchor="middle" font-size="13" fill="#191919" font-weight="600">Ali</text><path d="M140 150 L280 150" stroke="#CFCBC2" stroke-width="2" fill="none"/><text x="205" y="138" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1.5" fill="#6E6B66">HOLDS ONE</text><rect x="280" y="123" width="160" height="54" rx="10" fill="none" stroke="#8389B5" stroke-width="1.8"/><text x="360" y="147" text-anchor="middle" font-size="12.5" fill="#3E3E3C">Full Access Admin</text><text x="360" y="163" text-anchor="middle" font-size="10.5" fill="#6E6B66">a named set of permissions</text><path d="M440 150 L530 77" stroke="#CFCBC2" stroke-width="2" fill="none"/><rect x="530" y="58" width="150" height="38" rx="10" fill="none" stroke="#191919" stroke-width="1.6"/><text x="605" y="82" text-anchor="middle" font-size="12.5" fill="#3E3E3C">Users</text><path d="M440 150 L530 135" stroke="#CFCBC2" stroke-width="2" fill="none"/><rect x="530" y="116" width="150" height="38" rx="10" fill="none" stroke="#191919" stroke-width="1.6"/><text x="605" y="140" text-anchor="middle" font-size="11" fill="#3E3E3C">Doors / Access Levels</text><path d="M440 150 L530 193" stroke="#CFCBC2" stroke-width="2" fill="none"/><rect x="530" y="174" width="150" height="38" rx="10" fill="none" stroke="#191919" stroke-width="1.6"/><text x="605" y="198" text-anchor="middle" font-size="12.5" fill="#3E3E3C">Devices</text><path d="M440 150 L530 251" stroke="#CFCBC2" stroke-width="2" fill="none"/><rect x="530" y="232" width="150" height="38" rx="10" fill="none" stroke="#191919" stroke-width="1.6"/><text x="605" y="256" text-anchor="middle" font-size="12.5" fill="#3E3E3C">Settings</text><text x="487" y="108" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1.5" fill="#6E6B66">GRANTS</text></svg>'
 MODULE_PURPOSE = ('To let an organisation hand out exactly as much of the portal as each user needs, and no more.')
 _ul = lambda items: '<ul>' + ''.join(f'<li>{x}</li>' for x in items) + '</ul>'
 ACTORS = [
@@ -264,35 +273,17 @@ ACTORS = [
     ('User being promoted', 'Receive invitation', 'By email. The link opens the portal sign-in; their door access is untouched.'),
 ]
 FRS_HINT = ('Seven requirements: FR-01 to FR-03 cover the admins, FR-04 to FR-07 cover the roles. Each has its own '
-            'diagram, the screens it appears on, the records it writes and the rules that the steps alone do not make obvious.')
+            'screens, records and rules; a flow diagram appears only where the flow branches.')
 
 # ---------------------------------------------------------------- diagrams, one per FR
 figures = []
 
-f = Flow(['Admin', 'System'], 6)
-f.n('open', 0, 0, ['Settings → Admins'], 'start')
-f.n('tab', 1, 0, ['Admins tab', 'two tabs on the page'])
-f.n('rows', 1, 1, ['Everyone with portal access'], 'system')
-f.n('state', 2, 1, ['Account state set', 'Active · Pending · Inactive'], 'system')
-f.n('list', 3, 0, ['List shown', 'name · email · role · state'])
-f.n('detail', 4, 0, ['User opened'], 'ok')
-f.e('open', 'tab'); f.e('tab', 'rows', via='down'); f.e('rows', 'state')
-f.e('state', 'list'); f.e('list', 'detail')
-figures.append(dict(id='fr1', svg=f.render('An admin opens the Admins tab; the system works out each account state and shows the list, from which a user can be opened.')))
-
-f = Flow(['Admin', 'System', 'User'], 6)
-f.n('start', 0, 0, ['Admins → Add Admin'], 'start')
-f.n('pick', 1, 0, ['Existing user picked', 'email fills in'])
-f.n('role', 2, 0, ['Role chosen'])
-f.n('made', 3, 1, ['Portal access granted', 'door access untouched'], 'system')
-f.n('mail', 4, 2, ['Invitation emailed'], 'email')
-f.n('pending', 5, 1, ['Pending until first sign-in'], 'ok')
-f.e('start', 'pick'); f.e('pick', 'role'); f.e('role', 'made')
-f.e('made', 'mail'); f.e('mail', 'pending')
-figures.append(dict(id='fr2', svg=f.render('An existing user is picked, given a role and invited; they stay Pending until their first sign-in.')))
+# FR-01, FR-02 and FR-04 to FR-06 are linear — no flow diagram.
+figures.append(dict(id='fr1', svg=None))
+figures.append(dict(id='fr2', svg=None))
 
 f = Flow(['Admin', 'User', 'System'], 6)
-f.n('row', 0, 0, ['Row action chosen'], 'start')
+f.n('row', 0, 0, ['Send or delete icon clicked'], 'start')
 f.n('which', 1, 0, ['Send or remove?'], 'decision')
 f.n('confirm', 1, 2, ['Confirmation asked', 'warns what is lost'], 'alt')
 f.n('send', 2, 1, ['Invitation resent'], 'email')
@@ -302,42 +293,16 @@ f.e('row', 'which'); f.e('which', 'send', 'send'); f.e('which', 'confirm', 'remo
 f.e('confirm', 'gone'); f.e('gone', 'end'); f.e('send', 'end')
 figures.append(dict(id='fr3', svg=f.render('A row action either resends the invitation or, behind a confirmation, removes the user and their portal access.')))
 
-f = Flow(['Admin', 'System'], 6)
-f.n('open', 0, 0, ['Roles & Permissions'], 'start')
-f.n('rows', 1, 1, ['Roles listed', 'system role first'], 'system')
-f.n('tier', 2, 1, ['Reach summarised', 'Full or Partial'], 'system')
-f.n('list', 3, 0, ['List shown', 'modules on · admins holding it'])
-f.n('view', 4, 0, ['Role opened'], 'ok')
-f.e('open', 'rows'); f.e('rows', 'tier'); f.e('tier', 'list'); f.e('list', 'view')
-figures.append(dict(id='fr4', svg=f.render('The Roles and Permissions tab lists every role with its reach summarised as Full or Partial, and opens one on click.')))
-
-f = Flow(['Admin', 'System'], 7)
-f.n('new', 0, 0, ['New Role'], 'start')
-f.n('all', 1, 1, ['Everything switched on', 'the starting point'], 'system')
-f.n('name', 2, 0, ['Role named'])
-f.n('trim', 3, 0, ['Modules trimmed', 'sub-modules · actions'])
-f.n('priv', 4, 0, ['Personal info set', 'what it may see'])
-f.n('save', 5, 1, ['Role saved', 'Full or Partial · who changed it'], 'system')
-f.n('done', 6, 0, ['Ready to assign'], 'ok')
-f.e('new', 'all'); f.e('all', 'name'); f.e('name', 'trim'); f.e('trim', 'priv')
-f.e('priv', 'save'); f.e('save', 'done')
-figures.append(dict(id='fr5', svg=f.render('A new role starts with everything switched on and is trimmed down, then saved with its reach summarised.')))
-
-f = Flow(['Admin', 'System', 'Other admin'], 6)
-f.n('edit', 0, 0, ['Role opened'], 'start')
-f.n('pane', 1, 0, ['Assigned Admin pane'])
-f.n('pick', 2, 0, ['Ticked or unticked', 'any user can be picked'])
-f.n('save', 3, 1, ['Saved with the role'], 'system')
-f.n('effect', 4, 2, ['Reach changes', 'on their next page load'], 'ok')
-f.e('edit', 'pane'); f.e('pane', 'pick'); f.e('pick', 'save'); f.e('save', 'effect')
-figures.append(dict(id='fr6', svg=f.render('Admins are ticked on the role Assigned Admin pane; the change is written when the role is saved.')))
+figures.append(dict(id='fr4', svg=None))
+figures.append(dict(id='fr5', svg=None))
+figures.append(dict(id='fr6', svg=None))
 
 f = Flow(['Admin', 'System', 'Holders'], 6)
 f.n('menu', 0, 0, ['Row menu opened'], 'start')
 f.n('sys', 1, 0, ['System role?'], 'decision')
 f.n('block', 1, 1, ['No menu offered', 'view only'], 'stop')
 f.n('what', 2, 0, ['Edit or delete?'], 'decision')
-f.n('edit', 3, 1, ['Permissions rewritten', 'stamped with who and when'], 'system')
+f.n('edit', 3, 1, ['Permissions rewritten', 'who and when recorded'], 'system')
 f.n('del', 3, 2, ['Role removed'], 'alt')
 f.n('now', 4, 1, ['Holders follow at once'], 'ok')
 f.e('menu', 'sys'); f.e('sys', 'what', 'no'); f.e('sys', 'block', 'yes', via='down', kind='stop')
@@ -347,117 +312,128 @@ figures.append(dict(id='fr7', svg=f.render('A custom role can be edited or delet
 # ---------------------------------------------------------------- FR definitions
 FRS = {
  'fr1': dict(fid='FR-01', name='View admin list',
-    claim='This list answers who operates the portal, not who opens doors. An admin who also badges in appears here and on the Users page, and the two lists report different things about them.',
+    claim='An admin can see everyone who holds portal access — their name, email, admin role and account state. This list answers who operates the portal, not who opens doors; door access is managed in Users.',
     actor='Full Access Admin',
     surface='Web',
     trigger='The admin opens Settings &rarr; Admins &amp; Roles.',
     pre=['The admin is signed in and their role allows Settings &rarr; Admins.'],
     steps=['Admin opens Settings &rarr; Admins &amp; Roles. The <b>Admins</b> tab opens first.',
-           'The list shows everyone who holds portal access, with their name, email, admin role and account state.',
            'Admin narrows the list with the search box or a column filter.',
-           'Admin clicks a name to open that user&rsquo;s page, where their credentials and door access are managed.'],
-    post='The admin can see who operates the portal and which role each of them holds.',
-    alt=[f'The user has never signed in {B} their state reads <b>Pending</b>, whether or not the invitation went out.',
-         f'The user was switched off in Users {B} their state reads <b>Inactive</b> here too; the account is off everywhere.',
-         f'An admin holds no named role {B} the row reads <b>Full Access Admin</b>, which is what the account actually gets.',
-         f'A name is clicked {B} the back button on the user&rsquo;s page returns here, not to the Users list.']),
+           'Admin clicks a name to open that user&rsquo;s details page.'],
+    post='The admin can see who operates the portal and the role each admin holds.',
+    alt=[f'The user has never signed in {B} the account state shows <b>Pending</b>, whether or not the invitation was sent.',
+         f'The user was deactivated in Users {B} the account state shows <b>Inactive</b>; the account is off everywhere.',
+         f'An admin holds no named role {B} the row shows <b>Full Access Admin</b>, the role the account is treated as holding.',
+         f'A name is clicked {B} the back button on the details page returns here, not to the Users list.']),
 
  'fr2': dict(fid='FR-02', name='Add admin',
-    claim='Portal access is granted to someone who already exists. Nobody is created here, and nothing about their doors, credentials or app changes when they become an admin.',
+    claim='An admin can grant portal access to an existing user and send them the invitation. Nothing about the user’s doors, credentials or app changes when they become an admin.',
     actor='Full Access Admin',
     surface='Web',
     trigger='The admin clicks <b>Add Admin</b> on the Admins tab.',
     pre=['The user already exists in Users.',
          'The user is not already an admin.'],
     steps=['Admin clicks <b>Add Admin</b>.',
-           'Admin types at least three letters of a name. The list of users who are not yet admins opens, and picking one fills in their email for confirmation.',
-           'Admin chooses the role the invitation carries. Full Access Admin is offered first.',
+           'Admin types at least three letters of a name and selects the user. Their email fills in read-only.',
+           'Admin selects the role the invitation carries.',
            'Admin clicks <b>Invite</b>. The user appears on the Admins list holding that role.'],
-    post='The user holds portal access under the chosen role, and stays Pending until they sign in for the first time.',
-    alt=[f'No user is picked {B} the field is outlined in red and nothing is created.',
-         f'Fewer than three letters are typed {B} the list stays closed, so the field reads as a search and not as a directory.',
+    post='The user holds portal access under the selected role and remains <b>Pending</b> until their first sign-in.',
+    alt=[f'No user is selected {B} the field is outlined in red and nothing is created.',
+         f'Fewer than three letters are typed {B} the list stays closed.',
          f'The user is already an admin {B} they are not offered in the list.',
          f'The invitation has not been sent yet {B} the row shows a highlighted send icon until it is sent.']),
 
  'fr3': dict(fid='FR-03', name='Invite / remove admin',
-    claim='Removing an admin removes the user. Their portal access, their group memberships and their credentials go together, so this is never a way to demote somebody.',
+    claim='An admin can send or resend the portal invitation from a row, or remove an admin. Removing an admin deletes the user, together with their group memberships and credential records.',
     actor='Full Access Admin',
     surface='Web',
-    trigger='The admin clicks the send or the delete icon on an admin row.',
-    pre=['The row exists on the Admins list.'],
-    steps=['Admin clicks the send icon to issue or reissue the portal invitation. The send is stamped on the record.',
-           'To take portal access away, admin clicks the delete icon instead.',
-           'A confirmation names the user and warns that their group memberships and credential records go with them, and that this cannot be undone.',
-           'Admin confirms. The row leaves the list and the page reports what happened.'],
+    trigger='The admin clicks one of:<ul>'
+            '<li>The send icon on an admin&rsquo;s row.'
+            '<img src="ui/admins-roles/03-trigger-send.webp" alt="Row send icon" style="display:block;margin:6px 0 2px;max-width:160px;border:1px solid var(--rule);border-radius:8px;background:#fff"></li>'
+            '<li>The delete icon on an admin&rsquo;s row.'
+            '<img src="ui/admins-roles/03-trigger-delete.webp" alt="Row delete icon" style="display:block;margin:6px 0 2px;max-width:160px;border:1px solid var(--rule);border-radius:8px;background:#fff"></li>'
+            '</ul>',
+    pre=['The admin exists on the Admins list.'],
+    steps='<b>SEND INVITATION</b><ol>'
+          '<li>Admin clicks the send icon. The invitation is emailed and the send time is recorded.</li>'
+          '</ol>'
+          '<b style="display:block;margin-top:18px">REMOVE ADMIN</b><ol>'
+          '<li>Admin clicks the delete icon.</li>'
+          '<li>A confirmation names the user and warns that their group memberships and credential records are removed with them, and that this cannot be undone.</li>'
+          '<li>Admin confirms. The row leaves the list.</li>'
+          '</ol>',
     post='The user has been invited, or has been removed from both the Admins list and the Users list.',
-    alt=[f'The user was invited before {B} the icon reads Resend and sending again replaces the recorded send time.',
-         f'The admin cancels the confirmation {B} nothing is written and the row stays.',
-         f'The user is deleted from their own page instead {B} the page returns here and reports the deletion.',
-         f'Only the portal rights should go, not the user {B} not supported today. See <a href="#br-08">BR-08</a>.']),
+    alt=[f'The user was invited before {B} sending again replaces the recorded send time.',
+         f'The admin cancels the confirmation {B} nothing changes.',
+         f'The user is deleted from their own details page instead {B} the page returns here.',
+         f'Only the portal rights should be removed, not the user {B} not supported today. See <a href="#br-07">BR-07</a>.']),
 
  'fr4': dict(fid='FR-04', name='View roles list',
-    claim='The list summarises reach, it does not define it. Full means every module is switched on; Partial means at least one is off, and says nothing about how much of the rest the role can actually do.',
+    claim='An admin can see every role — its reach (Full or Partial), how many of the nine modules it enables, how many admins hold it, and who changed it last. Full means every module is enabled; Partial means at least one is not.',
     actor='Full Access Admin',
     surface='Web',
     trigger='The admin opens the <b>Roles &amp; Permissions</b> tab.',
     pre=['The admin is signed in and their role allows Settings &rarr; Roles &amp; Permissions.'],
     steps=['Admin opens the <b>Roles &amp; Permissions</b> tab beside Admins.',
-           'The list shows every role with its reach as Full or Partial, how many of the nine modules it switches on, how many admins hold it, and who changed it last.',
-           'Hovering the reach chip names the modules the role reaches.',
-           'Admin opens a role to read it in full, or clicks the row to edit it.'],
+           'Admin hovers the reach chip to see which modules the role enables.',
+           'Admin clicks a row to open the role.'],
     post='The admin can compare the roles in the organisation and open any of them.',
-    alt=[f'The role is Full Access Admin {B} a crown marks it, the row opens read-only, and no row menu is offered.',
-         f'A role is opened from the eye icon {B} it opens read-only whichever role it is, with a Close button and no Save.',
-         f'A role holds no admins {B} the count reads 0; the role still exists and can be assigned later.']),
+    alt=[f'The role is <b>Full Access Admin</b> {B} a crown marks it, the row opens read-only, and no row menu is offered.',
+         f'A role is opened from the eye icon {B} it opens read-only, with <b>Close</b> and no <b>Save</b>.',
+         f'A role has no admins {B} the count shows 0; the role can still be assigned later.']),
 
  'fr5': dict(fid='FR-05', name='Create role',
-    claim='A new role starts with everything switched on and is trimmed down. That is deliberate: the author decides what to take away, which reads more honestly than building up from nothing and forgetting something.',
+    claim='An admin can create a role. A new role starts with every module and permission enabled, and the author trims it down.',
     actor='Full Access Admin',
     surface='Web',
     trigger='The admin clicks <b>New Role</b> on the Roles &amp; Permissions tab.',
     pre=['The admin is on the Roles &amp; Permissions tab.'],
-    steps=['Admin clicks <b>New Role</b>. The editor opens with every module and every permission switched on.',
+    steps=['Admin clicks <b>New Role</b>. The editor opens with every module and permission enabled.',
            'Admin names the role.',
-           'On <b>Modules</b>, admin switches whole modules off, or opens one and trims it: each sub-module has a View and an Edit, and each action has a single Allow.',
+           'On <b>Modules</b>, admin toggles whole modules off, or opens one and trims it: each sub-module carries a View and an Edit, and each action a single Allow.',
            'On <b>Privacy &amp; Personal Info</b>, admin sets what the role may see and change about a user.',
-           'Admin clicks <b>Create</b>. The role appears on the list, summarised as Full or Partial and stamped with who created it and when.'],
-    post='The role exists and can be given to an admin.',
-    alt=[f'No name {B} the field is outlined in red and nothing is created.',
-         f'A permission is hard to find {B} the search box narrows the list to matching modules and sub-modules and opens them as it goes.',
-         f'The whole role should start empty {B} <b>Disable All</b> clears every module, and <b>Enable All</b> puts them all back.',
-         f'A module is switched off {B} its permissions stop counting and the card greys out; switching it back on restores what was ticked.',
-         f'A permission is marked amber {B} it has a real-world consequence, such as opening a door, running a lockdown or changing who else is an admin.']),
+           'Admin clicks <b>Create</b>. The role appears on the list.'],
+    post='The role exists and can be assigned to an admin.',
+    alt=[f'The name is empty {B} the field is outlined in red and nothing is created.',
+         f'A permission is hard to find {B} the search box narrows the catalogue to matching modules and sub-modules.',
+         f'The role should start empty {B} <b>Disable All</b> clears every module; <b>Enable All</b> restores them.',
+         f'A module is toggled off {B} its permissions stop counting and the card greys out; toggling it back on restores what was granted.',
+         f'A permission is marked amber {B} it has a real-world consequence, such as opening a door or running a lockdown.']),
 
  'fr6': dict(fid='FR-06', name='Assign role',
-    claim='The assignment pane is also how somebody becomes an admin. Ticking a user who is not one yet grants them portal access when the role is saved.',
+    claim='An admin can assign a role from its Assigned Admin pane. Assigning a role to a user who is not yet an admin grants them portal access when the role is saved.',
     actor='Full Access Admin',
     surface='Web',
-    trigger='The admin opens a role and picks <b>Assigned Admin</b>.',
+    trigger='The admin opens a role and selects <b>Assigned Admin</b>.',
     pre=['The role already exists. The pane is not offered while a role is being created.'],
-    steps=['Admin opens the role and picks <b>Assigned Admin</b>. The admins holding it are listed by name and email.',
-           'Admin clicks the edit icon. A search field and a tick box against every row appear.',
-           'Admin searches any user and picks them to add, or unticks a listed admin to take the role away.',
-           'Admin clicks <b>Save</b>. The role, its permissions and its assignment are written together.'],
-    post='Everyone ticked holds this role, and everyone unticked no longer does.',
+    steps=['Admin opens the role and selects <b>Assigned Admin</b>. The admins holding it are listed by name and email.',
+           'Admin clicks the edit icon. A search field and a checkbox on every row appear.',
+           'Admin checks a user to assign the role, or unchecks an admin to remove it.',
+           'Admin clicks <b>Save</b>. The role, its permissions and its assignment are saved together.'],
+    post='Everyone checked holds the role; everyone unchecked no longer does.',
     alt=[f'The role is opened read-only {B} the pane lists who holds it and offers no edit.',
-         f'Nobody holds the role yet {B} the pane says so and points at the edit icon.',
-         f'The admin closes the editor without saving {B} nothing is written; the assignment is not applied on the tick.',
-         f'A user who is not yet an admin is ticked {B} they become one when the role is saved.']),
+         f'Nobody holds the role {B} the pane shows its empty state.',
+         f'The editor is closed without saving {B} nothing is saved.',
+         f'A user who is not yet an admin is checked {B} they become one when the role is saved.']),
 
  'fr7': dict(fid='FR-07', name='Edit / delete role',
-    claim='A role is live. Rewriting it changes what every admin holding it can reach, and deleting it takes their reach with it.',
+    claim='An admin can edit or delete a custom role. A change reaches every admin holding the role immediately, and deleting the role removes their reach with it.',
     actor='Full Access Admin',
     surface='Web',
     trigger='The admin opens the row menu on a role, or clicks the row itself.',
     pre=['The role is not the system role.'],
-    steps=['Admin opens the row menu on the role and picks <b>Edit role</b>, or clicks the row to open the editor directly.',
-           'Admin renames the role, changes which modules and permissions it carries, or changes who holds it.',
-           'Admin clicks <b>Save</b>. The list reports the role was updated and stamps who changed it and when.',
-           'To remove the role entirely, admin picks <b>Delete role</b> from the same menu.'],
-    post='The role has the new permissions, or no longer exists.',
-    alt=[f'The role is Full Access Admin {B} no row menu is offered. The row opens read-only and nothing on it can be changed.',
-         f'The role is deleted while admins still hold it {B} it leaves the list at once. What those admins fall back to is not decided. See <a href="#br-19">BR-19</a>.',
-         f'The role was written before a new permission was added to the portal {B} the new permission opens switched on, so a saved role is never left with a gap in it.']),
+    steps='<b>EDIT ROLE</b><ol>'
+          '<li>Admin opens the row menu and clicks <b>Edit role</b>, or clicks the row.</li>'
+          '<li>Admin renames the role, changes its modules and permissions, or changes who holds it.</li>'
+          '<li>Admin clicks <b>Save</b>.</li>'
+          '</ol>'
+          '<b style="display:block;margin-top:18px">DELETE ROLE</b><ol>'
+          '<li>Admin opens the row menu and clicks <b>Delete role</b>. The role leaves the list.</li>'
+          '</ol>',
+    post='The role carries the new permissions, or no longer exists.',
+    alt=[f'The role is <b>Full Access Admin</b> {B} no row menu is offered; the row opens read-only.',
+         f'The role is deleted while admins still hold it {B} it leaves the list at once. What those admins fall back to is not decided. See <a href="#br-20">BR-20</a>.',
+         f'The role predates a permission added to the portal {B} the new permission is treated as enabled.']),
 }
 
 # ---------------------------------------------------------------- screenshots per FR
@@ -481,8 +457,8 @@ DATA_MODEL = {
     ('Admin', 'One user who may operate the portal. Not a record of its own: it is a user in Users carrying a role.', [
         ('User', 'Link to User', 'Yes', '&mdash;', 'The same record the Users page manages. Name and email come from there.'),
         ('Admin role', 'Link to Admin role', 'Yes', 'Full Access Admin', 'Exactly one. An admin with none set is treated as Full Access Admin.'),
-        ('Invitation sent', 'Date and time', 'No', '&mdash;', 'Stamped on each send; only the most recent send is kept.'),
-        ('First signed in', 'Date and time', 'No', '&mdash;', 'Set on the first sign-in. Until it is set, the account state reads Pending.'),
+        ('Invitation sent', 'Date and time', 'No', '&mdash;', 'Recorded on each send; only the most recent send is kept.'),
+        ('First signed in', 'Date and time', 'No', '&mdash;', 'Set on the first sign-in. Until it is set, the account state is Pending.'),
         ('Account state', 'Enum<div class="enum-vals">(Active &middot; Pending &middot; Inactive)</div>', 'Yes', 'Derived', 'Derived, never stored. See <a href="#br-01">BR-01</a>.'),
     ]),
  ],
@@ -492,18 +468,18 @@ DATA_MODEL = {
     ('Admin role', 'A named set of permissions. One role reaches as much of the portal as its permissions allow.', [
         ('Name', 'Text', 'Yes', '&mdash;', 'Shown on the roles list and as a chip on every admin row.'),
         ('System role', 'Yes / No', 'Yes', 'No', 'Yes only for Full Access Admin. A system role cannot be edited or deleted.'),
-        ('Modules on', 'Number', 'Yes', 'Derived', 'How many of the nine modules the role switches on. Reported as n/9.'),
-        ('Reach', 'Enum<div class="enum-vals">(Full &middot; Partial)</div>', 'Yes', 'Derived', 'Derived: Full when every module is on, otherwise Partial.'),
+        ('Modules on', 'Number', 'Yes', 'Derived', 'How many of the nine modules the role enables. Shown as n/9.'),
+        ('Reach', 'Enum<div class="enum-vals">(Full &middot; Partial)</div>', 'Yes', 'Derived', 'Derived: Full when every module is enabled, otherwise Partial.'),
         ('Permissions', 'List', 'Yes', 'All on', 'Link to Permission. One entry per module, carrying its sub-modules and actions.'),
         ('Admins holding it', 'Number', 'Yes', 'Derived', 'Counted from the admins who carry this role.'),
-        ('Last updated by', 'Text', 'Yes', 'On create', 'The admin who last saved the role. Reads System for the system role.'),
+        ('Last updated by', 'Text', 'Yes', 'On create', 'The admin who last saved the role. Shows System for the system role.'),
         ('Last updated on', 'Date', 'Yes', 'On create', 'Moves on every save.'),
     ]),
  ],
  'fr5': [
     ('Permission', 'One entry of the catalogue. A module carries sub-modules; a sub-module carries either a View and an Edit, or a single Allow.', [
         ('Module', 'Enum<div class="enum-vals">(Organization &middot; Devices &middot; Users &middot; Doors / Access Levels &middot; Schedules &middot; Temporary Keys &middot; Reports &middot; Settings &middot; Privacy &amp; Personal Info)</div>', 'Yes', '&mdash;', '&mdash;'),
-        ('Module switched on', 'Yes / No', 'Yes', 'Yes', 'Off hides the module and stops every permission under it counting.'),
+        ('Module enabled', 'Yes / No', 'Yes', 'Yes', 'Off hides the module and stops every permission under it counting.'),
         ('Sub-module', 'Text', 'Yes', '&mdash;', 'A page or tab under the module, e.g. Doors, Access Levels, Lockdowns.'),
         ('View', 'Yes / No', 'No', 'Yes', 'The role may open the sub-module and read it. Not offered on an action.'),
         ('Edit', 'Yes / No', 'No', 'Yes', 'The role may add, change and remove there. On an action this is the single Allow.'),
@@ -519,7 +495,7 @@ DATA_MODEL = {
 RULES = {
  'fr1': [
     ('Account state',
-     '<ul><li><b>Inactive</b> &mdash; the user is switched off in Users; they cannot sign in.</li><li><b>Active</b> &mdash; the admin has signed in to the portal at least once.</li><li><b>Pending</b> &mdash; invited as an admin but has never signed in.</li></ul>The system sets it; an admin cannot type it.'),
+     '<ul><li><b>Inactive</b> &mdash; the user is deactivated in Users; they cannot sign in.</li><li><b>Active</b> &mdash; the admin has signed in to the portal at least once.</li><li><b>Pending</b> &mdash; invited as an admin but has never signed in.</li></ul>The system derives it; it cannot be set by an admin.'),
     ('This list and the Users list answer different questions',
      'Admins reports the portal account; Users reports door access. An admin with a group or a credential appears on both, with a different state on each.'),
     ('No role means Full Access',
@@ -529,11 +505,11 @@ RULES = {
     ('Only an existing user can be made an admin',
      'Promoting somebody never creates a user. They are added in Users first, and their doors, credentials and app access are untouched by the promotion.'),
     ('The picker opens on the third letter',
-     'Typing fewer than three letters leaves it closed, so the field reads as a search and never as a list of everybody in the organisation.'),
+     'Typing fewer than three letters leaves the list closed.'),
  ],
  'fr3': [
     ('Removing an admin removes the user',
-     'There is no demote. The confirmation says so, and the row leaves both this list and the Users list.'),
+     'There is no demotion. The confirmation states this, and the row leaves both the Admins list and the Users list.'),
     ('Taking portal rights away without deleting the user',
      KIV('Changing an admin back to an ordinary user, keeping their doors and credentials, is not supported today and is still to be confirmed.')),
  ],
@@ -546,28 +522,28 @@ RULES = {
      'It shows only what the role can already reach on other pages, so a tick for it would be meaningless.'),
  ],
  'fr5': [
-    ('A new role starts fully on',
-     'The author trims it down. Disable All is there for a role that is easier to build up.'),
-    ('Ticks are independent',
-     'View does not gate Edit and Edit does not imply View. Each tick is granted on its own.'),
-    ('An action carries one tick, not two',
-     'Sending an invitation, rebooting a device or running a lockdown is a verb, so it carries a single Allow. A read-only page such as the Audit Trail carries a View only.'),
+    ('A new role starts fully enabled',
+     'The author trims it down. <b>Disable All</b> suits a role that is easier to build up.'),
+    ('View and Edit are independent',
+     'View does not include Edit, and Edit does not imply View. Each is granted on its own.'),
+    ('An action carries a single Allow',
+     'An action such as sending an invitation or running a lockdown carries one Allow. A read-only page carries a View only.'),
     ('A danger permission is marked, not blocked',
      'The amber warning makes the author grant it deliberately. It does not stop them.'),
-    ('A switched-off module keeps its ticks',
-     'Its permissions stop counting while it is off, and come back as they were when it is switched on again.'),
+    ('A disabled module keeps its permissions',
+     'They stop counting while the module is off, and return unchanged when it is enabled again.'),
  ],
  'fr6': [
-    ('Assignment is written with the role',
-     'Ticking somebody changes nothing until Save. Closing the editor discards it.'),
+    ('Assignment is saved with the role',
+     'Checking a user changes nothing until <b>Save</b>. Closing the editor discards the change.'),
     ('Assigning is also promoting',
-     'Anyone in the organisation can be ticked here. A user who is not yet an admin becomes one when the role is saved.'),
+     'Any user can be checked here. A user who is not yet an admin becomes one when the role is saved.'),
  ],
  'fr7': [
     ('A change to a role reaches its holders at once',
-     'There is no publish step and no sign-out. The next page an affected admin opens follows the new permissions.'),
-    ('A new permission arrives switched on',
-     'When the portal gains a permission, roles saved before it treat it as on, so a saved role is never left with a hole in it.'),
+     'The next page an affected admin opens follows the new permissions.'),
+    ('A new permission arrives enabled',
+     'Roles saved before the portal gained a permission treat it as enabled.'),
     ('Deleting a role that is in use',
      KIV('The role leaves the list at once. What its holders fall back to — Full Access, no access, or a blocked delete — is still to be confirmed.')),
  ],
@@ -980,7 +956,7 @@ def table(headers, rows, cls='sub', merge_first=False):
 def ol(items): return '<ol>' + ''.join(f'<li>{x}</li>' for x in items) + '</ol>'
 def ul(items): return '<ul>' + ''.join(f'<li>{x}</li>' for x in items) + '</ul>'
 
-FIG = [0]
+FIG = [1]  # Figure 1 is the module concept diagram in section 3
 def shot(file, caption, cls=''):
     FIG[0] += 1
     return (f'<figure class="shot {cls}"><a href="{UI_DIR}/{file}" target="_blank" rel="noopener">'
@@ -1030,7 +1006,7 @@ parts.append(f'''<section class="sec" id="s2"><h2><span class="num">2</span>Syst
 
 # 3 Module Specification
 parts.append(f'''<section class="sec" id="s3"><h2><span class="num">3</span>Module Specification</h2>
-<div class="module"><h3>{esc(MODULE)}</h3><p class="body">{MODULE_ONE_LINE}</p></div>
+<div class="module"><h3>{MODULE_QUESTION}</h3>{MODULE_INTRO}<figure class="fig" id="fig-1" style="margin:18px 0 0"><div class="canvas" style="max-width:660px;margin:0 auto;padding:18px">{CONCEPT_FIG}</div><figcaption><b>Figure 1</b> — an admin holds one role; the role decides which modules of the portal they may operate</figcaption></figure></div>
 <h3 id="n3-1"><span class="num">3.1</span>Purpose</h3><p class="body">{MODULE_PURPOSE}</p>
 <h3 id="n3-2"><span class="num">3.2</span>Actors</h3>
 {table(['Role', 'Interaction', 'Where'], ACTORS, merge_first=True)}
@@ -1046,11 +1022,20 @@ for i, fg in enumerate(figures):
     rows = [('Actor', fr['actor']), ('Surface', fr['surface']), ('Trigger', fr['trigger']),
             # A one-item list renders as plain text — no lone bullet.
             ('Preconditions', ul(fr['pre']) if len(fr['pre']) > 1 else fr['pre'][0]),
-            ('Main steps', ol(fr['steps'])),
+            # A string passes through as-is — used when the steps carry their own headed sub-lists.
+            ('Main steps', fr['steps'] if isinstance(fr['steps'], str) else ol(fr['steps'])),
             ('Postcondition', fr['post']),
             ('Alternate paths', ul(fr['alt']) if len(fr['alt']) > 1 else fr['alt'][0])]
     body = ''.join(f'<tr><th>{k}</th><td>{v}</td></tr>' for k, v in rows)
-    FIG[0] += 1; fignum = FIG[0]
+    # A linear FR carries no flow diagram (svg=None) — skip the figure
+    # and its number so the remaining figures stay in sequence.
+    fig_html = ''
+    if fg['svg']:
+        FIG[0] += 1
+        fig_html = (f'<figure class="fig" id="fig-{FIG[0]}" style="animation-delay:{0.04 * i:.2f}s">'
+                    f'<div class="flow-card"><div class="canvas">{fg["svg"]}</div>'
+                    f'<div class="legend" style="margin:14px 0 4px">{legend}</div></div>'
+                    f'<figcaption><b>Figure {FIG[0]}</b> — {esc(fr["name"])} — flow</figcaption></figure>')
 
     shots = ''.join(shot(*u) for u in UI.get(fg['id'], []))
     shots_html = f'<p class="ui-label">SCREENS</p><div class="shots">{shots}</div>' if shots else ''
@@ -1090,8 +1075,7 @@ for i, fg in enumerate(figures):
     parts.append(f'''<section class="sec flow-sheet"><div class="flow-block" id="{fg['id']}">
 <h4 id="fr-{i + 1:02d}"><span class="fid">{fr['fid']}</span>{esc(fr['name'])}</h4>
 <p class="claim">{esc(fr['claim'])}</p>
-<figure class="fig" style="animation-delay:{0.04 * i:.2f}s"><div class="flow-card"><div class="canvas">{fg['svg']}</div><div class="legend" style="margin:14px 0 4px">{legend}</div></div>
-<figcaption><b>Figure {fignum}</b> — {esc(fr['name'])} — flow</figcaption></figure><div style="margin-top:12px;overflow-x:auto"><table class="spec flow"><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>{body}</tbody></table></div>
+{fig_html}<div style="margin-top:12px;overflow-x:auto"><table class="spec flow"><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>{body}</tbody></table></div>
 {shots_html}
 {data_html}
 {rules_html}

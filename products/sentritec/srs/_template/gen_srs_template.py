@@ -205,9 +205,11 @@ def wrap(text, limit):
 #             '<title>My SRS</title></head><body>' + frag + '</body></html>')
 #
 # CONVENTIONS
-#   * One FR per feature or behaviour. Each FR carries its own diagram,
-#     screens, data model and business rules — a developer reads one block
-#     and has everything for that requirement.
+#   * One FR per feature or behaviour. Each FR carries its own screens,
+#     data model and business rules — a developer reads one block and has
+#     everything for that requirement. A flow diagram only where the flow
+#     branches or changes state; a straight line of boxes repeats the
+#     steps table and is dropped (svg=None).
 #   * FR IDs: FR-01, FR-02 … Rule IDs are numbered automatically: BR-01, BR-02 …
 #   * Plain product language. A few technical words are fine (filter, pop-up,
 #     tooltip, scope) — put them in the GLOSSARY.
@@ -246,6 +248,14 @@ def wrap(text, limit):
 #     'choosing a site'), no forward references ('as described below').
 #   * Read the sentence aloud. If you would not say it to a colleague at the
 #     next desk, it does not go in the document.
+#   * Formal register, plain words. 'are removed with them', not 'go with
+#     them'; 'remains Enabled', not 'stays enabled'; 'determines', not 'only
+#     decides'. Formal never means complicated — prefer the short common word
+#     and keep the sentence sayable.
+#   * UI verbs, fixed: clicks (labelled controls), selects / deselects
+#     (options, rows), checks / unchecks (checkboxes), toggles (switches).
+#     Banned: picks, ticks, chooses, reads, badges, stamped, withdraw
+#     (use revoke), set up (use sign in).
 #   * Examples use ONE persona across every SRS: Ali Rahman, a user in the Finance
 #     group. Short and memorable; do not invent other example names.
 #
@@ -257,11 +267,25 @@ def wrap(text, limit):
 #   * steps: actions only, one verb each, as few as the flow allows (a
 #     view-only FR needs ~3). What a screen or dialog CONTAINS belongs in the
 #     claim or a screenshot, never in a step. Cross-reference other FRs
-#     ('(FR-05)') instead of re-describing them.
+#     ('(FR-05)') instead of re-describing them. An optional step starts
+#     'Admin may ...' — never '(optional)'. Do not narrate feedback the UI
+#     gives afterwards (toast text, counts reported); state the action and
+#     the resulting state only.
+#   * point form wherever three or more items line up: a trigger with several
+#     entry points becomes a <ul>, each entry with a small screenshot and the
+#     control marked in a red box; an FR with two distinct flows becomes two
+#     bold UPPERCASE headings, each with its own numbered <ol> and no outer
+#     numbering.
+#   * screens in ONE place per FR: when an FR has more than one screenshot,
+#     group them into a single carousel (one frame with arrows and dots)
+#     rather than stacked figures, so the reader scrolls one block.
 #   * post: the new state in one factual sentence; a view-only FR uses '&mdash;'.
 #   * alt: only behaviours that exist in the running code, each pointing at
 #     its evidence — link figures ('refer to <a href="#fig-N">Figure N</a>')
-#     and drop trailing justification clauses.
+#     and drop trailing justification clauses. An alternate path is a
+#     DEVIATION from the main flow; the normal first-run state (an empty
+#     list the flow fills) is not one. Keep condition phrasing consistent
+#     across FRs ('The user is a SCIM record →').
 #   * rules: a status/enum gets ONE rule named by the field ('Door access'),
 #     written as a per-value bullet list: '<b>Value</b> — cause; effect at the
 #     door.' No meta-lines ('checked top to bottom') once the list is clear.
@@ -308,7 +332,26 @@ CONSTRAINTS = [
 ]
 
 # ---------------------------------------------------------------- 3 Module Specification
-MODULE_ONE_LINE = '[ One sentence: what this module lets people do. ]'
+# The module box opens section 3 the way the Users SRS does: a question
+# heading ("Who gets access?"), two or three plain-language paragraphs that
+# answer it \u2014 with a bullet example using the Ali Rahman persona \u2014 and one
+# or two hand-drawn concept figures (Figure 1, Figure 2 \u2026) that show the
+# module's core relationship before any requirement is read.
+MODULE_QUESTION = '[ The one question this module answers, e.g. "Who gets access?" ]'
+MODULE_INTRO = (
+    '<p class="body">[ Two or three sentences that answer the question in plain language. ]</p>'
+    '<p class="body" style="margin-top:10px">[ One concrete example. For example, Ali is in: ]</p>'
+    '<ul class="body" style="margin-top:4px"><li>[ <b>Thing one</b>, and what it gives him ]</li>'
+    '<li>[ <b>Thing two</b>, and what it gives him ]</li></ul>'
+)
+# Hand-drawn concept figures for the module box, rendered before the FR
+# sheets and numbered Figure 1, Figure 2 \u2026 Each entry: (svg_markup, caption).
+# Draw in the house style: ink #191919 icons, indigo #8389B5 containers,
+# grey #CFCBC2 arrows, IBM Plex Mono column labels (letter-spacing 2).
+# Leave the list empty to render the module box without figures.
+CONCEPT_FIGURES = [
+    # ('<svg viewBox="0 0 720 300" ...>...</svg>', 'what the figure shows'),
+]
 MODULE_PURPOSE = ('[ To ... \u2014 start with "To", say what the module gives whom, and where it leads. One sentence. ]')
 _ul = lambda items: '<ul>' + ''.join(f'<li>{x}</li>' for x in items) + '</ul>'
 ACTORS = [
@@ -793,7 +836,7 @@ def table(headers, rows, cls='sub', merge_first=False):
 def ol(items): return '<ol>' + ''.join(f'<li>{x}</li>' for x in items) + '</ol>'
 def ul(items): return '<ul>' + ''.join(f'<li>{x}</li>' for x in items) + '</ul>'
 
-FIG = [0]
+FIG = [len(CONCEPT_FIGURES)]  # concept figures in the module box take Figure 1..n
 def shot(file, caption, cls=''):
     FIG[0] += 1
     return (f'<figure class="shot {cls}"><a href="{UI_DIR}/{file}" target="_blank" rel="noopener">'
@@ -842,8 +885,13 @@ parts.append(f'''<section class="sec" id="s2"><h2><span class="num">2</span>Syst
 </section>''')
 
 # 3 Module Specification
+concept_figs = ''.join(
+    f'<figure class="fig" id="fig-{i + 1}" style="margin:18px 0 0">'
+    f'<div class="canvas" style="max-width:660px;margin:0 auto;padding:18px">{svg}</div>'
+    f'<figcaption><b>Figure {i + 1}</b> — {esc(cap)}</figcaption></figure>'
+    for i, (svg, cap) in enumerate(CONCEPT_FIGURES))
 parts.append(f'''<section class="sec" id="s3"><h2><span class="num">3</span>Module Specification</h2>
-<div class="module"><h3>{esc(MODULE)}</h3><p class="body">{MODULE_ONE_LINE}</p></div>
+<div class="module"><h3>{esc(MODULE_QUESTION)}</h3>{MODULE_INTRO}{concept_figs}</div>
 <h3 id="n3-1"><span class="num">3.1</span>Purpose</h3><p class="body">{MODULE_PURPOSE}</p>
 <h3 id="n3-2"><span class="num">3.2</span>Actors</h3>
 {table(['Role', 'Interaction', 'Where'], ACTORS, merge_first=True)}
