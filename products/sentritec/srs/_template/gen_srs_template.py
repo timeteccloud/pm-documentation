@@ -259,6 +259,31 @@ def wrap(text, limit):
 #     them'; 'remains Enabled', not 'stays enabled'; 'determines', not 'only
 #     decides'. Formal never means complicated — prefer the short common word
 #     and keep the sentence sayable.
+#     Formal does NOT mean Latinate. 'grants', not 'confers'; 'cannot be
+#     changed', not 'immutable'. If a word would make a reader reach for a
+#     dictionary, it fails this rule — reaching for a fancier synonym is the
+#     most common way this rule gets broken.
+#   * Say the whole fact, not a gesture at it. A verb that takes a recipient
+#     needs one: 'grant portal access TO AN EXISTING USER', never 'grant and
+#     remove portal access'. Name the actor, the object and the recipient.
+#   * Delete filler rather than balancing a sentence with it. 'remove it again'
+#     (the 'again' adds nothing), 'and no more', 'actually', 'straight to'.
+#     Rhythm is not a reason to keep a word in a spec.
+#   * Attach a fact to the thing that owns it. Permissions belong to the ROLE,
+#     not to the admin who holds it: 'which modules each role can access',
+#     never 'which modules each admin can access'. Check the data model before
+#     writing a sentence about who has what.
+#   * Do not assume the reader knows a term introduced later. Name a tab, column
+#     or control the first time it appears ('the Admins and Roles & Permissions
+#     tabs', not 'both tabs'), and never let 'each one' or 'it' point back past
+#     an intervening noun.
+#   * BEFORE inventing a phrase, search the document for the fact. If an FR,
+#     glossary entry, business rule or data-model row already states it, reuse
+#     that wording verbatim. New wording for an old fact is how a document comes
+#     to disagree with itself.
+#   * A heading must survive being read alone. 'Who gets access?' is ambiguous
+#     where another SRS answers a different access question — 'Who gets door
+#     access?' is not.
 #   * UI verbs, fixed: clicks (labelled controls), selects / deselects
 #     (options, rows), checks / unchecks (checkboxes), toggles (switches).
 #     Banned: picks, ticks, chooses, reads, badges, stamped, withdraw

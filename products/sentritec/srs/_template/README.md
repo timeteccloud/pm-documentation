@@ -35,6 +35,15 @@ The generator's CONVENTIONS comment carries the full checklist ("WRITING FOR
 READABILITY") — read it before filling content. The short version:
 
 - One idea per sentence, concrete subject, active verb. Name the actor.
+- Formal never means Latinate. `grants` not `confers`; `cannot be changed` not
+  `immutable`. Reaching for a fancier word is the most common way to break this.
+- Reuse wording the document already has. Search the FRs, glossary, business
+  rules and data model before inventing a phrase for a fact already stated.
+- Say the whole fact: a verb that takes a recipient needs one (`grant portal
+  access to an existing user`). Attach each fact to the thing that owns it —
+  permissions belong to the role, not the admin holding it.
+- Cut filler added for rhythm (`again`, `and no more`, `actually`), and never
+  let a heading or pronoun depend on something introduced later.
 - Say what the reader can see on screen; replace metaphors (carry, hold,
   drive) with the literal action.
 - Purpose and perspective paragraphs: two sentences at most.
