@@ -360,17 +360,6 @@
       margin-top: 7px;
     }
 
-    .fr-link.active .fr-code {
-      color: #616794;
-    }
-
-    .fr-code {
-      font-size: 10.5px;
-      font-weight: 600;
-      color: var(--text-muted);
-      flex: none;
-    }
-
     .draft-badge {
       display: inline-flex;
       margin-left: auto;
@@ -830,7 +819,6 @@
         category: 'User Admin Portal',
         file: 'srs/org-admin-admins-roles-srs.html',
         label: 'Admins, Roles & Permissions SRS',
-        draft: true,
         fullName: 'ST220926-3 - SentriTec One - (Admins, Roles & Permissions) SRS',
         description: 'Software Requirement Specification for portal admins and admin roles: adding admins, writing a role, the permission catalogue, and assigning roles.',
         sections: [
@@ -841,6 +829,23 @@
           { id: 'fr-05', code: 'FR-05', label: 'Create role', full: 'Create role', draft: true },
           { id: 'fr-06', code: 'FR-06', label: 'Assign role', full: 'Assign role', draft: true },
           { id: 'fr-07', code: 'FR-07', label: 'Edit / delete role', full: 'Edit / delete role', draft: true },
+        ],
+      },
+      {
+        folder: 'srs',
+        category: 'User Admin Portal',
+        file: 'srs/org-admin-sites-srs.html',
+        label: 'Sites SRS',
+        fullName: 'ST021026-5 - SentriTec One - (Sites) SRS',
+        description: 'Software Requirement Specification for the Sites module: sites, buildings, floors and door placement.',
+        draft: true,
+        sections: [
+          { id: 'fr-01', code: 'FR-01', label: 'View organisation structure', full: 'View organisation structure', draft: true },
+          { id: 'fr-02', code: 'FR-02', label: 'Add site', full: 'Add site', draft: true },
+          { id: 'fr-03', code: 'FR-03', label: 'Add building', full: 'Add building', draft: true },
+          { id: 'fr-04', code: 'FR-04', label: 'Add floor', full: 'Add floor', draft: true },
+          { id: 'fr-05', code: 'FR-05', label: 'Add door to a floor', full: 'Add door to a floor', draft: true },
+          { id: 'fr-06', code: 'FR-06', label: 'Edit / delete a location', full: 'Edit / delete a location', draft: true },
         ],
       },
 
@@ -1050,8 +1055,7 @@
             fb.className = 'fr-link';
             fb.title = sec.code + ' — ' + (sec.full || sec.label);
             if (t._idx === activeIndex && sec.id === activeSection) fb.classList.add('active');
-            fb.innerHTML = '<span class="fr-code">' + escapeHtml(sec.code) + '</span>'
-              + highlightMatch(sec.label, q)
+            fb.innerHTML = highlightMatch(sec.label, q)
               + (sec.draft ? '<span class="draft-badge" title="In Progress">'
                 + '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="butt">'
                 + '<circle cx="12" cy="12" r="8.5" pathLength="32" stroke-width="2" stroke-dasharray="3 1" stroke-dashoffset="1.5"></circle>'

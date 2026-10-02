@@ -212,16 +212,16 @@ f = Flow(['Admin', 'Dashboard', 'Top bar'], 6)
 f.n('open', 0, 0, ['Open Sentritec One', 'after signing in'], 'start')
 f.n('load', 1, 1, ['Show all sites', 'every card covers the whole organisation'], 'system')
 f.n('pill', 1, 2, ['Alarm indicator', 'doors on alarm, organisation-wide'], 'system')
-f.n('site', 2, 0, ['Choose a site'], 'decision')
-f.n('bld', 3, 0, ['Choose a building', 'optional'])
+f.n('site', 2, 0, ['Select a site'], 'decision')
+f.n('bld', 3, 0, ['Select a building', 'optional'])
 f.n('scope', 3, 1, ['Refresh every card', 'for the chosen site or building'], 'system')
-f.n('follow', 4, 2, ['Indicator follows the choice', 'no alarms here → indicator clears'], 'system')
+f.n('follow', 4, 2, ['Indicator shows this scope', 'no alarms here → indicator clears'], 'system')
 f.n('done', 5, 0, ['Filtered dashboard', 'card subtitles name the site and building'], 'ok')
 f.n('leave', 5, 2, ['Open another page', 'indicator shows the whole organisation again'], 'alt')
 f.e('open', 'load'); f.e('load', 'pill', via='down'); f.e('load', 'site')
 f.e('site', 'bld', 'site chosen'); f.e('bld', 'scope', via='down')
 f.e('scope', 'follow'); f.e('scope', 'done'); f.e('follow', 'leave', kind='alt')
-figures.append(dict(id='scope', svg=f.render('Open the dashboard, choose a site and optionally a building, every card and the alarm indicator follow the choice')))
+figures.append(dict(id='scope', svg=f.render('Open the dashboard, select a site and optionally a building, every card and the alarm indicator show that scope')))
 
 f = Flow(['Admin', 'Dashboard', 'Devices page'], 6)
 f.n('card', 0, 0, ['Device card', 'total · 30-day uptime · status bar'], 'start')
@@ -265,8 +265,8 @@ figures.append(dict(id='doors', svg=f.render('Held open doors open a pop-up or a
 
 f = Flow(['Admin', 'Dashboard', 'Event log'], 6)
 f.n('card', 0, 0, ['Live Events', 'today’s count · latest 6'], 'start')
-f.n('tick', 1, 1, ['New event arrives', 'added on top · oldest drops off'], 'system')
-f.n('chip', 2, 0, ['Choose a filter', 'All · Denied · Granted'])
+f.n('tick', 1, 1, ['New event arrives', 'added on top · oldest removed'], 'system')
+f.n('chip', 2, 0, ['Select a filter', 'All · Denied · Granted'])
 f.n('flt', 2, 1, ['Load matching events', 'six most recent for the scope and filter'], 'system')
 f.n('rows', 3, 0, ['Six matching events', 'fewer if today has fewer'], 'ok')
 f.n('empty', 3, 1, ['Nothing to show', '“No matching events right now.”'], 'alt')
@@ -279,7 +279,7 @@ figures.append(dict(id='events', svg=f.render('Live events: new events arrive, t
 
 f = Flow(['Admin', 'Dashboard', 'Module page'], 6)
 f.n('occ', 0, 0, ['Occupancy Trends', 'entries · exits · users on site'], 'start')
-f.n('range', 1, 0, ['Choose a period', 'Today · 7 days · 30 days'])
+f.n('range', 1, 0, ['Select a period', 'Today · 7 days · 30 days'])
 f.n('draw', 1, 1, ['Draw the chart', 'with a summary line and 4 totals'], 'system')
 f.n('read', 2, 0, ['Point at the chart', 'values for that hour or day'], 'ok')
 f.n('use', 4, 0, ['System Usage', '8 totals'], 'start')
@@ -287,16 +287,16 @@ f.n('tile', 5, 0, ['Click a total'])
 f.n('mod', 5, 2, ['Matching page', 'e.g. Users, Doors, Schedules'], 'ok')
 f.e('occ', 'range'); f.e('range', 'draw', via='down'); f.e('draw', 'read')
 f.e('use', 'tile'); f.e('tile', 'mod', via='down')
-figures.append(dict(id='trends', svg=f.render('Occupancy: choose a period, chart drawn, point for values; System Usage: click a total to open its page')))
+figures.append(dict(id='trends', svg=f.render('Occupancy: select a period, chart drawn, point for values; System Usage: click a total to open its page')))
 
 # ---------------------------------------------------------------- 1 Introduction
 PURPOSE = ('This document specifies the Dashboard of Sentritec One: what the User Admin sees, what each part does, '
-           'and where each click leads.')
+           'and which page each click opens.')
 SCOPE = [
     'The Dashboard page for User Admins: site and building filter, Device card, Door card (status, alarms, held-open doors), '
     'Live Events, Occupancy Trends and System Usage.',
     'The alarm indicator in the top bar.',
-    'Where each link on the Dashboard leads, and what the destination page shows first.',
+    'Which page each link on the Dashboard opens, and what that page shows first.',
 ]
 GLOSSARY = [
     ('User Admin', 'a customer administrator who manages the organisation in Sentritec One.'),
@@ -336,7 +336,7 @@ CONSTRAINTS = [
 # ---------------------------------------------------------------- 3 Module Specification
 MODULE_ONE_LINE = 'An at-a-glance view of devices, doors, alarms, access activity and occupancy for the chosen scope.'
 MODULE_PURPOSE = ('To give the User Admin an at-a-glance view of devices, doors, alarms and access activity — for '
-                  'the organisation, a site or a building — and lead them straight to the page where they can act.')
+                  'the organisation, a site or a building — and open the page where they can act.')
 _ul = lambda items: '<ul>' + ''.join(f'<li>{x}</li>' for x in items) + '</ul>'
 ACTORS = [
     ('User Admin', 'View', 'Every card, tooltip and pop-up.'),
@@ -345,7 +345,7 @@ ACTORS = [
     ('User Admin', 'Receive alert — doors on alarm', _ul(['When: a door is forced open or tampered with',
                                                               'Top bar: alarm indicator (red)',
                                                               'Door card: “doors on alarm” banner (red)'])),
-    ('User Admin', 'Receive alert — doors held open', _ul(['When: a door stays open past its limit',
+    ('User Admin', 'Receive alert — doors held open', _ul(['When: a door remains open past its limit',
                                                                 'Door card: “doors held open” banner (amber)',
                                                                 'Top bar: not shown'])),
 ]
@@ -354,18 +354,18 @@ FLOWS_HINT = ('The six actions a User Admin performs on the Dashboard, FR-01 to 
 
 # ---------------------------------------------------------------- functional requirements
 FRS = {
- 'scope': dict(fid='FR-01', name='Choose a scope',
+ 'scope': dict(fid='FR-01', name='Select a scope',
     claim='One site and building filter controls every card and the alarm indicator. The choice is not kept: reopening the Dashboard starts at All sites.',
     actor='User Admin', surface='Web',
     trigger='Admin opens Sentritec One, or changes the site or building filter.',
     pre=['Admin is signed in as a User Admin.'],
     steps=['The Dashboard opens showing <b>All sites</b>.',
            'The top bar shows how many doors are on alarm across the organisation.',
-           'Admin chooses a site. The building list then shows that site’s buildings.',
-           'Admin may choose a building. “All buildings” returns to the whole site.',
+           'Admin selects a site. The building list then shows that site’s buildings.',
+           'Admin may select a building. “All buildings” returns to the whole site.',
            'Every card refreshes for the new scope, and any colour filter on a card is cleared.',
            'The alarm indicator changes to the number of doors on alarm in this scope.'],
-    post='Every card and the alarm indicator reflect the chosen site or building, and card subtitles name it.',
+    post='Every card and the alarm indicator show the chosen site or building, and card subtitles name it.',
     alt=[f'Admin switches to another site {B} the building list shows that site’s buildings, with All buildings selected.',
          f'Admin opens another page {B} the indicator counts the whole organisation again.',
          f'Admin reloads or returns to the Dashboard {B} it starts again at All sites.']),
@@ -374,7 +374,7 @@ FRS = {
     actor='User Admin', surface='Web',
     trigger='Admin points at or clicks part of the Device card.',
     pre=['The Dashboard is open.'],
-    steps=['Admin reads the total number of devices, the 30-day uptime and how many are online.',
+    steps=['Admin views the total number of devices, the 30-day uptime and how many are online.',
            'Pointing at a day in the uptime chart shows that day’s uptime.',
            'Pointing at a status colour lists the devices in that status.',
            'Clicking a status colour opens the Devices page showing only that status.',
@@ -396,11 +396,11 @@ FRS = {
          f'The door cannot be found {B} the door list opens instead.',
          f'Admin clicks Close, × or presses Esc {B} the pop-up closes and nothing else changes.']),
  'doors': dict(fid='FR-04', name='Review door status',
-    claim='Opened covers doors unlocked on schedule as well as forced doors, so it does not mean trouble on its own. Held-open doors have their own pop-up.',
+    claim='Opened covers doors unlocked on schedule as well as forced doors, so it does not indicate a security incident on its own. Held-open doors have their own pop-up.',
     actor='User Admin', surface='Web',
     trigger='Admin points at or clicks part of the Door card, or clicks “doors held open”.',
     pre=['The Dashboard is open.'],
-    steps=['Admin reads the total number of doors, how many are normal, today’s door activity and how many doors have a sensor.',
+    steps=['Admin views the total number of doors, how many are normal, today’s door activity and how many doors have a sensor.',
            'Pointing at Opened or Closed lists those doors and the reason.',
            'Clicking a status colour or “View All” opens the door list.',
            'Clicking “doors held open” opens a pop-up with every held-open event today: doors still open are marked Active; earlier ones show how long they were open.'],
@@ -408,25 +408,25 @@ FRS = {
     alt=[f'No door is held open now {B} the banner reads “No doors held open · All clear right now” in its calm style. Clicking it still lists any held-open events earlier today.',
          f'No held-open event at all today in the scope {B} clicking the banner shows the message “No held open events today at this site.”']),
  'events': dict(fid='FR-05', name='Monitor live events',
-    claim='Live Events shows six events at a time — the six most recent that match the site, building and result filter. Choosing Denied or Granted reloads the list, it does not just hide rows.',
+    claim='Live Events shows six events at a time — the six most recent that match the site, building and result filter. Selecting Denied or Granted reloads the list; it does not hide rows from the list already shown.',
     actor='User Admin', surface='Web',
-    trigger='The Dashboard is open (events arrive by themselves), or the admin chooses a result filter.',
+    trigger='The Dashboard is open (events arrive by themselves), or the admin selects a result filter.',
     pre=['The Dashboard is open.'],
     steps=['Admin sees today’s event count and the six latest events in the scope: result, time, door, user and how they identified themselves.',
-           'A new matching event appears at the top and the sixth row drops off the bottom.',
-           'Admin chooses Denied or Granted. The card shows the six most recent events of that result.',
-           'Choosing All shows the six most recent events of any result.',
+           'A new matching event appears at the top and the sixth row is removed.',
+           'Admin selects Denied or Granted. The card shows the six most recent events of that result.',
+           'Selecting All shows the six most recent events of any result.',
            '“View All” opens the Event log page.'],
     post='The Event log page is open.',
-    alt=[f'Fewer than six matching events exist today {B} show those; do not pad the list.',
+    alt=[f'Fewer than six matching events exist today {B} show those only; no placeholder rows are added.',
          f'No matching event at all {B} “No matching events right now.”']),
  'trends': dict(fid='FR-06', name='Review occupancy',
-    claim='Occupancy shows users coming and going over the chosen period. System Usage totals are shortcuts to the page behind each number.',
+    claim='Occupancy shows entries and exits over the chosen period. Each System Usage total opens the page for that figure.',
     actor='User Admin', surface='Web',
-    trigger='Admin chooses a period, points at the chart, or clicks a System Usage total.',
+    trigger='Admin selects a period, points at the chart, or clicks a System Usage total.',
     pre=['The Dashboard is open.'],
-    steps=['Admin reads today’s chart with its summary line and four totals.',
-           'Admin switches to 7 days or 30 days. The period stays selected when the scope changes.',
+    steps=['Admin views today’s chart with its summary line and four totals.',
+           'Admin switches to 7 days or 30 days. The period remains selected when the scope changes.',
            'Pointing at the chart shows the values for that hour or day.',
            'Admin clicks a System Usage total to open its page.'],
     post='The chosen page is open.',
@@ -441,7 +441,7 @@ UI = {
  'doors': [('04-door-card.webp', 'Door card, pointing at Opened', 'wide'),
            ('04-held-open.webp', 'Held open pop-up (prototype). The video on the left of each row is hidden in this release', 'wide')],
  'events': [('05-live-events.webp', 'Live Events at All sites', ''),
-            ('05-live-events-building.webp', 'Live Events shortly after choosing a building', '')],
+            ('05-live-events-building.webp', 'Live Events shortly after a building is selected', '')],
  'trends': [('06-occupancy-trends.webp', 'Occupancy Trends, 7 days', 'wide'),
             ('06-system-usage.webp', 'System Usage', 'wide')],
 }
