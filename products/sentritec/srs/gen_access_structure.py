@@ -9,6 +9,13 @@ section, and hand-drawn concept figures.
 """
 import sys, os
 
+# Shared in-document AI assistant widget (dummy, scripted). Lives in
+# docs/assistant/ — edit it there and every SRS picks it up on the next run.
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(
+    _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), 'assistant'))
+from assistant_widget import ASSISTANT
+
 # ---------------------------------------------------------------- content
 DOC_TITLE = 'ST011026-4 - SentriTec One - (Access Control Structure) Primer'
 BYLINE = 'Prepared (by Siti Aisyah) 01/10/2026; Last Updated 01/10/2026, 10:00 AM'
@@ -677,7 +684,7 @@ document.getElementById('zoom-val').addEventListener('click',function(){z=1;appl
 apply();
 })();
 </script>
-</body></html>''')
+''' + ASSISTANT + '''</body></html>''')
 
 out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), 'access-control-structure.html')
 html = '\n'.join(parts)

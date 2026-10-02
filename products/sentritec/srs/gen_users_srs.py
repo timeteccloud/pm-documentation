@@ -8,6 +8,13 @@ Run:
 Built from docs/srs/_template/gen_srs_template.py. Edit this file, never the HTML.
 """
 import html
+# Shared in-document AI assistant widget (dummy, scripted). Lives in
+# docs/assistant/ — edit it there and every SRS picks it up on the next run.
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(
+    _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), 'assistant'))
+from assistant_widget import ASSISTANT
+
 COL_W = 208
 GRID_COLS = 7
 ROW_H = 96
@@ -411,7 +418,8 @@ FRS = {
     pre=['The user exists.'],
     steps=[           'Admin manages the credential:<ul><li><b>PIN</b> &mdash; sets or replaces it.</li><li><b>Keycard</b> &mdash; adds, deletes or deactivates one.</li><li><b>Face</b> &mdash; uploads user photo.</li><li><b>Sentritec Pass app</b> &mdash; toggles remote unlock and Bluetooth unlock on or off.</li></ul>'],
     post='The credential changes are saved to the user&rsquo;s record, and the Credentials column on the user list reflects them.',
-    alt=[         f'A keycard is deactivated rather than deleted {B} it stops working immediately but stays on the record with its last-used time.',
+    alt=[         f'The typed PIN is already held by another user or a temporary key {B} the save is refused with <b>PIN is already in use</b>.',
+         f'A keycard is deactivated rather than deleted {B} it stops working immediately but stays on the record with its last-used time.',
          f'Several users need the same credential change {B} the bulk-actions bar applies it to every selected row (<a href="#fr-07">FR-07</a>).',
          f'The user has permission to unlock a door but lacks the credential it requires {B} a credential gap:<ul><li>The user list&rsquo;s Credentials filter can show the <b>Has credential gap</b> rows.</li><li>The details page shows an amber <b>Action needed &middot; Credential gap</b> banner naming how many doors are affected.</li></ul>']),
 
@@ -583,7 +591,7 @@ DATA_MODEL = {
  ],
  'fr5': [
     ('Credential', 'One thing a user can present at a door: a PIN, a keycard, a face, or the Sentritec Pass app. A user may hold several keycards and one of everything else. The Credential column names which kind each field belongs to.', [
-        ('PIN', 'PIN', 'Number', '&mdash;', '4&ndash;6 digits. One per user; replacing it takes effect at once.'),
+        ('PIN', 'PIN', 'Number', '&mdash;', '4&ndash;6 digits. One per user; unique across the organisation, including temporary key PINs. Replacing it takes effect at once.'),
         ('Card UID', 'Keycard', 'Text', '&mdash;', 'The card&rsquo;s UID, typed in or scanned; unique across the organisation.'),
         ('Card status', 'Keycard', 'Enum<div class="enum-vals">(Active &middot; Deactivated)</div>', 'Active', 'A deactivated card is kept for the record.'),
         ('Card last used', 'Keycard', 'Date and time', '&mdash;', 'Shown on each card tile: the last time that card opened a door.'),
@@ -635,6 +643,14 @@ RULES = {
      'Rows that failed stay on screen with their reason, so the admin can correct the file and reupload.'),
  ],
  'fr5': [
+    ('A PIN is unique across the organisation',
+     '<ul>'
+     '<li>A user’s PIN must differ from every other PIN in the organisation. This covers both user PINs and temporary key PINs.</li>'
+     '<li>The check also counts deleted users and expired temporary keys.</li>'
+     '<li>Typed in by an admin → a duplicate is refused with <b>PIN is already in use</b>.</li>'
+     '<li>Randomly generated (temporary keys) → the system silently regenerates until the PIN is unique; the admin only sees the final PIN.</li>'
+     '<li>Two admins generate the same PIN at the same moment → the later save is refused with <b>PIN is already in use</b>.</li>'
+     '</ul>'),
     ('A credential on its own opens nothing',
      'Enrolling a credential never grants access. The doors come from the groups the user belongs to and the access levels those groups hold.'),
  ],
@@ -1046,7 +1062,7 @@ document.getElementById('zoom-val').addEventListener('click',function(){z=1;appl
 apply();
 })();
 </script>
-<script>document.querySelectorAll(".car").forEach(function(car){var track=car.querySelector(".car-track");var slides=track.children.length;var prev=car.querySelector(".car-prev"),next=car.querySelector(".car-next");var dots=car.querySelectorAll(".car-dots span");var i=0;function go(n){i=Math.max(0,Math.min(slides-1,n));track.style.transform="translateX(-"+(i*100)+"%)";prev.disabled=i===0;next.disabled=i===slides-1;dots.forEach(function(d,k){d.classList.toggle("on",k===i)});}prev.addEventListener("click",function(){go(i-1)});next.addEventListener("click",function(){go(i+1)});dots.forEach(function(d,k){d.addEventListener("click",function(){go(k)})});go(0);});</script></body></html>'''
+<script>document.querySelectorAll(".car").forEach(function(car){var track=car.querySelector(".car-track");var slides=track.children.length;var prev=car.querySelector(".car-prev"),next=car.querySelector(".car-next");var dots=car.querySelectorAll(".car-dots span");var i=0;function go(n){i=Math.max(0,Math.min(slides-1,n));track.style.transform="translateX(-"+(i*100)+"%)";prev.disabled=i===0;next.disabled=i===slides-1;dots.forEach(function(d,k){d.classList.toggle("on",k===i)});}prev.addEventListener("click",function(){go(i-1)});next.addEventListener("click",function(){go(i+1)});dots.forEach(function(d,k){d.addEventListener("click",function(){go(k)})});go(0);});</script>''' + ASSISTANT + r'''</body></html>'''
 
 # ================================================================ PAGE (no edits needed below)
 def li(t):
