@@ -1,0 +1,1092 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ST220926-1 - SentriTec One - (Dashboard) SRS</title></head><body>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--ground:#FFFFFF;--surface:#FFFFFF;--sunk:#F1EFEB;--ink:#191919;--ink-soft:#3E3E3C;--muted:#6E6B66;--rule:#E3E0D9;--rule-strong:#CFCBC2;--surface-sunk:#F1EFEB;--chrome:#454B6B;--chrome-soft:#8389B5;--blocker:#ED5145;--blocker-ink:#A32A20;--conflict:#F28F3B;--conflict-ink:#96540F;--ok:#059669;--ok-ink:#046B4C;--shadow:0 1px 2px rgba(25,25,25,.05),0 8px 24px -16px rgba(25,25,25,.28)}
+*{box-sizing:border-box}
+*{scrollbar-width:thin;scrollbar-color:rgba(0,0,0,.25) transparent}
+*::-webkit-scrollbar{width:6px;height:6px}
+*::-webkit-scrollbar-track{background:transparent}
+*::-webkit-scrollbar-thumb{background:rgba(0,0,0,.18);border-radius:3px}
+*::-webkit-scrollbar-thumb:hover{background:rgba(0,0,0,.35)}
+body{margin:0;background:#F9F9F9;color:var(--ink);font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:794px;margin:28px auto 56px;padding:0;display:flex;flex-direction:column;gap:24px}
+h1,h2,h3{font-family:Archivo,"IBM Plex Sans",sans-serif;text-wrap:balance;margin:0}
+h1{font-size:clamp(22px,2.6vw,28px);font-weight:700;letter-spacing:-.022em;line-height:1.05}
+h2{font-size:21px;font-weight:650;letter-spacing:-.012em}
+p{margin:0}
+code,.ref{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px}
+code{background:#EDEEF4;color:var(--chrome);padding:0 4px;border-radius:3px}
+.ref{color:var(--chrome);background:#EDEEF4;padding:1px 5px;border-radius:3px;white-space:nowrap;font-size:11.5px}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.masthead{padding:76px 56px 56px}
+.masthead,section.sec{background:var(--surface);border:1px solid var(--rule);border-radius:6px;box-shadow:var(--shadow);min-height:1123px}
+.wrap{counter-reset:sheet}
+.masthead,section.sec{position:relative;counter-increment:sheet}
+.masthead::after,section.sec::after{content:"Page " counter(sheet);position:absolute;top:26px;right:32px;font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted)}
+.masthead::before,section.sec::before{content:"Confidential";position:absolute;top:26px;left:32px;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;color:var(--muted)}
+.masthead .eyebrow{display:flex;flex-wrap:wrap;gap:10px 18px;margin-bottom:22px}
+.dot{width:5px;height:5px;border-radius:50%;background:var(--blocker);display:inline-block;margin-right:7px;vertical-align:middle}
+.lede{margin-top:20px;max-width:66ch;font-size:18px;line-height:1.58;color:var(--ink-soft)}
+.lede b{font-weight:600;color:var(--ink);box-shadow:inset 0 -.42em 0 rgba(242,143,59,.26)}
+.gloss-fab{position:fixed;top:18px;right:18px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.gloss-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 14px 9px 11px;border:1px solid var(--rule-strong);border-radius:999px;background:var(--surface);color:var(--ink);font:inherit;font-size:13px;font-weight:600;font-family:Archivo,"IBM Plex Sans",sans-serif;cursor:pointer;box-shadow:var(--shadow);transition:border-color .15s,transform .15s,background .15s,color .15s}
+.gloss-btn:hover{border-color:var(--chrome-soft);transform:translateY(-1px)}
+.gloss-btn:focus-visible{outline:2px solid var(--chrome);outline-offset:2px}
+.gloss-btn svg{width:21px;height:21px;flex:none;color:var(--chrome);transition:color .15s}
+.gloss-btn[aria-expanded=true]{background:var(--chrome);color:#fff;border-color:var(--chrome)}
+.gloss-btn[aria-expanded=true] svg{color:#fff}
+.gloss-panel{width:min(380px,calc(100vw - 36px));max-height:min(70vh,560px);overflow:auto;padding:16px 18px;background:var(--surface);border:1px solid var(--rule-strong);border-radius:12px;box-shadow:0 2px 6px rgba(25,25,25,.06),0 18px 44px -18px rgba(25,25,25,.4);animation:glossIn .18s cubic-bezier(.2,.7,.3,1) both}
+@keyframes glossIn{from{opacity:0;transform:translateY(-6px) scale(.985)}to{opacity:1;transform:none}}
+.gloss-panel>b{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.gloss-search{position:sticky;top:-16px;margin:12px -2px 0;padding:4px 2px 6px;background:var(--surface);display:flex;align-items:center}
+.gloss-search svg{position:absolute;left:12px;width:15px;height:15px;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round}
+.gloss-search input{width:100%;padding:8px 10px 8px 32px;border:1px solid var(--rule-strong);border-radius:18px;font:inherit;font-size:13.5px;color:var(--ink);background:var(--ground);transition:border-color .15s,box-shadow .15s}
+.gloss-search input:focus{outline:none;border-color:var(--chrome-soft);box-shadow:0 0 0 3px #EDEEF4;background:var(--surface)}
+/* The native search clear control renders as a bare square in some
+   browsers — replace it with a proper x drawn as a mask. */
+.gloss-search input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;height:14px;width:14px;cursor:pointer;background-color:var(--muted);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center/contain no-repeat}
+.gloss-search input::-webkit-search-cancel-button:hover{background-color:var(--ink)}
+.gloss-panel dt[hidden],.gloss-panel dd[hidden]{display:none}
+.gloss-empty{margin:12px 0 2px;font-size:13px;color:var(--muted)}
+.gloss-panel dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:16px 18px;font-size:13.2px;line-height:1.55}
+.gloss-panel dt{font-weight:600;color:var(--ink);white-space:nowrap}
+.gloss-panel dd{margin:0;color:var(--muted)}
+@media (max-width:620px){.gloss-fab{top:12px;right:12px}.gloss-btn span{display:none}.gloss-btn{padding:10px;gap:0}.gloss-panel dl{grid-template-columns:1fr;gap:3px}.gloss-panel dd{margin-bottom:13px}}
+@media print{.gloss-fab{display:none}}
+.legend{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;font-size:12.5px;color:var(--ink-soft)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.sw{width:26px;height:16px;border-radius:4px;border:1.3px solid;display:inline-block}
+.sw.step{background:#fff;border-color:#191919}.sw.system{background:#F1EFEB;border-color:#8389B5}
+.sw.decision{background:#fff;border-color:#454B6B;border-radius:8px}.sw.ok{background:#E8F5F0;border-color:#059669}
+.sw.mock{background:#FDF2E6;border-color:#F28F3B;border-style:dashed}.sw.dead{background:#FDEDEB;border-color:#ED5145;border-style:dashed}
+.sw.ghost{background:#fff;border-color:#CFCBC2;border-style:dotted}.sw.alt{background:#FDF2E6;border-color:#F28F3B;border-style:dashed}.sw.stop{background:#FDEDEB;border-color:#ED5145}.sw.email{background:#EEF1F8;border-color:#616794}
+.assume{margin-top:56px;padding:22px 24px;background:var(--surface);border:1px solid var(--rule);border-radius:12px}.assume h2{font-size:17px;margin-bottom:10px}.assume ul{margin:0;padding-left:18px;color:var(--ink-soft);font-size:13.8px;line-height:1.6}.assume li+li{margin-top:4px}
+.toc{margin-top:34px}
+.toc .toc-title{font-family:Archivo,"IBM Plex Sans",sans-serif;font-size:17px;font-weight:700;margin-bottom:12px}
+.toc a{display:flex;align-items:baseline;gap:10px;padding:5px 0;text-decoration:none;color:var(--ink);font-size:14.5px;line-height:1.5;transition:color .15s}
+.toc a::after{content:"";flex:1;margin-left:10px;border-bottom:1.5px dotted var(--rule-strong);transform:translateY(-3px)}
+.toc a:hover{color:var(--chrome);text-shadow:0 0 .6px currentColor,0 0 .6px currentColor}
+.toc a:hover::after{border-bottom-color:var(--chrome-soft)}
+.toc a:focus-visible{outline:2px solid var(--chrome);outline-offset:2px}
+.toc a.sub{padding-left:26px}
+.toc a.sub2{padding-left:52px}
+.toc a.sub2 .k{min-width:52px}
+.toc .k{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--chrome);min-width:32px}
+figure{margin:0;padding-top:56px;animation:rise .5s cubic-bezier(.2,.7,.3,1) both}
+.fig-head{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.fig-num{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--chrome-soft);border:1px solid var(--rule-strong);border-radius:4px;padding:2px 7px}
+.who{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--chrome);background:#EDEEF4;border-radius:3px;padding:2px 7px;font-weight:500}
+.claim{margin-top:10px;max-width:70ch;color:var(--muted);font-size:14.5px}
+.canvas{margin-top:18px;background:var(--surface);border:1px solid var(--rule);border-radius:12px;box-shadow:var(--shadow);overflow-x:auto;padding:6px}
+/* Legend + flow diagram share one card. */
+.flow-card{margin-top:14px;background:var(--surface);border:1px solid var(--rule);border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
+.flow-card .legend{margin:0;padding:8px 14px;border-top:1px solid var(--rule);font-size:11px;gap:6px 14px}
+.flow-card .legend .sw{width:19px;height:12px;border-radius:3px}
+.flow-card .legend .sw.decision{border-radius:999px}
+.flow-card .canvas{margin:0;border:0;border-radius:0;box-shadow:none}
+/* Canvas scrollbar appears only while hovering the diagram. */
+.canvas{scrollbar-color:transparent transparent}
+.canvas:hover{scrollbar-color:rgba(0,0,0,.25) transparent}
+.canvas::-webkit-scrollbar-thumb{background:transparent}
+.canvas:hover::-webkit-scrollbar-thumb{background:rgba(0,0,0,.18)}
+.canvas:hover::-webkit-scrollbar-thumb:hover{background:rgba(0,0,0,.35)}
+.canvas svg{display:block;min-width:900px;width:100%;height:auto}
+figcaption{margin-top:18px;overflow-x:auto}
+table.spec{width:100%;border-collapse:collapse;font-size:13.3px;line-height:1.5;background:var(--surface);border:1px solid var(--rule-strong)}
+table.spec>thead th{background:var(--chrome);color:#fff;text-align:left;padding:9px 12px;font-family:Archivo,sans-serif;font-weight:600;font-size:13px;letter-spacing:.01em;border:1px solid var(--chrome)}
+table.spec>tbody>tr>th{width:190px;text-align:left;vertical-align:top;padding:11px 12px;background:var(--surface-sunk,#F1EFEB);border:1px solid var(--rule-strong);font-family:Archivo,sans-serif;font-weight:600;font-size:13.5px;color:var(--ink)}
+table.spec>tbody>tr>td{vertical-align:top;padding:10px 12px;border:1px solid var(--rule-strong);color:var(--ink-soft)}
+table.spec ul,table.spec ol{margin:0;padding-left:18px}
+table.spec li+li{margin-top:4px}
+table.sub{width:100%;border-collapse:collapse;font-size:13px}
+table.sub th{text-align:left;font-weight:600;color:var(--ink);background:#F7F6F3;padding:6px 10px;border:1px solid var(--rule)}
+table.sub td{vertical-align:top;padding:6px 10px;border:1px solid var(--rule);color:var(--ink-soft)}
+table.sub td:first-child{width:30%;font-weight:600;color:var(--ink)}table.sub tr.cont td:first-child{width:auto;font-weight:400;color:var(--ink-soft)}table.sub td a,table.spec td a{color:var(--chrome);font-weight:500;text-decoration:underline;text-underline-offset:2px}table.sub td a:hover,table.spec td a:hover{color:var(--chrome-soft)}figure[id^="fig-"],span[id^="br-"],h4[id^="ent-"]{scroll-margin-top:64px}
+table.sub td p{margin:0 0 6px}
+.cell-note{display:block;margin-top:7px;padding:6px 10px;background:#F7F6F3;border-left:2px solid var(--chrome-soft);border-radius:0 4px 4px 0;color:var(--muted);font-size:12.4px;line-height:1.5}
+.cell-note b{font-weight:600;color:var(--ink-soft)}
+.col-list{margin:7px 0 2px;padding-left:20px}
+.col-list li{margin-bottom:5px}
+.col-list li::marker{color:var(--chrome-soft);font-weight:600}
+.state-list{margin:5px 0 2px;padding-left:18px;list-style:disc}
+.state-list li{margin-bottom:2px}
+table.sub td p.note{margin:6px 0 0;font-size:12.3px;color:var(--muted)}
+table.sub td ul{margin:0;padding-left:16px}
+table.sub td li+li{margin-top:3px}
+table.mini{width:100%;border-collapse:collapse;font-size:12.6px;margin:2px 0}
+table.mini th{text-align:left;font-weight:600;color:var(--muted);background:#FAF9F7;padding:4px 8px;border:1px solid var(--rule)}
+table.mini td{padding:4px 8px;border:1px solid var(--rule);vertical-align:top;color:var(--ink-soft)}
+table.mini td:first-child{width:44%;font-weight:500;color:var(--ink)}
+.lu{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:#67718a;background:#fff;border:1px solid var(--rule);border-radius:999px;padding:3px 11px;white-space:nowrap}
+.lu.amber{color:#96540F;background:#FDF2E6;border-color:#F5C58F}
+.lu.red{color:#A32A20;background:#FDEDEB;border-color:#F3A79F}
+.lu-spin{width:11px;height:11px;border:2px solid #CFCBC2;border-top-color:#454B6B;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+table.states td:first-child{width:16%}table.states td:nth-child(2){width:34%}
+.ui-label{margin-top:18px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.14em;color:var(--muted)}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:8px}
+figure.shot{margin:0;animation:none;padding:0}
+figure.shot.wide{grid-column:1/-1}
+.sec>figure.shot{margin-top:16px}
+figure.shot img{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:10px;box-shadow:var(--shadow);background:#fff;transition:transform .2s}figure.shot.modal img{width:auto;max-width:min(100%,400px);margin:0 auto}
+figure.shot a:hover img{transform:translateY(-2px)}
+figure.shot figcaption{margin-top:7px;font-size:12.8px;color:var(--muted)}
+figure.shot figcaption b{color:var(--ink-soft)}
+@media (max-width:760px){.shots{grid-template-columns:1fr}}
+table.spec li ol{margin:6px 0 2px;padding-left:20px}
+table.spec li ol li{margin-top:4px}
+@media (max-width:820px){table.spec>tbody>tr>th{width:120px}}
+footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--muted);max-width:74ch}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (max-width:760px){.wrap{margin:0;gap:0}.masthead,section.sec{border:0;border-radius:0;box-shadow:none;min-height:0;padding:24px 16px 48px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.sw.stop{border-style:solid}
+.doc-code{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--chrome);margin-bottom:10px}
+.doc-kind{margin-top:10px;font-size:17px;color:var(--muted);font-weight:500}
+.meta{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border:1px solid var(--rule);border-radius:10px;background:var(--surface);overflow:hidden}
+.masthead h1{text-align:center;white-space:nowrap;font-size:22.5px}
+/* figures, screenshots and their captions sit centred on the sheet */
+.fig figcaption,figure.shot figcaption{text-align:center}
+.shots{justify-items:center}
+.shots>.shot:not(.wide):only-child,.shots>.shot:not(.wide):last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:100%;max-width:min(100%,560px)}
+.meta-line{margin:14px 0 0;font-size:13px;color:var(--muted);text-align:center;font-style:italic}
+.meta div{padding:10px 14px;border-right:1px solid var(--rule)}
+.meta div:last-child{border-right:0}
+.meta dt{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.meta dd{margin:2px 0 0;font-weight:600;font-size:14px}
+.status{display:inline-block;background:#FDF2E6;color:var(--conflict-ink);border-radius:999px;padding:0 9px;font-size:12.5px}
+section.sec{padding:76px 56px 64px;animation:rise .5s cubic-bezier(.2,.7,.3,1) both}
+/* A flow-block opening its own sheet drops the in-flow divider. */
+section.flow-sheet>.flow-block{margin-top:0;padding-top:0;border-top:0}
+section.sec>h2{font-size:26px;padding-bottom:10px;border-bottom:2px solid var(--chrome)}
+.sec h3{font-size:18px;font-weight:650;margin:30px 0 10px}
+.sec h4{font-size:15.5px;font-weight:650;margin:26px 0 8px;font-family:Archivo,sans-serif}
+.num{font-family:"IBM Plex Mono",monospace;color:var(--chrome-soft);font-weight:500;margin-right:8px}
+.sec p.body{max-width:76ch;color:var(--ink-soft)}
+.sec p.hint{max-width:76ch;color:var(--muted);font-size:13.5px;margin-bottom:10px}
+.sec ul.body{margin:0;padding-left:20px;max-width:80ch;color:var(--ink-soft)}
+.sec ul.body li+li{margin-top:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:14px 16px}
+.box b.t{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.box.in b.t{color:var(--ok-ink)}.box.out b.t{color:var(--blocker-ink)}
+.box ul{margin:0;padding-left:18px;font-size:14px;color:var(--ink-soft)}
+.box li+li{margin-top:4px}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+.module{margin-top:26px;padding:20px 22px;background:#EDEEF4;border-radius:12px}
+.module h3{margin:0 0 4px}
+.flow-block{margin-top:34px;padding-top:6px;border-top:1px dashed var(--rule-strong)}
+.flow-block h4 .fid{font-family:"IBM Plex Mono",monospace;font-size:12px;color:#fff;background:var(--chrome);border-radius:4px;padding:2px 7px;margin-right:9px;vertical-align:2px}
+table.flow{table-layout:fixed}table.flow thead th:first-child{width:170px}
+table.br td:first-child{width:76px;white-space:nowrap;font-family:"IBM Plex Mono",monospace;font-size:12px}table.br td:nth-child(2){width:24%;font-weight:600;color:var(--ink)}
+figure.fig{padding-top:14px}
+figure.fig figcaption{margin-top:8px;font-size:12.8px;color:var(--muted);overflow:visible}
+figure.fig figcaption b{color:var(--ink-soft)}
+.entity{margin-top:20px}
+.entity h4{margin:0 0 2px}
+.entity p{font-size:12.8px;color:var(--muted);margin-bottom:6px}
+table.dm td:first-child{font-weight:600;color:var(--ink);width:16%}.dm-foot{margin:8px 0 0;font-size:12.8px;color:var(--muted)}
+table.dm td:nth-child(2),table.dm td:nth-child(3):not(:last-child){white-space:nowrap}table.dm .enum-vals{white-space:normal;max-width:200px;font-size:12.3px;line-height:1.5;color:var(--muted);margin-top:3px}.car{position:relative;margin-top:8px}.car-vp{overflow:hidden}.car-track{display:flex;transition:transform .35s cubic-bezier(.2,.7,.3,1)}.car-track>figure{flex:0 0 100%;min-width:100%;margin:0;padding-top:8px;animation:none}.car-btn{position:absolute;top:45%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:1px solid var(--rule-strong);background:var(--surface);color:var(--chrome);font-size:20px;line-height:1;cursor:pointer;box-shadow:var(--shadow);z-index:2;display:flex;align-items:center;justify-content:center;padding:0}.car-prev{left:10px}.car-next{right:10px}.car-btn:hover:not(:disabled){background:var(--sunk);border-color:var(--chrome-soft);color:var(--chrome)}.car-btn:disabled{opacity:.3;cursor:default}.car-dots{display:flex;gap:7px;justify-content:center;margin-top:10px}.car-dots span{width:8px;height:8px;border-radius:50%;background:var(--rule-strong);cursor:pointer}.car-dots span.on{background:var(--chrome)}
+table.dm th:last-child,table.dm td:last-child{width:38%;min-width:220px}
+.ui-label{margin-top:18px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.14em;color:var(--muted)}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:8px}
+figure.shot{margin:0;animation:none;padding:0}
+figure.shot.wide{grid-column:1/-1}
+.sec>figure.shot{margin-top:16px}
+figure.shot img{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:10px;box-shadow:var(--shadow);background:#fff;transition:transform .2s}
+figure.shot a:hover img{transform:translateY(-2px)}
+figure.shot figcaption{margin-top:7px;font-size:12.8px;color:var(--muted)}
+figure.shot figcaption b{color:var(--ink-soft)}
+@media (max-width:760px){.shots{grid-template-columns:1fr}}
+.toc a .k{letter-spacing:.04em}
+</style>
+<div class="gloss-fab">
+  <button type="button" class="gloss-btn" id="glossBtn" aria-expanded="false" aria-controls="glossPanel">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.2H19.7v17H6.5a2.1 2.1 0 0 1 0-4.2H19.7"/><path d="M6.5 3.2a2.1 2.1 0 0 0-2.1 2.1v12.9a2.1 2.1 0 0 0 2.1 2.1"/><path d="M9 8.5h7.5M9 11.9h5"/></svg>
+    <span>Glossary</span>
+  </button>
+  <div class="gloss-panel" id="glossPanel" hidden>
+    <b>Definitions &amp; Acronyms</b>
+    <div class="gloss-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="glossQ" placeholder="Search terms" aria-label="Search definitions and acronyms" autocomplete="off"></div>
+    <dl id="glossList"><dt>Access level</dt><dd>A named set of doors and the times a user may present a credential at them.</dd><dt>Access level schedule</dt><dd>The schedule on an access level, naming when its users may present a credential: Access Granted and No Access intervals.</dd><dt>Access user</dt><dd>A user who opens doors but does not operate the portal.</dd><dt>Admin</dt><dd>A user who operates the portal. Every admin is also a user in Users.</dd><dt>Admin role</dt><dd>A named set of permissions. An admin holds exactly one.</dd><dt>App access</dt><dd>The state of a user’s Sentritec Pass app: Not invited, Invited, In use or Revoked.</dd><dt>Building</dt><dd>A structure at a real street address inside a site. A building groups floors; its address, geofence and Wi-Fi allow-list belong to it.</dd><dt>Bulk-actions bar</dt><dd>The toolbar shown above the table while rows are selected; each action applies to every selected row.</dd><dt>Card</dt><dd>a panel on the Dashboard covering one subject, such as Device or Door.</dd><dt>CCTV</dt><dd>Security cameras linked to doors. Not implemented yet.</dd><dt>Company directory</dt><dd>The organisation’s identity provider (IdP), such as Microsoft Entra ID or Google Workspace.</dd><dt>Credential</dt><dd>A means of opening a door: a PIN, a keycard, the user’s face, or the Sentritec Pass app.</dd><dt>Credential gap</dt><dd>A user can reach a door through a group but does not hold the credential the door requires.</dd><dt>CSV</dt><dd>A plain-text spreadsheet format, one user per row; used for import.</dd><dt>Custom role</dt><dd>Any admin role created in this module, as opposed to the system role Full Access Admin.</dd><dt>Danger permission</dt><dd>A permission with a real-world consequence, such as opening a door or running a lockdown; marked amber so it is granted deliberately.</dd><dt>Direct parent</dt><dd>The level immediately above: a door’s floor, a floor’s building, a building’s site.</dd><dt>Door</dt><dd>A physical opening on a floor, bound to a device.</dd><dt>Door schedule</dt><dd>The schedule on a door, naming the state the door is in through the day.</dd><dt>Door state</dt><dd>The behaviour of a door at a given time: Access Controlled, Unlocked, Card + PIN, or Locked.</dd><dt>Enum</dt><dd>A field with exactly one value from a fixed list. The valid values are named in the Rules column.</dd><dt>External ID</dt><dd>A stable identifier from the HRIS or IdP, such as an employee number; import matches on it first.</dd><dt>Feature</dt><dd>One thing inside a module that a role can be granted: a page such as Doors, or something an admin does there such as Remote Unlock.</dd><dt>Filter</dt><dd>A control above a column that hides every row not matching it.</dd><dt>Floor</dt><dd>A level inside a building. A floor contains doors.</dd><dt>Free passage</dt><dd>An Unlocked window on a door schedule: anyone may walk through, with no credential.</dd><dt>Full Access Admin</dt><dd>The system role. It has access to everything and cannot be changed or deleted.</dd><dt>Geofence</dt><dd>The boundary drawn around a building; remote unlock works only inside it.</dd><dt>Group membership</dt><dd>The link that places a user in a user group and grants them its door access.</dd><dt>Held open</dt><dd>a door left open longer than its 60-second limit.</dd><dt>Invitation</dt><dd>The email containing the link a user opens to sign in to the Sentritec Pass app.</dd><dt>Module</dt><dd>One section of the permission catalogue: Organization, Devices, Users, Doors / Access Levels, Schedules, Temporary Keys, Reports, Settings, and Privacy &amp; Personal Info.</dd><dt>Occupancy</dt><dd>the number of users on site at a point in time.</dd><dt>On alarm</dt><dd>a door forced open or tampered with, and not yet cleared.</dd><dt>Permission</dt><dd>One grant on one feature: a View, an Edit, or both. A feature the admin does, such as a remote unlock, has an Edit only.</dd><dt>Personal information</dt><dd>The details a role may see and change about a user: their email, photo, credentials, app settings and door history.</dd><dt>Pop-up</dt><dd>a window that opens over the Dashboard and closes without leaving the page.</dd><dt>Portal access</dt><dd>The right to sign in to Sentritec One and operate it. Separate from door access.</dd><dt>Reach</dt><dd>The share of the portal a role has access to, shown on the roles list as Full or Partial.</dd><dt>SCIM</dt><dd>The protocol that syncs users and groups from the company directory; records provisioned this way are marked SCIM.</dd><dt>Scope</dt><dd>The part of the organisation the Dashboard is showing: all sites, one site, or one building.</dd><dt>Site</dt><dd>The top level of the structure: a named place such as a campus or a branch. A site groups buildings.</dd><dt>Source</dt><dd>The origin of a record: Manual (created in Sentritec One) or SCIM (synced from the company directory).</dd><dt>Tooltip</dt><dd>a small label that appears while pointing at an item.</dd><dt>Unassigned</dt><dd>The state of a provisioned device that is not yet placed on a floor. The Dashboard lists these as Unassigned devices.</dd><dt>Uptime</dt><dd>the share of time devices were online.</dd><dt>User Admin</dt><dd>A customer administrator who manages the organisation in Sentritec One.</dd><dt>User group</dt><dd>A named set of users assigned access levels; every member opens the doors those levels grant.</dd><dt>Validity period</dt><dd>The date range within which a user may open doors.</dd><dt>Wi-Fi allow-list</dt><dd>The networks whose connection counts as on-premises for app unlocks at a building.</dd></dl>
+    <p class="gloss-empty" id="glossEmpty" hidden>No matching term.</p>
+  </div>
+</div>
+<script>
+(function(){
+  var b=document.getElementById('glossBtn'),p=document.getElementById('glossPanel');
+  if(!b||!p)return;
+  function set(open){b.setAttribute('aria-expanded',open?'true':'false');p.hidden=!open;}
+  var q=document.getElementById('glossQ'),empty=document.getElementById('glossEmpty');
+  var dts=[].slice.call(p.querySelectorAll('dt'));
+  q.addEventListener('input',function(){
+    var t=q.value.trim().toLowerCase(),n=0;
+    dts.forEach(function(dt){var dd=dt.nextElementSibling;
+      var hit=!t||(dt.textContent+' '+dd.textContent).toLowerCase().indexOf(t)>-1;
+      dt.hidden=dd.hidden=!hit;if(hit)n++;});
+    empty.hidden=n>0;
+  });
+  b.addEventListener('click',function(e){e.stopPropagation();set(p.hidden);if(!p.hidden)q.focus();});
+  document.addEventListener('click',function(e){if(!p.hidden&&!p.contains(e.target)&&!b.contains(e.target))set(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden){set(false);b.focus();}});
+})();
+</script>
+<div class="wrap">
+
+<header class="masthead">
+  <h1>ST051026-6 - SentriTec One - (Access Levels &amp; Exceptions) SRS</h1>
+  <p class="meta-line">Prepared (by Siti Aisyah) 05/10/2026; Last Updated 05/10/2026, 9:00 AM</p>
+  <nav class="toc" aria-label="Table of Contents"><div class="toc-title">Table of Contents</div><a href="#s1"><span class="k">1</span>Introduction</a><a href="#n1-1" class="sub"><span class="k">1.1</span>Purpose</a><a href="#n1-2" class="sub"><span class="k">1.2</span>Scope</a><a href="#s2"><span class="k">2</span>System Overview</a><a href="#n2-1" class="sub"><span class="k">2.1</span>Product Perspective</a><a href="#n2-2" class="sub"><span class="k">2.2</span>User Roles</a><a href="#n2-3" class="sub"><span class="k">2.3</span>Assumptions &amp; Constraints</a><a href="#s3"><span class="k">3</span>Module Specification</a><a href="#n3-1" class="sub"><span class="k">3.1</span>Purpose</a><a href="#n3-2" class="sub"><span class="k">3.2</span>Actors</a><a href="#frs" class="sub"><span class="k">3.3</span>Functional Requirements</a><a href="#fr-01" class="sub2"><span class="k">FR-01</span>View access levels</a><a href="#fr-02" class="sub2"><span class="k">FR-02</span>Create access level</a><a href="#fr-03" class="sub2"><span class="k">FR-03</span>View access exceptions</a><a href="#fr-04" class="sub2"><span class="k">FR-04</span>Add access exception</a><a href="#fr-05" class="sub2"><span class="k">FR-05</span>Edit / delete access exception</a></nav></header>
+<section class="sec" id="s1"><h2><span class="num">1</span>Introduction</h2>
+<h3 id="n1-1"><span class="num">1.1</span>Purpose</h3><p class="body">This document specifies the access level: which doors a group of people may open and at which hours, and the dated exceptions that override those hours.</p>
+<h3 id="n1-2"><span class="num">1.2</span>Scope</h3>
+<ul class="body"><li><b>The access level list:</b> every level, its schedule, its doors, the user groups holding it and where its doors are.</li><li><b>Creating an access level:</b> naming it, selecting its doors and user groups, and writing the week it grants access.</li><li><b>Access exceptions:</b> the dated changes that override a level&rsquo;s week, and adding, editing and deleting them.</li></ul>
+</section>
+<section class="sec" id="s2"><h2><span class="num">2</span>System Overview</h2>
+<h3 id="n2-1"><span class="num">2.1</span>Product Perspective</h3><p class="body">Sentritec One is the web portal organisations use to manage access control. An access level is how people are granted entry: it names doors, the hours they may be opened, and the groups holding it.</p>
+
+<h3 id="n2-2"><span class="num">2.2</span>User Roles</h3>
+<p class="hint">Every role that interacts with this module and what it does here.</p>
+<table class="sub"><thead><tr><th>Role</th><th>Primary responsibilities</th></tr></thead><tbody><tr><td>Admin with Access Levels access</td><td>Views every access level, and creates one.</td></tr><tr><td>Admin with Schedules access</td><td>Views every access exception, and adds, edits and deletes them.</td></tr></tbody></table>
+<h3 id="n2-3"><span class="num">2.3</span>Assumptions &amp; Constraints</h3>
+<ul class="body"><li>The module runs on the web portal. It is not available in the Sentritec Pass app.</li><li>An access level has exactly one weekly schedule, written on the level itself.</li><li>An access level schedule uses two states only: Access Granted and No Access. The states a door can be in are set by a door schedule and are not written here.</li><li>The access level list is read-only in this release. A level is created but not edited or deleted from it.</li></ul>
+</section>
+<section class="sec" id="s3"><h2><span class="num">3</span>Module Specification</h2>
+<div class="module"><h3>Who may open which doors, and when?</h3><p class="body">An access level is one grant of entry. It names the doors it covers, the hours it grants access, and the user groups holding it. Everyone in those groups may open those doors at those hours.</p><p class="body" style="margin-top:10px">A credential opens a door only where two things agree. Ali presents his card at the Main Lobby at 7 pm:</p><ul class="body" style="margin-top:4px"><li>an access level he holds must grant access at 7 pm &mdash; specified here</li><li>the door must be in a state that accepts a credential at 7 pm &mdash; specified in the Door Schedules &amp; Exceptions SRS</li></ul></div>
+<h3 id="n3-1"><span class="num">3.1</span>Purpose</h3><p class="body">To give the admin one place to grant a group of people entry to a set of doors at a set of hours, and to override those hours on the dates that differ.</p>
+<h3 id="n3-2"><span class="num">3.2</span>Actors</h3>
+<table class="sub"><thead><tr><th>Role</th><th>Interaction</th><th>Where</th></tr></thead><tbody><tr><td rowspan="2">Admin with Access Levels access</td><td>View</td><td>Every access level, with its schedule, its doors, the user groups holding it and the sites its doors are in.</td></tr><tr class="cont"><td>Create</td><td>Access levels: the name, the doors, the user groups and the week.</td></tr><tr><td>Admin with Schedules access</td><td>Create / edit / delete</td><td>Access exceptions.</td></tr></tbody></table>
+<h3 id="frs"><span class="num">3.3</span>Functional Requirements</h3>
+<p class="hint">Five requirements: FR-01 and FR-02 cover the access levels, and FR-03 to FR-05 cover the exceptions that override them.</p>
+</section>
+<section class="sec flow-sheet"><div class="flow-block" id="fr1">
+<h4 id="fr-01"><span class="fid">FR-01</span>View access levels</h4>
+<p class="claim">An admin can see every access level in one table, with its name, its schedule, how many doors it covers, the user groups holding it, where its doors are, and who last updated it.</p>
+<div style="margin-top:12px;overflow-x:auto"><table class="spec flow"><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody><tr><th>Actor</th><td>Admin with Access Levels access</td></tr><tr><th>Surface</th><td>Web</td></tr><tr><th>Trigger</th><td>The admin opens Access Control and selects the <b>Access Levels</b> tab.</td></tr><tr><th>Preconditions</th><td>The admin is signed in and their role allows Doors / Access Levels.</td></tr><tr><th>Main steps</th><td><ol><li>Admin opens Access Control.</li><li>Admin selects the <b>Access Levels</b> tab.</li><li>Admin narrows the list with the search box, which matches the level name.</li></ol></td></tr><tr><th>Postcondition</th><td>&mdash;</td></tr><tr><th>Alternate paths</th><td><ul><li>No user group holds the level → the <b>User Groups</b> column reads <b>Unused</b>, so nobody opens its doors.</li><li>No access level exists → the tab shows its empty state, and offers <b>Go to Doors</b> when no door is placed yet.</li><li>The level is to be changed or removed → neither is offered in this release. See <a href="#br-03">BR-03</a>.</li></ul></td></tr></tbody></table></div>
+
+<p class="ui-label">DATA MODEL</p><div class="entity"><h4 id="ent-access-level">Access level</h4><p>A named grant of entry: a set of doors, the hours they may be opened, and the groups holding it.</p><div style="overflow-x:auto"><table class="sub dm"><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Default</th><th>Rules</th></tr></thead><tbody><tr><td>Name</td><td>Text</td><td>Yes</td><td>&mdash;</td><td>Shown on the Access Levels tab and wherever a user group lists its levels.</td></tr><tr><td>Doors</td><td>List of Door</td><td>Yes</td><td>&mdash;</td><td>The doors the level covers. At least one.</td></tr><tr><td>Schedule</td><td>Access level schedule</td><td>Yes</td><td>No Access</td><td>The week of hours at which the level grants access. One per level.</td></tr><tr><td>User groups</td><td>List of User group</td><td>No</td><td>Empty</td><td>The groups holding the level. A level with none reads Unused and grants nothing.</td></tr><tr><td>Sites</td><td>List</td><td>Yes</td><td>Derived</td><td>Where the level&rsquo;s doors are, named as site and building. Counted from the doors.</td></tr><tr><td>Last updated</td><td>Date</td><td>Yes</td><td>On create</td><td>The admin who last saved it, with the date beneath.</td></tr></tbody></table></div></div>
+<p class="ui-label">BUSINESS RULES &amp; EDGE CASES</p><div style="overflow-x:auto"><table class="sub br"><thead><tr><th>ID</th><th>Rule</th><th>Behaviour</th></tr></thead><tbody><tr><td><span id="br-01">BR-01</span></td><td>An access level grants nothing until a user group holds it</td><td>The level names doors and hours, but the people come from the user groups given it. A level no group holds reads <b>Unused</b> and opens no door.</td></tr><tr><td><span id="br-02">BR-02</span></td><td>An access level says when, not what the door does</td><td><ul><li><b>Access Granted</b> &mdash; the people holding the level may present a credential at the doors it covers.</li><li><b>No Access</b> &mdash; they may not, even at a door that would otherwise accept a credential.</li></ul>The state the door is in, such as Unlocked or Locked, is set by its door schedule. A credential opens a door only where both agree.</td></tr><tr><td><span id="br-03">BR-03</span></td><td>An access level cannot be changed or deleted in this release</td><td>The list is read-only once a level is created. Changing the doors, the groups or the week it grants, and removing a level, are not offered.</td></tr></tbody></table></div>
+</div></section>
+<section class="sec flow-sheet"><div class="flow-block" id="fr2">
+<h4 id="fr-02"><span class="fid">FR-02</span>Create access level</h4>
+<p class="claim">An admin can create an access level by naming it, selecting the doors it covers and the user groups holding it, and painting the hours at which it grants access.</p>
+<div style="margin-top:12px;overflow-x:auto"><table class="spec flow"><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody><tr><th>Actor</th><td>Admin with Access Levels access</td></tr><tr><th>Surface</th><td>Web</td></tr><tr><th>Trigger</th><td>The admin clicks <b>New Level</b> on the Access Levels tab.</td></tr><tr><th>Preconditions</th><td>At least one door is placed on a floor.</td></tr><tr><th>Main steps</th><td><ol><li>Admin clicks <b>New Level</b>.</li><li>Admin types the <b>Name</b>.</li><li>Admin selects the doors the level covers, searching by site, building, floor or door.</li><li>Admin selects the user groups holding the level.</li><li>Admin drags across the week grid to paint the hours the level grants access.</li><li>Admin clicks <b>Create</b>.</li></ol></td></tr><tr><th>Postcondition</th><td>The access level exists, and everyone in the user groups holding it may open its doors at the hours painted.</td></tr><tr><th>Alternate paths</th><td><ul><li>The <b>Name</b> is empty → the field is outlined in red and nothing is created.</li><li>No door is selected → the level is not created, because it would cover nothing.</li><li>No hour is painted → the level grants access at no hour, so nobody holding it opens its doors. See <a href="#br-04">BR-04</a>.</li><li>No user group is selected → the level is created and reads <b>Unused</b> until a group is given it.</li><li>The admin clicks <b>Cancel</b> → nothing is created.</li></ul></td></tr></tbody></table></div>
+
+<p class="ui-label">DATA MODEL</p><div class="entity"><h4 id="ent-access-level-schedule">Access level schedule</h4><p>The week of hours at which an access level grants access. Written on the level, not separately.</p><div style="overflow-x:auto"><table class="sub dm"><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Default</th><th>Rules</th></tr></thead><tbody><tr><td>Week</td><td>List</td><td>Yes</td><td>No Access</td><td>Seven days, Sunday to Saturday, each a list of intervals. An hour with no interval grants no access.</td></tr><tr><td>Interval</td><td>Enum<div class="enum-vals">(Access Granted &middot; No Access)</div></td><td>Yes</td><td>No Access</td><td>The two states an access level schedule uses. A door&rsquo;s own states are set elsewhere.</td></tr></tbody></table></div></div>
+<p class="ui-label">BUSINESS RULES &amp; EDGE CASES</p><div style="overflow-x:auto"><table class="sub br"><thead><tr><th>ID</th><th>Rule</th><th>Behaviour</th></tr></thead><tbody><tr><td><span id="br-04">BR-04</span></td><td>A new level starts with no access at any hour</td><td>The week opens empty and the admin paints the hours the level grants. A level with nothing painted opens no door at any time.</td></tr><tr><td><span id="br-05">BR-05</span></td><td>A level needs a name and at least one door</td><td>Both are required. A level covering no door would grant nothing, so it cannot be created.</td></tr></tbody></table></div>
+</div></section>
+<section class="sec flow-sheet"><div class="flow-block" id="fr3">
+<h4 id="fr-03"><span class="fid">FR-03</span>View access exceptions</h4>
+<p class="claim">An admin can see every access exception in one table, with its name, the access levels it targets, the period it covers, and who last updated it.</p>
+<div style="margin-top:12px;overflow-x:auto"><table class="spec flow"><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody><tr><th>Actor</th><td>Admin with Schedules access</td></tr><tr><th>Surface</th><td>Web</td></tr><tr><th>Trigger</th><td>The admin opens Schedules and selects the <b>Access Exceptions</b> tab.</td></tr><tr><th>Preconditions</th><td>The admin is signed in and their role allows Schedules.</td></tr><tr><th>Main steps</th><td><ol><li>Admin opens Schedules.</li><li>Admin selects the <b>Access Exceptions</b> tab.</li><li>Admin narrows the list with the search box.</li></ol></td></tr><tr><th>Postcondition</th><td>&mdash;</td></tr><tr><th>Alternate paths</th><td><ul><li>No exception exists → the tab shows its empty state.</li><li>An exception names no access level → the record keeps the doors it was written against, and every level covering one of those doors is treated as targeted. See <a href="#br-06">BR-06</a>.</li></ul></td></tr></tbody></table></div>
+
+<p class="ui-label">DATA MODEL</p><div class="entity"><h4 id="ent-access-exception">Access exception</h4><p>A dated change to the hours at which an access level grants access.</p><div style="overflow-x:auto"><table class="sub dm"><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Default</th><th>Rules</th></tr></thead><tbody><tr><td>Name</td><td>Text</td><td>Yes</td><td>&mdash;</td><td>Shown on the Access Exceptions tab.</td></tr><tr><td>Period</td><td>Date range</td><td>Yes</td><td>&mdash;</td><td>The first and last date, both included.</td></tr><tr><td>All day</td><td>Yes / No</td><td>Yes</td><td>No</td><td>Yes covers the whole day. No uses the start and end times.</td></tr><tr><td>Effect</td><td>Enum<div class="enum-vals">(Access Granted &middot; No Access)</div></td><td>Yes</td><td>&mdash;</td><td>What the exception does to the levels it targets while it applies.</td></tr><tr><td>Access levels</td><td>List of Access level</td><td>Yes</td><td>&mdash;</td><td>The levels the exception overrides. See <a href="#br-06">BR-06</a>.</td></tr><tr><td>User groups</td><td>List of User group</td><td>Yes</td><td>&mdash;</td><td>The people it applies to. At least one. See <a href="#br-07">BR-07</a>.</td></tr><tr><td>Last updated</td><td>Date</td><td>Yes</td><td>On create</td><td>The admin who last saved it, with the date beneath.</td></tr></tbody></table></div></div>
+
+</div></section>
+<section class="sec flow-sheet"><div class="flow-block" id="fr4">
+<h4 id="fr-04"><span class="fid">FR-04</span>Add access exception</h4>
+<p class="claim">An admin can add an access exception by naming it, setting the dates and times it covers, choosing what it does, and selecting the access levels and the user groups it applies to.</p>
+<div style="margin-top:12px;overflow-x:auto"><table class="spec flow"><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody><tr><th>Actor</th><td>Admin with Schedules access</td></tr><tr><th>Surface</th><td>Web</td></tr><tr><th>Trigger</th><td>The admin clicks <b>New Exception</b> on the Access Exceptions tab.</td></tr><tr><th>Preconditions</th><td>At least one access level exists.</td></tr><tr><th>Main steps</th><td><ol><li>Admin clicks <b>New Exception</b>.</li><li>Admin types the <b>Exception name</b>.</li><li>Admin sets the <b>Start date</b> and <b>End date</b>, and the times, or marks it as covering the whole day.</li><li>Admin selects the access levels it applies to, and the user groups it applies to.</li><li>Admin paints the hours it grants or withholds, then saves it.</li></ol></td></tr><tr><th>Postcondition</th><td>The exception exists, and the access levels it targets are in its state on its dates instead of the state their own week sets.</td></tr><tr><th>Alternate paths</th><td><ul><li>No user group is selected → the exception is not saved, because it would apply to nobody. See <a href="#br-07">BR-07</a>.</li><li>No access level is selected → the exception is not saved.</li><li>The exception covers whole days → the start and end times are not used.</li><li>The admin clicks <b>Cancel</b> → nothing is created.</li></ul></td></tr></tbody></table></div>
+
+
+<p class="ui-label">BUSINESS RULES &amp; EDGE CASES</p><div style="overflow-x:auto"><table class="sub br"><thead><tr><th>ID</th><th>Rule</th><th>Behaviour</th></tr></thead><tbody><tr><td><span id="br-06">BR-06</span></td><td>An exception targets access levels</td><td>It names the levels it overrides. An exception written before the targets became levels names doors instead, and every level covering one of those doors is treated as targeted.</td></tr><tr><td><span id="br-07">BR-07</span></td><td>An exception needs at least one user group</td><td>An exception with no group would apply to nobody, so it cannot be saved. The same holds for an exception with no access level.</td></tr><tr><td><span id="br-08">BR-08</span></td><td>An exception overrides the weekly schedule on its dates</td><td>On the dates it covers, the levels it targets are in the exception&rsquo;s state. On every other date they are in the state their own week sets. Deleting the exception returns them to their own week at once.</td></tr></tbody></table></div>
+</div></section>
+<section class="sec flow-sheet"><div class="flow-block" id="fr5">
+<h4 id="fr-05"><span class="fid">FR-05</span>Edit / delete access exception</h4>
+<p class="claim">An admin can change an access exception or delete it. Deleting one returns the access levels it targeted to their own weekly schedule.</p>
+<div style="margin-top:12px;overflow-x:auto"><table class="spec flow"><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody><tr><th>Actor</th><td>Admin with Schedules access</td></tr><tr><th>Surface</th><td>Web</td></tr><tr><th>Trigger</th><td>The admin clicks the edit or delete icon on an exception&rsquo;s row.</td></tr><tr><th>Preconditions</th><td>The exception exists.</td></tr><tr><th>Main steps</th><td><ol><li><</li><li>b</li><li>></li><li>E</li><li>D</li><li>I</li><li>T</li><li> </li><li>E</li><li>X</li><li>C</li><li>E</li><li>P</li><li>T</li><li>I</li><li>O</li><li>N</li><li><</li><li>/</li><li>b</li><li>></li><li><</li><li>o</li><li>l</li><li>></li><li><</li><li>l</li><li>i</li><li>></li><li>A</li><li>d</li><li>m</li><li>i</li><li>n</li><li> </li><li>c</li><li>l</li><li>i</li><li>c</li><li>k</li><li>s</li><li> </li><li>t</li><li>h</li><li>e</li><li> </li><li>e</li><li>d</li><li>i</li><li>t</li><li> </li><li>i</li><li>c</li><li>o</li><li>n</li><li> </li><li>o</li><li>n</li><li> </li><li>t</li><li>h</li><li>e</li><li> </li><li>r</li><li>o</li><li>w</li><li>.</li><li><</li><li>/</li><li>l</li><li>i</li><li>></li><li><</li><li>l</li><li>i</li><li>></li><li>A</li><li>d</li><li>m</li><li>i</li><li>n</li><li> </li><li>c</li><li>h</li><li>a</li><li>n</li><li>g</li><li>e</li><li>s</li><li> </li><li>t</li><li>h</li><li>e</li><li> </li><li>n</li><li>a</li><li>m</li><li>e</li><li>,</li><li> </li><li>t</li><li>h</li><li>e</li><li> </li><li>d</li><li>a</li><li>t</li><li>e</li><li>s</li><li>,</li><li> </li><li>t</li><li>h</li><li>e</li><li> </li><li>t</li><li>i</li><li>m</li><li>e</li><li>s</li><li>,</li><li> </li><li>w</li><li>h</li><li>a</li><li>t</li><li> </li><li>i</li><li>t</li><li> </li><li>d</li><li>o</li><li>e</li><li>s</li><li>,</li><li> </li><li>o</li><li>r</li><li> </li><li>w</li><li>h</li><li>o</li><li> </li><li>a</li><li>n</li><li>d</li><li> </li><li>w</li><li>h</li><li>a</li><li>t</li><li> </li><li>i</li><li>t</li><li> </li><li>a</li><li>p</li><li>p</li><li>l</li><li>i</li><li>e</li><li>s</li><li> </li><li>t</li><li>o</li><li>.</li><li><</li><li>/</li><li>l</li><li>i</li><li>></li><li><</li><li>l</li><li>i</li><li>></li><li>A</li><li>d</li><li>m</li><li>i</li><li>n</li><li> </li><li>s</li><li>a</li><li>v</li><li>e</li><li>s</li><li> </li><li>i</li><li>t</li><li>.</li><li><</li><li>/</li><li>l</li><li>i</li><li>></li><li><</li><li>/</li><li>o</li><li>l</li><li>></li><li><</li><li>b</li><li> </li><li>s</li><li>t</li><li>y</li><li>l</li><li>e</li><li>=</li><li>"</li><li>d</li><li>i</li><li>s</li><li>p</li><li>l</li><li>a</li><li>y</li><li>:</li><li>b</li><li>l</li><li>o</li><li>c</li><li>k</li><li>;</li><li>m</li><li>a</li><li>r</li><li>g</li><li>i</li><li>n</li><li>-</li><li>t</li><li>o</li><li>p</li><li>:</li><li>1</li><li>8</li><li>p</li><li>x</li><li>"</li><li>></li><li>D</li><li>E</li><li>L</li><li>E</li><li>T</li><li>E</li><li> </li><li>E</li><li>X</li><li>C</li><li>E</li><li>P</li><li>T</li><li>I</li><li>O</li><li>N</li><li><</li><li>/</li><li>b</li><li>></li><li><</li><li>o</li><li>l</li><li>></li><li><</li><li>l</li><li>i</li><li>></li><li>A</li><li>d</li><li>m</li><li>i</li><li>n</li><li> </li><li>c</li><li>l</li><li>i</li><li>c</li><li>k</li><li>s</li><li> </li><li>t</li><li>h</li><li>e</li><li> </li><li>d</li><li>e</li><li>l</li><li>e</li><li>t</li><li>e</li><li> </li><li>i</li><li>c</li><li>o</li><li>n</li><li> </li><li>o</li><li>n</li><li> </li><li>t</li><li>h</li><li>e</li><li> </li><li>r</li><li>o</li><li>w</li><li>.</li><li><</li><li>/</li><li>l</li><li>i</li><li>></li><li><</li><li>l</li><li>i</li><li>></li><li>A</li><li> </li><li>c</li><li>o</li><li>n</li><li>f</li><li>i</li><li>r</li><li>m</li><li>a</li><li>t</li><li>i</li><li>o</li><li>n</li><li> </li><li>i</li><li>s</li><li> </li><li>d</li><li>i</li><li>s</li><li>p</li><li>l</li><li>a</li><li>y</li><li>e</li><li>d</li><li>.</li><li><</li><li>/</li><li>l</li><li>i</li><li>></li><li><</li><li>l</li><li>i</li><li>></li><li>A</li><li>d</li><li>m</li><li>i</li><li>n</li><li> </li><li>c</li><li>o</li><li>n</li><li>f</li><li>i</li><li>r</li><li>m</li><li>s</li><li>.</li><li> </li><li>T</li><li>h</li><li>e</li><li> </li><li>r</li><li>o</li><li>w</li><li> </li><li>l</li><li>e</li><li>a</li><li>v</li><li>e</li><li>s</li><li> </li><li>t</li><li>h</li><li>e</li><li> </li><li>l</li><li>i</li><li>s</li><li>t</li><li>.</li><li><</li><li>/</li><li>l</li><li>i</li><li>></li><li><</li><li>/</li><li>o</li><li>l</li><li>></li></ol></td></tr><tr><th>Postcondition</th><td><ul><li><b>Edit</b> &mdash; the exception applies with its new dates and effect.</li><li><b>Delete</b> &mdash; the exception no longer exists, and the levels it targeted are back on their own week on those dates.</li></ul></td></tr><tr><th>Alternate paths</th><td><ul><li>The exception&rsquo;s dates have passed → it stays on the list and can still be edited or deleted.</li><li>The admin cancels the confirmation → the exception is not deleted.</li></ul></td></tr></tbody></table></div>
+
+
+
+</div></section>
+<div class="toc-bar" id="toc-bar"><div class="in"><span class="lbl">Contents</span><span class="tb-item"><a href="#s1"><span class="k">1</span>Introduction</a><span class="tb-menu"><a href="#n1-1"><span class="k">1.1</span>Purpose</a><a href="#n1-2"><span class="k">1.2</span>Scope</a></span></span><span class="tb-item"><a href="#s2"><span class="k">2</span>System Overview</a><span class="tb-menu"><a href="#n2-1"><span class="k">2.1</span>Product Perspective</a><a href="#n2-2"><span class="k">2.2</span>User Roles</a><a href="#n2-3"><span class="k">2.3</span>Assumptions &amp; Constraints</a></span></span><span class="tb-item"><a href="#s3"><span class="k">3</span>Module Specification</a><span class="tb-menu"><a href="#n3-1"><span class="k">3.1</span>Purpose</a><a href="#n3-2"><span class="k">3.2</span>Actors</a><a href="#frs"><span class="k">3.3</span>Functional Requirements</a></span></span><span class="tb-item"><a href="#frs"><span class="k">3.3</span>Functional Requirements</a><span class="tb-menu"><a href="#fr-01"><span class="k">FR-01</span>View access levels</a><a href="#fr-02"><span class="k">FR-02</span>Create access level</a><a href="#fr-03"><span class="k">FR-03</span>View access exceptions</a><a href="#fr-04"><span class="k">FR-04</span>Add access exception</a><a href="#fr-05"><span class="k">FR-05</span>Edit / delete access exception</a></span></span></div></div>
+
+</div>
+
+<style>
+.toc-bar{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);border:1px solid var(--rule);border-top:0;border-radius:0 0 12px 12px;box-shadow:0 6px 20px rgba(25,25,25,.08);transform:translateY(calc(-100% - 4px));visibility:hidden;transition:transform .18s ease,visibility .18s}
+.toc-bar .in{max-width:794px;margin:0 auto;display:flex;gap:20px;align-items:center;height:40px;padding:0 20px;white-space:nowrap}
+.toc-bar .tb-item{position:relative;display:inline-flex;align-items:center;height:38px}
+.toc-bar .tb-menu{position:absolute;top:calc(100% + 5px);left:-10px;display:none;flex-direction:column;min-width:260px;background:#fff;border:1px solid var(--rule);border-radius:10px;box-shadow:0 14px 30px rgba(0,0,0,.14);padding:6px;z-index:51}
+.toc-bar .tb-item::after{content:"";position:absolute;left:0;right:0;top:100%;height:8px}
+.toc-bar .tb-item:hover .tb-menu{display:flex}
+.toc-bar .tb-menu a{padding:7px 10px;border-radius:5px}
+.toc-bar .tb-menu a:hover{background:var(--surface-sunk)}
+.toc-bar .tb-menu .k{min-width:40px}
+.toc-bar a{text-decoration:none;color:var(--ink-soft);font-size:12.5px;display:inline-flex;gap:6px;align-items:baseline;flex:none}
+.toc-bar a:hover{color:var(--chrome);text-shadow:0 0 .6px currentColor,0 0 .6px currentColor}
+.toc-bar .k{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--chrome)}
+.toc-bar .lbl{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);flex:none}
+body.tocbar-on .toc-bar{transform:translateY(0);visibility:visible}
+body.tocbar-on .gloss-fab{top:50px}
+.gloss-fab{transition:top .18s ease}
+@media print{.toc-bar{display:none}
+@page{size:A4;margin:16mm 14mm;@top-right{content:"Page " counter(page);font-family:"IBM Plex Mono",monospace;font-size:10px;color:#6E6B66}@top-left{content:"Confidential";font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.08em;color:#6E6B66}}
+body{background:#fff}
+.wrap{margin:0;max-width:none;gap:0}
+.masthead,section.sec{border:0;border-radius:0;box-shadow:none;min-height:0;padding:0 0 24px}
+.masthead::after,section.sec::after,.masthead::before,section.sec::before{display:none}
+section.sec{break-before:page}}
+</style>
+<script>
+(function(){var t=document.querySelector('nav.toc');if(!t)return;new IntersectionObserver(function(e){var r=e[0];var on=!r.isIntersecting&&r.boundingClientRect.top<0;document.body.classList.toggle('tocbar-on',on);try{parent.postMessage({sentritecTocbar:on},'*')}catch(err){}},{threshold:0}).observe(t)})();
+</script>
+
+<div class="lightbox" id="lightbox" hidden><img alt=""></div>
+<style>
+.lightbox{position:fixed;inset:0;z-index:80;background:rgba(20,19,17,.85);display:flex;align-items:center;justify-content:center;padding:28px;cursor:zoom-out}
+.lightbox[hidden]{display:none}
+.lightbox img{max-width:96%;max-height:96%;border-radius:6px;box-shadow:0 12px 48px rgba(0,0,0,.5);background:#fff}
+figure a:has(img){cursor:zoom-in}a.zoom{cursor:zoom-in;display:block}figcaption a{cursor:pointer}
+figure.fig .canvas{cursor:zoom-in}
+.lightbox .lb-svg{width:min(96vw,1500px);height:auto;max-height:94vh;background:#fff;border-radius:6px;box-shadow:0 12px 48px rgba(0,0,0,.5);padding:18px;box-sizing:border-box}.lightbox .lb-nav{position:fixed;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.45);color:#fff;font-size:26px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:81;padding:0}.lightbox .lb-prev{left:22px}.lightbox .lb-next{right:22px}.lightbox .lb-nav:hover:not(:disabled){background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.6)}.lightbox .lb-nav:disabled{opacity:.3;cursor:default}
+@media print{.lightbox{display:none}}
+</style>
+<script>
+(function(){var lb=document.getElementById('lightbox'),im=lb.querySelector('img');
+var gal=null,gi=0;
+var prev=document.createElement('button');prev.type='button';prev.className='lb-nav lb-prev';prev.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>';
+var next=document.createElement('button');next.type='button';next.className='lb-nav lb-next';next.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';
+lb.appendChild(prev);lb.appendChild(next);
+function sync(){var has=!!(gal&&gal.length>1);prev.style.display=has?'':'none';next.style.display=has?'':'none';
+if(has){prev.disabled=gi===0;next.disabled=gi===gal.length-1}}
+function openAt(n){gi=Math.max(0,Math.min(gal.length-1,n));var g=gal[gi];im.src=g.src;im.alt=g.alt||'';sync()}
+function show(){lb.hidden=false;document.body.style.overflow='hidden';try{parent.postMessage({sentritecLightbox:true},'*')}catch(err){}}
+document.addEventListener('click',function(e){
+var a=e.target.closest('figure a, a.zoom');
+if(a){var img=a.querySelector('img');if(!img)return;e.preventDefault();
+var track=a.closest('.car-track');
+if(track){gal=Array.prototype.slice.call(track.querySelectorAll('figure a img'));gi=gal.indexOf(img)}else{gal=null}
+im.src=img.src;im.alt=img.alt||'';im.style.display='';sync();show();return}
+var cv=e.target.closest('figure.fig .canvas');
+if(cv){var svg=cv.querySelector('svg');if(!svg)return;var cl=svg.cloneNode(true);cl.setAttribute('class','lb-svg');im.style.display='none';gal=null;sync();lb.appendChild(cl);show()}
+});
+prev.addEventListener('click',function(e){e.stopPropagation();if(gal)openAt(gi-1)});
+next.addEventListener('click',function(e){e.stopPropagation();if(gal)openAt(gi+1)});
+function close(){lb.hidden=true;im.removeAttribute('src');im.style.display='';gal=null;var cl=lb.querySelector('.lb-svg');if(cl)cl.remove();document.body.style.overflow='';try{parent.postMessage({sentritecLightbox:false},'*')}catch(err){}}
+lb.addEventListener('click',close);
+document.addEventListener('keydown',function(e){
+if(lb.hidden)return;
+if(e.key==='Escape')close();
+if(gal&&e.key==='ArrowRight')openAt(gi+1);
+if(gal&&e.key==='ArrowLeft')openAt(gi-1);
+});
+})();
+</script>
+
+<div class="page-badge" id="page-badge" aria-hidden="true">Page 1</div>
+<style>
+.page-badge{position:fixed;right:28px;top:50%;transform:translateY(-50%);background:rgba(25,25,25,.85);color:#fff;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.04em;padding:6px 13px;border-radius:999px;opacity:0;transition:opacity .18s;pointer-events:none;z-index:70}
+.page-badge.on{opacity:1}
+@media print{.page-badge{display:none}}
+</style>
+<script>
+(function(){var sheets=Array.prototype.slice.call(document.querySelectorAll('.masthead,section.sec'));
+if(!sheets.length)return;var badge=document.getElementById('page-badge'),t;
+addEventListener('scroll',function(){var mid=innerHeight/2,idx=-1;
+for(var i=0;i<sheets.length;i++){var r=sheets[i].getBoundingClientRect();if(r.top<=mid&&r.bottom>=mid){idx=i;break}}
+if(idx<0){idx=(sheets[0].getBoundingClientRect().top>mid)?0:sheets.length-1}
+badge.textContent='Page '+(idx+1);badge.classList.add('on');
+clearTimeout(t);t=setTimeout(function(){badge.classList.remove('on')},900)},{passive:true});
+})();
+</script>
+<script>
+/* Masthead title always sits on one line: shrink it until it fits the sheet. */
+(function(){var h=document.querySelector('.masthead h1');if(!h)return;
+function fit(){h.style.fontSize='';var s=parseFloat(getComputedStyle(h).fontSize);
+while(h.scrollWidth>h.clientWidth&&s>13){s-=0.5;h.style.fontSize=s+'px'}}
+fit();if(document.fonts&&document.fonts.ready){document.fonts.ready.then(fit)}
+addEventListener('resize',fit);})();
+</script>
+<script>document.querySelectorAll(".car").forEach(function(car){var track=car.querySelector(".car-track");var slides=track.children.length;var prev=car.querySelector(".car-prev"),next=car.querySelector(".car-next");var dots=car.querySelectorAll(".car-dots span");var i=0;function go(n){i=Math.max(0,Math.min(slides-1,n));track.style.transform="translateX(-"+(i*100)+"%)";prev.disabled=i===0;next.disabled=i===slides-1;dots.forEach(function(d,k){d.classList.toggle("on",k===i)});}prev.addEventListener("click",function(){go(i-1)});next.addEventListener("click",function(){go(i+1)});dots.forEach(function(d,k){d.addEventListener("click",function(){go(k)})});go(0);});</script>
+<button class="ai-fab" id="ai-fab" type="button" aria-label="Ask Otus" title="Ask Otus — drag to move, double-click to reset">
+  <svg class="ai-ico-open" viewBox="5.5 36.5 236 190" fill="none" aria-hidden="true">
+    <g transform="translate(12.0000 38.4975) scale(0.294416)">
+      <g class="ai-owl-head" transform="translate(29.3200 0) scale(0.920 1)">
+        <g class="ai-owl-tufts" fill="var(--ai-owl-ink,#363B57)"><path d="M 114.0,120.0 L 159.2,58.1 Q 168.0,46.0 176.8,58.1 L 222.0,120.0 Z"/><path d="M 619,120.0 L 573.8,58.1 Q 565,46.0 556.2,58.1 L 511,120.0 Z"/></g>
+      <path class="ai-owl-body" fill="var(--ai-owl-ink,#363B57)" d="M 196,94 L 536,94 A 190 168 0 0 1 726,262 L 726,358 A 190 168 0 0 1 536,526 L 330,526 L 212,597 Q 197,606 197,588 L 197,527 L 196,526 A 190 168 0 0 1 6,358 L 6,262 A 190 168 0 0 1 196,94 Z"/>
+      
+      <g class="ai-owl-centerfix" transform="translate(2 0)"><path class="ai-owl-face" fill="#fff" d="M 364,276 C 336,212 282,194 214,194 C 118,194 54,248 54,318 L 54,346 C 54,418 112,456 186,456 L 542,456 C 616,456 674,418 674,346 L 674,318 C 674,248 610,194 514,194 C 446,194 392,212 364,276 Z"/>
+      <path class="ai-owl-beak" fill="var(--ai-owl-ink,#363B57)" d="M 332,350 L 396,350 Q 406,350 400,358 L 373,395 Q 364,405 355,395 L 328,358 Q 322,350 332,350 Z"/>
+      <g class="ai-owl-eyes" fill="var(--ai-owl-ink,#363B57)"><circle cx="203" cy="326" r="46"/><circle cx="187" cy="310" r="13" fill="#fff" opacity=".9"/><circle cx="526" cy="326" r="46"/><circle cx="542" cy="310" r="13" fill="#fff" opacity=".9"/></g></g>
+      </g>
+    </g>
+  </svg>
+  <svg class="ai-ico-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+</button>
+
+<div class="ai-panel" id="ai-panel" hidden>
+  <div class="ai-head">
+    <span class="ai-avatar" aria-hidden="true"><svg viewBox="5.5 36.5 236 190" fill="none" aria-hidden="true"> <g transform="translate(12.0000 38.4975) scale(0.294416)"> <g transform="translate(29.3200 0) scale(0.920 1)"> <g fill="currentColor"><g><path d="M 114.0,120.0 L 159.2,58.1 Q 168.0,46.0 176.8,58.1 L 222.0,120.0 Z"/></g><g><path d="M 619,120.0 L 573.8,58.1 Q 565,46.0 556.2,58.1 L 511,120.0 Z"/></g></g> <path fill="currentColor" d="M 196,94 L 536,94 A 190 168 0 0 1 726,262 L 726,358 A 190 168 0 0 1 536,526 L 330,526 L 212,597 Q 197,606 197,588 L 197,527 L 196,526 A 190 168 0 0 1 6,358 L 6,262 A 190 168 0 0 1 196,94 Z"/> <g transform="translate(2 0)"><path fill="#fff" d="M 364,276 C 336,212 282,194 214,194 C 118,194 54,248 54,318 L 54,346 C 54,418 112,456 186,456 L 542,456 C 616,456 674,418 674,346 L 674,318 C 674,248 610,194 514,194 C 446,194 392,212 364,276 Z"/> <path fill="currentColor" d="M 332,350 L 396,350 Q 406,350 400,358 L 373,395 Q 364,405 355,395 L 328,358 Q 322,350 332,350 Z"/> <g fill="currentColor"><circle cx="203" cy="326" r="46"/><circle cx="187" cy="310" r="13" fill="#fff" opacity=".9"/><circle cx="526" cy="326" r="46"/><circle cx="542" cy="310" r="13" fill="#fff" opacity=".9"/></g></g> </g> </g> </svg></span>
+    <span class="ai-who"><b>Sentritec Otus<span class="ai-tag">UI only</span></b><i><span class="ai-dot"></span>Knowledge Assistant</i></span>
+    <button class="ai-max" id="ai-max" type="button" title="Dock to right panel" aria-label="Dock to right panel"><svg class="ai-ico-max" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg><svg class="ai-ico-min" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/><path d="m10 9-3 3 3 3"/></svg></button>
+    <button class="ai-reset" id="ai-reset" type="button" title="New chat" aria-label="New chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button>
+  </div>
+  <div class="ai-log" id="ai-log" aria-live="polite"></div>
+  <form class="ai-composer" id="ai-composer">
+    <textarea id="ai-input" rows="1" placeholder="Ask me anything&hellip;" autocomplete="off"></textarea>
+    <button class="ai-send" id="ai-send" type="submit" title="Send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></button>
+  </form>
+</div>
+
+<style>
+/* The bubble reads as both Sentritec and AI: the shell's indigo chrome
+   (#454B6B) carried toward a brighter violet, which is the colour the product
+   already uses for intelligent/assistive surfaces. --ai-owl-ink tints the
+   owl's own markings to match. */
+/* No circle — the owl stands on its own, so it carries the colour itself:
+   violet body, white face mask. --ai-owl-ink is that violet. */
+.ai-fab{--ai-violet:#363B57;--ai-owl-ink:#363B57;
+  position:fixed;bottom:64px;right:18px;z-index:70;width:60px;height:60px;border:0;cursor:pointer;
+  border-radius:50%;background:radial-gradient(120% 120% at 30% 20%,#FFFFFF 0%,#FDFDFE 65%,#F6F7FA 100%);
+  border:1px solid rgba(54,59,87,.09);
+  padding:0;color:#363B57;display:flex;align-items:center;justify-content:center;overflow:visible;
+  box-shadow:0 2px 6px rgba(69,75,107,.18),0 10px 26px -8px rgba(97,103,148,.5);
+  transition:transform .16s ease,filter .16s ease}
+.ai-fab .ai-ico-open{width:44px;height:44px;overflow:visible}
+.ai-fab .ai-ico-close{width:24px;height:24px;color:#363B57}
+
+/* A slow halo, so the bubble reads as "live" without nagging. Paused on hover
+   and while dragging so it never competes with a deliberate interaction. */
+/* Idle: the owl breathes, and blinks every few seconds. */
+/* The idle owl is still. Only a rare blink moves; everything else
+   waits for hover, so motion reads as a response, not noise. */
+.ai-fab .ai-ico-open{transform-origin:50% 60%}
+/* Idle: the owl is still except for one rare blink. Everything else
+   waits for hover, so motion reads as a response rather than noise. */
+.ai-fab .ai-owl-eyes{animation:aiOwlBlink 7s ease-in-out 2s infinite;transform-origin:366px 326px;transform-box:view-box}
+@keyframes aiOwlBlink{0%,90%{transform:scaleY(1)}93%,95%{transform:scaleY(.08)}98%,100%{transform:scaleY(1)}}
+/* The tassel swings on its own beat — the small detail that sells it. */
+
+/* Hover: lift, and the owl gives a knowing head-tilt. */
+.ai-fab:hover{transform:translateY(-3px);box-shadow:0 5px 12px rgba(69,75,107,.24),0 18px 38px -10px rgba(97,103,148,.62)}
+.ai-fab:hover .ai-ico-open{animation:aiOwlTilt .5s cubic-bezier(.3,.8,.3,1) forwards}
+@keyframes aiOwlTilt{0%{transform:rotate(0) scale(1)}60%{transform:rotate(-8deg) scale(1.1)}100%{transform:rotate(-5deg) scale(1.07)}}
+
+/* Respect a reduced-motion preference — keep the icon, drop the movement. */
+@media (prefers-reduced-motion:reduce){
+  .ai-typing-on::after{animation:none}
+    .ai-fab .ai-ico-open,.ai-fab .ai-owl-eyes,
+  .ai-fab:hover .ai-ico-open{animation:none}
+}
+.ai-fab{touch-action:none}
+.ai-fab.ai-dragging{cursor:grabbing;transition:none;transform:none;box-shadow:0 8px 18px rgba(25,25,25,.22),0 20px 44px -10px rgba(69,75,107,.6)}
+.ai-fab.ai-dragging:hover{transform:none}
+body.ai-dragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
+/* A dragged bubble is pinned by top/left, so the default bottom/right
+   anchors must be cleared or they fight the inline position. */
+.ai-fab.ai-placed{bottom:auto;right:auto}
+.ai-panel.ai-placed{bottom:auto;right:auto}
+.ai-fab .ai-ico-close{display:none}
+body.ai-open .ai-fab .ai-ico-open{display:none}
+body.ai-open .ai-fab .ai-ico-close{display:block}
+/* Cool-tone palette, scoped to the assistant. The host page keeps its
+   warm beige; only this panel and its header are re-tinted. */
+.ai-panel,.ai-head,.ai-landing{
+  --surface-sunk:#F4F5F9; --rule:#E4E6EF; --rule-strong:#D3D6E3;
+  --muted:#6B7088; --ink-soft:#3C4055;
+}
+.ai-panel{position:fixed;bottom:134px;right:18px;z-index:70;width:min(396px,calc(100vw - 36px));height:min(548px,calc(100vh - 206px));display:flex;flex-direction:column;overflow:hidden;background:var(--surface);border:1px solid var(--rule-strong);border-radius:14px;box-shadow:0 2px 6px rgba(25,25,25,.06),0 20px 50px -16px rgba(25,25,25,.45);animation:aiIn .18s cubic-bezier(.2,.7,.3,1) both}
+.ai-panel[hidden]{display:none}
+@keyframes aiIn{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
+
+.ai-head{display:flex;align-items:center;gap:10px;padding:11px 13px;border-bottom:1px solid var(--rule);background:var(--surface-sunk,#F4F5F9);flex:none}
+.ai-avatar{flex:none;width:34px;height:34px;border-radius:50%;background:#ECEDF2;color:#363B57;display:flex;align-items:center;justify-content:center}
+.ai-avatar svg{width:30px;height:30px}
+.ai-who{flex:1;min-width:0;display:flex;flex-direction:column}
+.ai-who b{font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.35;display:flex;align-items:center;gap:7px}
+.ai-tag{font-size:9.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--muted);background:var(--surface-sunk,#F4F5F9);border:1px solid var(--rule);
+  border-radius:4px;padding:1px 5px;line-height:1.5}
+.ai-who i{font-style:normal;font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px;line-height:1.3}
+.ai-dot{width:6px;height:6px;border-radius:50%;background:#10B981;flex:none}
+.ai-max{flex:none;border:0;background:none;color:var(--muted);width:28px;height:28px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:color .14s ease,background .14s ease,transform .18s ease}
+.ai-max:hover{color:var(--ink);background:rgba(54,59,87,.08)}
+.ai-max svg{width:14px;height:14px}
+.ai-max .ai-ico-min{display:none}
+body.ai-docked .ai-max .ai-ico-max{display:none}
+body.ai-docked .ai-max .ai-ico-min{display:block}
+
+/* Docked: a full-height rail on the right. The document is pushed left by the
+   same width so the two never overlap, and the FAB hides — the rail is already
+   open, so a floating button over it would have nothing to toggle back to. */
+body.ai-docked .ai-panel,body.ai-docked .ai-panel.ai-placed{top:0;bottom:0;right:0;left:auto;width:var(--ai-rail,400px);max-width:100vw;height:auto;border-radius:0;border-top:0;border-right:0;border-bottom:0;animation:aiDockIn .2s cubic-bezier(.2,.7,.3,1) both}
+@keyframes aiDockIn{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+body.ai-docked .ai-fab{display:none}
+/* Shift the page, the sticky contents bar and the glossary/zoom controls clear
+   of the rail. Everything fixed-position needs the same nudge. */
+body.ai-docked{margin-right:var(--ai-rail,400px)}
+body.ai-docked .toc-bar{right:var(--ai-rail,400px)}
+body.ai-docked .gloss-fab{right:calc(var(--ai-rail,400px) + 18px)}
+body.ai-docked .zoom-ctl{right:calc(var(--ai-rail,400px) + 18px)}
+body.ai-docked .lightbox{right:var(--ai-rail,400px)}
+@media (max-width:900px){
+  /* Too narrow to show document and rail side by side — the rail covers. */
+  body.ai-docked{margin-right:0}
+  body.ai-docked .ai-panel{width:min(400px,100vw)}
+  body.ai-docked .toc-bar,body.ai-docked .lightbox{right:0}
+}
+.ai-reset{flex:none;border:0;background:none;color:var(--muted);width:28px;height:28px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:color .14s ease,background .14s ease,transform .18s ease}
+.ai-reset:hover{color:var(--ink);background:rgba(54,59,87,.08)}
+.ai-reset svg{width:14px;height:14px}
+
+/* Landing screen — centred intro shown before the first question. */
+.ai-landing{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:14px 22px 26px;gap:0;animation:aiLandIn .32s cubic-bezier(.2,.7,.3,1) both}
+@keyframes aiLandIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ai-land-avatar{position:relative;overflow:visible;flex:none;margin-bottom:16px;
+  color:var(--ai-owl-ink,#363B57);display:flex;align-items:center;justify-content:center;
+  filter:drop-shadow(0 4px 10px rgba(54,59,87,.18))}
+.ai-land-avatar > svg{width:96px;height:96px}
+.ai-land-avatar .ai-land-avatar .ai-land-title{margin:0 0 3px;font-size:20px;font-weight:650;letter-spacing:-.015em;
+  color:var(--ink);line-height:1.3}
+.ai-land-copy{margin:0;font-size:13px;line-height:1.7;color:var(--muted);max-width:32ch}
+.ai-land-copy b{color:var(--ink);font-weight:600}
+.ai-land-role{font-size:10.5px;margin:0 0 18px;letter-spacing:.09em;text-transform:uppercase;
+  font-weight:600;color:var(--chrome-soft,#8389B5)}
+/* Blinking caret, shown only on the line currently being typed. */
+.ai-land-copy{min-height:1.65em}
+.ai-typing-on::after{content:'';display:inline-block;width:2px;height:1em;
+  margin-left:2px;vertical-align:-.14em;background:var(--ai-owl-ink,#363B57);
+  animation:aiCaret .75s step-end infinite}
+@keyframes aiCaret{0%,100%{opacity:1}50%{opacity:0}}
+/* Header controls animate on hover so the bare icons still feel live. */
+.ai-max svg,.ai-reset svg{transition:transform .22s cubic-bezier(.3,.8,.3,1)}
+.ai-max:hover{transform:translateY(-1px)}
+.ai-max:hover svg{transform:scale(1.1)}
+.ai-max:active svg{transform:scale(.94)}
+.ai-reset:hover{transform:translateY(-1px)}
+.ai-reset:hover svg{transform:rotate(-90deg)}
+.ai-reset:active svg{transform:rotate(-90deg) scale(.94)}
+@media (prefers-reduced-motion:reduce){
+  .ai-max svg,.ai-reset svg,.ai-max:hover,.ai-reset:hover{transition:none;transform:none}
+}
+.ai-log{flex:1;min-height:0;overflow-y:auto;padding:15px 13px 8px;display:flex;flex-direction:column;gap:12px;scrollbar-width:thin}
+.ai-log::-webkit-scrollbar{width:6px}
+.ai-log::-webkit-scrollbar-thumb{background:rgba(0,0,0,.17);border-radius:3px}
+.ai-turn{display:flex;max-width:88%;align-self:flex-start}
+.ai-turn.me{align-self:flex-end;flex-direction:row-reverse}
+.ai-bubble{border-radius:14px;padding:9px 13px;font-size:13px;line-height:1.58;color:var(--ink-soft)}
+.ai-turn.bot .ai-bubble{background:var(--surface-sunk,#F4F5F9);border:1px solid var(--rule);border-top-left-radius:4px}
+.ai-turn.me .ai-bubble{background:var(--chrome);color:#fff;border-top-right-radius:4px}
+.ai-bubble p{margin:0 0 7px}
+.ai-bubble p:last-child{margin-bottom:0}
+.ai-bubble ul{margin:0 0 7px;padding-left:17px}
+.ai-bubble li{margin:2px 0}
+.ai-bubble strong{font-weight:600;color:var(--ink)}
+.ai-turn.me .ai-bubble strong{color:#fff}
+
+.ai-cites{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.ai-cite{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:500;font-family:"IBM Plex Mono",monospace;color:var(--chrome);background:#fff;border:1px solid var(--rule-strong);border-radius:999px;padding:2px 8px;cursor:pointer;text-decoration:none}
+.ai-cite:hover{background:#EEEFF5;border-color:var(--chrome-soft,#8389B5)}
+.ai-cite svg{width:10px;height:10px;flex:none}
+
+.ai-typing{display:flex;gap:4px;padding:4px 1px}
+.ai-typing i{width:5px;height:5px;border-radius:50%;background:#A9A9B6;animation:aiBlink 1.25s infinite ease-in-out}
+.ai-typing i:nth-child(2){animation-delay:.18s}
+.ai-typing i:nth-child(3){animation-delay:.36s}
+@keyframes aiBlink{0%,70%,100%{opacity:.28;transform:translateY(0)}35%{opacity:1;transform:translateY(-2px)}}
+
+
+.ai-composer{display:flex;align-items:flex-end;gap:8px;padding:12px 13px 14px;flex:none}
+.ai-composer textarea{flex:1;resize:none;font:inherit;font-size:13px;color:var(--ink);background:#fff;border:1px solid var(--rule-strong);border-radius:18px;padding:9px 15px;line-height:1.5;max-height:92px;font-family:inherit;overflow-y:hidden;scrollbar-width:thin}
+.ai-composer textarea.is-full{overflow-y:auto}
+.ai-composer textarea:focus{outline:none;border-color:var(--chrome-soft,#8389B5);box-shadow:0 0 0 3px rgba(97,103,148,.12)}
+.ai-send{flex:none;width:34px;height:34px;border-radius:50%;border:0;background:#191919;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.ai-send:hover{background:#000}
+.ai-send:disabled{background:#D6D6DE;cursor:default}
+.ai-send svg{width:16px;height:16px;position:relative;left:-1.2px;top:1.2px}
+
+@media (max-width:620px){
+  .ai-fab{bottom:58px;right:14px;width:54px;height:54px}
+  .ai-panel{bottom:124px;right:14px;height:min(500px,calc(100vh - 182px))}
+}
+@media print{.ai-fab,.ai-panel{display:none}body.ai-docked{margin-right:0}}
+</style>
+
+<script>
+(function(){
+  // ---------------- the whole "intelligence" of this mockup ----------------
+  // keys: lowercase substrings — most hits wins, earlier entry breaks a tie.
+  var SCRIPT = [
+    {keys:['door state','door status','enabled','disabled','expired','states'],
+     html:'<p>A door carries one of three access states:</p><ul>'
+        + '<li><strong>Enabled</strong> &mdash; the door honours access levels normally.</li>'
+        + '<li><strong>Disabled</strong> &mdash; nobody gets through, whatever their access level.</li>'
+        + '<li><strong>Expired</strong> &mdash; the door&rsquo;s own validity period has passed, so it stops honouring access levels until you extend it.</li></ul>'
+        + '<p>Door state is separate from a device being online, and separate from whether a user&rsquo;s app access is active.</p>',
+     cites:['Access Control Structure &sect;4']},
+
+    {keys:['access level','get access','how access works','grant access','chain','schedule','assign access','access to a door'],
+     html:'<p>Access is a chain, and every link has to hold:</p><ul>'
+        + '<li>A <strong>user</strong> (or a user group they belong to)</li>'
+        + '<li>is assigned an <strong>access level</strong>,</li>'
+        + '<li>which lists <strong>doors</strong> plus a <strong>schedule</strong>,</li>'
+        + '<li>and the door itself must be <strong>Enabled</strong>.</li></ul>'
+        + '<p>Granting access to a group is the usual route &mdash; it keeps one change from turning into forty.</p>',
+     cites:['Access Control Structure &sect;2']},
+
+    {keys:['credential','card','qr','pin','face','mobile pass','badge'],
+     html:'<p>Phase 1 supports three device types, so three credential shapes:</p><ul>'
+        + '<li><strong>Card</strong> &mdash; on a card reader.</li>'
+        + '<li><strong>QR + PIN</strong> &mdash; the QR comes from Sentritec Pass or a temporary-key email; the PIN is the backup.</li>'
+        + '<li><strong>QR + PIN + Face</strong> &mdash; same, with face recognition enrolled on the device.</li></ul>'
+        + '<p>A user can hold more than one. Revoking a credential doesn&rsquo;t remove their access level &mdash; it just takes away that way in.</p>',
+     cites:['Users SRS FR-05']},
+
+    {keys:['add user','import','csv','invite','onboard','new user','bulk'],
+     html:'<p>Three routes, depending on volume:</p><ul>'
+        + '<li><strong>Add user</strong> &mdash; one person, filled in by hand.</li>'
+        + '<li><strong>Import users</strong> &mdash; CSV upload, validated row by row before anything is written.</li>'
+        + '<li><strong>SCIM groups</strong> &mdash; pulled from your directory and kept in step automatically.</li></ul>'
+        + '<p>You can add people before any access level exists; they just won&rsquo;t open anything until one is assigned.</p>',
+     cites:['Users SRS FR-02','Users SRS FR-03']},
+
+    {keys:['denied','cannot open',"can't unlock",'cant unlock','rejected','troubleshoot','not working','refused'],
+     html:'<p>Work down the chain &mdash; the first broken link is the answer:</p><ul>'
+        + '<li>Is the user&rsquo;s <strong>status</strong> active, and their validity period current?</li>'
+        + '<li>Do they hold an <strong>access level</strong> covering that door?</li>'
+        + '<li>Does the level&rsquo;s <strong>schedule</strong> cover the time they tried?</li>'
+        + '<li>Is the door <strong>Enabled</strong> rather than Disabled or Expired?</li>'
+        + '<li>Is the <strong>device</strong> online, and the credential still valid?</li></ul>'
+        + '<p>The activity log records which check failed on each attempt.</p>',
+     cites:['Access Control Structure &sect;3']},
+
+    {keys:['device','reader','offline','firmware','heartbeat','hardware'],
+     html:'<p>Phase 1 ships three device types: <strong>Card Reader</strong>, <strong>QR&nbsp;+&nbsp;PIN</strong>, and <strong>QR&nbsp;+&nbsp;PIN&nbsp;+&nbsp;Face Recognition</strong>.</p>'
+        + '<p>Each is attached to a door; the dashboard shows online or offline from its last heartbeat. A device going offline doesn&rsquo;t change the door&rsquo;s access state &mdash; the door stays Enabled, there&rsquo;s simply nothing reading credentials at it.</p>',
+     cites:['Dashboard SRS FR-02']},
+
+    {keys:['visitor','temporary','guest','contractor','one-off','temp key','short term'],
+     html:'<p>Issue a <strong>temporary key</strong>. It emails a QR plus a six-digit backup PIN, scoped to the doors you pick and a fixed window.</p>'
+        + '<p>The email is the credential &mdash; the visitor needs no app and no account, and the key stops working when the window closes. Nothing to revoke afterwards.</p>',
+     cites:['Temporary Key mailer']},
+
+    {keys:['report','export','audit','activity log','attendance','history'],
+     html:'<p>The <strong>Activity Log</strong> holds every access attempt &mdash; who, which door, when, and whether it was granted or denied, with the reason.</p>'
+        + '<p>Filter by site, door, user or date range, then export the filtered view to CSV. The export carries the filters, not the whole log.</p>',
+     cites:['Activity Log module']},
+
+    {keys:['admin','role','permission','who can','rights'],
+     html:'<p>Portal admins are separate from door users &mdash; an admin manages the portal, a user walks through doors. Someone can be both, as two records.</p>'
+        + '<p>What an admin may do comes from their <strong>role</strong>: a named set of permissions you write once and assign. Changing the role changes every admin holding it.</p>',
+     cites:['Admins, Roles &amp; Permissions SRS']},
+
+    {keys:['lockdown','emergency','evacuate','release','panic'],
+     html:'<p>A <strong>lockdown</strong> overrides access levels for the doors in its scope &mdash; while it&rsquo;s active nobody passes, regardless of level or schedule.</p>'
+        + '<p>It&rsquo;s the one create action the portal paints red. Releasing it returns each door to the state it held before.</p>',
+     cites:['Lockdowns module']},
+
+    {keys:['=hi','=hello','=hey','=yo','good morning','good afternoon','good evening','greetings'],
+     html:'<p>Hi there! What would you like to know about this documentation?</p>'},
+    {keys:['thank','=thx','appreciate','cheers','=ta'],
+     html:'<p>Happy to help! Ask me anything else whenever you need it.</p>'},
+    {keys:['who are you','who r u','what are you','your name','about you','introduce',
+           'what can you do','what do you do','help me','how can you help'],
+     html:'<p>I&rsquo;m <strong>Otus</strong>, the Sentritec knowledge assistant. '
+        + 'I answer questions about this documentation &mdash; the access chain, door '
+        + 'states, credentials, users, devices and the rest.</p>'
+        + '<p>Ask in your own words and I&rsquo;ll point you to the right part of the spec.</p>'},
+    {keys:['this document','this srs','what is this','about this','summar','overview','section','contents'],
+     html:'<p>This is a Software Requirements Specification. Section&nbsp;1 sets purpose and scope, section&nbsp;2 covers roles and constraints, and section&nbsp;3 carries the module spec &mdash; one sheet per functional requirement, each with a flow diagram, a field table and screenshots.</p>'
+        + '<p>Use the Contents bar at the top to jump to an FR.</p>'},
+  ];
+
+
+  var MISS_OPENERS = [
+    'Sorry, that&rsquo;s outside what I know &mdash; but I&rsquo;m happy to help with anything else!',
+    'Afraid I don&rsquo;t know that one! Feel free to ask me something else.',
+    'That&rsquo;s a bit beyond me, sorry! Happy to help with anything else though.'
+  ];
+  var missN = 0;
+  function missReply(){
+    var opener = MISS_OPENERS[missN % MISS_OPENERS.length];
+    missN++;
+    return {html:'<p>' + opener + '</p>', plain:true};
+  }
+  var MISS = {html:'<p>Sorry, that&rsquo;s outside what I know &mdash; but I&rsquo;m happy to help with anything else!</p>', plain:true};
+
+
+  function answerFor(text){
+    // Fold curly apostrophes so "can’t" matches the "can't" key.
+    var q = text.toLowerCase().replace(/[‘’]/g, "'");
+    var best = null, bestHits = 0;
+    for (var i = 0; i < SCRIPT.length; i++){
+      var hits = 0, k = SCRIPT[i].keys;
+      for (var j = 0; j < k.length; j++){
+        var key = k[j];
+        if (key.charAt(0) === '='){
+          // whole-word only — 'hi' must not match inside 'this'
+          if (new RegExp('\\b' + key.slice(1) + '\\b').test(q)) hits++;
+        } else if (q.indexOf(key) !== -1) hits++;
+      }
+      if (hits > bestHits){ best = SCRIPT[i]; bestHits = hits; }
+    }
+    return best || missReply();
+  }
+
+  // ---------------- render ----------------
+  var fab = document.getElementById('ai-fab'), panel = document.getElementById('ai-panel');
+  var log = document.getElementById('ai-log');
+  var form = document.getElementById('ai-composer'), input = document.getElementById('ai-input');
+  var send = document.getElementById('ai-send');
+  if (!fab || !panel) return;
+  // Inside the docs hub the shell shows its own assistant, so a second bubble
+  // in the framed document would double up. Hide this one when embedded.
+  try {
+    if (window.self !== window.top) {
+      fab.style.display = 'none';
+      panel.parentNode && panel.parentNode.removeChild(panel);
+      return;
+    }
+  } catch (e) { /* cross-origin frame — leave the widget as-is */ }
+
+  var CITE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>';
+
+  function down(){ log.scrollTop = log.scrollHeight; }
+
+  // On the first question the splash gives way to the transcript, which
+  // opens with Otus's own greeting bubble so he is still speaking.
+  function clearLanding(){
+    var l = log.querySelector('.ai-landing');
+    if (!l) return;
+    l.parentNode.removeChild(l);
+    bot({html:'<p>Hi, I&rsquo;m <strong>Otus</strong>, your knowledge assistant. '
+            + 'I&rsquo;m here to help answer your questions and guide you through '
+            + 'the system.</p>', plain:true});
+  }
+
+  function me(text){
+    clearLanding();
+    var t = document.createElement('div');
+    t.className = 'ai-turn me';
+    var safe = text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    t.innerHTML = '<div class="ai-bubble">' + safe + '</div>';
+    log.appendChild(t); down();
+  }
+
+  function bot(entry){
+    var t = document.createElement('div');
+    t.className = 'ai-turn bot';
+    var body = entry.html;
+    if (entry.cites){
+      body += '<div class="ai-cites">';
+      for (var i = 0; i < entry.cites.length; i++)
+        body += '<span class="ai-cite">' + CITE + entry.cites[i] + '</span>';
+      body += '</div>';
+    }
+    // Mockup marker — delete this block once answers are real.
+    t.innerHTML = '<div class="ai-bubble">' + body + '</div>';
+    log.appendChild(t); down();
+  }
+
+  function typing(){
+    var t = document.createElement('div');
+    t.className = 'ai-turn bot';
+    t.innerHTML = ''
+      + '<div class="ai-bubble"><div class="ai-typing"><i></i><i></i><i></i></div></div>';
+    log.appendChild(t); down();
+    return t;
+  }
+
+
+  var busy = false;
+
+  function ask(text){
+    var q = (text || '').trim();
+    if (!q || busy) return;
+    busy = true; send.disabled = true;
+    me(q);
+    input.value = ''; input.style.height = 'auto';
+    var entry = answerFor(q), ghost = typing();
+    // Pause scaled to answer length, so longer replies feel considered.
+    setTimeout(function(){
+      ghost.parentNode && ghost.parentNode.removeChild(ghost);
+      bot(entry);
+      busy = false; send.disabled = false; input.focus();
+    }, Math.min(1400, 400 + entry.html.length * 1.5));
+  }
+
+  // A centred landing screen rather than a first chat bubble: avatar,
+  // title, then a short first-person line. It is replaced by the
+  // transcript as soon as the first question is asked.
+  function landing(){
+    var w = document.createElement('div');
+    w.className = 'ai-landing';
+    w.innerHTML =
+      '<span class="ai-land-avatar">'
+      + '<svg viewBox="5.5 36.5 236 190" fill="none" aria-hidden="true"> <g transform="translate(12.0000 38.4975) scale(0.294416)"> <g transform="translate(29.3200 0) scale(0.920 1)"> <g fill="currentColor"><path d="M 114.0,120.0 L 159.2,58.1 Q 168.0,46.0 176.8,58.1 L 222.0,120.0 Z"/><path d="M 619,120.0 L 573.8,58.1 Q 565,46.0 556.2,58.1 L 511,120.0 Z"/></g></g> <path fill="currentColor" d="M 196,94 L 536,94 A 190 168 0 0 1 726,262 L 726,358 A 190 168 0 0 1 536,526 L 330,526 L 212,597 Q 197,606 197,588 L 197,527 L 196,526 A 190 168 0 0 1 6,358 L 6,262 A 190 168 0 0 1 196,94 Z"/> <g transform="translate(2 0)"><path fill="#fff" d="M 364,276 C 336,212 282,194 214,194 C 118,194 54,248 54,318 L 54,346 C 54,418 112,456 186,456 L 542,456 C 616,456 674,418 674,346 L 674,318 C 674,248 610,194 514,194 C 446,194 392,212 364,276 Z"/> <path fill="currentColor" d="M 332,350 L 396,350 Q 406,350 400,358 L 373,395 Q 364,405 355,395 L 328,358 Q 322,350 332,350 Z"/> <g fill="currentColor"><circle cx="203" cy="326" r="46"/><circle cx="187" cy="310" r="13" fill="#fff" opacity=".9"/><circle cx="526" cy="326" r="46"/><circle cx="542" cy="310" r="13" fill="#fff" opacity=".9"/></g></g> </g> </g> </svg></span>'
+      + '<h2 class="ai-land-title">Hi, I&rsquo;m Otus</h2>'
+      + '<p class="ai-land-copy ai-land-role" id="ai-type-1"></p>'
+      + '<p class="ai-land-copy" id="ai-type-2"></p>'
+;
+    log.appendChild(w);
+    typeGreeting(w);
+  }
+
+  // Types the greeting out as if Otus were speaking. Each line fills
+  // character by character behind a blinking caret, then the caret moves
+  // to the next line. Cancelled if the panel is reset mid-type.
+  var typeTimer = null;
+  function typeGreeting(root){
+    var LINES = [
+      {el: root.querySelector('#ai-type-1'),
+       html: 'Your knowledge base assistant.'},
+      {el: root.querySelector('#ai-type-2'),
+       html: 'I’m here to help answer your questions and guide you '
+           + 'through the system.'}
+    ];
+    // Walk the markup so tags are emitted whole and never half-typed.
+    function tokens(html){
+      var out = [], i = 0;
+      while (i < html.length){
+        if (html[i] === '<'){ var j = html.indexOf('>', i); out.push(html.slice(i, j + 1)); i = j + 1; }
+        else { out.push(html[i]); i++; }
+      }
+      return out;
+    }
+    var li = 0;
+    function runLine(){
+      if (li >= LINES.length) return;
+      var line = LINES[li], toks = tokens(line.html), k = 0, acc = '';
+      line.el.classList.add('ai-typing-on');
+      (function step(){
+        if (k >= toks.length){
+          line.el.classList.remove('ai-typing-on');
+          li++; typeTimer = setTimeout(runLine, 260); return;
+        }
+        acc += toks[k++];
+        line.el.innerHTML = acc;
+        // punctuation gets a beat, so it reads like speech not a printer
+        var last = acc[acc.length - 1];
+        var d = (last === '.' || last === '!') ? 180 : (last === ',' ? 90 : 18);
+        typeTimer = setTimeout(step, d);
+      })();
+    }
+    typeTimer = setTimeout(runLine, 420);
+  }
+
+  function reset(){
+    if (typeTimer) { clearTimeout(typeTimer); typeTimer = null; }
+    log.innerHTML = ''; landing();
+    input.value = ''; input.style.height = 'auto';
+    busy = false; send.disabled = false;
+  }
+
+  // Maximize — dock the panel as a full-height right rail, document shifted left.
+  // ------------------------------------------------------------------
+  // Drag the bubble anywhere. Pointer events cover mouse, pen and touch in
+  // one path. The position is kept as top/left and clamped to the viewport
+  // so the bubble can never be dragged out of reach.
+  // ------------------------------------------------------------------
+  var MARGIN = 8;                 // keep this much clear of every edge
+  var DRAG_SLOP = 4;              // px of movement before it counts as a drag
+  var pos = null;                 // {left, top} once the bubble has been moved
+  var drag = null;                // live gesture state
+  var moved = false;              // consumed by the click handler
+
+  function clamp(left, top){
+    var w = fab.offsetWidth || 60, h = fab.offsetHeight || 60;
+    return {
+      left: Math.max(MARGIN, Math.min(window.innerWidth - w - MARGIN, left)),
+      top:  Math.max(MARGIN, Math.min(window.innerHeight - h - MARGIN, top))
+    };
+  }
+
+  // Place the panel next to the bubble, flipping to whichever side has room.
+  function placePanel(){
+    if (!pos || document.body.classList.contains('ai-docked')){
+      panel.classList.remove('ai-placed');
+      panel.style.left = panel.style.top = '';
+      return;
+    }
+    panel.classList.add('ai-placed');
+    var pw = panel.offsetWidth || 396, ph = panel.offsetHeight || 548;
+    var fw = fab.offsetWidth || 60,  fh = fab.offsetHeight || 60;
+    // Prefer above the bubble; drop below when the top edge is too close.
+    var top = pos.top - ph - 10;
+    if (top < MARGIN) top = Math.min(pos.top + fh + 10, window.innerHeight - ph - MARGIN);
+    // Right-align the panel with the bubble, then pull it back inside.
+    var left = pos.left + fw - pw;
+    left = Math.max(MARGIN, Math.min(window.innerWidth - pw - MARGIN, left));
+    panel.style.left = left + 'px';
+    panel.style.top  = Math.max(MARGIN, top) + 'px';
+  }
+
+  function applyPos(){
+    if (!pos) return;
+    fab.classList.add('ai-placed');
+    fab.style.left = pos.left + 'px';
+    fab.style.top  = pos.top + 'px';
+    placePanel();
+  }
+
+  function savePos(){
+    try {
+      localStorage.setItem('srs.ai.pos', pos ? JSON.stringify(pos) : '');
+    } catch (e) {}
+  }
+
+  fab.addEventListener('pointerdown', function(e){
+    if (e.button != null && e.button !== 0) return;   // left button / touch only
+    var r = fab.getBoundingClientRect();
+    drag = {dx: e.clientX - r.left, dy: e.clientY - r.top, x0: e.clientX, y0: e.clientY};
+    moved = false;
+    try { fab.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+
+  fab.addEventListener('pointermove', function(e){
+    if (!drag) return;
+    if (!moved){
+      // Ignore tiny jitters so a plain click still opens the panel.
+      if (Math.abs(e.clientX - drag.x0) < DRAG_SLOP &&
+          Math.abs(e.clientY - drag.y0) < DRAG_SLOP) return;
+      moved = true;
+      fab.classList.add('ai-dragging');
+      document.body.classList.add('ai-dragging');
+    }
+    e.preventDefault();
+    pos = clamp(e.clientX - drag.dx, e.clientY - drag.dy);
+    applyPos();
+  });
+
+  function endDrag(e){
+    if (!drag) return;
+    drag = null;
+    try { fab.releasePointerCapture(e.pointerId); } catch (err) {}
+    fab.classList.remove('ai-dragging');
+    document.body.classList.remove('ai-dragging');
+    if (moved) savePos();
+  }
+  fab.addEventListener('pointerup', endDrag);
+  fab.addEventListener('pointercancel', endDrag);
+
+  // Keep the bubble on screen when the window is resized.
+  window.addEventListener('resize', function(){
+    if (!pos) return;
+    pos = clamp(pos.left, pos.top);
+    applyPos();
+  });
+
+  // Double-click returns the bubble to its default corner.
+  fab.addEventListener('dblclick', function(){
+    pos = null;
+    fab.classList.remove('ai-placed');
+    fab.style.left = fab.style.top = '';
+    panel.classList.remove('ai-placed');
+    panel.style.left = panel.style.top = '';
+    savePos();
+  });
+
+  // Restore a position saved in an earlier visit.
+  try {
+    var raw = localStorage.getItem('srs.ai.pos');
+    if (raw){
+      var p = JSON.parse(raw);
+      if (p && typeof p.left === 'number' && typeof p.top === 'number'){
+        pos = clamp(p.left, p.top);
+        applyPos();
+      }
+    }
+  } catch (e) {}
+
+  var maxBtn = document.getElementById('ai-max');
+  function setDocked(on){
+    document.body.classList.toggle('ai-docked', on);
+    maxBtn.title = on ? 'Restore to bubble' : 'Dock to right panel';
+    maxBtn.setAttribute('aria-label', maxBtn.title);
+    try { localStorage.setItem('srs.ai.docked', on ? '1' : '0'); } catch (e) {}
+    placePanel();          // rail ignores the dragged spot; bubble mode honours it
+    down();
+  }
+  maxBtn.addEventListener('click', function(){
+    setDocked(!document.body.classList.contains('ai-docked'));
+  });
+
+  function close(){
+    panel.hidden = true;
+    document.body.classList.remove('ai-open');
+    document.body.classList.remove('ai-docked');   // never leave the page shifted
+  }
+
+  fab.addEventListener('click', function(){
+    if (moved){ moved = false; return; }   // that gesture was a drag, not a click
+    if (!panel.hidden){ close(); return; }
+    panel.hidden = false;
+    document.body.classList.add('ai-open');
+    // Reopen in whichever mode was last used.
+    var wasDocked = false;
+    try { wasDocked = localStorage.getItem('srs.ai.docked') === '1'; } catch (e) {}
+    setDocked(wasDocked);
+    if (!log.children.length) reset();
+    placePanel();          // sit next to wherever the bubble was dragged
+    input.focus();
+  });
+
+  document.getElementById('ai-reset').addEventListener('click', reset);
+  form.addEventListener('submit', function(e){ e.preventDefault(); ask(input.value); });
+  input.addEventListener('keydown', function(e){
+    if (e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); ask(input.value); }
+  });
+  input.addEventListener('input', function(){
+    input.style.height = 'auto';
+    var h = Math.min(input.scrollHeight, 92);
+    input.style.height = h + 'px';
+    // Only scroll once the box has stopped growing — otherwise the
+    // browser shows a scrollbar on a single-line field.
+    input.classList.toggle('is-full', input.scrollHeight > 92);
+  });
+  // Esc closes the panel, matching the glossary and lightbox.
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && !panel.hidden){ close(); }
+  });
+
+  // Clicking away closes the panel. Mousedown rather than click, so the panel
+  // goes as soon as the press lands. Two things must NOT close it:
+  //   - a press on the bubble, which runs its own toggle and would otherwise
+  //     close here and reopen there;
+  //   - a press that began inside the panel and drifted out (selecting text),
+  //     which arrives as a press on the panel itself.
+  // The docked rail is left alone: it is a deliberate side-by-side reading
+  // mode, so clicking into the document should not dismiss it.
+  function closeOnOutside(target){
+    if (panel.hidden) return;
+    if (document.body.classList.contains('ai-docked')) return;
+    if (target && (panel.contains(target) || fab.contains(target))) return;
+    close();
+  }
+
+  document.addEventListener('mousedown', function(e){ closeOnOutside(e.target); });
+
+  // A click inside an <iframe> never reaches this document, so the two cases
+  // below cover a page that frames its content (the docs hub):
+  //   - blur fires when focus moves into the frame;
+  //   - same-origin frames get the listener attached directly, which also
+  //     catches a second click once the frame already has focus.
+  window.addEventListener('blur', function(){
+    if (document.activeElement && document.activeElement.tagName === 'IFRAME'){
+      closeOnOutside(null);
+    }
+  });
+
+  function watchFrames(){
+    var frames = document.getElementsByTagName('iframe');
+    for (var i = 0; i < frames.length; i++){
+      var f = frames[i];
+      if (f.__aiWatched) continue;
+      try {
+        var d = f.contentDocument;
+        if (!d) continue;                       // not loaded, or cross-origin
+        d.addEventListener('mousedown', function(){ closeOnOutside(null); });
+        f.__aiWatched = true;
+      } catch (err) { /* cross-origin — blur above still covers it */ }
+    }
+  }
+  // Frames are swapped in as the user browses, so re-scan after each load.
+  document.addEventListener('load', watchFrames, true);
+  watchFrames();
+})();
+</script>
+</body></html>
