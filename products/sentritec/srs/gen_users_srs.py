@@ -14,6 +14,8 @@ import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.join(
     _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), 'assistant'))
 from assistant_widget import ASSISTANT
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from _glossary import glossary
 
 COL_W = 208
 GRID_COLS = 7
@@ -200,7 +202,7 @@ def wrap(text, limit):
 # Generated from gen_srs_template.py. Edit this block, not the page below.
 # Conventions: one FR per behaviour; plain product language; 1.1 starts
 # "This document specifies ...", 3.1 starts "To ..."; anything unsettled is
-# wrapped in KIV(...). Diagrams: keep the first line of a node short, and use
+# written as ordinary prose. Diagrams: keep the first line of a node short, and use
 # via='down' only when both nodes sit in the same column.
 # ----------------------------------------------------------------------------
 
@@ -211,7 +213,9 @@ DOC_TITLE_PLAIN = 'ST220926-2 - SentriTec One - (Users & User Groups) SRS'
 BYLINE = 'Prepared (by Siti Aisyah) 22/09/2026; Last Updated 22/09/2026, 9:10 AM'
 
 B = '→'
-KIV = lambda t: f'<span class="kiv-inline">{t}<span class="kiv-tag">KIV</span></span>'
+# No KIV marking: an unsettled point is written as ordinary prose, naming what
+# is undecided. The helper is a no-op, kept only so an older copy still runs.
+KIV = lambda t: t
 
 # ---------------------------------------------------------------- 1 Introduction
 PURPOSE = ('This document specifies the Users module of Sentritec One: the user list and the group list, '
@@ -222,27 +226,8 @@ SCOPE = [
     '<b>Credentials:</b> PIN, keycard, face and app credentials &mdash; assigning, replacing and importing them.',
     '<b>Invitations:</b> sending and resending the app invitation, singly or in bulk.',
 ]
-GLOSSARY = [
-    ('Access level', 'A named set of doors and the times a user may present a credential at them.'),
-    ('Access user', 'A user who opens doors but does not operate the portal.'),
-    ('App access', 'The state of a user’s Sentritec Pass app: Not invited, Invited, In use or Revoked.'),
-    ('Bulk-actions bar', 'The toolbar shown above the table while rows are selected; each action applies to every selected row.'),
-    ('Company directory', "The organisation's identity provider (IdP), such as Microsoft Entra ID or Google Workspace."),
-    ('Credential', 'A means of opening a door: a PIN, a keycard, the user’s face, or the Sentritec Pass app.'),
-    ('Credential gap', 'A user can reach a door through a group but does not hold the credential the door requires.'),
-    ('CSV', 'A plain-text spreadsheet format, one user per row; used for import.'),
-    ('Enum', 'A field holding exactly one value from a fixed list, named in the Rules column.'),
-    ('External ID', 'A stable identifier from the HRIS or IdP, such as an employee number; import matches on it first.'),
-    ('Filter', 'A condition set above a column that hides every row not matching it.'),
-    ('Geofence', 'The boundary drawn around a site; remote unlock works only inside it.'),
-    ('Group membership', 'The link that places a user in a user group and grants them its door access.'),
-    ('Invitation', 'The email containing the link a user opens to sign in to the Sentritec Pass app.'),
-    ('SCIM', 'The protocol that syncs users and groups from the company directory; records provisioned this way are marked SCIM.'),
-    ('Source', 'Where a record came from: Manual (created in Sentritec One) or SCIM (synced from the company directory).'),
-    ('User group', 'A named set of users assigned access levels; every member opens the doors those levels grant.'),
-    ('Validity period', 'The date range within which a user may open doors.'),
-    ('KIV', 'Keep in view — a point still to be confirmed.'),
-]
+# Every SRS shares one glossary — see docs/srs/_glossary.py.
+GLOSSARY = glossary()
 
 # ---------------------------------------------------------------- 2 System Overview
 PERSPECTIVE = ('Sentritec One is the web portal organisations use to manage access control. The Users module is '
@@ -354,7 +339,7 @@ FRS = {
          'At least one user exists; otherwise the page shows its empty state.'],
     steps=['Admin opens Users. The page opens on the tab used last; on the first visit it opens the User tab.',
            'Admin narrows the list with the search box, a column filter, or by sorting a column.',
-           'Admin clicks a name to open that user&rsquo;s details page, or uses a row action: send the app invitation (<a href="#fr-06">FR-06</a>) or delete the user.'],
+           'Admin clicks a name to open that user&rsquo;s details page, sends the app invitation from the row (<a href="#fr-06">FR-06</a>), or opens the row menu to delete the user.'],
     post='&mdash;',
     alt=[f'No users yet {B} the page shows its empty state, with <b>Add a user</b> and <b>Import from CSV</b> in place of the table.',
          f'The list is exported {B} the spreadsheet columns are First Name, Last Name, Email, Role, Source, Validity, Pin, Keycard, Face Unlock, Bluetooth Unlock, Remote Unlock, Door Access and App Access (refer to <a href="#fig-4">Figure 4</a>).']),
@@ -503,7 +488,7 @@ FRS = {
     alt=[f'The group is a SCIM record {B} the name and members are locked; only the access levels are editable.',
          f'Nothing is changed {B} <b>Save</b> remains disabled.',
          f'A user is removed from their only group {B} their credentials are kept, but they can no longer open any door. Their door access remains <b>Enabled</b>.',
-         f'A group is deleted {B} the admin clicks the delete icon on its row, or uses the bulk-actions bar, and confirms.',
+         f'A group is deleted {B} the admin clicks <b>Delete group</b> in the row menu, or uses the bulk-actions bar, and confirms.',
          f'The group to delete is a SCIM record {B} deletion is blocked in Sentritec One. The admin deletes it in the identity provider and the deletion syncs to Sentritec One.']),
 }
 
@@ -728,7 +713,7 @@ code{background:#EDEEF4;color:var(--chrome);padding:0 4px;border-radius:3px}
 .gloss-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 14px 9px 11px;border:1px solid var(--rule-strong);border-radius:999px;background:var(--surface);color:var(--ink);font:inherit;font-size:13px;font-weight:600;font-family:Archivo,"IBM Plex Sans",sans-serif;cursor:pointer;box-shadow:var(--shadow);transition:border-color .15s,transform .15s,background .15s,color .15s}
 .gloss-btn:hover{border-color:var(--chrome-soft);transform:translateY(-1px)}
 .gloss-btn:focus-visible{outline:2px solid var(--chrome);outline-offset:2px}
-.gloss-btn svg{width:17px;height:17px;flex:none;color:var(--chrome);transition:color .15s}
+.gloss-btn svg{width:21px;height:21px;flex:none;color:var(--chrome);transition:color .15s}
 .gloss-btn[aria-expanded=true]{background:var(--chrome);color:#fff;border-color:var(--chrome)}
 .gloss-btn[aria-expanded=true] svg{color:#fff}
 .gloss-panel{width:min(380px,calc(100vw - 36px));max-height:min(70vh,560px);overflow:auto;padding:16px 18px;background:var(--surface);border:1px solid var(--rule-strong);border-radius:12px;box-shadow:0 2px 6px rgba(25,25,25,.06),0 18px 44px -18px rgba(25,25,25,.4);animation:glossIn .18s cubic-bezier(.2,.7,.3,1) both}
@@ -736,14 +721,18 @@ code{background:#EDEEF4;color:var(--chrome);padding:0 4px;border-radius:3px}
 .gloss-panel>b{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .gloss-search{position:sticky;top:-16px;margin:12px -2px 0;padding:4px 2px 6px;background:var(--surface);display:flex;align-items:center}
 .gloss-search svg{position:absolute;left:12px;width:15px;height:15px;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round}
-.gloss-search input{width:100%;padding:8px 10px 8px 32px;border:1px solid var(--rule-strong);border-radius:8px;font:inherit;font-size:13.5px;color:var(--ink);background:var(--ground);transition:border-color .15s,box-shadow .15s}
+.gloss-search input{width:100%;padding:8px 10px 8px 32px;border:1px solid var(--rule-strong);border-radius:18px;font:inherit;font-size:13.5px;color:var(--ink);background:var(--ground);transition:border-color .15s,box-shadow .15s}
 .gloss-search input:focus{outline:none;border-color:var(--chrome-soft);box-shadow:0 0 0 3px #EDEEF4;background:var(--surface)}
+/* The native search clear control renders as a bare square in some
+   browsers — replace it with a proper x drawn as a mask. */
+.gloss-search input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;height:14px;width:14px;cursor:pointer;background-color:var(--muted);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center/contain no-repeat}
+.gloss-search input::-webkit-search-cancel-button:hover{background-color:var(--ink)}
 .gloss-panel dt[hidden],.gloss-panel dd[hidden]{display:none}
 .gloss-empty{margin:12px 0 2px;font-size:13px;color:var(--muted)}
-.gloss-panel dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:7px 14px;font-size:13.2px;line-height:1.5}
+.gloss-panel dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:16px 18px;font-size:13.2px;line-height:1.55}
 .gloss-panel dt{font-weight:600;color:var(--ink);white-space:nowrap}
 .gloss-panel dd{margin:0;color:var(--muted)}
-@media (max-width:620px){.gloss-fab{top:12px;right:12px}.gloss-btn span{display:none}.gloss-btn{padding:10px;gap:0}.gloss-panel dl{grid-template-columns:1fr;gap:2px}.gloss-panel dd{margin-bottom:9px}}
+@media (max-width:620px){.gloss-fab{top:12px;right:12px}.gloss-btn span{display:none}.gloss-btn{padding:10px;gap:0}.gloss-panel dl{grid-template-columns:1fr;gap:3px}.gloss-panel dd{margin-bottom:13px}}
 @media print{.gloss-fab{display:none}}
 .legend{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;font-size:12.5px;color:var(--ink-soft)}
 .legend span{display:inline-flex;align-items:center;gap:8px}
@@ -809,7 +798,6 @@ table.mini{width:100%;border-collapse:collapse;font-size:12.6px;margin:2px 0}
 table.mini th{text-align:left;font-weight:600;color:var(--muted);background:#FAF9F7;padding:4px 8px;border:1px solid var(--rule)}
 table.mini td{padding:4px 8px;border:1px solid var(--rule);vertical-align:top;color:var(--ink-soft)}
 table.mini td:first-child{width:44%;font-weight:500;color:var(--ink)}
-table.sub tr.kiv td,table.mini tr.kiv td{background:#FFF3B0}
 .lu{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:#67718a;background:#fff;border:1px solid var(--rule);border-radius:999px;padding:3px 11px;white-space:nowrap}
 .lu.amber{color:#96540F;background:#FDF2E6;border-color:#F5C58F}
 .lu.red{color:#A32A20;background:#FDEDEB;border-color:#F3A79F}
@@ -826,11 +814,8 @@ figure.shot a:hover img{transform:translateY(-2px)}
 figure.shot figcaption{margin-top:7px;font-size:12.8px;color:var(--muted)}
 figure.shot figcaption b{color:var(--ink-soft)}
 @media (max-width:760px){.shots{grid-template-columns:1fr}}
-li.kiv-li{background:#FFF3B0;padding:2px 6px;margin-left:-6px;border-radius:3px}
-.kiv-inline{background:#FFF3B0;padding:1px 5px;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 table.spec li ol{margin:6px 0 2px;padding-left:20px}
 table.spec li ol li{margin-top:4px}
-.kiv-tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.08em;font-weight:500;color:#7A5A00;background:#FFE27A;border-radius:3px;padding:1px 5px;margin-left:6px;vertical-align:middle}
 @media (max-width:820px){table.spec>tbody>tr>th{width:120px}}
 footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--muted);max-width:74ch}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -885,7 +870,6 @@ figure.fig figcaption b{color:var(--ink-soft)}
 table.dm td:first-child{font-weight:600;color:var(--ink);width:16%}.dm-foot{margin:8px 0 0;font-size:12.8px;color:var(--muted)}
 table.dm td:nth-child(2),table.dm td:nth-child(3):not(:last-child){white-space:nowrap}table.dm .enum-vals{white-space:normal;max-width:200px;font-size:12.3px;line-height:1.5;color:var(--muted);margin-top:3px}.car{position:relative;margin-top:8px}.car-vp{overflow:hidden}.car-track{display:flex;transition:transform .35s cubic-bezier(.2,.7,.3,1)}.car-track>figure{flex:0 0 100%;min-width:100%;margin:0;padding-top:8px;animation:none}.car-btn{position:absolute;top:45%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:1px solid var(--rule-strong);background:var(--surface);color:var(--chrome);font-size:20px;line-height:1;cursor:pointer;box-shadow:var(--shadow);z-index:2;display:flex;align-items:center;justify-content:center;padding:0}.car-prev{left:10px}.car-next{right:10px}.car-btn:hover:not(:disabled){background:var(--sunk);border-color:var(--chrome-soft);color:var(--chrome)}.car-btn:disabled{opacity:.3;cursor:default}.car-dots{display:flex;gap:7px;justify-content:center;margin-top:10px}.car-dots span{width:8px;height:8px;border-radius:50%;background:var(--rule-strong);cursor:pointer}.car-dots span.on{background:var(--chrome)}
 table.dm th:last-child,table.dm td:last-child{width:38%;min-width:220px}
-tr.kiv td{background:#FFF3B0}
 .ui-label{margin-top:18px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.14em;color:var(--muted)}
 .shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:8px}
 figure.shot{margin:0;animation:none;padding:0}
@@ -900,7 +884,7 @@ figure.shot figcaption b{color:var(--ink-soft)}
 </style>
 <div class="gloss-fab">
   <button type="button" class="gloss-btn" id="glossBtn" aria-expanded="false" aria-controls="glossPanel">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H19v3H6.5A2.5 2.5 0 0 1 4 20.5z"/><path d="M8 7.5h7M8 11h5"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.2H19.7v17H6.5a2.1 2.1 0 0 1 0-4.2H19.7"/><path d="M6.5 3.2a2.1 2.1 0 0 0-2.1 2.1v12.9a2.1 2.1 0 0 0 2.1 2.1"/><path d="M9 8.5h7.5M9 11.9h5"/></svg>
     <span>Glossary</span>
   </button>
   <div class="gloss-panel" id="glossPanel" hidden>
@@ -1067,7 +1051,7 @@ apply();
 # ================================================================ PAGE (no edits needed below)
 def li(t):
     if t.startswith('[KIV] '):
-        return f'<li class="kiv-li">{t[6:]} <span class="kiv-tag">KIV</span></li>'
+        return f'<li>{t[6:]}</li>'
     return f'<li>{t}</li>'
 
 def table(headers, rows, cls='sub', merge_first=False):
@@ -1075,8 +1059,7 @@ def table(headers, rows, cls='sub', merge_first=False):
     body, i, rows = [], 0, list(rows)
     while i < len(rows):
         r = rows[i]
-        kiv = any('kiv-tag' in c for c in r)
-        cls_ = ' class="kiv"' if kiv else ''
+        cls_ = ''
         span = 1
         if merge_first:
             while i + span < len(rows) and rows[i + span][0] == r[0]:
@@ -1085,8 +1068,7 @@ def table(headers, rows, cls='sub', merge_first=False):
         body.append(f'<tr{cls_}>' + first + ''.join(f'<td>{c}</td>' for c in r[1:]) + '</tr>')
         for j in range(1, span):
             rj = rows[i + j]
-            kivj = ' kiv' if any('kiv-tag' in c for c in rj) else ''
-            body.append(f'<tr class="cont{kivj}">' + ''.join(f'<td>{c}</td>' for c in rj[1:]) + '</tr>')
+            body.append('<tr class="cont">' + ''.join(f'<td>{c}</td>' for c in rj[1:]) + '</tr>')
         i += span
     return (f'<table class="{cls}"><thead><tr>' + ''.join(f'<th>{h}</th>' for h in headers) + '</tr></thead><tbody>' +
             ''.join(body) + '</tbody></table>')
@@ -1145,7 +1127,7 @@ parts.append(f'''<section class="sec" id="s2"><h2><span class="num">2</span>Syst
 
 # 3 Module Specification
 parts.append(f'''<section class="sec" id="s3"><h2><span class="num">3</span>Module Specification</h2>
-<div class="module"><h3>Who gets door access?</h3>{MODULE_ONE_LINE}<figure class="fig" id="fig-1" style="margin:18px 0 0"><div class="canvas" style="max-width:660px;margin:0 auto;padding:18px"><svg viewBox="0 0 720 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Users on the left are organised into user groups on the right; Ali appears in All Employees and Finance" font-family="IBM Plex Sans, sans-serif" style="min-width:0"><text x="96" y="34" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" letter-spacing="2" fill="#6E6B66">USERS</text><text x="520" y="34" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" letter-spacing="2" fill="#6E6B66">GROUPS</text><circle cx="72" cy="68" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M62 91 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="120" cy="68" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M110 91 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="72" cy="126" r="7.5" fill="#191919"/><path d="M61 150 a11 11 0 0 1 22 0 z" fill="#191919"/><circle cx="120" cy="126" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M110 149 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="72" cy="184" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M62 207 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="120" cy="184" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M110 207 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="72" cy="242" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M62 265 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="120" cy="242" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M110 265 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="72" cy="300" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M62 323 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="120" cy="300" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M110 323 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="72" cy="358" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M62 381 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="120" cy="358" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M110 381 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><text x="72" y="168" text-anchor="middle" font-size="12" fill="#191919" font-weight="600">Ali</text><path d="M172 220 h64" stroke="#CFCBC2" stroke-width="8" stroke-linecap="round"/><path d="M232 204 L260 220 L232 236 Z" fill="#CFCBC2"/><rect x="296" y="52" width="128" height="340" rx="14" fill="none" stroke="#8389B5" stroke-width="1.8" stroke-dasharray="5 5"/><text x="360.0" y="414" text-anchor="middle" font-size="13" fill="#3E3E3C">All Employees</text><circle cx="338" cy="78" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M328 101 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="382" cy="78" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M372 101 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="338" cy="131" r="7.5" fill="#191919"/><path d="M327 155 a11 11 0 0 1 22 0 z" fill="#191919"/><circle cx="382" cy="131" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M372 154 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="338" cy="184" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M328 207 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="382" cy="184" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M372 207 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="338" cy="237" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M328 260 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="382" cy="237" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M372 260 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="338" cy="290" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M328 313 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="382" cy="290" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M372 313 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="338" cy="343" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M328 366 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="382" cy="343" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M372 366 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><rect x="462" y="52" width="168" height="118" rx="14" fill="none" stroke="#8389B5" stroke-width="1.8" stroke-dasharray="5 5"/><text x="546.0" y="192" text-anchor="middle" font-size="13" fill="#3E3E3C">Finance</text><circle cx="502" cy="96" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M492 119 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="546" cy="96" r="7.5" fill="#191919"/><path d="M535 120 a11 11 0 0 1 22 0 z" fill="#191919"/><circle cx="590" cy="96" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M580 119 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><rect x="462" y="232" width="168" height="118" rx="14" fill="none" stroke="#8389B5" stroke-width="1.8" stroke-dasharray="5 5"/><text x="546.0" y="372" text-anchor="middle" font-size="13" fill="#3E3E3C">HR</text><circle cx="514" cy="276" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M504 299 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="578" cy="276" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M568 299 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/></svg></div><figcaption><b>Figure 1</b> — users are organised into user groups; Ali belongs to All Employees and Finance</figcaption></figure><figure class="fig" id="fig-2" style="margin:18px 0 0"><div class="canvas" style="max-width:660px;margin:0 auto;padding:18px"><svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A user holds credentials — PIN, keycard, face or the Sentritec Pass app — and presents one at the door" font-family="IBM Plex Sans, sans-serif" style="min-width:0"><text x="100" y="34" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" letter-spacing="2" fill="#6E6B66">USER</text><text x="360" y="34" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" letter-spacing="2" fill="#6E6B66">CREDENTIALS</text><text x="630" y="34" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" letter-spacing="2" fill="#6E6B66">DOOR</text><circle cx="100" cy="130" r="11" fill="#191919"/><path d="M83 167 a17 17 0 0 1 34 0 z" fill="#191919"/><text x="100" y="196" text-anchor="middle" font-size="13" fill="#191919" font-weight="600">Ali</text><path d="M140 150 L280 80" stroke="#CFCBC2" stroke-width="2" fill="none"/><path d="M140 150 L280 138" stroke="#CFCBC2" stroke-width="2" fill="none"/><path d="M140 150 L280 196" stroke="#CFCBC2" stroke-width="2" fill="none"/><path d="M140 150 L280 254" stroke="#CFCBC2" stroke-width="2" fill="none"/><text x="205" y="122" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1.5" fill="#6E6B66">HOLDS</text><rect x="280" y="58" width="160" height="44" rx="10" fill="none" stroke="#8389B5" stroke-width="1.8"/><text x="360" y="85" text-anchor="middle" font-size="12.5" fill="#3E3E3C">PIN</text><path d="M440 80 L505 150" stroke="#CFCBC2" stroke-width="2" fill="none"/><rect x="280" y="116" width="160" height="44" rx="10" fill="none" stroke="#8389B5" stroke-width="1.8"/><text x="360" y="143" text-anchor="middle" font-size="12.5" fill="#3E3E3C">Keycard</text><path d="M440 138 L505 150" stroke="#CFCBC2" stroke-width="2" fill="none"/><rect x="280" y="174" width="160" height="44" rx="10" fill="none" stroke="#8389B5" stroke-width="1.8"/><text x="360" y="201" text-anchor="middle" font-size="12.5" fill="#3E3E3C">Face</text><path d="M440 196 L505 150" stroke="#CFCBC2" stroke-width="2" fill="none"/><rect x="280" y="232" width="160" height="44" rx="10" fill="none" stroke="#8389B5" stroke-width="1.8"/><text x="360" y="252" text-anchor="middle" font-size="12.5" fill="#3E3E3C">Sentritec Pass app</text><text x="360" y="267" text-anchor="middle" font-size="10.5" fill="#6E6B66">Remote or Bluetooth unlock</text><path d="M440 254 L505 150" stroke="#CFCBC2" stroke-width="2" fill="none"/><path d="M512 150 h34" stroke="#CFCBC2" stroke-width="8" stroke-linecap="round"/><path d="M542 134 L570 150 L542 166 Z" fill="#CFCBC2"/><text x="528" y="122" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1.5" fill="#6E6B66">PRESENTS</text><rect x="598" y="95" width="64" height="115" rx="6" fill="none" stroke="#191919" stroke-width="2"/><circle cx="612" cy="155" r="3.5" fill="#191919"/></svg></div><figcaption><b>Figure 2</b> — a user holds credentials and presents one at the door; their groups decide which doors open</figcaption></figure></div>
+<div class="module"><h3>Who gets door access?</h3>{MODULE_ONE_LINE}<figure class="fig" id="fig-1" style="margin:18px 0 0"><div class="canvas" style="max-width:660px;margin:0 auto;padding:18px"><svg viewBox="0 0 720 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Users on the left are organised into user groups on the right; Ali appears in All Employees and Finance" font-family="IBM Plex Sans, sans-serif" style="min-width:0"><text x="96" y="34" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" letter-spacing="2" fill="#6E6B66">USERS</text><text x="520" y="34" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" letter-spacing="2" fill="#6E6B66">GROUPS</text><circle cx="72" cy="68" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M62 91 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="120" cy="68" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M110 91 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="72" cy="126" r="7.5" fill="#191919"/><path d="M61 150 a11 11 0 0 1 22 0 z" fill="#191919"/><circle cx="120" cy="126" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M110 149 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="72" cy="184" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M62 207 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="120" cy="184" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M110 207 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="72" cy="242" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M62 265 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="120" cy="242" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M110 265 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="72" cy="300" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M62 323 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="120" cy="300" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M110 323 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="72" cy="358" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M62 381 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="120" cy="358" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M110 381 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><text x="72" y="168" text-anchor="middle" font-size="12" fill="#191919" font-weight="600">Ali</text><path d="M172 220 h64" stroke="#CFCBC2" stroke-width="8" stroke-linecap="round"/><path d="M232 204 L260 220 L232 236 Z" fill="#CFCBC2"/><rect x="296" y="52" width="128" height="340" rx="14" fill="none" stroke="#8389B5" stroke-width="1.8" stroke-dasharray="5 5"/><text x="360.0" y="414" text-anchor="middle" font-size="13" fill="#3E3E3C">All Employees</text><circle cx="338" cy="78" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M328 101 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="382" cy="78" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M372 101 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="338" cy="131" r="7.5" fill="#191919"/><path d="M327 155 a11 11 0 0 1 22 0 z" fill="#191919"/><circle cx="382" cy="131" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M372 154 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="338" cy="184" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M328 207 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="382" cy="184" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M372 207 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="338" cy="237" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M328 260 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="382" cy="237" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M372 260 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="338" cy="290" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M328 313 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="382" cy="290" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M372 313 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="338" cy="343" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M328 366 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="382" cy="343" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M372 366 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><rect x="462" y="52" width="168" height="118" rx="14" fill="none" stroke="#8389B5" stroke-width="1.8" stroke-dasharray="5 5"/><text x="546.0" y="192" text-anchor="middle" font-size="13" fill="#3E3E3C">Finance</text><circle cx="502" cy="96" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M492 119 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="546" cy="96" r="7.5" fill="#191919"/><path d="M535 120 a11 11 0 0 1 22 0 z" fill="#191919"/><circle cx="590" cy="96" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M580 119 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><rect x="462" y="232" width="168" height="118" rx="14" fill="none" stroke="#8389B5" stroke-width="1.8" stroke-dasharray="5 5"/><text x="546.0" y="372" text-anchor="middle" font-size="13" fill="#3E3E3C">HR</text><circle cx="514" cy="276" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M504 299 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/><circle cx="578" cy="276" r="7" fill="none" stroke="#191919" stroke-width="2"/><path d="M568 299 a10 10 0 0 1 20 0 z" fill="none" stroke="#191919" stroke-width="2" stroke-linejoin="round"/></svg></div><figcaption><b>Figure 1</b> — users are organised into user groups; Ali belongs to All Employees and Finance</figcaption></figure><figure class="fig" id="fig-2" style="margin:18px 0 0"><div class="canvas" style="max-width:660px;margin:0 auto;padding:18px"><svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A user holds credentials — PIN, keycard, face or the Sentritec Pass app — and presents one at the door" font-family="IBM Plex Sans, sans-serif" style="min-width:0"><text x="100" y="34" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" letter-spacing="2" fill="#6E6B66">USER</text><text x="360" y="34" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" letter-spacing="2" fill="#6E6B66">CREDENTIALS</text><text x="630" y="34" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" letter-spacing="2" fill="#6E6B66">DOOR</text><circle cx="100" cy="130" r="11" fill="#191919"/><path d="M83 167 a17 17 0 0 1 34 0 z" fill="#191919"/><text x="100" y="196" text-anchor="middle" font-size="13" fill="#191919" font-weight="600">Ali</text><path d="M140 150 L280 80" stroke="#CFCBC2" stroke-width="2" fill="none"/><path d="M140 150 L280 138" stroke="#CFCBC2" stroke-width="2" fill="none"/><path d="M140 150 L280 196" stroke="#CFCBC2" stroke-width="2" fill="none"/><path d="M140 150 L280 254" stroke="#CFCBC2" stroke-width="2" fill="none"/><text x="205" y="122" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1.5" fill="#6E6B66">HOLDS</text><rect x="280" y="58" width="160" height="44" rx="10" fill="none" stroke="#8389B5" stroke-width="1.8"/><text x="360" y="85" text-anchor="middle" font-size="12.5" fill="#3E3E3C">PIN</text><path d="M440 80 L505 150" stroke="#CFCBC2" stroke-width="2" fill="none"/><rect x="280" y="116" width="160" height="44" rx="10" fill="none" stroke="#8389B5" stroke-width="1.8"/><text x="360" y="143" text-anchor="middle" font-size="12.5" fill="#3E3E3C">Keycard</text><path d="M440 138 L505 150" stroke="#CFCBC2" stroke-width="2" fill="none"/><rect x="280" y="174" width="160" height="44" rx="10" fill="none" stroke="#8389B5" stroke-width="1.8"/><text x="360" y="201" text-anchor="middle" font-size="12.5" fill="#3E3E3C">Face</text><path d="M440 196 L505 150" stroke="#CFCBC2" stroke-width="2" fill="none"/><rect x="280" y="232" width="160" height="44" rx="10" fill="none" stroke="#8389B5" stroke-width="1.8"/><text x="360" y="252" text-anchor="middle" font-size="12.5" fill="#3E3E3C">Sentritec Pass app</text><text x="360" y="267" text-anchor="middle" font-size="10.5" fill="#6E6B66">Remote or Bluetooth unlock</text><path d="M440 254 L505 150" stroke="#CFCBC2" stroke-width="2" fill="none"/><path d="M512 150 h34" stroke="#CFCBC2" stroke-width="8" stroke-linecap="round"/><path d="M542 134 L570 150 L542 166 Z" fill="#CFCBC2"/><text x="528" y="122" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1.5" fill="#6E6B66">PRESENTS</text><rect x="598" y="95" width="64" height="115" rx="6" fill="none" stroke="#191919" stroke-width="2"/><circle cx="612" cy="155" r="3.5" fill="#191919"/></svg></div><figcaption><b>Figure 2</b> — a user holds credentials and presents one at the door; their groups determine which doors open</figcaption></figure></div>
 <h3 id="n3-1"><span class="num">3.1</span>Purpose</h3><p class="body">{MODULE_PURPOSE}</p>
 <h3 id="n3-2"><span class="num">3.2</span>Actors</h3>
 {table(['Role', 'Interaction', 'Where'], ACTORS, merge_first=True)}
@@ -1289,5 +1271,13 @@ if inline:
         return 'data:' + kind + ';base64,' + base64.b64encode(open(path, 'rb').read()).decode()
     import re as _re
     html = _re.sub(r'(' + _re.escape(UI_DIR) + r'/[^"\']+)', embed, html)
+# --- style gate -------------------------------------------------------------
+# The writing rules are mechanical here so a banned word cannot reach the
+# page. Scans the DOCUMENT CONTENT block above and exits without writing
+# if anything fails. See docs/srs/_srs_style.py.
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '.'))
+import _srs_style
+_srs_style.check(_os.path.abspath(__file__), 198, 694)
+
 open(out, 'w', encoding='utf-8').write(html)
 print('ok', out, f'({len(html)//1024} KB)')

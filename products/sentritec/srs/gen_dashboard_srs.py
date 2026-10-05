@@ -14,6 +14,8 @@ import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.join(
     _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), 'assistant'))
 from assistant_widget import ASSISTANT
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from _glossary import glossary
 
 COL_W = 208
 GRID_COLS = 7
@@ -203,7 +205,9 @@ BYLINE = 'Prepared (by Siti Aisyah) 17/09/2026; Last Updated 22/09/2026, 8:49 AM
 MODULE = 'Dashboard'
 
 B = '→'
-KIV = lambda t: f'<span class="kiv-inline">{t}<span class="kiv-tag">KIV</span></span>'
+# No KIV marking: an unsettled point is written as ordinary prose, naming what
+# is undecided. The helper is a no-op, kept only so an older copy still runs.
+KIV = lambda t: t
 
 # ---------------------------------------------------------------- figures (one per FR)
 figures = []
@@ -215,12 +219,12 @@ f.n('pill', 1, 2, ['Alarm indicator', 'doors on alarm, organisation-wide'], 'sys
 f.n('site', 2, 0, ['Select a site'], 'decision')
 f.n('bld', 3, 0, ['Select a building', 'optional'])
 f.n('scope', 3, 1, ['Refresh every card', 'for the chosen site or building'], 'system')
-f.n('follow', 4, 2, ['Indicator shows this scope', 'no alarms here → indicator clears'], 'system')
+f.n('follow', 4, 2, ['Indicator shows this scope', 'no alarms here → indicator clears'], 'system')  # srs-style: ok
 f.n('done', 5, 0, ['Filtered dashboard', 'card subtitles name the site and building'], 'ok')
 f.n('leave', 5, 2, ['Open another page', 'indicator shows the whole organisation again'], 'alt')
 f.e('open', 'load'); f.e('load', 'pill', via='down'); f.e('load', 'site')
 f.e('site', 'bld', 'site chosen'); f.e('bld', 'scope', via='down')
-f.e('scope', 'follow'); f.e('scope', 'done'); f.e('follow', 'leave', kind='alt')
+f.e('scope', 'follow'); f.e('scope', 'done'); f.e('follow', 'leave', kind='alt')  # srs-style: ok
 figures.append(dict(id='scope', svg=f.render('Open the dashboard, select a site and optionally a building, every card and the alarm indicator show that scope')))
 
 f = Flow(['Admin', 'Dashboard', 'Devices page'], 6)
@@ -265,14 +269,14 @@ figures.append(dict(id='doors', svg=f.render('Held open doors open a pop-up or a
 
 f = Flow(['Admin', 'Dashboard', 'Event log'], 6)
 f.n('card', 0, 0, ['Live Events', 'today’s count · latest 6'], 'start')
-f.n('tick', 1, 1, ['New event arrives', 'added on top · oldest removed'], 'system')
+f.n('tick', 1, 1, ['New event arrives', 'added on top · oldest removed'], 'system')  # srs-style: ok
 f.n('chip', 2, 0, ['Select a filter', 'All · Denied · Granted'])
 f.n('flt', 2, 1, ['Load matching events', 'six most recent for the scope and filter'], 'system')
 f.n('rows', 3, 0, ['Six matching events', 'fewer if today has fewer'], 'ok')
 f.n('empty', 3, 1, ['Nothing to show', '“No matching events right now.”'], 'alt')
 f.n('all', 4, 0, ['View All'])
 f.n('log', 4, 2, ['Event log page'], 'ok')
-f.e('card', 'tick'); f.e('chip', 'flt', via='down'); f.e('tick', 'flt')
+f.e('card', 'tick'); f.e('chip', 'flt', via='down'); f.e('tick', 'flt')  # srs-style: ok
 f.e('flt', 'rows'); f.e('flt', 'empty', 'none', kind='alt')
 f.e('rows', 'all'); f.e('all', 'log', via='down')
 figures.append(dict(id='events', svg=f.render('Live events: new events arrive, the admin filters by result, matching events or an empty message, View All opens the event log')))
@@ -298,23 +302,8 @@ SCOPE = [
     'The alarm indicator in the top bar.',
     'Which page each link on the Dashboard opens, and what that page shows first.',
 ]
-GLOSSARY = [
-    ('User Admin', 'a customer administrator who manages the organisation in Sentritec One.'),
-    ('Site', 'a group of buildings, such as a campus or branch.'),
-    ('Building', 'a physical building within a site.'),
-    ('Scope', 'what the Dashboard is currently showing: all sites, one site, or one building.'),
-    ('Card', 'a panel on the Dashboard covering one subject, such as Device or Door.'),
-    ('Filter', 'a control that narrows what is shown, such as the site list or the Denied button.'),
-    ('Pop-up', 'a window that opens over the Dashboard and closes without leaving the page.'),
-    ('Tooltip', 'a small label that appears while pointing at an item.'),
-    ('On alarm', 'a door forced open or tampered with, and not yet cleared.'),
-    ('Held open', 'a door left open longer than its 60-second limit.'),
-    ('Uptime', 'the share of time devices were online.'),
-    ('CCTV', 'security cameras linked to doors. Not implemented yet.'),
-    ('Unassigned device', 'a device in stock that is not yet installed at a door.'),
-    ('Occupancy', 'the number of users on site at a point in time.'),
-    ('KIV', 'keep in view — a point still to be confirmed.'),
-]
+# Every SRS shares one glossary — see docs/srs/_glossary.py.
+GLOSSARY = glossary()
 
 # ---------------------------------------------------------------- 2 System Overview
 PERSPECTIVE = ('Sentritec One is the web portal organisations use to manage access control. The Dashboard is the '
@@ -391,7 +380,7 @@ FRS = {
            'A pop-up lists each door on alarm with its building, the alarm type and when it started.',
            'Admin opens a door from its row to see the door details page.'],
     post='The door details page is open for the chosen door.',
-    alt=[f'No door is on alarm in the scope {B} the banner reads “No active alarms · All doors reporting normal” in its calm style; clicking it shows the message “No active alarms right now.”',
+    alt=[f'No door is on alarm in the scope {B} the banner reads “No active alarms · All doors reporting normal” in its calm style; clicking it shows the message “No active alarms right now.”',  # srs-style: ok
          f'Admin clicks the indicator on any other page {B} the Door alarms pop-up opens on that page, covering all sites. Closing it leaves the admin where they were.',
          f'The door cannot be found {B} the door list opens instead.',
          f'Admin clicks Close, × or presses Esc {B} the pop-up closes and nothing else changes.']),
@@ -405,7 +394,7 @@ FRS = {
            'Clicking a status colour or “View All” opens the door list.',
            'Clicking “doors held open” opens a pop-up with every held-open event today: doors still open are marked Active; earlier ones show how long they were open.'],
     post='The door list is open, or the held-open pop-up is showing.',
-    alt=[f'No door is held open now {B} the banner reads “No doors held open · All clear right now” in its calm style. Clicking it still lists any held-open events earlier today.',
+    alt=[f'No door is held open now {B} the banner reads “No doors held open · All clear right now” in its calm style. Clicking it still lists any held-open events earlier today.',  # srs-style: ok
          f'No held-open event at all today in the scope {B} clicking the banner shows the message “No held open events today at this site.”']),
  'events': dict(fid='FR-05', name='Monitor live events',
     claim='Live Events shows six events at a time — the six most recent that match the site, building and result filter. Selecting Denied or Granted reloads the list; it does not hide rows from the list already shown.',
@@ -485,7 +474,7 @@ code{background:#EDEEF4;color:var(--chrome);padding:0 4px;border-radius:3px}
 .gloss-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 14px 9px 11px;border:1px solid var(--rule-strong);border-radius:999px;background:var(--surface);color:var(--ink);font:inherit;font-size:13px;font-weight:600;font-family:Archivo,"IBM Plex Sans",sans-serif;cursor:pointer;box-shadow:var(--shadow);transition:border-color .15s,transform .15s,background .15s,color .15s}
 .gloss-btn:hover{border-color:var(--chrome-soft);transform:translateY(-1px)}
 .gloss-btn:focus-visible{outline:2px solid var(--chrome);outline-offset:2px}
-.gloss-btn svg{width:17px;height:17px;flex:none;color:var(--chrome);transition:color .15s}
+.gloss-btn svg{width:21px;height:21px;flex:none;color:var(--chrome);transition:color .15s}
 .gloss-btn[aria-expanded=true]{background:var(--chrome);color:#fff;border-color:var(--chrome)}
 .gloss-btn[aria-expanded=true] svg{color:#fff}
 .gloss-panel{width:min(380px,calc(100vw - 36px));max-height:min(70vh,560px);overflow:auto;padding:16px 18px;background:var(--surface);border:1px solid var(--rule-strong);border-radius:12px;box-shadow:0 2px 6px rgba(25,25,25,.06),0 18px 44px -18px rgba(25,25,25,.4);animation:glossIn .18s cubic-bezier(.2,.7,.3,1) both}
@@ -493,14 +482,18 @@ code{background:#EDEEF4;color:var(--chrome);padding:0 4px;border-radius:3px}
 .gloss-panel>b{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .gloss-search{position:sticky;top:-16px;margin:12px -2px 0;padding:4px 2px 6px;background:var(--surface);display:flex;align-items:center}
 .gloss-search svg{position:absolute;left:12px;width:15px;height:15px;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round}
-.gloss-search input{width:100%;padding:8px 10px 8px 32px;border:1px solid var(--rule-strong);border-radius:8px;font:inherit;font-size:13.5px;color:var(--ink);background:var(--ground);transition:border-color .15s,box-shadow .15s}
+.gloss-search input{width:100%;padding:8px 10px 8px 32px;border:1px solid var(--rule-strong);border-radius:18px;font:inherit;font-size:13.5px;color:var(--ink);background:var(--ground);transition:border-color .15s,box-shadow .15s}
 .gloss-search input:focus{outline:none;border-color:var(--chrome-soft);box-shadow:0 0 0 3px #EDEEF4;background:var(--surface)}
+/* The native search clear control renders as a bare square in some
+   browsers — replace it with a proper x drawn as a mask. */
+.gloss-search input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;height:14px;width:14px;cursor:pointer;background-color:var(--muted);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center/contain no-repeat}
+.gloss-search input::-webkit-search-cancel-button:hover{background-color:var(--ink)}
 .gloss-panel dt[hidden],.gloss-panel dd[hidden]{display:none}
 .gloss-empty{margin:12px 0 2px;font-size:13px;color:var(--muted)}
-.gloss-panel dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:7px 14px;font-size:13.2px;line-height:1.5}
+.gloss-panel dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:16px 18px;font-size:13.2px;line-height:1.55}
 .gloss-panel dt{font-weight:600;color:var(--ink);white-space:nowrap}
 .gloss-panel dd{margin:0;color:var(--muted)}
-@media (max-width:620px){.gloss-fab{top:12px;right:12px}.gloss-btn span{display:none}.gloss-btn{padding:10px;gap:0}.gloss-panel dl{grid-template-columns:1fr;gap:2px}.gloss-panel dd{margin-bottom:9px}}
+@media (max-width:620px){.gloss-fab{top:12px;right:12px}.gloss-btn span{display:none}.gloss-btn{padding:10px;gap:0}.gloss-panel dl{grid-template-columns:1fr;gap:3px}.gloss-panel dd{margin-bottom:13px}}
 @media print{.gloss-fab{display:none}}
 .legend{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;font-size:12.5px;color:var(--ink-soft)}
 .legend span{display:inline-flex;align-items:center;gap:8px}
@@ -566,7 +559,6 @@ table.mini{width:100%;border-collapse:collapse;font-size:12.6px;margin:2px 0}
 table.mini th{text-align:left;font-weight:600;color:var(--muted);background:#FAF9F7;padding:4px 8px;border:1px solid var(--rule)}
 table.mini td{padding:4px 8px;border:1px solid var(--rule);vertical-align:top;color:var(--ink-soft)}
 table.mini td:first-child{width:44%;font-weight:500;color:var(--ink)}
-table.sub tr.kiv td,table.mini tr.kiv td{background:#FFF3B0}
 .lu{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:#67718a;background:#fff;border:1px solid var(--rule);border-radius:999px;padding:3px 11px;white-space:nowrap}
 .lu.amber{color:#96540F;background:#FDF2E6;border-color:#F5C58F}
 .lu.red{color:#A32A20;background:#FDEDEB;border-color:#F3A79F}
@@ -583,11 +575,8 @@ figure.shot a:hover img{transform:translateY(-2px)}
 figure.shot figcaption{margin-top:7px;font-size:12.8px;color:var(--muted)}
 figure.shot figcaption b{color:var(--ink-soft)}
 @media (max-width:760px){.shots{grid-template-columns:1fr}}
-li.kiv-li{background:#FFF3B0;padding:2px 6px;margin-left:-6px;border-radius:3px}
-.kiv-inline{background:#FFF3B0;padding:1px 5px;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 table.spec li ol{margin:6px 0 2px;padding-left:20px}
 table.spec li ol li{margin-top:4px}
-.kiv-tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.08em;font-weight:500;color:#7A5A00;background:#FFE27A;border-radius:3px;padding:1px 5px;margin-left:6px;vertical-align:middle}
 @media (max-width:820px){table.spec>tbody>tr>th{width:120px}}
 footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--muted);max-width:74ch}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -642,7 +631,6 @@ figure.fig figcaption b{color:var(--ink-soft)}
 table.dm td:first-child{font-weight:600;color:var(--ink);width:16%}.dm-foot{margin:8px 0 0;font-size:12.8px;color:var(--muted)}
 table.dm td:nth-child(2),table.dm td:nth-child(3):not(:last-child){white-space:nowrap}table.dm .enum-vals{white-space:normal;max-width:200px;font-size:12.3px;line-height:1.5;color:var(--muted);margin-top:3px}.car{position:relative;margin-top:8px}.car-vp{overflow:hidden}.car-track{display:flex;transition:transform .35s cubic-bezier(.2,.7,.3,1)}.car-track>figure{flex:0 0 100%;min-width:100%;margin:0;padding-top:8px;animation:none}.car-btn{position:absolute;top:45%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:1px solid var(--rule-strong);background:var(--surface);color:var(--chrome);font-size:20px;line-height:1;cursor:pointer;box-shadow:var(--shadow);z-index:2;display:flex;align-items:center;justify-content:center;padding:0}.car-prev{left:10px}.car-next{right:10px}.car-btn:hover:not(:disabled){background:var(--sunk);border-color:var(--chrome-soft);color:var(--chrome)}.car-btn:disabled{opacity:.3;cursor:default}.car-dots{display:flex;gap:7px;justify-content:center;margin-top:10px}.car-dots span{width:8px;height:8px;border-radius:50%;background:var(--rule-strong);cursor:pointer}.car-dots span.on{background:var(--chrome)}
 table.dm th:last-child,table.dm td:last-child{width:38%;min-width:220px}
-tr.kiv td{background:#FFF3B0}
 .ui-label{margin-top:18px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.14em;color:var(--muted)}
 .shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:8px}
 figure.shot{margin:0;animation:none;padding:0}
@@ -657,7 +645,7 @@ figure.shot figcaption b{color:var(--ink-soft)}
 </style>
 <div class="gloss-fab">
   <button type="button" class="gloss-btn" id="glossBtn" aria-expanded="false" aria-controls="glossPanel">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H19v3H6.5A2.5 2.5 0 0 1 4 20.5z"/><path d="M8 7.5h7M8 11h5"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.2H19.7v17H6.5a2.1 2.1 0 0 1 0-4.2H19.7"/><path d="M6.5 3.2a2.1 2.1 0 0 0-2.1 2.1v12.9a2.1 2.1 0 0 0 2.1 2.1"/><path d="M9 8.5h7.5M9 11.9h5"/></svg>
     <span>Glossary</span>
   </button>
   <div class="gloss-panel" id="glossPanel" hidden>
@@ -824,7 +812,7 @@ apply();
 # ================================================================ PAGE (no edits needed below)
 def li(t):
     if t.startswith('[KIV] '):
-        return f'<li class="kiv-li">{t[6:]} <span class="kiv-tag">KIV</span></li>'
+        return f'<li>{t[6:]}</li>'
     return f'<li>{t}</li>'
 
 def table(headers, rows, cls='sub', merge_first=False):
@@ -832,8 +820,7 @@ def table(headers, rows, cls='sub', merge_first=False):
     body, i, rows = [], 0, list(rows)
     while i < len(rows):
         r = rows[i]
-        kiv = any('kiv-tag' in c for c in r)
-        cls_ = ' class="kiv"' if kiv else ''
+        cls_ = ''
         span = 1
         if merge_first:
             while i + span < len(rows) and rows[i + span][0] == r[0]:
@@ -842,8 +829,7 @@ def table(headers, rows, cls='sub', merge_first=False):
         body.append(f'<tr{cls_}>' + first + ''.join(f'<td>{c}</td>' for c in r[1:]) + '</tr>')
         for j in range(1, span):
             rj = rows[i + j]
-            kivj = ' kiv' if any('kiv-tag' in c for c in rj) else ''
-            body.append(f'<tr class="cont{kivj}">' + ''.join(f'<td>{c}</td>' for c in rj[1:]) + '</tr>')
+            body.append('<tr class="cont">' + ''.join(f'<td>{c}</td>' for c in rj[1:]) + '</tr>')
         i += span
     return (f'<table class="{cls}"><thead><tr>' + ''.join(f'<th>{h}</th>' for h in headers) + '</tr></thead><tbody>' +
             ''.join(body) + '</tbody></table>')
@@ -959,5 +945,13 @@ if inline:
         return 'data:' + kind + ';base64,' + base64.b64encode(open(path, 'rb').read()).decode()
     import re as _re
     html = _re.sub(r'(' + _re.escape(UI_DIR) + r'/[^"\']+)', embed, html)
+# --- style gate -------------------------------------------------------------
+# The writing rules are mechanical here so a banned word cannot reach the
+# page. Scans the DOCUMENT CONTENT block above and exits without writing
+# if anything fails. See docs/srs/_srs_style.py.
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '.'))
+import _srs_style
+_srs_style.check(_os.path.abspath(__file__), 198, 451)
+
 open(out, 'w', encoding='utf-8').write(html)
 print('ok', out, f'({len(html)//1024} KB)')

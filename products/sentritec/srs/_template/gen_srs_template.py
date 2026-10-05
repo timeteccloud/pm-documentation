@@ -222,7 +222,8 @@ def wrap(text, limit):
 #     tooltip, scope) — put them in the GLOSSARY.
 #   * 1.1 Purpose starts "This document specifies ..." — what the document covers.
 #     3.1 Purpose starts "To ..." — what the module is for. One sentence each.
-#   * Anything not yet decided: wrap it in KIV('…') so it is highlighted.
+#   * Anything not yet decided is written as ordinary prose, naming what is
+#     undecided and who decides it. There is no highlight or badge for it.
 #   * Write behaviour, not implementation. No file paths, no URLs, no code names.
 #   * Data model: fill it whenever the module owns records — field names, types,
 #     required, defaults, allowed values and derived values are not in the
@@ -232,10 +233,63 @@ def wrap(text, limit):
 #     Worth a rule: something spanning several requirements ('a scope choice is
 #     never remembered'), a limit or constant (60-second held-open, six rows), a
 #     derived value ('Online = total minus offline minus degraded'), or an open
-#     decision (wrap it in KIV). A rule that repeats an alternate path is two
+#     decision, stated plainly. A rule that repeats an alternate path is two
 #     things to keep in step — drop it.
 #
-# WRITING FOR READABILITY — every sentence must survive these checks:
+# ACCURACY — is it true? These catch the errors that matter; a wrong fact
+# survives every style check below.
+#   * VERIFY FIRST. Before writing a sentence about behaviour, find the line
+#     of code that makes it true. Column lists, field names, button labels,
+#     defaults, guard conditions, what a derived value reads. If you cannot
+#     point at it, do not write it — and if you are editing, verify before
+#     changing the words, not after. This rule catches more real errors than
+#     every style rule combined: a search box the page never renders, a field
+#     named for what it is not, a status derived from the wrong column all
+#     read perfectly and were all wrong. (Flow C has no code yet — there the
+#     source is the agreed design, and the document is checked against the
+#     build later.)
+#   * TESTABLE. Every requirement must be checkable by someone who can only
+#     use the product — they read the sentence, do it, and can say pass or
+#     fail without asking the author. Name the trigger, the observable
+#     result and the boundary: 'the list opens once three letters are typed',
+#     never 'the list opens when enough is typed'. A requirement no one can
+#     fail is not a requirement; move it to the overview or delete it.
+#     'The system handles this well' and 'performance is acceptable' are the
+#     shape to avoid, whatever words they use.
+#   * PRECISE, NOT MERELY CORRECT. Say which, how many, and from where.
+#     'six events', not 'a few'; 'the Admins tab', not 'the page'; 'replaces
+#     the recorded send time', not 'updates the record'. Where a value is
+#     derived, name its inputs. Where behaviour differs by case, name the
+#     cases — a sentence true of every case but useful for none is worse
+#     than two sentences that split them.
+#   * NO AMBIGUITY. Every pronoun resolves to exactly one noun, and every
+#     reference names what it points at. 'both tabs' (which two?), 'each one'
+#     (roles or tabs?), 'leaves them able to sign in' (the admin or the user?)
+#     all failed review. Test: cover everything before the sentence — can it
+#     still be read only one way? If not, name the thing instead of pointing
+#     at it. A sentence fragment that relies on a column header to supply its
+#     verb ('This page at all only if ...') fails the same test.
+#   * ONE NAME PER THING, ONE PHRASING PER FACT. A thing keeps the same name
+#     everywhere: the UI column is Status, so the SRS never says 'account
+#     state'. An action keeps one verb: never 'narrows' here and 'filters'
+#     there. A relationship keeps one word: not 'carries' in one row and
+#     'lives on' in the next. And a document must agree with its own
+#     declarations — seven FR claims opened 'An admin can ...' while every
+#     one declared actor='Full Access Admin'. Before adding a term, grep the
+#     document for the thing it names.
+#   * Say the whole fact, not a gesture at it. A verb that takes a recipient
+#     needs one: 'grant portal access TO AN EXISTING USER', never 'grant and
+#     remove portal access'. Name the actor, the object and the recipient.
+#   * Attach a fact to the thing that owns it. Permissions belong to the ROLE,
+#     not to the admin who holds it: 'which modules each role can access',
+#     never 'which modules each admin can access'. Check the data model before
+#     writing a sentence about who has what.
+#   * BEFORE inventing a phrase, search the document for the fact. If an FR,
+#     glossary entry, business rule or data-model row already states it, reuse
+#     that wording verbatim. New wording for an old fact is how a document comes
+#     to disagree with itself.
+#
+# CLARITY — can the reader follow it on one pass?
 #   * One idea per sentence. If a sentence needs a second read, rewrite it —
 #     don't polish it.
 #   * Concrete subject + active verb. 'The admin picks a site', never 'a site
@@ -244,17 +298,25 @@ def wrap(text, limit):
 #     records kept here'; 'the user groups that decide which doors each person
 #     can open', not 'the groups that carry their access'. If a phrase is a
 #     metaphor (carry, hold, live, drive), replace it with the literal action.
-#   * At most two sentences per purpose or perspective paragraph. Cut the
-#     second sentence if the first already says it.
+#   * Do not assume the reader knows a term introduced later. Name a tab, column
+#     or control the first time it appears ('the Admins and Roles & Permissions
+#     tabs', not 'both tabs'), and never let 'each one' or 'it' point back past
+#     an intervening noun.
+#   * A heading must survive being read alone. 'Who gets access?' is ambiguous
+#     where another SRS answers a different access question — 'Who gets door
+#     access?' is not.
 #   * Three or more actions in one sentence -> a bullet list, one action per
 #     bullet ('Adds people; enrols credentials; sends invitations' becomes
 #     three bullets).
+#   * At most two sentences per purpose or perspective paragraph. Cut the
+#     second sentence if the first already says it.
 #   * Delete rather than explain. A sentence that restates the heading, the
 #     table beside it, or another section is a maintenance burden — remove it.
-#   * No double negatives, no nominalisations ('the selection of a site' ->
-#     'choosing a site'), no forward references ('as described below').
 #   * Read the sentence aloud. If you would not say it to a colleague at the
 #     next desk, it does not go in the document.
+#
+# STYLE — the house register. Several of these are enforced by the style
+# gate (docs/srs/_srs_style.py) and will fail the build, not just review.
 #   * Formal register, plain words. 'are removed with them', not 'go with
 #     them'; 'remains Enabled', not 'stays enabled'; 'determines', not 'only
 #     decides'. Formal never means complicated — prefer the short common word
@@ -263,33 +325,64 @@ def wrap(text, limit):
 #     changed', not 'immutable'. If a word would make a reader reach for a
 #     dictionary, it fails this rule — reaching for a fancier synonym is the
 #     most common way this rule gets broken.
-#   * Say the whole fact, not a gesture at it. A verb that takes a recipient
-#     needs one: 'grant portal access TO AN EXISTING USER', never 'grant and
-#     remove portal access'. Name the actor, the object and the recipient.
 #   * Delete filler rather than balancing a sentence with it. 'remove it again'
 #     (the 'again' adds nothing), 'and no more', 'actually', 'straight to'.
 #     Rhythm is not a reason to keep a word in a spec.
-#   * Attach a fact to the thing that owns it. Permissions belong to the ROLE,
-#     not to the admin who holds it: 'which modules each role can access',
-#     never 'which modules each admin can access'. Check the data model before
-#     writing a sentence about who has what.
-#   * Do not assume the reader knows a term introduced later. Name a tab, column
-#     or control the first time it appears ('the Admins and Roles & Permissions
-#     tabs', not 'both tabs'), and never let 'each one' or 'it' point back past
-#     an intervening noun.
-#   * BEFORE inventing a phrase, search the document for the fact. If an FR,
-#     glossary entry, business rule or data-model row already states it, reuse
-#     that wording verbatim. New wording for an old fact is how a document comes
-#     to disagree with itself.
-#   * A heading must survive being read alone. 'Who gets access?' is ambiguous
-#     where another SRS answers a different access question — 'Who gets door
-#     access?' is not.
+#   * No double negatives, no nominalisations ('the selection of a site' ->
+#     'choosing a site'), no forward references ('as described below').
 #   * UI verbs, fixed: clicks (labelled controls), selects / deselects
 #     (options, rows), checks / unchecks (checkboxes), toggles (switches).
 #     Banned: picks, ticks, chooses, reads, badges, stamped, withdraw
 #     (use revoke), set up (use sign in).
 #   * Examples use ONE persona across every SRS: Ali Rahman, a user in the Finance
 #     group. Short and memorable; do not invent other example names.
+#
+# COMPREHENSION — the sections above work sentence by sentence. These work
+# on the document as a whole: a page where every sentence passes can still
+# leave the reader none the wiser.
+#   * Lead with the rule, follow with the exception. 'An admin holds exactly
+#     one role' comes before 'an admin with none set is treated as Full
+#     Access'. A reader who stops after the first sentence must still be
+#     right, not misled.
+#   * Say what a thing IS before what it does. A term's first appearance
+#     defines it; every later appearance may assume it. If the definition
+#     has to come later, the term was introduced too early.
+#   * A glossary entry defines a THING, in the shape 'A <category> that
+#     <what sets it apart>.' plus at most one more sentence carrying the
+#     fact that stops a misreading: 'Admin — A user who operates the portal.
+#     Every admin is also a user in Users.' Not behaviour (that is an FR),
+#     not a constraint (that is a business rule), not a value of a field.
+#     The values of an enum go in ONE business rule as a per-value list —
+#     'Full Access' and 'Partial' as separate glossary entries is the
+#     mistake this rule prevents, and the giveaway is a definition that
+#     reads as a condition ('Every module is enabled') rather than a noun.
+#   * Every term the reader cannot infer gets a glossary entry — not just
+#     the ones that felt technical while writing. The test is whether a new
+#     user admin on their first day would know it, not whether the author
+#     does.
+#   * Where two things are easily confused, show the contrast, not just the
+#     definitions. Portal access and door access needed 'revoking one leaves
+#     the other untouched' in BOTH directions before the difference landed.
+#     Define them apart, then state what each does NOT affect.
+#   * One concrete example beats a second abstract sentence. 'Ali is a user
+#     in Finance, which opens doors for him, and an admin holding Full
+#     Access Admin, which lets him operate the portal' teaches more than any
+#     restatement of the rule. Use the example when the rule has a part the
+#     reader will get wrong.
+#   * Answer 'so what' for any state or rule the reader must act on. A status
+#     value needs its consequence ('Pending - invited, cannot sign in yet'),
+#     not only its cause. A rule a reader cannot act on is a fact, and facts
+#     belong in the data model.
+#   * Numbers and limits get their unit and their boundary. 'six events',
+#     'at least three letters', 'past its 60-second limit' - never 'a few',
+#     'several', 'too long'.
+#   * Prefer the reader's question as the shape of the answer. The reader
+#     asks 'who can see this page?' - so answer with the actor first, not
+#     with the permission model that happens to implement it.
+#   * Read it as someone who has never seen the screen. The rules above catch
+#     bad sentences; this catches a correct document that assumes what it
+#     never told you. If a sentence only makes sense because you already know
+#     the product, it fails.
 #
 # THE FR-01 STANDARD — the Users SRS's FR-01 (View user list) is the worked
 # reference for tone and structure. Every FR must match it:
@@ -312,13 +405,25 @@ def wrap(text, limit):
 #     group them into a single carousel (one frame with arrows and dots)
 #     rather than stacked figures, so the reader scrolls one block.
 #   * post: the new state in one factual sentence; a view-only FR uses '&mdash;'.
+#   * alt vs rules — the one that gets confused. An ALT belongs to this FR
+#     and answers 'what does the user see when this flow goes differently?'
+#     A RULE is module-wide and answers 'what is always true?'. The test:
+#     could the sentence appear under a second FR? If yes it is a rule.
+#     They pair legitimately — the rule states the law, the alt shows the
+#     symptom on screen ('an end date is required' is the rule; 'the field
+#     is outlined in red' is the alt). They are duplication when the alt
+#     restates the rule and adds nothing the reader can see: delete the
+#     alt, keep the rule, and reference it ('See BR-NN') if the FR needs
+#     to point at it.
 #   * alt: only behaviours that exist in the running code, each pointing at
 #     its evidence — link figures ('refer to <a href="#fig-N">Figure N</a>')
 #     and drop trailing justification clauses. An alternate path is a
 #     DEVIATION from the main flow; the normal first-run state (an empty
 #     list the flow fills) is not one. Keep condition phrasing consistent
 #     across FRs ('The user is a SCIM record →').
-#   * rules: a status/enum gets ONE rule named by the field ('Door access'),
+#   * rules: a constraint, default, precedence or derivation that holds
+#     across the module, named for what it governs. A status/enum gets ONE
+#     rule named by the field ('Door access'),
 #     written as a per-value bullet list: '<b>Value</b> — cause; effect at the
 #     door.' No meta-lines ('checked top to bottom') once the list is clear.
 #     Link rule references ('See <a href="#br-NN">BR-NN</a>').
@@ -335,7 +440,9 @@ DOC_TITLE = f'&lt;ST&gt;&lt;DDMMYY&gt;-&lt;N&gt; - SentriTec One - ({MODULE}) SR
 BYLINE = 'Prepared (by [ name ]) DD/MM/YYYY; Last Updated DD/MM/YYYY, H:MM AM'
 
 B = '→'                                   # arrow used in alternate paths
-KIV = lambda t: f'<span class="kiv-inline">{t}<span class="kiv-tag">KIV</span></span>'
+# No KIV marking: an unsettled point is written as ordinary prose, naming what
+# is undecided. The helper is a no-op, kept only so an older copy still runs.
+KIV = lambda t: t
 
 # ---------------------------------------------------------------- 1 Introduction
 PURPOSE = ('[ This document specifies ... \u2014 name the module, what a reader sees, and what each part does. One sentence. ]')
@@ -346,11 +453,10 @@ SCOPE = [
 ]
 GLOSSARY = [
     ('[ Term ]', '[ what it means, in one line. ]'),
-    ('KIV', 'keep in view — a point still to be confirmed.'),
 ]
 
 # ---------------------------------------------------------------- 2 System Overview
-PERSPECTIVE = ('[ One short paragraph: what Sentritec One is, where this module sits in it, and what '
+PERSPECTIVE = ('[ One short paragraph: what Sentritec One is, where this module belongs in it, and what '
                'the module is for. Three sentences at most. ]')
 OVERVIEW_SHOT = None          # e.g. ('overview.webp', 'The module at a glance', 'wide') — or None
 ROLES = [
@@ -360,7 +466,7 @@ CONSTRAINTS = [
     '[ Where it runs: web, app, or both. ]',
     '[ Hard limits: levels, sizes, supported browsers or hardware. ]',
     '[ What is fixed for this release. ]',
-    '[KIV] [ An assumption still to be confirmed — prefix the line with [KIV] to highlight it. ]',
+    '[ An assumption still to be confirmed — name what is undecided and who settles it. ]',
 ]
 
 # ---------------------------------------------------------------- 3 Module Specification
@@ -470,7 +576,7 @@ DATA_MODEL = {
     ('[ Entity name ]', '[ One line: what one record is, and who owns it. ]', [
         ('[ Field ]', 'Text', 'Yes', '—', '[ Limits, allowed values, when it changes. ]'),
         ('[ Field ]', 'Choice', 'Yes', '[ default ]', '[ List the values: A · B · C. ]'),
-        ('[ Field ]', 'Date and time', 'No', '—', KIV('[ Still to be confirmed ]')),
+        ('[ Field ]', 'Date and time', 'No', '—', '[ Still to be confirmed ]'),
     ]),
  ],
  'fr2': [
@@ -486,7 +592,7 @@ RULES = {
  'fr1': [
     ('[ The case ]', '[ What the system does. One sentence. ]'),
     ('[ A limit ]', '[ The limit, and what happens at it. ]'),
-    ('[ Open point ]', KIV('[ The decision still needed ]')),
+    ('[ Open point ]', '[ The decision still needed ]'),
  ],
  'fr2': [
     ('[ The case ]', '[ What the system does. ]'),
@@ -534,7 +640,7 @@ code{background:#EDEEF4;color:var(--chrome);padding:0 4px;border-radius:3px}
 .gloss-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 14px 9px 11px;border:1px solid var(--rule-strong);border-radius:999px;background:var(--surface);color:var(--ink);font:inherit;font-size:13px;font-weight:600;font-family:Archivo,"IBM Plex Sans",sans-serif;cursor:pointer;box-shadow:var(--shadow);transition:border-color .15s,transform .15s,background .15s,color .15s}
 .gloss-btn:hover{border-color:var(--chrome-soft);transform:translateY(-1px)}
 .gloss-btn:focus-visible{outline:2px solid var(--chrome);outline-offset:2px}
-.gloss-btn svg{width:17px;height:17px;flex:none;color:var(--chrome);transition:color .15s}
+.gloss-btn svg{width:21px;height:21px;flex:none;color:var(--chrome);transition:color .15s}
 .gloss-btn[aria-expanded=true]{background:var(--chrome);color:#fff;border-color:var(--chrome)}
 .gloss-btn[aria-expanded=true] svg{color:#fff}
 .gloss-panel{width:min(380px,calc(100vw - 36px));max-height:min(70vh,560px);overflow:auto;padding:16px 18px;background:var(--surface);border:1px solid var(--rule-strong);border-radius:12px;box-shadow:0 2px 6px rgba(25,25,25,.06),0 18px 44px -18px rgba(25,25,25,.4);animation:glossIn .18s cubic-bezier(.2,.7,.3,1) both}
@@ -542,14 +648,18 @@ code{background:#EDEEF4;color:var(--chrome);padding:0 4px;border-radius:3px}
 .gloss-panel>b{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .gloss-search{position:sticky;top:-16px;margin:12px -2px 0;padding:4px 2px 6px;background:var(--surface);display:flex;align-items:center}
 .gloss-search svg{position:absolute;left:12px;width:15px;height:15px;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round}
-.gloss-search input{width:100%;padding:8px 10px 8px 32px;border:1px solid var(--rule-strong);border-radius:8px;font:inherit;font-size:13.5px;color:var(--ink);background:var(--ground);transition:border-color .15s,box-shadow .15s}
+.gloss-search input{width:100%;padding:8px 10px 8px 32px;border:1px solid var(--rule-strong);border-radius:18px;font:inherit;font-size:13.5px;color:var(--ink);background:var(--ground);transition:border-color .15s,box-shadow .15s}
 .gloss-search input:focus{outline:none;border-color:var(--chrome-soft);box-shadow:0 0 0 3px #EDEEF4;background:var(--surface)}
+/* The native search clear control renders as a bare square in some
+   browsers — replace it with a proper x drawn as a mask. */
+.gloss-search input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;height:14px;width:14px;cursor:pointer;background-color:var(--muted);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center/contain no-repeat}
+.gloss-search input::-webkit-search-cancel-button:hover{background-color:var(--ink)}
 .gloss-panel dt[hidden],.gloss-panel dd[hidden]{display:none}
 .gloss-empty{margin:12px 0 2px;font-size:13px;color:var(--muted)}
-.gloss-panel dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:7px 14px;font-size:13.2px;line-height:1.5}
+.gloss-panel dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:16px 18px;font-size:13.2px;line-height:1.55}
 .gloss-panel dt{font-weight:600;color:var(--ink);white-space:nowrap}
 .gloss-panel dd{margin:0;color:var(--muted)}
-@media (max-width:620px){.gloss-fab{top:12px;right:12px}.gloss-btn span{display:none}.gloss-btn{padding:10px;gap:0}.gloss-panel dl{grid-template-columns:1fr;gap:2px}.gloss-panel dd{margin-bottom:9px}}
+@media (max-width:620px){.gloss-fab{top:12px;right:12px}.gloss-btn span{display:none}.gloss-btn{padding:10px;gap:0}.gloss-panel dl{grid-template-columns:1fr;gap:3px}.gloss-panel dd{margin-bottom:13px}}
 @media print{.gloss-fab{display:none}}
 .legend{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;font-size:12.5px;color:var(--ink-soft)}
 .legend span{display:inline-flex;align-items:center;gap:8px}
@@ -615,7 +725,6 @@ table.mini{width:100%;border-collapse:collapse;font-size:12.6px;margin:2px 0}
 table.mini th{text-align:left;font-weight:600;color:var(--muted);background:#FAF9F7;padding:4px 8px;border:1px solid var(--rule)}
 table.mini td{padding:4px 8px;border:1px solid var(--rule);vertical-align:top;color:var(--ink-soft)}
 table.mini td:first-child{width:44%;font-weight:500;color:var(--ink)}
-table.sub tr.kiv td,table.mini tr.kiv td{background:#FFF3B0}
 .lu{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:#67718a;background:#fff;border:1px solid var(--rule);border-radius:999px;padding:3px 11px;white-space:nowrap}
 .lu.amber{color:#96540F;background:#FDF2E6;border-color:#F5C58F}
 .lu.red{color:#A32A20;background:#FDEDEB;border-color:#F3A79F}
@@ -632,11 +741,8 @@ figure.shot a:hover img{transform:translateY(-2px)}
 figure.shot figcaption{margin-top:7px;font-size:12.8px;color:var(--muted)}
 figure.shot figcaption b{color:var(--ink-soft)}
 @media (max-width:760px){.shots{grid-template-columns:1fr}}
-li.kiv-li{background:#FFF3B0;padding:2px 6px;margin-left:-6px;border-radius:3px}
-.kiv-inline{background:#FFF3B0;padding:1px 5px;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 table.spec li ol{margin:6px 0 2px;padding-left:20px}
 table.spec li ol li{margin-top:4px}
-.kiv-tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.08em;font-weight:500;color:#7A5A00;background:#FFE27A;border-radius:3px;padding:1px 5px;margin-left:6px;vertical-align:middle}
 @media (max-width:820px){table.spec>tbody>tr>th{width:120px}}
 footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--muted);max-width:74ch}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -691,7 +797,6 @@ figure.fig figcaption b{color:var(--ink-soft)}
 table.dm td:first-child{font-weight:600;color:var(--ink);width:16%}.dm-foot{margin:8px 0 0;font-size:12.8px;color:var(--muted)}
 table.dm td:nth-child(2),table.dm td:nth-child(3):not(:last-child){white-space:nowrap}table.dm .enum-vals{white-space:normal;max-width:200px;font-size:12.3px;line-height:1.5;color:var(--muted);margin-top:3px}.car{position:relative;margin-top:8px}.car-vp{overflow:hidden}.car-track{display:flex;transition:transform .35s cubic-bezier(.2,.7,.3,1)}.car-track>figure{flex:0 0 100%;min-width:100%;margin:0;padding-top:8px;animation:none}.car-btn{position:absolute;top:45%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:1px solid var(--rule-strong);background:var(--surface);color:var(--chrome);font-size:20px;line-height:1;cursor:pointer;box-shadow:var(--shadow);z-index:2;display:flex;align-items:center;justify-content:center;padding:0}.car-prev{left:10px}.car-next{right:10px}.car-btn:hover:not(:disabled){background:var(--sunk);border-color:var(--chrome-soft);color:var(--chrome)}.car-btn:disabled{opacity:.3;cursor:default}.car-dots{display:flex;gap:7px;justify-content:center;margin-top:10px}.car-dots span{width:8px;height:8px;border-radius:50%;background:var(--rule-strong);cursor:pointer}.car-dots span.on{background:var(--chrome)}
 table.dm th:last-child,table.dm td:last-child{width:38%;min-width:220px}
-tr.kiv td{background:#FFF3B0}
 .ui-label{margin-top:18px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.14em;color:var(--muted)}
 .shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:8px}
 figure.shot{margin:0;animation:none;padding:0}
@@ -706,7 +811,7 @@ figure.shot figcaption b{color:var(--ink-soft)}
 </style>
 <div class="gloss-fab">
   <button type="button" class="gloss-btn" id="glossBtn" aria-expanded="false" aria-controls="glossPanel">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H19v3H6.5A2.5 2.5 0 0 1 4 20.5z"/><path d="M8 7.5h7M8 11h5"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.2H19.7v17H6.5a2.1 2.1 0 0 1 0-4.2H19.7"/><path d="M6.5 3.2a2.1 2.1 0 0 0-2.1 2.1v12.9a2.1 2.1 0 0 0 2.1 2.1"/><path d="M9 8.5h7.5M9 11.9h5"/></svg>
     <span>Glossary</span>
   </button>
   <div class="gloss-panel" id="glossPanel" hidden>
@@ -841,7 +946,7 @@ addEventListener('resize',fit);})();
 # ================================================================ PAGE (no edits needed below)
 def li(t):
     if t.startswith('[KIV] '):
-        return f'<li class="kiv-li">{t[6:]} <span class="kiv-tag">KIV</span></li>'
+        return f'<li>{t[6:]}</li>'
     return f'<li>{t}</li>'
 
 def table(headers, rows, cls='sub', merge_first=False):
@@ -849,8 +954,7 @@ def table(headers, rows, cls='sub', merge_first=False):
     body, i, rows = [], 0, list(rows)
     while i < len(rows):
         r = rows[i]
-        kiv = any('kiv-tag' in c for c in r)
-        cls_ = ' class="kiv"' if kiv else ''
+        cls_ = ''
         span = 1
         if merge_first:
             while i + span < len(rows) and rows[i + span][0] == r[0]:
@@ -859,8 +963,7 @@ def table(headers, rows, cls='sub', merge_first=False):
         body.append(f'<tr{cls_}>' + first + ''.join(f'<td>{c}</td>' for c in r[1:]) + '</tr>')
         for j in range(1, span):
             rj = rows[i + j]
-            kivj = ' kiv' if any('kiv-tag' in c for c in rj) else ''
-            body.append(f'<tr class="cont{kivj}">' + ''.join(f'<td>{c}</td>' for c in rj[1:]) + '</tr>')
+            body.append('<tr class="cont">' + ''.join(f'<td>{c}</td>' for c in rj[1:]) + '</tr>')
         i += span
     return (f'<table class="{cls}"><thead><tr>' + ''.join(f'<th>{h}</th>' for h in headers) + '</tr></thead><tbody>' +
             ''.join(body) + '</tbody></table>')
@@ -1016,5 +1119,13 @@ if inline:
         return 'data:' + kind + ';base64,' + base64.b64encode(open(path, 'rb').read()).decode()
     import re as _re
     html = _re.sub(r'(' + _re.escape(UI_DIR) + r'/[^"\']+)', embed, html)
+# --- style gate -------------------------------------------------------------
+# The writing rules are mechanical here so a banned word cannot reach the
+# page. Scans the DOCUMENT CONTENT block above and exits without writing
+# if anything fails. See docs/srs/_srs_style.py.
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..'))
+import _srs_style
+_srs_style.check(_os.path.abspath(__file__), 198, 500)
+
 open(out, 'w', encoding='utf-8').write(html)
 print('ok', out, f'({len(html)//1024} KB)')
