@@ -14,6 +14,8 @@ import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.join(
     _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), 'assistant'))
 from assistant_widget import ASSISTANT
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from _glossary import glossary
 
 COL_W = 208
 GRID_COLS = 7
@@ -200,7 +202,7 @@ def wrap(text, limit):
 # Generated from gen_srs_template.py. Edit this block, not the page below.
 # Conventions: one FR per behaviour; plain product language; 1.1 starts
 # "This document specifies ...", 3.1 starts "To ..."; anything unsettled is
-# wrapped in KIV(...). Diagrams: keep the first line of a node short, and use
+# written as ordinary prose. Diagrams: keep the first line of a node short, and use
 # via='down' only when both nodes sit in the same column.
 # ----------------------------------------------------------------------------
 
@@ -211,13 +213,15 @@ DOC_TITLE_PLAIN = 'ST220926-3 - SentriTec One - (Admins, Roles & Permissions) SR
 BYLINE = 'Prepared (by Siti Aisyah) 22/09/2026; Last Updated 22/09/2026, 9:10 AM'
 
 B = '→'
-KIV = lambda t: f'<span class="kiv-inline">{t}<span class="kiv-tag">KIV</span></span>'
+# No KIV marking: an unsettled point is written as ordinary prose, naming what
+# is undecided. The helper is a no-op, kept only so an older copy still runs.
+KIV = lambda t: t
 
 # ---------------------------------------------------------------- 1 Introduction
 PURPOSE = ('This document specifies Admins &amp; Roles in Sentritec One: who operates the portal, what each role '
            'lets them see and do, and how a role is created and assigned.')
 SCOPE = [
-    '<b>Admins:</b> the admin list, promoting an existing user to admin, the role each one holds, and removing their portal access.',
+    '<b>Admins:</b> the admin list, promoting an existing user to admin, the role each one holds, and revoking or removing their portal access.',
     '<b>Roles:</b> the roles list, and creating, editing or deleting a role.',
     '<b>Permissions:</b> the modules a role has access to, the actions it allows, and the personal information the role may see and change.',
     '<b>Assignment:</b> assigning a role to an admin, and removing it.',
@@ -226,23 +230,8 @@ SCOPE = [
 SCOPE_NOTE = ('Adding users, groups and credentials is specified separately, in the '
               '<a href="org-admin-users-srs.html" style="color:var(--chrome);font-weight:500;'
               'text-decoration:underline;text-underline-offset:2px">Users &amp; User Groups SRS</a>.')
-GLOSSARY = [
-    ('Admin', 'A user who operates the portal. Every admin is also a user in Users.'),
-    ('Admin role', 'A named set of permissions. An admin holds exactly one.'),
-    ('Custom role', 'Any admin role created in this module, as opposed to the system role Full Access Admin.'),
-    ('Enum', 'A field with exactly one value from a fixed list. The valid values are named in the Rules column.'),
-    ('Danger permission', 'A permission with a real-world consequence, such as opening a door or running a lockdown; marked amber so it is granted deliberately.'),
-    ('Full Access', 'Every module in the catalogue is enabled for the role.'),
-    ('Full Access Admin', 'The system role. It has access to everything and cannot be changed or deleted.'),
-    ('Module', 'One section of the portal, matching the sidebar: Organization, Devices, Users, Doors / Access Levels, Schedules, Temporary Keys, Reports, Settings.'),
-    ('Partial', 'At least one module in the catalogue is disabled for the role.'),
-    ('Permission', 'One grant: a View or an Edit on a sub-module, or an Allow on an action.'),
-    ('Reach', 'How much of the portal a role has access to, shown on the roles list as Full or Partial.'),
-    ('Personal information', 'What a role may see and change about a user: their email, photo, credentials, app settings and door history.'),
-    ('Portal access', 'The right to sign in to Sentritec One and operate it. Separate from door access.'),
-    ('Sub-module', 'A page or tab inside a module, for example Doors inside Doors / Access Levels.'),
-    ('KIV', 'Keep in view — a point still to be confirmed.'),
-]
+# Every SRS shares one glossary — see docs/srs/_glossary.py.
+GLOSSARY = glossary()
 
 # ---------------------------------------------------------------- 2 System Overview
 PERSPECTIVE = ('Sentritec One is the web portal organisations use to manage access control. Admins &amp; Roles is where '
@@ -290,16 +279,25 @@ figures = []
 figures.append(dict(id='fr1', svg=None))
 figures.append(dict(id='fr2', svg=None))
 
-f = Flow(['Admin', 'User', 'System'], 6)
-f.n('row', 0, 0, ['Send or delete icon clicked'], 'start')
-f.n('which', 1, 0, ['Send or remove?'], 'decision')
-f.n('confirm', 1, 2, ['Confirmation asked', 'warns what is lost'], 'alt')
-f.n('send', 2, 1, ['Invitation resent'], 'email')
-f.n('gone', 2, 2, ['Portal access removed', 'user record deleted'], 'system')
-f.n('end', 3, 0, ['List updated'], 'ok')
-f.e('row', 'which'); f.e('which', 'send', 'send'); f.e('which', 'confirm', 'remove', via='down', kind='alt')
-f.e('confirm', 'gone'); f.e('gone', 'end'); f.e('send', 'end')
-figures.append(dict(id='fr3', svg=f.render('A row action either resends the invitation or, behind a confirmation, removes the user and their portal access.')))
+f = Flow(['Resend', 'Revoke', 'Delete'], 5)
+f.n('r_send', 0, 0, ['Send icon clicked'], 'start')
+f.n('r_mail', 1, 0, ['Invitation emailed', 'send time replaced'], 'email')
+f.n('r_end', 2, 0, ['Remains on Admins list'], 'ok')
+
+f.n('v_menu', 0, 1, ['Revoke access', 'clicked'], 'start')
+f.n('v_cfr', 1, 1, ['Confirmation asked'], 'alt')
+f.n('v_sys', 2, 1, ['Cannot sign in', 'doors and credentials kept'], 'system')
+f.n('v_end', 3, 1, ['Status Inactive'], 'ok')
+
+f.n('d_menu', 0, 2, ['Delete admin', 'clicked'], 'start')
+f.n('d_cfr', 1, 2, ['Confirmation asked'], 'alt')
+f.n('d_sys', 2, 2, ['Admin role removed', 'remains a user in Users'], 'system')
+f.n('d_end', 3, 2, ['Leaves Admins list'], 'ok')
+
+f.e('r_send', 'r_mail'); f.e('r_mail', 'r_end')
+f.e('v_menu', 'v_cfr'); f.e('v_cfr', 'v_sys'); f.e('v_sys', 'v_end')
+f.e('d_menu', 'd_cfr'); f.e('d_cfr', 'd_sys'); f.e('d_sys', 'd_end')
+figures.append(dict(id='fr3', svg=f.render('The three row actions, each read left to right: resending emails the invitation again, revoking stops the admin signing in, and deleting removes the admin role and leaves them a user in Users.')))
 
 figures.append(dict(id='fr4', svg=None))
 figures.append(dict(id='fr5', svg=None))
@@ -320,7 +318,7 @@ figures.append(dict(id='fr7', svg=f.render('A custom role can be edited or delet
 # ---------------------------------------------------------------- FR definitions
 FRS = {
  'fr1': dict(fid='FR-01', name='View admin list',
-    claim='A Full Access Admin can see every admin in one table — their name, email, admin role and account state. This list answers who operates the portal, not who opens doors; door access is managed in the Users module.',
+    claim='A Full Access Admin can see every admin in one table — their name, email, admin role and status. This list answers who operates the portal, not who opens doors; door access is managed in the Users module.',
     actor='Full Access Admin',
     surface='Web',
     trigger='The admin opens Settings &rarr; Admins &amp; Roles.',
@@ -329,51 +327,64 @@ FRS = {
            'Admin narrows the list with a column filter.',
            'Admin clicks a name to open that user&rsquo;s details page.'],
     post='&mdash;',
-    alt=[f'The user has never signed in {B} the account state shows <b>Pending</b>.',
-         f'The admin&rsquo;s portal account was deactivated {B} the account state shows <b>Inactive</b> and they cannot sign in. Their door access is unaffected.',
+    alt=[f'The user has never signed in {B} the status shows <b>Pending</b>.',
+         f'The admin&rsquo;s portal access was revoked {B} the status shows <b>Inactive</b> and they cannot sign in. Their door access is unaffected.',
          f'A name is clicked {B} the back button on the details page returns here, not to the Users list.']),
 
  'fr2': dict(fid='FR-02', name='Add admin',
-    claim='A Full Access Admin can grant portal access to an existing user and send them the invitation. Nothing about the user’s doors, credentials or app changes when they become an admin.',
+    claim='A Full Access Admin can give an existing user portal access by selecting them, '
+          'selecting the admin role they will hold, and clicking <b>Add</b>, which sends the invitation. '
+          'The dialog has three fields: <b>Name</b>, a read-only <b>Email</b>, and <b>Role</b>.',
     actor='Full Access Admin',
     surface='Web',
     trigger='The admin clicks <b>Add Admin</b> on the Admins tab.',
     pre=['The user already exists in Users.',
-         'The user is not already an admin.'],
+         'The user does not already hold portal access.'],
     steps=['Admin clicks <b>Add Admin</b>.',
-           'Admin types at least three letters of a name and selects the user. Their email fills in read-only.',
-           'Admin selects the role for the user.',
-           'Admin clicks <b>Invite</b>. The user appears on the Admins list holding that role.'],
-    post='The user holds portal access under the selected role and remains <b>Pending</b> until their first sign-in.',
-    alt=[f'No user is selected {B} the field is outlined in red and nothing is created.',
-         f'Fewer than three letters are typed {B} the list remains closed.',
-         f'The user is already an admin {B} they are not offered in the list.',
-         f'The invitation has not been sent yet {B} the row shows a highlighted send icon until it is sent.']),
+           'Admin types three or more letters of the user&rsquo;s name.',
+           'Admin selects the user from the list.',
+           'Admin selects the <b>Role</b> the user will hold.',
+           'Admin clicks <b>Add</b>.'],
+    post='<ul><li>The user holds portal access under the selected role.</li>'
+         '<li>The invitation is sent and the send time recorded.</li>'
+         '<li>Their status is <b>Pending</b> until they first sign in.</li></ul>',
+    alt=[f'No user or no role is selected {B} <b>Add</b> remains disabled.',
+         f'The invitation needs sending again {B} the row&rsquo;s send icon resends it (<a href="#fr-03">FR-03</a>).']),
 
- 'fr3': dict(fid='FR-03', name='Invite / remove admin',
-    claim='A Full Access Admin can send or resend the portal invitation from a row, or remove an admin. Removing an admin deletes the user, together with their group memberships and credential records.',
+ 'fr3': dict(fid='FR-03', name='Resend invitation / revoke access / delete admin',
+    claim='A Full Access Admin can resend the portal invitation from an admin’s row, revoke their portal access so they cannot sign in, restore it, or delete the admin. Deleting removes them from the Admins list only: they remain a user in Users, with their door access, credentials and group memberships.',
     actor='Full Access Admin',
     surface='Web',
-    trigger='The admin clicks one of:<ul>'
-            '<li>The send icon on an admin&rsquo;s row.'
+    trigger='The admin uses one of the two controls at the end of an admin&rsquo;s row:<ul>'
+            '<li>The send icon, which resends the invitation.'
             '<img src="ui/admins-roles/03-trigger-send.webp" alt="Row send icon" style="display:block;margin:6px 0 2px;max-width:160px;border:1px solid var(--rule);border-radius:8px;background:#fff"></li>'
-            '<li>The delete icon on an admin&rsquo;s row.'
-            '<img src="ui/admins-roles/03-trigger-delete.webp" alt="Row delete icon" style="display:block;margin:6px 0 2px;max-width:160px;border:1px solid var(--rule);border-radius:8px;background:#fff"></li>'
+            '<li>The <b>More actions</b> icon, which opens a menu of two items:'
+            '<ul><li><b>Revoke access</b>, which becomes <b>Restore access</b> once the access is revoked.</li>'
+            '<li><b>Delete admin</b>.</li></ul>'
+            '<img src="ui/admins-roles/03-trigger-menu.webp" alt="Row overflow menu, with the More actions icon marked" style="display:block;margin:6px 0 2px;max-width:200px;border:1px solid var(--rule);border-radius:8px;background:#fff"></li>'
             '</ul>',
     pre=['The admin exists on the Admins list.'],
-    steps='<b>SEND INVITATION</b><ol>'
-          '<li>Admin clicks the send icon. The invitation is emailed and the send time is recorded.</li>'
+    steps='<b>RESEND INVITATION</b><ol>'
+          '<li>Admin clicks the send icon. The invitation is sent again and the send time is recorded.</li>'
           '</ol>'
-          '<b style="display:block;margin-top:18px">REMOVE ADMIN</b><ol>'
-          '<li>Admin clicks the delete icon.</li>'
-          '<li>A confirmation names the user and warns that their group memberships and credential records are removed with them, and that this cannot be undone.</li>'
-          '<li>Admin confirms. The row leaves the list.</li>'
+          '<b style="display:block;margin-top:18px">REVOKE OR RESTORE PORTAL ACCESS</b><ol>'
+          '<li>Admin opens the <b>More actions</b> menu and clicks <b>Revoke access</b>.</li>'
+          '<li>A confirmation is displayed.</li>'
+          '<li>Admin clicks <b>Revoke</b>. The status becomes <b>Inactive</b>.</li>'
+          '<li>Admin may restore the access later: the same menu then offers <b>Restore access</b>.</li>'
+          '</ol>'
+          '<b style="display:block;margin-top:18px">DELETE ADMIN</b><ol>'
+          '<li>Admin opens the <b>More actions</b> menu and clicks <b>Delete admin</b>.</li>'
+          '<li>A confirmation is displayed.</li>'
+          '<li>Admin clicks <b>Delete</b>. The row leaves the Admins list.</li>'
           '</ol>',
-    post='The user has been invited, or has been removed from both the Admins list and the Users list.',
-    alt=[f'The user was invited before {B} sending again replaces the recorded send time.',
-         f'The admin cancels the confirmation {B} nothing changes.',
-         f'The user is deleted from their own details page instead {B} the page returns here.',
-         f'Only the portal rights should be removed, not the user {B} not supported today. See <a href="#br-07">BR-07</a>.']),
+    post='<ul><li><b>Resend invitation</b> &mdash; the invitation has been resent and the recorded send time replaced.</li>'
+         '<li><b>Revoke access</b> &mdash; the admin cannot sign in and their status is <b>Inactive</b>.</li>'
+         '<li><b>Restore access</b> &mdash; the admin can sign in again with the same admin role and the same credentials, and their status is <b>Active</b> or <b>Pending</b>.</li>'
+         '<li><b>Delete admin</b> &mdash; the admin has been removed from the Admins list and remains a user in Users.</li></ul>',
+    alt=[f'The admin&rsquo;s status is <b>Inactive</b> {B} the send icon on their row is disabled, and hovering it explains that their access must be restored first. The <b>More actions</b> menu remains available, so <b>Restore access</b> can still be clicked. See <a href="#br-07">BR-07</a>.',
+         f'The admin cancels a confirmation {B} nothing changes.',
+         f'The admin is deleted from their own details page instead {B} the page returns here and the row leaves the Admins list.']),
 
  'fr4': dict(fid='FR-04', name='View roles list',
     claim='A Full Access Admin can see every role — its reach (Full or Partial), how many of the nine modules it enables, how many admins hold it, and who changed it last. Full means every module is enabled; Partial means at least one is not.',
@@ -386,7 +397,6 @@ FRS = {
            'Admin clicks a row to open the role.'],
     post='&mdash;',
     alt=[f'The role is <b>Full Access Admin</b> {B} a crown marks it, the row opens read-only, and no row menu is offered.',
-         f'A role is opened from the eye icon {B} it opens read-only, with <b>Close</b> and no <b>Save</b>.',
          f'A role has no admins {B} the count shows 0; the role can still be assigned later.']),
 
  'fr5': dict(fid='FR-05', name='Create role',
@@ -464,12 +474,16 @@ DATA_MODEL = {
     ('Admin', 'One user who may operate the portal. Not a record of its own: it is a user in Users holding a role.', [
         ('User', 'Link to User', 'Yes', '&mdash;', 'The same record the Users page manages. Name and email come from there.'),
         ('Admin role', 'Link to Admin role', 'Yes', 'Full Access Admin', 'Exactly one. An admin with none set is treated as Full Access Admin.'),
-        ('Invitation sent', 'Date and time', 'No', '&mdash;', 'Recorded on each send; only the most recent send is kept.'),
-        ('First signed in', 'Date and time', 'No', '&mdash;', 'Set on the first sign-in. Until it is set, the account state is Pending.'),
-        ('Account state', 'Enum<div class="enum-vals">(Active &middot; Pending &middot; Inactive)</div>', 'Yes', 'Derived', 'See <a href="#br-01">BR-01</a>.'),
+        ('Status', 'Enum<div class="enum-vals">(Active &middot; Pending &middot; Inactive)</div>', 'Yes', 'Derived', 'See <a href="#br-01">BR-01</a>.'),
     ]),
  ],
- 'fr2': [],
+ 'fr2': [
+    ('Add Admin', 'The fields of the <b>Add Admin</b> dialog.', [
+        ('Name', 'Link to User', 'Yes', '&mdash;', 'Searches users who do not already hold portal access. The list opens on the third letter.'),
+        ('Email', 'Text', '&mdash;', '&mdash;', 'Read-only. Filled from the selected user as confirmation.'),
+        ('Role', 'Link to Admin role', 'Yes', '&mdash;', 'Starts empty. <b>Add</b> remains disabled until a role is selected.'),
+    ]),
+ ],
  'fr3': [],
  'fr4': [
     ('Admin role', 'A named set of permissions. One role has access to as much of the portal as its permissions allow.', [
@@ -501,16 +515,15 @@ DATA_MODEL = {
 # ---------------------------------------------------------------- business rules per FR
 RULES = {
  'fr1': [
-    ('Account state',
-     '<ul><li><b>Inactive</b> &mdash; the user is deactivated in Users; they cannot sign in.</li><li><b>Active</b> &mdash; the admin has signed in to the portal at least once.</li><li><b>Pending</b> &mdash; invited as an admin but has never signed in.</li></ul>The system derives it; it cannot be set by an admin.'),
+    ('Status',
+     '<ul><li><b>Inactive</b> &mdash; portal access was revoked; they cannot sign in.</li><li><b>Active</b> &mdash; portal access is allowed and the admin has signed in at least once.</li><li><b>Pending</b> &mdash; portal access is allowed but the admin has never signed in.</li></ul>Door activity never changes this state: an admin who opens doors daily but has never signed in is still <b>Pending</b>.'),
     ('This list and the Users list answer different questions',
      'Admins reports the portal account; Users reports door access. An admin with a group or a credential appears on both, with a different state on each.'),
-    ('Deactivating an admin is separate from disabling door access',
-     KIV('The two are different lifecycles: the portal account decides whether the admin can sign in, '
-         'and door access decides whether the user can open a door. The prototype stores both in one field today, '
-         'so disabling door access also shows the admin as Inactive. Separating them is still to be confirmed.')),
-    ('No role means Full Access',
-     'An admin record with no role set is treated as Full Access Admin everywhere, so every admin account always has access.'),
+    ('Revoking portal access is separate from disabling door access',
+     '<ul><li><b>Portal access</b> &mdash; determines whether the admin can sign in to Sentritec One. '
+     'Revoking it leaves their doors, credentials and group memberships untouched.</li>'
+     '<li><b>Door access</b> &mdash; determines whether the user can open a door. '
+     'Disabling it leaves their portal access and admin role untouched.</li></ul>'),
  ],
  'fr2': [
     ('Only an existing user can be made an admin',
@@ -519,14 +532,32 @@ RULES = {
      'Typing fewer than three letters leaves the list closed.'),
  ],
  'fr3': [
-    ('Removing an admin removes the user',
-     'There is no demotion. The confirmation states this, and the row leaves both the Admins list and the Users list.'),
-    ('Taking portal rights away without deleting the user',
-     KIV('Changing an admin back to an ordinary user, keeping their doors and credentials, is not supported today and is still to be confirmed.')),
+    ('Revoking portal access and deleting an admin are different actions',
+     'Neither one deletes the user. Both leave their door access, credentials and group memberships untouched, '
+     'and the user remains in Users either way.'
+     '<ul><li><b>Revoke access</b> &mdash; the admin keeps the admin role they hold and remains on the Admins list '
+     'with the status <b>Inactive</b>. They cannot sign in to Sentritec One until the access is restored.</li>'
+     '<li><b>Delete admin</b> &mdash; the admin is removed from the Admins list and no longer holds an admin role. '
+     'They can be added as an admin again through <b>Add Admin</b>.</li></ul>'
+     'Revoke is the action for an admin who should stop operating the portal for a time and return to it. '
+     'For example, Ali is on secondment: revoking his portal access stops him signing in, his keycard still opens the Finance doors, '
+     'and restoring the access returns him to the same admin role and the same credentials.'),
+    ('Resending an invitation does not change portal access',
+     '<ul><li>The send icon sends the invitation again and replaces the recorded send time.</li>'
+     '<li>It never changes the status: an admin who has never signed in remains <b>Pending</b>.</li>'
+     '<li>An admin whose status is <b>Inactive</b> cannot be sent one at all. The send icon is disabled on their row, '
+     'because the invitation would lead to a sign-in they cannot pass.</li>'
+     '<li><b>Restore access</b> is the only way to let a revoked admin back in.</li></ul>'),
+    ('Turning an admin back into an ordinary user',
+     'Use <b>Delete admin</b>. It removes them from the Admins list and leaves them a user in Users, with their door access, '
+     'credentials and group memberships.'),
  ],
  'fr4': [
-    ('Full and Partial describe modules only',
-     'Full means all nine modules are switched on. A Partial role may still hold nearly every permission, and a Full role may still have permissions trimmed inside its modules.'),
+    ('Reach',
+     '<ul><li><b>Full</b> &mdash; every module in the catalogue is enabled for the role.</li>'
+     '<li><b>Partial</b> &mdash; at least one module is disabled.</li></ul>'
+     'Reach counts modules, not permissions: a Partial role may still allow nearly every permission, '
+     'and a Full role may have permissions trimmed inside its modules.'),
     ('The system role is read-only everywhere it appears',
      'It opens with a Close button and no Save, and it has no row menu, so it can be inspected but never changed.'),
     ('The Dashboard is not a permission',
@@ -552,11 +583,11 @@ RULES = {
  ],
  'fr7': [
     ('A change to a role applies to its holders at once',
-     'The next page an affected admin opens follows the new permissions.'),
+     'The next page an affected admin opens applies the new permissions.'),
     ('A new permission arrives enabled',
      'Roles saved before the portal gained a permission treat it as enabled.'),
     ('Deleting a role that is in use',
-     KIV('The role leaves the list at once. What its holders fall back to — Full Access, no access, or a blocked delete — is still to be confirmed.')),
+     'The role leaves the list at once. What its holders fall back to — Full Access, no access, or a blocked delete — is still to be confirmed.'),
  ],
 }
 
@@ -601,7 +632,7 @@ code{background:#EDEEF4;color:var(--chrome);padding:0 4px;border-radius:3px}
 .gloss-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 14px 9px 11px;border:1px solid var(--rule-strong);border-radius:999px;background:var(--surface);color:var(--ink);font:inherit;font-size:13px;font-weight:600;font-family:Archivo,"IBM Plex Sans",sans-serif;cursor:pointer;box-shadow:var(--shadow);transition:border-color .15s,transform .15s,background .15s,color .15s}
 .gloss-btn:hover{border-color:var(--chrome-soft);transform:translateY(-1px)}
 .gloss-btn:focus-visible{outline:2px solid var(--chrome);outline-offset:2px}
-.gloss-btn svg{width:17px;height:17px;flex:none;color:var(--chrome);transition:color .15s}
+.gloss-btn svg{width:21px;height:21px;flex:none;color:var(--chrome);transition:color .15s}
 .gloss-btn[aria-expanded=true]{background:var(--chrome);color:#fff;border-color:var(--chrome)}
 .gloss-btn[aria-expanded=true] svg{color:#fff}
 .gloss-panel{width:min(380px,calc(100vw - 36px));max-height:min(70vh,560px);overflow:auto;padding:16px 18px;background:var(--surface);border:1px solid var(--rule-strong);border-radius:12px;box-shadow:0 2px 6px rgba(25,25,25,.06),0 18px 44px -18px rgba(25,25,25,.4);animation:glossIn .18s cubic-bezier(.2,.7,.3,1) both}
@@ -609,14 +640,18 @@ code{background:#EDEEF4;color:var(--chrome);padding:0 4px;border-radius:3px}
 .gloss-panel>b{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .gloss-search{position:sticky;top:-16px;margin:12px -2px 0;padding:4px 2px 6px;background:var(--surface);display:flex;align-items:center}
 .gloss-search svg{position:absolute;left:12px;width:15px;height:15px;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round}
-.gloss-search input{width:100%;padding:8px 10px 8px 32px;border:1px solid var(--rule-strong);border-radius:8px;font:inherit;font-size:13.5px;color:var(--ink);background:var(--ground);transition:border-color .15s,box-shadow .15s}
+.gloss-search input{width:100%;padding:8px 10px 8px 32px;border:1px solid var(--rule-strong);border-radius:18px;font:inherit;font-size:13.5px;color:var(--ink);background:var(--ground);transition:border-color .15s,box-shadow .15s}
 .gloss-search input:focus{outline:none;border-color:var(--chrome-soft);box-shadow:0 0 0 3px #EDEEF4;background:var(--surface)}
+/* The native search clear control renders as a bare square in some
+   browsers — replace it with a proper x drawn as a mask. */
+.gloss-search input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;height:14px;width:14px;cursor:pointer;background-color:var(--muted);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center/contain no-repeat}
+.gloss-search input::-webkit-search-cancel-button:hover{background-color:var(--ink)}
 .gloss-panel dt[hidden],.gloss-panel dd[hidden]{display:none}
 .gloss-empty{margin:12px 0 2px;font-size:13px;color:var(--muted)}
-.gloss-panel dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:7px 14px;font-size:13.2px;line-height:1.5}
+.gloss-panel dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:16px 18px;font-size:13.2px;line-height:1.55}
 .gloss-panel dt{font-weight:600;color:var(--ink);white-space:nowrap}
 .gloss-panel dd{margin:0;color:var(--muted)}
-@media (max-width:620px){.gloss-fab{top:12px;right:12px}.gloss-btn span{display:none}.gloss-btn{padding:10px;gap:0}.gloss-panel dl{grid-template-columns:1fr;gap:2px}.gloss-panel dd{margin-bottom:9px}}
+@media (max-width:620px){.gloss-fab{top:12px;right:12px}.gloss-btn span{display:none}.gloss-btn{padding:10px;gap:0}.gloss-panel dl{grid-template-columns:1fr;gap:3px}.gloss-panel dd{margin-bottom:13px}}
 @media print{.gloss-fab{display:none}}
 .legend{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;font-size:12.5px;color:var(--ink-soft)}
 .legend span{display:inline-flex;align-items:center;gap:8px}
@@ -682,7 +717,6 @@ table.mini{width:100%;border-collapse:collapse;font-size:12.6px;margin:2px 0}
 table.mini th{text-align:left;font-weight:600;color:var(--muted);background:#FAF9F7;padding:4px 8px;border:1px solid var(--rule)}
 table.mini td{padding:4px 8px;border:1px solid var(--rule);vertical-align:top;color:var(--ink-soft)}
 table.mini td:first-child{width:44%;font-weight:500;color:var(--ink)}
-table.sub tr.kiv td,table.mini tr.kiv td{background:#FFF3B0}
 .lu{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:#67718a;background:#fff;border:1px solid var(--rule);border-radius:999px;padding:3px 11px;white-space:nowrap}
 .lu.amber{color:#96540F;background:#FDF2E6;border-color:#F5C58F}
 .lu.red{color:#A32A20;background:#FDEDEB;border-color:#F3A79F}
@@ -699,11 +733,8 @@ figure.shot a:hover img{transform:translateY(-2px)}
 figure.shot figcaption{margin-top:7px;font-size:12.8px;color:var(--muted)}
 figure.shot figcaption b{color:var(--ink-soft)}
 @media (max-width:760px){.shots{grid-template-columns:1fr}}
-li.kiv-li{background:#FFF3B0;padding:2px 6px;margin-left:-6px;border-radius:3px}
-.kiv-inline{background:#FFF3B0;padding:1px 5px;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 table.spec li ol{margin:6px 0 2px;padding-left:20px}
 table.spec li ol li{margin-top:4px}
-.kiv-tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.08em;font-weight:500;color:#7A5A00;background:#FFE27A;border-radius:3px;padding:1px 5px;margin-left:6px;vertical-align:middle}
 @media (max-width:820px){table.spec>tbody>tr>th{width:120px}}
 footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--muted);max-width:74ch}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -758,7 +789,6 @@ figure.fig figcaption b{color:var(--ink-soft)}
 table.dm td:first-child{font-weight:600;color:var(--ink);width:16%}.dm-foot{margin:8px 0 0;font-size:12.8px;color:var(--muted)}
 table.dm td:nth-child(2),table.dm td:nth-child(3):not(:last-child){white-space:nowrap}table.dm .enum-vals{white-space:normal;max-width:200px;font-size:12.3px;line-height:1.5;color:var(--muted);margin-top:3px}.car{position:relative;margin-top:8px}.car-vp{overflow:hidden}.car-track{display:flex;transition:transform .35s cubic-bezier(.2,.7,.3,1)}.car-track>figure{flex:0 0 100%;min-width:100%;margin:0;padding-top:8px;animation:none}.car-btn{position:absolute;top:45%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:1px solid var(--rule-strong);background:var(--surface);color:var(--chrome);font-size:20px;line-height:1;cursor:pointer;box-shadow:var(--shadow);z-index:2;display:flex;align-items:center;justify-content:center;padding:0}.car-prev{left:10px}.car-next{right:10px}.car-btn:hover:not(:disabled){background:var(--sunk);border-color:var(--chrome-soft);color:var(--chrome)}.car-btn:disabled{opacity:.3;cursor:default}.car-dots{display:flex;gap:7px;justify-content:center;margin-top:10px}.car-dots span{width:8px;height:8px;border-radius:50%;background:var(--rule-strong);cursor:pointer}.car-dots span.on{background:var(--chrome)}
 table.dm th:last-child,table.dm td:last-child{width:38%;min-width:220px}
-tr.kiv td{background:#FFF3B0}
 .ui-label{margin-top:18px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.14em;color:var(--muted)}
 .shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:8px}
 figure.shot{margin:0;animation:none;padding:0}
@@ -773,7 +803,7 @@ figure.shot figcaption b{color:var(--ink-soft)}
 </style>
 <div class="gloss-fab">
   <button type="button" class="gloss-btn" id="glossBtn" aria-expanded="false" aria-controls="glossPanel">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H19v3H6.5A2.5 2.5 0 0 1 4 20.5z"/><path d="M8 7.5h7M8 11h5"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.2H19.7v17H6.5a2.1 2.1 0 0 1 0-4.2H19.7"/><path d="M6.5 3.2a2.1 2.1 0 0 0-2.1 2.1v12.9a2.1 2.1 0 0 0 2.1 2.1"/><path d="M9 8.5h7.5M9 11.9h5"/></svg>
     <span>Glossary</span>
   </button>
   <div class="gloss-panel" id="glossPanel" hidden>
@@ -940,7 +970,7 @@ apply();
 # ================================================================ PAGE (no edits needed below)
 def li(t):
     if t.startswith('[KIV] '):
-        return f'<li class="kiv-li">{t[6:]} <span class="kiv-tag">KIV</span></li>'
+        return f'<li>{t[6:]}</li>'
     return f'<li>{t}</li>'
 
 def table(headers, rows, cls='sub', merge_first=False):
@@ -948,8 +978,7 @@ def table(headers, rows, cls='sub', merge_first=False):
     body, i, rows = [], 0, list(rows)
     while i < len(rows):
         r = rows[i]
-        kiv = any('kiv-tag' in c for c in r)
-        cls_ = ' class="kiv"' if kiv else ''
+        cls_ = ''
         span = 1
         if merge_first:
             while i + span < len(rows) and rows[i + span][0] == r[0]:
@@ -958,8 +987,7 @@ def table(headers, rows, cls='sub', merge_first=False):
         body.append(f'<tr{cls_}>' + first + ''.join(f'<td>{c}</td>' for c in r[1:]) + '</tr>')
         for j in range(1, span):
             rj = rows[i + j]
-            kivj = ' kiv' if any('kiv-tag' in c for c in rj) else ''
-            body.append(f'<tr class="cont{kivj}">' + ''.join(f'<td>{c}</td>' for c in rj[1:]) + '</tr>')
+            body.append('<tr class="cont">' + ''.join(f'<td>{c}</td>' for c in rj[1:]) + '</tr>')
         i += span
     return (f'<table class="{cls}"><thead><tr>' + ''.join(f'<th>{h}</th>' for h in headers) + '</tr></thead><tbody>' +
             ''.join(body) + '</tbody></table>')
@@ -1018,7 +1046,7 @@ parts.append(f'''<section class="sec" id="s2"><h2><span class="num">2</span>Syst
 
 # 3 Module Specification
 parts.append(f'''<section class="sec" id="s3"><h2><span class="num">3</span>Module Specification</h2>
-<div class="module"><h3>{MODULE_QUESTION}</h3>{MODULE_INTRO}<figure class="fig" id="fig-1" style="margin:18px 0 0"><div class="canvas" style="max-width:660px;margin:0 auto;padding:18px">{CONCEPT_FIG}</div><figcaption><b>Figure 1</b> — an admin holds one role; the role decides which modules of the portal they may operate</figcaption></figure></div>
+<div class="module"><h3>{MODULE_QUESTION}</h3>{MODULE_INTRO}<figure class="fig" id="fig-1" style="margin:18px 0 0"><div class="canvas" style="max-width:660px;margin:0 auto;padding:18px">{CONCEPT_FIG}</div><figcaption><b>Figure 1</b> — an admin holds one role; the role determines which modules of the portal they may access</figcaption></figure></div>
 <h3 id="n3-1"><span class="num">3.1</span>Purpose</h3><p class="body">{MODULE_PURPOSE}</p>
 <h3 id="n3-2"><span class="num">3.2</span>Actors</h3>
 {table(['Role', 'Interaction', 'Where'], ACTORS, merge_first=True)}
@@ -1119,5 +1147,13 @@ if inline:
         return 'data:' + kind + ';base64,' + base64.b64encode(open(path, 'rb').read()).decode()
     import re as _re
     html = _re.sub(r'(' + _re.escape(UI_DIR) + r'/[^"\']+)', embed, html)
+# --- style gate -------------------------------------------------------------
+# The writing rules are mechanical here so a banned word cannot reach the
+# page. Scans the DOCUMENT CONTENT block above and exits without writing
+# if anything fails. See docs/srs/_srs_style.py.
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '.'))
+import _srs_style
+_srs_style.check(_os.path.abspath(__file__), 198, 584)
+
 open(out, 'w', encoding='utf-8').write(html)
 print('ok', out, f'({len(html)//1024} KB)')
