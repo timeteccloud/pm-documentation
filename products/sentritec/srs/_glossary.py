@@ -1,0 +1,170 @@
+"""
+The glossary for every SRS.
+
+One list, shared by all the documents. Terms used to live in each
+generator, so a term appearing in two documents was written twice and
+drifted: Geofence said "around a site" in one and "around a building"
+in another, Enum had three wordings, KIV four. Every shared term
+differed from every other copy.
+
+A generator writes:
+
+    GLOSSARY = glossary()
+
+and gets all of it. A reader moving between documents meets the same
+definition everywhere, and a term is corrected in one place.
+
+Entries follow the glossary rule in the template: define a THING, in
+the shape 'A <category> that <what sets it apart>.', plus at most one
+more sentence carrying the fact that stops a misreading. Not behaviour
+(that is an FR), not a constraint (that is a business rule), and never
+the values of an enum.
+"""
+
+TERMS = {
+    'Access level':
+        'A named set of doors and the times a user may present a credential '
+        'at them.',
+    'Access user':
+        'A user who opens doors but does not operate the portal.',
+    'Access level schedule':
+        'The schedule on an access level, naming when its users may present a '
+        'credential: Access Granted and No Access intervals.',
+    'Admin':
+        'A user who operates the portal. Every admin is also a user in '
+        'Users.',
+    'Admin role':
+        'A named set of permissions. An admin holds exactly one.',
+    'App access':
+        'The state of a user’s Sentritec Pass app: Not invited, Invited, In '
+        'use or Revoked.',
+    'Building':
+        'A structure at a real street address inside a site. A building '
+        'groups floors; its address, geofence and Wi-Fi allow-list belong '
+        'to it.',
+    'Bulk-actions bar':
+        'The toolbar shown above the table while rows are selected; each '
+        'action applies to every selected row.',
+    'Card':
+        'a panel on the Dashboard covering one subject, such as Device or '
+        'Door.',
+    'CCTV':
+        'Security cameras linked to doors. Not implemented yet.',
+    'Company directory':
+        'The organisation&amp;#x27;s identity provider (IdP), such as '
+        'Microsoft Entra ID or Google Workspace.',
+    'Credential':
+        'A means of opening a door: a PIN, a keycard, the user’s face, or '
+        'the Sentritec Pass app.',
+    'Credential gap':
+        'A user can reach a door through a group but does not hold the '
+        'credential the door requires.',
+    'CSV':
+        'A plain-text spreadsheet format, one user per row; used for '
+        'import.',
+    'Custom role':
+        'Any admin role created in this module, as opposed to the system '
+        'role Full Access Admin.',
+    'Danger permission':
+        'A permission with a real-world consequence, such as opening a door '
+        'or running a lockdown; marked amber so it is granted deliberately.',
+    'Direct parent':
+        'The level immediately above: a door&amp;rsquo;s floor, a '
+        'floor&amp;rsquo;s building, a building&amp;rsquo;s site.',
+    'Door schedule':
+        'The schedule on a door, naming the state the door is in through '
+        'the day.',
+    'Door state':
+        'The behaviour of a door at a given time: Access Controlled, '
+        'Unlocked, Card + PIN, or Locked.',
+    'Door':
+        'A physical opening on a floor, bound to a device.',
+    'Enum':
+        'A field with exactly one value from a fixed list. The valid values '
+        'are named in the Rules column.',
+    'External ID':
+        'A stable identifier from the HRIS or IdP, such as an employee '
+        'number; import matches on it first.',
+    'Filter':
+        'A control above a column that hides every row not matching it.',
+    'Floor':
+        'A level inside a building. A floor contains doors.',
+    'Free passage':
+        'An Unlocked window on a door schedule: anyone may walk through, '
+        'with no credential.',
+    'Full Access Admin':
+        'The system role. It has access to everything and cannot be changed '
+        'or deleted.',
+    'Geofence':
+        'The boundary drawn around a building; remote unlock works only '
+        'inside it.',
+    'Group membership':
+        'The link that places a user in a user group and grants them its '
+        'door access.',
+    'Held open':
+        'a door left open longer than its 60-second limit.',
+    'Invitation':
+        'The email containing the link a user opens to sign in to the '
+        'Sentritec Pass app.',
+    'Module':
+        'One section of the permission catalogue: Organization, Devices, '
+        'Users, Doors / Access Levels, Schedules, Temporary Keys, Reports, '
+        'Settings, and Privacy &amp;amp; Personal Info.',
+    'Occupancy':
+        'the number of users on site at a point in time.',
+    'On alarm':
+        'a door forced open or tampered with, and not yet cleared.',
+    'Permission':
+        'One grant: a View or an Edit on a sub-module, or an Allow on an '
+        'action.',
+    'Personal information':
+        'The details a role may see and change about a user: their email, '
+        'photo, credentials, app settings and door history.',
+    'Pop-up':
+        'a window that opens over the Dashboard and closes without leaving '
+        'the page.',
+    'Portal access':
+        'The right to sign in to Sentritec One and operate it. Separate '
+        'from door access.',
+    'Reach':
+        'The share of the portal a role has access to, shown on the roles '
+        'list as Full or Partial.',
+    'SCIM':
+        'The protocol that syncs users and groups from the company '
+        'directory; records provisioned this way are marked SCIM.',
+    'Scope':
+        'The part of the organisation the Dashboard is showing: all sites, '
+        'one site, or one building.',
+    'Site':
+        'The top level of the structure: a named place such as a campus or '
+        'a branch. A site groups buildings.',
+    'Source':
+        'The origin of a record: Manual (created in Sentritec One) or SCIM '
+        '(synced from the company directory).',
+    'Sub-module':
+        'A page or tab inside a module, such as Doors inside Doors / Access '
+        'Levels.',
+    'Tooltip':
+        'a small label that appears while pointing at an item.',
+    'Unassigned':
+        'The state of a provisioned device that is not yet placed on a '
+        'floor. The Dashboard lists these as Unassigned devices.',
+    'Uptime':
+        'the share of time devices were online.',
+    'User Admin':
+        'A customer administrator who manages the organisation in Sentritec '
+        'One.',
+    'User group':
+        'A named set of users assigned access levels; every member opens '
+        'the doors those levels grant.',
+    'Validity period':
+        'The date range within which a user may open doors.',
+    'Wi-Fi allow-list':
+        'The networks whose connection counts as on-premises for app '
+        'unlocks at a building.',
+}
+
+
+def glossary():
+    """Every term, sorted for display. Shared by every SRS."""
+    return sorted(TERMS.items(), key=lambda e: e[0].lower())
