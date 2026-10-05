@@ -51,7 +51,7 @@ TERMS = {
     'CCTV':
         'Security cameras linked to doors. Not implemented yet.',
     'Company directory':
-        'The organisation&amp;#x27;s identity provider (IdP), such as '
+        'The organisation’s identity provider (IdP), such as '
         'Microsoft Entra ID or Google Workspace.',
     'Credential':
         'A means of opening a door: a PIN, a keycard, the user’s face, or '
@@ -69,8 +69,8 @@ TERMS = {
         'A permission with a real-world consequence, such as opening a door '
         'or running a lockdown; marked amber so it is granted deliberately.',
     'Direct parent':
-        'The level immediately above: a door&amp;rsquo;s floor, a '
-        'floor&amp;rsquo;s building, a building&amp;rsquo;s site.',
+        'The level immediately above: a door’s floor, a '
+        'floor’s building, a building’s site.',
     'Door schedule':
         'The schedule on a door, naming the state the door is in through '
         'the day.',
@@ -112,7 +112,7 @@ TERMS = {
     'Module':
         'One section of the permission catalogue: Organization, Devices, '
         'Users, Doors / Access Levels, Schedules, Temporary Keys, Reports, '
-        'Settings, and Privacy &amp;amp; Personal Info.',
+        'Settings, and Privacy & Personal Info.',
     'Occupancy':
         'the number of users on site at a point in time.',
     'On alarm':
