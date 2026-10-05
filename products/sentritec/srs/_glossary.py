@@ -92,6 +92,9 @@ TERMS = {
     'Free passage':
         'An Unlocked window on a door schedule: anyone may walk through, '
         'with no credential.',
+    'Feature':
+        'One thing inside a module that a role can be granted: a page such '
+        'as Doors, or something an admin does there such as Remote Unlock.',
     'Full Access Admin':
         'The system role. It has access to everything and cannot be changed '
         'or deleted.',
@@ -115,8 +118,8 @@ TERMS = {
     'On alarm':
         'a door forced open or tampered with, and not yet cleared.',
     'Permission':
-        'One grant: a View or an Edit on a sub-module, or an Allow on an '
-        'action.',
+        'One grant on one feature: a View, an Edit, or both. A feature the '
+        'admin does, such as a remote unlock, has an Edit only.',
     'Personal information':
         'The details a role may see and change about a user: their email, '
         'photo, credentials, app settings and door history.',
@@ -141,9 +144,6 @@ TERMS = {
     'Source':
         'The origin of a record: Manual (created in Sentritec One) or SCIM '
         '(synced from the company directory).',
-    'Sub-module':
-        'A page or tab inside a module, such as Doors inside Doors / Access '
-        'Levels.',
     'Tooltip':
         'a small label that appears while pointing at an item.',
     'Unassigned':

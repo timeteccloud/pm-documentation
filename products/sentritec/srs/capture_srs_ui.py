@@ -72,6 +72,35 @@ SHOTS = {
              mark=(43, 15, 66, 38)),
         # Shot on Nadia Rahman's row — her portal access is revoked, so
         # the menu reads Restore access rather than Revoke access.
+        # FR-06 trigger: the Assigned Admin pane in the role editor's
+        # left rail. Opened from the custom role's Edit role menu item.
+        dict(file='06-trigger-pane.webp',
+             route='/user-admin/settings/admins?tab=roles',
+             click='tbody tr:last-child td:last-child button:last-of-type',
+             then_click="[...document.querySelectorAll('.MuiMenuItem-root')].find(x=>x.textContent.includes('Edit role'))",
+             crop=(392, 150, 672, 340),
+             mark=(10, 118, 254, 170),
+             wait=5000),
+        # FR-06 step 2: the edit-assignment icon on the Assigned Admin
+        # pane. Measured at (1296,105), 26px square.
+        dict(file='06-trigger-edit.webp',
+             route='/user-admin/settings/admins?tab=roles',
+             click='tbody tr:last-child td:last-child button:last-of-type',
+             then_click=("(()=>{[...document.querySelectorAll('.MuiMenuItem-root')]"
+                         ".find(x=>x.textContent.includes('Edit role')).click();"
+                         "return new Promise(r=>setTimeout(()=>{[...document.querySelectorAll('button')]"
+                         ".find(b=>/Assigned Admin/.test(b.textContent)).click();r(null);},900));})()"),
+             crop=(1282, 91, 1324, 133),
+             mark=(8, 8, 36, 36),
+             wait=5000),
+        # FR-07: the delete confirmation for a role admins still hold.
+        dict(file='07-delete-role.webp',
+             route='/user-admin/settings/admins?tab=roles',
+             click='tbody tr:last-child td:last-child button:last-of-type',
+             then_click=("[...document.querySelectorAll('.MuiMenuItem-root')]"
+                         ".find(x=>x.textContent.includes('Delete role'))"),
+             crop=(628, 274, 1104, 630),
+             wait=5000),
         dict(file='03-trigger-menu.webp',
              route='/user-admin/settings/admins',
              click='tbody tr:last-child td:last-child button:last-of-type',
@@ -128,14 +157,14 @@ def serve() -> socketserver.TCPServer:
 
 
 def capture(chrome: str, route: str, out_png: Path, wait: int,
-            click: str = None) -> None:
+            click: str = None, then_click: str = None) -> None:
     """Shoot one route. A plain shot goes through Chrome's --screenshot; a
     shot that needs a control opened first (`click`, a CSS selector) is
     driven over the DevTools protocol, because --screenshot cannot
     interact with the page."""
     url = f'http://127.0.0.1:{PORT}{route}'
     if click:
-        return capture_after_click(chrome, url, out_png, wait, click)
+        return capture_after_click(chrome, url, out_png, wait, click, then_click)
     profile = tempfile.mkdtemp(prefix='srs-chrome-')
     try:
         subprocess.run([
@@ -157,7 +186,7 @@ def capture(chrome: str, route: str, out_png: Path, wait: int,
 
 
 def capture_after_click(chrome: str, url: str, out_png: Path, wait: int,
-                        selector: str) -> None:
+                        selector: str, then_click: str = None) -> None:
     """Open the page, click `selector`, let the menu settle, then shoot.
     Speaks raw CDP over the debugging port, so there is no Playwright or
     Puppeteer dependency to install."""
@@ -207,6 +236,14 @@ def capture_after_click(chrome: str, url: str, out_png: Path, wait: int,
             'awaitPromise': False,
         })
         time.sleep(0.6)                  # menu open + transition
+        if then_click:
+            # A second step — e.g. a menu item that opens a dialog. The
+            # expression returns the element; we click it here.
+            send_cdp(ws, 4, 'Runtime.evaluate', {
+                'expression': '(%s)?.click()' % then_click,
+                'awaitPromise': False,
+            })
+            time.sleep(1.4)
         res = send_cdp(ws, 3, 'Page.captureScreenshot', {'format': 'png'})
         out_png.write_bytes(base64.b64decode(res['result']['data']))
     finally:
@@ -327,7 +364,7 @@ def main() -> None:
             for shot in shots:
                 tmp = Path(tempfile.gettempdir()) / 'srs-shot.png'
                 capture(chrome, shot['route'], tmp, shot.get('wait', 4000),
-                        shot.get('click'))
+                        shot.get('click'), shot.get('then_click'))
                 if not tmp.exists():
                     print(f'  FAILED {shot["file"]} — no image produced')
                     continue

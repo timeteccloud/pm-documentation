@@ -260,7 +260,7 @@ MODULE_INTRO = (
     '<ul class="body" style="margin-top:4px"><li>a user in <b>Finance</b>, which opens doors for him \u2014 managed in the Users module</li>'
     '<li>an admin holding <b>Full Access Admin</b>, which gives him access to every module of the portal — managed here, in Settings &rarr; Admins &amp; Roles</li></ul>'
 )
-CONCEPT_FIG = '<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="An admin holds one role; the role determines which modules of the portal they may access. Four of the eight modules are shown." font-family="IBM Plex Sans, sans-serif" style="min-width:0"><text x="100" y="34" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" letter-spacing="2" fill="#6E6B66">ADMIN</text><text x="360" y="34" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" letter-spacing="2" fill="#6E6B66">ROLE</text><text x="600" y="34" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" letter-spacing="2" fill="#6E6B66">PORTAL MODULES</text><circle cx="100" cy="130" r="11" fill="#191919"/><path d="M83 167 a17 17 0 0 1 34 0 z" fill="#191919"/><text x="100" y="196" text-anchor="middle" font-size="13" fill="#191919" font-weight="600">Ali</text><path d="M140 150 L280 150" stroke="#CFCBC2" stroke-width="2" fill="none"/><text x="205" y="138" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1.5" fill="#6E6B66">HOLDS ONE</text><rect x="280" y="123" width="160" height="54" rx="10" fill="none" stroke="#8389B5" stroke-width="1.8"/><text x="360" y="147" text-anchor="middle" font-size="12.5" fill="#3E3E3C">Full Access Admin</text><text x="360" y="163" text-anchor="middle" font-size="10.5" fill="#6E6B66">a named set of permissions</text><path d="M440 150 L530 77" stroke="#CFCBC2" stroke-width="2" fill="none"/><rect x="530" y="58" width="150" height="38" rx="10" fill="none" stroke="#191919" stroke-width="1.6"/><text x="605" y="82" text-anchor="middle" font-size="12.5" fill="#3E3E3C">Users</text><path d="M440 150 L530 135" stroke="#CFCBC2" stroke-width="2" fill="none"/><rect x="530" y="116" width="150" height="38" rx="10" fill="none" stroke="#191919" stroke-width="1.6"/><text x="605" y="140" text-anchor="middle" font-size="11" fill="#3E3E3C">Doors / Access Levels</text><path d="M440 150 L530 193" stroke="#CFCBC2" stroke-width="2" fill="none"/><rect x="530" y="174" width="150" height="38" rx="10" fill="none" stroke="#191919" stroke-width="1.6"/><text x="605" y="198" text-anchor="middle" font-size="12.5" fill="#3E3E3C">Devices</text><path d="M440 150 L530 251" stroke="#CFCBC2" stroke-width="2" fill="none"/><rect x="530" y="232" width="150" height="38" rx="10" fill="none" stroke="#191919" stroke-width="1.6"/><text x="605" y="256" text-anchor="middle" font-size="12.5" fill="#3E3E3C">Settings</text><text x="605" y="290" text-anchor="middle" font-size="15" fill="#6E6B66" letter-spacing="2">&#8230;</text><text x="487" y="108" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1.5" fill="#6E6B66">GRANTS</text></svg>'
+CONCEPT_FIG = '<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="An admin holds one role; the role determines which modules of the portal they may access. Some of the modules are shown." font-family="IBM Plex Sans, sans-serif" style="min-width:0"><text x="100" y="34" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" letter-spacing="2" fill="#6E6B66">ADMIN</text><text x="360" y="34" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" letter-spacing="2" fill="#6E6B66">ROLE</text><text x="600" y="34" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" letter-spacing="2" fill="#6E6B66">PORTAL MODULES</text><circle cx="100" cy="130" r="11" fill="#191919"/><path d="M83 167 a17 17 0 0 1 34 0 z" fill="#191919"/><text x="100" y="196" text-anchor="middle" font-size="13" fill="#191919" font-weight="600">Ali</text><path d="M140 150 L280 150" stroke="#CFCBC2" stroke-width="2" fill="none"/><text x="205" y="138" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1.5" fill="#6E6B66">HOLDS ONE</text><rect x="280" y="123" width="160" height="54" rx="10" fill="none" stroke="#8389B5" stroke-width="1.8"/><text x="360" y="147" text-anchor="middle" font-size="12.5" fill="#3E3E3C">Full Access Admin</text><text x="360" y="163" text-anchor="middle" font-size="10.5" fill="#6E6B66">a named set of permissions</text><path d="M440 150 L530 77" stroke="#CFCBC2" stroke-width="2" fill="none"/><rect x="530" y="58" width="150" height="38" rx="10" fill="none" stroke="#191919" stroke-width="1.6"/><text x="605" y="82" text-anchor="middle" font-size="12.5" fill="#3E3E3C">Users</text><path d="M440 150 L530 135" stroke="#CFCBC2" stroke-width="2" fill="none"/><rect x="530" y="116" width="150" height="38" rx="10" fill="none" stroke="#191919" stroke-width="1.6"/><text x="605" y="140" text-anchor="middle" font-size="11" fill="#3E3E3C">Doors / Access Levels</text><path d="M440 150 L530 193" stroke="#CFCBC2" stroke-width="2" fill="none"/><rect x="530" y="174" width="150" height="38" rx="10" fill="none" stroke="#191919" stroke-width="1.6"/><text x="605" y="198" text-anchor="middle" font-size="12.5" fill="#3E3E3C">Devices</text><path d="M440 150 L530 251" stroke="#CFCBC2" stroke-width="2" fill="none"/><rect x="530" y="232" width="150" height="38" rx="10" fill="none" stroke="#191919" stroke-width="1.6"/><text x="605" y="256" text-anchor="middle" font-size="12.5" fill="#3E3E3C">Settings</text><text x="605" y="290" text-anchor="middle" font-size="15" fill="#6E6B66" letter-spacing="2">&#8230;</text><text x="487" y="108" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1.5" fill="#6E6B66">GRANTS</text></svg>'
 MODULE_PURPOSE = ('To give the admin one place to grant portal access to an existing user, remove it, and control which modules each role can access.')
 _ul = lambda items: '<ul>' + ''.join(f'<li>{x}</li>' for x in items) + '</ul>'
 ACTORS = [
@@ -314,13 +314,13 @@ f.n('e_save', 2, 1, ['Save clicked'], 'system')
 f.n('e_end', 3, 1, ['Applies to holders', 'at once'], 'ok')
 
 f.n('d_menu', 0, 2, ['Delete role clicked'], 'start')
-f.n('d_go', 1, 2, ['No confirmation', 'asked'], 'alt')
+f.n('d_go', 1, 2, ['Confirmation asked', 'what happens to holders'], 'alt')
 f.n('d_end', 2, 2, ['Role leaves the list'], 'ok')
 
 f.e('s_row', 's_view'); f.e('s_view', 's_end')
 f.e('e_menu', 'e_edit'); f.e('e_edit', 'e_save'); f.e('e_save', 'e_end')
 f.e('d_menu', 'd_go'); f.e('d_go', 'd_end')
-figures.append(dict(id='fr7', svg=f.render('The system role can only be viewed; a custom role can be edited, which applies to its holders at once, or deleted without a confirmation.')))
+figures.append(dict(id='fr7', svg=f.render('The system role can only be viewed; a custom role can be edited, which applies to its holders at once, or deleted behind a confirmation.')))
 
 # ---------------------------------------------------------------- FR definitions
 FRS = {
@@ -394,7 +394,7 @@ FRS = {
          f'The admin is deleted from their own details page instead {B} the page returns here and the row leaves the Admins list.']),
 
  'fr4': dict(fid='FR-04', name='View roles list',
-    claim='A Full Access Admin can see every role in one table \u2014 its name, its access (Full or Partial), how many of the nine modules it enables, how many admins hold it, and who last updated it with the date. Each row has a view icon, and a custom role also has a More actions icon.',
+    claim='A Full Access Admin can see every role in one table \u2014 its name, its access (Full or Partial), how many permissions it grants, how many admins hold it, and who last updated it with the date. Each row has a view icon, and a custom role also has a More actions icon.',
     actor='Full Access Admin',
     surface='Web',
     trigger='The admin opens the <b>Roles &amp; Permissions</b> tab.',
@@ -402,12 +402,11 @@ FRS = {
     steps=['Admin opens the <b>Roles &amp; Permissions</b> tab beside Admins.',
            'Admin clicks the view icon to open the role read-only.'],
     post='&mdash;',
-    alt=[f'The role is <b>Full Access Admin</b> {B} a crown marks the name, and the row offers the view icon only. See <a href="#br-11">BR-11</a>.',
-         f'A custom role row is clicked {B} the role opens in the editor, ready to change.',
+    alt=[f'The role is <b>Full Access Admin</b> {B} a crown marks the name, and its <b>More actions</b> menu offers <b>Assign admin</b> only. See <a href="#br-11">BR-11</a>.',
          f'No admin holds the role {B} the <b>Admin</b> count shows 0. The role can be given to an admin later from its <b>Assigned Admin</b> pane (<a href="#fr-06">FR-06</a>).']),
 
  'fr5': dict(fid='FR-05', name='Create role',
-    claim='A Full Access Admin can create a role by naming it and trimming the permissions it starts with. A new role opens with every module and every permission enabled.',
+    claim='A Full Access Admin can create a role by naming it and selecting the modules and permissions it grants.',
     actor='Full Access Admin',
     surface='Web',
     trigger='The admin clicks <b>New Role</b> on the Roles &amp; Permissions tab.',
@@ -419,9 +418,9 @@ FRS = {
            'Admin clicks <b>Create</b>.'],
     post='The role exists on the roles list, recorded against the admin who created it and today&rsquo;s date.',
     alt=[f'The <b>Role Name</b> is empty {B} the field is outlined in red and the role is not created.',
-         f'A permission is hard to find {B} the search box narrows the list to modules and sub-modules matching what is typed.',
-         f'The role should start from nothing {B} <b>Disable All</b> clears every module, and <b>Enable All</b> restores them.',
-         f'A module is toggled off {B} its permissions stop counting towards the module tally and cannot be checked until it is toggled back on.',
+         f'A permission is hard to find {B} the search box narrows the list to modules and features matching what is typed.',
+         f'The role grants few permissions {B} <b>Disable All</b> clears every module, and the admin checks only the ones the role needs. <b>Enable All</b> restores them.',
+         f'A module is toggled off {B} the count on its card drops to zero and its permissions cannot be checked until it is toggled back on.',
          f'A permission is marked amber {B} granting it has a real-world consequence. See <a href="#br-15">BR-15</a>.',
          f'The admin clicks <b>Cancel</b> {B} nothing is created.']),
 
@@ -429,36 +428,41 @@ FRS = {
     claim='A Full Access Admin can set which admins hold a role from its Assigned Admin pane. Assigning a role to a user who is not yet an admin makes them one when the role is saved.',
     actor='Full Access Admin',
     surface='Web',
-    trigger='The admin opens an existing role and selects <b>Assigned Admin</b>.',
+    trigger='The admin opens an existing role and selects <b>Assigned Admin</b> in the left rail.'
+            + '<img src="ui/admins-roles/06-trigger-pane.webp" alt="Assigned Admin in the role editor left rail" style="display:block;margin:6px 0 2px;max-width:240px;border:1px solid var(--rule);border-radius:8px;background:#fff">',
     pre=['The role already exists. The pane is not offered while a role is being created.'],
     steps=['Admin opens the role and selects <b>Assigned Admin</b>. The admins holding the role are listed by name and email.',
-           'Admin clicks the edit icon to change who holds the role.',
+           'Admin clicks the edit icon to change who holds the role.'
+           + '<img src="ui/admins-roles/06-trigger-edit.webp" alt="Edit assigned admins icon" style="display:block;margin:6px 0 2px;max-width:56px;border:1px solid var(--rule);border-radius:8px;background:#fff">',
            'Admin searches for a user to give the role to, or unchecks an admin to take it away.',
            'Admin clicks <b>Save</b>.'],
     post='Every admin checked holds the role, and every admin unchecked no longer holds it.',
-    alt=[f'The role is open read-only {B} the pane lists who holds the role and offers no edit icon.',
+    alt=[f'The role is <b>Full Access Admin</b> {B} the pane offers the same edit icon and <b>Save</b>, so who holds it can be changed. Its name and permissions remain locked. See <a href="#br-11">BR-11</a>.',
          f'No admin holds the role {B} the pane lists nobody.',
          f'The admin clicks <b>Cancel</b> {B} the assignment is not saved. See <a href="#br-18">BR-18</a>.',
-         f'A user who is not an admin is given the role {B} they become an admin when the role is saved.']),
+         f'A user who is not an admin is given the role {B} they become an admin when the role is saved, and the invitation is sent to them.']),
 
  'fr7': dict(fid='FR-07', name='Edit / delete role',
-    claim='A Full Access Admin can edit or delete a custom role from its More actions menu. The system role offers neither.',
+    claim='A Full Access Admin can edit or delete a custom role from its More actions menu.',
     actor='Full Access Admin',
     surface='Web',
-    trigger='The admin opens the <b>More actions</b> menu on a custom role, or clicks the row.',
+    trigger='The admin opens the <b>More actions</b> menu on a custom role.',
     pre=['The role is a custom role, not the system role.'],
     steps='<b>EDIT ROLE</b><ol>'
-          '<li>Admin opens the <b>More actions</b> menu and clicks <b>Edit role</b>, or clicks the row.</li>'
+          '<li>Admin opens the <b>More actions</b> menu and clicks <b>Edit role</b>.</li>'
           '<li>Admin renames the role, changes its permissions, or changes who holds it.</li>'
           '<li>Admin clicks <b>Save</b>.</li>'
           '</ol>'
           '<b style="display:block;margin-top:18px">DELETE ROLE</b><ol>'
-          '<li>Admin opens the <b>More actions</b> menu and clicks <b>Delete role</b>. The role leaves the list.</li>'
+          '<li>Admin opens the <b>More actions</b> menu and clicks <b>Delete role</b>.</li>'
+          '<li>A confirmation is displayed. If admins hold the role, it asks what happens to them.</li>'
+          '<li>Admin clicks <b>Delete</b>. The role leaves the list.</li>'
           '</ol>',
     post='<ul><li><b>Edit role</b> &mdash; the role has the new name and permissions, recorded against the admin who saved it and today&rsquo;s date.</li>'
          '<li><b>Delete role</b> &mdash; the role no longer exists.</li></ul>',
-    alt=[f'The role is <b>Full Access Admin</b> {B} no <b>More actions</b> icon is offered, and clicking the row opens it read-only. See <a href="#br-11">BR-11</a>.',
-         f'<b>Delete role</b> is clicked {B} the role leaves the list at once, with no confirmation asked. See <a href="#br-22">BR-22</a>.',
+    alt=[f'The role is <b>Full Access Admin</b> {B} its <b>More actions</b> menu offers <b>Assign admin</b> only, so the role can be neither edited nor deleted. See <a href="#br-11">BR-11</a>.',
+         f'An admin holds the role {B} the confirmation asks whether they move to another role or lose portal access, and <b>Delete</b> is refused until one is chosen. See <a href="#br-24">BR-24</a>.',
+         f'The admin cancels the delete confirmation {B} the role is not deleted.',
          f'The admin clicks <b>Cancel</b> {B} the changes are not saved.']),
 }
 
@@ -468,13 +472,14 @@ UI = {
  'fr1': [('01-admin-list.webp', 'Settings → Admins & Roles, Admins tab. Five admins, one still Pending.', 'wide')],
  'fr2': [('02-add-admin.webp', 'Add Admin. The name field searches users who are not yet admins; the email fills in read-only.', '')],
  'fr3': [],
- 'fr4': [('04-roles-list.webp', 'The Roles & Permissions tab. The crown marks the system role, whose row offers the view icon only.', 'wide')],
- 'fr5': [('05-new-role.webp', 'New Role — every module enabled, with its permission tally on the right.', 'wide group'),
-         ('05-new-role-users-module.webp', 'The Users module opened, with its sub-modules and their View and Edit checkboxes.', 'wide group'),
+ 'fr4': [('04-roles-list.webp', 'The Roles & Permissions tab. The crown marks the system role, which cannot be edited or deleted.', 'wide')],
+ 'fr5': [('05-new-role.webp', 'New Role — every module enabled, each card showing how many of its permissions are granted.', 'wide group'),
+         ('05-new-role-users-module.webp', 'The Users module opened, with its features and their View and Edit checkboxes.', 'wide group'),
          ('05-new-role-search.webp', 'Searching the catalogue. Amber marks a permission with a real-world consequence; an action has one check under Edit, not a View and an Edit.', 'wide group'),
          ('05-privacy-pane.webp', 'Privacy & Personal Info — what the role may see and change about a user.', 'wide group')],
  'fr6': [('06-assigned-admin.webp', 'The Assigned Admin pane of a custom role.', 'wide')],
- 'fr7': [('07-view-role.webp', 'The system role opened read-only. Every pane can be inspected; the footer offers Close and no Save.', 'wide')],
+ 'fr7': [('07-view-role.webp', 'The system role opened. Its name and permissions are locked; the Assigned Admin pane still allows changes.', 'wide'),
+         ('07-delete-role.webp', 'Deleting a role admins still hold: the confirmation asks whether they move to another role or lose portal access.', 'modal')],
 }
 
 # ---------------------------------------------------------------- data model per FR
@@ -495,26 +500,28 @@ DATA_MODEL = {
  ],
  'fr3': [],
  'fr4': [
-    ('Admin role', 'A named set of permissions. One role has access to as much of the portal as its permissions allow.', [
-        ('Name', 'Text', 'Yes', '&mdash;', 'Shown on the roles list and as a chip on every admin row.'),
+    ('Admin role', 'A named set of permissions. It determines which parts of the portal an admin may open and what they may do there.', [
+        ('Name', 'Text', 'Yes', '&mdash;', 'Shown on the roles list, and in the <b>Admin Role</b> column of the Admins tab.'),
         ('System role', 'Yes / No', 'Yes', 'No', 'Yes only for Full Access Admin. See <a href="#br-11">BR-11</a>.'),
-        ('Modules and permissions', 'List', 'Yes', 'All on', 'What the role grants. One entry per module, with its sub-modules beneath it. '
-         'Link to Permission. The two columns below are both counted from this list.'),
-        ('Permission', 'Number', 'Yes', 'Derived', 'The <b>Permission</b> column on the roles list: how many of the nine modules the role enables, shown as n/9.'),
+        ('Modules', 'List', 'Yes', 'All on', 'What the role grants: one entry per module, with its features beneath it.'),
+        ('Permission', 'Number', 'Yes', 'Derived', 'The <b>Permission</b> column on the roles list: how many permissions the role '
+         'grants, out of every permission in the catalogue.'),
         ('Access', 'Enum<div class="enum-vals">(Full &middot; Partial)</div>', 'Yes', 'Derived', 'The <b>Access</b> column on the roles list. See <a href="#br-09">BR-09</a>.'),
-        ('Admin', 'Number', 'Yes', 'Derived', 'How many admins hold the role.'),
-        ('Last Updated By', 'Text', 'Yes', 'On create', 'The admin who last saved the role, with the date beneath. Shows System for the system role.'),
+        ('Admin', 'Number', 'Yes', 'Derived', 'The <b>Admin</b> column on the roles list: how many admins hold the role.'),
+        ('Last Updated By', 'Text', 'Yes', 'On create', 'The admin who last saved the role, with the date beneath.'),
     ]),
  ],
  'fr5': [
-    ('Permission', 'One entry of the catalogue. A module contains sub-modules, and a sub-module has a View, an Edit, or both.', [
+    ('Permission', 'One entry of the catalogue. A module contains features, and a feature has a View, an Edit, or both.', [
         ('Module', 'Enum<div class="enum-vals">(Organization &middot; Devices &middot; Users &middot; Doors / Access Levels &middot; Schedules &middot; Temporary Keys &middot; Reports &middot; Settings &middot; Privacy &amp; Personal Info)</div>', 'Yes', '&mdash;', '&mdash;'),
-        ('Module enabled', 'Yes / No', 'Yes', 'Yes', 'Off stops every permission under it counting and leaves them unchangeable.'),
-        ('Sub-module', 'Text', 'Yes', '&mdash;', 'A page or tab under the module, e.g. Doors, Access Levels, Lockdowns.'),
-        ('View', 'Yes / No', 'No', 'Yes', 'The role may open the sub-module and read it. Not offered on an action.'),
-        ('Edit', 'Yes / No', 'No', 'Yes', 'The role may add, change and delete there.'),
-        ('Kind', 'Enum<div class="enum-vals">(Data &middot; Action &middot; Read-only)</div>', 'Yes', 'Data', 'Data has View and Edit; Action has Edit only; Read-only has View only.'),
-        ('Danger', 'Yes / No', 'Yes', 'No', 'Marked amber in the editor. See <a href="#br-15">BR-15</a> for the eight marked this way.'),
+        ('Module enabled', 'Yes / No', 'Yes', 'Yes', 'When the module is off, the role grants none of its permissions and they cannot be checked.'),
+        ('Feature', 'Text', 'Yes', '&mdash;', 'One thing inside the module that the role can be granted. Either a page, '
+         'such as Doors, or something an admin does there, such as Remote Unlock.'),
+        ('View', 'Yes / No', 'No', 'Yes', 'The role may open the feature and read it. A feature an admin does, such as Remote Unlock, '
+         'has no View.'),
+        ('Edit', 'Yes / No', 'No', 'Yes', 'The role may add, change and delete in the feature, or run the action it names. '
+         'Granting Edit grants View with it. See <a href="#br-13">BR-13</a>.'),
+        ('Danger', 'Yes / No', 'Yes', 'No', 'Marked amber in the editor. See <a href="#br-15">BR-15</a> for the features marked this way.'),
     ]),
  ],
  'fr6': [],
@@ -565,37 +572,43 @@ RULES = {
     ('Access',
      '<ul><li><b>Full</b> &mdash; the role has every module and every permission in the catalogue.</li>'
      '<li><b>Partial</b> &mdash; at least one module or one permission is not granted.</li></ul>'),
-    ('The nine modules',
-     '<ul><li>Eight are portal modules: Organization, Devices, Users, Doors / Access Levels, Schedules, '
+    ('The modules',
+     '<ul><li>The portal modules are Organization, Devices, Users, Doors / Access Levels, Schedules, '
      'Temporary Keys, Reports and Settings.</li>'
-     '<li>The ninth is Privacy &amp; Personal Info. It sets what the role may see and change about a person, '
-     'rather than which pages the role opens.</li>'
-     '<li>The <b>Permission</b> column counts how many of the nine a role enables, shown as n/9.</li>'
-     '<li>The editor keeps them on separate panes: <b>Modules</b> lists the eight, and '
+     '<li>Privacy &amp; Personal Info is listed with them. It sets what the role may see and change about a '
+     'person, rather than which pages the role opens.</li>'
+     '<li>The <b>Permission</b> column does not count modules. It counts the permissions granted inside them, '
+     'out of every permission in the catalogue.</li>'
+     '<li>The editor keeps them on separate panes: <b>Modules</b> lists the portal modules, and '
      '<b>Privacy &amp; Personal Info</b> has its own.</li></ul>'),
     ('The system role cannot be edited or deleted',
-     'Full Access Admin is the only system role. A crown marks it on the roles list, its row offers the view icon '
-     'only, and opening it shows every pane with a <b>Close</b> button and no <b>Save</b>. Every other role is a '
-     'custom role and can be changed.'),
+     'Full Access Admin is the only system role. A crown marks it on the roles list. Every other role is a '
+     'custom role.'
+     '<ul><li>Its name and permissions cannot be changed, and it cannot be deleted.</li>'
+     '<li>Which admins hold it is changed the same way as on any other role, from its '
+     '<b>Assigned Admin</b> pane (<a href="#fr-06">FR-06</a>).</li></ul>'),
  ],
  'fr5': [
     ('A new role starts fully enabled',
      'Every module and every permission is on when the editor opens, and the author unchecks what the role should '
-     'not have. <b>Disable All</b> clears the whole list for a role that is easier to build up from nothing.'),
-    ('View and Edit are granted separately',
-     'A sub-module has a View and an Edit, and neither implies the other. Edit covers adding, changing and '
-     'deleting in that sub-module.'),
-    ('An action has one check, and a read-only page has one View',
-     'A sub-module that is a verb &mdash; sending an invitation, rebooting a device, running a lockdown &mdash; has a '
-     'single check in the Edit column, because viewing an action means nothing. A page nothing can be changed on, '
-     'such as the Audit Trail, has a single View.'),
+     'not have. <b>Disable All</b> clears every module, for a role that grants fewer permissions than it withholds.'),
+    ('What a permission is',
+     'A permission is one grant on one feature: a <b>View</b>, an <b>Edit</b>, or both. '
+     '<ul><li><b>View</b> &mdash; the role may open the feature and read it.</li>'
+     '<li><b>Edit</b> &mdash; the role may add, change and delete in it.</li></ul>'
+     '<b>Edit</b> cannot be granted without <b>View</b>. A role may be granted View alone, which is read-only access.'),
+    ('Some features offer one checkbox, not two',
+     '<ul><li>A feature an admin runs, such as sending an invitation or rebooting a device, has an <b>Edit</b> only. '
+     'There is nothing to view.</li>'
+     '<li>A feature nothing can be changed on, such as the Audit Trail, has a <b>View</b> only.</li>'
+     '<li>Every other feature has both.</li></ul>'),
     ('A danger permission is marked, not blocked',
-     'Eight permissions are marked amber: Bind Access Levels, Remote Unlock, Activate / Release Lockdown, '
-     'Revoke Key, Set Data Retention, Admins, Roles &amp; Permissions, and Single Sign-On. The warning makes the '
-     'author grant them deliberately; it never stops them.'),
+     'A feature whose effect reaches outside the portal is marked amber: Bind Access Levels, Remote Unlock, '
+     'Activate / Release Lockdown, Revoke Key, Set Data Retention, Admins, Roles &amp; Permissions and '
+     'Single Sign-On. The mark is a warning, not a block.'),
     ('A disabled module keeps its permissions',
-     'Its permissions stop counting towards the module tally and cannot be checked while the module is off. '
-     'Toggling the module back on restores what was granted.'),
+     'While the module is off, its permissions cannot be checked and the count on its card drops to zero. '
+     'Toggling the module back on restores every permission that was granted.'),
     ('A role grants portal permissions only',
      'A role never grants door access, credentials or access to the Sentritec Pass app. Those are managed for '
      'everyone in the Users module.'),
@@ -604,9 +617,13 @@ RULES = {
     ('Assignment is saved with the role',
      'Giving a role to an admin or taking it away changes nothing until <b>Save</b> is clicked. <b>Cancel</b> '
      'discards the change together with any permission edits made in the same sitting.'),
-    ('Assigning a role is also granting portal access',
-     'Any user can be given a role here, not only an existing admin. A user who is not an admin becomes one when '
-     'the role is saved, which is the same grant <b>Add Admin</b> makes (<a href="#fr-02">FR-02</a>).'),
+    ('Assigning a role can also grant portal access',
+     'The search lists every user, not only the admins. Giving the role to a user who does not hold portal access '
+     'grants it when the role is saved, which is the same grant <b>Add Admin</b> makes (<a href="#fr-02">FR-02</a>).'),
+    ('A role can be given to an admin from either end',
+     '<ul><li>From the role &mdash; its <b>Assigned Admin</b> pane lists the admins holding it, and admins can be added to or removed from that list.</li>'
+     '<li>From the admin &mdash; the <b>Role</b> field on <b>Add Admin</b> sets the one role that admin holds.</li></ul>'
+     'Both work for every role, the system role included.'),
     ('The Assigned Admin pane appears once the role exists',
      'It is not offered while a role is being created, because there is no role yet to assign. It is available '
      'every time the role is opened afterwards.'),
@@ -615,14 +632,18 @@ RULES = {
     ('A change to a role applies to its holders at once',
      'An admin holding the role gets the new permissions on the next page they open. They are not signed out and '
      'are not asked to sign in again.'),
-    ('Deleting a role is not confirmed',
-     'The role leaves the list as soon as <b>Delete role</b> is clicked, with no confirmation and no undo. '
-     'This differs from deleting an admin, which asks first (<a href="#fr-03">FR-03</a>).'),
-    ('What happens to the admins holding a deleted role is still to be confirmed',
-     'The role leaves the list even while admins hold it. Whether those admins fall back to Full Access Admin, '
-     'lose portal access, or the delete is refused has not been decided.'),
-    ('A permission added to the portal arrives enabled',
-     'A role saved before the portal gained a permission treats that permission as granted.'),
+    ('Deleting a role is confirmed first',
+     'Deleting cannot be undone.'),
+    ('Deleting a held role settles what happens to its admins',
+     'The confirmation names how many admins hold the role and offers two outcomes. <b>Delete</b> is refused '
+     'until one is chosen, so an admin is never left without a role.'
+     '<ul><li><b>Move to another role</b> &mdash; the admins hold the role chosen here as soon as the delete '
+     'completes, and keep portal access throughout.</li>'
+     '<li><b>Remove their portal access</b> &mdash; the admins can no longer sign in. They remain users in '
+     'Users, with their door access and credentials.</li></ul>'),
+    ('A new permission is granted to every existing role',
+     'When a permission is added to the portal, every role already saved grants it. Withholding it from a '
+     'role means opening that role and unchecking it.'),
  ],
 }
 
@@ -763,7 +784,7 @@ table.states td:first-child{width:16%}table.states td:nth-child(2){width:34%}
 figure.shot{margin:0;animation:none;padding:0}
 figure.shot.wide{grid-column:1/-1}
 .sec>figure.shot{margin-top:16px}
-figure.shot img{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:10px;box-shadow:var(--shadow);background:#fff;transition:transform .2s}figure.shot.modal img{width:auto;max-width:min(100%,400px);margin:0 auto}
+figure.shot img{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:10px;box-shadow:var(--shadow);background:#fff;transition:transform .2s}figure.shot.modal img{width:min(100%,400px);margin:0 auto}
 figure.shot a:hover img{transform:translateY(-2px)}
 figure.shot figcaption{margin-top:7px;font-size:12.8px;color:var(--muted)}
 figure.shot figcaption b{color:var(--ink-soft)}
