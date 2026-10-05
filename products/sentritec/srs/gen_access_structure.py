@@ -15,23 +15,17 @@ import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.join(
     _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), 'assistant'))
 from assistant_widget import ASSISTANT
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from _glossary import glossary
 
 # ---------------------------------------------------------------- content
 DOC_TITLE = 'ST011026-4 - SentriTec One - (Access Control Structure) Primer'
 BYLINE = 'Prepared (by Siti Aisyah) 01/10/2026; Last Updated 01/10/2026, 10:00 AM'
 
 
-GLOSSARY = [
-    ('Access level', 'A named set of doors and the times a user may present a credential at them.'),
-    ('Access level schedule', 'Controls when users and groups may use their credentials to unlock access-controlled doors: Access Granted and No Access intervals.'),
-    ('Credential', 'A means of opening a door: a PIN, a keycard, the user\u2019s face, or the Sentritec Pass app.'),
-    ('Credential gap', 'A user can reach a door through a group but does not hold the credential the door requires.'),
-    ('Door schedule', 'Controls how the physical door behaves — the state it is in throughout the day.'),
-    ('Door state', 'The state a door is in at a given time: Access Controlled, Unlocked, Card + PIN, or Locked.'),
-    ('Free passage', 'An Unlocked window on a door schedule \u2014 anyone can walk through, no credential needed.'),
-    ('User group', 'A named set of users that is assigned access levels; every member may open the doors those levels include.'),
-    ('Validity period', 'The date range within which a user may open doors.'),
-]
+# Every SRS shares one glossary — see docs/srs/_glossary.py.
+GLOSSARY = glossary()
+
 
 INK, SOFT, MUTED, INDIGO, GREY = '#191919', '#3E3E3C', '#6E6B66', '#8389B5', '#CFCBC2'
 MONO = 'font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1.5" fill="#6E6B66"'
@@ -534,7 +528,7 @@ h2[id],h3[id],section[id]{scroll-margin-top:24px}
 .gloss-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 14px 9px 11px;border:1px solid var(--rule-strong);border-radius:999px;background:var(--surface);color:var(--ink);font:inherit;font-size:13px;font-weight:600;font-family:Archivo,"IBM Plex Sans",sans-serif;cursor:pointer;box-shadow:var(--shadow);transition:border-color .15s,transform .15s,background .15s,color .15s}
 .gloss-btn:hover{border-color:var(--chrome-soft);transform:translateY(-1px)}
 .gloss-btn:focus-visible{outline:2px solid var(--chrome);outline-offset:2px}
-.gloss-btn svg{width:17px;height:17px;flex:none;color:var(--chrome);transition:color .15s}
+.gloss-btn svg{width:21px;height:21px;flex:none;color:var(--chrome);transition:color .15s}
 .gloss-btn[aria-expanded=true]{background:var(--chrome);color:#fff;border-color:var(--chrome)}
 .gloss-btn[aria-expanded=true] svg{color:#fff}
 .gloss-panel{width:min(380px,calc(100vw - 36px));max-height:min(70vh,560px);overflow:auto;padding:16px 18px;background:var(--surface);border:1px solid var(--rule-strong);border-radius:12px;box-shadow:0 2px 6px rgba(25,25,25,.06),0 18px 44px -18px rgba(25,25,25,.4);animation:glossIn .18s cubic-bezier(.2,.7,.3,1) both}
@@ -542,18 +536,20 @@ h2[id],h3[id],section[id]{scroll-margin-top:24px}
 .gloss-panel>b{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .gloss-search{position:sticky;top:-16px;margin:12px -2px 0;padding:4px 2px 6px;background:var(--surface);display:flex;align-items:center}
 .gloss-search svg{position:absolute;left:12px;width:15px;height:15px;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round}
-.gloss-search input{width:100%;padding:8px 10px 8px 32px;border:1px solid var(--rule-strong);border-radius:8px;font:inherit;font-size:13.5px;color:var(--ink);background:#fff;transition:border-color .15s,box-shadow .15s}
+.gloss-search input{width:100%;padding:8px 10px 8px 32px;border:1px solid var(--rule-strong);border-radius:18px;font:inherit;font-size:13.5px;color:var(--ink);background:#fff;transition:border-color .15s,box-shadow .15s}
 .gloss-search input:focus{outline:none;border-color:var(--chrome-soft);box-shadow:0 0 0 3px #EDEEF4}
+.gloss-search input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;height:14px;width:14px;cursor:pointer;background-color:var(--muted);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center/contain no-repeat}
+.gloss-search input::-webkit-search-cancel-button:hover{background-color:var(--ink)}
 .gloss-panel dt[hidden],.gloss-panel dd[hidden]{display:none}
 .gloss-empty{margin:12px 0 2px;font-size:13px;color:var(--muted)}
-.gloss-panel dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:7px 14px;font-size:13.2px;line-height:1.5}
+.gloss-panel dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:16px 18px;font-size:13.2px;line-height:1.55}
 .gloss-panel dt{font-weight:600;color:var(--ink);white-space:nowrap}
 .gloss-panel dd{margin:0;color:var(--muted)}
 .zoom-ctl{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:stretch;background:#fff;border:1px solid var(--rule);border-radius:999px;box-shadow:0 2px 12px rgba(25,25,25,.10);overflow:hidden}
 .zoom-ctl button{border:0;background:none;cursor:pointer;font-family:"IBM Plex Mono",monospace;font-size:14px;color:var(--ink-soft);padding:8px 13px;line-height:1}
 .zoom-ctl button:hover{background:#F1EFEB;color:var(--ink)}
 #zoom-val{font-size:11.5px;min-width:54px;text-align:center;border-left:1px solid var(--rule);border-right:1px solid var(--rule)}
-@media (max-width:620px){.gloss-fab{top:12px;right:12px}.gloss-btn span{display:none}.gloss-btn{padding:10px;gap:0}.gloss-panel dl{grid-template-columns:1fr;gap:2px}.gloss-panel dd{margin-bottom:9px}}
+@media (max-width:620px){.gloss-fab{top:12px;right:12px}.gloss-btn span{display:none}.gloss-btn{padding:10px;gap:0}.gloss-panel dl{grid-template-columns:1fr;gap:3px}.gloss-panel dd{margin-bottom:13px}}
 @media print{.gloss-fab,.zoom-ctl{display:none}.wrap{zoom:1!important}}
 .toc-bar{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);border:1px solid var(--rule);border-top:0;border-radius:0 0 12px 12px;box-shadow:0 6px 20px rgba(25,25,25,.08);transform:translateY(calc(-100% - 4px));visibility:hidden;transition:transform .18s ease,visibility .18s}
 .toc-bar .in{max-width:794px;margin:0 auto;display:flex;gap:20px;align-items:center;height:40px;padding:0 20px;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
@@ -577,7 +573,7 @@ figure.fig .canvas{cursor:zoom-in}
 </style>
 <div class="gloss-fab">
   <button type="button" class="gloss-btn" id="glossBtn" aria-expanded="false" aria-controls="glossPanel">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H19v3H6.5A2.5 2.5 0 0 1 4 20.5z"/><path d="M8 7.5h7M8 11h5"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.2H19.7v17H6.5a2.1 2.1 0 0 1 0-4.2H19.7"/><path d="M6.5 3.2a2.1 2.1 0 0 0-2.1 2.1v12.9a2.1 2.1 0 0 0 2.1 2.1"/><path d="M9 8.5h7.5M9 11.9h5"/></svg>
     <span>Glossary</span>
   </button>
   <div class="gloss-panel" id="glossPanel" hidden>
