@@ -210,7 +210,7 @@ MODULE = 'Users & User Groups'
 FR_PREFIX = 'FR'
 DOC_TITLE = 'ST220926-2 - SentriTec One - (Users &amp; User Groups) SRS'
 DOC_TITLE_PLAIN = 'ST220926-2 - SentriTec One - (Users & User Groups) SRS'
-BYLINE = 'Prepared (by Siti Aisyah) 22/09/2026; Last Updated 22/09/2026, 9:10 AM'
+BYLINE = 'Prepared (by Siti Aisyah) 22/09/2026; Last Updated 06/10/2026, 12:15 PM'
 
 B = '→'
 # No KIV marking: an unsettled point is written as ordinary prose, naming what
@@ -345,7 +345,7 @@ FRS = {
          f'The list is exported {B} the spreadsheet columns are First Name, Last Name, Email, Role, Source, Validity, Pin, Keycard, Face Unlock, Bluetooth Unlock, Remote Unlock, Door Access and App Access (refer to <a href="#fig-4">Figure 4</a>).']),
 
  'fr2': dict(fid='FR-02', name='Add user',
-    claim='An admin can add a user record with a first name, last name and email, and optionally assign user groups and a validity period. The invitation and credentials are set separately afterwards.',
+    claim='An admin can add a user record with a first name, last name and email, and may assign user groups, set a validity period and send the app invitation at the same time. Credentials are assigned separately afterwards.',
     actor='User Admin',
     surface='Web',
     trigger='The admin clicks <b>Add User</b> on the User tab.',
@@ -353,12 +353,15 @@ FRS = {
     steps=['Admin clicks <b>Add User</b>.',
            'Admin types a first name, a last name and an email address. All three are required.',
            'Admin may assign the user to one or more user groups.',
-           'Admin may set a validity period with a start and end date.',
+           'Admin may check <b>Set validity period</b> and enter a start and an end date.',
+           'Admin may check <b>Send invitation mailer now</b>.',
            'Admin clicks <b>Create</b>. The user appears on the list.'],
     post='The user exists with door access enabled. A user can access a door once they hold a credential and belong to a group that has access to that door.',
     alt=[f'A required field is empty, or the email is not a valid address {B} the field is outlined in red and nothing is created.',
          f'A validity period is checked with no end date {B} the end date field is outlined in red and nothing is created.',
          f'No group is selected {B} the user is created without access to any door; groups can be added later from the list or their respective details page.',
+         f'<b>Send invitation mailer now</b> is checked {B} the invitation is emailed as the user is created, the send time is recorded, and their app access is <b>Invited</b> (<a href="#fr-06">FR-06</a>).',
+         f'<b>Send invitation mailer now</b> is unchecked {B} no email is sent and their app access is <b>Not invited</b> until an admin sends the invitation (<a href="#fr-06">FR-06</a>). See <a href="#br-04">BR-04</a>.',
          f'The user needs access to the web portal {B} assign the user as an admin in Settings &rarr; Admins &amp; Roles.']),
 
  'fr3': dict(fid='FR-03', name='Import users',
@@ -419,7 +422,8 @@ FRS = {
            'App access changes from <b>Not invited</b> to <b>Invited</b>.',
            'The user opens the link and signs in to the app. App access then changes to <b>In use</b>.'],
     post='The invitation is sent and the send time is recorded on the user.',
-    alt=[f'The user was invited before {B} the icon&rsquo;s tooltip says <b>Resend invitation</b>, and sending again replaces the recorded send time.',
+    alt=[f'The invitation was already sent as the user was created {B} the icon&rsquo;s tooltip says <b>Resend invitation</b> (<a href="#fr-02">FR-02</a>).',
+         f'The user was invited before {B} the icon&rsquo;s tooltip says <b>Resend invitation</b>, and sending again replaces the recorded send time.',
          f'Several users are selected {B} the bulk-actions bar sends the invitation to all of them.',
          f'App access was revoked {B} the row shows <b>Revoked</b> until an admin restores it.']),
 
@@ -497,7 +501,7 @@ UI_DIR = 'ui/users'
 UI = {
  'fr1': [('01-user-list.webp', 'The Users page, User tab. Each column has its own filter above the rows.', 'wide'),
          ('01-export-spreadsheet.webp', 'The exported list opened in Excel.', 'wide')],
- 'fr2': [('02-add-user.webp', 'Add User. Name and email are required; groups and the validity period are not.', '')],
+ 'fr2': [('02-add-user.webp', 'Add User. Name and email are required; the groups, the validity period and the invitation are not.', '')],
  'fr3': [('03-import-1-upload.webp', 'Step 1 — Upload. The CSV columns are listed with their examples; the template downloads from here.', 'wide'),
          ('03-import-2-configure.webp', 'Step 2 — Configure. The Overwrite existing users toggle (shown on, with its match rules) and the Send invitation mailer options.', 'wide'),
          ('03-import-3-review.webp', 'Step 3 — Review. A row that updates an existing user is marked Update; a failed row shows its reason.', 'wide'),
@@ -556,6 +560,7 @@ DATA_MODEL = {
         ('Set validity period', 'Checkbox', 'No', 'Off', 'Checking it shows the two date fields; unchecking it hides them.'),
         ('Start date', 'Date', 'No', 'Today', 'Filled in when the period is checked. It can be changed but not cleared.'),
         ('End date', 'Date', 'When the period is on', '&mdash;', 'Must be on or after the start date.'),
+        ('Send invitation mailer now', 'Checkbox', 'No', 'Off', 'Checked: the invitation is emailed as the user is created. Unchecked: no email is sent and the invitation can be sent later. See <a href="#br-04">BR-04</a>.'),
     ]),
  ],
  'fr3': [
@@ -617,7 +622,9 @@ RULES = {
      'Every user in the organisation, admins included. An admin row differs only in the Role column.'), ],
  'fr2': [
     ('What a new user starts with',
-     'Door access enabled, no credentials, no invitation sent, and assigned to whichever groups were selected.'),
+     'Door access enabled, no credentials, and assigned to whichever groups were selected. The invitation is sent '
+     'only when <b>Send invitation mailer now</b> was checked; the box is unchecked each time the dialog opens, so '
+     'a user is created without an email unless the admin asks for one.'),
     ('A validity period needs an end date',
      'When checked, the end date is required. The start date defaults to today and can be changed, but not cleared.'),
  ],
