@@ -1311,7 +1311,7 @@ body.ai-docked .layout{width:calc(100vw - var(--ai-rail,400px))}
 <div class="ai-panel" id="ai-panel" hidden>
   <div class="ai-head">
     <span class="ai-avatar" aria-hidden="true"><svg viewBox="5.5 36.5 236 190" fill="none" aria-hidden="true"> <g transform="translate(12.0000 38.4975) scale(0.294416)"> <g transform="translate(29.3200 0) scale(0.920 1)"> <g fill="currentColor"><g><path d="M 114.0,120.0 L 159.2,58.1 Q 168.0,46.0 176.8,58.1 L 222.0,120.0 Z"/></g><g><path d="M 619,120.0 L 573.8,58.1 Q 565,46.0 556.2,58.1 L 511,120.0 Z"/></g></g> <path fill="currentColor" d="M 196,94 L 536,94 A 190 168 0 0 1 726,262 L 726,358 A 190 168 0 0 1 536,526 L 330,526 L 212,597 Q 197,606 197,588 L 197,527 L 196,526 A 190 168 0 0 1 6,358 L 6,262 A 190 168 0 0 1 196,94 Z"/> <g transform="translate(2 0)"><path fill="#fff" d="M 364,276 C 336,212 282,194 214,194 C 118,194 54,248 54,318 L 54,346 C 54,418 112,456 186,456 L 542,456 C 616,456 674,418 674,346 L 674,318 C 674,248 610,194 514,194 C 446,194 392,212 364,276 Z"/> <path fill="currentColor" d="M 332,350 L 396,350 Q 406,350 400,358 L 373,395 Q 364,405 355,395 L 328,358 Q 322,350 332,350 Z"/> <g fill="currentColor"><circle cx="203" cy="326" r="46"/><circle cx="187" cy="310" r="13" fill="#fff" opacity=".9"/><circle cx="526" cy="326" r="46"/><circle cx="542" cy="310" r="13" fill="#fff" opacity=".9"/></g></g> </g> </g> </svg></span>
-    <span class="ai-who"><b>Sentritec Otus<span class="ai-tag">UI only</span></b><i><span class="ai-dot"></span>Knowledge Assistant</i></span>
+    <span class="ai-who"><b>Sentritec Otus</b><i><span class="ai-dot"></span>Knowledge Assistant</i></span>
     <button class="ai-max" id="ai-max" type="button" title="Dock to right panel" aria-label="Dock to right panel"><svg class="ai-ico-max" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg><svg class="ai-ico-min" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/><path d="m10 9-3 3 3 3"/></svg></button>
     <button class="ai-reset" id="ai-reset" type="button" title="New chat" aria-label="New chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button>
   </div>
@@ -1465,7 +1465,10 @@ body.ai-docked .lightbox{right:var(--ai-rail,400px)}
 .ai-bubble p{margin:0 0 7px}
 .ai-bubble p:last-child{margin-bottom:0}
 .ai-bubble ul{margin:0 0 7px;padding-left:17px}
+.ai-bubble ol{margin:0 0 7px;padding-left:21px}
 .ai-bubble li{margin:2px 0}
+.ai-bubble h1,.ai-bubble h2,.ai-bubble h3,.ai-bubble h4{font-size:13px;line-height:1.4;margin:4px 0 7px;color:var(--ink);font-weight:650}
+.ai-bubble code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:rgba(54,59,87,.08);border-radius:4px;padding:1px 4px}
 .ai-bubble strong{font-weight:600;color:var(--ink)}
 .ai-turn.me .ai-bubble strong{color:#fff}
 
@@ -1499,125 +1502,6 @@ body.ai-docked .lightbox{right:var(--ai-rail,400px)}
 
 <script>
 (function(){
-  // ---------------- the whole "intelligence" of this mockup ----------------
-  // keys: lowercase substrings — most hits wins, earlier entry breaks a tie.
-  var SCRIPT = [
-    {keys:['door state','door status','enabled','disabled','expired','states'],
-     html:'<p>A door carries one of three access states:</p><ul>'
-        + '<li><strong>Enabled</strong> &mdash; the door honours access levels normally.</li>'
-        + '<li><strong>Disabled</strong> &mdash; nobody gets through, whatever their access level.</li>'
-        + '<li><strong>Expired</strong> &mdash; the door&rsquo;s own validity period has passed, so it stops honouring access levels until you extend it.</li></ul>'
-        + '<p>Door state is separate from a device being online, and separate from whether a user&rsquo;s app access is active.</p>',
-     cites:['Access Control Structure &sect;4']},
-
-    {keys:['access level','get access','how access works','grant access','chain','schedule','assign access','access to a door'],
-     html:'<p>Access is a chain, and every link has to hold:</p><ul>'
-        + '<li>A <strong>user</strong> (or a user group they belong to)</li>'
-        + '<li>is assigned an <strong>access level</strong>,</li>'
-        + '<li>which lists <strong>doors</strong> plus a <strong>schedule</strong>,</li>'
-        + '<li>and the door itself must be <strong>Enabled</strong>.</li></ul>'
-        + '<p>Granting access to a group is the usual route &mdash; it keeps one change from turning into forty.</p>',
-     cites:['Access Control Structure &sect;2']},
-
-    {keys:['credential','card','qr','pin','face','mobile pass','badge'],
-     html:'<p>Phase 1 supports three device types, so three credential shapes:</p><ul>'
-        + '<li><strong>Card</strong> &mdash; on a card reader.</li>'
-        + '<li><strong>QR + PIN</strong> &mdash; the QR comes from Sentritec Pass or a temporary-key email; the PIN is the backup.</li>'
-        + '<li><strong>QR + PIN + Face</strong> &mdash; same, with face recognition enrolled on the device.</li></ul>'
-        + '<p>A user can hold more than one. Revoking a credential doesn&rsquo;t remove their access level &mdash; it just takes away that way in.</p>',
-     cites:['Users SRS FR-05']},
-
-    {keys:['add user','import','csv','invite','onboard','new user','bulk'],
-     html:'<p>Three routes, depending on volume:</p><ul>'
-        + '<li><strong>Add user</strong> &mdash; one person, filled in by hand.</li>'
-        + '<li><strong>Import users</strong> &mdash; CSV upload, validated row by row before anything is written.</li>'
-        + '<li><strong>SCIM groups</strong> &mdash; pulled from your directory and kept in step automatically.</li></ul>'
-        + '<p>You can add people before any access level exists; they just won&rsquo;t open anything until one is assigned.</p>',
-     cites:['Users SRS FR-02','Users SRS FR-03']},
-
-    {keys:['denied','cannot open',"can't unlock",'cant unlock','rejected','troubleshoot','not working','refused'],
-     html:'<p>Work down the chain &mdash; the first broken link is the answer:</p><ul>'
-        + '<li>Is the user&rsquo;s <strong>status</strong> active, and their validity period current?</li>'
-        + '<li>Do they hold an <strong>access level</strong> covering that door?</li>'
-        + '<li>Does the level&rsquo;s <strong>schedule</strong> cover the time they tried?</li>'
-        + '<li>Is the door <strong>Enabled</strong> rather than Disabled or Expired?</li>'
-        + '<li>Is the <strong>device</strong> online, and the credential still valid?</li></ul>'
-        + '<p>The activity log records which check failed on each attempt.</p>',
-     cites:['Access Control Structure &sect;3']},
-
-    {keys:['device','reader','offline','firmware','heartbeat','hardware'],
-     html:'<p>Phase 1 ships three device types: <strong>Card Reader</strong>, <strong>QR&nbsp;+&nbsp;PIN</strong>, and <strong>QR&nbsp;+&nbsp;PIN&nbsp;+&nbsp;Face Recognition</strong>.</p>'
-        + '<p>Each is attached to a door; the dashboard shows online or offline from its last heartbeat. A device going offline doesn&rsquo;t change the door&rsquo;s access state &mdash; the door stays Enabled, there&rsquo;s simply nothing reading credentials at it.</p>',
-     cites:['Dashboard SRS FR-02']},
-
-    {keys:['visitor','temporary','guest','contractor','one-off','temp key','short term'],
-     html:'<p>Issue a <strong>temporary key</strong>. It emails a QR plus a six-digit backup PIN, scoped to the doors you pick and a fixed window.</p>'
-        + '<p>The email is the credential &mdash; the visitor needs no app and no account, and the key stops working when the window closes. Nothing to revoke afterwards.</p>',
-     cites:['Temporary Key mailer']},
-
-    {keys:['report','export','audit','activity log','attendance','history'],
-     html:'<p>The <strong>Activity Log</strong> holds every access attempt &mdash; who, which door, when, and whether it was granted or denied, with the reason.</p>'
-        + '<p>Filter by site, door, user or date range, then export the filtered view to CSV. The export carries the filters, not the whole log.</p>',
-     cites:['Activity Log module']},
-
-    {keys:['admin','role','permission','who can','rights'],
-     html:'<p>Portal admins are separate from door users &mdash; an admin manages the portal, a user walks through doors. Someone can be both, as two records.</p>'
-        + '<p>What an admin may do comes from their <strong>role</strong>: a named set of permissions you write once and assign. Changing the role changes every admin holding it.</p>',
-     cites:['Admins, Roles &amp; Permissions SRS']},
-
-    {keys:['lockdown','emergency','evacuate','release','panic'],
-     html:'<p>A <strong>lockdown</strong> overrides access levels for the doors in its scope &mdash; while it&rsquo;s active nobody passes, regardless of level or schedule.</p>'
-        + '<p>It&rsquo;s the one create action the portal paints red. Releasing it returns each door to the state it held before.</p>',
-     cites:['Lockdowns module']},
-
-    {keys:['=hi','=hello','=hey','=yo','good morning','good afternoon','good evening','greetings'],
-     html:'<p>Hi there! What would you like to know about this documentation?</p>'},
-    {keys:['thank','=thx','appreciate','cheers','=ta'],
-     html:'<p>Happy to help! Ask me anything else whenever you need it.</p>'},
-    {keys:['who are you','who r u','what are you','your name','about you','introduce',
-           'what can you do','what do you do','help me','how can you help'],
-     html:'<p>I&rsquo;m <strong>Otus</strong>, the Sentritec knowledge assistant. '
-        + 'I answer questions about this documentation &mdash; the access chain, door '
-        + 'states, credentials, users, devices and the rest.</p>'
-        + '<p>Ask in your own words and I&rsquo;ll point you to the right part of the spec.</p>'},
-    {keys:['this document','this srs','what is this','about this','summar','overview','section','contents'],
-     html:'<p>This is a Software Requirements Specification. Section&nbsp;1 sets purpose and scope, section&nbsp;2 covers roles and constraints, and section&nbsp;3 carries the module spec &mdash; one sheet per functional requirement, each with a flow diagram, a field table and screenshots.</p>'
-        + '<p>Use the Contents bar at the top to jump to an FR.</p>'},
-  ];
-
-
-  var MISS_OPENERS = [
-    'Sorry, that&rsquo;s outside what I know &mdash; but I&rsquo;m happy to help with anything else!',
-    'Afraid I don&rsquo;t know that one! Feel free to ask me something else.',
-    'That&rsquo;s a bit beyond me, sorry! Happy to help with anything else though.'
-  ];
-  var missN = 0;
-  function missReply(){
-    var opener = MISS_OPENERS[missN % MISS_OPENERS.length];
-    missN++;
-    return {html:'<p>' + opener + '</p>', plain:true};
-  }
-  var MISS = {html:'<p>Sorry, that&rsquo;s outside what I know &mdash; but I&rsquo;m happy to help with anything else!</p>', plain:true};
-
-
-  function answerFor(text){
-    // Fold curly apostrophes so "can’t" matches the "can't" key.
-    var q = text.toLowerCase().replace(/[‘’]/g, "'");
-    var best = null, bestHits = 0;
-    for (var i = 0; i < SCRIPT.length; i++){
-      var hits = 0, k = SCRIPT[i].keys;
-      for (var j = 0; j < k.length; j++){
-        var key = k[j];
-        if (key.charAt(0) === '='){
-          // whole-word only — 'hi' must not match inside 'this'
-          if (new RegExp('\\b' + key.slice(1) + '\\b').test(q)) hits++;
-        } else if (q.indexOf(key) !== -1) hits++;
-      }
-      if (hits > bestHits){ best = SCRIPT[i]; bestHits = hits; }
-    }
-    return best || missReply();
-  }
-
   // ---------------- render ----------------
   var fab = document.getElementById('ai-fab'), panel = document.getElementById('ai-panel');
   var log = document.getElementById('ai-log');
@@ -1634,7 +1518,6 @@ body.ai-docked .lightbox{right:var(--ai-rail,400px)}
     }
   } catch (e) { /* cross-origin frame — leave the widget as-is */ }
 
-  var CITE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>';
 
   function down(){ log.scrollTop = log.scrollHeight; }
 
@@ -1658,21 +1541,98 @@ body.ai-docked .lightbox{right:var(--ai-rail,400px)}
     log.appendChild(t); down();
   }
 
+  function escapeHtml(value){
+    return value.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+
+  function answerInline(value){
+    var source = String(value || '').replace(/\\\*/g, '*').replace(/\\#/g, '#')
+      .replace(/\\-/g, '-').replace(/\\\[/g, '[').replace(/\\\]/g, ']')
+      .replace(/\\\(/g, '(').replace(/\\\)/g, ')').replace(/\\`/g, '`');
+    var token = /\*\*(.+?)\*\*|\*([^*]+)\*|`([^`]+)`|\[([^\]]+)\]\(([^)\s]+)\)/g;
+    var html = '';
+    var cursor = 0;
+    var match;
+    while ((match = token.exec(source))) {
+      html += escapeHtml(source.slice(cursor, match.index));
+      if (match[1] !== undefined) {
+        html += '<strong>' + answerInline(match[1]) + '</strong>';
+      } else if (match[2] !== undefined) {
+        html += '<em>' + escapeHtml(match[2]) + '</em>';
+      } else if (match[3] !== undefined) {
+        html += '<code>' + escapeHtml(match[3]) + '</code>';
+      } else {
+        var href = match[5];
+        var allowed = /^https?:\/\//i.test(href)
+          || (/^(?!\/\/)(?:\/|\.\.?\/|#|[A-Za-z0-9_-]+\/)/.test(href));
+        if (allowed) {
+          html += '<a class="ai-cite" href="' + escapeHtml(href) + '" target="_blank" rel="noopener noreferrer">'
+            + answerInline(match[4]) + '</a>';
+        } else {
+          html += escapeHtml(match[0]);
+        }
+      }
+      cursor = token.lastIndex;
+    }
+    return html + escapeHtml(source.slice(cursor));
+  }
+
+  function answerHtml(value){
+    var source = String(value || '').replace(/\\([ \t]*)(?=\r?\n)/g, '')
+      .replace(/\\\*/g, '*').replace(/\\#/g, '#').replace(/\\-/g, '-')
+      .replace(/\\\[/g, '[').replace(/\\\]/g, ']').replace(/\\\(/g, '(')
+      .replace(/\\\)/g, ')').replace(/\\`/g, '`');
+    var lines = source.split(/\r?\n/);
+    var html = '';
+    var paragraph = [];
+    var listType = '';
+    var listItems = [];
+
+    function flushParagraph(){
+      if (!paragraph.length) return;
+      html += '<p>' + paragraph.map(answerInline).join('<br>') + '</p>';
+      paragraph = [];
+    }
+    function flushList(){
+      if (!listItems.length) return;
+      html += '<' + listType + '>' + listItems.map(function(item){ return '<li>' + answerInline(item) + '</li>'; }).join('') + '</' + listType + '>';
+      listItems = [];
+      listType = '';
+    }
+
+    lines.forEach(function(line){
+      var text = line.trim();
+      var heading = text.match(/^(#{1,4})\s+(.+)$/);
+      var unordered = text.match(/^[-*+]\s+(.+)$/);
+      var ordered = text.match(/^\d+[.)]\s+(.+)$/);
+      if (!text){ flushParagraph(); flushList(); return; }
+      if (heading){
+        flushParagraph(); flushList();
+        var level = Math.min(heading[1].length, 4);
+        html += '<h' + level + '>' + answerInline(heading[2]) + '</h' + level + '>';
+        return;
+      }
+      if (unordered || ordered){
+        flushParagraph();
+        var nextType = unordered ? 'ul' : 'ol';
+        if (listType && listType !== nextType) flushList();
+        listType = nextType;
+        listItems.push((unordered || ordered)[1]);
+        return;
+      }
+      flushList();
+      paragraph.push(text);
+    });
+    flushParagraph(); flushList();
+    return html;
+  }
+
   function bot(entry){
     var t = document.createElement('div');
     t.className = 'ai-turn bot';
-    var body = entry.html;
-    if (entry.cites){
-      body += '<div class="ai-cites">';
-      for (var i = 0; i < entry.cites.length; i++)
-        body += '<span class="ai-cite">' + CITE + entry.cites[i] + '</span>';
-      body += '</div>';
-    }
-    // Mockup marker — delete this block once answers are real.
-    t.innerHTML = '<div class="ai-bubble">' + body + '</div>';
+    t.innerHTML = '<div class="ai-bubble">' + entry.html + '</div>';
     log.appendChild(t); down();
   }
-
   function typing(){
     var t = document.createElement('div');
     t.className = 'ai-turn bot';
@@ -1684,6 +1644,29 @@ body.ai-docked .lightbox{right:var(--ai-rail,400px)}
 
 
   var busy = false;
+  var activeRequest = null;
+  function makeId(){ return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now().toString(36) + Math.random().toString(36).slice(2)); }
+  function getSessionId(key){
+    try {
+      var value = sessionStorage.getItem(key);
+      if (!value){ value = makeId(); sessionStorage.setItem(key, value); }
+      return value;
+    } catch (e) { return makeId(); }
+  }
+  var resourceId = getSessionId('otus.resource');
+  var threadId = getSessionId('otus.thread');
+  function newThread(){
+    threadId = makeId();
+    try { sessionStorage.setItem('otus.thread', threadId); } catch (e) {}
+  }
+
+  var apiBase = window.OTUS_API_BASE_URL;
+  if (!apiBase) {
+    apiBase = /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname)
+      ? 'http://localhost:4111'
+      : window.location.origin;
+  }
+  apiBase = apiBase.replace(/\/+$/, '');
 
   function ask(text){
     var q = (text || '').trim();
@@ -1691,15 +1674,43 @@ body.ai-docked .lightbox{right:var(--ai-rail,400px)}
     busy = true; send.disabled = true;
     me(q);
     input.value = ''; input.style.height = 'auto';
-    var entry = answerFor(q), ghost = typing();
-    // Pause scaled to answer length, so longer replies feel considered.
-    setTimeout(function(){
-      ghost.parentNode && ghost.parentNode.removeChild(ghost);
-      bot(entry);
+    var ghost = typing();
+    var controller = new AbortController();
+    activeRequest = controller;
+    fetch(apiBase + '/api/agents/otus/generate', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      signal: controller.signal,
+      body: JSON.stringify({
+        messages: [{ role: 'user', content: q }],
+        memory: {
+          resource: resourceId,
+          thread: { id: threadId }
+        }
+      })
+    })
+    .then(function(response){
+      if (!response.ok) throw new Error('Otus request failed with HTTP ' + response.status);
+      return response.json();
+    })
+    .then(function(result){
+      if (controller.signal.aborted) return;
+      if (!result || typeof result.text !== 'string') throw new Error('The Otus response did not contain text.');
+      if (ghost.parentNode) ghost.parentNode.removeChild(ghost);
+      bot({html: answerHtml(result.text)});
+    })
+    .catch(function(error){
+      if (controller.signal.aborted) return;
+      if (ghost.parentNode) ghost.parentNode.removeChild(ghost);
+      console.error('Otus request failed:', error);
+      bot({html:'<p>I couldn&rsquo;t reach the documentation assistant. Please try again in a moment.</p>'});
+    })
+    .finally(function(){
+      if (activeRequest !== controller) return;
+      activeRequest = null;
       busy = false; send.disabled = false; input.focus();
-    }, Math.min(1400, 400 + entry.html.length * 1.5));
+    });
   }
-
   // A centred landing screen rather than a first chat bubble: avatar,
   // title, then a short first-person line. It is replaced by the
   // transcript as soon as the first question is asked.
@@ -1761,6 +1772,8 @@ body.ai-docked .lightbox{right:var(--ai-rail,400px)}
 
   function reset(){
     if (typeTimer) { clearTimeout(typeTimer); typeTimer = null; }
+    if (activeRequest) { activeRequest.abort(); activeRequest = null; }
+    newThread();
     log.innerHTML = ''; landing();
     input.value = ''; input.style.height = 'auto';
     busy = false; send.disabled = false;
