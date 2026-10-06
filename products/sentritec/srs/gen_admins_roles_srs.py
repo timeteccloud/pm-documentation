@@ -210,7 +210,7 @@ MODULE = 'Admins, Roles & Permissions'
 FR_PREFIX = 'FR'
 DOC_TITLE = 'ST220926-3 - SentriTec One - (Admins, Roles &amp; Permissions) SRS'
 DOC_TITLE_PLAIN = 'ST220926-3 - SentriTec One - (Admins, Roles & Permissions) SRS'
-BYLINE = 'Prepared (by Siti Aisyah) 22/09/2026; Last Updated 22/09/2026, 9:10 AM'
+BYLINE = 'Prepared (by Siti Aisyah) 22/09/2026; Last Updated 06/10/2026, 12:15 PM'
 
 B = '→'
 # No KIV marking: an unsettled point is written as ordinary prose, naming what
@@ -338,24 +338,41 @@ FRS = {
          f'The admin&rsquo;s portal access was revoked {B} the status shows <b>Inactive</b> and they cannot sign in. Their door access is unaffected.',
          f'A name is clicked {B} the back button on the details page returns here, not to the Users list.']),
 
- 'fr2': dict(fid='FR-02', name='Add admin',
-    claim='A Full Access Admin can give an existing user portal access by selecting them, '
-          'selecting the admin role they will hold, and clicking Add, which sends the invitation. '
-          'The dialog has three fields: Name, a read-only Email, and Role.',
+ 'fr2': dict(fid='FR-02', name='Add / edit admin',
+    claim='A Full Access Admin can give an existing user portal access under an admin role, and can change the '
+          'role an admin already holds. On an admin who already holds access, only the role can be changed.',
     actor='Full Access Admin',
     surface='Web',
-    trigger='The admin clicks <b>Add Admin</b> on the Admins tab.',
-    pre=['The user already exists in Users.',
-         'The user does not already hold portal access.'],
-    steps=['Admin clicks <b>Add Admin</b>.',
-           'Admin types three or more letters of the user&rsquo;s name.',
-           'Admin selects the user from the list.',
-           'Admin selects the <b>Role</b> the user will hold.',
-           'Admin clicks <b>Add</b>.'],
-    post='<ul><li>The user holds portal access under the selected role.</li>'
-         '<li>The invitation is sent and the send time recorded.</li>'
-         '<li>Their status is <b>Pending</b> until they first sign in.</li></ul>',
+    trigger='The admin uses one of two controls on the Admins tab:<ul>'
+            '<li><b>Add Admin</b>, above the list.</li>'
+            '<li><b>Edit admin</b>, in the <b>More actions</b> menu at the end of an admin&rsquo;s row '
+            '(<a href="#fr-03">FR-03</a>).</li>'
+            '</ul>',
+    pre=['For <b>Add Admin</b>: the user already exists in Users and does not already hold portal access.',
+         'For <b>Edit admin</b>: the admin exists on the Admins list.'],
+    steps='<b>ADD ADMIN</b><ol>'
+          '<li>Admin clicks <b>Add Admin</b>. The dialog opens with <b>Name</b>, <b>Email</b> and <b>Role</b> empty.</li>'
+          '<li>Admin types three or more letters of the user&rsquo;s name.</li>'
+          '<li>Admin selects the user from the list. Their <b>Email</b> is filled in and cannot be edited.</li>'
+          '<li>Admin selects the <b>Role</b> the user will hold.</li>'
+          '<li>Admin clicks <b>Add</b>.</li>'
+          '</ol>'
+          '<b style="display:block;margin-top:18px">EDIT ADMIN</b><ol>'
+          '<li>Admin opens the <b>More actions</b> menu on the admin&rsquo;s row and clicks <b>Edit admin</b>. '
+          'The dialog opens with the admin&rsquo;s <b>Name</b> and <b>Email</b> shown but not editable, and '
+          '<b>Role</b> showing the role they hold.</li>'
+          '<li>Admin selects a different <b>Role</b>.</li>'
+          '<li>Admin clicks <b>Save</b>.</li>'
+          '</ol>',
+    post='<ul><li><b>Add</b> &mdash; the user holds portal access under the selected role, the invitation is sent '
+         'and the send time recorded, and their status is <b>Pending</b> until they first sign in.</li>'
+         '<li><b>Save</b> &mdash; the admin holds the selected role and the <b>Admin Role</b> column shows it. '
+         'No invitation is sent, and their status does not change.</li></ul>',
     alt=[f'No user or no role is selected {B} <b>Add</b> remains disabled.',
+         f'The role shown in <b>Edit Admin</b> is not changed {B} <b>Save</b> cannot be clicked.',
+         f'An admin holds no role {B} <b>Edit Admin</b> shows them as <b>Full Access Admin</b>.',
+         f'A door user is given an admin role {B} their door access, credentials and group memberships are not affected. See <a href="#br-17">BR-17</a>.',
+         f'The same admin&rsquo;s role is changed from the role&rsquo;s <b>Assigned Admin</b> pane instead {B} the result is the same (<a href="#fr-06">FR-06</a>). See <a href="#br-20">BR-20</a>.',
          f'The invitation needs sending again {B} the row&rsquo;s send icon resends it (<a href="#fr-03">FR-03</a>).']),
 
  'fr3': dict(fid='FR-03', name='Resend invitation / revoke access / delete admin',
@@ -365,8 +382,9 @@ FRS = {
     trigger='The admin uses one of the two controls at the end of an admin&rsquo;s row:<ul>'
             '<li>The send icon, which resends the invitation.'
             '<img src="ui/admins-roles/03-trigger-send.webp" alt="Row send icon" style="display:block;margin:6px 0 2px;max-width:160px;border:1px solid var(--rule);border-radius:8px;background:#fff"></li>'
-            '<li>The <b>More actions</b> icon, which opens a menu of two items:'
-            '<ul><li><b>Revoke access</b>, which becomes <b>Restore access</b> once the access is revoked.</li>'
+            '<li>The <b>More actions</b> icon, which opens a menu of three items:'
+            '<ul><li><b>Edit admin</b>, which changes the role they hold (<a href="#fr-02">FR-02</a>).</li>'
+            '<li><b>Revoke access</b>, which becomes <b>Restore access</b> once the access is revoked.</li>'
             '<li><b>Delete admin</b>.</li></ul>'
             '<img src="ui/admins-roles/03-trigger-menu.webp" alt="Row overflow menu, with the More actions icon marked" style="display:block;margin:6px 0 2px;max-width:200px;border:1px solid var(--rule);border-radius:8px;background:#fff"></li>'
             '</ul>',
@@ -470,7 +488,8 @@ FRS = {
 UI_DIR = 'ui/admins-roles'
 UI = {
  'fr1': [('01-admin-list.webp', 'Settings → Admins & Roles, Admins tab. Five admins, one still Pending.', 'wide')],
- 'fr2': [('02-add-admin.webp', 'Add Admin. The name field searches users who are not yet admins; the email fills in read-only.', '')],
+ 'fr2': [('02-add-admin.webp', 'Add Admin. The name field searches users who are not yet admins; the email fills in read-only.', 'group'),
+         ('02-edit-admin.webp', 'Edit Admin. The name and email identify the admin and cannot be changed; Save remains disabled until a different role is selected.', 'group')],
  'fr3': [],
  'fr4': [('04-roles-list.webp', 'The Roles & Permissions tab. The crown marks the system role, which cannot be edited or deleted.', 'wide')],
  'fr5': [('05-new-role.webp', 'New Role — every module enabled, each card showing how many of its permissions are granted.', 'wide group'),
@@ -622,7 +641,8 @@ RULES = {
      'grants it when the role is saved, which is the same grant <b>Add Admin</b> makes (<a href="#fr-02">FR-02</a>).'),
     ('A role can be given to an admin from either end',
      '<ul><li>From the role &mdash; its <b>Assigned Admin</b> pane lists the admins holding it, and admins can be added to or removed from that list.</li>'
-     '<li>From the admin &mdash; the <b>Role</b> field on <b>Add Admin</b> sets the one role that admin holds.</li></ul>'
+     '<li>From the admin &mdash; the <b>Role</b> field on <b>Add Admin</b> sets the one role a new admin holds, and '
+     '<b>Edit admin</b> on their row changes it afterwards.</li></ul>'
      'Both work for every role, the system role included.'),
     ('The Assigned Admin pane appears once the role exists',
      'It is not offered while a role is being created, because there is no role yet to assign. It is available '

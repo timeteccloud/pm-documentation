@@ -1005,6 +1005,30 @@ while(h.scrollWidth>h.clientWidth&&s>13){s-=0.5;h.style.fontSize=s+'px'}}
 fit();if(document.fonts&&document.fonts.ready){document.fonts.ready.then(fit)}
 addEventListener('resize',fit);})();
 </script>
+<div class="zoom-ctl" id="zoom-ctl" aria-label="Zoom">
+  <button type="button" id="zoom-out" title="Zoom out">−</button>
+  <button type="button" id="zoom-val" title="Reset zoom">100%</button>
+  <button type="button" id="zoom-in" title="Zoom in">+</button>
+</div>
+<style>
+.zoom-ctl{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:stretch;background:#fff;border:1px solid var(--rule);border-radius:999px;box-shadow:0 2px 12px rgba(25,25,25,.10);overflow:hidden}
+.zoom-ctl button{border:0;background:none;cursor:pointer;font-family:"IBM Plex Mono",monospace;font-size:14px;color:var(--ink-soft);padding:8px 13px;line-height:1}
+.zoom-ctl button:hover{background:var(--surface-sunk);color:var(--ink)}
+#zoom-val{font-size:11.5px;min-width:54px;text-align:center;border-left:1px solid var(--rule);border-right:1px solid var(--rule)}
+@media print{.zoom-ctl{display:none}.wrap{zoom:1!important}}
+</style>
+<script>
+(function(){var w=document.querySelector('.wrap');if(!w)return;
+var K='srs.zoom',z=parseFloat(localStorage.getItem(K))||1;
+function apply(){z=Math.min(1.6,Math.max(0.6,Math.round(z*10)/10));w.style.zoom=z;
+document.getElementById('zoom-val').textContent=Math.round(z*100)+'%';
+try{localStorage.setItem(K,z)}catch(e){}}
+document.getElementById('zoom-in').addEventListener('click',function(){z+=0.1;apply()});
+document.getElementById('zoom-out').addEventListener('click',function(){z-=0.1;apply()});
+document.getElementById('zoom-val').addEventListener('click',function(){z=1;apply()});
+apply();
+})();
+</script>
 <script>document.querySelectorAll(".car").forEach(function(car){var track=car.querySelector(".car-track");var slides=track.children.length;var prev=car.querySelector(".car-prev"),next=car.querySelector(".car-next");var dots=car.querySelectorAll(".car-dots span");var i=0;function go(n){i=Math.max(0,Math.min(slides-1,n));track.style.transform="translateX(-"+(i*100)+"%)";prev.disabled=i===0;next.disabled=i===slides-1;dots.forEach(function(d,k){d.classList.toggle("on",k===i)});}prev.addEventListener("click",function(){go(i-1)});next.addEventListener("click",function(){go(i+1)});dots.forEach(function(d,k){d.addEventListener("click",function(){go(k)})});go(0);});</script>''' + ASSISTANT + r'''</body></html>'''
 
 # ================================================================ PAGE (no edits needed below)

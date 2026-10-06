@@ -35,13 +35,16 @@ TERMS = {
         'Users.',
     'Admin role':
         'A named set of permissions. An admin holds exactly one.',
+    'Auto-lock delay':
+        'The number of seconds a door remains unlocked after it is opened, '
+        'before it locks again.',
     'App access':
         'The state of a user’s Sentritec Pass app: Not invited, Invited, In '
         'use or Revoked.',
     'Building':
         'A structure at a real street address inside a site. A building '
-        'groups floors; its address, geofence and Wi-Fi allow-list belong '
-        'to it.',
+        'groups floors, and its address, geofence and Wi-Fi allow-list are '
+        'entered on it.',
     'Bulk-actions bar':
         'The toolbar shown above the table while rows are selected; each '
         'action applies to every selected row.',
@@ -79,6 +82,10 @@ TERMS = {
         'Unlocked, Card + PIN, or Locked.',
     'Door':
         'A physical opening on a floor, bound to a device.',
+    'Door type':
+        'Whether a door is read by one reader or by two. A Standard Door '
+        'binds one reader; an In / Out Door binds an entry reader and an '
+        'exit reader.',
     'Enum':
         'A field with exactly one value from a fixed list. The valid values '
         'are named in the Rules column.',
@@ -132,6 +139,10 @@ TERMS = {
     'Reach':
         'The share of the portal a role has access to, shown on the roles '
         'list as Full or Partial.',
+    'Reader':
+        'The device at a door that a user presents a credential to. A '
+        'reader is registered in Devices and opens no door until it is '
+        'placed on a floor.',
     'SCIM':
         'The protocol that syncs users and groups from the company '
         'directory; records provisioned this way are marked SCIM.',
@@ -139,8 +150,9 @@ TERMS = {
         'The part of the organisation the Dashboard is showing: all sites, '
         'one site, or one building.',
     'Site':
-        'The top level of the structure: a named place such as a campus or '
-        'a branch. A site groups buildings.',
+        'One physical location an organisation controls, such as an office, '
+        'a tower or a campus. A site is the top level of the structure and '
+        'groups buildings.',
     'Source':
         'The origin of a record: Manual (created in Sentritec One) or SCIM '
         '(synced from the company directory).',

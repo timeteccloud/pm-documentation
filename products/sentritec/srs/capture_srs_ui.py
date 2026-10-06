@@ -101,6 +101,17 @@ SHOTS = {
                          ".find(x=>x.textContent.includes('Delete role'))"),
              crop=(628, 274, 1104, 630),
              wait=5000),
+        # FR-02's Edit Admin dialog, opened from the first row's menu.
+        # Target the overflow button by aria-label: `td:last-child
+        # button:last-of-type` matches the send icon's wrapper instead,
+        # so the menu never opens.
+        dict(file='02-edit-admin.webp',
+             route='/user-admin/settings/admins',
+             click='tbody tr:first-child button[aria-label="More actions"]',
+             then_click=("[...document.querySelectorAll('.MuiMenuItem-root')]"
+                         ".find(x=>x.textContent.includes('Edit admin'))"),
+             crop=(470, 255, 1290, 625),
+             wait=5000),
         dict(file='03-trigger-menu.webp',
              route='/user-admin/settings/admins',
              click='tbody tr:last-child td:last-child button:last-of-type',
@@ -112,6 +123,14 @@ SHOTS = {
         dict(file='01-user-list.webp',
              route='/user-admin/users',
              crop=(88, 78, 1750, 700)),
+        # FR-02's Add User dialog. The button carries no aria-label, so
+        # it is addressed by its position among the page's buttons —
+        # :nth-of-type would count only siblings, which it has none of.
+        dict(file='02-add-user.webp',
+             route='/user-admin/users',
+             click='button.MuiButton-contained',
+             crop=(546, 230, 1186, 676),
+             wait=5000),
         dict(file='08-group-list.webp',
              route='/user-admin/users?tab=groups',
              crop=(88, 78, 1750, 700)),
