@@ -220,17 +220,16 @@ KIV = lambda t: t
 # ---------------------------------------------------------------- 1 Introduction
 PURPOSE = ('This document specifies the Sites module in Sentritec One: the physical access locations an '
            'organisation controls: its sites, its buildings and the floors inside them.')
-SCOPE_INTRO = ('This module covers the location hierarchy an organisation controls, and the location-based '
-               'restrictions on unlocking a door in it.')
+SCOPE_INTRO = ''
 SCOPE = [
-    '<b>Location structure:</b> the hierarchy of sites, buildings and floors, including searching it and selecting a location.',
-    '<b>Managing a location:</b> creating, renaming and deleting sites, buildings and floors.',
-    '<b>Building address:</b> the building&rsquo;s street address, entered by hand or selected through the address search or the map.',
-    '<b>Mobile restrictions:</b> the location-based conditions on unlocking from the Sentritec Pass app.'
+    '<b>Location structure:</b> the hierarchy of sites, buildings and floors, and the selection and search of a location within it.',
+    '<b>Managing a location:</b> the creation, renaming and deletion of a site, a building and a floor.',
+    '<b>Building address:</b> the street address of a building, entered directly or selected from the address search or the map.',
+    '<b>Mobile restrictions:</b> the location-based conditions on an unlock from the Sentritec Pass app.'
     '<ul style="margin-top:6px">'
-    '<li><b>Geofence and Wi-Fi restrictions:</b> what a phone must meet before the app unlocks a door at a building.</li>'
-    '<li><b>Unlock methods:</b> whether Bluetooth Unlock and Remote Unlock are allowed at a site. The organisation sets '
-    'these in Settings, and a site narrows them.</li>'
+    '<li><i>Geofence and Wi-Fi restrictions:</i> the conditions a phone must satisfy before the app unlocks a door at a building.</li>'
+    '<li><i>Unlock methods:</i> whether Bluetooth Unlock and Remote Unlock are allowed. These are defined at the '
+    'organisation level and can be narrowed for individual sites or doors.</li>'
     '</ul>',
 ]
 SCOPE_NOTE = ''
