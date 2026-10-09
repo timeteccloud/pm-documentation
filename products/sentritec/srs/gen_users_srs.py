@@ -541,7 +541,7 @@ DATA_MODEL = {
         ('Groups ' + SCIM_LOCK, 'List', 'All Employees; Finance', 'Link to User group. A user may belong to any number of groups.'),
         ('Role', 'Enum<div class="enum-vals">(Access user &middot; Admin)</div>', 'Access user', 'Every user starts as an Access user. Admins are assigned in Settings &rarr; Admins &amp; Roles, and their row shows the admin role they hold.'),
         ('Source', 'Enum<div class="enum-vals">(Manual &middot; SCIM)</div>', 'Manual', '<ul><li><b>Manual</b> &mdash; created in this portal.</li><li><b>SCIM</b> &mdash; syncs automatically from the company directory; cannot be edited or deleted in Sentritec One.</li></ul>'),
-        ('Start date', 'Date', '01-06-2026', 'Blank means the user is effective as soon as the record exists. With the end date it forms the validity period shown in the Validity column.'),
+        ('Start date', 'Date', '01-06-2026', 'Blank means the user is effective as soon as the record exists. Before this date the user&rsquo;s credentials are denied; see <a href="#br-01">BR-01</a>. With the end date it forms the validity period shown in the Validity column.'),
         ('End date', 'Date', '31-12-2026', 'Blank when no validity period is set; within one, the end date is required. Access stops the day after this date.'),
         ('Credentials', 'List', 'Keycard; Sentritec Pass app', 'Link to Credential. PIN &middot; Keycard &middot; Face &middot; Sentritec Pass app.'),
         ('Door access', 'Enum<div class="enum-vals">(Enabled &middot; Disabled)</div>', 'Enabled', 'Set by the toggle on the user details page. Disabled blocks the user at every door. See <a href="#br-01">BR-01</a> for the status change rule.<img src="ui/users/01-door-access-toggle.webp" alt="The Door Access toggle on the user details page" style="display:block;margin-top:8px;max-width:280px;width:100%;border:1px solid var(--rule);border-radius:8px;padding:6px 10px;background:#fff">'),
@@ -610,7 +610,7 @@ DATA_MODEL = {
 RULES = {
  'fr1': [
     ('Door access',
-     '<ul><li><b>Disabled</b> &mdash; switched off by an admin; every credential the user holds is denied at every reader.</li><li><b>Expired</b> &mdash; the end date has passed; credentials are denied the same way, but access stopped on its own rather than by an admin.</li><li><b>Enabled</b> &mdash; everything else; the user&rsquo;s credentials are accepted at the doors their groups grant.</li></ul>'),
+     '<ul><li><b>Disabled</b> &mdash; switched off by an admin; every credential the user holds is denied at every reader.</li><li><b>Expired</b> &mdash; the end date has passed; credentials are denied the same way, but access stopped on its own rather than by an admin.</li><li><b>Enabled</b> &mdash; door access is switched on and the end date has not passed; the user&rsquo;s credentials are accepted at the doors their groups grant. A user whose start date is in the future also shows <b>Enabled</b>, but their credentials are denied until the start date.</li></ul>'),
     ('App access',
      '<ul>'
      '<li><b>Revoked</b> &mdash; an admin has removed the user&rsquo;s app access; the app no longer works for them, but their other existing credentials &mdash; keycard, PIN, face &mdash; still open doors at the device.</li>'
