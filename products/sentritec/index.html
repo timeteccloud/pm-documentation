@@ -354,6 +354,32 @@
       color: #616794;
     }
 
+    /* Group heading inside an FR list (an SRS whose sections carry a
+       `group`, e.g. the Schedules SRS's four tabs). Sits on the same
+       rail as the FRs so the list still reads as one document. */
+    .fr-group {
+      position: relative;
+      padding: 10px 20px 3px 34px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      opacity: 0.75;
+    }
+
+    .fr-group::before {
+      content: "";
+      position: absolute;
+      left: 22px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--border);
+    }
+
+    .fr-group + .fr-link { padding-top: 4px; }
+
     /* Breathing room where an FR list meets the next document. */
     .fr-link + .doc-row,
     .fr-link + .template-link {
@@ -833,51 +859,51 @@
       {
         folder: 'srs',
         category: 'User Admin Portal',
-        file: 'srs/org-admin-doors-srs.html',
-        label: 'Manage Door SRS',
+        file: 'srs/org-admin-doors-access-levels-srs.html',
+        label: 'Doors & Access Levels SRS',
         draft: true,
-        fullName: 'ST051026-4 - SentriTec One - (Manage Door) SRS',
-        description: 'Software Requirement Specification for managing doors: the door catalogue, what each door record holds, and unlocking a door from the portal.',
+        fullName: 'ST051026-4 - SentriTec One - (Doors & Access Levels) SRS',
+        description: 'Software Requirement Specification for the Doors / Access Levels page: doors and remote unlock, access levels, and lockdown scenarios.',
         sections: [
-          { id: 'fr-01', code: 'FR-01', label: 'View door list', full: 'View door list', draft: true },
-          { id: 'fr-02', code: 'FR-02', label: 'Search and filter doors', full: 'Search and filter doors', draft: true },
-          { id: 'fr-03', code: 'FR-03', label: 'View door details', full: 'View door details', draft: true },
-          { id: 'fr-04', code: 'FR-04', label: 'Add door', full: 'Add door', draft: true },
-          { id: 'fr-05', code: 'FR-05', label: 'Edit / delete door', full: 'Edit / delete door', draft: true },
-          { id: 'fr-06', code: 'FR-06', label: 'Unlock one door', full: 'Unlock one door', draft: true },
-          { id: 'fr-07', code: 'FR-07', label: 'Unlock every door', full: 'Unlock every door', draft: true },
+          { id: 'fr-01', code: 'FR-01', group: 'Doors', label: 'View list', full: 'View doors', draft: true },
+          { id: 'fr-02', code: 'FR-02', group: 'Doors', label: 'Search and filter', full: 'Search and filter doors', draft: true },
+          { id: 'fr-03', code: 'FR-03', group: 'Doors', label: 'View a door', full: 'View door details', draft: true },
+          { id: 'fr-04', code: 'FR-04', group: 'Doors', label: 'Schedule and exceptions', full: 'Set a door’s schedule and exceptions', draft: true },
+          { id: 'fr-05', code: 'FR-05', group: 'Doors', label: 'Add', full: 'Add a door', draft: true },
+          { id: 'fr-06', code: 'FR-06', group: 'Doors', label: 'Edit / delete', full: 'Edit / delete a door', draft: true },
+          { id: 'fr-07', code: 'FR-07', group: 'Doors', label: 'Unlock one door', full: 'Unlock one door', draft: true },
+          { id: 'fr-08', code: 'FR-08', group: 'Doors', label: 'Unlock every door', full: 'Unlock every door', draft: true },
+          { id: 'fr-09', code: 'FR-09', group: 'Doors', label: 'Override schedule', full: 'Override a door’s schedule', draft: true },
+          { id: 'fr-10', code: 'FR-10', group: 'Doors', label: 'Access methods', full: 'Set a door’s access methods', draft: true },
+          { id: 'fr-11', code: 'FR-11', group: 'Access Levels', label: 'View list', full: 'View access levels', draft: true },
+          { id: 'fr-12', code: 'FR-12', group: 'Access Levels', label: 'Create', full: 'Create an access level', draft: true },
+          { id: 'fr-13', code: 'FR-13', group: 'Lockdowns', label: 'View list', full: 'View lockdown scenarios', draft: true },
+          { id: 'fr-14', code: 'FR-14', group: 'Lockdowns', label: 'Create / edit', full: 'Create / edit a lockdown scenario', draft: true },
+          { id: 'fr-15', code: 'FR-15', group: 'Lockdowns', label: 'Activate / release', full: 'Activate / release a lockdown', draft: true },
+          { id: 'fr-16', code: 'FR-16', group: 'Lockdowns', label: 'Duplicate / delete', full: 'Duplicate / delete a lockdown scenario', draft: true },
         ],
       },
       {
         folder: 'srs',
         category: 'User Admin Portal',
-        file: 'srs/org-admin-door-schedules-srs.html',
-        label: 'Door Schedules & Exceptions SRS',
+        file: 'srs/org-admin-schedules-srs.html',
+        label: 'Schedules SRS',
         draft: true,
-        fullName: 'ST051026-5 - SentriTec One - (Door Schedules & Exceptions) SRS',
-        description: 'Software Requirement Specification for how a door behaves through the week: the door schedule, and the exceptions and holidays that override it on a date.',
+        fullName: 'ST051026-5 - SentriTec One - (Schedules) SRS',
+        description: 'Software Requirement Specification for the Schedules page: door schedules, the door and access exceptions that change the hours on chosen dates, and the holiday calendars an exception can take its dates from.',
         sections: [
-          { id: 'fr-01', code: 'FR-01', label: 'View door schedules', full: 'View door schedules', draft: true },
-          { id: 'fr-02', code: 'FR-02', label: 'Write a door schedule', full: 'Write a door schedule', draft: true },
-          { id: 'fr-03', code: 'FR-03', label: 'Edit / delete a door schedule', full: 'Edit / delete a door schedule', draft: true },
-          { id: 'fr-04', code: 'FR-04', label: 'Add a door exception or holiday', full: 'Add a door exception or holiday', draft: true },
-          { id: 'fr-05', code: 'FR-05', label: 'View door exceptions and holidays', full: 'View door exceptions and holidays', draft: true },
-        ],
-      },
-      {
-        folder: 'srs',
-        category: 'User Admin Portal',
-        file: 'srs/org-admin-access-levels-srs.html',
-        label: 'Access Levels & Exceptions SRS',
-        draft: true,
-        fullName: 'ST051026-6 - SentriTec One - (Access Levels & Exceptions) SRS',
-        description: 'Software Requirement Specification for access levels: which doors a group may open and at which hours, and the dated exceptions that override those hours.',
-        sections: [
-          { id: 'fr-01', code: 'FR-01', label: 'View access levels', full: 'View access levels', draft: true },
-          { id: 'fr-02', code: 'FR-02', label: 'Create access level', full: 'Create access level', draft: true },
-          { id: 'fr-03', code: 'FR-03', label: 'View access exceptions', full: 'View access exceptions', draft: true },
-          { id: 'fr-04', code: 'FR-04', label: 'Add access exception', full: 'Add access exception', draft: true },
-          { id: 'fr-05', code: 'FR-05', label: 'Edit / delete access exception', full: 'Edit / delete access exception', draft: true },
+          { id: 'fr-01', code: 'FR-01', group: 'Door Schedules', label: 'View list', full: 'View door schedules', draft: true },
+          { id: 'fr-02', code: 'FR-02', group: 'Door Schedules', label: 'Create', full: 'Create a door schedule', draft: true },
+          { id: 'fr-03', code: 'FR-03', group: 'Door Schedules', label: 'Edit / delete', full: 'Edit / delete a door schedule', draft: true },
+          { id: 'fr-04', code: 'FR-04', group: 'Door Exceptions', label: 'View list', full: 'View door exceptions', draft: true },
+          { id: 'fr-05', code: 'FR-05', group: 'Door Exceptions', label: 'Create', full: 'Create a door exception', draft: true },
+          { id: 'fr-06', code: 'FR-06', group: 'Door Exceptions', label: 'Edit / delete', full: 'Edit / delete a door exception', draft: true },
+          { id: 'fr-07', code: 'FR-07', group: 'Access Exceptions', label: 'View list', full: 'View access exceptions', draft: true },
+          { id: 'fr-08', code: 'FR-08', group: 'Access Exceptions', label: 'Create', full: 'Create an access exception', draft: true },
+          { id: 'fr-09', code: 'FR-09', group: 'Access Exceptions', label: 'Edit / delete', full: 'Edit / delete an access exception', draft: true },
+          { id: 'fr-10', code: 'FR-10', group: 'Holidays', label: 'View list', full: 'View holidays', draft: true },
+          { id: 'fr-11', code: 'FR-11', group: 'Holidays', label: 'Add / edit / delete', full: 'Add / edit / delete a holiday', draft: true },
+          { id: 'fr-12', code: 'FR-12', group: 'Holidays', label: 'Import a calendar', full: 'Import a holiday calendar', draft: true },
         ],
       },
       {
@@ -1096,10 +1122,20 @@
           // Functional requirements under an SRS document — shown when
           // expanded, and always for search hits so a reader can find
           // a function without knowing which SRS holds it.
+          // A section may carry a `group`; a heading is drawn each time
+          // the group changes among the rows actually shown.
+          let lastGroup = null;
           (t.sections || []).forEach((sec) => {
-            const hay = (sec.code + ' ' + sec.label + ' ' + (sec.full || '')).toLowerCase();
+            const hay = (sec.code + ' ' + sec.label + ' ' + (sec.full || '') + ' ' + (sec.group || '')).toLowerCase();
             const hit = q && hay.includes(q);
             if (q ? !hit : !expandedDocs.has(t._idx)) return;
+            if (sec.group && sec.group !== lastGroup) {
+              const gh = document.createElement('div');
+              gh.className = 'fr-group';
+              gh.textContent = sec.group;
+              list.appendChild(gh);
+            }
+            lastGroup = sec.group || null;
             const fb = document.createElement('button');
             fb.className = 'fr-link';
             fb.title = sec.code + ' — ' + (sec.full || sec.label);

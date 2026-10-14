@@ -22,6 +22,9 @@ the values of an enum.
 """
 
 TERMS = {
+    'Access exception':
+        'A set of dates on which its own Access Granted windows replace the '
+        'weekly hours of the access levels it applies to.',
     'Access level':
         'A named set of doors and the times a user may present a credential '
         'at them.',
@@ -30,6 +33,9 @@ TERMS = {
     'Access level schedule':
         'The schedule on an access level, naming when its users may present a '
         'credential: Access Granted and No Access intervals.',
+    'Access mode':
+        'The door state a time block sets, selected under Access Mode in a '
+        'schedule grid.',
     'Admin':
         'A user who operates the portal. Every admin is also a user in '
         'Users.',
@@ -74,12 +80,15 @@ TERMS = {
     'Direct parent':
         'The level immediately above: a door’s floor, a '
         'floor’s building, a building’s site.',
+    'Door exception':
+        'A set of dates on which its own time blocks set the door state at '
+        'the doors it applies to, in place of their door schedule.',
     'Door schedule':
-        'The schedule on a door, naming the state the door is in through '
-        'the day.',
+        'The schedule on a door, naming the state the door is in at each '
+        'hour of the week.',
     'Door state':
-        'The behaviour of a door at a given time: Access Controlled, '
-        'Unlocked, Card + PIN, or Locked.',
+        'The behaviour of a door at a given time, such as Unlocked or '
+        'Locked. A time block sets it through its access mode.',
     'Door':
         'A physical opening on a floor, bound to a device.',
     'Door type':
@@ -111,11 +120,20 @@ TERMS = {
     'Group membership':
         'The link that places a user in a user group and grants them its '
         'door access.',
+    'Holiday':
+        'A named date in a holiday calendar. A holiday changes no door state '
+        'on its own.',
+    'Holiday calendar':
+        'A named list of holidays for one place, such as HQ Kuala Lumpur. A '
+        'door or access exception can take its dates from one.',
     'Held open':
         'a door left open longer than its 60-second limit.',
     'Invitation':
         'The email containing the link a user opens to sign in to the '
         'Sentritec Pass app.',
+    'Lockdown scenario':
+        'A list of doors prepared before an incident, with the user groups '
+        'that may activate it, release it and unlock its doors.',
     'Module':
         'One section of the permission catalogue: Organization, Devices, '
         'Users, Doors / Access Levels, Schedules, Temporary Keys, Reports, '
@@ -124,6 +142,9 @@ TERMS = {
         'the number of users on site at a point in time.',
     'On alarm':
         'a door forced open or tampered with, and not yet cleared.',
+    'Override':
+        'A door state set on one door for a selected time, in place of its '
+        'door schedule.',
     'Permission':
         'One grant on one feature: a View, an Edit, or both. A feature the '
         'admin does, such as a remote unlock, has an Edit only.',
@@ -156,6 +177,9 @@ TERMS = {
     'Source':
         'The origin of a record: Manual (created in Sentritec One) or SCIM '
         '(synced from the company directory).',
+    'Time block':
+        'A stretch of hours on one row of a schedule grid, with one access '
+        'mode.',
     'Tooltip':
         'a small label that appears while pointing at an item.',
     'Unassigned':
