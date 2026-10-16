@@ -1,11 +1,9 @@
 # Otus — Docs AI Assistant
 
-**Otus** is a **dummy** in-document chatbot for demos. The name is the genus
-of scops owls (Greek *otos*, "eared owl") — the ear tufts on the mark are
-the namesake. It answers from a fixed keyword
-script — no model, no network call — so the same question always produces the
-same answer when walking a client through the docs. Every reply carries an
-amber **Scripted answer** marker so nobody mistakes it for a live model.
+**Otus** is the in-document assistant. The name is the genus of scops owls
+(Greek *otos*, "eared owl") — the ear tufts on the mark are the namesake.
+Answers come from the real Otus agent in `ts/docs-chatbot`, a Mastra server
+that searches the indexed docs and cites the section it used.
 
 ## Files
 
@@ -13,6 +11,7 @@ amber **Scripted answer** marker so nobody mistakes it for a live model.
 | --- | --- |
 | `assistant_widget.py` | The whole widget — markup, CSS and JS — as one `ASSISTANT` string. The single source of truth. |
 | `inject_assistant.py` | Adds the widget to the docs pages that have no generator (the hub shell and the standalone pages). |
+| `ts/docs-chatbot/` | The agent: a Mastra server on `gpt-4o-mini` with a docs-search tool over an indexed copy of `docs/`. |
 
 ## Where it appears
 
@@ -66,8 +65,30 @@ Note that `gen_users_srs.py` and `gen_admins_roles_srs.py` default to writing
   can never be left pushed aside with no panel visible.
 - Hidden in `@media print`, so it never appears in a PDF.
 
-## Swapping in a real model
+## Connecting to the agent
 
-Replace `answerFor()` with a call to your endpoint — the typing delay and the
-transcript rendering already assume an async reply — and delete the one line in
-`bot()` that emits the amber `Scripted answer` marker.
+The widget posts each question to `<base>/api/agents/otus/generate` and
+renders the Markdown reply. `<base>` is:
+
+- `window.OTUS_API_BASE_URL`, when a page sets it before the widget loads;
+- `http://localhost:4111` on `localhost`, `127.0.0.1` or a `file://` page;
+- otherwise the page's own origin — so the deployed docs server must proxy
+  `/api/` to the Mastra server.
+
+The conversation is one agent thread, kept with the transcript; New chat
+starts a new thread. If the agent cannot be reached, Otus says so rather than
+answering from anything else.
+
+To run it locally (in `ts/docs-chatbot`):
+
+```sh
+npm install
+cp .env.example .env        # then set OPENAI_API_KEY
+npm run ingest:docs         # index the docs; re-run after the docs change
+npm run dev                 # agent on http://localhost:4111
+npm run serve:docs          # docs on http://localhost:8000
+```
+
+`OTUS_CORS_ORIGIN` in `.env` lists the origins allowed to call the agent; it
+defaults to `http://localhost:8000`. Add any other origin the docs are opened
+from.
