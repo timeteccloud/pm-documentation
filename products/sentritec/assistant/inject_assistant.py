@@ -43,7 +43,7 @@ SHIM = '''
 }
 /* The hub's layout is a full-viewport grid, so body margin won't move it —
    shrink the grid itself when the assistant docks to the right rail. */
-body.ai-docked .layout{width:calc(100vw - var(--ai-rail,400px))}
+body.ai-docked .layout{width:calc(100vw - var(--ai-rail,440px))}
 </style>
 '''
 
@@ -55,6 +55,9 @@ TARGETS = [
 ]
 
 MARKER = '<button class="ai-fab"'
+# The greeting bubble sits just before the button, so a re-run must start the
+# replacement there or it would leave the old greeting behind.
+GREET = '<div class="ai-greet"'
 
 
 def inject(path):
@@ -66,6 +69,9 @@ def inject(path):
     if MARKER in s:
         # Replace the existing widget rather than stacking a second copy.
         start = s.index(MARKER)
+        g = s.rfind(GREET, 0, start)
+        if g != -1:
+            start = g
         # Keep the shim already in place; swap only the widget body.
         s = s[:start] + ASSISTANT.lstrip('\n') + s[end:]
         verb = 'updated'
