@@ -1,18 +1,18 @@
 # =====================================================================
-# Otus — the in-document AI assistant. A dummy, scripted helper bubble.
+# Otus — the in-document AI assistant.
 # (Otus is the genus of scops owls; Greek "otos", eared owl — the ear
 #  tufts on the mark are the namesake.)
 #
 # Shared by every SRS generator: each one imports ASSISTANT and splices
-# it into SHELL_TAIL just before </body>. Nothing here is generated per
-# document, so a change lands in all of them on the next run.
+# it into SHELL_TAIL just before </body>. inject_assistant.py writes the
+# same widget into the hub and the standalone pages.
 #
-# It answers from a fixed keyword script — no model, no network call —
-# so the same question always gives the same answer in a demo. Every
-#
-# To swap in a real model: replace answerFor() with a call to your
-# endpoint (the typing delay and transcript already assume an async
-# reply) and drop the one line in renderBot() that emits the marker.
+# Answers come from the real Otus agent in assistant/ts/docs-chatbot (a
+# Mastra server that searches the indexed docs). The widget posts each
+# question to <base>/api/agents/otus/generate, where <base> is
+#   - window.OTUS_API_BASE_URL, when a page sets it;
+#   - http://localhost:4111 on localhost or a file:// page;
+#   - otherwise the page's own origin, which the server proxies to Mastra.
 # =====================================================================
 
 ASSISTANT = r'''
@@ -446,6 +446,13 @@ body.ai-docked .lightbox{right:var(--ai-rail,440px)}
 .ai-bubble li{margin:2px 0}
 .ai-bubble strong{font-weight:600;color:var(--ink)}
 .ai-turn.me .ai-bubble strong{color:#fff}
+/* Answers arrive as Markdown, so headings, numbered lists and code need a
+   style that fits the bubble. */
+.ai-bubble ol{margin:0 0 7px;padding-left:21px}
+.ai-bubble h1,.ai-bubble h2,.ai-bubble h3,.ai-bubble h4{font-size:13px;line-height:1.4;margin:4px 0 7px;color:var(--ink);font-weight:650}
+.ai-bubble code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:rgba(54,59,87,.08);border-radius:4px;padding:1px 4px}
+/* A cited source is a link pill inside the sentence. */
+.ai-bubble a.ai-cite{vertical-align:1px;margin:0 1px}
 
 /* Quick replies — the two outlined pill buttons under the welcome-back
    prompt. */
@@ -502,126 +509,132 @@ body.ai-docked .lightbox{right:var(--ai-rail,440px)}
 
 <script>
 (function(){
-  // ---------------- the whole "intelligence" of this mockup ----------------
-  // keys: lowercase substrings — most hits wins, earlier entry breaks a tie.
-  var SCRIPT = [
-    {keys:['door state','door status','enabled','disabled','expired','states'],
-     html:'<p>A door carries one of three access states:</p><ul>'
-        + '<li><strong>Enabled</strong> &mdash; the door honours access levels normally.</li>'
-        + '<li><strong>Disabled</strong> &mdash; nobody gets through, whatever their access level.</li>'
-        + '<li><strong>Expired</strong> &mdash; the door&rsquo;s own validity period has passed, so it stops honouring access levels until you extend it.</li></ul>'
-        + '<p>Door state is separate from a device being online, and separate from whether a user&rsquo;s app access is active.</p>',
-     cites:['Access Control Structure &sect;4']},
+  // ---------------- the agent ----------------
+  // The docs root, as a path. The hub sits at the root; SRS, standalone and
+  // reference pages sit one folder below it.
+  var DOCS_ROOT = location.pathname.replace(/\/(srs|others|pages)\/[^\/]*$/, '/')
+                                   .replace(/[^\/]*$/, '');
 
-    {keys:['access level','get access','how access works','grant access','chain','schedule','assign access','access to a door'],
-     html:'<p>Access is a chain, and every link has to hold:</p><ul>'
-        + '<li>A <strong>user</strong> (or a user group they belong to)</li>'
-        + '<li>is assigned an <strong>access level</strong>,</li>'
-        + '<li>which lists <strong>doors</strong> plus a <strong>schedule</strong>,</li>'
-        + '<li>and the door itself must be <strong>Enabled</strong>.</li></ul>'
-        + '<p>Granting access to a group is the usual route &mdash; it keeps one change from turning into forty.</p>',
-     cites:['Access Control Structure &sect;2']},
-
-    {keys:['credential','card','qr','pin','face','mobile pass','badge'],
-     html:'<p>Phase 1 supports three device types, so three credential shapes:</p><ul>'
-        + '<li><strong>Card</strong> &mdash; on a card reader.</li>'
-        + '<li><strong>QR + PIN</strong> &mdash; the QR comes from Sentritec Pass or a temporary-key email; the PIN is the backup.</li>'
-        + '<li><strong>QR + PIN + Face</strong> &mdash; same, with face recognition enrolled on the device.</li></ul>'
-        + '<p>A user can hold more than one. Revoking a credential doesn&rsquo;t remove their access level &mdash; it just takes away that way in.</p>',
-     cites:['Users SRS FR-05']},
-
-    {keys:['add user','import','csv','invite','onboard','new user','bulk'],
-     html:'<p>Three routes, depending on volume:</p><ul>'
-        + '<li><strong>Add user</strong> &mdash; one person, filled in by hand.</li>'
-        + '<li><strong>Import users</strong> &mdash; CSV upload, validated row by row before anything is written.</li>'
-        + '<li><strong>SCIM groups</strong> &mdash; pulled from your directory and kept in step automatically.</li></ul>'
-        + '<p>You can add people before any access level exists; they just won&rsquo;t open anything until one is assigned.</p>',
-     cites:['Users SRS FR-02','Users SRS FR-03']},
-
-    {keys:['denied','cannot open',"can't unlock",'cant unlock','rejected','troubleshoot','not working','refused'],
-     html:'<p>Work down the chain &mdash; the first broken link is the answer:</p><ul>'
-        + '<li>Is the user&rsquo;s <strong>status</strong> active, and their validity period current?</li>'
-        + '<li>Do they hold an <strong>access level</strong> covering that door?</li>'
-        + '<li>Does the level&rsquo;s <strong>schedule</strong> cover the time they tried?</li>'
-        + '<li>Is the door <strong>Enabled</strong> rather than Disabled or Expired?</li>'
-        + '<li>Is the <strong>device</strong> online, and the credential still valid?</li></ul>'
-        + '<p>The activity log records which check failed on each attempt.</p>',
-     cites:['Access Control Structure &sect;3']},
-
-    {keys:['device','reader','offline','firmware','heartbeat','hardware'],
-     html:'<p>Phase 1 ships three device types: <strong>Card Reader</strong>, <strong>QR&nbsp;+&nbsp;PIN</strong>, and <strong>QR&nbsp;+&nbsp;PIN&nbsp;+&nbsp;Face Recognition</strong>.</p>'
-        + '<p>Each is attached to a door; the dashboard shows online or offline from its last heartbeat. A device going offline doesn&rsquo;t change the door&rsquo;s access state &mdash; the door stays Enabled, there&rsquo;s simply nothing reading credentials at it.</p>',
-     cites:['Dashboard SRS FR-02']},
-
-    {keys:['visitor','temporary','guest','contractor','one-off','temp key','short term'],
-     html:'<p>Issue a <strong>temporary key</strong>. It emails a QR plus a six-digit backup PIN, scoped to the doors you pick and a fixed window.</p>'
-        + '<p>The email is the credential &mdash; the visitor needs no app and no account, and the key stops working when the window closes. Nothing to revoke afterwards.</p>',
-     cites:['Temporary Key mailer']},
-
-    {keys:['report','export','audit','activity log','attendance','history'],
-     html:'<p>The <strong>Activity Log</strong> holds every access attempt &mdash; who, which door, when, and whether it was granted or denied, with the reason.</p>'
-        + '<p>Filter by site, door, user or date range, then export the filtered view to CSV. The export carries the filters, not the whole log.</p>',
-     cites:['Activity Log module']},
-
-    {keys:['admin','role','permission','who can','rights'],
-     html:'<p>Portal admins are separate from door users &mdash; an admin manages the portal, a user walks through doors. Someone can be both, as two records.</p>'
-        + '<p>What an admin may do comes from their <strong>role</strong>: a named set of permissions you write once and assign. Changing the role changes every admin holding it.</p>',
-     cites:['Admins, Roles &amp; Permissions SRS']},
-
-    {keys:['lockdown','emergency','evacuate','release','panic'],
-     html:'<p>A <strong>lockdown</strong> overrides access levels for the doors in its scope &mdash; while it&rsquo;s active nobody passes, regardless of level or schedule.</p>'
-        + '<p>It&rsquo;s the one create action the portal paints red. Releasing it returns each door to the state it held before.</p>',
-     cites:['Lockdowns module']},
-
-    {keys:['=hi','=hello','=hey','=yo','good morning','good afternoon','good evening','greetings'],
-     html:'<p>Hi there! What would you like to know about this documentation?</p>'},
-    {keys:['thank','=thx','appreciate','cheers','=ta'],
-     html:'<p>Happy to help! Ask me anything else whenever you need it.</p>'},
-    {keys:['who are you','who r u','what are you','your name','about you','introduce',
-           'what can you do','what do you do','help me','how can you help'],
-     html:'<p>I&rsquo;m <strong>Otus</strong>, the Sentritec knowledge assistant. '
-        + 'I answer questions about this documentation &mdash; the access chain, door '
-        + 'states, credentials, users, devices and the rest.</p>'
-        + '<p>Ask in your own words and I&rsquo;ll point you to the right part of the spec.</p>'},
-    {keys:['this document','this srs','what is this','about this','summar','overview','section','contents'],
-     html:'<p>This is a Software Requirements Specification. Section&nbsp;1 sets purpose and scope, section&nbsp;2 covers roles and constraints, and section&nbsp;3 carries the module spec &mdash; one sheet per functional requirement, each with a flow diagram, a field table and screenshots.</p>'
-        + '<p>Use the Contents bar at the top to jump to an FR.</p>'},
-  ];
-
-
-  var MISS_OPENERS = [
-    'Sorry, that&rsquo;s outside what I know &mdash; but I&rsquo;m happy to help with anything else!',
-    'Afraid I don&rsquo;t know that one! Feel free to ask me something else.',
-    'That&rsquo;s a bit beyond me, sorry! Happy to help with anything else though.'
-  ];
-  var missN = 0;
-  function missReply(){
-    var opener = MISS_OPENERS[missN % MISS_OPENERS.length];
-    missN++;
-    return {html:'<p>' + opener + '</p>', plain:true};
+  // Replies are Markdown. Rendered here with a small, escape-first parser:
+  // every piece of text is escaped, and only links to http(s) or a relative
+  // docs path become anchors.
+  function escapeHtml(value){
+    return value.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
   }
-  var MISS = {html:'<p>Sorry, that&rsquo;s outside what I know &mdash; but I&rsquo;m happy to help with anything else!</p>', plain:true};
 
-
-  function answerFor(text){
-    // Fold curly apostrophes so "can’t" matches the "can't" key.
-    var q = text.toLowerCase().replace(/[‘’]/g, "'");
-    var best = null, bestHits = 0;
-    for (var i = 0; i < SCRIPT.length; i++){
-      var hits = 0, k = SCRIPT[i].keys;
-      for (var j = 0; j < k.length; j++){
-        var key = k[j];
-        if (key.charAt(0) === '='){
-          // whole-word only — 'hi' must not match inside 'this'
-          if (new RegExp('\\b' + key.slice(1) + '\\b').test(q)) hits++;
-        } else if (q.indexOf(key) !== -1) hits++;
+  function answerInline(value){
+    var source = String(value || '').replace(/\\\*/g, '*').replace(/\\#/g, '#')
+      .replace(/\\-/g, '-').replace(/\\\[/g, '[').replace(/\\\]/g, ']')
+      .replace(/\\\(/g, '(').replace(/\\\)/g, ')').replace(/\\`/g, '`');
+    var token = /\*\*(.+?)\*\*|\*([^*]+)\*|`([^`]+)`|\[([^\]]+)\]\(([^)\s]+)\)/g;
+    var html = '';
+    var cursor = 0;
+    var match;
+    while ((match = token.exec(source))) {
+      html += escapeHtml(source.slice(cursor, match.index));
+      if (match[1] !== undefined) {
+        html += '<strong>' + answerInline(match[1]) + '</strong>';
+      } else if (match[2] !== undefined) {
+        html += '<em>' + escapeHtml(match[2]) + '</em>';
+      } else if (match[3] !== undefined) {
+        html += '<code>' + escapeHtml(match[3]) + '</code>';
+      } else {
+        var href = match[5];
+        var allowed = /^https?:\/\//i.test(href)
+          || (/^(?!\/\/)(?:\/|\.\.?\/|#|[A-Za-z0-9_-]+\/)/.test(href));
+        // The agent cites paths from the docs root ("srs/x.html#fr-02"). A
+        // page one folder down would resolve those under itself, so they are
+        // rebased onto the root first.
+        if (allowed && /^[A-Za-z0-9_-]+\//.test(href)) href = DOCS_ROOT + href;
+        if (allowed) {
+          html += '<a class="ai-cite" href="' + escapeHtml(href) + '" target="_blank" rel="noopener noreferrer">'
+            + answerInline(match[4]) + '</a>';
+        } else {
+          html += escapeHtml(match[0]);
+        }
       }
-      if (hits > bestHits){ best = SCRIPT[i]; bestHits = hits; }
+      cursor = token.lastIndex;
     }
-    var r = best || missReply();
-    if (!best) r.miss = true;
-    return r;
+    return html + escapeHtml(source.slice(cursor));
   }
+
+  function answerHtml(value){
+    var source = String(value || '').replace(/\\([ \t]*)(?=\r?\n)/g, '')
+      .replace(/\\\*/g, '*').replace(/\\#/g, '#').replace(/\\-/g, '-')
+      .replace(/\\\[/g, '[').replace(/\\\]/g, ']').replace(/\\\(/g, '(')
+      .replace(/\\\)/g, ')').replace(/\\`/g, '`');
+    var lines = source.split(/\r?\n/);
+    var html = '';
+    var paragraph = [];
+    var listType = '';
+    var listItems = [];
+
+    function flushParagraph(){
+      if (!paragraph.length) return;
+      html += '<p>' + paragraph.map(answerInline).join('<br>') + '</p>';
+      paragraph = [];
+    }
+    function flushList(){
+      if (!listItems.length) return;
+      html += '<' + listType + '>' + listItems.map(function(item){ return '<li>' + answerInline(item) + '</li>'; }).join('') + '</' + listType + '>';
+      listItems = [];
+      listType = '';
+    }
+
+    lines.forEach(function(line){
+      var text = line.trim();
+      var heading = text.match(/^(#{1,4})\s+(.+)$/);
+      var unordered = text.match(/^[-*+]\s+(.+)$/);
+      var ordered = text.match(/^\d+[.)]\s+(.+)$/);
+      if (!text){ flushParagraph(); flushList(); return; }
+      if (heading){
+        flushParagraph(); flushList();
+        var level = Math.min(heading[1].length, 4);
+        html += '<h' + level + '>' + answerInline(heading[2]) + '</h' + level + '>';
+        return;
+      }
+      if (unordered || ordered){
+        flushParagraph();
+        var nextType = unordered ? 'ul' : 'ol';
+        if (listType && listType !== nextType) flushList();
+        listType = nextType;
+        listItems.push((unordered || ordered)[1]);
+        return;
+      }
+      flushList();
+      paragraph.push(text);
+    });
+    flushParagraph(); flushList();
+    return html;
+  }
+
+  // Where the agent lives. A page can set window.OTUS_API_BASE_URL before
+  // this script runs; otherwise a local or file:// page uses the Mastra dev
+  // server, and a deployed page uses its own origin.
+  var apiBase = window.OTUS_API_BASE_URL;
+  if (!apiBase) {
+    apiBase = (location.protocol === 'file:'
+               || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))
+      ? 'http://localhost:4111'
+      : location.origin;
+  }
+  apiBase = String(apiBase).replace(/\/+$/, '');
+
+  function makeId(){
+    return (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
+      : (Date.now().toString(36) + Math.random().toString(36).slice(2));
+  }
+  // One resource per browser, so the agent's memory knows a returning reader.
+  var resourceId = (function(){
+    try {
+      var v = localStorage.getItem('otus.resource');
+      if (!v){ v = makeId(); localStorage.setItem('otus.resource', v); }
+      return v;
+    } catch (e) { return makeId(); }
+  })();
+
+  var CANT_REACH = '<p>I couldn&rsquo;t reach the documentation assistant. '
+                 + 'Please try again in a moment.</p>';
 
   // ---------------- render ----------------
   var fab = document.getElementById('ai-fab'), panel = document.getElementById('ai-panel');
@@ -641,7 +654,6 @@ body.ai-docked .lightbox{right:var(--ai-rail,440px)}
     }
   } catch (e) { /* cross-origin frame — leave the widget as-is */ }
 
-  var CITE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>';
 
   function down(){ log.scrollTop = log.scrollHeight; }
 
@@ -717,13 +729,6 @@ body.ai-docked .lightbox{right:var(--ai-rail,440px)}
     var t = document.createElement('div');
     t.className = 'ai-turn bot';
     var body = entry.html;
-    if (entry.cites){
-      body += '<div class="ai-cites">';
-      for (var i = 0; i < entry.cites.length; i++)
-        body += '<span class="ai-cite">' + CITE + entry.cites[i] + '</span>';
-      body += '</div>';
-    }
-    // Mockup marker — delete this block once answers are real.
     t.innerHTML = '<div class="ai-bubble">' + body + '</div>' + stamp(true);
     log.appendChild(t); down();
     record('bot', body);
@@ -763,8 +768,9 @@ body.ai-docked .lightbox{right:var(--ai-rail,440px)}
   var paused = false;                        // past the soft timeout
   var softTimer = null;
 
-  // {turns:[{role,html,ts}], last:ms}
-  var session = {turns: [], last: 0};
+  // {turns:[{role,html,ts}], last:ms, thread:id}. The thread is the agent's
+  // memory of this conversation; a new chat starts a new one.
+  var session = {turns: [], last: 0, thread: makeId()};
 
   function loadSession(){
     try {
@@ -772,7 +778,7 @@ body.ai-docked .lightbox{right:var(--ai-rail,440px)}
       if (!raw) return;
       var v = JSON.parse(raw);
       if (v && v.turns instanceof Array){
-        session = {turns: v.turns, last: v.last || 0};
+        session = {turns: v.turns, last: v.last || 0, thread: v.thread || makeId()};
       }
     } catch (e) { /* unreadable or blocked - carry on with an empty session */ }
   }
@@ -784,7 +790,7 @@ body.ai-docked .lightbox{right:var(--ai-rail,440px)}
   }
 
   function clearSession(){
-    session = {turns: [], last: 0};
+    session = {turns: [], last: 0, thread: makeId()};
     paused = false;
     if (softTimer){ clearTimeout(softTimer); softTimer = null; }
     try { localStorage.removeItem(SKEY); } catch (e) {}
@@ -928,6 +934,7 @@ body.ai-docked .lightbox{right:var(--ai-rail,440px)}
         {role: 'bot', html: '<p>Work down the chain &mdash; the first broken'
                           + ' link is the answer.</p>', ts: now - 118000}
       ];
+      session.thread = makeId();   // seeded turns are not in any agent thread
       saveSession();
       return this.back(30);
     },
@@ -947,6 +954,12 @@ body.ai-docked .lightbox{right:var(--ai-rail,440px)}
   };
 
   var busy = false;
+  var activeRequest = null;       // the reply in flight, so New chat can drop it
+
+  function thinking(on){
+    fab.classList.toggle('ai-thinking', on);
+    document.body.classList.toggle('ai-thinking', on);
+  }
 
   function ask(text){
     var q = (text || '').trim();
@@ -955,28 +968,56 @@ body.ai-docked .lightbox{right:var(--ai-rail,440px)}
     unStale();                  // typing resumes the conversation
     me(q);
     input.value = ''; input.style.height = 'auto';
-    var entry = answerFor(q), ghost = typing();
+    var ghost = typing();
     fab.classList.remove('ai-asking');
-    fab.classList.add('ai-thinking');
     document.body.classList.remove('ai-asking');
-    document.body.classList.add('ai-thinking');
-    // Pause scaled to answer length, so longer replies feel considered.
-    setTimeout(function(){
-      ghost.parentNode && ghost.parentNode.removeChild(ghost);
-      fab.classList.remove('ai-thinking');
-      document.body.classList.remove('ai-thinking');
-      if (entry.miss){ fab.classList.add('ai-asking'); document.body.classList.add('ai-asking'); }
-      bot(entry);
+    thinking(true);
+
+    var controller = new AbortController();
+    activeRequest = controller;
+    function settle(){
+      if (ghost.parentNode) ghost.parentNode.removeChild(ghost);
+      thinking(false);
       busy = false; send.disabled = false; input.focus();
-    }, Math.min(1400, 400 + entry.html.length * 1.5));
+    }
+    fetch(apiBase + '/api/agents/otus/generate', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      signal: controller.signal,
+      body: JSON.stringify({
+        messages: [{ role: 'user', content: q }],
+        memory: { resource: resourceId, thread: { id: session.thread } }
+      })
+    })
+    .then(function(response){
+      if (!response.ok) throw new Error('Otus request failed with HTTP ' + response.status);
+      return response.json();
+    })
+    .then(function(result){
+      if (controller.signal.aborted) return;
+      if (!result || typeof result.text !== 'string') throw new Error('The Otus response did not contain text.');
+      settle();
+      bot({html: answerHtml(result.text)});
+    })
+    .catch(function(error){
+      if (controller.signal.aborted) return;
+      console.error('Otus request failed:', error);
+      settle();
+      // The puzzled owl, and a plain apology rather than a made-up answer.
+      fab.classList.add('ai-asking'); document.body.classList.add('ai-asking');
+      bot({html: CANT_REACH});
+    })
+    .finally(function(){
+      if (activeRequest === controller) activeRequest = null;
+    });
   }
 
 
   // The panel opens straight onto Otus's greeting — the same words the
   // bubble outside the panel uses, so the two read as one voice.
   function reset(){
-    clearSession();
-    missN = 0;
+    if (activeRequest){ activeRequest.abort(); activeRequest = null; }
+    clearSession();               // also starts a new agent thread
     fab.classList.remove('ai-thinking', 'ai-asking');
     document.body.classList.remove('ai-thinking', 'ai-asking');
     log.innerHTML = '';
