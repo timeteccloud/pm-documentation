@@ -51,9 +51,14 @@ Note that `gen_users_srs.py` and `gen_admins_roles_srs.py` default to writing
 
 ## Behaviour
 
-- **Bubble** bottom-right, clear of the zoom control.
-- **Drag** the bubble anywhere; the position is clamped to the viewport and
-  saved. Double-click resets it to the default corner.
+- **Bubble** fixed bottom-right, clear of the zoom control. A greeting bubble
+  shows above it on every page load until it is dismissed or the panel opens.
+- **Copy and rate** appear on hover under each answer; a rating opens a short
+  feedback box.
+- **Session** turns are kept per page in `localStorage`: under 10 minutes the
+  chat resumes as-is, 10 minutes to 12 hours it asks to continue or start new,
+  past 12 hours it starts fresh. `otus.pause()` and
+  `otus.state()` in the console fake the elapsed time for a demo.
 - **Maximize** docks the panel as a full-height right rail and shifts the
   document left so the two never overlap. Below 900px the rail overlays
   instead.
