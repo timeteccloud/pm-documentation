@@ -51,6 +51,7 @@ TARGETS = [
     'index.html',
     os.path.join('others', 'device_login_fallback.html'),
     os.path.join('others', 'empty-states.html'),
+    os.path.join('others', 'links.html'),
     os.path.join('pages', 'password-verified.html'),
 ]
 

@@ -210,7 +210,7 @@ MODULE = 'Admins, Roles & Permissions'
 FR_PREFIX = 'FR'
 DOC_TITLE = 'ST220926-3 - SentriTec One - (Admins, Roles &amp; Permissions) SRS'
 DOC_TITLE_PLAIN = 'ST220926-3 - SentriTec One - (Admins, Roles & Permissions) SRS'
-BYLINE = 'Prepared (by Siti Aisyah) 22/09/2026; Last Updated 06/10/2026, 12:15 PM'
+BYLINE = 'Prepared (by Siti Aisyah) 22/09/2026; Last Updated 16/10/2026, 10:55 AM'
 
 B = '→'
 # No KIV marking: an unsettled point is written as ordinary prose, naming what
@@ -261,7 +261,7 @@ MODULE_INTRO = (
     '<li>an admin holding <b>Full Access Admin</b>, which gives him access to every module of the portal — managed here, in Settings &rarr; Admins &amp; Roles</li></ul>'
 )
 CONCEPT_FIG = '<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="An admin holds one role; the role determines which modules of the portal they may access. Some of the modules are shown." font-family="IBM Plex Sans, sans-serif" style="min-width:0"><text x="100" y="34" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" letter-spacing="2" fill="#6E6B66">ADMIN</text><text x="360" y="34" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" letter-spacing="2" fill="#6E6B66">ROLE</text><text x="600" y="34" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" letter-spacing="2" fill="#6E6B66">PORTAL MODULES</text><circle cx="100" cy="130" r="11" fill="#191919"/><path d="M83 167 a17 17 0 0 1 34 0 z" fill="#191919"/><text x="100" y="196" text-anchor="middle" font-size="13" fill="#191919" font-weight="600">Ali</text><path d="M140 150 L280 150" stroke="#CFCBC2" stroke-width="2" fill="none"/><text x="205" y="138" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1.5" fill="#6E6B66">HOLDS ONE</text><rect x="280" y="123" width="160" height="54" rx="10" fill="none" stroke="#8389B5" stroke-width="1.8"/><text x="360" y="147" text-anchor="middle" font-size="12.5" fill="#3E3E3C">Full Access Admin</text><text x="360" y="163" text-anchor="middle" font-size="10.5" fill="#6E6B66">a named set of permissions</text><path d="M440 150 L530 77" stroke="#CFCBC2" stroke-width="2" fill="none"/><rect x="530" y="58" width="150" height="38" rx="10" fill="none" stroke="#191919" stroke-width="1.6"/><text x="605" y="82" text-anchor="middle" font-size="12.5" fill="#3E3E3C">Users</text><path d="M440 150 L530 135" stroke="#CFCBC2" stroke-width="2" fill="none"/><rect x="530" y="116" width="150" height="38" rx="10" fill="none" stroke="#191919" stroke-width="1.6"/><text x="605" y="140" text-anchor="middle" font-size="11" fill="#3E3E3C">Doors / Access Levels</text><path d="M440 150 L530 193" stroke="#CFCBC2" stroke-width="2" fill="none"/><rect x="530" y="174" width="150" height="38" rx="10" fill="none" stroke="#191919" stroke-width="1.6"/><text x="605" y="198" text-anchor="middle" font-size="12.5" fill="#3E3E3C">Devices</text><path d="M440 150 L530 251" stroke="#CFCBC2" stroke-width="2" fill="none"/><rect x="530" y="232" width="150" height="38" rx="10" fill="none" stroke="#191919" stroke-width="1.6"/><text x="605" y="256" text-anchor="middle" font-size="12.5" fill="#3E3E3C">Settings</text><text x="605" y="290" text-anchor="middle" font-size="15" fill="#6E6B66" letter-spacing="2">&#8230;</text><text x="487" y="108" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1.5" fill="#6E6B66">GRANTS</text></svg>'
-MODULE_PURPOSE = ('To give the admin one place to grant portal access to an existing user, remove it, and control which modules each role can access.')
+MODULE_PURPOSE = ('To let the admin grant portal access to an existing user, remove it, and control which modules each role can access.')
 _ul = lambda items: '<ul>' + ''.join(f'<li>{x}</li>' for x in items) + '</ul>'
 ACTORS = [
     ('Full Access Admin', 'View', 'The <b>Admins</b> and <b>Roles &amp; Permissions</b> tabs, every role, and the admins holding each role.'),
@@ -325,7 +325,7 @@ figures.append(dict(id='fr7', svg=f.render('The system role can only be viewed; 
 # ---------------------------------------------------------------- FR definitions
 FRS = {
  'fr1': dict(fid='FR-01', name='View admin list',
-    claim='A Full Access Admin can see every admin in one table — their name, email, admin role and status. This list answers who operates the portal, not who opens doors; door access is managed in the Users module.',
+    claim='A Full Access Admin can see every admin in one table — their name, email and admin role. This list answers who operates the portal, not who opens doors; door access is managed in the Users module.',
     actor='Full Access Admin',
     surface='Web',
     trigger='The admin opens Settings &rarr; Admins &amp; Roles.',
@@ -334,9 +334,7 @@ FRS = {
            'Admin narrows the list with a column filter.',
            'Admin clicks a name to open that user&rsquo;s details page.'],
     post='&mdash;',
-    alt=[f'The user has never signed in {B} the status shows <b>Pending</b>.',
-         f'The admin&rsquo;s portal access was revoked {B} the status shows <b>Inactive</b> and they cannot sign in. Their door access is unaffected.',
-         f'A name is clicked {B} the back button on the details page returns here, not to the Users list.']),
+    alt=[f'A name is clicked {B} the back button on the details page returns here, not to the Users list.']),
 
  'fr2': dict(fid='FR-02', name='Add / edit admin',
     claim='A Full Access Admin can give an existing user portal access under an admin role, and can change the '
@@ -365,15 +363,16 @@ FRS = {
           '<li>Admin clicks <b>Save</b>.</li>'
           '</ol>',
     post='<ul><li><b>Add</b> &mdash; the user holds portal access under the selected role, the invitation is sent '
-         'and the send time recorded, and their status is <b>Pending</b> until they first sign in.</li>'
+         'and the send time recorded. A user who has never signed in has the Status <b>Pending</b> on the Users list until they first sign in.</li>'
          '<li><b>Save</b> &mdash; the admin holds the selected role and the <b>Admin Role</b> column shows it. '
-         'No invitation is sent, and their status does not change.</li></ul>',
+         'No invitation is sent, and their Status does not change.</li></ul>',
     alt=[f'No user or no role is selected {B} <b>Add</b> remains disabled.',
          f'The role shown in <b>Edit Admin</b> is not changed {B} <b>Save</b> cannot be clicked.',
          f'An admin holds no role {B} <b>Edit Admin</b> shows them as <b>Full Access Admin</b>.',
-         f'A door user is given an admin role {B} their door access, credentials and group memberships are not affected. See <a href="#br-17">BR-17</a>.',
-         f'The same admin&rsquo;s role is changed from the role&rsquo;s <b>Assigned Admin</b> pane instead {B} the result is the same (<a href="#fr-06">FR-06</a>). See <a href="#br-20">BR-20</a>.',
-         f'The invitation needs sending again {B} the row&rsquo;s send icon resends it (<a href="#fr-03">FR-03</a>).']),
+         f'A door user is given an admin role {B} their door access, credentials and group memberships are not affected. See <a href="#br-16">BR-16</a>.',
+         f'The same admin&rsquo;s role is changed from the role&rsquo;s <b>Assigned Admin</b> pane instead {B} the result is the same (<a href="#fr-06">FR-06</a>). See <a href="#br-19">BR-19</a>.',
+         f'The invitation needs sending again {B} the row&rsquo;s send icon resends it (<a href="#fr-03">FR-03</a>).',
+         f'The admin role is assigned, changed or removed with <b>Assign as admin</b> in the Users module&rsquo;s Edit User dialog instead {B} the result is the same as <b>Add Admin</b>, <b>Edit admin</b> or <b>Delete admin</b>, except that no invitation is sent.']),
 
  'fr3': dict(fid='FR-03', name='Resend invitation / revoke access / delete admin',
     claim='A Full Access Admin can resend the portal invitation from an admin’s row, revoke their portal access so they cannot sign in, restore it, or delete the admin. Deleting removes them from the Admins list only: they remain a user in Users, with their door access, credentials and group memberships.',
@@ -395,7 +394,7 @@ FRS = {
           '<b style="display:block;margin-top:18px">REVOKE OR RESTORE PORTAL ACCESS</b><ol>'
           '<li>Admin opens the <b>More actions</b> menu and clicks <b>Revoke access</b>.</li>'
           '<li>A confirmation is displayed.</li>'
-          '<li>Admin clicks <b>Revoke</b>. The status becomes <b>Inactive</b>.</li>'
+          '<li>Admin clicks <b>Revoke</b>. The admin&rsquo;s Status on the Users list becomes <b>Inactive</b>.</li>'
           '<li>Admin may restore the access later: the same menu then offers <b>Restore access</b>.</li>'
           '</ol>'
           '<b style="display:block;margin-top:18px">DELETE ADMIN</b><ol>'
@@ -404,15 +403,15 @@ FRS = {
           '<li>Admin clicks <b>Delete</b>. The row leaves the Admins list.</li>'
           '</ol>',
     post='<ul><li><b>Resend invitation</b> &mdash; the invitation has been resent and the recorded send time replaced.</li>'
-         '<li><b>Revoke access</b> &mdash; the admin cannot sign in and their status is <b>Inactive</b>.</li>'
-         '<li><b>Restore access</b> &mdash; the admin can sign in again with the same admin role and the same credentials, and their status is <b>Active</b> or <b>Pending</b>.</li>'
+         '<li><b>Revoke access</b> &mdash; the admin cannot sign in, and their Status on the Users list is <b>Inactive</b>.</li>'
+         '<li><b>Restore access</b> &mdash; the admin can sign in again with the same admin role and the same credentials. Their Status is <b>Active</b> if they have signed in before, otherwise <b>Pending</b>.</li>'
          '<li><b>Delete admin</b> &mdash; the admin has been removed from the Admins list and remains a user in Users.</li></ul>',
-    alt=[f'The admin&rsquo;s status is <b>Inactive</b> {B} the send icon on their row is disabled, and hovering it explains that their access must be restored first. The <b>More actions</b> menu remains available, so <b>Restore access</b> can still be clicked. See <a href="#br-07">BR-07</a>.',
+    alt=[f'The admin&rsquo;s portal access is revoked {B} the send icon on their row is disabled, and hovering it explains that their access must be restored first. The <b>More actions</b> menu remains available, so <b>Restore access</b> can still be clicked. See <a href="#br-07">BR-07</a>.',
          f'The admin cancels a confirmation {B} nothing changes.',
          f'The admin is deleted from their own details page instead {B} the page returns here and the row leaves the Admins list.']),
 
  'fr4': dict(fid='FR-04', name='View roles list',
-    claim='A Full Access Admin can see every role in one table \u2014 its name, its access (Full or Partial), how many permissions it grants, how many admins hold it, and who last updated it with the date. Each row has a view icon, and a custom role also has a More actions icon.',
+    claim='A Full Access Admin can see every role in one table \u2014 its name, how many permissions it grants, how many admins hold it, and the date it was last updated with the admin who saved it. Each row has a view icon, and a custom role also has a More actions icon.',
     actor='Full Access Admin',
     surface='Web',
     trigger='The admin opens the <b>Roles &amp; Permissions</b> tab.',
@@ -420,7 +419,7 @@ FRS = {
     steps=['Admin opens the <b>Roles &amp; Permissions</b> tab beside Admins.',
            'Admin clicks the view icon to open the role read-only.'],
     post='&mdash;',
-    alt=[f'The role is <b>Full Access Admin</b> {B} a crown marks the name, and its <b>More actions</b> menu offers <b>Assign admin</b> only. See <a href="#br-11">BR-11</a>.',
+    alt=[f'The role is <b>Full Access Admin</b> {B} a crown marks the name, and its <b>More actions</b> menu offers <b>Assign admin</b> only. See <a href="#br-10">BR-10</a>.',
          f'No admin holds the role {B} the <b>Admin</b> count shows 0. The role can be given to an admin later from its <b>Assigned Admin</b> pane (<a href="#fr-06">FR-06</a>).']),
 
  'fr5': dict(fid='FR-05', name='Create role',
@@ -439,7 +438,7 @@ FRS = {
          f'A permission is hard to find {B} the search box narrows the list to modules and features matching what is typed.',
          f'The role grants few permissions {B} <b>Disable All</b> clears every module, and the admin checks only the ones the role needs. <b>Enable All</b> restores them.',
          f'A module is toggled off {B} the count on its card drops to zero and its permissions cannot be checked until it is toggled back on.',
-         f'A permission is marked amber {B} granting it has a real-world consequence. See <a href="#br-15">BR-15</a>.',
+         f'A permission is marked amber {B} granting it has a real-world consequence. See <a href="#br-14">BR-14</a>.',
          f'The admin clicks <b>Cancel</b> {B} nothing is created.']),
 
  'fr6': dict(fid='FR-06', name='Assign role',
@@ -455,9 +454,9 @@ FRS = {
            'Admin searches for a user to give the role to, or unchecks an admin to take it away.',
            'Admin clicks <b>Save</b>.'],
     post='Every admin checked holds the role, and every admin unchecked no longer holds it.',
-    alt=[f'The role is <b>Full Access Admin</b> {B} the pane offers the same edit icon and <b>Save</b>, so who holds it can be changed. Its name and permissions remain locked. See <a href="#br-11">BR-11</a>.',
+    alt=[f'The role is <b>Full Access Admin</b> {B} the pane offers the same edit icon and <b>Save</b>, so who holds it can be changed. Its name and permissions remain locked. See <a href="#br-10">BR-10</a>.',
          f'No admin holds the role {B} the pane lists nobody.',
-         f'The admin clicks <b>Cancel</b> {B} the assignment is not saved. See <a href="#br-18">BR-18</a>.',
+         f'The admin clicks <b>Cancel</b> {B} the assignment is not saved. See <a href="#br-17">BR-17</a>.',
          f'A user who is not an admin is given the role {B} they become an admin when the role is saved, and the invitation is sent to them.']),
 
  'fr7': dict(fid='FR-07', name='Edit / delete role',
@@ -478,8 +477,8 @@ FRS = {
           '</ol>',
     post='<ul><li><b>Edit role</b> &mdash; the role has the new name and permissions, recorded against the admin who saved it and today&rsquo;s date.</li>'
          '<li><b>Delete role</b> &mdash; the role no longer exists.</li></ul>',
-    alt=[f'The role is <b>Full Access Admin</b> {B} its <b>More actions</b> menu offers <b>Assign admin</b> only, so the role can be neither edited nor deleted. See <a href="#br-11">BR-11</a>.',
-         f'An admin holds the role {B} the confirmation asks whether they move to another role or lose portal access, and <b>Delete</b> is refused until one is chosen. See <a href="#br-24">BR-24</a>.',
+    alt=[f'The role is <b>Full Access Admin</b> {B} its <b>More actions</b> menu offers <b>Assign admin</b> only, so the role can be neither edited nor deleted. See <a href="#br-10">BR-10</a>.',
+         f'An admin holds the role {B} the confirmation asks whether they move to another role or lose portal access, and <b>Delete</b> is refused until one is chosen. See <a href="#br-23">BR-23</a>.',
          f'The admin cancels the delete confirmation {B} the role is not deleted.',
          f'The admin clicks <b>Cancel</b> {B} the changes are not saved.']),
 }
@@ -487,7 +486,7 @@ FRS = {
 # ---------------------------------------------------------------- screenshots per FR
 UI_DIR = 'ui/admins-roles'
 UI = {
- 'fr1': [('01-admin-list.webp', 'Settings → Admins & Roles, Admins tab. Five admins, one still Pending.', 'wide')],
+ 'fr1': [('01-admin-list.webp', 'Settings → Admins & Roles, Admins tab. Five admins, each with their name, email and admin role.', 'wide')],
  'fr2': [('02-add-admin.webp', 'Add Admin. The name field searches users who are not yet admins; the email fills in read-only.', 'group'),
          ('02-edit-admin.webp', 'Edit Admin. The name and email identify the admin and cannot be changed; Save remains disabled until a different role is selected.', 'group')],
  'fr3': [],
@@ -507,7 +506,6 @@ DATA_MODEL = {
     ('Admin', 'One user who may operate the portal. Not a record of its own: it is a user in Users holding a role.', [
         ('User', 'Link to User', 'Yes', '&mdash;', 'The same record the Users page manages. Name and email come from there.'),
         ('Admin role', 'Link to Admin role', 'Yes', 'Full Access Admin', 'Exactly one. An admin with none set is treated as Full Access Admin.'),
-        ('Status', 'Enum<div class="enum-vals">(Active &middot; Pending &middot; Inactive)</div>', 'Yes', 'Derived', 'See <a href="#br-01">BR-01</a>.'),
     ]),
  ],
  'fr2': [
@@ -521,13 +519,12 @@ DATA_MODEL = {
  'fr4': [
     ('Admin role', 'A named set of permissions. It determines which parts of the portal an admin may open and what they may do there.', [
         ('Name', 'Text', 'Yes', '&mdash;', 'Shown on the roles list, and in the <b>Admin Role</b> column of the Admins tab.'),
-        ('System role', 'Yes / No', 'Yes', 'No', 'Yes only for Full Access Admin. See <a href="#br-11">BR-11</a>.'),
+        ('System role', 'Yes / No', 'Yes', 'No', 'Yes only for Full Access Admin. See <a href="#br-10">BR-10</a>.'),
         ('Modules', 'List', 'Yes', 'All on', 'What the role grants: one entry per module, with its features beneath it.'),
         ('Permission', 'Number', 'Yes', 'Derived', 'The <b>Permission</b> column on the roles list: how many permissions the role '
          'grants, out of every permission in the catalogue.'),
-        ('Access', 'Enum<div class="enum-vals">(Full &middot; Partial)</div>', 'Yes', 'Derived', 'The <b>Access</b> column on the roles list. See <a href="#br-09">BR-09</a>.'),
         ('Admin', 'Number', 'Yes', 'Derived', 'The <b>Admin</b> column on the roles list: how many admins hold the role.'),
-        ('Last Updated By', 'Text', 'Yes', 'On create', 'The admin who last saved the role, with the date beneath.'),
+        ('Last Updated', 'Date', 'Yes', 'On create', 'The date the role was last saved, with the admin who saved it beneath.'),
     ]),
  ],
  'fr5': [
@@ -539,8 +536,8 @@ DATA_MODEL = {
         ('View', 'Yes / No', 'No', 'Yes', 'The role may open the feature and read it. A feature an admin does, such as Remote Unlock, '
          'has no View.'),
         ('Edit', 'Yes / No', 'No', 'Yes', 'The role may add, change and delete in the feature, or run the action it names. '
-         'Granting Edit grants View with it. See <a href="#br-13">BR-13</a>.'),
-        ('Danger', 'Yes / No', 'Yes', 'No', 'Marked amber in the editor. See <a href="#br-15">BR-15</a> for the features marked this way.'),
+         'Granting Edit grants View with it. See <a href="#br-12">BR-12</a>.'),
+        ('Danger', 'Yes / No', 'Yes', 'No', 'Marked amber in the editor. See <a href="#br-14">BR-14</a> for the features marked this way.'),
     ]),
  ],
  'fr6': [],
@@ -550,10 +547,13 @@ DATA_MODEL = {
 # ---------------------------------------------------------------- business rules per FR
 RULES = {
  'fr1': [
-    ('Status',
-     '<ul><li><b>Inactive</b> &mdash; portal access was revoked; they cannot sign in.</li><li><b>Active</b> &mdash; portal access is allowed and the admin has signed in at least once.</li><li><b>Pending</b> &mdash; portal access is allowed but the admin has never signed in.</li></ul>Door activity never changes this state: an admin who opens doors daily but has never signed in is still <b>Pending</b>.'),
+    ('Where an admin&rsquo;s Status is shown',
+     'The Admins list has no Status column. An admin&rsquo;s Status is shown only in the Status column of the Users list, '
+     'which applies the same values to every user: Not invited, Pending, Active and Inactive. '
+     'Revoking an admin&rsquo;s portal access makes their Status <b>Inactive</b>.'),
     ('This list and the Users list answer different questions',
-     'Admins reports the portal account; Users reports door access. An admin with a group or a credential appears on both, with a different state on each.'),
+     'Admins lists the users who operate the portal and the admin role each one holds. Users lists every user, admins included, '
+     'with their door access, app access and Status.'),
     ('Revoking portal access is separate from disabling door access',
      '<ul><li><b>Portal access</b> &mdash; determines whether the admin can sign in to Sentritec One. '
      'Revoking it leaves their doors, credentials and group memberships untouched.</li>'
@@ -561,8 +561,9 @@ RULES = {
      'Disabling it leaves their portal access and admin role untouched.</li></ul>'),
  ],
  'fr2': [
-    ('Only an existing user can be made an admin',
-     'Promoting somebody never creates a user. They are added in Users first, and their doors, credentials and app access are untouched by the promotion.'),
+    ('Add Admin never creates a user',
+     '<b>Add Admin</b> promotes a user who already exists in Users, and their doors, credentials and app access are untouched by the promotion. '
+     'A new user is created as an admin with <b>Assign as admin</b> in the Users module&rsquo;s Add User dialog.'),
     ('The name list opens on the third letter',
      'Typing fewer than three letters leaves the list closed.'),
  ],
@@ -571,7 +572,7 @@ RULES = {
      'Neither one deletes the user. Both leave their door access, credentials and group memberships untouched, '
      'and the user remains in Users either way.'
      '<ul><li><b>Revoke access</b> &mdash; the admin keeps the admin role they hold and remains on the Admins list '
-     'with the status <b>Inactive</b>. They cannot sign in to Sentritec One until the access is restored.</li>'
+     'and their Status on the Users list is <b>Inactive</b>. They cannot sign in to Sentritec One until the access is restored.</li>'
      '<li><b>Delete admin</b> &mdash; the admin is removed from the Admins list and no longer holds an admin role. '
      'They can be added as an admin again through <b>Add Admin</b>.</li></ul>'
      'Revoke is the action for an admin who should stop operating the portal for a time and return to it. '
@@ -579,8 +580,8 @@ RULES = {
      'and restoring the access returns him to the same admin role and the same credentials.'),
     ('Resending an invitation does not change portal access',
      '<ul><li>The send icon sends the invitation again and replaces the recorded send time.</li>'
-     '<li>It never changes the status: an admin who has never signed in remains <b>Pending</b>.</li>'
-     '<li>An admin whose status is <b>Inactive</b> cannot be sent one at all. The send icon is disabled on their row, '
+     '<li>It never changes Status: an admin who has never signed in remains <b>Pending</b>.</li>'
+     '<li>An admin whose portal access is revoked cannot be sent one at all. The send icon is disabled on their row, '
      'because the invitation would lead to a sign-in they cannot pass.</li>'
      '<li><b>Restore access</b> is the only way to let a revoked admin back in.</li></ul>'),
     ('Turning an admin back into an ordinary user',
@@ -588,9 +589,6 @@ RULES = {
      'credentials and group memberships.'),
  ],
  'fr4': [
-    ('Access',
-     '<ul><li><b>Full</b> &mdash; the role has every module and every permission in the catalogue.</li>'
-     '<li><b>Partial</b> &mdash; at least one module or one permission is not granted.</li></ul>'),
     ('The modules',
      '<ul><li>The portal modules are Organization, Devices, Users, Doors / Access Levels, Schedules, '
      'Temporary Keys, Reports and Settings.</li>'

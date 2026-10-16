@@ -505,6 +505,34 @@
       color: var(--text);
     }
 
+    .toolbar-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    /* Version picker — only shown for documents that declare
+       `versions`. Sits before the title so the reader sees which
+       revision they are reading before its name. */
+    .version-select {
+      flex-shrink: 0;
+      height: 24px;
+      padding: 0 22px 0 8px;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      background: #FFFFFF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%23646566' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 7px center;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      appearance: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+    }
+    .version-select:hover { background-color: var(--highlight); }
+    .version-select[hidden] { display: none; }
+
     .toolbar-meta {
       font-size: 12px;
       color: var(--text-secondary);
@@ -691,7 +719,10 @@
     <main class="main">
       <div class="toolbar">
         <div style="flex: 1; min-width: 0;">
-          <div class="toolbar-title" id="toolbar-title">No document selected</div>
+          <div class="toolbar-title-row">
+            <select class="version-select" id="version-select" aria-label="Document version" hidden></select>
+            <div class="toolbar-title" id="toolbar-title">No document selected</div>
+          </div>
           <div class="toolbar-meta" id="toolbar-meta">&mdash;</div>
         </div>
         <div class="toolbar-actions">
@@ -840,20 +871,24 @@
         folder: 'srs',
         category: 'User Admin Portal',
         file: 'srs/org-admin-users-srs.html',
+        // Current revision + earlier snapshots for the version picker.
+        version: 'v0.2',
+        versions: [{ version: 'v0.1', file: 'srs/versions/org-admin-users-srs-v0.1.html' }],
         label: 'Users & User Groups SRS',
+        draft: true,
         fullName: 'ST220926-2 - SentriTec One - (Users & User Groups) SRS',
         description: 'Software Requirement Specification for the Users module: the user list, adding and importing users, credentials, invitations, bulk actions, and user groups.',
         sections: [
-          { id: 'fr-01', code: 'FR-01', label: 'View user list', full: 'View user list' },
-          { id: 'fr-02', code: 'FR-02', label: 'Add user', full: 'Add user' },
-          { id: 'fr-03', code: 'FR-03', label: 'Import users', full: 'Import users' },
-          { id: 'fr-04', code: 'FR-04', label: 'View user details', full: 'View user details' },
-          { id: 'fr-05', code: 'FR-05', label: 'Manage credentials', full: 'Manage credentials' },
-          { id: 'fr-06', code: 'FR-06', label: 'Send invitation', full: 'Send invitation' },
-          { id: 'fr-07', code: 'FR-07', label: 'Edit users', full: 'Edit users' },
-          { id: 'fr-08', code: 'FR-08', label: 'Create user group', full: 'Create user group' },
-          { id: 'fr-09', code: 'FR-09', label: 'Import SCIM groups', full: 'Import SCIM groups' },
-          { id: 'fr-10', code: 'FR-10', label: 'Edit user group', full: 'Edit user group' },
+          { id: 'fr-01', code: 'FR-01', label: 'View user list', full: 'View user list', draft: true },
+          { id: 'fr-02', code: 'FR-02', label: 'Add user', full: 'Add user', draft: true },
+          { id: 'fr-03', code: 'FR-03', label: 'Import users', full: 'Import users', draft: true },
+          { id: 'fr-04', code: 'FR-04', label: 'View user details', full: 'View user details', draft: true },
+          { id: 'fr-05', code: 'FR-05', label: 'Manage credentials', full: 'Manage credentials', draft: true },
+          { id: 'fr-06', code: 'FR-06', label: 'Send invitation', full: 'Send invitation', draft: true },
+          { id: 'fr-07', code: 'FR-07', label: 'Edit users', full: 'Edit users', draft: true },
+          { id: 'fr-08', code: 'FR-08', label: 'Create user group', full: 'Create user group', draft: true },
+          { id: 'fr-09', code: 'FR-09', label: 'Import SCIM groups', full: 'Import SCIM groups', draft: true },
+          { id: 'fr-10', code: 'FR-10', label: 'Edit user group', full: 'Edit user group', draft: true },
         ],
       },
       {
@@ -910,21 +945,32 @@
         folder: 'srs',
         category: 'User Admin Portal',
         file: 'srs/org-admin-admins-roles-srs.html',
+        // Current revision + earlier snapshots for the version picker.
+        version: 'v0.2',
+        versions: [{ version: 'v0.1', file: 'srs/versions/org-admin-admins-roles-srs-v0.1.html' }],
         label: 'Admins, Roles & Permissions SRS',
+        draft: true,
         fullName: 'ST220926-3 - SentriTec One - (Admins, Roles & Permissions) SRS',
         description: 'Software Requirement Specification for portal admins and admin roles: adding admins, writing a role, the permission catalogue, and assigning roles.',
         sections: [
-          { id: 'fr-01', code: 'FR-01', label: 'View admin list', full: 'View admin list' },
-          { id: 'fr-02', code: 'FR-02', label: 'Add / edit admin', full: 'Add / edit admin' },
-          { id: 'fr-03', code: 'FR-03', label: 'Resend invitation / revoke access / delete admin', full: 'Resend invitation / revoke access / delete admin' },
-          { id: 'fr-04', code: 'FR-04', label: 'View roles list', full: 'View roles list' },
-          { id: 'fr-05', code: 'FR-05', label: 'Create role', full: 'Create role' },
-          { id: 'fr-06', code: 'FR-06', label: 'Assign role', full: 'Assign role' },
-          { id: 'fr-07', code: 'FR-07', label: 'Edit / delete role', full: 'Edit / delete role' },
+          { id: 'fr-01', code: 'FR-01', label: 'View admin list', full: 'View admin list', draft: true },
+          { id: 'fr-02', code: 'FR-02', label: 'Add / edit admin', full: 'Add / edit admin', draft: true },
+          { id: 'fr-03', code: 'FR-03', label: 'Resend invitation / revoke access / delete admin', full: 'Resend invitation / revoke access / delete admin', draft: true },
+          { id: 'fr-04', code: 'FR-04', label: 'View roles list', full: 'View roles list', draft: true },
+          { id: 'fr-05', code: 'FR-05', label: 'Create role', full: 'Create role', draft: true },
+          { id: 'fr-06', code: 'FR-06', label: 'Assign role', full: 'Assign role', draft: true },
+          { id: 'fr-07', code: 'FR-07', label: 'Edit / delete role', full: 'Edit / delete role', draft: true },
         ],
       },
 
       // --- Others (folder: standalone pages and reference material, not mailers) ---
+      {
+        folder: 'others',
+        category: 'Reference',
+        file: 'others/links.html',
+        label: 'Links',
+        description: 'Quick access to the Sentritec sites and resources.',
+      },
       {
         folder: 'others',
         category: 'Device',
@@ -1171,15 +1217,51 @@
       const iframe = preview.querySelector('iframe');
       const tpl = TEMPLATES[idx];
       if (iframe && tpl) {
-        const base = (viewMode === 'example' && tpl.example) ? tpl.example : tpl.file;
-        iframe.src = base + '#' + secId;
+        iframe.src = fileFor(tpl) + '#' + secId;
       }
       renderSidebar(searchInput.value);
     }
 
+    // Version picker. `activeVersionFile` is the snapshot being read;
+    // null means the current revision (tpl.file). Reset on every
+    // document change so a new document always opens at its latest.
+    const versionSelect = document.getElementById('version-select');
+    let activeVersionFile = null;
+
+    /** The file the preview shows for `tpl`: a chosen snapshot, else
+     *  the Example sibling in Example mode, else the document itself. */
+    function fileFor(tpl) {
+      if (activeVersionFile) return activeVersionFile;
+      return (viewMode === 'example' && tpl.example) ? tpl.example : tpl.file;
+    }
+
+    function renderVersionSelect(tpl) {
+      const older = tpl.versions || [];
+      if (!older.length) {
+        versionSelect.hidden = true;
+        versionSelect.innerHTML = '';
+        return;
+      }
+      const opts = [{ version: (tpl.version || 'Latest') + ' (latest)', file: '' }]
+        .concat(older.slice().reverse());
+      versionSelect.innerHTML = opts.map((v) =>
+        `<option value="${escapeHtml(v.file)}">${escapeHtml(v.version)}</option>`).join('');
+      versionSelect.value = activeVersionFile || '';
+      versionSelect.hidden = false;
+    }
+
+    versionSelect.addEventListener('change', () => {
+      if (activeIndex < 0) return;
+      const tpl = TEMPLATES[activeIndex];
+      activeVersionFile = versionSelect.value || null;
+      openNewTab.href = fileFor(tpl);
+      loadIntoIframe(tpl);
+    });
+
     function select(idx) {
       const tpl = TEMPLATES[idx];
       if (!tpl) return;
+      if (idx !== activeIndex) activeVersionFile = null;
       activeIndex = idx;
       // A plain document click clears any highlighted FR.
       if (!pendingAnchor) activeSection = null;
@@ -1201,7 +1283,11 @@
       document.getElementById('view-segmented').style.display =
         folderOf(tpl) === 'mailers' ? '' : 'none';
       toolbarMeta.textContent = tpl.description || tpl.file;
-      openNewTab.href = tpl.file;
+      // An SRS shows its formal name only; the caption line is dropped. The
+      // description stays in the data, so the sidebar search still finds it.
+      toolbarMeta.hidden = folderOf(tpl) === 'srs';
+      renderVersionSelect(tpl);
+      openNewTab.href = fileFor(tpl);
 
       // Disable Example toggle when no companion example file is declared.
       const hasExample = Boolean(tpl.example);
@@ -1228,8 +1314,7 @@
       iframe.title = tpl.label;
       // Paired-file convention: Template view loads tpl.file directly,
       // Example view loads its tpl.example sibling (already substituted).
-      iframe.src = ((viewMode === 'example' && tpl.example) ? tpl.example : tpl.file)
-        + (pendingAnchor ? '#' + pendingAnchor : '');
+      iframe.src = fileFor(tpl) + (pendingAnchor ? '#' + pendingAnchor : '');
       pendingAnchor = null;
       // Viewer-only cosmetics: thin the previewed document's scrollbar
       // to match the shell. Same-origin, so we can inject a style tag —
@@ -1263,7 +1348,7 @@
       // Update "Open in new tab" to point at the currently-active view.
       if (activeIndex >= 0) {
         const tpl = TEMPLATES[activeIndex];
-        openNewTab.href = (mode === 'example' && tpl.example) ? tpl.example : tpl.file;
+        openNewTab.href = fileFor(tpl);
       }
       if (!opts.silent && activeIndex >= 0) {
         loadIntoIframe(TEMPLATES[activeIndex]);

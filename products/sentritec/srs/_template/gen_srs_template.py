@@ -221,7 +221,8 @@ def wrap(text, limit):
 #   * Plain product language. A few technical words are fine (filter, pop-up,
 #     tooltip, scope) — put them in the GLOSSARY.
 #   * 1.1 Purpose starts "This document specifies ..." — what the document covers.
-#     3.1 Purpose starts "To ..." — what the module is for. One sentence each.
+#     3.1 Purpose starts "To ..." — what the module is for. One sentence each,
+#     or two short ones where one would need an aside or a second colon.
 #   * Anything not yet decided is written as ordinary prose, naming what is
 #     undecided and who decides it. There is no highlight or badge for it.
 #   * Write behaviour, not implementation. No file paths, no URLs, no code names.
@@ -292,12 +293,29 @@ def wrap(text, limit):
 # CLARITY — can the reader follow it on one pass?
 #   * One idea per sentence. If a sentence needs a second read, rewrite it —
 #     don't polish it.
+#   * Keep a sentence in one straight line. An aside dropped into the middle
+#     ('changes that state, or the times an access level grants access, on
+#     chosen dates') or a second colon makes the reader hold half a sentence
+#     until the end. Split it into two short sentences instead.
 #   * Concrete subject + active verb. 'The admin picks a site', never 'a site
 #     may be selected'. Name the actor (admin, user, system, directory).
 #   * Name what the reader can see. 'the records in this module', not 'the
 #     records kept here'; 'the user groups that decide which doors each person
 #     can open', not 'the groups that carry their access'. If a phrase is a
 #     metaphor (carry, hold, live, drive), replace it with the literal action.
+#   * Name the thing, not a loose noun for it. 'the hours', 'weekly hours',
+#     'hour by hour' and 'the door record' make the reader guess which hours
+#     and which record. Write 'the times an access level grants access' or the
+#     glossary term ('Access Granted windows'); write 'doors', not 'the door
+#     record'. Keep 'hours' only for literal clock hours ('the hours a block
+#     is dragged across'). A link gets a plain verb: an exception 'uses' a
+#     holiday calendar's dates, never 'takes its dates from' one.
+#   * One 'and' per list, before the last item: 'the Door Schedules tab,
+#     creating, editing and deleting a schedule', not 'the tab, and creating,
+#     editing and deleting'. Where a list has groups of its own, separate the
+#     groups with semicolons. An item with its own 'and' inside a list counts:
+#     'access levels and the times they grant access, and doors' has two, so
+#     cut the inner pair ('doors and access levels') or use semicolons.
 #   * Do not assume the reader knows a term introduced later. Name a tab, column
 #     or control the first time it appears ('the Admins and Roles & Permissions
 #     tabs', not 'both tabs'), and never let 'each one' or 'it' point back past
@@ -305,6 +323,10 @@ def wrap(text, limit):
 #   * A heading must survive being read alone. 'Who gets access?' is ambiguous
 #     where another SRS answers a different access question — 'Who gets door
 #     access?' is not.
+#   * Bullets in one list share one shape: verb, object, then place —
+#     'Views a door's schedule on the door's page.' / 'Changes a door's
+#     schedule on the door's Schedule tab.' Keep each bullet short; never
+#     open one with a 'which ...' clause or tack a comma-place onto the end.
 #   * Three or more actions in one sentence -> a bullet list, one action per
 #     bullet ('Adds people; enrols credentials; sends invitations' becomes
 #     three bullets).
@@ -325,6 +347,11 @@ def wrap(text, limit):
 #     changed', not 'immutable'. If a word would make a reader reach for a
 #     dictionary, it fails this rule — reaching for a fancier synonym is the
 #     most common way this rule gets broken.
+#   * Use the defined term, not a casual stand-in. The people in the system
+#     are users, never 'people', 'nobody' or 'who' where 'which users' is
+#     meant. ('how each door behaves' is fine in a purpose line.) Keep 'anyone'
+#     only where it is literally true, e.g. an Unlocked door opens for
+#     anyone, user or not.
 #   * Delete filler rather than balancing a sentence with it. 'remove it again'
 #     (the 'again' adds nothing), 'and no more', 'actually', 'straight to'.
 #     Rhythm is not a reason to keep a word in a spec.
@@ -484,9 +511,13 @@ MODULE_INTRO = (
 )
 # Hand-drawn concept figures for the module box, rendered before the FR
 # sheets and numbered Figure 1, Figure 2 \u2026 Each entry: (svg_markup, caption).
-# Draw in the house style: ink #191919 icons, indigo #8389B5 containers,
-# grey #CFCBC2 arrows, IBM Plex Mono column labels (letter-spacing 2).
-# Leave the list empty to render the module box without figures.
+# REQUIRED: every SRS has one or two. A figure shows the module's core
+# relationship with real demo-data names (Ali Rahman, Finance, a real door),
+# never a screen mock-up. Draw it in docs/srs/_concept_figures.py with the
+# shared helpers so every SRS matches: ink #191919 icons, indigo #8389B5
+# containers, grey #CFCBC2 arrows, IBM Plex Mono column labels
+# (letter-spacing 2). Captions are plain text (they are escaped): write &,
+# not &amp;. The build warns when the list is empty.
 CONCEPT_FIGURES = [
     # ('<svg viewBox="0 0 720 300" ...>...</svg>', 'what the figure shows'),
 ]
@@ -941,6 +972,12 @@ while(h.scrollWidth>h.clientWidth&&s>13){s-=0.5;h.style.fontSize=s+'px'}}
 fit();if(document.fonts&&document.fonts.ready){document.fonts.ready.then(fit)}
 addEventListener('resize',fit);})();
 </script>
+<script>
+(function(){var k='srs.scroll:'+location.pathname;
+if(!location.hash)try{var y=parseFloat(localStorage.getItem(k));if(!isNaN(y)&&y>0)requestAnimationFrame(function(){window.scrollTo(0,y)})}catch(e){}
+var t;addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(function(){try{localStorage.setItem(k,window.scrollY)}catch(e){}},150)},{passive:true})
+})();
+</script>
 <div class="zoom-ctl" id="zoom-ctl" aria-label="Zoom">
   <button type="button" id="zoom-out" title="Zoom out">−</button>
   <button type="button" id="zoom-val" title="Reset zoom">100%</button>
@@ -996,10 +1033,37 @@ def ol(items): return '<ol>' + ''.join(f'<li>{x}</li>' for x in items) + '</ol>'
 def ul(items): return '<ul>' + ''.join(f'<li>{x}</li>' for x in items) + '</ul>'
 
 FIG = [len(CONCEPT_FIGURES)]  # concept figures in the module box take Figure 1..n
+CAPTURE_SCALE = 2   # screenshots are captured at 2x (capture_srs_ui.py SCALE)
+
+def image_width(path):
+    """Pixel width of a WebP or PNG, read from its header. None if unknown."""
+    try:
+        with open(path, 'rb') as fh:
+            h = fh.read(32)
+    except OSError:
+        return None
+    if h[:8] == b'\x89PNG\r\n\x1a\n':
+        return int.from_bytes(h[16:20], 'big')
+    if h[:4] == b'RIFF' and h[8:12] == b'WEBP':
+        if h[12:16] == b'VP8 ':
+            return int.from_bytes(h[26:28], 'little') & 0x3FFF
+        if h[12:16] == b'VP8L':
+            return 1 + (int.from_bytes(h[21:23], 'little') & 0x3FFF)
+        if h[12:16] == b'VP8X':
+            return 1 + int.from_bytes(h[24:27], 'little')
+    return None
+
 def shot(file, caption, cls=''):
     FIG[0] += 1
+    # A pop-up is shown at the size it has on screen, never stretched to the
+    # column: a small confirmation blown up to 560px reads as oversized.
+    size = ''
+    if 'wide' not in cls:
+        w = image_width(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), UI_DIR, file))
+        if w:
+            size = f' style="width:{w // CAPTURE_SCALE}px;max-width:100%;margin:0 auto"'
     return (f'<figure class="shot {cls}"><a href="{UI_DIR}/{file}" target="_blank" rel="noopener">'
-            f'<img src="{UI_DIR}/{file}" alt="{esc(caption)}" loading="lazy"></a>'
+            f'<img src="{UI_DIR}/{file}" alt="{esc(caption)}" loading="lazy"{size}></a>'
             f'<figcaption><b>Figure {FIG[0]}</b> — {esc(caption)}</figcaption></figure>')
 
 NAV = [('s1', '1', 'Introduction', [('n1-1', '1.1', 'Purpose'), ('n1-2', '1.2', 'Scope')]),
@@ -1044,6 +1108,8 @@ parts.append(f'''<section class="sec" id="s2"><h2><span class="num">2</span>Syst
 </section>''')
 
 # 3 Module Specification
+if not CONCEPT_FIGURES:
+    print('  ! no concept figure in the module box - every SRS needs one or two (see CONCEPT_FIGURES)')
 concept_figs = ''.join(
     f'<figure class="fig" id="fig-{i + 1}" style="margin:18px 0 0">'
     f'<div class="canvas" style="max-width:660px;margin:0 auto;padding:18px">{svg}</div>'
@@ -1066,7 +1132,8 @@ for i, fg in enumerate(figures):
     rows = [('Actor', fr['actor']), ('Surface', fr['surface']), ('Trigger', fr['trigger']),
             # A one-item list renders as plain text — no lone bullet.
             ('Preconditions', ul(fr['pre']) if len(fr['pre']) > 1 else fr['pre'][0]),
-            ('Main steps', ol(fr['steps'])),
+            # A string passes through as-is — used when the steps carry their own headed sub-lists.
+            ('Main steps', fr['steps'] if isinstance(fr['steps'], str) else ol(fr['steps'])),
             ('Postcondition', fr['post']),
             ('Alternate paths', ul(fr['alt']) if len(fr['alt']) > 1 else fr['alt'][0])]
     body = ''.join(f'<tr><th>{k}</th><td>{v}</td></tr>' for k, v in rows)

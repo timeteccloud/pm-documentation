@@ -218,13 +218,13 @@ B = '\u2192'
 KIV = lambda t: t
 
 # ---------------------------------------------------------------- 1 Introduction
-PURPOSE = ('This document specifies the Sites module in Sentritec One: the physical access locations an '
-           'organisation controls: its sites, its buildings and the floors inside them.')
+PURPOSE = ('This document specifies the Sites module in Sentritec One: the sites, buildings and floors an '
+           'organisation controls.')
 SCOPE_INTRO = ('This module covers the location hierarchy an organisation controls, and the location-based '
                'restrictions on unlocking a door in it.')
 SCOPE = [
-    '<b>Location structure:</b> the hierarchy of sites, buildings and floors, including searching it and selecting a location.',
-    '<b>Managing a location:</b> creating, renaming and deleting sites, buildings and floors.',
+    '<b>Location structure:</b> the hierarchy of sites, buildings and floors; searching it and selecting a location.',
+    '<b>Managing a location:</b> creating, renaming and deleting a site, building or floor.',
     '<b>Building address:</b> the building&rsquo;s street address, entered by hand or selected through the address search or the map.',
     '<b>Mobile restrictions:</b> the location-based conditions on unlocking from the Sentritec Pass app.'
     '<ul style="margin-top:6px">'
@@ -243,7 +243,7 @@ PERSPECTIVE = ('Sentritec One is the web portal organisations use to manage acce
 OVERVIEW_SHOT = None
 ROLES = [
     ('User Admin', 'Creates, renames and deletes sites, buildings and floors; enters a building&rsquo;s address, geofence and Wi-Fi allow-list; selects the unlock methods allowed at a site.'),
-    ('Access user', 'Does not use this page. The structure affects them only through the doors their access levels allow.'),
+    ('Normal user', 'Does not use this page. The structure affects them only through the doors their access levels allow.'),
 ]
 CONSTRAINTS = [
     'Web only.',
@@ -888,10 +888,37 @@ def ol(items): return '<ol>' + ''.join(f'<li>{x}</li>' for x in items) + '</ol>'
 def ul(items): return '<ul>' + ''.join(f'<li>{x}</li>' for x in items) + '</ul>'
 
 FIG = [1]  # Figure 1 is the module concept diagram in section 3
+CAPTURE_SCALE = 2   # screenshots are captured at 2x (capture_srs_ui.py SCALE)
+
+def image_width(path):
+    """Pixel width of a WebP or PNG, read from its header. None if unknown."""
+    try:
+        with open(path, 'rb') as fh:
+            h = fh.read(32)
+    except OSError:
+        return None
+    if h[:8] == b'\x89PNG\r\n\x1a\n':
+        return int.from_bytes(h[16:20], 'big')
+    if h[:4] == b'RIFF' and h[8:12] == b'WEBP':
+        if h[12:16] == b'VP8 ':
+            return int.from_bytes(h[26:28], 'little') & 0x3FFF
+        if h[12:16] == b'VP8L':
+            return 1 + (int.from_bytes(h[21:23], 'little') & 0x3FFF)
+        if h[12:16] == b'VP8X':
+            return 1 + int.from_bytes(h[24:27], 'little')
+    return None
+
 def shot(file, caption, cls=''):
     FIG[0] += 1
+    # A pop-up is shown at the size it has on screen, never stretched to the
+    # column: a small confirmation blown up to 560px reads as oversized.
+    size = ''
+    if 'wide' not in cls:
+        w = image_width(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), UI_DIR, file))
+        if w:
+            size = f' style="width:{w // CAPTURE_SCALE}px;max-width:100%;margin:0 auto"'
     return (f'<figure class="shot {cls}"><a href="{UI_DIR}/{file}" target="_blank" rel="noopener">'
-            f'<img src="{UI_DIR}/{file}" alt="{esc(caption)}" loading="lazy"></a>'
+            f'<img src="{UI_DIR}/{file}" alt="{esc(caption)}" loading="lazy"{size}></a>'
             f'<figcaption><b>Figure {FIG[0]}</b> — {esc(caption)}</figcaption></figure>')
 
 NAV = [('s1', '1', 'Introduction', [('n1-1', '1.1', 'Purpose'), ('n1-2', '1.2', 'Scope')]),
