@@ -56,6 +56,11 @@ CHROME_CANDIDATES = [
 #   mark  — (left, top, right, bottom) in CSS pixels, relative to the
 #           CROPPED image: draws the red box the SRS uses to point at the
 #           control a trigger refers to. Omit for a plain shot.
+# Ticks the 2nd and 3rd row checkboxes on the Users list (the 1st is
+# ticked by the shot's `click`), so the bulk-actions bar shows.
+SELECT_ROWS_2_3 = ("(()=>{const b=[...document.querySelectorAll('tbody tr input[type=checkbox]')];"
+                   "b[1].click();b[2].click();return null;})()")
+
 SHOTS = {
     'admins-roles': [
         dict(file='01-admin-list.webp',
@@ -63,13 +68,7 @@ SHOTS = {
              crop=(88, 78, 1750, 648)),
         dict(file='04-roles-list.webp',
              route='/user-admin/settings/admins?tab=roles',
-             crop=(88, 78, 1750, 408)),
-        # FR-03 row controls. Both sit at the end of an admin row: the
-        # send icon, then the More actions icon that opens the menu.
-        dict(file='03-trigger-send.webp',
-             route='/user-admin/settings/admins',
-             crop=(1625, 588, 1725, 642),
-             mark=(43, 15, 66, 38)),
+             crop=(88, 78, 1750, 450)),
         # Shot on Nadia Rahman's row — her portal access is revoked, so
         # the menu reads Restore access rather than Revoke access.
         # FR-06 trigger: the Assigned Admin pane in the role editor's
@@ -101,23 +100,18 @@ SHOTS = {
                          ".find(x=>x.textContent.includes('Delete role'))"),
              crop=(628, 274, 1104, 630),
              wait=5000),
-        # FR-02's Edit Admin dialog, opened from the first row's menu.
-        # Target the overflow button by aria-label: `td:last-child
-        # button:last-of-type` matches the send icon's wrapper instead,
-        # so the menu never opens.
+        # FR-02's Edit Admin dialog, opened from the first row's Edit
+        # admin icon (its Tooltip gives it aria-label="Edit admin").
         dict(file='02-edit-admin.webp',
              route='/user-admin/settings/admins',
-             click='tbody tr:first-child button[aria-label="More actions"]',
-             then_click=("[...document.querySelectorAll('.MuiMenuItem-root')]"
-                         ".find(x=>x.textContent.includes('Edit admin'))"),
+             click='tbody tr:first-child button[aria-label="Edit admin"]',
              crop=(470, 255, 1290, 625),
              wait=5000),
-        dict(file='03-trigger-menu.webp',
+        # FR-03 trigger: the last row's two icons, Remove admin marked.
+        dict(file='03-trigger-remove.webp',
              route='/user-admin/settings/admins',
-             click='tbody tr:last-child td:last-child button:last-of-type',
-             crop=(1470, 590, 1725, 712),
-             mark=(203, 8, 237, 42),
-             wait=5000),
+             crop=(1610, 585, 1745, 645),
+             mark=(80, 13, 114, 47)),
     ],
     'users': [
         dict(file='01-user-list.webp',
@@ -129,11 +123,206 @@ SHOTS = {
         dict(file='02-add-user.webp',
              route='/user-admin/users',
              click='button.MuiButton-contained',
-             crop=(546, 230, 1186, 676),
+             crop_el='.MuiDialog-paper',
+             wait=5000),
+        # FR-07's Edit User dialog, on Sarah Chen (an Access user, so
+        # Assign as admin is unchecked). The pencil's Tooltip gives it
+        # aria-label="Edit".
+        dict(file='07-edit-user.webp',
+             route='/user-admin/users/u1',
+             click='button[aria-label="Edit"]',
+             crop_el='.MuiDialog-paper',
+             wait=5000),
+        # FR-07 bulk-actions bar: rows 1-3 selected (Sarah Chen, Daniel
+        # Tan, Mei Ling Wong). The first click ticks row 1; then_click
+        # ticks rows 2 and 3.
+        dict(file='07-bulk-actions.webp',
+             route='/user-admin/users',
+             click='tbody tr:first-child input[type=checkbox]',
+             then_click=SELECT_ROWS_2_3,
+             wait=5000),
+        # The bar's icon group alone, for FR-07 step 2.
+        dict(file='07-step-actions.webp',
+             route='/user-admin/users',
+             click='tbody tr:first-child input[type=checkbox]',
+             then_click=SELECT_ROWS_2_3,
+             crop=(1320, 230, 1720, 290),
+             wait=5000),
+        # FR-07 pop-up: the Door Access menu opened from the bar's door
+        # icon (Tooltip gives it aria-label="Change door access").
+        dict(file='07-action-status.webp',
+             route='/user-admin/users',
+             click='tbody tr:first-child input[type=checkbox]',
+             then_click=("(()=>{const b=[...document.querySelectorAll('tbody tr input[type=checkbox]')];"
+                         "b[1].click();b[2].click();"
+                         "return new Promise(r=>setTimeout(()=>{document.querySelector("
+                         "'button[aria-label=\"Change door access\"]').click();r(null);},600));})()"),
+             crop_el='.MuiPopover-paper',
+             wait=5000),
+        # FR-06 trigger: the same strip with the send icon marked.
+        dict(file='06-trigger-bulk.webp',
+             route='/user-admin/users',
+             click='tbody tr:first-child input[type=checkbox]',
+             then_click=SELECT_ROWS_2_3,
+             crop=(1320, 230, 1720, 290),
+             mark=(252, 13, 288, 49),
              wait=5000),
         dict(file='08-group-list.webp',
              route='/user-admin/users?tab=groups',
              crop=(88, 78, 1750, 700)),
+    ],
+    'doors-access-levels': [
+        dict(file='01-doors.webp',
+             route='/user-admin/access',
+             crop=(88, 90, 1745, 1000)),
+        dict(file='02-filters.webp',
+             route='/user-admin/access',
+             click='button[aria-label="Filter"]',
+             crop=None,
+             crop_el='.MuiPopover-paper',
+             wait=5000),
+        dict(file='03-door-overview.webp',
+             route='/user-admin/doors/door1',
+             click='body',
+             crop=(88, 70, 1745, 1000),
+             wait=5000),
+        dict(file='04-door-schedule-tab.webp',
+             route='/user-admin/doors/door1',
+             click='body',
+             then_click="[...document.querySelectorAll('[role=tab]')].find(x=>x.textContent.trim()==='Schedule')",
+             crop=(88, 70, 1745, 1000),
+             wait=5000),
+        dict(file='05-new-door.webp',
+             route='/user-admin/access',
+             click='button.MuiButton-contained',
+             crop=None,
+             crop_el='.MuiDialog-paper',
+             wait=5000),
+        dict(file='06-edit-door.webp',
+             route='/user-admin/doors/door1',
+             click='button[aria-label="Edit door"]',
+             crop=None,
+             crop_el='.MuiDialog-paper',
+             wait=5000),
+        dict(file='06-delete-door.webp',
+             route='/user-admin/doors/door1',
+             click='button[aria-label="Delete door"]',
+             crop=None,
+             crop_el='.MuiDialog-paper',
+             wait=5000),
+        dict(file='07-remote-unlock.webp',
+             route='/user-admin/access',
+             click='[aria-label="Remote unlock"] button, button[aria-label="Remote unlock"]',
+             crop=None,
+             crop_el='.MuiDialog-paper',
+             wait=5000),
+        dict(file='08-unlock-all.webp',
+             route='/user-admin/access',
+             click='[aria-label="Unlock all doors"] button, button[aria-label="Unlock all doors"]',
+             crop=None,
+             crop_el='.MuiDialog-paper',
+             wait=5000),
+        dict(file='09-override.webp',
+             route='/user-admin/doors/door1',
+             click='body',
+             then_click="[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Override')",
+             crop=None,
+             crop_el='.MuiDialog-paper',
+             wait=5000),
+        dict(file='10-access-methods.webp',
+             route='/user-admin/doors/door1',
+             click='button[aria-label="Access methods"]',
+             crop=None,
+             crop_el='.MuiDrawer-paper',
+             wait=5000),
+        dict(file='11-access-levels.webp',
+             route='/user-admin/access?tab=levels',
+             crop=(88, 90, 1745, 760)),
+        dict(file='12-new-level.webp',
+             route='/user-admin/access?tab=levels',
+             click='button.MuiButton-contained',
+             crop=None,
+             crop_el='.MuiDialog-paper',
+             wait=5000),
+        dict(file='13-lockdowns.webp',
+             route='/user-admin/access?tab=lockdowns',
+             crop=(88, 90, 1745, 900)),
+        dict(file='14-new-lockdown.webp',
+             route='/user-admin/access?tab=lockdowns',
+             click='button.MuiButton-contained',
+             crop=None,
+             crop_el='.MuiDialog-paper',
+             wait=5000),
+        dict(file='15-activate.webp',
+             route='/user-admin/access?tab=lockdowns',
+             click='body',
+             then_click="[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='Activate')",
+             crop=None,
+             crop_el='.MuiDialog-paper',
+             wait=5000),
+        dict(file='16-more-actions.webp',
+             route='/user-admin/access?tab=lockdowns',
+             click='button[aria-label="More actions"]',
+             crop=None,
+             crop_el='.MuiMenu-paper',
+             wait=5000),
+    ],
+    'schedules': [
+        dict(file='01-door-schedules.webp',
+             route='/user-admin/schedules',
+             crop=(88, 90, 1745, 825)),
+        # FR-02: New Schedule is the only contained button on the tab.
+        dict(file='02-new-schedule.webp',
+             route='/user-admin/schedules',
+             click='button.MuiButton-contained',
+             crop=(266, 45, 1466, 859), wait=5000),
+        # FR-03: the edit icon on Office Hours, the first row.
+        dict(file='03-edit-schedule.webp',
+             route='/user-admin/schedules',
+             click='tbody tr:first-child td:last-child button',
+             crop=(266, 45, 1466, 859), wait=5000),
+        dict(file='03-delete-schedule.webp',
+             route='/user-admin/schedules',
+             click='tbody tr:first-child td:last-child button:last-of-type',
+             crop=(686, 305, 1046, 599), wait=5000),
+        dict(file='04-door-exceptions.webp',
+             route='/user-admin/schedules?tab=exceptions',
+             crop=(88, 90, 1745, 1000)),
+        dict(file='05-edit-exception.webp',
+             route='/user-admin/schedules?tab=exceptions',
+             click='tbody tr:nth-child(2) td:last-child button',
+             crop=(266, 45, 1466, 859), wait=5000),
+        dict(file='05-holiday-source.webp',
+             route='/user-admin/schedules?tab=exceptions',
+             click='button.MuiButton-contained',
+             then_click="[...document.querySelectorAll('div')].find(x=>x.textContent==='Holiday Calendar')",
+             crop=(266, 45, 1466, 859), wait=5000),
+        # FR-07 / FR-08: the Access Exceptions tab, and the edit dialog
+        # on IT Weekend Maintenance (row 2) — its overnight window shows
+        # as two Access Granted windows on each date.
+        dict(file='07-access-exceptions.webp',
+             route='/user-admin/schedules?tab=access-exceptions',
+             crop=(88, 90, 1745, 905)),
+        dict(file='08-edit-access-exception.webp',
+             route='/user-admin/schedules?tab=access-exceptions',
+             click='tbody tr:nth-child(2) td:last-child button',
+             crop=(266, 45, 1466, 859), wait=5000),
+        dict(file='10-holidays.webp',
+             route='/user-admin/schedules?tab=holidays',
+             crop=(88, 90, 1745, 1000)),
+        dict(file='10-year-view.webp',
+             route='/user-admin/schedules?tab=holidays',
+             click='body',
+             then_click="[...document.querySelectorAll('div')].find(x=>x.textContent==='Year')",
+             crop=(88, 90, 1730, 904), wait=5000),
+        dict(file='11-add-holiday.webp',
+             route='/user-admin/schedules?tab=holidays',
+             click='button.MuiButton-contained',
+             crop=(644, 238, 1088, 666), wait=5000),
+        dict(file='12-import-calendar.webp',
+             route='/user-admin/schedules?tab=holidays',
+             click='button.MuiButton-outlined',
+             crop=None, crop_el='.MuiDialog-paper', wait=5000),
     ],
 }
 
@@ -176,14 +365,14 @@ def serve() -> socketserver.TCPServer:
 
 
 def capture(chrome: str, route: str, out_png: Path, wait: int,
-            click: str = None, then_click: str = None) -> None:
+            click: str = None, then_click: str = None, crop_el: str = None):
     """Shoot one route. A plain shot goes through Chrome's --screenshot; a
     shot that needs a control opened first (`click`, a CSS selector) is
     driven over the DevTools protocol, because --screenshot cannot
     interact with the page."""
     url = f'http://127.0.0.1:{PORT}{route}'
     if click:
-        return capture_after_click(chrome, url, out_png, wait, click, then_click)
+        return capture_after_click(chrome, url, out_png, wait, click, then_click, crop_el)
     profile = tempfile.mkdtemp(prefix='srs-chrome-')
     try:
         subprocess.run([
@@ -205,7 +394,7 @@ def capture(chrome: str, route: str, out_png: Path, wait: int,
 
 
 def capture_after_click(chrome: str, url: str, out_png: Path, wait: int,
-                        selector: str, then_click: str = None) -> None:
+                        selector: str, then_click: str = None, crop_el: str = None):
     """Open the page, click `selector`, let the menu settle, then shoot.
     Speaks raw CDP over the debugging port, so there is no Playwright or
     Puppeteer dependency to install."""
@@ -263,8 +452,20 @@ def capture_after_click(chrome: str, url: str, out_png: Path, wait: int,
                 'awaitPromise': False,
             })
             time.sleep(1.4)
+        rect = None
+        if crop_el:
+            # Crop to an element's box (e.g. the open dialog) instead of
+            # hand-measured coordinates, so a resized dialog still crops.
+            r = send_cdp(ws, 5, 'Runtime.evaluate', {
+                'expression': ('(()=>{const e=[...document.querySelectorAll(%r)].pop();'
+                               'if(!e)return null;const r=e.getBoundingClientRect();'
+                               'return [r.left,r.top,r.right,r.bottom].map(Math.round)})()') % crop_el,
+                'returnByValue': True,
+            })
+            rect = r.get('result', {}).get('result', {}).get('value')
         res = send_cdp(ws, 3, 'Page.captureScreenshot', {'format': 'png'})
         out_png.write_bytes(base64.b64decode(res['result']['data']))
+        return rect
     finally:
         if ws:
             ws.close()
@@ -382,13 +583,14 @@ def main() -> None:
             out_dir.mkdir(parents=True, exist_ok=True)
             for shot in shots:
                 tmp = Path(tempfile.gettempdir()) / 'srs-shot.png'
-                capture(chrome, shot['route'], tmp, shot.get('wait', 4000),
-                        shot.get('click'), shot.get('then_click'))
+                rect = capture(chrome, shot['route'], tmp, shot.get('wait', 4000),
+                               shot.get('click'), shot.get('then_click'),
+                               shot.get('crop_el'))
                 if not tmp.exists():
                     print(f'  FAILED {shot["file"]} — no image produced')
                     continue
                 img = Image.open(tmp)
-                box = shot.get('crop')
+                box = shot.get('crop') or (tuple(rect) if rect else None)
                 if box:
                     # Crop box is CSS pixels; the shot is SCALE times that.
                     box = tuple(v * SCALE for v in box)

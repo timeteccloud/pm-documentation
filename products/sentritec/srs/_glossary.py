@@ -22,14 +22,23 @@ the values of an enum.
 """
 
 TERMS = {
+    'Access exception':
+        'A set of dates on which its own Access Granted windows replace '
+        'those of the access levels it applies to.',
+    'Access Granted window':
+        'A stretch of hours on one row of an access level or access '
+        'exception grid during which its doors open for a valid credential. '
+        'Every other hour is No Access.',
     'Access level':
-        'A named set of doors and the times a user may present a credential '
-        'at them.',
-    'Access user':
+        'A named set of doors and the times its user groups may open them.',
+    'Normal user':
         'A user who opens doors but does not operate the portal.',
     'Access level schedule':
-        'The schedule on an access level, naming when its users may present a '
-        'credential: Access Granted and No Access intervals.',
+        'The Access Granted windows an access level repeats every week. '
+        'Every other time is No Access.',
+    'Access mode':
+        'The door state a time block sets, selected under Access Mode in a '
+        'schedule grid.',
     'Admin':
         'A user who operates the portal. Every admin is also a user in '
         'Users.',
@@ -39,8 +48,8 @@ TERMS = {
         'The number of seconds a door remains unlocked after it is opened, '
         'before it locks again.',
     'App access':
-        'The state of a user’s Sentritec Pass app: Not invited, Invited, In '
-        'use or Revoked.',
+        'The permission that lets a user unlock doors with the Sentritec Pass '
+        'app. Separate from door access, which covers every credential.',
     'Building':
         'A structure at a real street address inside a site. A building '
         'groups floors, and its address, geofence and Wi-Fi allow-list are '
@@ -58,7 +67,7 @@ TERMS = {
         'Microsoft Entra ID or Google Workspace.',
     'Credential':
         'A means of opening a door: a PIN, a keycard, the user’s face, or '
-        'the Sentritec Pass app.',
+        'the Sentritec Pass app, shown on a door as Mobile App.',
     'Credential gap':
         'A user can reach a door through a group but does not hold the '
         'credential the door requires.',
@@ -74,17 +83,23 @@ TERMS = {
     'Direct parent':
         'The level immediately above: a door’s floor, a '
         'floor’s building, a building’s site.',
+    'Door exception':
+        'A set of dates on which its own time blocks set the door state at '
+        'the doors it applies to, in place of their door schedule.',
     'Door schedule':
-        'The schedule on a door, naming the state the door is in through '
-        'the day.',
+        'A week of time blocks that sets the state of the doors it is '
+        'assigned to.',
     'Door state':
-        'The behaviour of a door at a given time: Access Controlled, '
-        'Unlocked, Card + PIN, or Locked.',
+        'The behaviour of a door at a given time, such as Unlocked or '
+        'Locked. A time block sets it through its access mode.',
+    'Device type':
+        'The model of the reader at a door. It determines which credentials '
+        'the door accepts.',
     'Door':
-        'A physical opening on a floor, bound to a device.',
+        'One entry point on a floor, and the reader that controls it.',
     'Door type':
-        'Whether a door is read by one reader or by two. A Standard Door '
-        'binds one reader; an In / Out Door binds an entry reader and an '
+        'Whether a door is controlled by one reader or by two. A Standard '
+        'Door has one reader; an In / Out Door has an entry reader and an '
         'exit reader.',
     'Enum':
         'A field with exactly one value from a fixed list. The valid values '
@@ -93,7 +108,8 @@ TERMS = {
         'A stable identifier from the HRIS or IdP, such as an employee '
         'number; import matches on it first.',
     'Filter':
-        'A control above a column that hides every row not matching it.',
+        'A control under a column heading that hides every row not '
+        'matching it.',
     'Floor':
         'A level inside a building. A floor contains doors.',
     'Free passage':
@@ -111,11 +127,20 @@ TERMS = {
     'Group membership':
         'The link that places a user in a user group and grants them its '
         'door access.',
+    'Holiday':
+        'A named date in a holiday calendar. A holiday changes no door state '
+        'on its own.',
+    'Holiday calendar':
+        'A named list of holidays for one place, such as HQ Kuala Lumpur. A '
+        'door or access exception can use its holidays as the exception’s dates.',
     'Held open':
         'a door left open longer than its 60-second limit.',
     'Invitation':
-        'The email containing the link a user opens to sign in to the '
-        'Sentritec Pass app.',
+        'The email that asks a user to download the Sentritec Pass app '
+        'and shows the email address they sign in with.',
+    'Lockdown scenario':
+        'A list of doors prepared before an incident, with the user groups '
+        'that may activate it, release it and unlock its doors.',
     'Module':
         'One section of the permission catalogue: Organization, Devices, '
         'Users, Doors / Access Levels, Schedules, Temporary Keys, Reports, '
@@ -124,6 +149,9 @@ TERMS = {
         'the number of users on site at a point in time.',
     'On alarm':
         'a door forced open or tampered with, and not yet cleared.',
+    'Override':
+        'A door state set on one door for a selected time, in place of its '
+        'door schedule.',
     'Permission':
         'One grant on one feature: a View, an Edit, or both. A feature the '
         'admin does, such as a remote unlock, has an Edit only.',
@@ -133,12 +161,12 @@ TERMS = {
     'Pop-up':
         'a window that opens over the Dashboard and closes without leaving '
         'the page.',
+    'Placed door':
+        'A door assigned to a floor. Only placed doors are listed on the '
+        'Doors tab.',
     'Portal access':
         'The right to sign in to Sentritec One and operate it. Separate '
         'from door access.',
-    'Reach':
-        'The share of the portal a role has access to, shown on the roles '
-        'list as Full or Partial.',
     'Reader':
         'The device at a door that a user presents a credential to. A '
         'reader is registered in Devices and opens no door until it is '
@@ -156,6 +184,9 @@ TERMS = {
     'Source':
         'The origin of a record: Manual (created in Sentritec One) or SCIM '
         '(synced from the company directory).',
+    'Time block':
+        'A stretch of time on one day of a door schedule or door exception, '
+        'with one door state, such as Unlocked from 8 AM to 5 PM on Monday.',
     'Tooltip':
         'a small label that appears while pointing at an item.',
     'Unassigned':
