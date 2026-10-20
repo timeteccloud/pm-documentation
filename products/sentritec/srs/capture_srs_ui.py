@@ -69,12 +69,6 @@ SHOTS = {
         dict(file='04-roles-list.webp',
              route='/user-admin/settings/admins?tab=roles',
              crop=(88, 78, 1750, 450)),
-        # FR-03 row controls. Both sit at the end of an admin row: the
-        # send icon, then the More actions icon that opens the menu.
-        dict(file='03-trigger-send.webp',
-             route='/user-admin/settings/admins',
-             crop=(1625, 588, 1725, 642),
-             mark=(43, 15, 66, 38)),
         # Shot on Nadia Rahman's row — her portal access is revoked, so
         # the menu reads Restore access rather than Revoke access.
         # FR-06 trigger: the Assigned Admin pane in the role editor's
@@ -106,23 +100,18 @@ SHOTS = {
                          ".find(x=>x.textContent.includes('Delete role'))"),
              crop=(628, 274, 1104, 630),
              wait=5000),
-        # FR-02's Edit Admin dialog, opened from the first row's menu.
-        # Target the overflow button by aria-label: `td:last-child
-        # button:last-of-type` matches the send icon's wrapper instead,
-        # so the menu never opens.
+        # FR-02's Edit Admin dialog, opened from the first row's Edit
+        # admin icon (its Tooltip gives it aria-label="Edit admin").
         dict(file='02-edit-admin.webp',
              route='/user-admin/settings/admins',
-             click='tbody tr:first-child button[aria-label="More actions"]',
-             then_click=("[...document.querySelectorAll('.MuiMenuItem-root')]"
-                         ".find(x=>x.textContent.includes('Edit admin'))"),
+             click='tbody tr:first-child button[aria-label="Edit admin"]',
              crop=(470, 255, 1290, 625),
              wait=5000),
-        dict(file='03-trigger-menu.webp',
+        # FR-03 trigger: the last row's two icons, Remove admin marked.
+        dict(file='03-trigger-remove.webp',
              route='/user-admin/settings/admins',
-             click='tbody tr:last-child td:last-child button:last-of-type',
-             crop=(1470, 590, 1725, 712),
-             mark=(203, 8, 237, 42),
-             wait=5000),
+             crop=(1610, 585, 1745, 645),
+             mark=(80, 13, 114, 47)),
     ],
     'users': [
         dict(file='01-user-list.webp',

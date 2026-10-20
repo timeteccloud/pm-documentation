@@ -210,7 +210,7 @@ MODULE = 'Users & User Groups'
 FR_PREFIX = 'FR'
 DOC_TITLE = 'ST220926-2 - SentriTec One - (Users &amp; User Groups) SRS'
 DOC_TITLE_PLAIN = 'ST220926-2 - SentriTec One - (Users & User Groups) SRS'
-BYLINE = 'Prepared (by Siti Aisyah) 22/09/2026; Last Updated 16/10/2026, 10:55 AM'
+BYLINE = 'Prepared (by Siti Aisyah) 22/09/2026; Last Updated 20/10/2026, 02:40 PM'
 
 B = '→'
 # No KIV marking: an unsettled point is written as ordinary prose, naming what
@@ -219,9 +219,9 @@ KIV = lambda t: t
 
 # ---------------------------------------------------------------- 1 Introduction
 PURPOSE = ('This document specifies the Users module of Sentritec One: the user list and the group list, '
-           'what an admin can do on each, and where every action leads.')
+           'and what an admin can do on each.')
 SCOPE = [
-    '<b>Users:</b> the user list, adding users manually, importing users from a spreadsheet, and each user&rsquo;s detail page.',
+    '<b>Users:</b> the user list, adding users manually, importing users from a spreadsheet, assigning an admin role to a user, and each user&rsquo;s detail page.',
     '<b>User groups:</b> creating and editing groups, binding access levels, and importing groups from the company directory.',
     '<b>Credentials:</b> PIN, keycard, face and app credentials &mdash; assigning, replacing and importing them.',
     '<b>Invitations:</b> sending and resending the app invitation, singly or in bulk.',
@@ -310,7 +310,7 @@ f = Flow(['Admin', 'System', 'User'], 6)
 f.n('click', 0, 0, ['Send invitation clicked', 'row icon · bulk bar · Mobile App section'], 'start')
 f.n('mail', 1, 1, ['Invitation emailed', 'send time recorded'], 'email')
 f.n('invited', 2, 1, ['Status: Pending'], 'system')
-f.n('setup', 3, 2, ['Link opened', 'user signs in to the app'])
+f.n('setup', 3, 2, ['App downloaded', 'user signs in with their email'])
 f.n('inuse', 4, 1, ['Status: Active'], 'ok')
 f.e('click', 'mail'); f.e('mail', 'invited'); f.e('invited', 'setup')
 f.e('setup', 'inuse')
@@ -331,18 +331,17 @@ figures.append(dict(id='fr10', svg=None))
 # ---------------------------------------------------------------- FR definitions
 FRS = {
  'fr1': dict(fid='FR-01', name='View user list',
-    claim='An admin can see every user in one table, whether or not they have door access yet — their role, source, validity period, credentials, door access, app access and status. Each row also has actions to send the app invitation or delete the user.',
+    claim='An admin can see every user in one table, whether or not they have door access — their role, source, validity period, credentials, door access, app access and status. Each row also has actions to send the app invitation or delete the user.',
     actor='User Admin',
     surface='Web',
     trigger='The admin opens Users from the sidebar, or returns to the page.',
-    pre=['The admin is signed in and has permission to view the Users module.',
-         'At least one user exists; otherwise the page shows its empty state.'],
+    pre=['The admin is signed in and has permission to view the Users module.'],
     steps=['Admin opens Users. The page opens on the tab used last; on the first visit it opens the User tab.',
-           'Admin narrows the list with the search box, a column filter, or by sorting a column.',
-           'Admin clicks a name to open that user&rsquo;s details page, sends the app invitation from the row (<a href="#fr-06">FR-06</a>), or opens the row menu to delete the user.'],
+           'Admin narrows the list with the search box or a column filter, or sorts a column.',
+           'Admin clicks a name to open that user&rsquo;s details page, sends the app invitation from the row (<a href="#fr-06">FR-06</a>), or clicks the row&rsquo;s delete icon to delete the user. A SCIM row has no delete icon.'],
     post='&mdash;',
     alt=[f'No users yet {B} the page shows its empty state, with <b>Add a user</b> and <b>Import from CSV</b> in place of the table.',
-         f'The list is exported {B} the spreadsheet columns are First Name, Last Name, Email, Role, Source, Validity, Pin, Keycard, Face Unlock, Bluetooth Unlock, Remote Unlock, Door Access, App Access and Status (refer to <a href="#fig-4">Figure 4</a>).']),
+         f'Rows are selected and exported {B} the spreadsheet contains the selected users, with the columns First Name, Last Name, Email, Role, Source, Validity, Pin, Keycard, Face Unlock, Bluetooth Unlock, Remote Unlock, Door Access, App Access and Status (refer to <a href="#fig-4">Figure 4</a>).']),
 
  'fr2': dict(fid='FR-02', name='Add user',
     claim='An admin can add a user record with a first name, last name and email. At the same time the admin may assign user groups, set a validity period, make the user an admin and send the app invitation. Credentials are assigned separately afterwards.',
@@ -358,14 +357,14 @@ FRS = {
            'Admin may check <b>Send invitation mailer now</b>.',
            'Admin clicks <b>Create</b>. The user appears on the list.'],
     post='The user exists with door access enabled. A user can access a door once they hold a credential and belong to a group that has access to that door.',
-    alt=[f'A required field is empty, or the email is not a valid address {B} the field is outlined in red and nothing is created.',
-         f'A validity period is checked with no end date {B} the end date field is outlined in red and nothing is created.',
-         f'No group is selected {B} the user is created without access to any door; groups can be added later from the list or their respective details page.',
+    alt=[f'No group is selected {B} the user is created without access to any door; groups can be added later from the list or their respective details page.',
          f'<b>Send invitation mailer now</b> is checked {B} the invitation is emailed as the user is created, the send time is recorded, and their Status is <b>Pending</b> (<a href="#fr-06">FR-06</a>).',
          f'<b>Send invitation mailer now</b> is unchecked {B} no email is sent and their Status is <b>Not invited</b> until an admin sends the invitation (<a href="#fr-06">FR-06</a>). See <a href="#br-05">BR-05</a>.',
-         f'<b>Assign as admin</b> is checked with no role selected {B} the <b>Role</b> field is outlined in red and nothing is created.',
-         f'<b>Assign as admin</b> is checked and a role is selected {B} the user is created as an admin, and the Role column shows the selected role.',
-         f'The admin&rsquo;s role has no access to Settings &rarr; Admins {B} <b>Assign as admin</b> is not shown.']),
+         f'<b>Assign as admin</b> is checked and a role is selected {B} after <b>Create</b>, the user is an admin and is notified (<a href="org-admin-admins-roles-srs.html#br-07" target="_blank" rel="noopener">Admins, Roles &amp; Permissions SRS, BR-07</a>).',
+         f'The admin&rsquo;s role has no access to Settings &rarr; Admins {B} <b>Assign as admin</b> is not shown.'],
+    err=[f'A required field is empty, or the email is not a valid address {B} the field is outlined in red and nothing is created.',
+         f'A validity period is checked with no end date {B} the end date field is outlined in red and nothing is created.',
+         f'<b>Assign as admin</b> is checked with no role selected {B} the <b>Role</b> field is outlined in red and nothing is created.']),
 
  'fr3': dict(fid='FR-03', name='Import users',
     claim='An admin can import multiple users at once from a CSV spreadsheet.',
@@ -380,12 +379,12 @@ FRS = {
            'The system checks every row and marks the ones that cannot be imported, with the reason.',
            'Admin confirms. Only the rows that passed are imported, and a result pop-up reports the counts; with failures it offers the error CSV to fix and reupload.'],
     post='The users in the accepted rows are created with door access enabled. Their groups and invitations match the options set in the import.',
-    alt=[f'A row is missing a required field (first_name, last_name or email) {B} that row is flagged in the review step and not imported; the other rows still import.',
-         f'A row matches an existing user (same email or external ID) {B} <b>Overwrite existing users</b> determines:<ul><li><b>On</b> &mdash; the existing user is updated.</li><li><b>Off</b> &mdash; the row is skipped and not imported.</li></ul>',
+    alt=[f'A row matches an existing user (same email or external ID) {B} <b>Overwrite existing users</b> determines:<ul><li><b>On</b> &mdash; the existing user is updated.</li><li><b>Off</b> &mdash; the row is skipped and not imported.</li></ul>',
+         f'Nobody is invited {B} the users exist and the invitations are sent later (<a href="#fr-06">FR-06</a>).'],
+    err=[f'A row is missing a required field (first_name, last_name or email) {B} that row is flagged in the review step and not imported; the other rows still import.',
          f'An email or external ID appears twice in the file {B} the second row is not imported.',
          f'A date is not written DD-MM-YYYY, or the end date falls before the start date {B} the row is not imported.',
-         f'A group name in the file does not exist {B} the row is not imported and the unknown name is given in the reason.',
-         f'Nobody is invited {B} the users exist and the invitations are sent later (<a href="#fr-06">FR-06</a>).']),
+         f'A group name in the file does not exist {B} the row is not imported and the unknown name is given in the reason.']),
 
  'fr4': dict(fid='FR-04', name='View user details',
     claim='An admin can open a user’s details page to review everything about one user: the profile header with the Door Access toggle, and the Credentials, Door Access and Events tabs.',
@@ -407,12 +406,17 @@ FRS = {
     surface='Web',
     trigger='The admin opens the <b>Credentials</b> tab (<a href="#fr-04">FR-04</a>).',
     pre=['The user exists.'],
-    steps=[           'Admin manages the credential:<ul><li><b>PIN</b> &mdash; sets or replaces it.</li><li><b>Keycard</b> &mdash; adds, deletes or deactivates one.</li><li><b>Face</b> &mdash; uploads user photo.</li><li><b>Sentritec Pass app</b> &mdash; toggles remote unlock and Bluetooth unlock on or off.</li></ul>'],
-    post='The credential changes are saved to the user&rsquo;s record, and the Credentials column on the user list reflects them.',
-    alt=[         f'The typed PIN is already held by another user or a temporary key {B} the save is refused with <b>PIN is already in use</b>.',
-         f'A keycard is deactivated rather than deleted {B} it stops working immediately but remains on the record with its last-used time.',
+    steps=['Admin manages the credential:<ul>'
+           '<li><b>PIN</b> &mdash; sets, replaces or removes it.</li>'
+           '<li><b>Keycard</b> &mdash; adds one, deactivates or reactivates one, or removes one.</li>'
+           '<li><b>Face</b> &mdash; uploads, replaces or removes the user&rsquo;s photo.</li>'
+           '<li><b>Sentritec Pass app</b> &mdash; toggles Remote Unlock and Bluetooth Unlock, or revokes the app with <b>Revoke access</b>.</li></ul>'],
+    post='The credential changes are saved to the user&rsquo;s record, and the Credentials column on the user list reflects them. A removed, deactivated or revoked credential stops working at once.',
+    alt=[f'A credential is removed, deactivated or revoked {B} a confirmation is displayed first. Clicking <b>Cancel</b> changes nothing.',
+         f'A keycard is deactivated rather than removed {B} it stops working immediately but remains on the record with its last-used time, and can be reactivated.',
          f'Several users need the same credential change {B} the bulk-actions bar applies it to every selected row (<a href="#fr-07">FR-07</a>).',
-         f'The user has permission to unlock a door but lacks the credential it requires {B} a credential gap:<ul><li>The user list&rsquo;s Credentials filter can show the <b>Has credential gap</b> rows.</li><li>The details page shows an amber <b>Action needed &middot; Credential gap</b> banner naming how many doors are affected.</li></ul>']),
+         f'The user has permission to unlock a door but lacks the credential it requires {B} a credential gap:<ul><li>The user list&rsquo;s Credentials filter can show the <b>Has credential gap</b> rows.</li><li>The details page shows an amber <b>Action needed &middot; Credential gap</b> banner naming how many doors are affected.</li></ul>'],
+    err=[f'The typed PIN is already held by another user or a temporary key {B} the save is refused with <b>PIN is already in use</b>.']),
 
  'fr6': dict(fid='FR-06', name='Send invitation',
     claim='An admin can send a user the invitation email for the Sentritec Pass app. The invitation affects only the app: a user who never signs in can still open doors with their other credentials, and their door access does not change.',
@@ -423,10 +427,9 @@ FRS = {
     steps=['Admin clicks the send icon on the user&rsquo;s row.',
            'The system emails the invitation and records the send time.',
            'Status changes from <b>Not invited</b> to <b>Pending</b>.',
-           'The user opens the link and signs in to the app. Status then changes to <b>Active</b>.'],
+           'The user downloads the Sentritec Pass app, using the QR code or a store button in the email, and signs in with their email address. Status then changes to <b>Active</b>.'],
     post='The invitation is sent and the send time is recorded on the user.',
-    alt=[f'The invitation was already sent as the user was created {B} the icon&rsquo;s tooltip says <b>Resend invitation</b> (<a href="#fr-02">FR-02</a>).',
-         f'The user was invited before {B} the icon&rsquo;s tooltip says <b>Resend invitation</b>, and sending again replaces the recorded send time.',
+    alt=[f'The user has already been invited {B} the send icon&rsquo;s tooltip says <b>Resend invitation</b>. Sending again updates the recorded send time.',
          f'Several users are selected {B} the bulk-actions bar sends the invitation to all of them.']),
 
  'fr7': dict(fid='FR-07', name='Edit users',
@@ -441,14 +444,14 @@ FRS = {
           '</ol>'
           '<b style="display:block;margin-top:18px">EDIT MANY USERS AT ONCE</b><ol>'
           '<li>Admin selects the rows to change. The bulk-actions bar appears above the table.</li>'
-          '<li>Admin clicks an action: enrol or revoke a credential, set PINs, upload face photos, switch an app permission, add the users to groups, enable or disable door access, send invitations, or delete.<img src="ui/users/07-step-actions.webp" alt="Bulk-actions bar" style="display:block;margin:6px 0 2px;max-width:420px;border:1px solid var(--rule);border-radius:8px;background:#fff">Each action opens its own pop-up:<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 2px;max-width:560px"><div><span style="display:block;font-size:11px;font-weight:600;color:#6B7280;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:3px">Enroll Pin</span><a class="zoom" href="ui/users/07-action-pin.webp" target="_blank" rel="noopener"><img src="ui/users/07-action-pin.webp" alt="Enroll Pin" style="width:100%;border:1px solid var(--rule);border-radius:8px;background:#fff"></a></div><div><span style="display:block;font-size:11px;font-weight:600;color:#6B7280;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:3px">Enroll Face Unlock</span><a class="zoom" href="ui/users/07-action-face.webp" target="_blank" rel="noopener"><img src="ui/users/07-action-face.webp" alt="Enroll Face Unlock" style="width:100%;border:1px solid var(--rule);border-radius:8px;background:#fff"></a></div><div><span style="display:block;font-size:11px;font-weight:600;color:#6B7280;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:3px">Assign to group</span><a class="zoom" href="ui/users/07-action-group.webp" target="_blank" rel="noopener"><img src="ui/users/07-action-group.webp" alt="Assign to group" style="width:100%;border:1px solid var(--rule);border-radius:8px;background:#fff"></a></div><div><span style="display:block;font-size:11px;font-weight:600;color:#6B7280;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:3px">Door access</span><a class="zoom" href="ui/users/07-action-status.webp" target="_blank" rel="noopener"><img src="ui/users/07-action-status.webp" alt="Door access" style="width:100%;border:1px solid var(--rule);border-radius:8px;background:#fff"></a></div><div><span style="display:block;font-size:11px;font-weight:600;color:#6B7280;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:3px">Send invitation</span><a class="zoom" href="ui/users/07-action-send.webp" target="_blank" rel="noopener"><img src="ui/users/07-action-send.webp" alt="Send invitation" style="width:100%;border:1px solid var(--rule);border-radius:8px;background:#fff"></a></div><div><span style="display:block;font-size:11px;font-weight:600;color:#6B7280;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:3px">Delete users</span><a class="zoom" href="ui/users/07-action-delete.webp" target="_blank" rel="noopener"><img src="ui/users/07-action-delete.webp" alt="Delete users" style="width:100%;border:1px solid var(--rule);border-radius:8px;background:#fff"></a></div></div></li>'
+          '<li>Admin clicks an action:<ul><li>Enrol or revoke a PIN or a face photo.</li><li>Switch an app permission, Bluetooth Unlock or Remote Unlock, on or off.</li><li>Add the users to groups.</li><li>Enable or disable door access.</li><li>Send invitations.</li><li>Delete the users.</li></ul><img src="ui/users/07-step-actions.webp" alt="Bulk-actions bar" style="display:block;margin:6px 0 2px;max-width:420px;border:1px solid var(--rule);border-radius:8px;background:#fff">Each action opens its own pop-up:<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 2px;max-width:560px"><div><span style="display:block;font-size:11px;font-weight:600;color:#6B7280;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:3px">Enroll Pin</span><a class="zoom" href="ui/users/07-action-pin.webp" target="_blank" rel="noopener"><img src="ui/users/07-action-pin.webp" alt="Enroll Pin" style="width:100%;border:1px solid var(--rule);border-radius:8px;background:#fff"></a></div><div><span style="display:block;font-size:11px;font-weight:600;color:#6B7280;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:3px">Enroll Face Unlock</span><a class="zoom" href="ui/users/07-action-face.webp" target="_blank" rel="noopener"><img src="ui/users/07-action-face.webp" alt="Enroll Face Unlock" style="width:100%;border:1px solid var(--rule);border-radius:8px;background:#fff"></a></div><div><span style="display:block;font-size:11px;font-weight:600;color:#6B7280;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:3px">Assign to group</span><a class="zoom" href="ui/users/07-action-group.webp" target="_blank" rel="noopener"><img src="ui/users/07-action-group.webp" alt="Assign to group" style="width:100%;border:1px solid var(--rule);border-radius:8px;background:#fff"></a></div><div><span style="display:block;font-size:11px;font-weight:600;color:#6B7280;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:3px">Door access</span><a class="zoom" href="ui/users/07-action-status.webp" target="_blank" rel="noopener"><img src="ui/users/07-action-status.webp" alt="Door access" style="width:100%;border:1px solid var(--rule);border-radius:8px;background:#fff"></a></div><div><span style="display:block;font-size:11px;font-weight:600;color:#6B7280;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:3px">Send invitation</span><a class="zoom" href="ui/users/07-action-send.webp" target="_blank" rel="noopener"><img src="ui/users/07-action-send.webp" alt="Send invitation" style="width:100%;border:1px solid var(--rule);border-radius:8px;background:#fff"></a></div><div><span style="display:block;font-size:11px;font-weight:600;color:#6B7280;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:3px">Delete users</span><a class="zoom" href="ui/users/07-action-delete.webp" target="_blank" rel="noopener"><img src="ui/users/07-action-delete.webp" alt="Delete users" style="width:100%;border:1px solid var(--rule);border-radius:8px;background:#fff"></a></div></div></li>'
           '<li>For a credential or an app permission, the admin selects <b>Enroll</b> or <b>Revoke</b> and confirms.<img src="ui/users/07-step-enroll.webp" alt="Enroll or Revoke menu" style="display:block;margin:6px 0 2px;max-width:260px;border:1px solid var(--rule);border-radius:8px;background:#fff"></li>'
           '<li>The system applies the change to every selected row.</li>'
           '</ol>',
     post='The change is saved to every selected user.',
     alt=[f'The user is a SCIM record {B} the edit icon is hidden and the profile syncs from the company directory.',
-         f'The user is an admin {B} <b>Assign as admin</b> is checked and <b>Role</b> shows the admin role they hold. Selecting another role and clicking <b>Save</b> changes it.',
-         f'<b>Assign as admin</b> is unchecked on an admin and <b>Save</b> is clicked {B} a confirmation is displayed. After <b>Remove</b>, the user can no longer sign in to Sentritec One and the Role column shows Normal User.',
+         f'The user is an admin {B} <b>Assign as admin</b> is checked and <b>Role</b> shows the admin role they hold. Selecting another role shows the notification text under <b>Role</b>, and clicking <b>Save</b> changes the role and notifies the user.',
+         f'<b>Assign as admin</b> is unchecked on an admin and <b>Save</b> is clicked {B} a confirmation is displayed. After <b>Remove</b>, the user can no longer sign in to Sentritec One, the Role column shows Normal User, and the user is notified.',
          f'Delete is clicked {B} a confirmation shows the number of users to be removed and warns that they lose access immediately. SCIM users are excluded from the deletion.']),
 
  'fr8': dict(fid='FR-08', name='Create user group',
@@ -462,10 +465,10 @@ FRS = {
            'Admin may assign access levels to the group. Each access level can be expanded to show its doors.',
            'Admin clicks <b>Create</b>. The group appears at the top of the list.'],
     post='The group is created. Every member gains access to the doors covered by its access levels.',
-    alt=[f'The name is empty {B} the field is outlined in red and nothing is created.',
-         f'No access level is selected {B} the group is created with <b>No access levels</b> and grants no doors.',
+    alt=[f'No access level is selected {B} the group is created with <b>No access levels</b> and grants no doors.',
          f'No access level is available {B} the list shows <b>No access levels available</b>; the group can still be created.',
-         f'No users exist {B} the dialog’s user list shows <b>No users available</b> with <b>Add User</b>, which closes the dialog, opens the User tab and highlights the <b>Add User</b> button.']),
+         f'No users exist {B} the dialog’s user list shows <b>No users available</b> with <b>Add User</b>, which closes the dialog, opens the User tab and highlights the <b>Add User</b> button.'],
+    err=[f'The name is empty {B} the field is outlined in red and nothing is created.']),
 
  'fr9': dict(fid='FR-09', name='Import SCIM groups',
     claim='An admin can import groups from the company directory. The import brings each group’s name and members; the access levels are assigned here.',
@@ -496,8 +499,8 @@ FRS = {
     alt=[f'The group is a SCIM record {B} the name and members are locked; only the access levels are editable.',
          f'Nothing is changed {B} <b>Save</b> remains disabled.',
          f'A user is removed from their only group {B} their credentials are kept, but they can no longer open any door. Their door access remains <b>Enabled</b>.',
-         f'A group is deleted {B} the admin clicks <b>Delete group</b> in the row menu, or uses the bulk-actions bar, and confirms.',
-         f'The group to delete is a SCIM record {B} deletion is blocked in Sentritec One. The admin deletes it in the identity provider and the deletion syncs to Sentritec One.']),
+         f'A group is deleted {B} the admin clicks <b>Delete group</b> in the row menu, or uses the bulk-actions bar, and confirms.'],
+    err=[f'The group to delete is a SCIM record {B} deletion is blocked in Sentritec One. The admin deletes it in the identity provider and the deletion syncs to Sentritec One.']),
 }
 
 # ---------------------------------------------------------------- screenshots per FR
@@ -537,20 +540,20 @@ SCIM_LOCK = '<span style="color:#ED5145;font-weight:700">*</span>'
 
 DATA_MODEL = {
  'fr1': [
-    ('User', 'One record per user. A user can be added manually, imported from a spreadsheet, or synced from the company directory. This record underlies every FR in this document.', [
+    ('User', 'One record per user. A user can be (1) added manually, (2) imported from a spreadsheet, or (3) synced from the company directory. This record underlies every FR in this document.', [
         ('First name ' + SCIM_LOCK, 'Text', 'Ali', 'Shown with the last name wherever the user appears.'),
         ('Last name ' + SCIM_LOCK, 'Text', 'Rahman', '&mdash;'),
         ('Email ' + SCIM_LOCK, 'Text', 'ali.rahman@example.com', 'Unique across the organisation. The invitation goes here.'),
         ('External ID ' + SCIM_LOCK, 'Text', 'EMP-1001', 'A stable identifier from the HRIS or IdP. On import it is checked before email to recognise an existing user.'),
         ('Groups ' + SCIM_LOCK, 'List', 'All Employees; Finance', 'Link to User group. A user may belong to any number of groups.'),
-        ('Role', 'Enum<div class="enum-vals">(Normal user &middot; Admin)</div>', 'Normal user', 'A user is a Normal user unless <b>Assign as admin</b> is checked in Add User or Edit User, or the user is added in Settings &rarr; Admins &amp; Roles. An admin&rsquo;s row shows the admin role they hold.'),
+        ('Role', 'Enum<div class="enum-vals">(Normal User &middot; Admin)</div>', 'Normal User', 'A user is a Normal User unless <b>Assign as admin</b> is checked in Add User or Edit User, or the user is added in Settings &rarr; Admins &amp; Roles. An admin&rsquo;s row shows the admin role they hold.'),
         ('Source', 'Enum<div class="enum-vals">(Manual &middot; SCIM)</div>', 'Manual', '<ul><li><b>Manual</b> &mdash; created in this portal.</li><li><b>SCIM</b> &mdash; syncs automatically from the company directory; cannot be edited or deleted in Sentritec One.</li></ul>'),
-        ('Start date', 'Date', '01-06-2026', 'Blank means the user is effective as soon as the record exists. Before this date the user&rsquo;s credentials are denied; see <a href="#br-01">BR-01</a>. With the end date it forms the validity period shown in the Validity column.'),
+        ('Start date', 'Date', '01-06-2026', 'Blank means the user is effective as soon as the record exists. Before this date the user&rsquo;s credentials are denied; Status is unchanged. See <a href="#br-03">BR-03</a>. With the end date it forms the validity period shown in the Validity column.'),
         ('End date', 'Date', '31-12-2026', 'Blank when no validity period is set; within one, the end date is required. Access stops the day after this date, and Status becomes Inactive; see <a href="#br-03">BR-03</a>.'),
         ('Credentials', 'List', 'Keycard; Sentritec Pass app', 'Link to Credential. PIN &middot; Keycard &middot; Face &middot; Sentritec Pass app.'),
-        ('Door access', 'Enum<div class="enum-vals">(Enabled &middot; Disabled)</div>', 'Enabled', 'Set by the toggle on the user details page. Disabled blocks the user at every door. See <a href="#br-01">BR-01</a> for the status change rule.<img src="ui/users/01-door-access-toggle.webp" alt="The Door Access toggle on the user details page" style="display:block;margin-top:8px;max-width:280px;width:100%;border:1px solid var(--rule);border-radius:8px;padding:6px 10px;background:#fff">'),
+        ('Door access', 'Enum<div class="enum-vals">(Enabled &middot; Disabled)</div>', 'Enabled', 'Changed by an admin, on the user details page or the bulk-actions bar. Disabled blocks the user at every door. See <a href="#br-01">BR-01</a> for the status change rule.<img src="ui/users/01-door-access-toggle.webp" alt="The Door Access toggle on the user details page" style="display:block;margin-top:8px;max-width:280px;width:100%;border:1px solid var(--rule);border-radius:8px;padding:6px 10px;background:#fff">'),
         ('App access', 'Enum<div class="enum-vals">(Enabled &middot; Disabled)</div>', 'Enabled', 'Derived from the Remote Unlock and Bluetooth Unlock permissions in the Mobile App section. See <a href="#br-02">BR-02</a>.'),
-        ('Status', 'Enum<div class="enum-vals">(Not invited &middot; Pending &middot; Active &middot; Inactive)</div>', 'Active', 'Derived from the invitation, the user&rsquo;s sign-ins, the end date and portal access. See <a href="#br-03">BR-03</a>.'),
+        ('Status', 'Enum<div class="enum-vals">(Not invited &middot; Pending &middot; Active &middot; Inactive)</div>', 'Active', 'Derived from the invitation, the user&rsquo;s sign-ins and the end date. See <a href="#br-03">BR-03</a>.'),
         ('Invitation sent', 'Date and time', '12-09-2026 09:41', 'When the invitation was last sent. Resending overwrites it.'),
         ('Last seen', 'Date and time', '29-09-2026 08:12', 'Derived. The last time the user was seen at a door or in the app.'),
     ], ['Field', 'Type', 'Example', 'Rules'],
@@ -566,7 +569,7 @@ DATA_MODEL = {
         ('Start date', 'Date', 'No', 'Today', 'Filled in when the period is checked. It can be changed but not cleared.'),
         ('End date', 'Date', 'When the period is on', '&mdash;', 'Must be on or after the start date.'),
         ('Assign as admin', 'Checkbox', 'No', 'Off', 'Checking it shows the Role field; unchecking it hides the field. Shown only to an admin whose role has access to Settings &rarr; Admins.'),
-        ('Role', 'Select', 'When Assign as admin is on', 'Empty', 'The admin roles listed in Settings &rarr; Admins &amp; Roles.'),
+        ('Role', 'Select', 'When Assign as admin is on', 'Empty', 'The admin roles listed in Settings &rarr; Admins &amp; Roles. Once a role is selected, the notification the user will receive is shown beneath.'),
         ('Send invitation mailer now', 'Checkbox', 'No', 'Off', 'Checked: the invitation is emailed as the user is created. Unchecked: no email is sent and the invitation can be sent later. See <a href="#br-05">BR-05</a>.'),
     ]),
  ],
@@ -617,35 +620,38 @@ DATA_MODEL = {
 RULES = {
  'fr1': [
     ('Door access',
-     '<ul><li><b>Enabled</b> &mdash; the Door Access toggle on the user details page is on; the user&rsquo;s credentials are accepted at the doors their groups grant.</li>'
+     '<ul><li><b>Enabled</b> &mdash; the Door Access toggle on the user details page is on; the user&rsquo;s credentials are accepted at the doors their groups grant, within the user&rsquo;s validity period (<a href="#br-03">BR-03</a>).</li>'
      '<li><b>Disabled</b> &mdash; an admin switched the toggle off; every credential the user holds is denied at every reader.</li></ul>'
-     'Only an admin changes Door Access: with the toggle on the user details page, or with the bulk-actions bar. A passed end date leaves it <b>Enabled</b> but makes Status <b>Inactive</b> (<a href="#br-03">BR-03</a>).'),
+     'Default: <b>Enabled</b>.<br>'
+     'Changed by: an admin, on the user details page or the bulk-actions bar. A passed end date changes Status (<a href="#br-03">BR-03</a>), not Door Access.'),
     ('App access',
      '<ul>'
      '<li><b>Enabled</b> &mdash; Remote Unlock or Bluetooth Unlock is on in the Mobile App section of the user details page; the user can unlock doors with the Sentritec Pass app.</li>'
-     '<li><b>Disabled</b> &mdash; both permissions are off, or an admin clicked <b>Revoke access</b>; the app unlocks no door, but the user&rsquo;s keycard, PIN and face still open doors.</li>'
+     '<li><b>Disabled</b> &mdash; both permissions are off: switched off in the Mobile App section or from the bulk-actions bar, or by <b>Revoke access</b>; the app unlocks no door, but the user&rsquo;s keycard, PIN and face still open doors.</li>'
      '</ul>'
+     'Default: <b>Disabled</b>.<br>'
      'App Access does not change Status: a user whose app access is revoked after signing in remains <b>Active</b>.'),
     ('Status',
      '<ul>'
      '<li><b>Not invited</b> &mdash; no invitation has been sent; the admin can send one from the row (<a href="#fr-06">FR-06</a>).</li>'
-     '<li><b>Pending</b> &mdash; the invitation has been sent, but the user has not signed in to the Sentritec Pass app or Sentritec One yet.</li>'
-     '<li><b>Active</b> &mdash; the user has signed in to the Sentritec Pass app or Sentritec One at least once.</li>'
-     '<li><b>Inactive</b> &mdash; one of two causes:<ul>'
-     '<li>The end date has passed. From the day after the end date, every credential the user holds is denied at every reader.</li>'
-     '<li>An admin revoked the user&rsquo;s portal access in Settings &rarr; Admins &amp; Roles. The user cannot sign in to Sentritec One.</li>'
-     '</ul></li>'
+     '<li><b>Pending</b> &mdash; the invitation has been sent, but the user has not signed in to the Sentritec Pass app yet.</li>'
+     '<li><b>Active</b> &mdash; the user has signed in to the Sentritec Pass app at least once.</li>'
+     '<li><b>Inactive</b> &mdash; the end date has passed. From the day after the end date, every credential the user holds is denied at every reader.</li>'
      '</ul>'
-     'A user whose end date has passed is <b>Inactive</b> even if they were never invited. Status does not change Door Access or App Access: an admin whose portal access is revoked still opens doors with their credentials.'),
+     'A user whose end date has passed is <b>Inactive</b> even if they were never invited. A user whose start date has not come yet keeps their Status; every credential they hold is denied at every reader until the start date. Status does not change Door Access or App Access.'),
     ('Who appears on the list',
      'Every user in the organisation, admins included. An admin row differs only in the Role column.'), ],
  'fr2': [
     ('What a new user starts with',
-     'Door access enabled, no credentials, and assigned to whichever groups were selected. The invitation is sent '
-     'only when <b>Send invitation mailer now</b> was checked; the box is unchecked each time the dialog opens, so '
-     'a user is created without an email unless the admin asks for one.'),
-    ('A validity period needs an end date',
-     'When checked, the end date is required. The start date defaults to today and can be changed, but not cleared.'),
+     '<ul><li>Door Access <b>Enabled</b> and App Access <b>Disabled</b>.</li>'
+     '<li>No credentials.</li>'
+     '<li>The groups selected in the dialog.</li>'
+     '<li>Role <b>Normal User</b>, or the selected admin role when <b>Assign as admin</b> is checked.</li>'
+     '<li>Status <b>Not invited</b>, or <b>Pending</b> when <b>Send invitation mailer now</b> is checked.</li></ul>'
+     'Emails sent:'
+     '<ul><li><a href="../mailers/user-invitation.html" target="_blank" rel="noopener"><b>App invitation</b></a> &mdash; only when <b>Send invitation mailer now</b> is checked. The box is unchecked by default.</li>'
+     '<li><a href="../mailers/admin-access-granted.html" target="_blank" rel="noopener"><b>Admin Access Granted</b></a> &mdash; when <b>Assign as admin</b> is checked '
+     '(<a href="org-admin-admins-roles-srs.html#br-07" target="_blank" rel="noopener">Admins, Roles &amp; Permissions SRS, BR-07</a>).</li></ul>'),
  ],
  'fr3': [
     ('Groups are only ever added',
@@ -663,13 +669,15 @@ RULES = {
      '<li>Two admins generate the same PIN at the same moment → the later save is refused with <b>PIN is already in use</b>.</li>'
      '</ul>'),
     ('A credential on its own opens nothing',
-     'Enrolling a credential never grants access. The doors come from the groups the user belongs to and the access levels assigned to those groups.'),
+     'A credential only tells the reader who the user is. The access levels of the user&rsquo;s groups determine which doors open. So a user who holds a credential but belongs to no group cannot open any door.'
+     '<div style="margin-top:10px"><b>Example:</b> Ali holds a keycard and is in the Finance group. The keycard opens only the doors in Finance&rsquo;s access levels.</div>'),
  ],
  'fr6': [
  ],
  'fr7': [
     ('Every bulk action can be repeated safely',
-     'Applying the same action twice leaves the same result; rows already in the target state are skipped.'),
+     'A bulk action changes only the selected users who are not already in that state; the others are left as they are. Running the same action again changes nothing.'
+     '<div style="margin-top:10px"><b>Example:</b> 10 users are selected and door access is enabled. 3 of them already had door access Enabled, so only the other 7 change.</div>'),
     ('Delete cannot be undone',
      'A deleted user loses access immediately. Their group memberships and credential records are removed with them.'),
  ],
@@ -1172,7 +1180,12 @@ for i, fg in enumerate(figures):
             # A string passes through as-is — used when the steps carry their own headed sub-lists.
             ('Main steps', fr['steps'] if isinstance(fr['steps'], str) else ol(fr['steps'])),
             ('Postcondition', fr['post']),
-            ('Alternate paths', ul(fr['alt']) if len(fr['alt']) > 1 else fr['alt'][0])]
+            ('Alternate paths', (ul(fr['alt']) if len(fr['alt']) > 1 else fr['alt'][0])
+                                if fr.get('alt') else '&mdash;')]
+    # Error paths: input is invalid or missing, or the action is refused
+    # or blocked — nothing is saved or done. Shown only when listed.
+    if fr.get('err'):
+        rows.append(('Error paths', ul(fr['err']) if len(fr['err']) > 1 else fr['err'][0]))
     body = ''.join(f'<tr><th>{k}</th><td>{v}</td></tr>' for k, v in rows)
 
     # A view-only FR may carry no flow diagram (svg=None) — skip the figure

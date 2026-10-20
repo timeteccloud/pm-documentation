@@ -136,8 +136,8 @@ TERMS = {
     'Held open':
         'a door left open longer than its 60-second limit.',
     'Invitation':
-        'The email containing the link a user opens to sign in to the '
-        'Sentritec Pass app.',
+        'The email that asks a user to download the Sentritec Pass app '
+        'and shows the email address they sign in with.',
     'Lockdown scenario':
         'A list of doors prepared before an incident, with the user groups '
         'that may activate it, release it and unlock its doors.',

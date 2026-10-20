@@ -31,7 +31,7 @@ RULES = [
     ('"set up"', r'\bset up\b', 'sign in'),
     ('decides', r'\bdecid(e|es)\b', 'determines'),
     ('stays', r'\bstays?\b', 'remains'),
-    ('metaphor', r'\b(carr(y|ies|ying)|lives? on|sits?|follows?)\b',
+    ('metaphor', r'\b(carr(y|ies|ying)|lives? on|sits?|follows?|leads?|leading)\b',
      'the literal action (has, contains, belongs to, shows, applies to)'),
     ('Latinate', r'\b(confers?|immutable|utilis\w+|commence\w*|ascertain\w*)\b',
      'the short common word (grants, cannot be changed, use, start, check)'),
