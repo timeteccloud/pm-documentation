@@ -14,7 +14,10 @@ import html
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.dirname(
     _os.path.dirname(_os.path.abspath(__file__)))), 'assistant'))
-from assistant_widget import ASSISTANT
+try:
+    from assistant_widget import ASSISTANT
+except ImportError:          # outside the SentriTec repo: no assistant widget
+    ASSISTANT = ''
 
 COL_W = 208
 GRID_COLS = 7
@@ -196,6 +199,13 @@ def wrap(text, limit):
     return [text]
 
 
+def dtable(headers, rows):
+    """A decision table for a business rule's Behaviour: inputs first, result last."""
+    return ('<table class="dt"><thead><tr>' + ''.join(f'<th>{h}</th>' for h in headers)
+            + '</tr></thead><tbody>' + ''.join('<tr>' + ''.join(f'<td>{c}</td>' for c in r)
+            + '</tr>' for r in rows) + '</tbody></table>')
+
+
 # ================================================================ DOCUMENT CONTENT
 # ----------------------------------------------------------------------------
 # HOW TO USE THIS TEMPLATE
@@ -211,227 +221,23 @@ def wrap(text, limit):
 #             '<!doctype html><html lang="en"><head><meta charset="utf-8">'
 #             '<title>My SRS</title></head><body>' + frag + '</body></html>')
 #
-# CONVENTIONS
-#   * One FR per feature or behaviour. Each FR carries its own screens,
-#     data model and business rules — a developer reads one block and has
-#     everything for that requirement. A flow diagram only where the flow
-#     branches or changes state; a straight line of boxes repeats the
-#     steps table and is dropped (svg=None).
-#   * FR IDs: FR-01, FR-02 … Rule IDs are numbered automatically: BR-01, BR-02 …
-#   * Plain product language. A few technical words are fine (filter, pop-up,
-#     tooltip, scope) — put them in the GLOSSARY.
-#   * 1.1 Purpose starts "This document specifies ..." — what the document covers.
-#     3.1 Purpose starts "To ..." — what the module is for. One sentence each.
-#   * Anything not yet decided is written as ordinary prose, naming what is
-#     undecided and who decides it. There is no highlight or badge for it.
-#   * Write behaviour, not implementation. No file paths, no URLs, no code names.
-#   * Data model: fill it whenever the module owns records — field names, types,
-#     required, defaults, allowed values and derived values are not in the
-#     requirement table, and they outlive the screens. Skip it for a read-only
-#     module that owns nothing (set DATA_MODEL[...] = [] and the section drops out).
-#   * Business rules: write one only when it is NOT already an alternate path.
-#     Worth a rule: something spanning several requirements ('a scope choice is
-#     never remembered'), a limit or constant (60-second held-open, six rows), a
-#     derived value ('Online = total minus offline minus degraded'), or an open
-#     decision, stated plainly. A rule that repeats an alternate path is two
-#     things to keep in step — drop it.
+# THE WRITING RULES ARE IN references/writing-rules.md AND
+# references/house-style.md (in the template folder, or the skill folder).
+#   Read both whole before writing or changing a single word of document
+#   content, including a one-word proofreading fix. This file holds none of
+#   the rules, so there is one copy and nothing can drift.
 #
-# ACCURACY — is it true? These catch the errors that matter; a wrong fact
-# survives every style check below.
-#   * VERIFY FIRST. Before writing a sentence about behaviour, find the line
-#     of code that makes it true. Column lists, field names, button labels,
-#     defaults, guard conditions, what a derived value reads. If you cannot
-#     point at it, do not write it — and if you are editing, verify before
-#     changing the words, not after. This rule catches more real errors than
-#     every style rule combined: a search box the page never renders, a field
-#     named for what it is not, a status derived from the wrong column all
-#     read perfectly and were all wrong. (Flow C has no code yet — there the
-#     source is the agreed design, and the document is checked against the
-#     build later.)
-#   * TESTABLE. Every requirement must be checkable by someone who can only
-#     use the product — they read the sentence, do it, and can say pass or
-#     fail without asking the author. Name the trigger, the observable
-#     result and the boundary: 'the list opens once three letters are typed',
-#     never 'the list opens when enough is typed'. A requirement no one can
-#     fail is not a requirement; move it to the overview or delete it.
-#     'The system handles this well' and 'performance is acceptable' are the
-#     shape to avoid, whatever words they use.
-#   * PRECISE, NOT MERELY CORRECT. Say which, how many, and from where.
-#     'six events', not 'a few'; 'the Admins tab', not 'the page'; 'replaces
-#     the recorded send time', not 'updates the record'. Where a value is
-#     derived, name its inputs. Where behaviour differs by case, name the
-#     cases — a sentence true of every case but useful for none is worse
-#     than two sentences that split them.
-#   * NO AMBIGUITY. Every pronoun resolves to exactly one noun, and every
-#     reference names what it points at. 'both tabs' (which two?), 'each one'
-#     (roles or tabs?), 'leaves them able to sign in' (the admin or the user?)
-#     all failed review. Test: cover everything before the sentence — can it
-#     still be read only one way? If not, name the thing instead of pointing
-#     at it. A sentence fragment that relies on a column header to supply its
-#     verb ('This page at all only if ...') fails the same test.
-#   * ONE NAME PER THING, ONE PHRASING PER FACT. A thing keeps the same name
-#     everywhere: the UI column is Status, so the SRS never says 'account
-#     state'. An action keeps one verb: never 'narrows' here and 'filters'
-#     there. A relationship keeps one word: not 'carries' in one row and
-#     'lives on' in the next. And a document must agree with its own
-#     declarations — seven FR claims opened 'An admin can ...' while every
-#     one declared actor='Full Access Admin'. Before adding a term, grep the
-#     document for the thing it names.
-#   * Say the whole fact, not a gesture at it. A verb that takes a recipient
-#     needs one: 'grant portal access TO AN EXISTING USER', never 'grant and
-#     remove portal access'. Name the actor, the object and the recipient.
-#   * Attach a fact to the thing that owns it. Permissions belong to the ROLE,
-#     not to the admin who holds it: 'which modules each role can access',
-#     never 'which modules each admin can access'. Check the data model before
-#     writing a sentence about who has what.
-#   * BEFORE inventing a phrase, search the document for the fact. If an FR,
-#     glossary entry, business rule or data-model row already states it, reuse
-#     that wording verbatim. New wording for an old fact is how a document comes
-#     to disagree with itself.
-#
-# CLARITY — can the reader follow it on one pass?
-#   * One idea per sentence. If a sentence needs a second read, rewrite it —
-#     don't polish it.
-#   * Concrete subject + active verb. 'The admin picks a site', never 'a site
-#     may be selected'. Name the actor (admin, user, system, directory).
-#   * Name what the reader can see. 'the records in this module', not 'the
-#     records kept here'; 'the user groups that decide which doors each person
-#     can open', not 'the groups that carry their access'. If a phrase is a
-#     metaphor (carry, hold, live, drive), replace it with the literal action.
-#   * Do not assume the reader knows a term introduced later. Name a tab, column
-#     or control the first time it appears ('the Admins and Roles & Permissions
-#     tabs', not 'both tabs'), and never let 'each one' or 'it' point back past
-#     an intervening noun.
-#   * A heading must survive being read alone. 'Who gets access?' is ambiguous
-#     where another SRS answers a different access question — 'Who gets door
-#     access?' is not.
-#   * Three or more actions in one sentence -> a bullet list, one action per
-#     bullet ('Adds people; enrols credentials; sends invitations' becomes
-#     three bullets).
-#   * At most two sentences per purpose or perspective paragraph. Cut the
-#     second sentence if the first already says it.
-#   * Delete rather than explain. A sentence that restates the heading, the
-#     table beside it, or another section is a maintenance burden — remove it.
-#   * Read the sentence aloud. If you would not say it to a colleague at the
-#     next desk, it does not go in the document.
-#
-# STYLE — the house register. Several of these are enforced by the style
-# gate (docs/srs/_srs_style.py) and will fail the build, not just review.
-#   * Formal register, plain words. 'are removed with them', not 'go with
-#     them'; 'remains Enabled', not 'stays enabled'; 'determines', not 'only
-#     decides'. Formal never means complicated — prefer the short common word
-#     and keep the sentence sayable.
-#     Formal does NOT mean Latinate. 'grants', not 'confers'; 'cannot be
-#     changed', not 'immutable'. If a word would make a reader reach for a
-#     dictionary, it fails this rule — reaching for a fancier synonym is the
-#     most common way this rule gets broken.
-#   * Delete filler rather than balancing a sentence with it. 'remove it again'
-#     (the 'again' adds nothing), 'and no more', 'actually', 'straight to'.
-#     Rhythm is not a reason to keep a word in a spec.
-#   * No double negatives, no nominalisations ('the selection of a site' ->
-#     'choosing a site'), no forward references ('as described below').
-#   * UI verbs, fixed: clicks (labelled controls), selects / deselects
-#     (options, rows), checks / unchecks (checkboxes), toggles (switches).
-#     Banned: picks, ticks, chooses, reads, badges, stamped, withdraw
-#     (use revoke), set up (use sign in).
-#   * Examples use ONE persona across every SRS: Ali Rahman, a user in the Finance
-#     group. Short and memorable; do not invent other example names.
-#
-# COMPREHENSION — the sections above work sentence by sentence. These work
-# on the document as a whole: a page where every sentence passes can still
-# leave the reader none the wiser.
-#   * Lead with the rule, follow with the exception. 'An admin holds exactly
-#     one role' comes before 'an admin with none set is treated as Full
-#     Access'. A reader who stops after the first sentence must still be
-#     right, not misled.
-#   * Say what a thing IS before what it does. A term's first appearance
-#     defines it; every later appearance may assume it. If the definition
-#     has to come later, the term was introduced too early.
-#   * A glossary entry defines a THING, in the shape 'A <category> that
-#     <what sets it apart>.' plus at most one more sentence carrying the
-#     fact that stops a misreading: 'Admin — A user who operates the portal.
-#     Every admin is also a user in Users.' Not behaviour (that is an FR),
-#     not a constraint (that is a business rule), not a value of a field.
-#     The values of an enum go in ONE business rule as a per-value list —
-#     'Full Access' and 'Partial' as separate glossary entries is the
-#     mistake this rule prevents, and the giveaway is a definition that
-#     reads as a condition ('Every module is enabled') rather than a noun.
-#   * Every term the reader cannot infer gets a glossary entry — not just
-#     the ones that felt technical while writing. The test is whether a new
-#     user admin on their first day would know it, not whether the author
-#     does.
-#   * Where two things are easily confused, show the contrast, not just the
-#     definitions. Portal access and door access needed 'revoking one leaves
-#     the other untouched' in BOTH directions before the difference landed.
-#     Define them apart, then state what each does NOT affect.
-#   * One concrete example beats a second abstract sentence. 'Ali is a user
-#     in Finance, which opens doors for him, and an admin holding Full
-#     Access Admin, which lets him operate the portal' teaches more than any
-#     restatement of the rule. Use the example when the rule has a part the
-#     reader will get wrong.
-#   * Answer 'so what' for any state or rule the reader must act on. A status
-#     value needs its consequence ('Pending - invited, cannot sign in yet'),
-#     not only its cause. A rule a reader cannot act on is a fact, and facts
-#     belong in the data model.
-#   * Numbers and limits get their unit and their boundary. 'six events',
-#     'at least three letters', 'past its 60-second limit' - never 'a few',
-#     'several', 'too long'.
-#   * Prefer the reader's question as the shape of the answer. The reader
-#     asks 'who can see this page?' - so answer with the actor first, not
-#     with the permission model that happens to implement it.
-#   * Read it as someone who has never seen the screen. The rules above catch
-#     bad sentences; this catches a correct document that assumes what it
-#     never told you. If a sentence only makes sense because you already know
-#     the product, it fails.
-#
-# THE FR-01 STANDARD — the Users SRS's FR-01 (View user list) is the worked
-# reference for tone and structure. Every FR must match it:
-#   * claim: actor-led ('The admin can ...'), inventories exactly what is on
-#     screen, in on-screen order, including row actions. Nothing the screen
-#     does not show.
-#   * steps: actions only, one verb each, as few as the flow allows (a
-#     view-only FR needs ~3). What a screen or dialog CONTAINS belongs in the
-#     claim or a screenshot, never in a step. Cross-reference other FRs
-#     ('(FR-05)') instead of re-describing them. An optional step starts
-#     'Admin may ...' — never '(optional)'. Do not narrate feedback the UI
-#     gives afterwards (toast text, counts reported); state the action and
-#     the resulting state only.
-#   * point form wherever three or more items line up: a trigger with several
-#     entry points becomes a <ul>, each entry with a small screenshot and the
-#     control marked in a red box; an FR with two distinct flows becomes two
-#     bold UPPERCASE headings, each with its own numbered <ol> and no outer
-#     numbering.
-#   * screens in ONE place per FR: when an FR has more than one screenshot,
-#     group them into a single carousel (one frame with arrows and dots)
-#     rather than stacked figures, so the reader scrolls one block.
-#   * post: the new state in one factual sentence; a view-only FR uses '&mdash;'.
-#   * alt vs rules — the one that gets confused. An ALT belongs to this FR
-#     and answers 'what does the user see when this flow goes differently?'
-#     A RULE is module-wide and answers 'what is always true?'. The test:
-#     could the sentence appear under a second FR? If yes it is a rule.
-#     They pair legitimately — the rule states the law, the alt shows the
-#     symptom on screen ('an end date is required' is the rule; 'the field
-#     is outlined in red' is the alt). They are duplication when the alt
-#     restates the rule and adds nothing the reader can see: delete the
-#     alt, keep the rule, and reference it ('See BR-NN') if the FR needs
-#     to point at it.
-#   * alt: only behaviours that exist in the running code, each pointing at
-#     its evidence — link figures ('refer to <a href="#fig-N">Figure N</a>')
-#     and drop trailing justification clauses. An alternate path is a
-#     DEVIATION from the main flow; the normal first-run state (an empty
-#     list the flow fills) is not one. Keep condition phrasing consistent
-#     across FRs ('The user is a SCIM record →').
-#   * rules: a constraint, default, precedence or derivation that holds
-#     across the module, named for what it governs. A status/enum gets ONE
-#     rule named by the field ('Door access'),
-#     written as a per-value bullet list: '<b>Value</b> — cause; effect at the
-#     door.' No meta-lines ('checked top to bottom') once the list is clear.
-#     Link rule references ('See <a href="#br-NN">BR-NN</a>').
-#   * vocabulary: every term matches the UI letter for letter (column
-#     headers, button labels, section names). A term the reader may not know
-#     gets a glossary entry; the document never invents a synonym.
-#   * verification: every claim is checked against the running code before it
-#     is written — column lists, field names, guard conditions, links.
+# MECHANICS (how the blocks below are filled, not how to write them)
+#   * FR IDs: FR-01, FR-02 ... Rule IDs are numbered automatically: BR-01 ...
+#   * A Python string in steps= passes through as-is: use it when the steps
+#     have their own headed sub-lists (two flows in one FR).
+#   * alt= and err= are lists; a one-item list renders as plain text. Leave
+#     err out when the FR has none and the Error paths row is dropped.
+#   * B is the arrow used in alternate and error paths.
+#   * DATA_MODEL[...] = [] drops the data model section.
+#   * The style gate at the bottom scans this DOCUMENT CONTENT block and
+#     refuses to write the page while a banned word from house-style.md is
+#     in it.
 # ----------------------------------------------------------------------------
 
 MODULE = 'Module name'                        # e.g. 'Users & User Groups'
@@ -439,7 +245,7 @@ FR_PREFIX = 'FR'                              # FR ids: FR-01, FR-02 …
 DOC_TITLE = f'&lt;ST&gt;&lt;DDMMYY&gt;-&lt;N&gt; - SentriTec One - ({MODULE}) SRS'   # heading and tab title
 BYLINE = 'Prepared (by [ name ]) DD/MM/YYYY; Last Updated DD/MM/YYYY, H:MM AM'
 
-B = '→'                                   # arrow used in alternate paths
+B = '→'                                   # arrow used in alternate and error paths
 # No KIV marking: an unsettled point is written as ordinary prose, naming what
 # is undecided. The helper is a no-op, kept only so an older copy still runs.
 KIV = lambda t: t
@@ -447,7 +253,7 @@ KIV = lambda t: t
 # ---------------------------------------------------------------- 1 Introduction
 PURPOSE = ('[ This document specifies ... \u2014 name the module, what a reader sees, and what each part does. One sentence. ]')
 SCOPE = [
-    '[ What this document specifies: the screens, the parts of each screen, and where each action leads. ]',
+    '[ What this document specifies: the screens, the parts of each screen, and the result of each action. ]',
     '[ Anything outside the module that this document still defines, e.g. an indicator in the top bar. ]',
     '[ Add a line for anything deliberately left out, if that needs saying. ]',
 ]
@@ -457,7 +263,7 @@ GLOSSARY = [
 
 # ---------------------------------------------------------------- 2 System Overview
 PERSPECTIVE = ('[ One short paragraph: what Sentritec One is, where this module belongs in it, and what '
-               'the module is for. Three sentences at most. ]')
+               'the module is for. Two sentences at most. ]')
 OVERVIEW_SHOT = None          # e.g. ('overview.webp', 'The module at a glance', 'wide') — or None
 ROLES = [
     ('[ Role ]', '[ What this role does in this module, and anything it may not do. ]'),
@@ -471,11 +277,11 @@ CONSTRAINTS = [
 
 # ---------------------------------------------------------------- 3 Module Specification
 # The module box opens section 3 the way the Users SRS does: a question
-# heading ("Who gets access?"), two or three plain-language paragraphs that
+# heading ("Who gets door access?"), two or three plain-language paragraphs that
 # answer it \u2014 with a bullet example using the Ali Rahman persona \u2014 and one
 # or two hand-drawn concept figures (Figure 1, Figure 2 \u2026) that show the
 # module's core relationship before any requirement is read.
-MODULE_QUESTION = '[ The one question this module answers, e.g. "Who gets access?" ]'
+MODULE_QUESTION = '[ The one question this module answers, e.g. "Who gets door access?" ]'
 MODULE_INTRO = (
     '<p class="body">[ Two or three sentences that answer the question in plain language. ]</p>'
     '<p class="body" style="margin-top:10px">[ One concrete example. For example, Ali is in: ]</p>'
@@ -484,13 +290,17 @@ MODULE_INTRO = (
 )
 # Hand-drawn concept figures for the module box, rendered before the FR
 # sheets and numbered Figure 1, Figure 2 \u2026 Each entry: (svg_markup, caption).
-# Draw in the house style: ink #191919 icons, indigo #8389B5 containers,
-# grey #CFCBC2 arrows, IBM Plex Mono column labels (letter-spacing 2).
-# Leave the list empty to render the module box without figures.
+# REQUIRED: every SRS has one or two. A figure shows the module's core
+# relationship with real demo-data names (Ali Rahman, Finance, a real door),
+# never a screen mock-up. Draw it in docs/srs/_concept_figures.py with the
+# shared helpers so every SRS matches: ink #191919 icons, indigo #8389B5
+# containers, grey #CFCBC2 arrows, IBM Plex Mono column labels
+# (letter-spacing 2). Captions are plain text (they are escaped): write &,
+# not &amp;. The build warns when the list is empty.
 CONCEPT_FIGURES = [
     # ('<svg viewBox="0 0 720 300" ...>...</svg>', 'what the figure shows'),
 ]
-MODULE_PURPOSE = ('[ To ... \u2014 start with "To", say what the module gives whom, and where it leads. One sentence. ]')
+MODULE_PURPOSE = ('[ To ... \u2014 start with "To", say what the module gives whom. One sentence. ]')
 _ul = lambda items: '<ul>' + ''.join(f'<li>{x}</li>' for x in items) + '</ul>'
 ACTORS = [
     ('[ Role ]', 'View', '[ What they can see. ]'),
@@ -533,7 +343,7 @@ figures.append(dict(id='fr2', svg=f.render('[ One sentence describing this diagr
 # One entry per figure, keyed by the figure id, in the same order.
 FRS = {
  'fr1': dict(fid='FR-01', name='[ Requirement name — a verb phrase ]',
-    claim='[ Two sentences a reader would otherwise get wrong. Not a summary of the steps. ]',
+    claim='[ What the actor can do, inventoried in on-screen order. At most one more sentence for the limit the reader asks about next. ]',
     actor='[ Role ]',
     surface='Web',                      # Web / App / Web or App
     trigger='[ The single action or event that starts this. ]',
@@ -543,9 +353,10 @@ FRS = {
            '[ Where the actor ends up. ]'],
     post='[ End state on success. ]',
     alt=[f'[ The case ] {B} [ what happens instead ].',
-         f'[ Another case ] {B} [ what happens instead ].']),
+         f'[ Another case ] {B} [ what happens instead ].'],
+    err=[f'[ Invalid input or refused action ] {B} [ what the user sees; nothing is saved ].']),
  'fr2': dict(fid='FR-02', name='[ Requirement name ]',
-    claim='[ What a reader would otherwise get wrong. ]',
+    claim='[ What the actor can do. ]',
     actor='[ Role ]',
     surface='Web',
     trigger='[ What starts it. ]',
@@ -588,6 +399,7 @@ DATA_MODEL = {
 
 # ---------------------------------------------------------------- business rules per FR
 # (Rule name, Behaviour). Numbered BR-01, BR-02 … across the whole document.
+# A rule with two or more inputs: 'Whether ...:' + dtable([inputs..., result], rows).
 RULES = {
  'fr1': [
     ('[ The case ]', '[ What the system does. One sentence. ]'),
@@ -788,6 +600,10 @@ section.sec>h2{font-size:26px;padding-bottom:10px;border-bottom:2px solid var(--
 .flow-block h4 .fid{font-family:"IBM Plex Mono",monospace;font-size:12px;color:#fff;background:var(--chrome);border-radius:4px;padding:2px 7px;margin-right:9px;vertical-align:2px}
 table.flow{table-layout:fixed}table.flow thead th:first-child{width:170px}
 table.br td:first-child{width:76px;white-space:nowrap;font-family:"IBM Plex Mono",monospace;font-size:12px}table.br td:nth-child(2){width:24%;font-weight:600;color:var(--ink)}
+table.dt{width:auto;margin:6px 0 2px;border-collapse:collapse;font-size:12.5px}
+table.dt th,table.br table.dt td{width:auto;padding:4px 10px;border:1px solid var(--rule);text-align:left;vertical-align:top;white-space:normal;font-family:inherit;font-size:inherit;font-weight:400;color:var(--ink-soft)}
+table.dt th{background:#F7F6F3;font-weight:600;color:var(--ink)}
+table.br table.dt td:last-child{font-weight:600;color:var(--ink)}
 figure.fig{padding-top:14px}
 figure.fig figcaption{margin-top:8px;font-size:12.8px;color:var(--muted);overflow:visible}
 figure.fig figcaption b{color:var(--ink-soft)}
@@ -941,6 +757,12 @@ while(h.scrollWidth>h.clientWidth&&s>13){s-=0.5;h.style.fontSize=s+'px'}}
 fit();if(document.fonts&&document.fonts.ready){document.fonts.ready.then(fit)}
 addEventListener('resize',fit);})();
 </script>
+<script>
+(function(){var k='srs.scroll:'+location.pathname;
+if(!location.hash)try{var y=parseFloat(localStorage.getItem(k));if(!isNaN(y)&&y>0)requestAnimationFrame(function(){window.scrollTo(0,y)})}catch(e){}
+var t;addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(function(){try{localStorage.setItem(k,window.scrollY)}catch(e){}},150)},{passive:true})
+})();
+</script>
 <div class="zoom-ctl" id="zoom-ctl" aria-label="Zoom">
   <button type="button" id="zoom-out" title="Zoom out">−</button>
   <button type="button" id="zoom-val" title="Reset zoom">100%</button>
@@ -996,10 +818,37 @@ def ol(items): return '<ol>' + ''.join(f'<li>{x}</li>' for x in items) + '</ol>'
 def ul(items): return '<ul>' + ''.join(f'<li>{x}</li>' for x in items) + '</ul>'
 
 FIG = [len(CONCEPT_FIGURES)]  # concept figures in the module box take Figure 1..n
+CAPTURE_SCALE = 2   # screenshots are captured at 2x (capture_srs_ui.py SCALE)
+
+def image_width(path):
+    """Pixel width of a WebP or PNG, read from its header. None if unknown."""
+    try:
+        with open(path, 'rb') as fh:
+            h = fh.read(32)
+    except OSError:
+        return None
+    if h[:8] == b'\x89PNG\r\n\x1a\n':
+        return int.from_bytes(h[16:20], 'big')
+    if h[:4] == b'RIFF' and h[8:12] == b'WEBP':
+        if h[12:16] == b'VP8 ':
+            return int.from_bytes(h[26:28], 'little') & 0x3FFF
+        if h[12:16] == b'VP8L':
+            return 1 + (int.from_bytes(h[21:23], 'little') & 0x3FFF)
+        if h[12:16] == b'VP8X':
+            return 1 + int.from_bytes(h[24:27], 'little')
+    return None
+
 def shot(file, caption, cls=''):
     FIG[0] += 1
+    # A pop-up is shown at the size it has on screen, never stretched to the
+    # column: a small confirmation blown up to 560px reads as oversized.
+    size = ''
+    if 'wide' not in cls:
+        w = image_width(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), UI_DIR, file))
+        if w:
+            size = f' style="width:{w // CAPTURE_SCALE}px;max-width:100%;margin:0 auto"'
     return (f'<figure class="shot {cls}"><a href="{UI_DIR}/{file}" target="_blank" rel="noopener">'
-            f'<img src="{UI_DIR}/{file}" alt="{esc(caption)}" loading="lazy"></a>'
+            f'<img src="{UI_DIR}/{file}" alt="{esc(caption)}" loading="lazy"{size}></a>'
             f'<figcaption><b>Figure {FIG[0]}</b> — {esc(caption)}</figcaption></figure>')
 
 NAV = [('s1', '1', 'Introduction', [('n1-1', '1.1', 'Purpose'), ('n1-2', '1.2', 'Scope')]),
@@ -1044,6 +893,8 @@ parts.append(f'''<section class="sec" id="s2"><h2><span class="num">2</span>Syst
 </section>''')
 
 # 3 Module Specification
+if not CONCEPT_FIGURES:
+    print('  ! no concept figure in the module box - every SRS needs one or two (see CONCEPT_FIGURES)')
 concept_figs = ''.join(
     f'<figure class="fig" id="fig-{i + 1}" style="margin:18px 0 0">'
     f'<div class="canvas" style="max-width:660px;margin:0 auto;padding:18px">{svg}</div>'
@@ -1066,9 +917,15 @@ for i, fg in enumerate(figures):
     rows = [('Actor', fr['actor']), ('Surface', fr['surface']), ('Trigger', fr['trigger']),
             # A one-item list renders as plain text — no lone bullet.
             ('Preconditions', ul(fr['pre']) if len(fr['pre']) > 1 else fr['pre'][0]),
-            ('Main steps', ol(fr['steps'])),
+            # A string passes through as-is — used when the steps carry their own headed sub-lists.
+            ('Main steps', fr['steps'] if isinstance(fr['steps'], str) else ol(fr['steps'])),
             ('Postcondition', fr['post']),
-            ('Alternate paths', ul(fr['alt']) if len(fr['alt']) > 1 else fr['alt'][0])]
+            ('Alternate paths', (ul(fr['alt']) if len(fr['alt']) > 1 else fr['alt'][0])
+                                if fr.get('alt') else '&mdash;')]
+    # Error paths: input is invalid or missing, or the action is refused
+    # or blocked — nothing is saved or done. Shown only when listed.
+    if fr.get('err'):
+        rows.append(('Error paths', ul(fr['err']) if len(fr['err']) > 1 else fr['err'][0]))
     body = ''.join(f'<tr><th>{k}</th><td>{v}</td></tr>' for k, v in rows)
     FIG[0] += 1; fignum = FIG[0]
 
@@ -1109,7 +966,7 @@ for i, fg in enumerate(figures):
 
     parts.append(f'''<section class="sec flow-sheet"><div class="flow-block" id="{fg['id']}">
 <h4 id="fr-{i + 1:02d}"><span class="fid">{fr['fid']}</span>{esc(fr['name'])}</h4>
-<p class="claim">{esc(fr['claim'])}</p>
+<p class="claim">{fr['claim']}</p>
 <figure class="fig" style="animation-delay:{0.04 * i:.2f}s"><div class="flow-card"><div class="canvas">{fg['svg']}</div><div class="legend" style="margin:14px 0 4px">{legend}</div></div>
 <figcaption><b>Figure {fignum}</b> — {esc(fr['name'])} — flow</figcaption></figure><div style="margin-top:12px;overflow-x:auto"><table class="spec flow"><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>{body}</tbody></table></div>
 {shots_html}
@@ -1147,9 +1004,13 @@ if inline:
 # The writing rules are mechanical here so a banned word cannot reach the
 # page. Scans the DOCUMENT CONTENT block above and exits without writing
 # if anything fails. See docs/srs/_srs_style.py.
-_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..'))
+_here = _os.path.dirname(_os.path.abspath(__file__))
+_sys.path[:0] = [_here, _os.path.join(_here, '..')]   # beside this file, or docs/srs
 import _srs_style
-_srs_style.check(_os.path.abspath(__file__), 198, 500)
+_src = open(_os.path.abspath(__file__), encoding='utf-8').read().splitlines()
+_srs_style.check(_os.path.abspath(__file__),
+                 next(n for n, l in enumerate(_src, 1) if l.startswith('# =') and 'DOCUMENT CONTENT' in l),
+                 next(n for n, l in enumerate(_src, 1) if l.startswith('# Page shell')))
 
 open(out, 'w', encoding='utf-8').write(html)
 print('ok', out, f'({len(html)//1024} KB)')

@@ -436,70 +436,77 @@ def wrap(text, limit):
 #     is written — column lists, field names, guard conditions, links.
 # ----------------------------------------------------------------------------
 
-MODULE = 'Manage Door'
+MODULE = 'Schedules'
 FR_PREFIX = 'FR'
-DOC_TITLE = 'ST051026-4 - SentriTec One - (Manage Door) SRS'
-DOC_TITLE_PLAIN = 'ST051026-4 - SentriTec One - (Manage Door) SRS'
-BYLINE = 'Prepared (by Siti Aisyah) 05/10/2026; Last Updated 05/10/2026, 9:00 AM'
+DOC_TITLE = 'ST051026-5 - SentriTec One - (Schedules) SRS'
+DOC_TITLE_PLAIN = 'ST051026-5 - SentriTec One - (Schedules) SRS'
+BYLINE = 'Prepared (by Siti Aisyah) 05/10/2026; Last Updated 09/10/2026, 3:30 PM'
 
 B = '→'
 KIV = lambda t: t
 
 # ---------------------------------------------------------------- 1 Introduction
-PURPOSE = ('This document specifies how a door is managed in Sentritec One: the catalogue of physical entry '
-           'points, what each door record holds, and how a door is added, changed, removed and unlocked.')
+PURPOSE = ('This document specifies the Schedules page, where the admin sets how each door behaves through the '
+           'week and on chosen dates, such as public holidays.')
 SCOPE = [
-    '<b>The door list:</b> every placed door, and narrowing the list by search and filter.',
-    '<b>One door:</b> its readers, where it is, the access levels naming it, and its recent events.',
-    '<b>Managing a door:</b> adding a door, editing it and deleting it.',
-    '<b>Remote unlock:</b> unlocking one door, and unlocking every online door at once.',
+    '<b>Door schedules:</b> the Door Schedules tab, creating, editing and deleting a schedule.',
+    '<b>Door exceptions:</b> the Door Exceptions tab, creating, editing and deleting an exception.',
+    '<b>Access exceptions:</b> the Access Exceptions tab, creating, editing and deleting an exception.',
+    '<b>Holidays:</b> the Holidays tab, adding a holiday by hand, and importing a holiday calendar.',
+    '<b>Not covered:</b> doors and access levels, both specified in the Doors &amp; Access Levels SRS.',
 ]
-SCOPE_NOTE = ('A door schedule sets how the door behaves through the week, and is specified in the Door Schedules '
-              '&amp; Exceptions SRS. Which people may open a door is decided by access levels, specified in the '
-              'Access Levels SRS. Lockdowns are specified in the Lockdowns SRS.')
 GLOSSARY = glossary()
 
 # ---------------------------------------------------------------- 2 System Overview
-PERSPECTIVE = ('Sentritec One is the web portal organisations use to manage access control. Manage Door is the '
-               'catalogue of every entry point a device controls, and where each door record is kept.')
+PERSPECTIVE = ('Sentritec One is the web portal organisations use to manage access control. On the Schedules '
+               'page, the admin sets the weekly schedule of each door, and the exceptions that change a door or an '
+               'access level on chosen dates.')
 OVERVIEW_SHOT = None
+from _concept_figures import schedules_figures
+CONCEPT_FIGURES = schedules_figures()
+_ul = lambda items: '<ul>' + ''.join(f'<li>{x}</li>' for x in items) + '</ul>'
 ROLES = [
-    ('Admin with Doors access', 'Views the door list and a door&rsquo;s details, adds a door, edits it and deletes it.'),
-    ('Admin with Remote Unlock', 'Unlocks a door from the portal. The permission is marked amber in the role editor.'),
+    ('Admin with Schedules access', _ul(['Creates door schedules, door exceptions, access exceptions, holidays and '
+                                        'holiday calendars.',
+                                        'Assigns doors to door schedules and door exceptions.',
+                                        'Assigns access levels to access exceptions.'])),
+    ('Admin with Doors access', _ul(['Views a door’s schedule on the door’s page.',
+                                    'Changes a door’s schedule on the door’s Schedule tab.'])),
 ]
 CONSTRAINTS = [
     'The module runs on the web portal. It is not available in the Sentritec Pass app.',
-    'A door belongs to exactly one floor, which belongs to one building, which belongs to one site. A door with '
-    'no floor is in the catalogue but not placed, and the door list does not show it.',
-    'Phase 1 ships three device types: Access Core, Access Core Pro and Face Core. The device type determines which '
-    'credentials the door accepts, and the list cannot be changed on the door.',
-    'A door has no open or closed sensor in this release. The door list and the detail page report whether the '
-    'door is locked, not whether it is standing open.',
+    'A week has seven rows, Sunday to Saturday, and each row covers 12:00 AM to 11:59 PM.',
+    'Holiday calendars can be imported for any country.',
 ]
 
 # ---------------------------------------------------------------- 3 Module Specification
-MODULE_QUESTION = 'What is each door, and where is it?'
+MODULE_QUESTION = 'How does each door behave, and when?'
 MODULE_INTRO = (
-    '<p class="body">A door is one entry point and the reader that controls it. The door record holds what the door '
-    'is, which reader controls it, and where it belongs in the organisation.</p>'
-    '<p class="body" style="margin-top:10px">Three things are set elsewhere and named here only where a door shows them:</p>'
+    '<p class="body">The Schedules page manages four things:</p>'
     '<ul class="body" style="margin-top:4px">'
-    '<li>the <b>door schedule</b> that sets how the door behaves through the week</li>'
-    '<li>the <b>access levels</b> that determine which people may open it, and when</li>'
-    '<li>the <b>lockdown scenarios</b> that seal it during an incident</li>'
+    '<li><b>Door schedule</b> &mdash; sets a door’s state through the week, for example Unlocked from 8 AM to 5 PM on weekdays.</li>'
+    '<li><b>Door exception</b> &mdash; sets a door’s state on chosen dates instead, for example Locked all day on Wesak Day.</li>'
+    '<li><b>Access exception</b> &mdash; changes when an access level grants access on chosen dates, for example only from 9 AM to 5 PM on 19 May.</li>'
+    '<li><b>Holiday calendar</b> &mdash; lists holidays whose dates a door or access exception can use, for example Merdeka Day and Deepavali in HQ Kuala Lumpur.</li>'
+    '</ul>'
+    '<p class="body" style="margin-top:10px">A door state says what the door does, not which users may open it. '
+    'For Ali Rahman, a user in the Finance group, at the Finance &amp; Legal Floor door:</p>'
+    '<ul class="body" style="margin-top:4px">'
+    '<li><b>Unlocked</b> &mdash; anyone can open it, with no credential.</li>'
+    '<li><b>Access Controlled</b> &mdash; Ali can open it, because his group is assigned an access level covering the door.</li>'
+    '<li><b>Locked</b> &mdash; no one can open it, Ali included.</li>'
     '</ul>'
 )
-CONCEPT_FIGURES = []   # (svg, caption) pairs shown in the module box
-MODULE_PURPOSE = ('To give the admin one catalogue of every door, and one place to add a door, change what it is '
-                  'and where it belongs, remove it, and unlock it from the portal.')
+MODULE_PURPOSE = ('To give the admin one place to set how each door behaves through the week and on chosen dates.')
 _ul = lambda items: '<ul>' + ''.join(f'<li>{x}</li>' for x in items) + '</ul>'
 ACTORS = [
-    ('Admin with Doors access', 'View', 'The door list, a door&rsquo;s details and readers, the schedule bound to it, and the access levels naming it.'),
-    ('Admin with Doors access', 'Create / edit', 'Doors: the name, location, reader and auto-lock delay.'),
-    ('Admin with Remote Unlock', 'Unlock', 'One door for five seconds, or every online door for a chosen period.'),
+    ('Admin with Schedules access', 'View', 'Every door schedule, door exception, access exception, holiday and holiday calendar.'),
+    ('Admin with Schedules access', 'Create / edit', 'Door schedules, door exceptions, access exceptions and holidays.'),
+    ('Admin with Schedules access', 'Create', 'Holiday calendars. A holiday calendar cannot be renamed or deleted.'),
+    ('Admin with Schedules access', 'Delete', 'Door schedules, door exceptions, access exceptions and holidays.'),
 ]
-FRS_HINT = ('Seven requirements: FR-01 to FR-03 cover reading the catalogue, FR-04 and FR-05 cover changing it, '
-            'and FR-06 and FR-07 cover unlocking a door from the portal.')
+FRS_HINT = ('Twelve requirements, in the order of the tabs: FR-01 to FR-03 cover door schedules, FR-04 to FR-06 '
+            'door exceptions, FR-07 to FR-09 access exceptions, and FR-10 to FR-12 holidays and holiday calendars.')
 
 # ---------------------------------------------------------------- diagrams, one per FR
 figures = []
@@ -507,159 +514,323 @@ figures.append(dict(id='fr1', svg=None))
 figures.append(dict(id='fr2', svg=None))
 figures.append(dict(id='fr3', svg=None))
 figures.append(dict(id='fr4', svg=None))
-figures.append(dict(id='fr5', svg=None))
 
-# FR-06 / FR-07: the two unlock routes and what ends each one.
-f = Flow(['One door', 'Every door'], 5)
-f.n('o_click', 0, 0, ['Lock icon clicked'], 'start')
-f.n('o_cfr', 1, 0, ['Remote Unlock asked'], 'alt')
-f.n('o_open', 2, 0, ['Door unlocks', 'for 5 seconds'], 'system')
-f.n('o_end', 3, 0, ['Returns to its schedule'], 'ok')
-f.n('a_click', 0, 1, ['Unlock all doors', 'clicked'], 'start')
-f.n('a_cfr', 1, 1, ['Period chosen', 'in the confirmation'], 'alt')
-f.n('a_open', 2, 1, ['Every online door', 'unlocks'], 'system')
-f.n('a_end', 3, 1, ['Period ends, or', 'Re-lock clicked'], 'ok')
-f.e('o_click', 'o_cfr'); f.e('o_cfr', 'o_open'); f.e('o_open', 'o_end')
-f.e('a_click', 'a_cfr'); f.e('a_cfr', 'a_open'); f.e('a_open', 'a_end')
-figures.append(dict(id='fr6', svg=f.render('Unlocking one door lasts five seconds; unlocking every online door lasts the chosen period, or until it is re-locked.')))
+# FR-05: which record sets a door's state on a date.
+f = Flow(['Check', 'Door state'], 5)
+f.n('q1', 0, 0, ['Door exception?', 'applies to this door on this date'], 'decision')
+f.n('exc', 1, 1, ['Set by the exception', 'its time blocks for that date'], 'ok')
+f.n('q2', 2, 0, ['Door schedule?', 'assigned to this door'], 'decision')
+f.n('sch', 3, 1, ['Set by the schedule', 'its time blocks for that weekday'], 'ok')
+f.n('ac', 4, 1, ['Access Controlled', 'at all times'], 'ok')
+f.e('q1', 'exc', 'yes'); f.e('q1', 'q2', 'no')
+f.e('q2', 'sch', 'yes'); f.e('q2', 'ac', 'no')
+figures.append(dict(id='fr5', svg=f.render('A door exception on the date sets the door state. Without one, the door schedule sets it; without a schedule, the door is Access Controlled.')))
+figures.append(dict(id='fr6', svg=None))
 figures.append(dict(id='fr7', svg=None))
-
+figures.append(dict(id='fr8', svg=None))
+figures.append(dict(id='fr9', svg=None))
+figures.append(dict(id='fr10', svg=None))
+figures.append(dict(id='fr11', svg=None))
+figures.append(dict(id='fr12', svg=None))
 
 # ---------------------------------------------------------------- FR definitions
 FRS = {
- 'fr1': dict(fid='FR-01', name='View door list',
-    claim='An admin can see every placed door in one list, with its name, whether its reader is online, and whether it is unlocked. Selecting a door shows its reader, device type, schedule and access levels beside the list.',
-    actor='Admin with Doors access',
+ 'fr1': dict(fid='FR-01', name='View door schedules',
+    claim='The admin can see every door schedule in one table on the Door Schedules tab, with its Name, Doors, Last updated and Updated by, an edit icon and a delete icon on each row, and a <b>Search schedules&hellip;</b> box above the table.',
+    actor='Admin with Schedules access',
     surface='Web',
-    trigger='The admin opens Access Control. The <b>Doors</b> tab opens first.',
-    pre=['At least one door is placed on a floor.'],
-    steps=['Admin opens Access Control.',
-           'Admin selects a door. Its details open beside the list.',
-           'Admin clicks the selected door again, or clicks its name, to open the door&rsquo;s own page (<a href="#fr-03">FR-03</a>).'],
+    trigger='The admin opens Schedules. The <b>Door Schedules</b> tab opens first.',
+    pre=['The admin is signed in and their role allows Schedules.'],
+    steps=['Admin opens Schedules.',
+           'Admin may click a column header to sort by it.'],
     post='&mdash;',
-    alt=[f'A door has no floor {B} the list does not show it. It is in the catalogue but not placed.',
-         f'The reader is offline {B} the row reads <b>Offline</b> and the lock state reads &mdash;. The door cannot be unlocked from the portal.',
-         f'No door is selected {B} the pane beside the list reads &ldquo;Pick a door on the left to view details.&rdquo;']),
+    alt=[f'A schedule is assigned to no door {B} its <b>Doors</b> shows <b>None assigned</b>.',
+         f'Admin checks one or more rows {B} an export icon appears above the table; clicking it downloads the checked rows as a spreadsheet.']),
 
- 'fr2': dict(fid='FR-02', name='Search and filter doors',
-    claim='An admin can narrow the door list by typing in the search box, or by filtering on site, building and floor, and door type.',
-    actor='Admin with Doors access',
+ 'fr2': dict(fid='FR-02', name='Create a door schedule',
+    claim='The admin can create a door schedule by naming it, adding time blocks to a seven-day grid, and checking the doors it applies to. Every hour starts as Access Controlled.',
+    actor='Admin with Schedules access',
     surface='Web',
-    trigger='The admin types in <b>Search doors</b>, or clicks the filter icon above the list.',
-    pre=['The admin is on the Doors tab.'],
-    steps=['Admin types in <b>Search doors</b>. The list narrows as each letter is typed.',
-           'Admin clicks the filter icon and sets <b>Site</b>, <b>Building / Floor</b> or <b>Door Type</b>.',
-           'Admin clicks <b>Clear all</b> to remove every filter.'],
-    post='&mdash;',
-    alt=[f'Nothing matches the search {B} the list reads &ldquo;No doors match your search.&rdquo;',
-         f'A filter is set {B} the filter icon shows how many of the three fields are in use, not how many values are selected. See <a href="#br-03">BR-03</a>.',
-         f'The site filter changes {B} any floor no longer inside the chosen sites is dropped from the floor filter.']),
-
- 'fr3': dict(fid='FR-03', name='View door details',
-    claim='An admin can open one door to see its readers, where it is, its auto-lock delay, the access levels naming it, its schedule for the week, and its recent events.',
-    actor='Admin with Doors access',
-    surface='Web',
-    trigger='The admin clicks a door&rsquo;s name in the door list, or clicks a door already selected there.',
-    pre=['The door exists.'],
-    steps=['Admin opens the door. The <b>Overview</b> tab opens first.',
-           'Admin selects the <b>Schedule</b> tab to read the door&rsquo;s week as a calendar. Changing the schedule is specified in the Door Schedules &amp; Exceptions SRS.',
-           'Admin clicks the back arrow to return to the door list.'],
-    post='&mdash;',
-    alt=[f'The door is an In / Out door {B} two reader tiles are shown, marked <b>IN</b> and <b>OUT</b>, each reporting its own status and firmware.',
-         f'The door has no schedule {B} the page reads <b>Access Controlled indefinitely</b>.',
-         f'No access level names the door {B} the Access Levels section reads &ldquo;Not referenced by any access level.&rdquo;',
-         f'The door id is not found {B} the page reads &ldquo;Door not found.&rdquo; and offers <b>Back to Doors</b>.']),
-
- 'fr4': dict(fid='FR-04', name='Add door',
-    claim='An admin can add a door by naming it, choosing the reader that controls it and the floor it is on. The door is placed as soon as it is created.',
-    actor='Admin with Doors access',
-    surface='Web',
-    trigger='The admin clicks <b>New Door</b> on the Doors tab.',
-    pre=['At least one reader is registered and not already assigned to a door.'],
-    steps=['Admin clicks <b>New Door</b>.',
-           'Admin chooses <b>Standard Door</b> or <b>In / Out Door</b>.',
-           'Admin types the <b>Name</b>.',
-           'Admin selects the <b>Device/Reader</b>, or on an In / Out door the <b>Entry Reader (In)</b> and <b>Exit Reader (Out)</b>.',
-           'Admin selects the <b>Site</b>, then the <b>Building / Floor</b>.',
-           'Admin may assign access levels, and may change the <b>Auto-lock delay</b>.',
+    trigger='The admin clicks <b>New Schedule</b> on the Door Schedules tab.',
+    pre=['The admin is on the Door Schedules tab.'],
+    steps=['Admin clicks <b>New Schedule</b>.',
+           'Admin types the <b>Schedule Name</b>.',
+           'Admin selects an access mode beside <b>Access Mode</b> and drags across a day row to add a time block. Dragging up or down adds the same hours to every row the pointer crosses.',
+           'Admin may select <b>Edit</b>, click a time block, change its access mode, its <b>From</b> and <b>To</b> times or the days under <b>Repeat on these days</b>, and click <b>Apply</b>.',
+           'Admin may expand <b>Assign Doors</b> and check the doors the schedule applies to.',
            'Admin clicks <b>Create</b>.'],
-    post='The door exists on the door list, on the floor chosen for it.',
-    alt=[f'A required field is empty {B} it is outlined in red and the door is not created. See <a href="#br-06">BR-06</a>.',
-         f'No reader is free {B} the reader list reads &ldquo;No unassigned readers. Claim one in the Device module first.&rdquo;',
-         f'No site is chosen yet {B} <b>Building / Floor</b> cannot be opened.',
-         f'The admin clicks <b>Cancel</b> {B} nothing is created.']),
+    post='The schedule is listed on the Door Schedules tab, and every door checked under Assign Doors uses its week.',
+    alt=[f'Admin clicks once on a time block while an access mode is selected {B} the whole block changes to that access mode and opens in Edit Time Block.',
+         f'Admin clicks <b>Office Hours (8-5)</b> or <b>All Day</b> under the times {B} <b>From</b> and <b>To</b> become 8:00 AM to 5:00 PM, or the whole day.',
+         f'Admin clicks <b>Remove</b> in Edit Time Block {B} the block’s hours return to Access Controlled. See <a href="#br-04">BR-04</a>.',
+         f'Admin clicks <b>Cancel</b> {B} nothing is created.'],
+    err=[f'<b>Schedule Name</b> is empty {B} <b>Create</b> is disabled.']),
 
- 'fr5': dict(fid='FR-05', name='Edit / delete door',
-    claim='An admin can rename a door, move it to another floor, change its reader, or delete it. Deleting a door removes it from every access level naming it.',
-    actor='Admin with Doors access',
+ 'fr3': dict(fid='FR-03', name='Edit / delete a door schedule',
+    claim='The admin can change a door schedule in the dialog used to create it, or delete it. Both ask for confirmation first.',
+    actor='Admin with Schedules access',
     surface='Web',
-    trigger='The admin opens a door and clicks the edit or delete icon on <b>Door Details</b>.',
-    pre=['The door exists.'],
-    steps='<b>EDIT DOOR</b><ol>'
-          '<li>Admin clicks the edit icon on <b>Door Details</b>.</li>'
-          '<li>Admin changes the name, reader, location or auto-lock delay.</li>'
+    trigger='The admin clicks the edit icon or the delete icon on a schedule’s row.',
+    pre=['The schedule exists.'],
+    steps='<b>EDIT SCHEDULE</b><ol>'
+          '<li>Admin clicks the edit icon on the row. <b>Edit Door Schedule</b> opens with the schedule’s name, week and doors.</li>'
+          '<li>Admin changes the name, the time blocks or the doors (FR-02).</li>'
+          '<li>Admin clicks <b>Save</b>.</li>'
+          '<li>Admin clicks <b>Save</b> in the <b>Save changes to &ldquo;&lt;name&gt;&rdquo;?</b> confirmation.</li>'
+          '</ol>'
+          '<b style="display:block;margin-top:18px">DELETE SCHEDULE</b><ol>'
+          '<li>Admin clicks the delete icon on the row.</li>'
+          '<li>Admin clicks <b>Delete</b> in the <b>Delete &ldquo;&lt;name&gt;&rdquo;?</b> confirmation.</li>'
+          '</ol>',
+    post='<ul><li><b>Edit</b> &mdash; every door assigned to the schedule uses the new week.</li>'
+         '<li><b>Delete</b> &mdash; the schedule no longer exists, and every door that used it is Access Controlled at all times. See <a href="#br-01">BR-01</a>.</li></ul>',
+    alt=[f'The schedule applies to one or more doors {B} the save confirmation shows <b>Applies to N doors.</b> and the delete confirmation shows <b>Currently applied to N doors.</b>',
+         f'Admin clicks <b>Cancel</b> in the save confirmation {B} the edit dialog remains open with the changes in place.',
+         f'Admin clicks <b>Cancel</b> in the delete confirmation {B} the schedule is not deleted.']),
+
+ 'fr4': dict(fid='FR-04', name='View door exceptions',
+    claim='The admin can see every door exception in one table on the Door Exceptions tab, with its Name, Date / Holiday, Time, Effect and Doors, an edit icon and a delete icon on each row, and a <b>Search door exceptions&hellip;</b> box above the table.',
+    actor='Admin with Schedules access',
+    surface='Web',
+    trigger='The admin opens Schedules and selects the <b>Door Exceptions</b> tab.',
+    pre=['The admin is signed in and their role allows Schedules.'],
+    steps=['Admin selects the <b>Door Exceptions</b> tab.',
+           'Admin may select a date in the filter row under <b>Date / Holiday</b> to list only the exceptions whose first-to-last date range includes it.',
+           'Admin may select one or more holiday calendars, <b>Specific dates</b>, or both, in the <b>Calendar</b> list beside the date.',
+           'Admin may point at a <b>Doors</b> value to see the names of the doors.'],
+    post='&mdash;',
+    alt=[f'No door exception exists {B} the tab shows <b>No door exceptions yet</b> and an <b>Add a door exception</b> button, which opens New Door Exception (FR-05).',
+         f'Admin selects <b>Specific dates</b> in the Calendar list {B} only the exceptions whose Date source is Custom dates are listed.']),
+
+ 'fr5': dict(fid='FR-05', name='Create a door exception',
+    claim='The admin can create a door exception by naming it, taking its dates from Custom dates or a Holiday Calendar, adding time blocks on each date, and checking the doors it applies to.',
+    actor='Admin with Schedules access',
+    surface='Web',
+    trigger='The admin clicks <b>New Exception</b> on the Door Exceptions tab.',
+    pre=['The admin is on the Door Exceptions tab.'],
+    steps=['Admin clicks <b>New Exception</b>.',
+           'Admin types the <b>Exception name</b>.',
+           'Under <b>Date source</b>, admin selects <b>Custom dates</b> and selects dates on the calendar, or selects <b>Holiday Calendar</b> and a calendar under <b>Holiday calendar</b>.',
+           'Admin adds time blocks to the grid, which has one row per date (FR-02).',
+           'Admin may check <b>Apply to all selected dates</b> in Edit Time Block to copy the block to every row.',
+           'Admin expands <b>Apply to doors</b> and checks the doors, or checks a site, building or floor to check every door under it.',
+           'Admin clicks <b>Create</b>.'],
+    post='The exception is listed on the Door Exceptions tab, and on each of its dates its time blocks set the door state at the doors it applies to.',
+    alt=[f'Admin clicks a first day, then a second day {B} every day from the first to the second is selected, replacing the earlier selection.',
+         f'Admin Ctrl-clicks (Cmd-clicks on a Mac) a day {B} that day alone is added or removed, and the other selected days remain selected.',
+         f'A holiday in any holiday calendar, Active or Inactive, falls between the first and last selected custom date {B} an amber note under the calendar names it: <b>Falls on &lt;holiday&gt; &mdash; use this exception to set the holiday behavior for the selected doors.</b> (Figure 9).',
+         f'The selected holiday calendar has no Active holiday {B} <b>No active holidays &mdash; this exception would never run.</b> is shown in red.',
+         f'No date is selected yet {B} the grid is replaced by <b>Choose the dates on the right. The week grid opens here once there is a date to apply it to.</b> See <a href="#br-11">BR-11</a>.']),  # srs-style: ok — quotes the on-screen text
+
+ 'fr6': dict(fid='FR-06', name='Edit / delete a door exception',
+    claim='The admin can change a door exception in the dialog used to create it, or delete it after a confirmation.',
+    actor='Admin with Schedules access',
+    surface='Web',
+    trigger='The admin clicks the edit icon or the delete icon on an exception’s row.',
+    pre=['The exception exists.'],
+    steps='<b>EDIT EXCEPTION</b><ol>'
+          '<li>Admin clicks the edit icon on the row. <b>Edit Door Exception</b> opens with the exception’s name, date source, dates, time blocks and doors.</li>'
+          '<li>Admin changes any of them (FR-05).</li>'
           '<li>Admin clicks <b>Save</b>.</li>'
           '</ol>'
-          '<b style="display:block;margin-top:18px">DELETE DOOR</b><ol>'
-          '<li>Admin clicks the delete icon on <b>Door Details</b>.</li>'
-          '<li>A confirmation is displayed, naming what is lost.</li>'
-          '<li>Admin clicks <b>Delete</b>. The door list opens.</li>'
+          '<b style="display:block;margin-top:18px">DELETE EXCEPTION</b><ol>'
+          '<li>Admin clicks the delete icon on the row.</li>'
+          '<li>Admin clicks <b>Delete</b> in the <b>Delete &ldquo;&lt;name&gt;&rdquo;?</b> confirmation.</li>'
           '</ol>',
-    post='<ul><li><b>Edit</b> &mdash; the door has the new details.</li>'
-         '<li><b>Delete</b> &mdash; the door no longer exists, and nobody opens it with a credential.</li></ul>',
-    alt=[f'The admin cancels either confirmation {B} nothing changes.',
-         f'The door is deleted while an access level names it {B} the access level must be updated. See <a href="#br-08">BR-08</a>.']),
+    post='<ul><li><b>Edit</b> &mdash; on each of its dates the new time blocks set the door state at the doors it applies to.</li>'
+         '<li><b>Delete</b> &mdash; the exception no longer exists, and its doors use their door schedule on those dates.</li></ul>',
+    alt=[f'The exception applies to one or more doors {B} the confirmation says <b>Removes the override from N doors. The regular schedule resumes on the affected date.</b>',
+         f'Admin clicks <b>Cancel</b> in the confirmation {B} the exception is not deleted.']),
 
- 'fr6': dict(fid='FR-06', name='Unlock one door',
-    claim='An admin with Remote Unlock can unlock one door from the portal for five seconds, after which it returns to its schedule.',
-    actor='Admin with Remote Unlock',
+ 'fr7': dict(fid='FR-07', name='View access exceptions',
+    claim='The admin can see every access exception in one table on the Access Exceptions tab, with its Name, Access levels, Date / Calendar, Last updated and Updated by, an edit icon and a delete icon on each row, and a <b>Search access exceptions&hellip;</b> box above the table.',
+    actor='Admin with Schedules access',
     surface='Web',
-    trigger='The admin clicks the lock icon beside a door, in the pane beside the door list or on the door&rsquo;s own page.',
-    pre=['The door&rsquo;s reader is online.'],
-    steps=['Admin clicks the lock icon.',
-           'A confirmation is displayed, naming the door and its location.',
-           'Admin clicks <b>Unlock for 5s</b>.'],
-    post='The door is unlocked for five seconds and then returns to its schedule.',
-    alt=[f'The reader is offline {B} the lock icon is disabled, and hovering it reads <b>Offline &mdash; cannot unlock</b>.',
-         f'The door is already unlocking {B} a countdown is shown in place of the lock icon.',
-         f'The admin clicks <b>Cancel</b> {B} the door is not unlocked.']),
+    trigger='The admin opens Schedules and selects the <b>Access Exceptions</b> tab.',
+    pre=['The admin is signed in and their role allows Schedules.'],
+    steps=['Admin selects the <b>Access Exceptions</b> tab.',
+           'Admin may select a date in the filter row under <b>Date / Calendar</b> to list only the exceptions whose first-to-last date range includes it.',
+           'Admin may select one or more holiday calendars, <b>Specific dates</b>, or both, in the <b>Calendar</b> list beside the date.'],
+    post='&mdash;',
+    alt=[f'An exception applies to no access level {B} <b>Access levels</b> shows <b>None</b>.']),
 
- 'fr7': dict(fid='FR-07', name='Unlock every door',
-    claim='An admin with Remote Unlock can unlock every online door at once for a chosen period, or until it is re-locked by hand.',
-    actor='Admin with Remote Unlock',
+ 'fr8': dict(fid='FR-08', name='Create an access exception',
+    claim='The admin can create an access exception by naming it, taking its dates from Custom dates or a Holiday Calendar, adding the Access Granted windows on each date, and checking the access levels it applies to.',
+    actor='Admin with Schedules access',
     surface='Web',
-    trigger='The admin clicks <b>Unlock all doors</b> above the door list.',
-    pre=['At least one door&rsquo;s reader is online.'],
-    steps=['Admin clicks <b>Unlock all doors</b>.',
-           'Admin selects how long the doors stay unlocked. The period starts at 5 minutes.',
-           'Admin clicks <b>Unlock</b>.'],
-    post='Every online door is unlocked for the chosen period, and the top bar shows the period counting down.',
-    alt=[f'No reader is online {B} <b>Unlock all doors</b> is disabled.',
-         f'<b>Indefinitely</b> is chosen {B} the doors stay unlocked until <b>Re-lock</b> is clicked in the top bar. See <a href="#br-12">BR-12</a>.',
-         f'A door is offline when the period starts {B} it does not unlock, and it does not unlock if it comes back online during the period.',
-         f'A longer or planned window is wanted {B} a door exception sets one, specified in the Door Schedules &amp; Exceptions SRS.']),
+    trigger='The admin clicks <b>New Exception</b> on the Access Exceptions tab.',
+    pre=['At least one access level exists.'],
+    steps=['Admin clicks <b>New Exception</b>.',
+           'Admin types the <b>Exception name</b>.',
+           'Under <b>Date source</b>, admin selects the dates as in FR-05.',
+           'Admin drags across a date row to add an Access Granted window.',
+           'Admin may click a window, change its <b>From</b> and <b>To</b> times in Edit Time Block, check <b>Apply to all selected dates</b>, and click <b>Apply</b>.',
+           'Admin expands <b>Apply to access levels</b> and checks the access levels, typing in <b>Filter&hellip;</b> to filter the list.',
+           'Admin clicks <b>Save</b>.'],
+    post='The exception is listed on the Access Exceptions tab, and on each of its dates the access levels it applies to grant access only in its Access Granted windows.',
+    alt=[f'No date is selected yet {B} the grid is replaced by <b>Choose the dates on the right. One row appears here per selected date.</b>',  # srs-style: ok — quotes the on-screen text
+         f'Admin clicks <b>Remove</b> in Edit Time Block {B} the window is removed and its hours are No Access.',
+         f'Admin clicks <b>Clear schedule</b> under the grid {B} every window on every row is removed.',
+         f'Admin expands one of the <b>Date source</b>, <b>Edit Time Block</b> and <b>Apply to access levels</b> cards {B} the other two collapse. <b>Edit Time Block</b> cannot be expanded until a window is clicked.',
+         f'Admin clicks <b>Cancel</b> {B} nothing is created.']),
 
+ 'fr9': dict(fid='FR-09', name='Edit / delete an access exception',
+    claim='The admin can change an access exception in the dialog used to create it, or delete it after a confirmation.',
+    actor='Admin with Schedules access',
+    surface='Web',
+    trigger='The admin clicks the edit icon or the delete icon on an exception’s row.',
+    pre=['The exception exists.'],
+    steps='<b>EDIT EXCEPTION</b><ol>'
+          '<li>Admin clicks the edit icon on the row. <b>Edit Access Exception</b> opens with the exception’s name, dates, Access Granted windows and access levels.</li>'
+          '<li>Admin changes any of them (FR-08).</li>'
+          '<li>Admin clicks <b>Save</b>.</li>'
+          '</ol>'
+          '<b style="display:block;margin-top:18px">DELETE EXCEPTION</b><ol>'
+          '<li>Admin clicks the delete icon on the row.</li>'
+          '<li>Admin clicks <b>Delete</b> in the <b>Delete &ldquo;&lt;name&gt;&rdquo;?</b> confirmation.</li>'
+          '</ol>',
+    post='<ul><li><b>Edit</b> &mdash; on each of its dates the access levels it applies to grant access only in the new windows.</li>'
+         '<li><b>Delete</b> &mdash; the exception no longer exists, and its access levels grant access in their own Access Granted windows on those dates.</li></ul>',
+    alt=[         f'The exception applies to one or more access levels {B} the confirmation says <b>Removes the override from N access levels. Regular access rules resume on the affected date.</b>',
+         f'Admin clicks <b>Cancel</b> in the confirmation {B} the exception is not deleted.']),
+
+ 'fr10': dict(fid='FR-10', name='View holidays',
+    claim='The admin can see the holidays of one holiday calendar in one year, either as a list with Name, Date, Repeat, Status and Actions, or as a twelve-month Year view.',
+    actor='Admin with Schedules access',
+    surface='Web',
+    trigger='The admin opens Schedules and selects the <b>Holidays</b> tab.',
+    pre=['The admin is signed in and their role allows Schedules.'],
+    steps=['Admin selects the <b>Holidays</b> tab.',
+           'Admin selects a calendar and a year in the two lists above the table.',
+           'Admin may click <b>Year</b> to show the twelve months, and <b>List</b> to return to the table.',
+           'Admin may toggle a holiday’s <b>Status</b> switch.'],
+    post='A holiday whose switch was toggled is Active or Inactive, as the switch shows.',
+    alt=[f'No holiday calendar exists {B} the tab shows <b>No holiday calendars yet</b> and an <b>Import a calendar</b> button (FR-12).',
+         f'Admin selects <b>+ New Calendar</b> in the calendar list {B} New Holiday Calendar opens (FR-12).',
+         f'In the Year view, admin points at a marked date {B} the names of its holidays are shown. Clicking the date opens the List view.']),
+
+ 'fr11': dict(fid='FR-11', name='Add / edit / delete a holiday',
+    claim='The admin can add a holiday to one or more holiday calendars by hand, change it, or delete it.',
+    actor='Admin with Schedules access',
+    surface='Web',
+    trigger='The admin clicks <b>Add Holiday</b>, or the edit or delete icon on a holiday’s row.',
+    pre=['At least one holiday calendar exists.'],
+    steps='<b>ADD HOLIDAY</b><ol>'
+          '<li>Admin clicks <b>Add Holiday</b>.</li>'
+          '<li>Admin selects one or more <b>Calendars</b>. The field is shown only when there is more than one calendar.</li>'
+          '<li>Admin types the <b>Name</b> and selects the <b>Date</b>.</li>'
+          '<li>Admin may toggle <b>Repeats on this date every year</b> and <b>Active &middot; Apply on Holiday Exception</b>. Both start on.</li>'
+          '<li>Admin clicks <b>Create</b>.</li>'
+          '</ol>'
+          '<b style="display:block;margin-top:18px">EDIT HOLIDAY</b><ol>'
+          '<li>Admin clicks the edit icon on the row. <b>Edit Holiday</b> opens with the same fields and one <b>Calendar</b>.</li>'
+          '<li>Admin changes the fields, and may select a different Calendar.</li>'
+          '<li>Admin clicks <b>Save</b>.</li>'
+          '</ol>'
+          '<b style="display:block;margin-top:18px">DELETE HOLIDAY</b><ol>'
+          '<li>Admin clicks the delete icon on the row.</li>'
+          '<li>Admin clicks <b>Delete</b> in the <b>Delete &ldquo;&lt;name&gt;&rdquo;?</b> confirmation.</li>'
+          '</ol>',
+    post='<ul><li><b>Add</b> &mdash; one holiday exists in each calendar selected.</li>'
+         '<li><b>Edit</b> &mdash; the holiday has the new values, in the calendar selected.</li>'
+         '<li><b>Delete</b> &mdash; the holiday no longer exists, and door and access exceptions whose Date source is that calendar no longer include its date.</li></ul>',
+    alt=[f'Admin moves a holiday to another calendar {B} the tab shows that calendar.',
+         f'Admin clicks <b>Cancel</b> {B} nothing is saved.'],
+    err=[f'<b>Calendars</b>, <b>Name</b> or <b>Date</b> is empty {B} the field is outlined in red and nothing is saved.']),
+
+ 'fr12': dict(fid='FR-12', name='Import a holiday calendar',
+    claim='The admin can create a holiday calendar from a country’s public holidays: name it, select its Country, State / Region and Year, and adjust the prefilled holidays before creating it.',
+    actor='Admin with Schedules access',
+    surface='Web',
+    trigger='The admin clicks <b>Import Calendar</b> on the Holidays tab, or selects <b>+ New Calendar</b> in the calendar list.',
+    pre=['The admin is on the Holidays tab.'],
+    steps=['Admin clicks <b>Import Calendar</b>. <b>New Holiday Calendar</b> opens.',
+           'Admin types the <b>Calendar name</b>.',
+           'Admin selects the <b>Country</b>, the <b>State / Region</b> and the <b>Year</b>.',
+           'Admin may change a row’s name or date, check or uncheck <b>Repeat</b>, toggle <b>Status</b>, or click &times; to remove the row.',
+           'Admin clicks <b>Create (N)</b>, where N is the number of holidays to create.'],
+    post='The calendar is listed in the Holidays tab’s calendar list with one holiday per row, and the tab shows it.',
+    alt=[f'The country has no states in the list {B} <b>State / Region</b> is disabled and shows <b>National only</b>.'],
+    err=[f'<b>Calendar name</b> is empty {B} the field is outlined in red and nothing is created.',
+         f'A row’s name or date is empty {B} the field is outlined in red, the row is not counted in Create (N), and it is not created.',
+         f'Every row is removed {B} <b>Create (0)</b> is disabled.']),
 }
 
 # ---------------------------------------------------------------- screenshots per FR
-UI_DIR = 'ui/doors'
+UI_DIR = 'ui/schedules'
 UI = {
- 'fr1': [], 'fr2': [], 'fr3': [], 'fr4': [],
- 'fr5': [], 'fr6': [], 'fr7': [],
+ 'fr1': [('01-door-schedules.webp', 'The Door Schedules tab.', 'wide')],
+ 'fr2': [('02-new-schedule.webp', 'New Door Schedule. Every hour starts as Access Controlled; Edit Time Block and Assign Doors are on the right.', 'wide')],
+ 'fr3': [('03-edit-schedule.webp', 'Edit Door Schedule for Office Hours: Unlocked 8:00 AM to 5:00 PM, Monday to Friday.', 'wide'),
+         ('03-delete-schedule.webp', 'The delete confirmation, with the number of doors that use the schedule.', '')],
+ 'fr4': [('04-door-exceptions.webp', 'The Door Exceptions tab. Date / Holiday has a date and a Calendar list under it.', 'wide')],
+ 'fr5': [('05-edit-exception.webp', 'Custom dates: four dates selected, one row each. The note names the holiday among them.', 'wide'),
+         ('05-holiday-source.webp', 'Holiday Calendar: one row per Active holiday in HQ Kuala Lumpur. Each new row starts Locked.', 'wide')],
+ 'fr6': [],
+ 'fr7': [('07-access-exceptions.webp', 'The Access Exceptions tab. Each access level is shown by name.', 'wide')],
+ 'fr8': [('08-edit-access-exception.webp', 'An access exception on two dates. Every hour is No Access except the Access Granted windows.', 'wide')],
+ 'fr9': [],
+ 'fr10': [('10-holidays.webp', 'The Holidays tab in List view: HQ Kuala Lumpur, 2027.', 'wide'),
+         ('10-year-view.webp', 'The Year view. Each holiday date is marked in red, and each month shows how many holidays it has.', 'wide')],
+ 'fr11': [('11-add-holiday.webp', 'Add Holiday. Both switches start on.', '')],
+ 'fr12': [('12-import-calendar.webp', 'New Holiday Calendar: Malaysia, national holidays only, 2027.', '')],
 }
 
 # ---------------------------------------------------------------- data model per FR
+_MODES = ('Enum<div class="enum-vals">(Access Controlled &middot; Unlocked &middot; Card + PIN &middot; '
+          'Face + PIN &middot; Face + Card &middot; Locked)</div>')
 DATA_MODEL = {
  'fr1': [
-    ('Door', 'One entry point and the reader that controls it.', [
-        ('Name', 'Text', 'Yes', '&mdash;', 'How the door is named on every list and report, e.g. Main Lobby Entrance.'),
-        ('Door type', 'Enum<div class="enum-vals">(Standard &middot; In / Out)</div>', 'Yes', 'Standard', 'Standard has one reader; In / Out has an entry reader and an exit reader.'),
-        ('Floor', 'Link to Floor', 'No', '&mdash;', 'The building and site follow from the floor. A door with no floor is not placed and the door list does not show it.'),
-        ('Device type', 'Enum<div class="enum-vals">(Access Core &middot; Access Core Pro &middot; Face Core)</div>', 'Yes', '&mdash;', 'Determines which credentials the door reads. See <a href="#br-02">BR-02</a>.'),
-        ('Reader name', 'Text', 'No', '&mdash;', 'The admin&rsquo;s own label for the hardware. The serial number is used when it is not set.'),
-        ('Serial number', 'Text', 'No', '&mdash;', 'Printed on the device, in the form SNTC-TYPE-N. Used when contacting support.'),
-        ('Door schedule', 'Link to Door schedule', 'No', '&mdash;', 'Sets the door&rsquo;s state through the week. With none, the door is Access Controlled at every hour.'),
-        ('Auto-lock delay', 'Number', 'Yes', '5 sec', 'How long the door stays unlocked after a remote unlock.'),
+    ('Door schedule', 'A week of time blocks, assigned to any number of doors.', [
+        ('Name', 'Text', 'Yes', '&mdash;', 'Shown on the Door Schedules tab and on each door that uses it.'),
+        ('Week', 'List of Time block', 'Yes', 'Access Controlled', 'Seven rows, Sunday to Saturday, each covering 12:00 AM to 11:59 PM.'),
+        ('Doors', 'List of Door', 'No', 'Empty', 'The doors checked under Assign Doors.'),
+        ('Last updated', 'Date and time', 'Yes', 'On create', 'When the schedule was last saved.'),
+        ('Updated by', 'Text', 'Yes', 'On create', 'The admin who last saved it.'),
+    ]),
+ ],
+ 'fr2': [
+    ('Time block', 'A stretch of time on one day of a door schedule or door exception, with one door state, such as Unlocked from 8 AM to 5 PM on Monday.', [
+        ('Access Mode', _MODES, 'Yes', 'Access Controlled', 'The door state during the block. See <a href="#br-03">BR-03</a>.'),
+        ('From', 'Time', 'Yes', '&mdash;', 'Earlier than To.'),
+        ('To', 'Time', 'Yes', '&mdash;', 'Later than From.'),
+    ]),
+ ],
+ 'fr5': [
+    ('Door exception', 'A set of dates on which its time blocks set the door state at the doors it applies to.', [
+        ('Name', 'Text', 'Yes', '&mdash;', 'Shown on the Door Exceptions tab.'),
+        ('Date source', 'Enum<div class="enum-vals">(Custom dates &middot; Holiday Calendar)</div>', 'Yes', 'Custom dates', 'See <a href="#br-08">BR-08</a>.'),
+        ('Dates', 'List of Date', 'When Custom dates', '&mdash;', 'Any dates; they need not be next to each other.'),
+        ('Holiday calendar', 'Holiday calendar', 'When Holiday Calendar', 'The first calendar', 'The calendar whose Active holidays are the dates.'),
+        ('Hours', 'List of Time block per date', 'Yes', 'Locked all day', 'One row per date. See <a href="#br-09">BR-09</a>.'),
+        ('Doors', 'List of Door', 'Yes', '&mdash;', 'At least one.'),
+        ('Effect, Time', 'Derived', '&mdash;', '&mdash;', 'Computed from the time blocks. See <a href="#br-07">BR-07</a>.'),
+    ]),
+ ],
+ 'fr8': [
+    ('Access exception', 'A set of dates on which its Access Granted windows replace those of the access levels it applies to.', [
+        ('Name', 'Text', 'Yes', '&mdash;', 'Shown on the Access Exceptions tab.'),
+        ('Date source', 'Enum<div class="enum-vals">(Custom dates &middot; Holiday Calendar)</div>', 'Yes', 'Custom dates', 'See <a href="#br-08">BR-08</a>.'),
+        ('Dates', 'List of Date', 'When Custom dates', '&mdash;', ''),
+        ('Holiday calendar', 'Holiday calendar', 'When Holiday Calendar', 'The first calendar', 'The calendar whose Active holidays are the dates.'),
+        ('Access Granted windows', 'List of From&ndash;To per date', 'Yes', 'None', 'At least one, on any date. See <a href="#br-14">BR-14</a>.'),
+        ('Access levels', 'List of Access level', 'Yes', '&mdash;', 'At least one.'),
+        ('Last updated', 'Date and time', 'Yes', 'On create', 'When the exception was last saved.'),
+        ('Updated by', 'Text', 'Yes', 'On create', 'The admin who last saved it.'),
+    ]),
+ ],
+ 'fr10': [
+    ('Holiday calendar', 'A named list of holidays for one place.', [
+        ('Name', 'Text', 'Yes', '&mdash;', 'Shown in the calendar list on the Holidays tab and under Holiday calendar in a door or access exception.'),
+        ('Country', 'Text', 'Yes', 'Malaysia', 'The country the holidays were imported from.'),
+        ('State', 'Text', 'No', 'National only', 'The state whose holidays were included.'),
+    ]),
+    ('Holiday', 'A named date in one holiday calendar.', [
+        ('Calendar', 'Holiday calendar', 'Yes', 'The calendar on screen', 'Exactly one per holiday.'),
+        ('Name', 'Text', 'Yes', '&mdash;', ''),
+        ('Date', 'Date', 'Yes', '&mdash;', 'One date. A two-day holiday is two holidays.'),
+        ('Repeat', 'Enum<div class="enum-vals">(Yearly &middot; Once)</div>', 'Yes', 'Yearly', 'See <a href="#br-18">BR-18</a>.'),
+        ('Status', 'Enum<div class="enum-vals">(Active &middot; Inactive)</div>', 'Yes', 'Active', 'See <a href="#br-17">BR-17</a>.'),
     ]),
  ],
 }
@@ -667,56 +838,111 @@ DATA_MODEL = {
 # ---------------------------------------------------------------- business rules per FR
 RULES = {
  'fr1': [
-    ('Online and unlocked are different things',
-     '<ul><li><b>Online</b> / <b>Offline</b> &mdash; whether the reader is reporting to Sentritec One. An offline '
-     'reader cannot be unlocked from the portal.</li>'
-     '<li><b>Unlocked</b> / <b>Closed</b> &mdash; whether the door is currently released. A door reads <b>Unlocked</b> '
-     'only while a remote unlock is running.</li></ul>'
-     'Neither reports whether the door is physically standing open: there is no sensor for that in this release.'),
-    ('The device type determines which credentials a door accepts',
-     '<ul><li><b>Access Core</b> &mdash; keycard and the mobile app.</li>'
-     '<li><b>Access Core Pro</b> &mdash; the mobile app and a PIN.</li>'
-     '<li><b>Face Core</b> &mdash; the mobile app, a PIN and face unlock.</li></ul>'
-     'Every device type also accepts a remote unlock from the portal. The list cannot be changed on a door.'),
+    ('A door with no door schedule is Access Controlled',
+     'The door remains locked, and a valid credential opens it. The door’s page shows its Current '
+     'Schedule as <b>Access Controlled indefinitely</b>.'),
+    ('One schedule, many doors',
+     'A door schedule applies to every door checked under Assign Doors, and a change to the schedule applies to all '
+     'of them. Assign Doors does not prevent a door being checked on a second schedule; which schedule then sets the '
+     'door state is not yet settled, and Aisyah settles it.'),
  ],
  'fr2': [
-    ('The filter count counts fields, not values',
-     'The badge on the filter icon counts how many of <b>Site</b>, <b>Building / Floor</b> and <b>Door Type</b> are '
-     'in use. Choosing four sites still counts as one.'),
-    ('Filters apply as they are set',
-     'There is no apply button. Each change narrows the list at once, and <b>Clear all</b> removes every filter.'),
-    ('Search matches more than the door name',
-     'A door matches when the typed text appears in its name, its site, its building, its floor or its serial number.'),
+    ('Access mode',
+     '<ul><li><b>Access Controlled</b> &mdash; the door is locked; a valid credential opens it.</li>'
+     '<li><b>Unlocked</b> &mdash; the door is open to anyone, with no credential.</li>'
+     '<li><b>Card + PIN</b> &mdash; the user taps a card, then enters their PIN.</li>'
+     '<li><b>Face + PIN</b> &mdash; the user passes face recognition, then enters their PIN.</li>'
+     '<li><b>Face + Card</b> &mdash; the user passes face recognition, then taps a card.</li>'
+     '<li><b>Locked</b> &mdash; the door refuses everyone, including a user whose access level covers it.</li></ul>'
+     'The chips beside the Access Mode label offer Access Controlled, Unlocked, Locked and Card + PIN. Face + PIN and Face + '
+     'Card are offered only in the Access Mode list in Edit Time Block.'),
+    ('Every row covers the whole day',
+     '<ul><li>A new time block replaces the hours it is dragged across.</li>'
+     '<li>Removing a time block returns its hours to Access Controlled.</li>'
+     '<li>Two touching time blocks with the same access mode become one block.</li></ul>'),
+    ('Times move in fixed steps',
+     'Dragging across a row sets a time block in half-hour steps; holding Alt while dragging sets it in 15-minute '
+     'steps. A dragged time block is at least 15 minutes long. A From or To time typed in Edit Time Block is '
+     'rounded to the nearest 10 minutes. A time block cannot be moved or resized by dragging.'),
  ],
  'fr4': [
-    ('A door needs a name, a reader and a floor',
-     'Those three are required. An In / Out door needs both its readers. A field left empty is outlined in red and '
-     'nothing is created.'),
-    ('A reader controls one door',
-     'The reader list offers only readers not already assigned to a door, so two doors can never name the same reader.'),
+    ('Date / Holiday and Date / Calendar',
+     'The Date / Holiday column on the Door Exceptions tab and the Date / Calendar column on the Access '
+     'Exceptions tab show the dates the same way.'
+     '<ul><li><b>Holiday Calendar</b> source &mdash; the calendar name and its date count, e.g. <b>HQ Kuala Lumpur (11 dates)</b>.</li>'
+     '<li><b>Custom dates</b> with a gap between them &mdash; the count, e.g. <b>4 dates</b>.</li>'
+     '<li><b>Custom dates</b> with no gap &mdash; the date or range, e.g. <b>May 19, 2026</b> or <b>May 23 &ndash; 24, 2026</b>.</li></ul>'),
+    ('Effect and Time summarise the time blocks',
+     '<ul><li>The access mode covering the most hours across all the exception’s rows is left out of the summary.</li>'
+     '<li><b>Effect</b> shows the access mode covering the most hours among the rest.</li>'
+     '<li><b>Time</b> runs from the earliest start to the latest end of the blocks in those other access modes. A '
+     'span of the whole day shows <b>All day</b>.</li>'
+     '<li>When every block has one access mode, Effect shows it and Time shows <b>All day</b>.</li></ul>'
+     'A Year-End Shutdown that is Locked all day on four dates shows Locked, All day.'),
  ],
  'fr5': [
-    ('Deleting a door cannot be undone',
-     'The door leaves the catalogue, nobody opens it with a credential, and every access level naming it has to be '
-     'updated. The confirmation states this before the door is deleted.'),
- ],
- 'fr6': [
-    ('A remote unlock lasts five seconds',
-     'The door releases, then returns to whatever its schedule says. The period is fixed and is not the same as the '
-     'auto-lock delay on the door record.'),
-    ('An offline door cannot be unlocked',
-     'The portal reaches the door through its reader, so a reader that is not reporting cannot be told to open. The '
-     'lock icon is disabled and names the reason.'),
+    ('Date source',
+     'Door exceptions and access exceptions get their dates in the same way.<ul><li><b>Custom dates</b> &mdash; the dates selected on the calendar.</li>'
+     '<li><b>Holiday Calendar</b> &mdash; every Active holiday in the selected calendar. A holiday added to that '
+     'calendar later adds its date to the exception; a holiday made Inactive removes it. A Yearly holiday adds '
+     'one date for each year in which that calendar has an Active holiday.</li></ul>'),
+    ('A door exception sets the whole day on each of its dates',
+     'On each date, the exception’s time blocks set the door state at the doors it applies to, from 12:00 AM to '
+     '11:59 PM, in place of the door schedule. On every other date the door schedule applies. A new date row starts '
+     'Locked for the whole day.'),
+    ('Two door exceptions on one door and date',
+     'Nothing prevents two door exceptions applying to the same door on the same date. Which one then sets the door '
+     'state is not yet settled, and Aisyah settles it.'),
+    ('A door exception needs a name, a date and a door',
+     '<b>Create</b> and <b>Save</b> remain disabled until the Exception name is filled, the date source gives at least '
+     'one date, and at least one door is checked.'),
  ],
  'fr7': [
-    ('Unlock all covers the doors online when it starts',
-     'A door that is offline at that moment stays locked, and does not join the window if it comes back online '
-     'before the period ends.'),
-    ('The period runs until it ends or the doors are re-locked',
-     '<ul><li><b>5 seconds</b>, <b>5 minutes</b>, <b>15 minutes</b> or <b>30 minutes</b> &mdash; the doors re-lock '
-     'when the period ends.</li>'
-     '<li><b>Indefinitely</b> &mdash; the doors stay unlocked until <b>Re-lock</b> is clicked.</li></ul>'
-     'The top bar shows the running window on every page, so it is visible from outside this module.'),
+    ('Access levels column',
+     'Shows each access level the exception applies to. An exception saved before access levels could be selected '
+     'names doors instead, and the column shows every access level containing one of those doors.'),
+ ],
+ 'fr8': [
+    ('An access exception replaces the access level’s hours on its dates',
+     'On each of its dates, the access levels it applies to grant access only inside its Access Granted windows; every '
+     'other hour of that date is No Access. On every other date the access level’s own Access Granted windows apply. Ali '
+     'Rahman is in the Finance group, which is assigned Finance &amp; Legal Floor. An access exception on that level for 19 May, '
+     'with one window from 9:00 AM to 5:00 PM, lets him open its doors on 19 May only between those times.'),
+    ('Access Granted windows',
+     '<ul><li>Dragging across a row sets a window in 15-minute steps.</li>'
+     '<li>Two windows on one row that overlap or touch become one window.</li>'
+     '<li>Clicking a window opens it in Edit Time Block.</li></ul>'),
+    ('An access exception needs a name, a date, an access level and a window',
+     '<b>Save</b> remains disabled until the Exception name is filled, the date source gives at least one date, at '
+     'least one access level is checked, and at least one Access Granted window is added.'),
+ ],
+ 'fr10': [
+    ('A holiday changes nothing on its own',
+     'A holiday is only a date in a calendar. It changes a door state, or the times an access level grants access, only through a door exception '
+     'or access exception whose Date source is that calendar; an exception with Custom dates is not changed by any holiday.'),
+    ('Status',
+     '<ul><li><b>Active</b> &mdash; door and access exceptions whose Date source is this calendar apply on its date.</li>'
+     '<li><b>Inactive</b> &mdash; the holiday remains listed, and door and access exceptions whose Date source is this calendar do not apply on its date.</li></ul>'),
+    ('Repeat',
+     '<ul><li><b>Yearly</b> &mdash; the holiday is listed on the same month and day in whichever year is selected.</li>'
+     '<li><b>Once</b> &mdash; the holiday is listed only in its own year.</li></ul>'),
+ ],
+ 'fr11': [
+    ('Adding to several calendars',
+     'Adding a holiday with two calendars selected creates two holidays, one in each. Editing a holiday changes that '
+     'one only; the copy in the other calendar is unchanged.'),
+ ],
+ 'fr12': [
+    ('Prefilled holidays',
+     '<ul><li>National holidays are always listed; a state holiday is listed only when its state is selected.</li>'
+     '<li>A holiday lasting two days is listed as two rows, one per date.</li>'
+     '<li>Repeat is checked for a holiday on the same date every year, such as Christmas Day, and unchecked for one '
+     'whose date moves, such as Hari Raya Aidilfitri.</li>'
+     '<li>Every row starts with Status on.</li></ul>'),
+    ('Countries and years in the prototype',
+     'In the prototype, Country offers Malaysia, Singapore and Indonesia. State / Region offers Kuala Lumpur, '
+     'Selangor, Penang and Johor for Malaysia only. Year offers 2027 and 2026, and starts at 2027. The release is '
+     'to offer any country (see 2.3).'),
  ],
 }
 
@@ -1062,6 +1288,12 @@ while(h.scrollWidth>h.clientWidth&&s>13){s-=0.5;h.style.fontSize=s+'px'}}
 fit();if(document.fonts&&document.fonts.ready){document.fonts.ready.then(fit)}
 addEventListener('resize',fit);})();
 </script>
+<script>
+(function(){var k='srs.scroll:'+location.pathname;
+if(!location.hash)try{var y=parseFloat(localStorage.getItem(k));if(!isNaN(y)&&y>0)requestAnimationFrame(function(){window.scrollTo(0,y)})}catch(e){}
+var t;addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(function(){try{localStorage.setItem(k,window.scrollY)}catch(e){}},150)},{passive:true})
+})();
+</script>
 <div class="zoom-ctl" id="zoom-ctl" aria-label="Zoom">
   <button type="button" id="zoom-out" title="Zoom out">−</button>
   <button type="button" id="zoom-val" title="Reset zoom">100%</button>
@@ -1117,10 +1349,37 @@ def ol(items): return '<ol>' + ''.join(f'<li>{x}</li>' for x in items) + '</ol>'
 def ul(items): return '<ul>' + ''.join(f'<li>{x}</li>' for x in items) + '</ul>'
 
 FIG = [len(CONCEPT_FIGURES)]  # concept figures in the module box take Figure 1..n
+CAPTURE_SCALE = 2   # screenshots are captured at 2x (capture_srs_ui.py SCALE)
+
+def image_width(path):
+    """Pixel width of a WebP or PNG, read from its header. None if unknown."""
+    try:
+        with open(path, 'rb') as fh:
+            h = fh.read(32)
+    except OSError:
+        return None
+    if h[:8] == b'\x89PNG\r\n\x1a\n':
+        return int.from_bytes(h[16:20], 'big')
+    if h[:4] == b'RIFF' and h[8:12] == b'WEBP':
+        if h[12:16] == b'VP8 ':
+            return int.from_bytes(h[26:28], 'little') & 0x3FFF
+        if h[12:16] == b'VP8L':
+            return 1 + (int.from_bytes(h[21:23], 'little') & 0x3FFF)
+        if h[12:16] == b'VP8X':
+            return 1 + int.from_bytes(h[24:27], 'little')
+    return None
+
 def shot(file, caption, cls=''):
     FIG[0] += 1
+    # A pop-up is shown at the size it has on screen, never stretched to the
+    # column: a small confirmation blown up to 560px reads as oversized.
+    size = ''
+    if 'wide' not in cls:
+        w = image_width(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), UI_DIR, file))
+        if w:
+            size = f' style="width:{w // CAPTURE_SCALE}px;max-width:100%;margin:0 auto"'
     return (f'<figure class="shot {cls}"><a href="{UI_DIR}/{file}" target="_blank" rel="noopener">'
-            f'<img src="{UI_DIR}/{file}" alt="{esc(caption)}" loading="lazy"></a>'
+            f'<img src="{UI_DIR}/{file}" alt="{esc(caption)}" loading="lazy"{size}></a>'
             f'<figcaption><b>Figure {FIG[0]}</b> — {esc(caption)}</figcaption></figure>')
 
 NAV = [('s1', '1', 'Introduction', [('n1-1', '1.1', 'Purpose'), ('n1-2', '1.2', 'Scope')]),
@@ -1187,9 +1446,15 @@ for i, fg in enumerate(figures):
     rows = [('Actor', fr['actor']), ('Surface', fr['surface']), ('Trigger', fr['trigger']),
             # A one-item list renders as plain text — no lone bullet.
             ('Preconditions', ul(fr['pre']) if len(fr['pre']) > 1 else fr['pre'][0]),
-            ('Main steps', ol(fr['steps'])),
+            # A string passes through as-is — used when the steps carry their own headed sub-lists.
+            ('Main steps', fr['steps'] if isinstance(fr['steps'], str) else ol(fr['steps'])),
             ('Postcondition', fr['post']),
-            ('Alternate paths', ul(fr['alt']) if len(fr['alt']) > 1 else fr['alt'][0])]
+            ('Alternate paths', (ul(fr['alt']) if len(fr['alt']) > 1 else fr['alt'][0])
+                                if fr.get('alt') else '&mdash;')]
+    # Error paths: input is invalid or missing, or the action is refused
+    # or blocked — nothing is saved or done. Shown only when listed.
+    if fr.get('err'):
+        rows.append(('Error paths', ul(fr['err']) if len(fr['err']) > 1 else fr['err'][0]))
     body = ''.join(f'<tr><th>{k}</th><td>{v}</td></tr>' for k, v in rows)
     # A linear FR has no flow diagram; it must not consume a figure number.
     fig_html = ''
@@ -1237,7 +1502,7 @@ for i, fg in enumerate(figures):
 
     parts.append(f'''<section class="sec flow-sheet"><div class="flow-block" id="{fg['id']}">
 <h4 id="fr-{i + 1:02d}"><span class="fid">{fr['fid']}</span>{esc(fr['name'])}</h4>
-<p class="claim">{esc(fr['claim'])}</p>
+<p class="claim">{fr['claim']}</p>
 {fig_html}<div style="margin-top:12px;overflow-x:auto"><table class="spec flow"><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>{body}</tbody></table></div>
 {shots_html}
 {data_html}
@@ -1276,7 +1541,7 @@ if inline:
 # if anything fails. See docs/srs/_srs_style.py.
 _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..'))
 import _srs_style
-_srs_style.check(_os.path.abspath(__file__), 198, 500)
+_srs_style.check(_os.path.abspath(__file__), 198, 936)
 
 open(out, 'w', encoding='utf-8').write(html)
 print('ok', out, f'({len(html)//1024} KB)')

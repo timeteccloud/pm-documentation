@@ -1,0 +1,11 @@
+Subject: You are no longer an admin
+
+Hi {{USER_NAME}},
+
+You can no longer sign in to Sentritec One. Your door access and the Sentritec Pass app are not affected.
+
+If you believe this change is incorrect, please contact your administrator.
+
+View online: {{VIEW_ONLINE_URL}}
+
+Sentritec (c) {{COPYRIGHT_YEAR}}. All Rights Reserved.

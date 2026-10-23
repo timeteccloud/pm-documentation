@@ -1,0 +1,212 @@
+<!--
+  admin-role-changed.html — Admin Role Changed.
+
+  Sent when a user's admin role changes, together with the push in the Sentritec Pass
+  app and the bell in Sentritec One, with the same text. A notification,
+  not an invitation: there is no activation step.
+
+  Variables:
+    EMAIL_TITLE     — browser/tab title
+    PREHEADER       — inbox preview snippet
+    USER_NAME       — first name of the recipient
+    USER_EMAIL     — the email address the user signs in with
+    ROLE_NAME       — the admin role they now hold
+    MODULE_NAME    — one module the role has access to; the module-list row repeats once per module. For Full Access Admin, one row: "Every module of Sentritec One"
+    SIGN_IN_URL     — Sentritec One sign-in page
+    VIEW_ONLINE_URL — link to the web-hosted version of this email
+    COPYRIGHT_YEAR  — footer year
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="x-apple-disable-message-reformatting">
+  <title>{{EMAIL_TITLE}} — Sentritec</title>
+
+  <!--[if mso]>
+  <noscript>
+    <xml>
+      <o:OfficeDocumentSettings>
+        <o:AllowPNG/>
+        <o:PixelsPerInch>96</o:PixelsPerInch>
+      </o:OfficeDocumentSettings>
+    </xml>
+  </noscript>
+  <![endif]-->
+
+  <style>
+    body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+    table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+    img { -ms-interpolation-mode: bicubic; border: 0; height: auto; line-height: 100%; outline: none; text-decoration: none; }
+    body { margin: 0; padding: 0; width: 100% !important; height: 100% !important; }
+
+    @media only screen and (max-width: 480px) {
+      .email-container { width: 100% !important; max-width: 100% !important; }
+      .fluid { width: 100% !important; max-width: 100% !important; height: auto !important; }
+      .padding-mobile { padding-left: 16px !important; padding-right: 16px !important; }
+    }
+  </style>
+</head>
+<body style="margin: 0; padding: 0; background-color: #F9F9F9; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+
+  <!-- Preheader -->
+  <div style="display: none; font-size: 1px; line-height: 1px; max-height: 0px; max-width: 0px; opacity: 0; overflow: hidden; mso-hide: all;">
+    {{PREHEADER}}
+    &#847; &#847; &#847; &#847; &#847; &#847; &#847; &#847; &#847; &#847;
+    &#847; &#847; &#847; &#847; &#847; &#847; &#847; &#847; &#847; &#847;
+    &#847; &#847; &#847; &#847; &#847; &#847; &#847; &#847; &#847; &#847;
+  </div>
+
+  <!-- ====== UTILITY BAR ====== -->
+  <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="background-color: #F9F9F9;" class="email-bg">
+    <tr>
+      <td align="center" style="padding: 20px 0 0 0;">
+        <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="600" style="max-width: 600px; width: 100%;" class="email-container">
+          <tr>
+            <td align="left" valign="middle" style="padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 14px; line-height: 22px; color: #374151;" class="padding-mobile">
+              <a href="https://www.sentritec.io" target="_blank" style="text-decoration: none; vertical-align: middle;">
+                <img src="../images/brand/sentritec.svg" alt="Sentritec" width="110" style="display: inline-block; width: 110px; max-width: 110px; height: auto; border: 0; vertical-align: middle;">
+              </a>
+            </td>
+            <td align="right" valign="middle" style="padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 12px; line-height: 20px;" class="padding-mobile">
+              <a href="{{VIEW_ONLINE_URL}}" target="_blank" style="color: #1B75BC; text-decoration: none;">View Online</a>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+
+  <!-- Full-width wrapper -->
+  <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="background-color: #F9F9F9;" class="email-bg">
+    <tr>
+      <td align="center" style="padding: 16px 0 40px 0;">
+
+        <!-- Email container: 600px -->
+        <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="600" class="email-container" style="max-width: 600px; width: 100%; background-color: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 8px; overflow: hidden;">
+
+          <!-- Heading -->
+          <tr>
+            <td align="center" style="padding: 40px 40px 8px 40px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 22px; font-weight: 700; line-height: 30px; color: #111827;" class="padding-mobile text-primary">
+              Your admin role has changed
+            </td>
+          </tr>
+
+          <!-- Body -->
+          <tr>
+            <td align="left" style="padding: 16px 40px 24px 40px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 16px; line-height: 24px; color: #4B5563;" class="padding-mobile text-secondary">
+              Hi {{USER_NAME}},<br><br>
+              Your role has been updated to <strong style="color: #111827;">{{ROLE_NAME}}</strong>.
+            </td>
+          </tr>
+
+          <!-- ====== EMAIL IDENTITY ======
+               Same block as the Pass User Invitation: small uppercase
+               label, the account email below it. -->
+          <tr>
+            <td align="center" style="padding: 0 40px 24px 40px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;" class="padding-mobile">
+              <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: #9CA3AF;">
+                Sign in with
+              </div>
+              <div style="font-size: 15px; font-weight: 600; color: #111827; margin-top: 4px;">
+                {{USER_EMAIL}}
+              </div>
+            </td>
+          </tr>
+
+          <!-- Module list -->
+          <tr>
+            <td style="padding: 0 40px 24px 40px;" class="padding-mobile">
+              <!-- Repeat the row below once per module. For Full Access Admin,
+                   one row: "Every module of Sentritec One". -->
+              <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="background-color: #F9FAFB; border: 1px solid #E5E7EB; border-radius: 8px;">
+                <!-- Your access title -->
+                <tr>
+                  <td align="center" style="padding: 24px 24px 8px 24px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 18px; font-weight: 700; color: #111827;" class="text-primary">
+                    Your access
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding: 8px 24px 20px 24px;">
+                  <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                    <tr>
+                      <td width="20" valign="top" style="padding: 2px 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 16px; line-height: 24px; color: #9CA3AF;">&bull;</td>
+                      <td valign="top" style="padding: 2px 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 16px; line-height: 24px; color: #111827;">{{MODULE_NAME}}</td>
+                    </tr>
+                  </table>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- CTA -->
+          <tr>
+            <td align="center" style="padding: 0 40px 32px 40px;" class="padding-mobile">
+              <table role="presentation" cellspacing="0" cellpadding="0" border="0">
+                <tr>
+                  <td style="border-radius: 24px; background-color: #000000;">
+                    <!--[if mso]>
+                    <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml"
+                                 xmlns:w="urn:schemas-microsoft-com:office:word"
+                                 href="{{SIGN_IN_URL}}"
+                                 style="height:48px;v-text-anchor:middle;width:260px;"
+                                 arcsize="13%"
+                                 strokecolor="#000000"
+                                 fillcolor="#000000">
+                      <w:anchorlock/>
+                      <center style="color:#FFFFFF;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:16px;font-weight:600;">
+                        Sign in to Sentritec One
+                      </center>
+                    </v:roundrect>
+                    <![endif]-->
+                    <!--[if !mso]><!-->
+                    <a href="{{SIGN_IN_URL}}" target="_blank" style="display: inline-block; padding: 14px 36px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 600; line-height: 20px; color: #FFFFFF; text-decoration: none; border-radius: 24px; background-color: #000000; -webkit-text-size-adjust: none;">
+                      Sign in to Sentritec One
+                    </a>
+                    <!--<![endif]-->
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <!-- End CTA -->
+
+          <!-- ====== DIVIDER ====== -->
+          <tr>
+            <td style="padding: 0 40px;" class="padding-mobile">
+              <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                <tr>
+                  <td style="border-top: 1px solid #E5E7EB; font-size: 1px; line-height: 1px;">&nbsp;</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Who made the change -->
+          <tr>
+            <td align="center" style="padding: 24px 40px 32px 40px; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 13px; line-height: 20px; color: #9CA3AF;" class="padding-mobile text-secondary">
+              If you believe this change is incorrect, please contact your administrator.
+            </td>
+          </tr>
+
+        </table>
+        <!-- End email container -->
+
+        <!-- Out-of-card copyright -->
+        <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="600" style="max-width: 600px; width: 100%;" class="email-container">
+          <tr>
+            <td align="center" style="padding: 24px 16px 8px 16px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 13px; line-height: 20px; color: #9CA3AF;" class="text-secondary">
+              Sentritec &copy; {{COPYRIGHT_YEAR}}. All Rights Reserved.
+            </td>
+          </tr>
+        </table>
+
+      </td>
+    </tr>
+  </table>
+
+</body>
+</html>
