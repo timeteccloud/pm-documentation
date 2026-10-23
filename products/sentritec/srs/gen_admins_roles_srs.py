@@ -210,7 +210,7 @@ MODULE = 'Admins, Roles & Permissions'
 FR_PREFIX = 'FR'
 DOC_TITLE = 'ST220926-3 - SentriTec One - (Admins, Roles &amp; Permissions) SRS'
 DOC_TITLE_PLAIN = 'ST220926-3 - SentriTec One - (Admins, Roles & Permissions) SRS'
-BYLINE = 'Prepared (by Siti Aisyah) 22/09/2026; Last Updated 16/10/2026, 10:55 AM'
+BYLINE = 'Prepared (by Siti Aisyah) 22/09/2026; Last Updated 21/10/2026, 11:32 AM'
 
 B = '→'
 # No KIV marking: an unsettled point is written as ordinary prose, naming what
@@ -218,16 +218,17 @@ B = '→'
 KIV = lambda t: t
 
 # ---------------------------------------------------------------- 1 Introduction
-PURPOSE = ('This document specifies Admins &amp; Roles in Sentritec One: who operates the portal, what each role '
-           'lets them see and do, and how a role is created and assigned.')
+PURPOSE = ('This document specifies the Admins &amp; Roles module of Sentritec One: the admin list, the roles list, '
+           'the permissions each role grants, and how a role is created and assigned.')
 SCOPE = [
-    '<b>Admins:</b> the admin list, promoting an existing user to admin, the role each one holds, and revoking or removing their portal access.',
+    '<b>Admins:</b> the admin list, making an existing user an admin, changing the role an admin holds, and removing an admin.',
     '<b>Roles:</b> the roles list, and creating, editing or deleting a role.',
     '<b>Permissions:</b> the modules a role has access to, the actions it allows, and the personal information the role may see and change.',
-    '<b>Assignment:</b> assigning a role to an admin, and removing it.',
+    '<b>Assignment:</b> assigning a role to an admin or to a user who is not yet an admin, and removing it.',
+    '<b>Notifications:</b> the email and the app and portal notifications a user receives when they are made an admin, their role changes, or their admin role is removed.',
 ]
 # Stated after the list, as exclusions rather than coverage.
-SCOPE_NOTE = ('Adding users, groups and credentials is specified separately, in the '
+SCOPE_NOTE = ('Adding users, groups and credentials, and making a user an admin from Add User or Edit User, are specified separately, in the '
               '<a href="org-admin-users-srs.html" style="color:var(--chrome);font-weight:500;'
               'text-decoration:underline;text-underline-offset:2px">Users &amp; User Groups SRS</a>.')
 # Every SRS shares one glossary — see docs/srs/_glossary.py.
@@ -239,9 +240,10 @@ PERSPECTIVE = ('Sentritec One is the web portal organisations use to manage acce
                'rights only; door access is never part of an admin role and is managed in the Users module.')
 OVERVIEW_SHOT = None
 ROLES = [
-    ('Full Access Admin', 'Has access to every module. The only role that can add or remove other admins and create new roles. Cannot be edited or deleted.'),
-    ('Admin holding a custom role', 'Has access only to the modules their role allows, and the permissions it grants within them.'),
-    ('User (not an admin)', 'Has no portal access. Appears here only as a candidate when an admin is being added.'),
+    ('Full Access Admin', 'Has access to every module. The only role that can assign Full Access Admin, or change or remove an admin who holds it. Cannot be edited or deleted.'),
+    ('Admin holding a custom role', 'Has access only to the modules their role allows, and the permissions it grants within them. '
+     'A role that allows Admins or Roles &amp; Permissions can manage admins or roles, within the limits in <a href="#br-22">BR-22</a>.'),
+    ('User (not an admin)', 'Has no portal access. Appears in Admins &amp; Roles only as a candidate when an admin is being added.'),
 ]
 CONSTRAINTS = [
     'The module is not available in the Sentritec Pass app.',
@@ -267,7 +269,8 @@ ACTORS = [
     ('Full Access Admin', 'View', 'The <b>Admins</b> and <b>Roles &amp; Permissions</b> tabs, every role, and the admins holding each role.'),
     ('Full Access Admin', 'Create / edit', 'Admins, roles, the permissions on a role, and which admins hold it.'),
     ('Admin holding a custom role', 'View', 'Only the modules their own role has access to.'),
-    ('User being promoted', 'Receive invitation', 'By the <a href="../mailers/admin-invitation.html" target="_blank" rel="noopener">User Admin Invitation</a> email. <b>Activate Now</b> opens the portal sign-in; their door access is untouched.'),
+    ('Admin holding a custom role', 'Create / edit', 'Admins, if their role allows Admins. Roles, if their role allows Roles &amp; Permissions. Both within the limits in <a href="#br-22">BR-22</a>.'),
+    ('User being promoted', 'Receive notification', 'An email (<a href="../mailers/admin-access-granted.html" target="_blank" rel="noopener">Admin Access Granted</a>, <a href="../mailers/admin-role-changed.html" target="_blank" rel="noopener">Admin Role Changed</a> or <a href="../mailers/admin-access-removed.html" target="_blank" rel="noopener">Admin Access Removed</a>), a notification in the Sentritec Pass app, and a notification in the Notifications bell in Sentritec One. They sign in with the account they already have. See <a href="#br-05">BR-05</a>.'),
 ]
 FRS_HINT = ('Seven requirements: FR-01 to FR-03 cover the admins, FR-04 to FR-07 cover the roles. Each has its own '
             'screens, records and rules; a flow diagram appears only where the flow branches.')
@@ -279,25 +282,8 @@ figures = []
 figures.append(dict(id='fr1', svg=None))
 figures.append(dict(id='fr2', svg=None))
 
-f = Flow(['Resend', 'Revoke', 'Delete'], 5)
-f.n('r_send', 0, 0, ['Send icon clicked'], 'start')
-f.n('r_mail', 1, 0, ['Invitation emailed', 'send time replaced'], 'email')
-f.n('r_end', 2, 0, ['Remains on Admins list'], 'ok')
-
-f.n('v_menu', 0, 1, ['Revoke access', 'clicked'], 'start')
-f.n('v_cfr', 1, 1, ['Confirmation asked'], 'alt')
-f.n('v_sys', 2, 1, ['Cannot sign in', 'doors and credentials kept'], 'system')
-f.n('v_end', 3, 1, ['Status Inactive'], 'ok')
-
-f.n('d_menu', 0, 2, ['Delete admin', 'clicked'], 'start')
-f.n('d_cfr', 1, 2, ['Confirmation asked'], 'alt')
-f.n('d_sys', 2, 2, ['Admin role removed', 'remains a user in Users'], 'system')
-f.n('d_end', 3, 2, ['Leaves Admins list'], 'ok')
-
-f.e('r_send', 'r_mail'); f.e('r_mail', 'r_end')
-f.e('v_menu', 'v_cfr'); f.e('v_cfr', 'v_sys'); f.e('v_sys', 'v_end')
-f.e('d_menu', 'd_cfr'); f.e('d_cfr', 'd_sys'); f.e('d_sys', 'd_end')
-figures.append(dict(id='fr3', svg=f.render('The three row actions, each read left to right: resending emails the invitation again, revoking stops the admin signing in, and deleting removes the admin role and leaves them a user in Users.')))
+# FR-03 is linear — no flow diagram.
+figures.append(dict(id='fr3', svg=None))
 
 figures.append(dict(id='fr4', svg=None))
 figures.append(dict(id='fr5', svg=None))
@@ -305,8 +291,8 @@ figures.append(dict(id='fr6', svg=None))
 
 f = Flow(['System role', 'Edit', 'Delete'], 5)
 f.n('s_row', 0, 0, ['Full Access Admin', 'row'], 'start')
-f.n('s_view', 1, 0, ['View icon only', 'no More actions'], 'stop')
-f.n('s_end', 2, 0, ['Opens read-only', 'Close, no Save'], 'ok')
+f.n('s_view', 1, 0, ['More actions offers', 'Assign admin only'], 'stop')
+f.n('s_end', 2, 0, ['Assigned Admin pane', 'only holders change'], 'ok')
 
 f.n('e_menu', 0, 1, ['Edit role clicked'], 'start')
 f.n('e_edit', 1, 1, ['Name, permissions', 'or holders changed'], 'step')
@@ -325,26 +311,25 @@ figures.append(dict(id='fr7', svg=f.render('The system role can only be viewed; 
 # ---------------------------------------------------------------- FR definitions
 FRS = {
  'fr1': dict(fid='FR-01', name='View admin list',
-    claim='A Full Access Admin can see every admin in one table — their name, email and admin role. This list answers who operates the portal, not who opens doors; door access is managed in the Users module.',
+    claim='A Full Access Admin can see every admin in one table — their name, email and admin role. The Admins list answers who operates the portal, not who opens doors; door access is managed in the Users module.',
     actor='Full Access Admin',
     surface='Web',
-    trigger='The admin opens Settings &rarr; Admins &amp; Roles.',
+    trigger='The admin opens the <b>Admins</b> tab in Settings &rarr; Admins &amp; Roles.',
     pre=['The admin is signed in and their role allows Settings &rarr; Admins.'],
-    steps=['Admin opens Settings &rarr; Admins &amp; Roles. The <b>Admins</b> tab opens first.',
+    steps=['Admin opens Settings &rarr; Admins &amp; Roles and clicks the <b>Admins</b> tab, beside Roles &amp; Permissions.',
            'Admin narrows the list with a column filter.',
            'Admin clicks a name to open that user&rsquo;s details page.'],
     post='&mdash;',
-    alt=[f'A name is clicked {B} the back button on the details page returns here, not to the Users list.']),
+    alt=[f'The admin clicks the back arrow on the user&rsquo;s details page {B} the <b>Admins</b> tab opens, not the Users list.']),
 
  'fr2': dict(fid='FR-02', name='Add / edit admin',
-    claim='A Full Access Admin can give an existing user portal access under an admin role, and can change the '
-          'role an admin already holds. On an admin who already holds access, only the role can be changed.',
+    claim='A Full Access Admin can grant portal access to an existing user by giving them an admin role, and can later '
+          'change which role an admin holds. An admin’s name and email are changed in the Users module, not on the Admins tab.',
     actor='Full Access Admin',
     surface='Web',
     trigger='The admin uses one of two controls on the Admins tab:<ul>'
             '<li><b>Add Admin</b>, above the list.</li>'
-            '<li><b>Edit admin</b>, in the <b>More actions</b> menu at the end of an admin&rsquo;s row '
-            '(<a href="#fr-03">FR-03</a>).</li>'
+            '<li>The <b>Edit admin</b> icon at the end of an admin&rsquo;s row, before the <b>Remove admin</b> icon.</li>'
             '</ul>',
     pre=['For <b>Add Admin</b>: the user already exists in Users and does not already hold portal access.',
          'For <b>Edit admin</b>: the admin exists on the Admins list.'],
@@ -356,70 +341,44 @@ FRS = {
           '<li>Admin clicks <b>Add</b>.</li>'
           '</ol>'
           '<b style="display:block;margin-top:18px">EDIT ADMIN</b><ol>'
-          '<li>Admin opens the <b>More actions</b> menu on the admin&rsquo;s row and clicks <b>Edit admin</b>. '
+          '<li>Admin clicks the <b>Edit admin</b> icon on the admin&rsquo;s row. '
           'The dialog opens with the admin&rsquo;s <b>Name</b> and <b>Email</b> shown but not editable, and '
           '<b>Role</b> showing the role they hold.</li>'
           '<li>Admin selects a different <b>Role</b>.</li>'
           '<li>Admin clicks <b>Save</b>.</li>'
           '</ol>',
-    post='<ul><li><b>Add</b> &mdash; the user holds portal access under the selected role, the invitation is sent '
-         'and the send time recorded. A user who has never signed in has the Status <b>Pending</b> on the Users list until they first sign in.</li>'
-         '<li><b>Save</b> &mdash; the admin holds the selected role and the <b>Admin Role</b> column shows it. '
-         'No invitation is sent, and their Status does not change.</li></ul>',
-    alt=[f'No user or no role is selected {B} <b>Add</b> remains disabled.',
-         f'The role shown in <b>Edit Admin</b> is not changed {B} <b>Save</b> cannot be clicked.',
-         f'An admin holds no role {B} <b>Edit Admin</b> shows them as <b>Full Access Admin</b>.',
-         f'A door user is given an admin role {B} their door access, credentials and group memberships are not affected. See <a href="#br-16">BR-16</a>.',
-         f'The same admin&rsquo;s role is changed from the role&rsquo;s <b>Assigned Admin</b> pane instead {B} the result is the same (<a href="#fr-06">FR-06</a>). See <a href="#br-19">BR-19</a>.',
-         f'The invitation needs sending again {B} the row&rsquo;s send icon resends it (<a href="#fr-03">FR-03</a>).',
-         f'The admin role is assigned, changed or removed with <b>Assign as admin</b> in the Users module&rsquo;s Edit User dialog instead {B} the result is the same as <b>Add Admin</b>, <b>Edit admin</b> or <b>Delete admin</b>, except that no invitation is sent.']),
+    post='<ul><li><b>Add</b> &mdash; the user holds portal access under the selected role and is notified (<a href="#br-05">BR-05</a>).</li>'
+         '<li><b>Save</b> &mdash; the admin holds the selected role, the <b>Admin Role</b> column shows it, and the admin is notified.</li></ul>',
+    alt=[f'The role shown in <b>Edit Admin</b> is not changed {B} <b>Save</b> cannot be clicked.'],
+    err=[f'In <b>Add Admin</b>, no user is selected in <b>Name</b>, or no option is selected in <b>Role</b> {B} <b>Add</b> remains disabled.',
+         f'Ali holds a custom role {B} Full Access Admin is hidden from the <b>Role</b> options. See <a href="#br-22">BR-22</a>.',
+         f'Ali holds a custom role {B} <b>Edit admin</b> is disabled on every row whose <b>Admin Role</b> is Full Access Admin. See <a href="#br-22">BR-22</a>.']),
 
- 'fr3': dict(fid='FR-03', name='Resend invitation / revoke access / delete admin',
-    claim='A Full Access Admin can resend the portal invitation from an admin’s row, revoke their portal access so they cannot sign in, restore it, or delete the admin. Deleting removes them from the Admins list only: they remain a user in Users, with their door access, credentials and group memberships.',
+ 'fr3': dict(fid='FR-03', name='Remove admin',
+    claim='A Full Access Admin can remove an admin. The user loses the admin role and cannot sign in to Sentritec One, but remains a user in Users with their door access, credentials and group memberships.',
     actor='Full Access Admin',
     surface='Web',
-    trigger='The admin uses one of the two controls at the end of an admin&rsquo;s row:<ul>'
-            '<li>The send icon, which resends the invitation.'
-            '<img src="ui/admins-roles/03-trigger-send.webp" alt="Row send icon" style="display:block;margin:6px 0 2px;max-width:160px;border:1px solid var(--rule);border-radius:8px;background:#fff"></li>'
-            '<li>The <b>More actions</b> icon, which opens a menu of three items:'
-            '<ul><li><b>Edit admin</b>, which changes the role they hold (<a href="#fr-02">FR-02</a>).</li>'
-            '<li><b>Revoke access</b>, which becomes <b>Restore access</b> once the access is revoked.</li>'
-            '<li><b>Delete admin</b>.</li></ul>'
-            '<img src="ui/admins-roles/03-trigger-menu.webp" alt="Row overflow menu, with the More actions icon marked" style="display:block;margin:6px 0 2px;max-width:200px;border:1px solid var(--rule);border-radius:8px;background:#fff"></li>'
-            '</ul>',
+    trigger='The admin clicks the <b>Remove admin</b> icon at the end of an admin&rsquo;s row, after the <b>Edit admin</b> icon.'
+            '<img src="ui/admins-roles/03-trigger-remove.webp" alt="Admin row icons, with the Remove admin icon marked" style="display:block;margin:6px 0 2px;max-width:200px;border:1px solid var(--rule);border-radius:8px;background:#fff">',
     pre=['The admin exists on the Admins list.'],
-    steps='<b>RESEND INVITATION</b><ol>'
-          '<li>Admin clicks the send icon. The invitation is sent again and the send time is recorded.</li>'
-          '</ol>'
-          '<b style="display:block;margin-top:18px">REVOKE OR RESTORE PORTAL ACCESS</b><ol>'
-          '<li>Admin opens the <b>More actions</b> menu and clicks <b>Revoke access</b>.</li>'
-          '<li>A confirmation is displayed.</li>'
-          '<li>Admin clicks <b>Revoke</b>. The admin&rsquo;s Status on the Users list becomes <b>Inactive</b>.</li>'
-          '<li>Admin may restore the access later: the same menu then offers <b>Restore access</b>.</li>'
-          '</ol>'
-          '<b style="display:block;margin-top:18px">DELETE ADMIN</b><ol>'
-          '<li>Admin opens the <b>More actions</b> menu and clicks <b>Delete admin</b>.</li>'
-          '<li>A confirmation is displayed.</li>'
-          '<li>Admin clicks <b>Delete</b>. The row leaves the Admins list.</li>'
-          '</ol>',
-    post='<ul><li><b>Resend invitation</b> &mdash; the invitation has been resent and the recorded send time replaced.</li>'
-         '<li><b>Revoke access</b> &mdash; the admin cannot sign in, and their Status on the Users list is <b>Inactive</b>.</li>'
-         '<li><b>Restore access</b> &mdash; the admin can sign in again with the same admin role and the same credentials. Their Status is <b>Active</b> if they have signed in before, otherwise <b>Pending</b>.</li>'
-         '<li><b>Delete admin</b> &mdash; the admin has been removed from the Admins list and remains a user in Users.</li></ul>',
-    alt=[f'The admin&rsquo;s portal access is revoked {B} the send icon on their row is disabled, and hovering it explains that their access must be restored first. The <b>More actions</b> menu remains available, so <b>Restore access</b> can still be clicked. See <a href="#br-07">BR-07</a>.',
-         f'The admin cancels a confirmation {B} nothing changes.',
-         f'The admin is deleted from their own details page instead {B} the page returns here and the row leaves the Admins list.']),
+    steps=['Admin clicks the <b>Remove admin</b> icon on the admin&rsquo;s row.',
+           'A confirmation is displayed.',
+           'Admin clicks <b>Remove</b>. The row leaves the Admins list.'],
+    post='The user no longer holds an admin role and cannot sign in to Sentritec One. They remain a user in Users and are notified (<a href="#br-05">BR-05</a>).',
+    alt=[f'The admin cancels the confirmation {B} nothing changes.',
+         f'The user is deleted from their details page instead {B} the <b>Admins</b> tab opens, and the user is no longer on the Admins list.'],
+    err=[f'Ali holds a custom role {B} <b>Remove admin</b> is disabled on every row whose <b>Admin Role</b> is Full Access Admin. See <a href="#br-22">BR-22</a>.']),
 
  'fr4': dict(fid='FR-04', name='View roles list',
-    claim='A Full Access Admin can see every role in one table \u2014 its name, how many permissions it grants, how many admins hold it, and the date it was last updated with the admin who saved it. Each row has a view icon, and a custom role also has a More actions icon.',
+    claim='A Full Access Admin can see every role in one table \u2014 its name, how many permissions it grants, how many admins hold it, and the admin who last saved it with the date and time. Each row has a view icon, then an <b>Assign admin</b> icon on the system role or a <b>More actions</b> icon on a custom role.',
     actor='Full Access Admin',
     surface='Web',
     trigger='The admin opens the <b>Roles &amp; Permissions</b> tab.',
     pre=['The admin is signed in and their role allows Settings &rarr; Roles &amp; Permissions.'],
-    steps=['Admin opens the <b>Roles &amp; Permissions</b> tab beside Admins.',
+    steps=['Admin opens Settings &rarr; Admins &amp; Roles. The <b>Roles &amp; Permissions</b> tab opens first.',
            'Admin clicks the view icon to open the role read-only.'],
     post='&mdash;',
-    alt=[f'The role is <b>Full Access Admin</b> {B} a crown marks the name, and its <b>More actions</b> menu offers <b>Assign admin</b> only. See <a href="#br-10">BR-10</a>.',
+    alt=[f'The role is <b>Full Access Admin</b> {B} a crown marks the name, and an <b>Assign admin</b> icon takes the place of the <b>More actions</b> icon. See <a href="#br-07">BR-07</a>.',
          f'No admin holds the role {B} the <b>Admin</b> count shows 0. The role can be given to an admin later from its <b>Assigned Admin</b> pane (<a href="#fr-06">FR-06</a>).']),
 
  'fr5': dict(fid='FR-05', name='Create role',
@@ -434,33 +393,38 @@ FRS = {
            'On <b>Privacy &amp; Personal Info</b>, admin sets which personal fields the role may see and change.',
            'Admin clicks <b>Create</b>.'],
     post='The role exists on the roles list, recorded against the admin who created it and today&rsquo;s date.',
-    alt=[f'The <b>Role Name</b> is empty {B} the field is outlined in red and the role is not created.',
-         f'A permission is hard to find {B} the search box narrows the list to modules and features matching what is typed.',
+    alt=[f'A permission is hard to find {B} the search box narrows the list to modules and features matching what is typed.',
          f'The role grants few permissions {B} <b>Disable All</b> clears every module, and the admin checks only the ones the role needs. <b>Enable All</b> restores them.',
          f'A module is toggled off {B} the count on its card drops to zero and its permissions cannot be checked until it is toggled back on.',
-         f'A permission is marked amber {B} granting it has a real-world consequence. See <a href="#br-14">BR-14</a>.',
-         f'The admin clicks <b>Cancel</b> {B} nothing is created.']),
+         f'A permission is marked amber {B} granting it has a real-world consequence. See <a href="#br-11">BR-11</a>.',
+         f'The admin clicks <b>Cancel</b> {B} nothing is created.'],
+    err=[f'The <b>Role Name</b> is empty {B} the field is outlined in red and the role is not created.',
+         f'Ali holds a custom role {B} every permission his own role does not grant is disabled. See <a href="#br-22">BR-22</a>.']),
 
  'fr6': dict(fid='FR-06', name='Assign role',
     claim='A Full Access Admin can set which admins hold a role from its Assigned Admin pane. Assigning a role to a user who is not yet an admin makes them one when the role is saved.',
     actor='Full Access Admin',
     surface='Web',
-    trigger='The admin opens an existing role and selects <b>Assigned Admin</b> in the left rail.'
-            + '<img src="ui/admins-roles/06-trigger-pane.webp" alt="Assigned Admin in the role editor left rail" style="display:block;margin:6px 0 2px;max-width:240px;border:1px solid var(--rule);border-radius:8px;background:#fff">',
+    trigger='The admin does one of:<ul>'
+            '<li>Clicks the <b>Assign admin</b> icon on the system role, or <b>Assign admin</b> in a custom role&rsquo;s <b>More actions</b> menu. The role opens on its Assigned Admin pane, with its permissions read-only.</li>'
+            '<li>Opens an existing role and selects <b>Assigned Admin</b> in the left rail.'
+            + '<img src="ui/admins-roles/06-trigger-pane.webp" alt="Assigned Admin in the role editor left rail" style="display:block;margin:6px 0 2px;max-width:240px;border:1px solid var(--rule);border-radius:8px;background:#fff"></li></ul>',
     pre=['The role already exists. The pane is not offered while a role is being created.'],
-    steps=['Admin opens the role and selects <b>Assigned Admin</b>. The admins holding the role are listed by name and email.',
+    steps=['Admin opens the role on its <b>Assigned Admin</b> pane. The admins holding the role are listed by name and email.',
            'Admin clicks the edit icon to change who holds the role.'
            + '<img src="ui/admins-roles/06-trigger-edit.webp" alt="Edit assigned admins icon" style="display:block;margin:6px 0 2px;max-width:56px;border:1px solid var(--rule);border-radius:8px;background:#fff">',
            'Admin searches for a user to give the role to, or unchecks an admin to take it away.',
            'Admin clicks <b>Save</b>.'],
     post='Every admin checked holds the role, and every admin unchecked no longer holds it.',
-    alt=[f'The role is <b>Full Access Admin</b> {B} the pane offers the same edit icon and <b>Save</b>, so who holds it can be changed. Its name and permissions remain locked. See <a href="#br-10">BR-10</a>.',
+    alt=[f'The role is <b>Full Access Admin</b> {B} the pane offers the same edit icon and <b>Save</b>, so who holds it can be changed. Its name and permissions remain locked. See <a href="#br-07">BR-07</a>.',
          f'No admin holds the role {B} the pane lists nobody.',
-         f'The admin clicks <b>Cancel</b> {B} the assignment is not saved. See <a href="#br-17">BR-17</a>.',
-         f'A user who is not an admin is given the role {B} they become an admin when the role is saved, and the invitation is sent to them.']),
+         f'The admin clicks <b>Cancel</b> {B} the assignment is not saved. See <a href="#br-14">BR-14</a>.',
+         f'A user who is not an admin is given the role {B} they become an admin when the role is saved, and they are notified (<a href="#br-05">BR-05</a>).'],
+    err=[f'Ali holds a custom role {B} <b>Assign admin</b> is disabled on the Full Access Admin row. See <a href="#br-22">BR-22</a>.',
+         f'Ali holds a custom role {B} admins whose <b>Admin Role</b> is Full Access Admin are hidden from the search. See <a href="#br-22">BR-22</a>.']),
 
  'fr7': dict(fid='FR-07', name='Edit / delete role',
-    claim='A Full Access Admin can edit or delete a custom role from its More actions menu.',
+    claim='A Full Access Admin can edit or delete a custom role from its More actions menu. The menu also offers <b>Assign admin</b> (<a href="#fr-06">FR-06</a>).',
     actor='Full Access Admin',
     surface='Web',
     trigger='The admin opens the <b>More actions</b> menu on a custom role.',
@@ -477,10 +441,11 @@ FRS = {
           '</ol>',
     post='<ul><li><b>Edit role</b> &mdash; the role has the new name and permissions, recorded against the admin who saved it and today&rsquo;s date.</li>'
          '<li><b>Delete role</b> &mdash; the role no longer exists.</li></ul>',
-    alt=[f'The role is <b>Full Access Admin</b> {B} its <b>More actions</b> menu offers <b>Assign admin</b> only, so the role can be neither edited nor deleted. See <a href="#br-10">BR-10</a>.',
-         f'An admin holds the role {B} the confirmation asks whether they move to another role or lose portal access, and <b>Delete</b> is refused until one is chosen. See <a href="#br-23">BR-23</a>.',
+    alt=[f'The role is <b>Full Access Admin</b> {B} it has no <b>More actions</b> menu, only an <b>Assign admin</b> icon, so the role can be neither edited nor deleted. See <a href="#br-07">BR-07</a>.',
+         f'An admin holds the role {B} the confirmation asks whether they move to another role or lose portal access, and <b>Delete</b> is refused until one is chosen. See <a href="#br-20">BR-20</a>.',
          f'The admin cancels the delete confirmation {B} the role is not deleted.',
-         f'The admin clicks <b>Cancel</b> {B} the changes are not saved.']),
+         f'The admin clicks <b>Cancel</b> {B} the changes are not saved.'],
+    err=[f'Ali opens the <b>More actions</b> menu on his own role {B} <b>Edit role</b> and <b>Delete role</b> are disabled. See <a href="#br-22">BR-22</a>.']),
 }
 
 # ---------------------------------------------------------------- screenshots per FR
@@ -504,27 +469,35 @@ UI = {
 DATA_MODEL = {
  'fr1': [
     ('Admin', 'One user who may operate the portal. Not a record of its own: it is a user in Users holding a role.', [
-        ('User', 'Link to User', 'Yes', '&mdash;', 'The same record the Users page manages. Name and email come from there.'),
+        ('Name', 'Text', 'Yes', '&mdash;', 'The user&rsquo;s first and last name from Users. Shown in the <b>Name</b> column and changed in the Edit User dialog on the user&rsquo;s details page.'),
+        ('Email', 'Text', 'Yes', '&mdash;', 'The user&rsquo;s email from Users. Shown in the <b>Email</b> column and changed in the Edit User dialog on the user&rsquo;s details page.'),
         ('Admin role', 'Link to Admin role', 'Yes', 'Full Access Admin', 'Exactly one. An admin with none set is treated as Full Access Admin.'),
     ]),
  ],
  'fr2': [
-    ('Add Admin', 'The fields of the <b>Add Admin</b> dialog.', [
-        ('Name', 'Link to User', 'Yes', '&mdash;', 'Searches users who do not already hold portal access. The list opens on the third letter.'),
-        ('Email', 'Text', '&mdash;', '&mdash;', 'Read-only. Filled from the selected user as confirmation.'),
-        ('Role', 'Link to Admin role', 'Yes', '&mdash;', 'Starts empty. <b>Add</b> remains disabled until a role is selected.'),
+    ('Add Admin / Edit Admin', 'The fields of the <b>Add Admin</b> and <b>Edit Admin</b> dialogs. Both dialogs have the same three fields.', [
+        ('Name', 'Link to User', 'Yes', '&mdash;',
+         '<ul><li><b>Add Admin</b> &mdash; searches users who do not already hold portal access. The options appear once three letters are typed.</li>'
+         '<li><b>Edit Admin</b> &mdash; shows the admin&rsquo;s name. It cannot be changed.</li></ul>'),
+        ('Email', 'Text', '&mdash;', '&mdash;',
+         '<ul><li><b>Add Admin</b> &mdash; filled from the selected user. It cannot be changed.</li>'
+         '<li><b>Edit Admin</b> &mdash; shows the admin&rsquo;s email. It cannot be changed.</li></ul>'),
+        ('Role', 'Link to Admin role', 'Yes', '<b>Add Admin</b>: empty<br><b>Edit Admin</b>: the role the admin holds',
+         '<ul><li><b>Add Admin</b> &mdash; <b>Add</b> remains disabled until a role is selected.</li>'
+         '<li><b>Edit Admin</b> &mdash; <b>Save</b> remains disabled until a different role is selected.</li></ul>'
+         'Full Access Admin is hidden from the options unless the admin filling in the dialog holds Full Access Admin. See <a href="#br-22">BR-22</a>.'),
     ]),
  ],
  'fr3': [],
  'fr4': [
     ('Admin role', 'A named set of permissions. It determines which parts of the portal an admin may open and what they may do there.', [
         ('Name', 'Text', 'Yes', '&mdash;', 'Shown on the roles list, and in the <b>Admin Role</b> column of the Admins tab.'),
-        ('System role', 'Yes / No', 'Yes', 'No', 'Yes only for Full Access Admin. See <a href="#br-10">BR-10</a>.'),
+        ('System role', 'Yes / No', 'Yes', 'No', 'Yes only for Full Access Admin. See <a href="#br-07">BR-07</a>.'),
         ('Modules', 'List', 'Yes', 'All on', 'What the role grants: one entry per module, with its features beneath it.'),
         ('Permission', 'Number', 'Yes', 'Derived', 'The <b>Permission</b> column on the roles list: how many permissions the role '
          'grants, out of every permission in the catalogue.'),
         ('Admin', 'Number', 'Yes', 'Derived', 'The <b>Admin</b> column on the roles list: how many admins hold the role.'),
-        ('Last Updated', 'Date', 'Yes', 'On create', 'The date the role was last saved, with the admin who saved it beneath.'),
+        ('Last Modified', 'Date and time', 'Yes', 'On create', 'The admin who last saved the role, with the date and time beneath.'),
     ]),
  ],
  'fr5': [
@@ -536,8 +509,8 @@ DATA_MODEL = {
         ('View', 'Yes / No', 'No', 'Yes', 'The role may open the feature and read it. A feature an admin does, such as Remote Unlock, '
          'has no View.'),
         ('Edit', 'Yes / No', 'No', 'Yes', 'The role may add, change and delete in the feature, or run the action it names. '
-         'Granting Edit grants View with it. See <a href="#br-12">BR-12</a>.'),
-        ('Danger', 'Yes / No', 'Yes', 'No', 'Marked amber in the editor. See <a href="#br-14">BR-14</a> for the features marked this way.'),
+         'Granting Edit grants View with it. See <a href="#br-09">BR-09</a>.'),
+        ('Danger', 'Yes / No', 'Yes', 'No', 'Marked amber in the editor. See <a href="#br-11">BR-11</a> for the features marked this way.'),
     ]),
  ],
  'fr6': [],
@@ -547,46 +520,32 @@ DATA_MODEL = {
 # ---------------------------------------------------------------- business rules per FR
 RULES = {
  'fr1': [
-    ('Where an admin&rsquo;s Status is shown',
-     'The Admins list has no Status column. An admin&rsquo;s Status is shown only in the Status column of the Users list, '
-     'which applies the same values to every user: Not invited, Pending, Active and Inactive. '
-     'Revoking an admin&rsquo;s portal access makes their Status <b>Inactive</b>.'),
-    ('This list and the Users list answer different questions',
-     'Admins lists the users who operate the portal and the admin role each one holds. Users lists every user, admins included, '
-     'with their door access, app access and Status.'),
-    ('Revoking portal access is separate from disabling door access',
-     '<ul><li><b>Portal access</b> &mdash; determines whether the admin can sign in to Sentritec One. '
-     'Revoking it leaves their doors, credentials and group memberships untouched.</li>'
-     '<li><b>Door access</b> &mdash; determines whether the user can open a door. '
-     'Disabling it leaves their portal access and admin role untouched.</li></ul>'),
+    ('The Admins list and the Users list answer different questions',
+     'The Admins list shows the users who operate the portal and the admin role that each admin holds. '
+     'The Users list shows every user, admins included, with their door access, app access and Status.'),
+    ('Portal access is separate from door and app access',
+     '<ul><li><b>Portal access</b> &mdash; determines whether the user can sign in to Sentritec One. A user has it while they hold an admin role. '
+     'Removing the admin leaves their door access, app access, credentials and group memberships untouched.</li>'
+     '<li><b>Door access, app access, credentials and group memberships</b> &mdash; changing any of them leaves the user&rsquo;s portal access untouched.</li></ul>'),
  ],
  'fr2': [
     ('Add Admin never creates a user',
-     '<b>Add Admin</b> promotes a user who already exists in Users, and their doors, credentials and app access are untouched by the promotion. '
+     '<b>Add Admin</b> promotes a user who already exists in Users. '
      'A new user is created as an admin with <b>Assign as admin</b> in the Users module&rsquo;s Add User dialog.'),
-    ('The name list opens on the third letter',
-     'Typing fewer than three letters leaves the list closed.'),
  ],
  'fr3': [
-    ('Revoking portal access and deleting an admin are different actions',
-     'Neither one deletes the user. Both leave their door access, credentials and group memberships untouched, '
-     'and the user remains in Users either way.'
-     '<ul><li><b>Revoke access</b> &mdash; the admin keeps the admin role they hold and remains on the Admins list '
-     'and their Status on the Users list is <b>Inactive</b>. They cannot sign in to Sentritec One until the access is restored.</li>'
-     '<li><b>Delete admin</b> &mdash; the admin is removed from the Admins list and no longer holds an admin role. '
-     'They can be added as an admin again through <b>Add Admin</b>.</li></ul>'
-     'Revoke is the action for an admin who should stop operating the portal for a time and return to it. '
-     'For example, Ali is on secondment: revoking his portal access stops him signing in, his keycard still opens the Finance doors, '
-     'and restoring the access returns him to the same admin role and the same credentials.'),
-    ('Resending an invitation does not change portal access',
-     '<ul><li>The send icon sends the invitation again and replaces the recorded send time.</li>'
-     '<li>It never changes Status: an admin who has never signed in remains <b>Pending</b>.</li>'
-     '<li>An admin whose portal access is revoked cannot be sent one at all. The send icon is disabled on their row, '
-     'because the invitation would lead to a sign-in they cannot pass.</li>'
-     '<li><b>Restore access</b> is the only way to let a revoked admin back in.</li></ul>'),
-    ('Turning an admin back into an ordinary user',
-     'Use <b>Delete admin</b>. It removes them from the Admins list and leaves them a user in Users, with their door access, '
-     'credentials and group memberships.'),
+    ('Removing an admin removes the admin role only',
+     '<b>Remove admin</b> takes the user off the Admins list and takes away their portal access. '
+     'It never deletes the user, who remains in Users. '
+     'They can be made an admin again through <b>Add Admin</b> or <b>Assign as admin</b> in Users.'),
+    ('A change to portal access notifies the user',
+     'The user is notified by email, in the Sentritec Pass app, and in the Notifications bell in Sentritec One. '
+     'No invitation is sent. The user signs in with the account they already have.'
+     '<ul><li><b>Made an admin</b> &mdash; &ldquo;You have been assigned as <i>role</i> in Sentritec One, with access to <i>modules</i>.&rdquo; Email: <a href="../mailers/admin-access-granted.html" target="_blank" rel="noopener">Admin Access Granted</a>.</li>'
+     '<li><b>Role changed</b> &mdash; &ldquo;Your role has been updated to <i>role</i>, with access to <i>modules</i>.&rdquo; Email: <a href="../mailers/admin-role-changed.html" target="_blank" rel="noopener">Admin Role Changed</a>.</li>'
+     '<li><b>Admin role removed</b> &mdash; &ldquo;You can no longer sign in to Sentritec One. Your door access and the Sentritec Pass app are not affected.&rdquo; Email: <a href="../mailers/admin-access-removed.html" target="_blank" rel="noopener">Admin Access Removed</a>.</li></ul>'
+     '<i>modules</i> names the modules the role has access to, for example &ldquo;Users, Schedules and Reports&rdquo;. '
+     'For Full Access Admin it is &ldquo;every module of Sentritec One&rdquo;.'),
  ],
  'fr4': [
     ('The modules',
@@ -596,19 +555,20 @@ RULES = {
      'person, rather than which pages the role opens.</li>'
      '<li>The <b>Permission</b> column does not count modules. It counts the permissions granted inside them, '
      'out of every permission in the catalogue.</li>'
-     '<li>The editor keeps them on separate panes: <b>Modules</b> lists the portal modules, and '
-     '<b>Privacy &amp; Personal Info</b> has its own.</li></ul>'),
+     '<li>The role editor shows the portal modules on its <b>Modules</b> pane, and Privacy &amp; Personal Info '
+     'on a pane of its own.</li></ul>'),
     ('The system role cannot be edited or deleted',
      'Full Access Admin is the only system role. A crown marks it on the roles list. Every other role is a '
      'custom role.'
      '<ul><li>Its name and permissions cannot be changed, and it cannot be deleted.</li>'
-     '<li>Which admins hold it is changed the same way as on any other role, from its '
-     '<b>Assigned Admin</b> pane (<a href="#fr-06">FR-06</a>).</li></ul>'),
+     '<li>Which admins hold it is changed from its <b>Assigned Admin</b> pane (<a href="#fr-06">FR-06</a>), '
+     'and only by a Full Access Admin. See <a href="#br-22">BR-22</a>.</li></ul>'),
  ],
  'fr5': [
     ('A new role starts fully enabled',
-     'Every module and every permission is on when the editor opens, and the author unchecks what the role should '
-     'not have. <b>Disable All</b> clears every module, for a role that grants fewer permissions than it withholds.'),
+     'Every module and every permission is on when the editor opens, and the admin unchecks what the role should '
+     'not have. <b>Disable All</b> clears every module, so that the admin can check only what a narrow role needs. '
+     'For an admin holding a custom role, the editor opens with only the permissions their own role grants. See <a href="#br-22">BR-22</a>.'),
     ('What a permission is',
      'A permission is one grant on one feature: a <b>View</b>, an <b>Edit</b>, or both. '
      '<ul><li><b>View</b> &mdash; the role may open the feature and read it.</li>'
@@ -617,12 +577,12 @@ RULES = {
     ('Some features offer one checkbox, not two',
      '<ul><li>A feature an admin runs, such as sending an invitation or rebooting a device, has an <b>Edit</b> only. '
      'There is nothing to view.</li>'
-     '<li>A feature nothing can be changed on, such as the Audit Trail, has a <b>View</b> only.</li>'
+     '<li>A feature that only shows records, such as the Audit Trail, has a <b>View</b> only.</li>'
      '<li>Every other feature has both.</li></ul>'),
     ('A danger permission is marked, not blocked',
-     'A feature whose effect reaches outside the portal is marked amber: Bind Access Levels, Remote Unlock, '
-     'Activate / Release Lockdown, Revoke Key, Set Data Retention, Admins, Roles &amp; Permissions and '
-     'Single Sign-On. The mark is a warning, not a block.'),
+     'Eight permissions are marked amber because granting them has a real-world consequence: Bind Access Levels, '
+     'Remote Unlock, Activate / Release Lockdown, Revoke Key, Set Data Retention, Admins, Roles &amp; Permissions and '
+     'Single Sign-On. The mark is a warning, and the permission can still be granted.'),
     ('A disabled module keeps its permissions',
      'While the module is off, its permissions cannot be checked and the count on its card drops to zero. '
      'Toggling the module back on restores every permission that was granted.'),
@@ -633,15 +593,17 @@ RULES = {
  'fr6': [
     ('Assignment is saved with the role',
      'Giving a role to an admin or taking it away changes nothing until <b>Save</b> is clicked. <b>Cancel</b> '
-     'discards the change together with any permission edits made in the same sitting.'),
+     'discards the assignment change and every permission change made since the role was opened.'),
     ('Assigning a role can also grant portal access',
      'The search lists every user, not only the admins. Giving the role to a user who does not hold portal access '
      'grants it when the role is saved, which is the same grant <b>Add Admin</b> makes (<a href="#fr-02">FR-02</a>).'),
-    ('A role can be given to an admin from either end',
+    ('A role can be given to an admin from three places',
      '<ul><li>From the role &mdash; its <b>Assigned Admin</b> pane lists the admins holding it, and admins can be added to or removed from that list.</li>'
      '<li>From the admin &mdash; the <b>Role</b> field on <b>Add Admin</b> sets the one role a new admin holds, and '
-     '<b>Edit admin</b> on their row changes it afterwards.</li></ul>'
-     'Both work for every role, the system role included.'),
+     '<b>Edit admin</b> on their row changes it afterwards.</li>'
+     '<li>From Users &mdash; <b>Assign as admin</b> in the Add User and Edit User dialogs gives, changes or removes the role. '
+     'The result and the notification are the same as <b>Add Admin</b>, <b>Edit admin</b> and <b>Remove admin</b>.</li></ul>'
+     'All three work for every role. Only a Full Access Admin can give a user the system role. See <a href="#br-22">BR-22</a>.'),
     ('The Assigned Admin pane appears once the role exists',
      'It is not offered while a role is being created, because there is no role yet to assign. It is available '
      'every time the role is opened afterwards.'),
@@ -653,15 +615,24 @@ RULES = {
     ('Deleting a role is confirmed first',
      'Deleting cannot be undone.'),
     ('Deleting a held role settles what happens to its admins',
-     'The confirmation names how many admins hold the role and offers two outcomes. <b>Delete</b> is refused '
-     'until one is chosen, so an admin is never left without a role.'
-     '<ul><li><b>Move to another role</b> &mdash; the admins hold the role chosen here as soon as the delete '
-     'completes, and keep portal access throughout.</li>'
-     '<li><b>Remove their portal access</b> &mdash; the admins can no longer sign in. They remain users in '
-     'Users, with their door access and credentials.</li></ul>'),
+     'The confirmation names how many admins hold the role and offers two outcomes. <b>Move them to another role</b> '
+     'is selected first, and <b>Delete</b> remains disabled until a role is selected for it, so an admin is never left without a role.'
+     '<ul><li><b>Move them to another role</b> &mdash; the admins hold the role selected in the confirmation as soon as the delete '
+     'completes, and keep portal access throughout. They are notified that their role has changed.</li>'
+     '<li><b>Revoke their portal access</b> &mdash; the admins can no longer sign in. They remain users in '
+     'Users, with their door access and credentials. They are notified that they are no longer an admin.</li></ul>'),
     ('A new permission is granted to every existing role',
      'When a permission is added to the portal, every role already saved grants it. Withholding it from a '
      'role means opening that role and unchecking it.'),
+    ('What only a Full Access Admin can do',
+     'A custom role that allows Admins or Roles &amp; Permissions lets its admins manage admins or roles, with four limits. '
+     'An admin who holds Full Access Admin has none of these limits.'
+     '<ul><li><b>Giving Full Access Admin</b> &mdash; only an admin who holds Full Access Admin can give it to a user.</li>'
+     '<li><b>Admins who hold Full Access Admin</b> &mdash; only an admin who holds Full Access Admin can change their role or remove them.</li>'
+     '<li><b>Their own role</b> &mdash; an admin cannot edit or delete the role they hold.</li>'
+     '<li><b>Permissions they do not hold</b> &mdash; an admin cannot give a role a permission that their own role does not grant.</li></ul>'
+     'For example, Ali holds a custom role that allows Admins and Roles &amp; Permissions, but not Devices. He can create a role and assign admins to it. '
+     'He cannot give that role access to Devices, make any user a Full Access Admin, or edit his own role.'),
  ],
 }
 
@@ -1139,7 +1110,12 @@ for i, fg in enumerate(figures):
             # A string passes through as-is — used when the steps carry their own headed sub-lists.
             ('Main steps', fr['steps'] if isinstance(fr['steps'], str) else ol(fr['steps'])),
             ('Postcondition', fr['post']),
-            ('Alternate paths', ul(fr['alt']) if len(fr['alt']) > 1 else fr['alt'][0])]
+            ('Alternate paths', (ul(fr['alt']) if len(fr['alt']) > 1 else fr['alt'][0])
+                                if fr.get('alt') else '&mdash;')]
+    # Error paths: input is invalid or missing, or the action is refused
+    # or blocked — nothing is saved or done. Shown only when listed.
+    if fr.get('err'):
+        rows.append(('Error paths', ul(fr['err']) if len(fr['err']) > 1 else fr['err'][0]))
     body = ''.join(f'<tr><th>{k}</th><td>{v}</td></tr>' for k, v in rows)
     # A linear FR carries no flow diagram (svg=None) — skip the figure
     # and its number so the remaining figures stay in sequence.
@@ -1222,7 +1198,7 @@ for i, fg in enumerate(figures):
 
     parts.append(f'''<section class="sec flow-sheet"><div class="flow-block" id="{fg['id']}">
 <h4 id="fr-{i + 1:02d}"><span class="fid">{fr['fid']}</span>{esc(fr['name'])}</h4>
-<p class="claim">{esc(fr['claim'])}</p>
+<p class="claim">{fr['claim']}</p>
 {fig_html}<div style="margin-top:12px;overflow-x:auto"><table class="spec flow"><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>{body}</tbody></table></div>
 {shots_html}
 {data_html}

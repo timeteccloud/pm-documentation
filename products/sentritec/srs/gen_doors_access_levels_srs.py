@@ -449,7 +449,7 @@ KIV = lambda t: t
 PURPOSE = ('This document specifies the Doors / Access Levels page, where the admin manages and unlocks doors and '
            'sets which users may open them. The admin also prepares lockdowns, which list the doors to lock during an incident.')
 SCOPE = [
-    '<b>Doors:</b> the Doors tab and a door&rsquo;s own page; adding, editing and deleting a door; unlocking doors from the portal.',
+    '<b>Doors:</b> the Doors tab and a door’s own page; adding, editing and deleting a door; unlocking doors from the portal.',
     '<b>Access levels:</b> the Access Levels tab and creating an access level.',
     '<b>Lockdowns:</b> the Lockdowns tab; creating, editing, duplicating and deleting a lockdown scenario; activating and releasing a lockdown.',
     '<b>Not covered:</b> door schedules, door exceptions and access exceptions, specified in the Schedules SRS; readers, registered in Devices.',
@@ -479,7 +479,7 @@ CONSTRAINTS = [
     'Phase 1 ships three device types: Access Core, Access Core Pro and Face Core. The device type determines which '
     'credentials the door accepts.',
     'A door has no open or closed sensor in this release. The portal reports whether a door is locked, not whether '
-    'it is standing open; Door Status on a door&rsquo;s page always shows Closed.',
+    'it is standing open; Door Status on a door’s page always shows Closed.',
 ]
 
 # ---------------------------------------------------------------- 3 Module Specification
@@ -493,14 +493,14 @@ MODULE_INTRO = (
     '</ul>'
     '<p class="body" style="margin-top:10px">Ali Rahman, a user in the Finance group, opens the Finance &amp; Legal '
     'Floor door because the Finance group is assigned the Finance &amp; Legal Floor access level. Whether the door accepts '
-    'his card at 7 PM also depends on the door&rsquo;s schedule, specified in the Schedules SRS.</p>'
+    'his card at 7 PM also depends on the door’s schedule, specified in the Schedules SRS.</p>'
 )
 MODULE_PURPOSE = ('To give the admin one place to manage every door, set which users may open it, and prepare '  # srs-style: ok — "decide" is not "decides"
                   'the lockdowns that lock it.')
 _ul = lambda items: '<ul>' + ''.join(f'<li>{x}</li>' for x in items) + '</ul>'
 ACTORS = [
-    ('Admin with Doors access', 'View', 'The door list, a door&rsquo;s own page, its schedule, recent events and access levels.'),
-    ('Admin with Doors access', 'Create / edit / delete', 'Doors, a door&rsquo;s schedule and exceptions, its override and its access methods.'),
+    ('Admin with Doors access', 'View', 'The door list, a door’s own page, its schedule, recent events and access levels.'),
+    ('Admin with Doors access', 'Create / edit / delete', 'Doors, a door’s schedule and exceptions, its override and its access methods.'),
     ('Admin with Remote Unlock', 'Unlock', 'One door for five seconds, or every online door for a selected period.'),
     ('Admin with Access Levels access', 'View / create', 'Access levels.'),
     ('Admin with Lockdowns access', 'Create / edit / duplicate / delete', 'Lockdown scenarios.'),
@@ -539,14 +539,14 @@ figures[14] = dict(id='fr15', svg=f.render('A lockdown scenario is either active
 # ---------------------------------------------------------------- FR definitions
 FRS = {
  'fr1': dict(fid='FR-01', name='View doors',
-    claim='The admin can see every placed door in one list, each with its name, Online or Offline, its lock state and the credentials its reader accepts. The selected door&rsquo;s location, reader, device type, schedule and access levels are shown in a panel beside the list.',
+    claim='The admin can see every placed door in one list, each with its name, Online or Offline, its lock state and the credentials its reader accepts. The selected door’s location, reader, device type, schedule and access levels are shown in a panel beside the list.',
     actor='Admin with Doors access',
     surface='Web',
     trigger='The admin clicks <b>Doors / Access Levels</b> in the sidebar. The page, headed <b>Access Control</b>, opens on the <b>Doors</b> tab.',
     pre=['The admin is signed in and their role allows Doors / Access Levels.'],
     steps=['Admin opens Doors / Access Levels.',
            'Admin clicks a door in the list. Its details are shown in the panel beside the list.',
-           'Admin clicks the selected door again, or its name, to open the door&rsquo;s own page (FR-03).'],
+           'Admin clicks the selected door again, or its name, to open the door’s own page (FR-03).'],
     post='&mdash;',
     alt=[f'A door has no floor {B} the list does not show it.',
          f'The reader is offline {B} the row shows <b>Offline | &mdash;</b>, and the door cannot be unlocked (FR-07).',
@@ -570,7 +570,7 @@ FRS = {
     claim='The admin can open one door to see its reader tiles, the Door Details card (location, auto-lock delay and access levels), its current schedule, its door status and its recent events.',
     actor='Admin with Doors access',
     surface='Web',
-    trigger='The admin clicks a door&rsquo;s name on the Doors tab, or clicks a door that is already selected.',
+    trigger='The admin clicks a door’s name on the Doors tab, or clicks a door that is already selected.',
     pre=['The door exists.'],
     steps=['Admin opens the door. The <b>Overview</b> tab opens first.',
            'Admin may select a period, a user or an event type above <b>Recent Events</b>.',
@@ -579,15 +579,15 @@ FRS = {
     alt=[f'The door is an In / Out door {B} two reader tiles are shown, <b>Entry Reader</b> marked IN and <b>Exit Reader</b> marked OUT.',
          f'The door has no door schedule {B} Current Schedule shows <b>Access Controlled indefinitely</b>.',
          f'No access level includes the door {B} the Access Levels section shows <b>Not referenced by any access level.</b>',
-         f'The door has more than 12 events in the period {B} a <b>View all N events</b> link is shown under the cards.',
-         f'The door does not exist {B} the page shows <b>Door not found.</b> and a <b>Back to Doors</b> button.']),
+         f'The door has more than 12 events in the period {B} a <b>View all N events</b> link is shown under the cards.'],
+    err=[f'The door does not exist {B} the page shows <b>Door not found.</b> and a <b>Back to Doors</b> button.']),
 
- 'fr4': dict(fid='FR-04', name='Set a door&rsquo;s schedule and exceptions',
-    claim='The admin can see a door&rsquo;s week on its Schedule tab, with its door schedule, its door exceptions and a week calendar, and change which schedule and which exceptions apply to it.',
+ 'fr4': dict(fid='FR-04', name='Set a door’s schedule and exceptions',
+    claim='The admin can see a door’s week on its Schedule tab, with its door schedule, its door exceptions and a week calendar, and change which schedule and which exceptions apply to it.',
     actor='Admin with Doors access',
     surface='Web',
-    trigger='The admin selects the <b>Schedule</b> tab on a door&rsquo;s page.',
-    pre=['The admin is on the door&rsquo;s page.'],
+    trigger='The admin selects the <b>Schedule</b> tab on a door’s page.',
+    pre=['The admin is on the door’s page.'],
     steps=['Admin selects the <b>Schedule</b> tab.',
            'Admin may click the edit icon on <b>Door Schedule</b>, select a <b>Schedule</b> or <b>None</b>, and click <b>Save</b>.',
            'Admin may click the edit icon on <b>Door Exception Calendars</b>, check the exceptions that apply, and click <b>Save</b>.',
@@ -612,19 +612,19 @@ FRS = {
            'Admin may check access levels under <b>Assign Access Level</b>.',
            'Admin clicks <b>Create</b>.'],
     post='The door is listed on the Doors tab, on the floor selected for it.',
-    alt=[f'A required field is empty {B} it is outlined in red and the door is not created.',
-         f'No reader is free {B} the reader list shows <b>No unassigned readers. Claim one in the Device module first.</b>',
-         f'No site is selected yet {B} <b>Building / Floor</b> is disabled.',
-         f'Admin clicks <b>Cancel</b> {B} nothing is created.']),
+    alt=[f'No site is selected yet {B} <b>Building / Floor</b> is disabled.',
+         f'Admin clicks <b>Cancel</b> {B} nothing is created.'],
+    err=[f'A required field is empty {B} it is outlined in red and the door is not created.',
+         f'No reader is free {B} the reader list shows <b>No unassigned readers. Claim one in the Device module first.</b>']),
 
  'fr6': dict(fid='FR-06', name='Edit / delete a door',
     claim='The admin can rename a door, change its photo, reader, auto-lock delay, location and access levels, or delete it.',
     actor='Admin with Doors access',
     surface='Web',
-    trigger='The admin clicks the edit or the delete icon on the <b>Door Details</b> card of a door&rsquo;s page.',
+    trigger='The admin clicks the edit or the delete icon on the <b>Door Details</b> card of a door’s page.',
     pre=['The door exists.'],
     steps='<b>EDIT DOOR</b><ol>'
-          '<li>Admin clicks the edit icon on <b>Door Details</b>. <b>Edit door</b> opens with the door&rsquo;s details.</li>'
+          '<li>Admin clicks the edit icon on <b>Door Details</b>. <b>Edit door</b> opens with the door’s details.</li>'
           '<li>Admin changes any field except the door type (FR-05).</li>'
           '<li>Admin clicks <b>Save</b>.</li>'
           '</ol>'
@@ -634,43 +634,43 @@ FRS = {
           '</ol>',
     post='<ul><li><b>Edit</b> &mdash; the door has the new details.</li>'
          '<li><b>Delete</b> &mdash; the door no longer exists, and no credential opens it.</li></ul>',
-    alt=[f'A required field is empty {B} it is outlined in red and nothing is saved.',
-         f'Admin clicks <b>Cancel</b> in either dialog {B} nothing changes.']),
+    alt=[f'Admin clicks <b>Cancel</b> in either dialog {B} nothing changes.'],
+    err=[f'A required field is empty {B} it is outlined in red and nothing is saved.']),
 
  'fr7': dict(fid='FR-07', name='Unlock one door',
     claim='The admin can unlock one door from the portal for five seconds, after which it returns to its door schedule.',
     actor='Admin with Remote Unlock',
     surface='Web',
-    trigger='The admin clicks the lock icon in the panel beside the door list, or the red lock button under <b>Door Status</b> on the door&rsquo;s page.',
-    pre=['The door&rsquo;s reader is online.'],
+    trigger='The admin clicks the lock icon in the panel beside the door list, or the red lock button under <b>Door Status</b> on the door’s page.',
+    pre=['The door’s reader is online.'],
     steps=['Admin clicks the lock icon in the panel beside the door list.',
            'Admin clicks <b>Unlock for 5s</b> in the <b>Remote Unlock</b> confirmation.'],
     post='The door is unlocked for five seconds and then returns to its door schedule.',
-    alt=[f'Admin clicks the red lock button on the door&rsquo;s page {B} the door unlocks at once, with no confirmation.',
-         f'The reader is offline {B} the lock icon in the panel is disabled, with the tooltip <b>Offline &mdash; cannot unlock</b>, and the red lock button on the door&rsquo;s page is disabled.',
-         f'The door is unlocking {B} in the panel, a countdown replaces the lock icon, with the tooltip <b>Reverts in Ns</b>. On the door&rsquo;s page, a green ring circles the red lock button, with the tooltip <b>Unlocked &mdash; auto-relocking</b>.',
-         f'Admin clicks <b>Cancel</b> {B} the door is not unlocked.']),
+    alt=[f'Admin clicks the red lock button on the door’s page {B} the door unlocks at once, with no confirmation.',
+         f'The door is unlocking {B} in the panel, a countdown replaces the lock icon, with the tooltip <b>Reverts in Ns</b>. On the door’s page, a green ring circles the red lock button, with the tooltip <b>Unlocked &mdash; auto-relocking</b>.',
+         f'Admin clicks <b>Cancel</b> {B} the door is not unlocked.'],
+    err=[f'The reader is offline {B} the lock icon in the panel is disabled, with the tooltip <b>Offline &mdash; cannot unlock</b>, and the red lock button on the door’s page is disabled.']),
 
  'fr8': dict(fid='FR-08', name='Unlock every door',
     claim='The admin can unlock every online door at once for a selected period, or until Revert is clicked. The confirmation points to a door exception, specified in the Schedules SRS, for a longer or planned unlock.',
     actor='Admin with Remote Unlock',
     surface='Web',
     trigger='The admin clicks the <b>Unlock all doors</b> icon beside the search box on the Doors tab.',
-    pre=['At least one placed door&rsquo;s reader is online.'],
+    pre=['At least one placed door’s reader is online.'],
     steps=['Admin clicks <b>Unlock all doors</b>.',
            'Admin selects the period under <b>Unlocked for</b>. It starts at <b>5 minutes</b>.',
            'Admin clicks <b>Unlock</b> in the <b>Unlock all doors?</b> confirmation.'],
     post='Every online door is unlocked, and the header bar turns green with <b>ALL DOORS UNLOCKED</b>, the time left as <b>reverts in &hellip;</b>, and a <b>Revert</b> link.',
-    alt=[f'No placed door is online {B} <b>Unlock all doors</b> is disabled.',
-         f'<b>Indefinitely</b> is selected {B} the header shows <b>until reverted</b>, and the doors remain unlocked until <b>Revert</b> is clicked.',
-         f'Admin clicks <b>Revert</b> in the header {B} the doors lock at once, with no confirmation.']),
+    alt=[f'<b>Indefinitely</b> is selected {B} the header shows <b>until reverted</b>, and the doors remain unlocked until <b>Revert</b> is clicked.',
+         f'Admin clicks <b>Revert</b> in the header {B} the doors lock at once, with no confirmation.'],
+    err=[f'No placed door is online {B} <b>Unlock all doors</b> is disabled.']),
 
- 'fr9': dict(fid='FR-09', name='Override a door&rsquo;s schedule',
+ 'fr9': dict(fid='FR-09', name='Override a door’s schedule',
     claim='The admin can set one door to Unlocked, Locked or Access Controlled for a selected time, in place of its door schedule, and cancel the override early.',
     actor='Admin with Doors access',
     surface='Web',
-    trigger='The admin clicks <b>Override</b> under <b>Current Schedule</b> on the door&rsquo;s page.',
-    pre=['The admin is on the door&rsquo;s page.'],
+    trigger='The admin clicks <b>Override</b> under <b>Current Schedule</b> on the door’s page.',
+    pre=['The admin is on the door’s page.'],
     steps=['Admin clicks <b>Override</b>.',
            'Admin selects the state and the time, e.g. <b>Unlocked</b> for <b>30 minutes</b>.',
            'Admin clicks <b>Override</b> in the <b>Override Door Schedule</b> dialog.'],
@@ -678,18 +678,18 @@ FRS = {
     alt=[f'Admin clicks <b>Cancel override</b> {B} the override ends at once, with no confirmation.',
          f'Admin clicks <b>Cancel</b> in the dialog {B} no override is set.']),
 
- 'fr10': dict(fid='FR-10', name='Set a door&rsquo;s access methods',
+ 'fr10': dict(fid='FR-10', name='Set a door’s access methods',
     claim='The admin can toggle Bluetooth Unlock and Remote Unlock for one door, and set how a phone triggers a Bluetooth unlock.',
     actor='Admin with Doors access',
     surface='Web',
-    trigger='The admin clicks the <b>Access methods</b> icon at the top of the door&rsquo;s page.',
-    pre=['The admin is on the door&rsquo;s page.'],
+    trigger='The admin clicks the <b>Access methods</b> icon at the top of the door’s page.',
+    pre=['The admin is on the door’s page.'],
     steps=['Admin clicks <b>Access methods</b>. A panel opens on the right.',
            'Admin toggles <b>Bluetooth Unlock</b> or <b>Remote Unlock</b>.',
            'Admin may select the <b>Trigger</b>, and for <b>Approach</b> the <b>Proximity</b>.',
            'Admin clicks <b>Save changes</b>.'],
     post='The door uses the new access methods.',
-    alt=[f'A method is turned off in Global settings or for the door&rsquo;s site {B} its switch is disabled and amber text names where to turn it on.',
+    alt=[f'A method is turned off in Global settings or for the door’s site {B} its switch is disabled and amber text names where to turn it on.',
          f'Nothing has changed {B} <b>Discard</b> and <b>Save changes</b> are disabled.']),
 
  'fr11': dict(fid='FR-11', name='View access levels',
@@ -720,21 +720,21 @@ FRS = {
            'Admin expands <b>Assign Doors</b>, expands a site or types in <b>Search by site, building, floor, or door</b>, and checks the doors.',
            'Admin clicks <b>Create</b>.'],
     post='The access level is listed on the Access Levels tab, and every member of its user groups may open its doors in its Access Granted windows.',
-    alt=[f'<b>Name</b> is empty {B} the field is outlined in red and nothing is created.',
-         f'No door is checked {B} the Assign Doors card is outlined in red and nothing is created.',
-         f'Admin clicks once on a No Access stretch {B} the whole stretch becomes Access Granted.',
+    alt=[f'Admin clicks once on a No Access stretch {B} the whole stretch becomes Access Granted.',
          f'No user group is checked {B} the level is created and shows <b>Unused</b>.',
-         f'Admin clicks <b>Cancel</b> {B} nothing is created.']),
+         f'Admin clicks <b>Cancel</b> {B} nothing is created.'],
+    err=[f'<b>Name</b> is empty {B} the field is outlined in red and nothing is created.',
+         f'No door is checked {B} the Assign Doors card is outlined in red and nothing is created.']),
 
  'fr13': dict(fid='FR-13', name='View lockdown scenarios',
-    claim='The admin can see every lockdown scenario in one table, ten rows per page, with its Name and the number of its Sites, Buildings and Doors, and a <b>Search lockdowns&hellip;</b> box that matches the scenario name or a site name. The selected scenario&rsquo;s doors, with where each is and whether its reader is online, are shown in a panel beside the table.',
+    claim='The admin can see every lockdown scenario in one table, ten rows per page, with its Name and the number of its Sites, Buildings and Doors, and a <b>Search lockdowns&hellip;</b> box that matches the scenario name or a site name. The selected scenario’s doors, with where each is and whether its reader is online, are shown in a panel beside the table.',
     actor='Admin with Lockdowns access',
     surface='Web',
     trigger='The admin selects the <b>Lockdowns</b> tab on Doors / Access Levels.',
     pre=['The admin is signed in and their role allows Doors / Access Levels.'],
     steps=['Admin selects the <b>Lockdowns</b> tab. The first scenario is selected.',
            'Admin clicks a row to show that scenario in the panel.',
-           'Admin may expand a door in the panel to see its Site, Building and Floor, or click its name to open the door&rsquo;s page.'],
+           'Admin may expand a door in the panel to see its Site, Building and Floor, or click its name to open the door’s page.'],
     post='&mdash;',
     alt=[f'The scenario is active {B} its row and the panel show <b>Lockdown Active</b>, and the panel shows who activated it and when.',
          f'No scenario exists {B} the tab shows <b>No lockdown scenarios yet</b> and a <b>New lockdown</b> button.',
@@ -752,12 +752,12 @@ FRS = {
            'Admin expands <b>Permissions</b> and selects the user groups for <b>Can activate lockdown</b>, <b>Can deactivate lockdown</b> and, optionally, <b>Can unlock doors</b>.',
            'Admin clicks <b>Create</b>, or <b>Save</b> when editing.'],
     post='The scenario is listed on the Lockdowns tab and selected; it is not active.',
-    alt=[f'<b>Lockdown Name</b> is empty {B} the field is outlined in red and nothing is saved.',
+    alt=[f'Admin clicks the copy icon beside <b>Can deactivate lockdown</b> or <b>Can unlock doors</b> {B} that field’s groups are replaced with the groups under Can activate lockdown. The icon is disabled while Can activate lockdown has no group.',
+         f'Admin clicks <b>Cancel</b> {B} nothing is saved.'],
+    err=[f'<b>Lockdown Name</b> is empty {B} the field is outlined in red and nothing is saved.',
          f'No door is checked {B} the Assign Doors card is outlined in red and nothing is saved.',
          f'<b>Can activate lockdown</b> or <b>Can deactivate lockdown</b> has no group {B} the Permissions card is outlined in red and nothing is saved.',
-         f'Admin clicks the copy icon beside <b>Can deactivate lockdown</b> or <b>Can unlock doors</b> {B} that field&rsquo;s groups are replaced with the groups under Can activate lockdown. The icon is disabled while Can activate lockdown has no group.',
-         f'The scenario is active {B} <b>Edit</b> is disabled.',
-         f'Admin clicks <b>Cancel</b> {B} nothing is saved.']),
+         f'The scenario is active {B} <b>Edit</b> is disabled.']),
 
  'fr15': dict(fid='FR-15', name='Activate / release a lockdown',
     claim='The admin can activate a lockdown scenario, which marks it active and turns the header bar red on every page of the portal, and release it to end the lockdown.',
@@ -803,8 +803,8 @@ UI_DIR = 'ui/doors-access-levels'
 UI = {
  'fr1': [('01-doors.webp', 'The Doors tab. The selected door is shown in the panel on the right.', 'wide')],
  'fr2': [('02-filters.webp', 'The filters, opened from the filter icon beside the search box.', '')],
- 'fr3': [('03-door-overview.webp', 'A door&rsquo;s Overview tab: an In / Out door with two reader tiles.', 'wide')],
- 'fr4': [('04-door-schedule-tab.webp', 'A door&rsquo;s Schedule tab: its door schedule, its exceptions and the week calendar.', 'wide')],
+ 'fr3': [('03-door-overview.webp', 'A door’s Overview tab: an In / Out door with two reader tiles.', 'wide')],
+ 'fr4': [('04-door-schedule-tab.webp', 'A door’s Schedule tab: its door schedule, its exceptions and the week calendar.', 'wide')],
  'fr5': [('05-new-door.webp', 'New Door. Standard Door is selected first.', 'wide')],
  'fr6': [('06-edit-door.webp', 'Edit door. The door type cannot be changed.', 'wide'),
          ('06-delete-door.webp', 'The delete confirmation.', '')],
@@ -829,7 +829,7 @@ DATA_MODEL = {
         ('Reader', 'Link to Device', 'Yes', '&mdash;', 'A registered reader not assigned to another door. Two for an In / Out door.'),
         ('Device type', 'Enum<div class="enum-vals">(Access Core &middot; Access Core Pro &middot; Face Core)</div>', 'Yes', 'From the reader', 'See <a href="#br-02">BR-02</a>.'),
         ('Floor', 'Link to Floor', 'Yes', '&mdash;', 'The building and site are those of the floor.'),
-        ('Thumbnail', 'Image', 'No', 'Door-type icon', 'Shown in the door list and on the door&rsquo;s page.'),
+        ('Thumbnail', 'Image', 'No', 'Door-type icon', 'Shown in the door list and on the door’s page.'),
         ('Auto-lock delay', 'Number (seconds)', 'No', '5', 'From 1 to 30. A value outside the range is changed to the nearest end.'),
         ('Door schedule', 'Link to Door schedule', 'No', 'None', 'See FR-04. With none, the door is Access Controlled at all times.'),
         ('Access methods', 'Bluetooth Unlock, Remote Unlock', 'Yes', 'Both on', 'See FR-10.'),
@@ -894,7 +894,7 @@ RULES = {
  ],
  'fr7': [
     ('A remote unlock lasts five seconds',
-     'The door unlocks, then returns to its door schedule. The five seconds are fixed and are not the door&rsquo;s '
+     'The door unlocks, then returns to its door schedule. The five seconds are fixed and are not the door’s '
      'Auto-lock delay.'),
  ],
  'fr8': [
@@ -909,26 +909,26 @@ RULES = {
     ('Override',
      '<ul><li>State: <b>Unlocked</b> (first), <b>Locked</b> or <b>Access Controlled</b>.</li>'
      '<li>Time: 15 minutes, 30 minutes (first), 1 hour, 2 hours, 4 hours, 8 hours or 24 hours.</li></ul>'
-     'An override is shown only on the door&rsquo;s own page.'),
+     'An override is shown only on the door’s own page.'),
  ],
  'fr10': [
-    ('Global and site settings limit a door&rsquo;s access methods',
-     'A method turned off in Global settings or for the door&rsquo;s site cannot be turned on for the door. '
+    ('Global and site settings limit a door’s access methods',
+     'A method turned off in Global settings or for the door’s site cannot be turned on for the door. '
      '<b>Proximity</b> (1, 2 or 3 meters) applies only when the Trigger is <b>Approach</b>.'),
  ],
  'fr11': [
     ('User Groups',
      '<ul><li><b>Unused</b> &mdash; no user group is assigned the level, so it opens no door for anyone.</li>'
-     '<li>Group names &mdash; every member of those groups may open the level&rsquo;s doors in its Access Granted windows.</li></ul>'),
+     '<li>Group names &mdash; every member of those groups may open the level’s doors in its Access Granted windows.</li></ul>'),
     ('An access level cannot be edited or deleted on the Access Levels tab',
-     'The Access Levels tab has no edit or delete action. A level&rsquo;s doors change only when a door is checked '
+     'The Access Levels tab has no edit or delete action. A level’s doors change only when a door is checked '
      'or unchecked under Assign Access Level in New Door or Edit door.'),
  ],
  'fr12': [
     ('A new access level grants no hours until a window is added',
      '<ul><li>Every hour of every day starts as No Access.</li>'
-     '<li>Dragging moves a window&rsquo;s edges in half-hour steps; holding Alt moves them in 15-minute steps.</li>'
-     '<li>A new drag on a day replaces that day&rsquo;s Access Granted window.</li>'
+     '<li>Dragging moves a window’s edges in half-hour steps; holding Alt moves them in 15-minute steps.</li>'
+     '<li>A new drag on a day replaces that day’s Access Granted window.</li>'
      '<li>A level can be created with no window added; it then opens no door at any hour.</li></ul>'),
  ],
  'fr13': [
@@ -949,7 +949,7 @@ RULES = {
      'Activating a scenario from the panel while another is active releases the other, with no separate confirmation.'),
     ('What an active lockdown does at its doors',
      'Every door in an active lockdown is to be locked to everyone except the members of its Can unlock doors groups. '
-     'In this release activating a lockdown changes no door state on the Doors tab or a door&rsquo;s page; when this '
+     'In this release activating a lockdown changes no door state on the Doors tab or a door’s page; when this '
      'is enforced is not yet settled, and Aisyah settles it.'),
     ('A lockdown takes the place of Unlock all in the header',
      'While a lockdown is active, the header bar shows the lockdown and hides the ALL DOORS UNLOCKED bar and the '
@@ -1460,7 +1460,12 @@ for i, fg in enumerate(figures):
             # A string passes through as-is — used when the steps carry their own headed sub-lists.
             ('Main steps', fr['steps'] if isinstance(fr['steps'], str) else ol(fr['steps'])),
             ('Postcondition', fr['post']),
-            ('Alternate paths', ul(fr['alt']) if len(fr['alt']) > 1 else fr['alt'][0])]
+            ('Alternate paths', (ul(fr['alt']) if len(fr['alt']) > 1 else fr['alt'][0])
+                                if fr.get('alt') else '&mdash;')]
+    # Error paths: input is invalid or missing, or the action is refused
+    # or blocked — nothing is saved or done. Shown only when listed.
+    if fr.get('err'):
+        rows.append(('Error paths', ul(fr['err']) if len(fr['err']) > 1 else fr['err'][0]))
     body = ''.join(f'<tr><th>{k}</th><td>{v}</td></tr>' for k, v in rows)
     # A linear FR has no flow diagram; it must not consume a figure number.
     fig_html = ''
@@ -1508,7 +1513,7 @@ for i, fg in enumerate(figures):
 
     parts.append(f'''<section class="sec flow-sheet"><div class="flow-block" id="{fg['id']}">
 <h4 id="fr-{i + 1:02d}"><span class="fid">{fr['fid']}</span>{esc(fr['name'])}</h4>
-<p class="claim">{esc(fr['claim'])}</p>
+<p class="claim">{fr['claim']}</p>
 {fig_html}<div style="margin-top:12px;overflow-x:auto"><table class="spec flow"><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>{body}</tbody></table></div>
 {shots_html}
 {data_html}

@@ -445,6 +445,93 @@
       color: var(--text-muted);
     }
 
+    /* Deprecated mailers — kept out of the list, reachable from a
+       footer button that opens a pop-up. */
+    .deprecated-footer { padding: 10px 12px; }
+    .deprecated-footer[hidden] { display: none; }
+    .deprecated-btn {
+      width: 100%;
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 10px;
+      font: inherit; font-size: 13px; font-weight: 500;
+      color: var(--text-secondary);
+      background: transparent;
+      border: 1px dashed var(--border-strong);
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .deprecated-btn:hover { background: var(--highlight); color: var(--text); }
+    .deprecated-btn .count {
+      margin-left: auto;
+      font-size: 11px; font-weight: 600;
+      padding: 1px 8px; border-radius: 999px;
+      background: #F3F4F6; color: #4B5563; border: 1px solid #E5E7EB;
+    }
+    .deprecated-dialog {
+      width: min(1100px, calc(100vw - 32px));
+      height: min(760px, calc(100vh - 48px));
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.18);
+      color: var(--text);
+    }
+    .deprecated-dialog::backdrop { background: rgba(17, 24, 39, 0.35); }
+    .deprecated-head {
+      display: flex; align-items: center; gap: 8px;
+      padding: 16px 18px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .deprecated-head h2 { margin: 0; font-size: 15px; font-weight: 700; }
+    .deprecated-head p { margin: 2px 0 0; font-size: 12px; color: var(--text-secondary); }
+    .deprecated-close {
+      margin-left: auto; align-self: flex-start;
+      width: 28px; height: 28px;
+      border: none; background: transparent; border-radius: 6px;
+      font-size: 18px; line-height: 1; color: var(--text-secondary); cursor: pointer;
+    }
+    .deprecated-close:hover { background: var(--highlight); color: var(--text); }
+    .deprecated-dialog[open] { display: flex; flex-direction: column; }
+    .deprecated-body {
+      flex: 1; min-height: 0;
+      display: grid; grid-template-columns: 300px 1fr;
+    }
+    .deprecated-items {
+      list-style: none; margin: 0; padding: 8px;
+      overflow: auto; border-right: 1px solid var(--border);
+    }
+    .deprecated-items button.active { background: var(--highlight); }
+    .deprecated-preview { min-width: 0; display: flex; flex-direction: column; background: var(--bg); }
+    .deprecated-preview-bar {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 8px 14px; border-bottom: 1px solid var(--border);
+      font-size: 12.5px; font-weight: 600; background: #fff;
+    }
+    .deprecated-preview-bar .reason {
+      margin-top: 3px; font-size: 12px; font-weight: 400; line-height: 1.5;
+      color: var(--text-secondary);
+    }
+    .deprecated-preview-bar a {
+      margin-left: auto; flex-shrink: 0; font-weight: 500; color: var(--text-secondary);
+      text-decoration: none; border: 1px solid var(--border-strong);
+      border-radius: 6px; padding: 3px 10px;
+    }
+    .deprecated-preview-bar a:hover { background: var(--highlight); color: var(--text); }
+    .deprecated-preview iframe { flex: 1; width: 100%; border: 0; background: var(--bg); }
+    @media (max-width: 720px) {
+      .deprecated-body { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+      .deprecated-items { border-right: 0; border-bottom: 1px solid var(--border); max-height: 32vh; }
+    }
+    .deprecated-items button {
+      width: 100%; display: block; text-align: left;
+      padding: 10px 12px; border: none; border-radius: 8px;
+      background: transparent; font: inherit; cursor: pointer; color: inherit;
+    }
+    .deprecated-items button:hover { background: var(--highlight); }
+    .deprecated-items .name { font-size: 13.5px; font-weight: 600; }
+    .deprecated-items .meta { font-size: 12px; color: var(--text-secondary); margin-top: 2px; line-height: 1.45; }
+
     /* ------- Main pane ------- */
     .main {
       display: flex;
@@ -713,7 +800,38 @@
         <!-- populated by JS -->
       </nav>
 
+      <!-- Deprecated mailers: shown only in the Mailer Templates folder. -->
+      <div class="sidebar-footer deprecated-footer" id="deprecated-footer" hidden>
+        <button type="button" class="deprecated-btn" id="deprecated-btn" aria-haspopup="dialog">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"></rect><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"></path><path d="M10 13h4"></path></svg>
+          Deprecated
+          <span class="count" id="deprecated-count">0</span>
+        </button>
+      </div>
     </aside>
+
+    <dialog class="deprecated-dialog" id="deprecated-dialog" aria-labelledby="deprecated-title">
+      <div class="deprecated-head">
+        <div>
+          <h2 id="deprecated-title">Deprecated mailers</h2>
+          <p>No longer sent. Kept for reference.</p>
+        </div>
+        <button type="button" class="deprecated-close" id="deprecated-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="deprecated-body">
+        <ul class="deprecated-items" id="deprecated-items"></ul>
+        <div class="deprecated-preview">
+          <div class="deprecated-preview-bar">
+            <div>
+              <div id="deprecated-preview-title"></div>
+              <div class="reason" id="deprecated-preview-reason"></div>
+            </div>
+            <a id="deprecated-preview-open" href="#" target="_blank" rel="noopener">Open in new tab</a>
+          </div>
+          <iframe id="deprecated-preview-frame" title="Deprecated mailer preview"></iframe>
+        </div>
+      </div>
+    </dialog>
 
     <!-- ===== Preview pane ===== -->
     <main class="main">
@@ -765,8 +883,30 @@
         category: 'Onboarding',
         file: 'mailers/admin-invitation.html',
         example: 'mailers/admin-invitation.example.html',
-        label: 'User Admin Invitation',
-        description: 'Invitation to a new User Admin from SentriTec or a Partner. CTA: Activate Now.',
+        label: 'User Admin Invitation (Deprecated)',
+        deprecated: true,
+        description: 'DEPRECATED — no longer sent. A user made an admin is sent the Admin Access Granted mailer instead. Kept for reference, and as the starting point for onboarding a new organisation’s first admin. CTA: Activate Now.',
+      },
+      {
+        category: 'Admin access',
+        file: 'mailers/admin-access-granted.html',
+        example: 'mailers/admin-access-granted.example.html',
+        label: 'Admin Access Granted',
+        description: 'Sent when a user is made an admin, with the same text as the Sentritec Pass push and the Sentritec One bell. No activation step. CTA: Sign in to Sentritec One.',
+      },
+      {
+        category: 'Admin access',
+        file: 'mailers/admin-role-changed.html',
+        example: 'mailers/admin-role-changed.example.html',
+        label: 'Admin Role Changed',
+        description: 'Sent when an admin’s role changes, with the same text as the Sentritec Pass push and the Sentritec One bell. CTA: Sign in to Sentritec One.',
+      },
+      {
+        category: 'Admin access',
+        file: 'mailers/admin-access-removed.html',
+        example: 'mailers/admin-access-removed.example.html',
+        label: 'Admin Access Removed',
+        description: 'Sent when a user’s admin role is removed, with the same text as the Sentritec Pass push and the Sentritec One bell. No CTA: the user can no longer sign in.',
       },
       {
         category: 'Onboarding',
@@ -814,6 +954,7 @@
         file: 'mailers/verify-password.html',
         example: 'mailers/verify-password.example.html',
         label: 'Password Verification (Deprecated)',
+        deprecated: true,
         description: 'DEPRECATED — no longer sent. Confirmed a password set inside Sentritec Pass; the tap only verified. Kept for reference. CTA: Verify Password.',
       },
 
@@ -875,20 +1016,19 @@
         version: 'v0.2',
         versions: [{ version: 'v0.1', file: 'srs/versions/org-admin-users-srs-v0.1.html' }],
         label: 'Users & User Groups SRS',
-        draft: true,
         fullName: 'ST220926-2 - SentriTec One - (Users & User Groups) SRS',
         description: 'Software Requirement Specification for the Users module: the user list, adding and importing users, credentials, invitations, bulk actions, and user groups.',
         sections: [
-          { id: 'fr-01', code: 'FR-01', label: 'View user list', full: 'View user list', draft: true },
-          { id: 'fr-02', code: 'FR-02', label: 'Add user', full: 'Add user', draft: true },
-          { id: 'fr-03', code: 'FR-03', label: 'Import users', full: 'Import users', draft: true },
-          { id: 'fr-04', code: 'FR-04', label: 'View user details', full: 'View user details', draft: true },
-          { id: 'fr-05', code: 'FR-05', label: 'Manage credentials', full: 'Manage credentials', draft: true },
-          { id: 'fr-06', code: 'FR-06', label: 'Send invitation', full: 'Send invitation', draft: true },
-          { id: 'fr-07', code: 'FR-07', label: 'Edit users', full: 'Edit users', draft: true },
-          { id: 'fr-08', code: 'FR-08', label: 'Create user group', full: 'Create user group', draft: true },
-          { id: 'fr-09', code: 'FR-09', label: 'Import SCIM groups', full: 'Import SCIM groups', draft: true },
-          { id: 'fr-10', code: 'FR-10', label: 'Edit user group', full: 'Edit user group', draft: true },
+          { id: 'fr-01', code: 'FR-01', label: 'View user list', full: 'View user list' },
+          { id: 'fr-02', code: 'FR-02', label: 'Add user', full: 'Add user' },
+          { id: 'fr-03', code: 'FR-03', label: 'Import users', full: 'Import users' },
+          { id: 'fr-04', code: 'FR-04', label: 'View user details', full: 'View user details' },
+          { id: 'fr-05', code: 'FR-05', label: 'Manage credentials', full: 'Manage credentials' },
+          { id: 'fr-06', code: 'FR-06', label: 'Send invitation', full: 'Send invitation' },
+          { id: 'fr-07', code: 'FR-07', label: 'Edit users', full: 'Edit users' },
+          { id: 'fr-08', code: 'FR-08', label: 'Create user group', full: 'Create user group' },
+          { id: 'fr-09', code: 'FR-09', label: 'Import SCIM groups', full: 'Import SCIM groups' },
+          { id: 'fr-10', code: 'FR-10', label: 'Edit user group', full: 'Edit user group' },
         ],
       },
       {
@@ -953,9 +1093,9 @@
         fullName: 'ST220926-3 - SentriTec One - (Admins, Roles & Permissions) SRS',
         description: 'Software Requirement Specification for portal admins and admin roles: adding admins, writing a role, the permission catalogue, and assigning roles.',
         sections: [
-          { id: 'fr-01', code: 'FR-01', label: 'View admin list', full: 'View admin list', draft: true },
-          { id: 'fr-02', code: 'FR-02', label: 'Add / edit admin', full: 'Add / edit admin', draft: true },
-          { id: 'fr-03', code: 'FR-03', label: 'Resend invitation / revoke access / delete admin', full: 'Resend invitation / revoke access / delete admin', draft: true },
+          { id: 'fr-01', code: 'FR-01', label: 'View admin list', full: 'View admin list' },
+          { id: 'fr-02', code: 'FR-02', label: 'Add / edit admin', full: 'Add / edit admin' },
+          { id: 'fr-03', code: 'FR-03', label: 'Remove admin', full: 'Remove admin' },
           { id: 'fr-04', code: 'FR-04', label: 'View roles list', full: 'View roles list', draft: true },
           { id: 'fr-05', code: 'FR-05', label: 'Create role', full: 'Create role', draft: true },
           { id: 'fr-06', code: 'FR-06', label: 'Assign role', full: 'Assign role', draft: true },
@@ -1053,9 +1193,56 @@
       history.replaceState(null, '', location.pathname + location.search);
     }
 
+    // Deprecated mailers pop-up. The footer button shows only in the
+    // Mailer Templates folder, with the number of deprecated mailers.
+    const deprecatedFooter = document.getElementById('deprecated-footer');
+    const deprecatedDialog = document.getElementById('deprecated-dialog');
+    const deprecatedItems = document.getElementById('deprecated-items');
+    function deprecatedIn(folder) {
+      return TEMPLATES.map((t, i) => ({ ...t, _idx: i }))
+        .filter((t) => t.deprecated && folderOf(t) === folder);
+    }
+    function updateDeprecatedFooter() {
+      const n = deprecatedIn('mailers').length;
+      document.getElementById('deprecated-count').textContent = n;
+      deprecatedFooter.hidden = currentFolder !== 'mailers' || n === 0;
+    }
+    document.getElementById('deprecated-btn').addEventListener('click', () => {
+      deprecatedItems.innerHTML = deprecatedIn('mailers').map((t) =>
+        `<li><button type="button" data-idx="${t._idx}">`
+        + `<div class="name">${escapeHtml(t.label.replace(/\s*\(Deprecated\)$/, ''))}</div>`
+        + `<div class="meta">${escapeHtml(t.category || '')}</div>`
+        + `</button></li>`).join('');
+      deprecatedDialog.showModal();
+      const first = deprecatedItems.querySelector('button[data-idx]');
+      if (first) previewDeprecated(Number(first.dataset.idx));
+    });
+    // Show one deprecated mailer in the pop-up's preview pane.
+    function previewDeprecated(idx) {
+      const t = TEMPLATES[idx];
+      if (!t) return;
+      deprecatedItems.querySelectorAll('button[data-idx]').forEach((b) =>
+        b.classList.toggle('active', Number(b.dataset.idx) === idx));
+      document.getElementById('deprecated-preview-title').textContent =
+        t.label.replace(/\s*\(Deprecated\)$/, '');
+      const reason = (t.description || '').replace(/^DEPRECATED — /, '');
+      document.getElementById('deprecated-preview-reason').textContent =
+        reason.charAt(0).toUpperCase() + reason.slice(1);
+      document.getElementById('deprecated-preview-frame').src = t.file;
+      document.getElementById('deprecated-preview-open').href = t.file;
+    }
+    deprecatedItems.addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-idx]');
+      if (b) previewDeprecated(Number(b.dataset.idx));
+    });
+    document.getElementById('deprecated-close').addEventListener('click', () => deprecatedDialog.close());
+    // A click on the backdrop lands on the dialog element itself.
+    deprecatedDialog.addEventListener('click', (e) => { if (e.target === deprecatedDialog) deprecatedDialog.close(); });
+
     function setFolder(folder) {
       if (!FOLDERS[folder]) return;
       currentFolder = folder;
+      updateDeprecatedFooter();
       folderTitle.textContent = FOLDERS[folder];
       folderMenu.querySelectorAll('button').forEach((b) => {
         b.classList.toggle('active', b.dataset.folder === folder);
@@ -1093,6 +1280,7 @@
       const filtered = TEMPLATES
         .map((t, i) => ({ ...t, _idx: i }))
         .filter((t) => folderOf(t) === currentFolder)
+        .filter((t) => !t.deprecated)
         .filter((t) => {
           if (!q) return true;
           const haystack = [

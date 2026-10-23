@@ -243,7 +243,7 @@ PERSPECTIVE = ('Sentritec One is the web portal organisations use to manage acce
 OVERVIEW_SHOT = None
 ROLES = [
     ('User Admin', 'Creates, renames and deletes sites, buildings and floors; enters a building&rsquo;s address, geofence and Wi-Fi allow-list; selects the unlock methods allowed at a site.'),
-    ('Normal user', 'Does not use this page. The structure affects them only through the doors their access levels allow.'),
+    ('Normal user', 'Does not use the Sites page. The structure affects them only through the doors their access levels allow.'),
 ]
 CONSTRAINTS = [
     'Web only.',
@@ -334,9 +334,9 @@ FRS = {
            'Admin types the site names \u2014 several at once, separated by commas. Each becomes a chip.',
            'Admin clicks <b>Create</b>. One site is created per name and appears in the tree.'],
     post='Each site exists, with no buildings yet.',
-    alt=[f'No name is entered {B} the field is outlined in red and nothing is created.',
-         f'The same name is typed twice in the dialog {B} the second one is not added as a chip.',
-         f'A name matches an existing site {B} a second site is created with that name. See <a href="#br-02">BR-02</a>.']),
+    alt=[f'A name matches an existing site {B} a second site is created with that name. See <a href="#br-02">BR-02</a>.'],
+    err=[f'No name is entered {B} the field is outlined in red and nothing is created.',
+         f'The same name is typed twice in the dialog {B} the second one is not added as a chip.']),
 
  'fr3': dict(fid='FR-03', name='Add building',
     claim='An admin can add a building to a site \u2014 its name, its first floors, its street address, an optional geofence and a Wi-Fi allow-list, in one step.',
@@ -351,10 +351,10 @@ FRS = {
            'Admin clicks <b>Create</b>. The building and its floors appear under the site.'],
     post='The building exists under the site, with its address, geofence and allow-list.',
     alt=[f'No floors are entered {B} the building is created with no floors; floors can be added later (<a href="#fr-04">FR-04</a>).',
-         f'A latitude is entered without a longitude, or a longitude without a latitude {B} the empty field is outlined in red and the building is not created. See <a href="#br-03">BR-03</a>.',
+         f'The name matches another building in the same site {B} a second building is created with that name. See <a href="#br-02">BR-02</a>.'],
+    err=[f'A latitude is entered without a longitude, or a longitude without a latitude {B} the empty field is outlined in red and the building is not created. See <a href="#br-03">BR-03</a>.',
          f'A latitude outside &minus;90 to 90, or a longitude outside &minus;180 to 180 {B} the field is outlined in red. See <a href="#br-03">BR-03</a>.',
-         f'A geofence radius of zero or less {B} the field is outlined in red. See <a href="#br-03">BR-03</a>.',
-         f'The name matches another building in the same site {B} a second building is created with that name. See <a href="#br-02">BR-02</a>.']),
+         f'A geofence radius of zero or less {B} the field is outlined in red. See <a href="#br-03">BR-03</a>.']),
 
  'fr4': dict(fid='FR-04', name='Add floor',
     claim='An admin can add one or several floors to a building at once.',
@@ -366,11 +366,11 @@ FRS = {
            'Admin types the floor names \u2014 several at once, separated by commas. Each becomes a chip.',
            'Admin clicks <b>Create</b>. One floor is created per name and appears under the building.'],
     post='Each floor exists under the building, with no doors yet.',
-    alt=[f'The same name is typed twice in the dialog {B} the second one is not added as a chip.',
-         f'The name matches another floor in the same building {B} a second floor is created with that name. See <a href="#br-02">BR-02</a>.']),
+    alt=[f'The name matches another floor in the same building {B} a second floor is created with that name. See <a href="#br-02">BR-02</a>.'],
+    err=[f'The same name is typed twice in the dialog {B} the second one is not added as a chip.']),
 
  'fr5': dict(fid='FR-05', name='Edit / delete a location',
-    claim='An admin can rename any location, re-address a building, or delete a location. Deleting a location also deletes every location under it; no reader is ever deleted from here.',
+    claim='An admin can rename any location, re-address a building, or delete a location. Deleting a location also deletes every location under it. Deleting a location never deletes a reader.',
     actor='User Admin',
     surface='Web',
     trigger='The admin selects a site, building or floor, then clicks the edit or the delete icon at the top right of the right pane.',
@@ -469,7 +469,7 @@ RULES = {
  'fr5': [
     ('A door is added from the Doors module',
      'This module records where a door is, not that it exists. A door is created in the Doors module, which names '
-     'its floor; this page then shows it under that floor. No door is added, edited or deleted here.'),
+     'its floor; the Sites page then shows it under that floor. No door is added, edited or deleted on the Sites page.'),
     ('Deleting a location deletes every location under it',
      'Deleting a site also deletes its buildings and its floors, and deleting a building also deletes its floors. '
      'A deletion cannot be undone.'
@@ -985,7 +985,12 @@ for i, fg in enumerate(figures):
             # A string passes through as-is — used when the steps carry their own headed sub-lists.
             ('Main steps', fr['steps'] if isinstance(fr['steps'], str) else ol(fr['steps'])),
             ('Postcondition', fr['post']),
-            ('Alternate paths', ul(fr['alt']) if len(fr['alt']) > 1 else fr['alt'][0])]
+            ('Alternate paths', (ul(fr['alt']) if len(fr['alt']) > 1 else fr['alt'][0])
+                                if fr.get('alt') else '&mdash;')]
+    # Error paths: input is invalid or missing, or the action is refused
+    # or blocked — nothing is saved or done. Shown only when listed.
+    if fr.get('err'):
+        rows.append(('Error paths', ul(fr['err']) if len(fr['err']) > 1 else fr['err'][0]))
     body = ''.join(f'<tr><th>{k}</th><td>{v}</td></tr>' for k, v in rows)
     # A linear FR carries no flow diagram (svg=None) — skip the figure
     # and its number so the remaining figures stay in sequence.
@@ -1034,7 +1039,7 @@ for i, fg in enumerate(figures):
 
     parts.append(f'''<section class="sec flow-sheet"><div class="flow-block" id="{fg['id']}">
 <h4 id="fr-{i + 1:02d}"><span class="fid">{fr['fid']}</span>{esc(fr['name'])}</h4>
-<p class="claim">{esc(fr['claim'])}</p>
+<p class="claim">{fr['claim']}</p>
 {fig_html}<div style="margin-top:12px;overflow-x:auto"><table class="spec flow"><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>{body}</tbody></table></div>
 {shots_html}
 {data_html}

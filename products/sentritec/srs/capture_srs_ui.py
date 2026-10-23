@@ -64,7 +64,7 @@ SELECT_ROWS_2_3 = ("(()=>{const b=[...document.querySelectorAll('tbody tr input[
 SHOTS = {
     'admins-roles': [
         dict(file='01-admin-list.webp',
-             route='/user-admin/settings/admins',
+             route='/user-admin/settings/admins?tab=admins',
              crop=(88, 78, 1750, 648)),
         dict(file='04-roles-list.webp',
              route='/user-admin/settings/admins?tab=roles',
@@ -101,15 +101,15 @@ SHOTS = {
              crop=(628, 274, 1104, 630),
              wait=5000),
         # FR-02's Edit Admin dialog, opened from the first row's Edit
-        # admin icon (its Tooltip gives it aria-label="Edit admin").
+        # admin icon (its Tooltip labels the wrapping span "Edit admin").
         dict(file='02-edit-admin.webp',
-             route='/user-admin/settings/admins',
-             click='tbody tr:first-child button[aria-label="Edit admin"]',
+             route='/user-admin/settings/admins?tab=admins',
+             click='tbody tr:first-child [aria-label="Edit admin"] button',
              crop=(470, 255, 1290, 625),
              wait=5000),
         # FR-03 trigger: the last row's two icons, Remove admin marked.
         dict(file='03-trigger-remove.webp',
-             route='/user-admin/settings/admins',
+             route='/user-admin/settings/admins?tab=admins',
              crop=(1610, 585, 1745, 645),
              mark=(80, 13, 114, 47)),
     ],

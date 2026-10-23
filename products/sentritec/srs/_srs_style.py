@@ -1,11 +1,14 @@
 """
 Style gate for the SRS generators.
 
-The writing rules live in three places a human reads — CLAUDE.md, the
-template README, and the WRITING FOR READABILITY block. Knowing them has
+The writing rules are in references/writing-rules.md; the banned words are
+in references/house-style.md (both under docs/srs/_template/). Knowing them has
 repeatedly not been enough: banned words get reintroduced while editing
-the very sentence that carries them. This makes the rules mechanical, so
+the very sentence that has them. This makes the rules mechanical, so
 a violation cannot reach the HTML.
+
+The word list is read from the ```style-gate block in house-style.md, so a
+team changes its banned words there, never in this file.
 
 Every generator calls check() just before it writes. A violation prints
 the rule, the line and the offending text, and the generator exits
@@ -22,22 +25,30 @@ open question, not "X decides Y".
 import re
 import sys
 
-# (rule name, pattern, what to use instead)
-RULES = [
-    ('banned UI verb', r'\b(picks?|picker|ticks?|chooses?|choosing|reads)\b',
-     'clicks / selects / checks / toggles'),
-    ('banned word', r'\b(badges?|stamped|withdraw|withdrawn)\b',
-     'revoke; name the literal action'),
-    ('"set up"', r'\bset up\b', 'sign in'),
-    ('decides', r'\bdecid(e|es)\b', 'determines'),
-    ('stays', r'\bstays?\b', 'remains'),
-    ('metaphor', r'\b(carr(y|ies|ying)|lives? on|sits?|follows?|leads?|leading)\b',
-     'the literal action (has, contains, belongs to, shows, applies to)'),
-    ('Latinate', r'\b(confers?|immutable|utilis\w+|commence\w*|ascertain\w*)\b',
-     'the short common word (grants, cannot be changed, use, start, check)'),
-    ('forward reference', r'\bas (described|shown) below\b', 'a link to the FR or BR'),
-    ('filler', r'\b(actually|simply|basically|just)\b', 'delete it'),
-]
+import os
+
+_HERE = os.path.dirname(os.path.abspath(__file__))
+# The repo keeps the gate in docs/srs; the skill zip keeps it in scripts/;
+# a working folder may hold the gate with a references/ folder beside it.
+_HOUSE_STYLE = [os.path.join(_HERE, '_template', 'references', 'house-style.md'),
+                os.path.join(_HERE, '..', 'references', 'house-style.md'),
+                os.path.join(_HERE, 'references', 'house-style.md')]
+
+
+def _load_rules():
+    """(rule name, pattern, what to use instead) from house-style.md."""
+    for path in _HOUSE_STYLE:
+        if os.path.exists(path):
+            text = open(path, encoding='utf-8').read()
+            m = re.search(r'```style-gate\r?\n(.*?)```', text, re.S)
+            if not m:
+                sys.exit(f'No ```style-gate block in {path}')
+            return [tuple(p.strip() for p in line.split(' :: '))
+                    for line in m.group(1).splitlines() if line.strip()]
+    sys.exit('house-style.md not found; looked in: ' + ', '.join(_HOUSE_STYLE))
+
+
+RULES = _load_rules()
 
 ALLOW = '# srs-style: ok'
 
@@ -66,9 +77,7 @@ def check(path: str, start: int, end: int) -> None:
     for n, name, word, fix, text in problems:
         print(f'  {n:>4}  {name}: "{word}"  ->  {fix}', file=sys.stderr)
         print(f'        {text}', file=sys.stderr)
-    print('\n  The rules are in docs/srs/_template/README.md ("Writing style")',
-          file=sys.stderr)
-    print('  and the WRITING FOR READABILITY block in gen_srs_template.py.',
+    print('\n  The banned words are in references/house-style.md.',
           file=sys.stderr)
     print(f'  A deliberate exception takes a trailing  {ALLOW}\n', file=sys.stderr)
     sys.exit(1)

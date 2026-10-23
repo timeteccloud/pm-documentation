@@ -470,8 +470,8 @@ ROLES = [
                                         'holiday calendars.',
                                         'Assigns doors to door schedules and door exceptions.',
                                         'Assigns access levels to access exceptions.'])),
-    ('Admin with Doors access', _ul(['Views a door&rsquo;s schedule on the door&rsquo;s page.',
-                                    'Changes a door&rsquo;s schedule on the door&rsquo;s Schedule tab.'])),
+    ('Admin with Doors access', _ul(['Views a door’s schedule on the door’s page.',
+                                    'Changes a door’s schedule on the door’s Schedule tab.'])),
 ]
 CONSTRAINTS = [
     'The module runs on the web portal. It is not available in the Sentritec Pass app.',
@@ -484,8 +484,8 @@ MODULE_QUESTION = 'How does each door behave, and when?'
 MODULE_INTRO = (
     '<p class="body">The Schedules page manages four things:</p>'
     '<ul class="body" style="margin-top:4px">'
-    '<li><b>Door schedule</b> &mdash; sets a door&rsquo;s state through the week, for example Unlocked from 8 AM to 5 PM on weekdays.</li>'
-    '<li><b>Door exception</b> &mdash; sets a door&rsquo;s state on chosen dates instead, for example Locked all day on Wesak Day.</li>'
+    '<li><b>Door schedule</b> &mdash; sets a door’s state through the week, for example Unlocked from 8 AM to 5 PM on weekdays.</li>'
+    '<li><b>Door exception</b> &mdash; sets a door’s state on chosen dates instead, for example Locked all day on Wesak Day.</li>'
     '<li><b>Access exception</b> &mdash; changes when an access level grants access on chosen dates, for example only from 9 AM to 5 PM on 19 May.</li>'
     '<li><b>Holiday calendar</b> &mdash; lists holidays whose dates a door or access exception can use, for example Merdeka Day and Deepavali in HQ Kuala Lumpur.</li>'
     '</ul>'
@@ -560,20 +560,20 @@ FRS = {
            'Admin may expand <b>Assign Doors</b> and check the doors the schedule applies to.',
            'Admin clicks <b>Create</b>.'],
     post='The schedule is listed on the Door Schedules tab, and every door checked under Assign Doors uses its week.',
-    alt=[f'<b>Schedule Name</b> is empty {B} <b>Create</b> is disabled.',
-         f'Admin clicks once on a time block while an access mode is selected {B} the whole block changes to that access mode and opens in Edit Time Block.',
+    alt=[f'Admin clicks once on a time block while an access mode is selected {B} the whole block changes to that access mode and opens in Edit Time Block.',
          f'Admin clicks <b>Office Hours (8-5)</b> or <b>All Day</b> under the times {B} <b>From</b> and <b>To</b> become 8:00 AM to 5:00 PM, or the whole day.',
-         f'Admin clicks <b>Remove</b> in Edit Time Block {B} the block&rsquo;s hours return to Access Controlled. See <a href="#br-04">BR-04</a>.',
-         f'Admin clicks <b>Cancel</b> {B} nothing is created.']),
+         f'Admin clicks <b>Remove</b> in Edit Time Block {B} the block’s hours return to Access Controlled. See <a href="#br-04">BR-04</a>.',
+         f'Admin clicks <b>Cancel</b> {B} nothing is created.'],
+    err=[f'<b>Schedule Name</b> is empty {B} <b>Create</b> is disabled.']),
 
  'fr3': dict(fid='FR-03', name='Edit / delete a door schedule',
     claim='The admin can change a door schedule in the dialog used to create it, or delete it. Both ask for confirmation first.',
     actor='Admin with Schedules access',
     surface='Web',
-    trigger='The admin clicks the edit icon or the delete icon on a schedule&rsquo;s row.',
+    trigger='The admin clicks the edit icon or the delete icon on a schedule’s row.',
     pre=['The schedule exists.'],
     steps='<b>EDIT SCHEDULE</b><ol>'
-          '<li>Admin clicks the edit icon on the row. <b>Edit Door Schedule</b> opens with the schedule&rsquo;s name, week and doors.</li>'
+          '<li>Admin clicks the edit icon on the row. <b>Edit Door Schedule</b> opens with the schedule’s name, week and doors.</li>'
           '<li>Admin changes the name, the time blocks or the doors (FR-02).</li>'
           '<li>Admin clicks <b>Save</b>.</li>'
           '<li>Admin clicks <b>Save</b> in the <b>Save changes to &ldquo;&lt;name&gt;&rdquo;?</b> confirmation.</li>'
@@ -626,10 +626,10 @@ FRS = {
     claim='The admin can change a door exception in the dialog used to create it, or delete it after a confirmation.',
     actor='Admin with Schedules access',
     surface='Web',
-    trigger='The admin clicks the edit icon or the delete icon on an exception&rsquo;s row.',
+    trigger='The admin clicks the edit icon or the delete icon on an exception’s row.',
     pre=['The exception exists.'],
     steps='<b>EDIT EXCEPTION</b><ol>'
-          '<li>Admin clicks the edit icon on the row. <b>Edit Door Exception</b> opens with the exception&rsquo;s name, date source, dates, time blocks and doors.</li>'
+          '<li>Admin clicks the edit icon on the row. <b>Edit Door Exception</b> opens with the exception’s name, date source, dates, time blocks and doors.</li>'
           '<li>Admin changes any of them (FR-05).</li>'
           '<li>Admin clicks <b>Save</b>.</li>'
           '</ol>'
@@ -678,10 +678,10 @@ FRS = {
     claim='The admin can change an access exception in the dialog used to create it, or delete it after a confirmation.',
     actor='Admin with Schedules access',
     surface='Web',
-    trigger='The admin clicks the edit icon or the delete icon on an exception&rsquo;s row.',
+    trigger='The admin clicks the edit icon or the delete icon on an exception’s row.',
     pre=['The exception exists.'],
     steps='<b>EDIT EXCEPTION</b><ol>'
-          '<li>Admin clicks the edit icon on the row. <b>Edit Access Exception</b> opens with the exception&rsquo;s name, dates, Access Granted windows and access levels.</li>'
+          '<li>Admin clicks the edit icon on the row. <b>Edit Access Exception</b> opens with the exception’s name, dates, Access Granted windows and access levels.</li>'
           '<li>Admin changes any of them (FR-08).</li>'
           '<li>Admin clicks <b>Save</b>.</li>'
           '</ol>'
@@ -703,7 +703,7 @@ FRS = {
     steps=['Admin selects the <b>Holidays</b> tab.',
            'Admin selects a calendar and a year in the two lists above the table.',
            'Admin may click <b>Year</b> to show the twelve months, and <b>List</b> to return to the table.',
-           'Admin may toggle a holiday&rsquo;s <b>Status</b> switch.'],
+           'Admin may toggle a holiday’s <b>Status</b> switch.'],
     post='A holiday whose switch was toggled is Active or Inactive, as the switch shows.',
     alt=[f'No holiday calendar exists {B} the tab shows <b>No holiday calendars yet</b> and an <b>Import a calendar</b> button (FR-12).',
          f'Admin selects <b>+ New Calendar</b> in the calendar list {B} New Holiday Calendar opens (FR-12).',
@@ -713,7 +713,7 @@ FRS = {
     claim='The admin can add a holiday to one or more holiday calendars by hand, change it, or delete it.',
     actor='Admin with Schedules access',
     surface='Web',
-    trigger='The admin clicks <b>Add Holiday</b>, or the edit or delete icon on a holiday&rsquo;s row.',
+    trigger='The admin clicks <b>Add Holiday</b>, or the edit or delete icon on a holiday’s row.',
     pre=['At least one holiday calendar exists.'],
     steps='<b>ADD HOLIDAY</b><ol>'
           '<li>Admin clicks <b>Add Holiday</b>.</li>'
@@ -734,12 +734,12 @@ FRS = {
     post='<ul><li><b>Add</b> &mdash; one holiday exists in each calendar selected.</li>'
          '<li><b>Edit</b> &mdash; the holiday has the new values, in the calendar selected.</li>'
          '<li><b>Delete</b> &mdash; the holiday no longer exists, and door and access exceptions whose Date source is that calendar no longer include its date.</li></ul>',
-    alt=[f'<b>Calendars</b>, <b>Name</b> or <b>Date</b> is empty {B} the field is outlined in red and nothing is saved.',
-         f'Admin moves a holiday to another calendar {B} the tab shows that calendar.',
-         f'Admin clicks <b>Cancel</b> {B} nothing is saved.']),
+    alt=[f'Admin moves a holiday to another calendar {B} the tab shows that calendar.',
+         f'Admin clicks <b>Cancel</b> {B} nothing is saved.'],
+    err=[f'<b>Calendars</b>, <b>Name</b> or <b>Date</b> is empty {B} the field is outlined in red and nothing is saved.']),
 
  'fr12': dict(fid='FR-12', name='Import a holiday calendar',
-    claim='The admin can create a holiday calendar from a country&rsquo;s public holidays: name it, select its Country, State / Region and Year, and adjust the prefilled holidays before creating it.',
+    claim='The admin can create a holiday calendar from a country’s public holidays: name it, select its Country, State / Region and Year, and adjust the prefilled holidays before creating it.',
     actor='Admin with Schedules access',
     surface='Web',
     trigger='The admin clicks <b>Import Calendar</b> on the Holidays tab, or selects <b>+ New Calendar</b> in the calendar list.',
@@ -747,13 +747,13 @@ FRS = {
     steps=['Admin clicks <b>Import Calendar</b>. <b>New Holiday Calendar</b> opens.',
            'Admin types the <b>Calendar name</b>.',
            'Admin selects the <b>Country</b>, the <b>State / Region</b> and the <b>Year</b>.',
-           'Admin may change a row&rsquo;s name or date, check or uncheck <b>Repeat</b>, toggle <b>Status</b>, or click &times; to remove the row.',
+           'Admin may change a row’s name or date, check or uncheck <b>Repeat</b>, toggle <b>Status</b>, or click &times; to remove the row.',
            'Admin clicks <b>Create (N)</b>, where N is the number of holidays to create.'],
-    post='The calendar is listed in the Holidays tab&rsquo;s calendar list with one holiday per row, and the tab shows it.',
-    alt=[f'<b>Calendar name</b> is empty {B} the field is outlined in red and nothing is created.',
-         f'A row&rsquo;s name or date is empty {B} the field is outlined in red, the row is not counted in Create (N), and it is not created.',
-         f'Every row is removed {B} <b>Create (0)</b> is disabled.',
-         f'The country has no states in the list {B} <b>State / Region</b> is disabled and shows <b>National only</b>.']),
+    post='The calendar is listed in the Holidays tab’s calendar list with one holiday per row, and the tab shows it.',
+    alt=[f'The country has no states in the list {B} <b>State / Region</b> is disabled and shows <b>National only</b>.'],
+    err=[f'<b>Calendar name</b> is empty {B} the field is outlined in red and nothing is created.',
+         f'A row’s name or date is empty {B} the field is outlined in red, the row is not counted in Create (N), and it is not created.',
+         f'Every row is removed {B} <b>Create (0)</b> is disabled.']),
 }
 
 # ---------------------------------------------------------------- screenshots per FR
@@ -839,7 +839,7 @@ DATA_MODEL = {
 RULES = {
  'fr1': [
     ('A door with no door schedule is Access Controlled',
-     'The door remains locked, and a valid credential opens it. The door&rsquo;s page shows its Current '
+     'The door remains locked, and a valid credential opens it. The door’s page shows its Current '
      'Schedule as <b>Access Controlled indefinitely</b>.'),
     ('One schedule, many doors',
      'A door schedule applies to every door checked under Assign Doors, and a change to the schedule applies to all '
@@ -873,7 +873,7 @@ RULES = {
      '<li><b>Custom dates</b> with a gap between them &mdash; the count, e.g. <b>4 dates</b>.</li>'
      '<li><b>Custom dates</b> with no gap &mdash; the date or range, e.g. <b>May 19, 2026</b> or <b>May 23 &ndash; 24, 2026</b>.</li></ul>'),
     ('Effect and Time summarise the time blocks',
-     '<ul><li>The access mode covering the most hours across all the exception&rsquo;s rows is left out of the summary.</li>'
+     '<ul><li>The access mode covering the most hours across all the exception’s rows is left out of the summary.</li>'
      '<li><b>Effect</b> shows the access mode covering the most hours among the rest.</li>'
      '<li><b>Time</b> runs from the earliest start to the latest end of the blocks in those other access modes. A '
      'span of the whole day shows <b>All day</b>.</li>'
@@ -887,7 +887,7 @@ RULES = {
      'calendar later adds its date to the exception; a holiday made Inactive removes it. A Yearly holiday adds '
      'one date for each year in which that calendar has an Active holiday.</li></ul>'),
     ('A door exception sets the whole day on each of its dates',
-     'On each date, the exception&rsquo;s time blocks set the door state at the doors it applies to, from 12:00 AM to '
+     'On each date, the exception’s time blocks set the door state at the doors it applies to, from 12:00 AM to '
      '11:59 PM, in place of the door schedule. On every other date the door schedule applies. A new date row starts '
      'Locked for the whole day.'),
     ('Two door exceptions on one door and date',
@@ -905,7 +905,7 @@ RULES = {
  'fr8': [
     ('An access exception replaces the access level’s hours on its dates',
      'On each of its dates, the access levels it applies to grant access only inside its Access Granted windows; every '
-     'other hour of that date is No Access. On every other date the access level&rsquo;s own Access Granted windows apply. Ali '
+     'other hour of that date is No Access. On every other date the access level’s own Access Granted windows apply. Ali '
      'Rahman is in the Finance group, which is assigned Finance &amp; Legal Floor. An access exception on that level for 19 May, '
      'with one window from 9:00 AM to 5:00 PM, lets him open its doors on 19 May only between those times.'),
     ('Access Granted windows',
@@ -1449,7 +1449,12 @@ for i, fg in enumerate(figures):
             # A string passes through as-is — used when the steps carry their own headed sub-lists.
             ('Main steps', fr['steps'] if isinstance(fr['steps'], str) else ol(fr['steps'])),
             ('Postcondition', fr['post']),
-            ('Alternate paths', ul(fr['alt']) if len(fr['alt']) > 1 else fr['alt'][0])]
+            ('Alternate paths', (ul(fr['alt']) if len(fr['alt']) > 1 else fr['alt'][0])
+                                if fr.get('alt') else '&mdash;')]
+    # Error paths: input is invalid or missing, or the action is refused
+    # or blocked — nothing is saved or done. Shown only when listed.
+    if fr.get('err'):
+        rows.append(('Error paths', ul(fr['err']) if len(fr['err']) > 1 else fr['err'][0]))
     body = ''.join(f'<tr><th>{k}</th><td>{v}</td></tr>' for k, v in rows)
     # A linear FR has no flow diagram; it must not consume a figure number.
     fig_html = ''
@@ -1497,7 +1502,7 @@ for i, fg in enumerate(figures):
 
     parts.append(f'''<section class="sec flow-sheet"><div class="flow-block" id="{fg['id']}">
 <h4 id="fr-{i + 1:02d}"><span class="fid">{fr['fid']}</span>{esc(fr['name'])}</h4>
-<p class="claim">{esc(fr['claim'])}</p>
+<p class="claim">{fr['claim']}</p>
 {fig_html}<div style="margin-top:12px;overflow-x:auto"><table class="spec flow"><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>{body}</tbody></table></div>
 {shots_html}
 {data_html}
