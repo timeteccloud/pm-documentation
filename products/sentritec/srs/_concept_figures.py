@@ -209,3 +209,83 @@ def doors_figures():
                '& Legal Floor access level, which covers that door.'),
     ]
 
+
+
+# ---------------------------------------------------------------- Sites
+
+PIN_DOOR, PIN_EXIT = '#6167A0', '#16A34A'   # floor-plan pin colours in the portal
+
+
+def _pin(cx, cy, label, color):
+    return (f'<circle cx="{cx}" cy="{cy}" r="11" fill="{color}" stroke="#FFFFFF" stroke-width="2"/>'
+            f'<text x="{cx}" y="{cy + 4}" text-anchor="middle" font-size="11" font-weight="700" '
+            f'fill="#FFFFFF">{label}</text>')
+
+
+def sites_figures():
+    # Figure 1 — the structure, down to the doors pinned on one floor plan.
+    # KL HQ — Menara TechHub / Tower A / Level 8 — HR & People Ops holds
+    # HR Office Door (pin 1) and Interview Room Door (pin 2, emergency exit).
+    b = []
+    nest = [(20, 50, 680, 290, 'SITE', 'KL HQ — Menara TechHub'),
+            (44, 92, 632, 234, 'BUILDING', 'Tower A'),
+            (68, 134, 584, 180, 'FLOOR', 'Level 8 — HR &amp; People Ops')]
+    for x, y, w, h, head, name in nest:
+        b.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="none" stroke="{FRAME}" '
+                 f'stroke-width="1.8" stroke-dasharray="5 5"/>')
+        b.append(_head(x + 14, y + 22, head, anchor='start'))
+        b.append(_text(x + 14 + len(head) * 9.6 + 14, y + 22, name, size=12.5, anchor='start'))
+    # the floor plan: two rows of offices either side of a corridor
+    px, py, pw, ph = 92, 168, 300, 112
+    b.append(f'<rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="3" fill="#FFFFFF" stroke="{INK}" stroke-width="2"/>')
+    b.append(f'<rect x="{px}" y="{py + 46}" width="{pw}" height="20" fill="{GREY_FILL}"/>')
+    for k in range(1, 4):
+        x = px + k * pw / 4
+        b.append(f'<path d="M{x} {py} V{py + 46} M{x} {py + 66} V{py + ph}" stroke="{INK}" stroke-width="1.4"/>')
+    b.append(f'<path d="M{px} {py + 46} H{px + pw} M{px} {py + 66} H{px + pw}" stroke="{INK}" stroke-width="1.4"/>')
+    b.append(_pin(px + 38, py + 46, '1', PIN_DOOR))
+    b.append(_pin(px + 112, py + 46, '2', PIN_EXIT))
+    b.append(_text(px + pw / 2, py + ph + 18, 'floor plan', size=11.5, fill=MUTED))
+    # what each pin is
+    b.append(_pin(430, 196, '1', PIN_DOOR))
+    b.append(_text(452, 193, 'HR Office Door', size=13, fill=INK, weight='600', anchor='start'))
+    b.append(_text(452, 211, 'a door', size=12, fill=MUTED, anchor='start'))
+    b.append(_pin(430, 250, '2', PIN_EXIT))
+    b.append(_text(452, 247, 'Interview Room Door', size=13, fill=INK, weight='600', anchor='start'))
+    b.append(_text(452, 265, 'an emergency exit, shown in green', size=12, fill=MUTED, anchor='start'))
+    fig1 = _svg(720, 356, 'KL HQ — Menara TechHub contains Tower A, which contains Level 8 — HR and People Ops; '
+                'its floor plan shows HR Office Door as pin 1 and Interview Room Door, an emergency exit, '
+                'as green pin 2', ''.join(b))
+
+    # Figure 2 — what the map shows, and which part restricts the app.
+    b = []
+    b.append(_head(250, 34, 'SITE MAP'))
+    b.append(_head(590, 34, 'WHAT IT DOES'))
+    b.append(f'<path d="M70 92 L300 70 L420 140 L392 280 L180 300 L56 210 Z" fill="none" stroke="#616794" '
+             f'stroke-width="2" stroke-dasharray="7 5"/>')
+    for cx, cy, r, name in [(176, 168, 56, 'Tower A'), (300, 170, 56, 'Tower B'), (238, 236, 72, 'Carpark Block')]:
+        b.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{FRAME}" fill-opacity="0.10" stroke="{FRAME}" '
+                 f'stroke-width="1.6"/>')
+        b.append(f'<rect x="{cx - 9}" y="{cy - 9}" width="18" height="18" rx="4" fill="{INK}"/>')
+        b.append(_text(cx, cy + 26, name, size=11.5, fill=INK, weight='600'))
+    b.append(f'<path d="M100 104 a9 9 0 1 1 18 0 c0 8 -9 16 -9 16 s-9 -8 -9 -16 z" fill="{INK}"/>')
+    b.append(f'<circle cx="109" cy="104" r="3.2" fill="#FFFFFF"/>')
+    # legend rows
+    b.append(f'<path d="M470 92 h36" stroke="#616794" stroke-width="2" stroke-dasharray="7 5"/>')
+    b.append(_text(520, 88, 'Site pin and boundary', size=13, fill=INK, weight='600', anchor='start'))
+    b.append(_text(520, 106, 'show where the site is;', size=12, fill=MUTED, anchor='start'))
+    b.append(_text(520, 122, 'they restrict nothing', size=12, fill=MUTED, anchor='start'))
+    b.append(f'<circle cx="488" cy="196" r="16" fill="{FRAME}" fill-opacity="0.10" stroke="{FRAME}" stroke-width="1.6"/>')
+    b.append(_text(520, 192, 'Building geofence', size=13, fill=INK, weight='600', anchor='start'))
+    b.append(_text(520, 210, 'checked for app unlocks', size=12, fill=MUTED, anchor='start'))
+    b.append(_text(520, 226, 'while Geofencing is on', size=12, fill=MUTED, anchor='start'))
+    fig2 = _svg(720, 320, 'The KL HQ site map: the site pin and dashed boundary only show where the site is, '
+                'while each building — Tower A, Tower B and Carpark Block — has its own geofence circle, '
+                'which is checked for app unlocks', ''.join(b))
+
+    return [
+        (fig1, 'A site contains buildings and a building contains floors. A floor plan shows where each door '
+               'on the floor is; an emergency exit is green.'),
+        (fig2, 'On the KL HQ map, the site pin and boundary only show where the site is. Each building has its '
+               'own geofence, and only the geofence restricts app unlocks.'),
+    ]

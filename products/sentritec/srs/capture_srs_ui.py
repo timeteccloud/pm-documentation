@@ -56,10 +56,28 @@ CHROME_CANDIDATES = [
 #   mark  — (left, top, right, bottom) in CSS pixels, relative to the
 #           CROPPED image: draws the red box the SRS uses to point at the
 #           control a trigger refers to. Omit for a plain shot.
+#   steps — a list of JavaScript expressions run in order after the page
+#           loads, each awaited, 0.9 s apart. Use it when a shot needs more
+#           than click + then_click (e.g. rail -> floor -> menu -> dialog).
+#           CLICK_TEXT(t) below builds one that clicks a label by its text.
+#   viewport — (width, height) for this shot; defaults to VIEWPORT.
 # Ticks the 2nd and 3rd row checkboxes on the Users list (the 1st is
 # ticked by the shot's `click`), so the bulk-actions bar shows.
 SELECT_ROWS_2_3 = ("(()=>{const b=[...document.querySelectorAll('tbody tr input[type=checkbox]')];"
                    "b[1].click();b[2].click();return null;})()")
+
+def CLICK_TEXT(text, sel='p,span,div,li,button,a'):
+    """A step that clicks the first element whose own text is `text`."""
+    return ("(()=>{const e=[...document.querySelectorAll(%r)].find(x=>"
+            "x.textContent.trim()===%r&&[...x.children].every(c=>c.textContent.trim()!==%r));"
+            "if(!e)throw new Error('not found: '+%r);e.click();return true;})()") % (sel, text, text, text)
+
+
+def CLICK(selector):
+    """A step that clicks the last element matching a CSS selector."""
+    return ("(()=>{const e=[...document.querySelectorAll(%r)].pop();"
+            "if(!e)throw new Error('not found: '+%r);e.click();return true;})()") % (selector, selector)
+
 
 SHOTS = {
     'admins-roles': [
@@ -302,6 +320,69 @@ SHOTS = {
              crop_el='.MuiMenu-paper',
              wait=5000),
     ],
+    # Sites: KL HQ — Menara TechHub is selected on load. Tower A's
+    # Level 8 — HR & People Ops has an emergency exit (Interview Room
+    # Door), so the floor shots use it. Map tiles load from the internet.
+    'sites': [
+        dict(file='01-site.webp',
+             route='/user-admin/sites',
+             steps=['true'],
+             crop=(88, 90, 1745, 1000), wait=8000),
+        dict(file='02-edit-site.webp',
+             route='/user-admin/sites',
+             steps=[CLICK('button[aria-label="More actions"]'), CLICK_TEXT('Edit site')],
+             crop_el='.MuiDialog-paper', viewport=(1750, 1500), wait=8000),
+        dict(file='03-building.webp',
+             route='/user-admin/sites',
+             steps=[CLICK_TEXT('Tower A')],
+             crop=(88, 90, 1745, 1000), wait=6000),
+        dict(file='04-add-building.webp',
+             route='/user-admin/sites',
+             steps=[CLICK_TEXT('Add building', 'button')],
+             crop_el='.MuiDialog-paper', viewport=(1750, 1500), wait=8000),
+        dict(file='05-add-wifi.webp',
+             route='/user-admin/sites',
+             # The demo's two registered networks are both on Tower A, so
+             # one is removed from its chips first; Add Wi-Fi then offers it.
+             steps=[CLICK_TEXT('Tower A'),
+                    "(()=>{const e=[...document.querySelectorAll('.MuiChip-deleteIcon')].pop();"
+                    "e.dispatchEvent(new MouseEvent('click',{bubbles:true}));return true})()",
+                    CLICK_TEXT('Add', 'button')],
+             crop_el='.MuiDialog-paper', wait=6000),
+        dict(file='06-manage-floors.webp',
+             route='/user-admin/sites',
+             steps=[CLICK_TEXT('Tower A'), CLICK('button[aria-label="More actions"]'),
+                    CLICK_TEXT('Manage floors')],
+             crop_el='.MuiDialog-paper', viewport=(1750, 1200), wait=6000),
+        dict(file='06-edit-floor.webp',
+             route='/user-admin/sites',
+             steps=[CLICK_TEXT('Tower A'), CLICK_TEXT('Level 8 — HR & People Ops'),
+                    CLICK('button[aria-label="More actions"]'), CLICK_TEXT('Edit floor')],
+             crop_el='.MuiDialog-paper', wait=6000),
+        dict(file='07-floor-plan.webp',
+             route='/user-admin/sites',
+             steps=[CLICK_TEXT('Tower A'), CLICK_TEXT('Level 8 — HR & People Ops')],
+             crop=(88, 90, 1745, 935), viewport=(1750, 1280), wait=6000),
+        dict(file='07-door-card.webp',
+             route='/user-admin/sites',
+             steps=[CLICK_TEXT('Tower A'), CLICK_TEXT('Level 8 — HR & People Ops'),
+                    CLICK('[aria-label="Interview Room Door · Emergency exit"]')],
+             crop=(88, 90, 1745, 935), viewport=(1750, 1280), wait=6000),
+        dict(file='08-manage-doors.webp',
+             route='/user-admin/sites',
+             steps=[CLICK_TEXT('Tower A'), CLICK_TEXT('Level 8 — HR & People Ops'),
+                    CLICK_TEXT('Manage doors', 'button')],
+             crop_el='.MuiDialog-paper', viewport=(1750, 1200), wait=6000),
+        dict(file='09-delete-site.webp',
+             route='/user-admin/sites',
+             steps=[CLICK('button[aria-label="More actions"]'), CLICK_TEXT('Delete site')],
+             crop_el='.MuiDialog-paper', wait=6000),
+        dict(file='09-delete-floor.webp',
+             route='/user-admin/sites',
+             steps=[CLICK_TEXT('Tower A'), CLICK_TEXT('Level 8 — HR & People Ops'),
+                    CLICK('button[aria-label="More actions"]'), CLICK_TEXT('Delete floor')],
+             crop_el='.MuiDialog-paper', wait=6000),
+    ],
     'schedules': [
         dict(file='01-door-schedules.webp',
              route='/user-admin/schedules',
@@ -400,14 +481,16 @@ def serve() -> socketserver.TCPServer:
 
 
 def capture(chrome: str, route: str, out_png: Path, wait: int,
-            click: str = None, then_click: str = None, crop_el: str = None):
+            click: str = None, then_click: str = None, crop_el: str = None,
+            steps: list = None, viewport: tuple = None):
     """Shoot one route. A plain shot goes through Chrome's --screenshot; a
     shot that needs a control opened first (`click`, a CSS selector) is
     driven over the DevTools protocol, because --screenshot cannot
     interact with the page."""
     url = f'http://127.0.0.1:{PORT}{route}'
-    if click:
-        return capture_after_click(chrome, url, out_png, wait, click, then_click, crop_el)
+    if click or steps:
+        return capture_after_click(chrome, url, out_png, wait, click, then_click, crop_el, steps,
+                                   viewport)
     profile = tempfile.mkdtemp(prefix='srs-chrome-')
     try:
         subprocess.run([
@@ -429,7 +512,8 @@ def capture(chrome: str, route: str, out_png: Path, wait: int,
 
 
 def capture_after_click(chrome: str, url: str, out_png: Path, wait: int,
-                        selector: str, then_click: str = None, crop_el: str = None):
+                        selector: str, then_click: str = None, crop_el: str = None,
+                        steps: list = None, viewport: tuple = None):
     """Open the page, click `selector`, let the menu settle, then shoot.
     Speaks raw CDP over the debugging port, so there is no Playwright or
     Puppeteer dependency to install."""
@@ -449,7 +533,7 @@ def capture_after_click(chrome: str, url: str, out_png: Path, wait: int,
         '--no-default-browser-check',
         f'--user-data-dir={profile}',
         f'--force-device-scale-factor={SCALE}',
-        f'--window-size={VIEWPORT[0]},{VIEWPORT[1]}',
+        f'--window-size={(viewport or VIEWPORT)[0]},{(viewport or VIEWPORT)[1]}',
         f'--remote-debugging-port={port}',
         url,
     ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -474,11 +558,20 @@ def capture_after_click(chrome: str, url: str, out_png: Path, wait: int,
         ws = connect_ws(ws_url)
         send_cdp(ws, 1, 'Runtime.enable', {})
         time.sleep(wait / 1000)          # let the SPA render
-        send_cdp(ws, 2, 'Runtime.evaluate', {
-            'expression': f'document.querySelector({selector!r}).click()',
-            'awaitPromise': False,
-        })
-        time.sleep(0.6)                  # menu open + transition
+        if selector:
+            send_cdp(ws, 2, 'Runtime.evaluate', {
+                'expression': f'document.querySelector({selector!r}).click()',
+                'awaitPromise': False,
+            })
+            time.sleep(0.6)              # menu open + transition
+        for k, step in enumerate(steps or []):
+            r = send_cdp(ws, 100 + k, 'Runtime.evaluate', {
+                'expression': step, 'awaitPromise': True, 'returnByValue': True,
+            })
+            exc = r.get('result', {}).get('exceptionDetails')
+            if exc:
+                raise RuntimeError('step %d failed: %s' % (k + 1, exc.get('exception', {}).get('description', exc)))
+            time.sleep(0.9)
         if then_click:
             # A second step — e.g. a menu item that opens a dialog. The
             # expression returns the element; we click it here.
@@ -620,7 +713,8 @@ def main() -> None:
                 tmp = Path(tempfile.gettempdir()) / 'srs-shot.png'
                 rect = capture(chrome, shot['route'], tmp, shot.get('wait', 4000),
                                shot.get('click'), shot.get('then_click'),
-                               shot.get('crop_el'))
+                               shot.get('crop_el'), shot.get('steps'),
+                               shot.get('viewport'))
                 if not tmp.exists():
                     print(f'  FAILED {shot["file"]} — no image produced')
                     continue
