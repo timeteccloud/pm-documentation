@@ -20,7 +20,8 @@ from _glossary import glossary
 
 # ---------------------------------------------------------------- content
 DOC_TITLE = 'ST011026-4 - SentriTec One - (Access Control Structure) Primer'
-BYLINE = 'Prepared (by Siti Aisyah) 01/10/2026; Last Updated 01/10/2026, 10:00 AM'
+from _last_updated import TOKEN as LAST_UPDATED   # the generator fills in the date and time
+BYLINE = 'Prepared (by Siti Aisyah) 01/10/2026; Last Updated ' + LAST_UPDATED
 
 
 # Every SRS shares one glossary — see docs/srs/_glossary.py.
@@ -684,5 +685,9 @@ apply();
 
 out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), 'access-control-structure.html')
 html = '\n'.join(parts)
+import _last_updated
+import _changelog
+html = _changelog.apply(html, out, _last_updated.TOKEN)   # confirmed SRSs only; see _changelog.py
+html = _last_updated.stamp(html, out)
 open(out, 'w', encoding='utf-8').write(html)
 print('ok', out, f'({len(html) // 1024} KB)')

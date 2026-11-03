@@ -31,6 +31,18 @@ beside them. Screenshots for all three live in `../ui/`.
 **Edit the generator, never the generated HTML** — otherwise the next run overwrites
 your changes.
 
+## Revision history of a confirmed SRS
+
+`../_changelog.py` logs every change to a confirmed SRS; the log is
+`../changelog/<page>.json`, committed with the page. In this repo, confirmed and the
+version come from `docs/index.html`; elsewhere, from `--confirmed <version>`.
+
+- After a change, re-run with `--note "..."` (or `--note "BR-05: ..."` per part).
+- The first run after a document is confirmed takes `--baseline`. A missing log
+  otherwise stops the generator, so history is never lost silently.
+- `python ../new_version.py <page>.html v0.3` starts a new version: archives the
+  page, updates `docs/index.html` and regenerates, which clears the highlights.
+
 ## Writing style
 
 Every writing rule is in [`references/writing-rules.md`](references/writing-rules.md), and

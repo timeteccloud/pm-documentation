@@ -17,6 +17,8 @@ FILES = {                                   # path in the zip: source path
     'references/house-style.md': os.path.join(HERE, 'references', 'house-style.md'),
     'scripts/gen_srs_template.py': os.path.join(HERE, 'gen_srs_template.py'),
     'scripts/_srs_style.py': os.path.join(HERE, '..', '_srs_style.py'),
+    'scripts/_last_updated.py': os.path.join(HERE, '..', '_last_updated.py'),
+    'scripts/_changelog.py': os.path.join(HERE, '..', '_changelog.py'),
 }
 
 out = os.path.join(HERE, 'writing-srs-skill.zip')

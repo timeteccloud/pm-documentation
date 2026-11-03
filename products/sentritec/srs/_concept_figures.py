@@ -225,18 +225,19 @@ def _pin(cx, cy, label, color):
 def sites_figures():
     # Figure 1 — the structure, down to the doors pinned on one floor plan.
     # KL HQ — Menara TechHub / Tower A / Level 8 — HR & People Ops holds
-    # HR Office Door (pin 1) and Interview Room Door (pin 2, emergency exit).
+    # HR Office Door (pin 1), Interview Room Door (pin 2) and Level 8 Fire
+    # Exit (pin 3, emergency exit, at the east end of the corridor).
     b = []
-    nest = [(20, 50, 680, 290, 'SITE', 'KL HQ — Menara TechHub'),
-            (44, 92, 632, 234, 'BUILDING', 'Tower A'),
-            (68, 134, 584, 180, 'FLOOR', 'Level 8 — HR &amp; People Ops')]
+    nest = [(20, 20, 680, 290, 'SITE', 'KL HQ — Menara TechHub'),
+            (44, 62, 632, 234, 'BUILDING', 'Tower A'),
+            (68, 104, 584, 180, 'FLOOR', 'Level 8 — HR &amp; People Ops')]
     for x, y, w, h, head, name in nest:
         b.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="none" stroke="{FRAME}" '
                  f'stroke-width="1.8" stroke-dasharray="5 5"/>')
         b.append(_head(x + 14, y + 22, head, anchor='start'))
         b.append(_text(x + 14 + len(head) * 9.6 + 14, y + 22, name, size=12.5, anchor='start'))
     # the floor plan: two rows of offices either side of a corridor
-    px, py, pw, ph = 92, 168, 300, 112
+    px, py, pw, ph = 92, 138, 300, 112
     b.append(f'<rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="3" fill="#FFFFFF" stroke="{INK}" stroke-width="2"/>')
     b.append(f'<rect x="{px}" y="{py + 46}" width="{pw}" height="20" fill="{GREY_FILL}"/>')
     for k in range(1, 4):
@@ -244,18 +245,21 @@ def sites_figures():
         b.append(f'<path d="M{x} {py} V{py + 46} M{x} {py + 66} V{py + ph}" stroke="{INK}" stroke-width="1.4"/>')
     b.append(f'<path d="M{px} {py + 46} H{px + pw} M{px} {py + 66} H{px + pw}" stroke="{INK}" stroke-width="1.4"/>')
     b.append(_pin(px + 38, py + 46, '1', PIN_DOOR))
-    b.append(_pin(px + 112, py + 46, '2', PIN_EXIT))
+    b.append(_pin(px + 112, py + 46, '2', PIN_DOOR))
+    b.append(_pin(px + pw, py + 56, '3', PIN_EXIT))
     b.append(_text(px + pw / 2, py + ph + 18, 'floor plan', size=11.5, fill=MUTED))
     # what each pin is
-    b.append(_pin(430, 196, '1', PIN_DOOR))
-    b.append(_text(452, 193, 'HR Office Door', size=13, fill=INK, weight='600', anchor='start'))
-    b.append(_text(452, 211, 'a door', size=12, fill=MUTED, anchor='start'))
-    b.append(_pin(430, 250, '2', PIN_EXIT))
-    b.append(_text(452, 247, 'Interview Room Door', size=13, fill=INK, weight='600', anchor='start'))
-    b.append(_text(452, 265, 'an emergency exit, shown in green', size=12, fill=MUTED, anchor='start'))
-    fig1 = _svg(720, 356, 'KL HQ — Menara TechHub contains Tower A, which contains Level 8 — HR and People Ops; '
-                'its floor plan shows HR Office Door as pin 1 and Interview Room Door, an emergency exit, '
-                'as green pin 2', ''.join(b))
+    for k, (name, note, color) in enumerate([
+            ('HR Office Door', 'a door', PIN_DOOR),
+            ('Interview Room Door', 'a door', PIN_DOOR),
+            ('Level 8 Fire Exit', 'an emergency exit, shown in green', PIN_EXIT)]):
+        y = 150 + k * 46
+        b.append(_pin(436, y, str(k + 1), color))
+        b.append(_text(458, y - 3, name, size=13, fill=INK, weight='600', anchor='start'))
+        b.append(_text(458, y + 15, note, size=12, fill=MUTED, anchor='start'))
+    fig1 = _svg(720, 330, 'KL HQ — Menara TechHub contains Tower A, which contains Level 8 — HR and People Ops; '
+                'its floor plan shows HR Office Door as pin 1, Interview Room Door as pin 2 and Level 8 Fire '
+                'Exit, an emergency exit, as green pin 3', ''.join(b))
 
     # Figure 2 — what the map shows, and which part restricts the app.
     b = []
@@ -270,22 +274,31 @@ def sites_figures():
         b.append(_text(cx, cy + 26, name, size=11.5, fill=INK, weight='600'))
     b.append(f'<path d="M100 104 a9 9 0 1 1 18 0 c0 8 -9 16 -9 16 s-9 -8 -9 -16 z" fill="{INK}"/>')
     b.append(f'<circle cx="109" cy="104" r="3.2" fill="#FFFFFF"/>')
-    # legend rows
-    b.append(f'<path d="M470 92 h36" stroke="#616794" stroke-width="2" stroke-dasharray="7 5"/>')
-    b.append(_text(520, 88, 'Site pin and boundary', size=13, fill=INK, weight='600', anchor='start'))
-    b.append(_text(520, 106, 'show where the site is;', size=12, fill=MUTED, anchor='start'))
-    b.append(_text(520, 122, 'they restrict nothing', size=12, fill=MUTED, anchor='start'))
-    b.append(f'<circle cx="488" cy="196" r="16" fill="{FRAME}" fill-opacity="0.10" stroke="{FRAME}" stroke-width="1.6"/>')
-    b.append(_text(520, 192, 'Building geofence', size=13, fill=INK, weight='600', anchor='start'))
-    b.append(_text(520, 210, 'checked for app unlocks', size=12, fill=MUTED, anchor='start'))
-    b.append(_text(520, 226, 'while Geofencing is on', size=12, fill=MUTED, anchor='start'))
+    # legend rows: one per thing drawn on the map
+    rows = [
+        (f'<path d="M479 70 a9 9 0 1 1 18 0 c0 8 -9 16 -9 16 s-9 -8 -9 -16 z" fill="{INK}"/>'
+         f'<circle cx="488" cy="70" r="3.2" fill="#FFFFFF"/>',
+         'Site pin', 'shows where the site is;', 'restricts nothing'),
+        ('<path d="M470 136 h36" stroke="#616794" stroke-width="2" stroke-dasharray="7 5"/>',
+         'Site boundary', 'shows the site&rsquo;s area;', 'restricts nothing'),
+        (f'<rect x="479" y="185" width="18" height="18" rx="4" fill="{INK}"/>',
+         'Building pin', 'shows where the building is;', 'the centre of its geofence'),
+        (f'<circle cx="488" cy="252" r="16" fill="{FRAME}" fill-opacity="0.10" stroke="{FRAME}" stroke-width="1.6"/>',
+         'Building geofence', 'checked for app unlocks', 'while Geofencing is on'),
+    ]
+    for k, (icon, name, line1, line2) in enumerate(rows):
+        y = 74 + k * 58
+        b.append(icon)
+        b.append(_text(520, y - 6, name, size=13, fill=INK, weight='600', anchor='start'))
+        b.append(_text(520, y + 12, line1, size=12, fill=MUTED, anchor='start'))
+        b.append(_text(520, y + 28, line2, size=12, fill=MUTED, anchor='start'))
     fig2 = _svg(720, 320, 'The KL HQ site map: the site pin and dashed boundary only show where the site is, '
-                'while each building — Tower A, Tower B and Carpark Block — has its own geofence circle, '
-                'which is checked for app unlocks', ''.join(b))
+                'while each building — Tower A, Tower B and Carpark Block — has a pin at the centre of its own '
+                'geofence circle, which is checked for app unlocks', ''.join(b))
 
     return [
         (fig1, 'A site contains buildings and a building contains floors. A floor plan shows where each door '
                'on the floor is; an emergency exit is green.'),
         (fig2, 'On the KL HQ map, the site pin and boundary only show where the site is. Each building has its '
-               'own geofence, and only the geofence restricts app unlocks.'),
+               'own geofence, which is checked for app unlocks.'),
     ]

@@ -245,7 +245,8 @@ MODULE = 'Sites'
 FR_PREFIX = 'FR'
 DOC_TITLE = 'ST021026-5 - SentriTec One - (Sites) SRS'
 DOC_TITLE_PLAIN = 'ST021026-5 - SentriTec One - (Sites) SRS'
-BYLINE = ('Prepared (by Siti Aisyah) 02/10/2026; Last Updated 23/10/2026, 11:00 AM. '
+from _last_updated import TOKEN as LAST_UPDATED   # the generator fills in the date and time
+BYLINE = ('Prepared (by Siti Aisyah) 02/10/2026; Last Updated ' + LAST_UPDATED + '. '
           'Sources: the prototype, and decisions agreed with Aisyah Razali on 06/10/2026 and 23/10/2026')
 
 B = '→'                                   # arrow used in alternate and error paths
@@ -256,16 +257,28 @@ KIV = lambda t: t
 # ---------------------------------------------------------------- 1 Introduction
 PURPOSE = ('This document specifies the Sites module of Sentritec One: the sites, buildings and floors an '
            'organisation controls, and the floor plans that show where each door is.')
+SCOPE_INTRO = ('<a href="#fig-1">Figure 1</a> shows how sites, buildings, floors and doors fit together '
+               '(<a href="#br-01">BR-01</a>).')
 SCOPE = [
-    '<b>Structure:</b> the tree of sites, buildings and floors, searching it, and the overview of the selected '
-    'site, building or floor.',
-    '<b>Sites and buildings:</b> adding, editing and deleting them, with a site&rsquo;s address, map pin and '
-    'boundary, and a building&rsquo;s address, geofence and Wi-Fi allow-list.',
-    '<b>Floors and floor plans:</b> renaming, adding, reordering and deleting floors, uploading a floor plan, and '
-    'placing the floor&rsquo;s doors on it.',
-    '<b>Defined elsewhere:</b> a door, its reader and whether it is an emergency exit are set in the Doors module '
-    '(Doors &amp; Access Levels SRS). Whether the Sentritec Pass app must be inside a geofence, or on an allowed '
-    'network, is switched on in Settings &rarr; Mobile Restriction.',
+    '<b>Structure</b> (<a href="#fr-01">FR-01</a>, <a href="#fr-03">FR-03</a>, <a href="#fr-07">FR-07</a>): '
+    'the tree of sites, buildings and floors, searching it, and the overview of the selected site, building or '
+    'floor.',
+    '<b>Sites and buildings</b> (<a href="#fr-02">FR-02</a>, <a href="#fr-04">FR-04</a>, '
+    '<a href="#fr-05">FR-05</a>, <a href="#fr-09">FR-09</a>): adding, editing and deleting them, with a '
+    'site&rsquo;s address, map pin and boundary, and a building&rsquo;s address, geofence and Wi-Fi allow-list.',
+    '<b>Floors and floor plans</b> (<a href="#fr-06">FR-06</a>, <a href="#fr-08">FR-08</a>, '
+    '<a href="#fr-09">FR-09</a>): renaming, adding, reordering and deleting floors, uploading a floor plan, and '
+    'marking where each door is on the floor plan.',
+]
+# What the Sites page shows but another module sets: (item, where it is set, where it is specified).
+DOORS_SRS = '<a href="org-admin-doors-access-levels-srs.html">Doors &amp; Access Levels SRS</a>'
+SCOPE_ELSEWHERE = [
+    ('A door and its reader', 'Doors module', f'{DOORS_SRS}; <a href="#br-14">BR-14</a>'),
+    ('Whether a door is an emergency exit', 'Doors module', f'{DOORS_SRS}; <a href="#br-12">BR-12</a>'),
+    ('Whether the Sentritec Pass app must be inside the building&rsquo;s geofence',
+     'Settings &rarr; Mobile Restriction &rarr; Geofencing', '<a href="#br-07">BR-07</a>'),
+    ('Whether the Sentritec Pass app must be on a network in the building&rsquo;s Wi-Fi allow-list',
+     'Settings &rarr; Mobile Restriction &rarr; WiFi Networks', '<a href="#br-08">BR-08</a>'),
 ]
 # Every SRS shares one glossary — see docs/srs/_glossary.py.
 GLOSSARY = glossary()
@@ -277,35 +290,32 @@ PERSPECTIVE = ('Sentritec One is the web portal organisations use to manage acce
 OVERVIEW_SHOT = None
 ROLES = [
     ('User Admin', '<ul style="margin:0;padding-left:18px"><li>Adds, edits and deletes sites, buildings and floors</li>'
-                   '<li>Enters a building&rsquo;s geofence and Wi-Fi allow-list</li>'
-                   '<li>Uploads floor plans and places each floor&rsquo;s doors on them</li></ul>'),
-    ('Normal user', 'Does not use the Sites page. A building&rsquo;s geofence and Wi-Fi allow-list apply to the '
-                    'doors they unlock there from the Sentritec Pass app.'),
+                   '<li>Sets a building&rsquo;s geofence</li>'
+                   '<li>Adds Wi-Fi networks to a building&rsquo;s Wi-Fi allow-list, and removes one</li>'
+                   '<li>Uploads a floor plan for each floor</li>'
+                   '<li>Marks where each door is on its floor plan, with a pin</li></ul>'),
+    ('Normal user', '<ul style="margin:0;padding-left:18px"><li>Does not use the Sites page</li>'
+                    '<li>Unlocks a door from the Sentritec Pass app only inside the geofence of the door&rsquo;s '
+                    'building, while Geofencing is on and the user is not exempted (<a href="#br-07">BR-07</a>)</li>'
+                    '<li>Unlocks a door from the Sentritec Pass app only on a network in the Wi-Fi allow-list of the '
+                    'door&rsquo;s building, while WiFi Networks is on and the user is not exempted (<a href="#br-08">BR-08</a>)</li></ul>'),
 ]
 CONSTRAINTS = [
     'Web only.',
-    'The structure has four fixed levels: Site &rarr; Building &rarr; Floor &rarr; Door. A door belongs to one '
-    'floor, a floor to one building and a building to one site.',
-    'A door is added, edited and deleted in the Doors module. The Sites page places a door on its floor plan, but '
-    'does not create one.',
-    'A floor plan is a PNG, JPG or WEBP image.',
-    'The address search and the maps use OpenStreetMap, so both need an internet connection.',
-    'A site&rsquo;s status is Active, and no screen changes it. What an Inactive site does is not yet settled; '
-    'Aisyah Razali settles it.',
 ]
 
 # ---------------------------------------------------------------- 3 Module Specification
 MODULE_QUESTION = 'Where is each door?'
 MODULE_INTRO = (
     '<p class="body">Every door belongs to one fixed structure: a site contains buildings, a building contains '
-    'floors, and a floor contains doors. A floor can have a floor plan, with a pin for each of its doors.</p>'
+    'floors, and a floor contains doors. A floor can have a floor plan. Each pin on the plan marks where one of the floor&rsquo;s doors is.</p>'
     '<p class="body" style="margin-top:10px">For example, at KL HQ:</p>'
     '<ul class="body" style="margin-top:4px">'
     '<li><b>KL HQ — Menara TechHub</b> is the site. Its map pin and boundary show where it is, and restrict '
     'nothing.</li>'
     '<li><b>Tower A</b> is a building. While Geofencing is on, Ali can unlock its doors from the Sentritec Pass '
     'app only inside its geofence.</li>'
-    '<li><b>Level 8 — HR &amp; People Ops</b> is a floor. Its plan shows Interview Room Door as a green pin, '
+    '<li><b>Level 8 — HR &amp; People Ops</b> is a floor. Its plan shows Level 8 Fire Exit as a green pin, '
     'because that door is an emergency exit.</li></ul>'
 )
 CONCEPT_FIGURES = sites_figures()
@@ -318,9 +328,6 @@ ACTORS = [
                                     'its floor plan.'),
     ('User Admin', 'Delete', 'A site, building or floor, after a confirmation.'),
 ]
-FRS_HINT = ('Nine requirements: FR-01 and FR-02 cover sites, FR-03 to FR-05 buildings, FR-06 to FR-08 floors and '
-            'floor plans, and FR-09 deleting. Each has its own screens, records and rules; a flow diagram appears '
-            'only where the flow branches.')
 
 # ---------------------------------------------------------------- diagrams, one per FR
 figures = []
@@ -343,7 +350,7 @@ figures.append(dict(id='fr8', svg=f.render('Each click on the plan pins the next
 f = Flow(['Admin', 'System'], 5)
 f.n('menu', 0, 0, ['Delete clicked', 'site · building · floor'], 'start')
 f.n('ask', 1, 1, ['Confirmation shown', 'counts what goes with it'], 'system')
-f.n('sure', 2, 0, ['Delete confirmed?'], 'decision')
+f.n('sure', 2, 0, ['Name typed and', 'delete confirmed?'], 'decision')
 f.n('gone', 3, 1, ['Location removed', 'with everything below it'], 'system')
 f.n('keep', 3, 0, ['Nothing deleted'], 'alt')
 f.n('done', 4, 0, ['Parent selected'], 'ok')
@@ -357,8 +364,8 @@ FRS = {
  'fr1': dict(fid='FR-01', name='View sites',
     claim='An admin can see the organisation&rsquo;s sites, buildings and floors in a tree, search it, and '
           'select any of them. For a selected site, the right pane shows the counts of its buildings, doors, '
-          'devices and users, a map of the site, and a Details panel with its address, access methods and '
-          'coordinates.',
+          'devices and users, a map of the site, and a Details panel with its address, access methods, created '
+          'date and coordinates.',
     actor='User Admin',
     surface='Web',
     trigger='The admin opens <b>Sites</b> from the sidebar.',
@@ -373,15 +380,16 @@ FRS = {
     alt=[f'No sites yet {B} the page shows <b>No sites yet</b> with <b>Add your first site</b> in place of the tree.',
          f'The search matches nothing {B} the tree shows <b>No matches for &ldquo;&lt;search&gt;&rdquo;</b>.',
          f'The site has a boundary {B} the map shows the area outside it in grey, and the boundary as a dashed line.',
-         f'No building in the site has a geofence {B} the map shows the site&rsquo;s pin with its name, city and '
-         f'counts.',
-         f'A count is 0 {B} that count cannot be clicked.',
-         f'Admin clicks the close icon on the Details panel {B} the panel hides; <b>Show details</b> opens it again.']),
+         f'No building in the site has a geofence {B} the map shows the site&rsquo;s pin with its name, city, number '
+         f'of buildings and number of doors.',
+         f'The <b>Doors</b>, <b>Devices</b> or <b>Users</b> count is 0 {B} that count cannot be clicked.',
+         f'Admin clicks the close icon on the Details panel {B} the panel hides.',
+         f'Admin clicks the <b>Show details</b> icon {B} the Details panel opens again.']),
 
  'fr2': dict(fid='FR-02', name='Add or edit a site',
     claim='An admin can add a site, or edit one: its name, address, map pin and boundary, and whether Bluetooth '
-          'Unlock and Remote Unlock are allowed at the site. The map pin and the boundary show where the site is; '
-          'neither restricts access.',
+          'Unlock and Remote Unlock are allowed at the site. The map pin and the boundary show where the site is '
+          '(<a href="#br-04">BR-04</a>).',
     actor='User Admin',
     surface='Web',
     trigger='The admin clicks <b>Add Site</b>, or <b>Edit site</b> in the selected site&rsquo;s '
@@ -389,7 +397,7 @@ FRS = {
     pre=['The admin is on the Sites page. To edit, a site is selected.'],
     steps=['Admin clicks <b>Add Site</b> or <b>Edit site</b>.',
            'Admin enters the <b>Site Name</b>.',
-           'Admin may type in <b>Search address</b> and select a result. The address, <b>Latitude</b> and '
+           'Admin may type at least three characters in <b>Search address</b> and select a result. The address, <b>Latitude</b> and '
            '<b>Longitude</b> are filled in.',
            'Admin may enter or change the address, <b>Latitude</b> and <b>Longitude</b>.',
            'Admin may drag the pin on the map, and click the map to add boundary points.',
@@ -397,8 +405,8 @@ FRS = {
            'Admin clicks <b>Create</b> or <b>Save</b>.'],
     post='The site has its new details, and the tree shows it.',
     alt=[f'Latitude or Longitude is changed {B} the address fields are looked up again and replaced.',
-         f'Latitude and Longitude are not both valid {B} the dialog shows no map, and the site is saved without a '
-         f'pin or boundary.',
+         f'<b>Latitude</b> and <b>Longitude</b> are both empty {B} the dialog shows no map, and the site is saved '
+         f'without a map pin.',
          f'The boundary has fewer than three points {B} the site is saved without a boundary.',
          f'Admin clicks <b>Clear boundary</b> {B} every boundary point is removed.',
          f'Admin clicks <b>Cancel</b> or the close icon {B} the dialog closes and nothing is saved.'],
@@ -409,8 +417,8 @@ FRS = {
 
  'fr3': dict(fid='FR-03', name='View a building',
     claim='An admin can select a building to see the counts of its floors, doors, devices and users, a drawing '
-          'of the building with one slab per floor, and a Details panel with its description, address, Wi-Fi '
-          'allow-list, coordinates and geofence radius.',
+          'of the building with one slab per floor, and a Details panel with its address, Wi-Fi '
+          'allow-list, created date, coordinates and geofence radius.',
     actor='User Admin',
     surface='Web',
     trigger='The admin selects a building in the tree, or on the site map.',
@@ -422,7 +430,9 @@ FRS = {
            '(<a href="#fr-04">FR-04</a>), <b>Manage floors</b> (<a href="#fr-06">FR-06</a>) or '
            '<b>Delete building</b> (<a href="#fr-09">FR-09</a>).'],
     post='&mdash;',
-    alt=[f'The building has no floors {B} the drawing is replaced by <b>No floors added to this building yet.</b>',
+    alt=[f'The building has no floors {B} the page shows no floor drawing and no Details panel.',
+         f'The building has no geofence {B} the Details panel shows no <b>Coordinates</b> or <b>Geofence radius</b>.',
+         f'The building has no address {B} the Details panel shows no <b>About</b> section.',
          f'WiFi Networks is off in Settings &rarr; Mobile Restriction {B} the Wi-Fi allow-list section is hidden.',
          f'The allow-list is empty {B} the section shows <b>No networks assigned. Mobile unlocks will rely on the '
          f'geofence alone.</b>']),
@@ -438,7 +448,7 @@ FRS = {
     steps=['Admin clicks <b>Add building</b> or <b>Edit building</b>. A new building starts with the '
            'site&rsquo;s address and coordinates.',
            'Admin enters the <b>Building Name</b>.',
-           'Admin may search for the address, or enter the address, <b>Latitude</b> and <b>Longitude</b>.',
+           'Admin may type at least three characters in <b>Search address</b> and select a result, or enter the address, <b>Latitude</b> and <b>Longitude</b>.',
            'Admin may enter the <b>Geofence radius</b> in meters.',
            'When adding, Admin enters the <b>Number of floors</b>.',
            'Admin may select networks in <b>Wi-Fi restriction</b>.',
@@ -447,11 +457,11 @@ FRS = {
          'Level N.',
     alt=[f'<b>Geofence radius</b> is empty {B} the building is saved with a radius of 100 meters, the organisation '
          f'default.',
-         f'Latitude and Longitude are not both valid {B} the building is saved without a geofence, and the site '
-         f'map does not show it.',
-         f'<b>Number of floors</b> is not a whole number above zero {B} one floor is created.',
-         f'The building is edited {B} <b>Number of floors</b> is hidden; floors are changed in Manage floors '
-         f'(<a href="#fr-06">FR-06</a>).',
+         f'<b>Latitude</b> and <b>Longitude</b> are both empty {B} the building is saved without a geofence, and '
+         f'the site map does not show it.',
+         f'<b>Number of floors</b> is zero, negative or empty {B} the field shows 1.',
+         f'<b>Number of floors</b> has a decimal {B} it is rounded down, such as 2.5 to 2.',
+         f'The building is edited {B} <b>Number of floors</b> is hidden.',
          f'Admin clicks <b>Cancel</b> or the close icon {B} the dialog closes and nothing is saved.'],
     err=[f'<b>Building Name</b> is empty {B} the field is outlined in red and nothing is saved.',
          f'Only one of <b>Latitude</b> and <b>Longitude</b> is entered, or one is out of range {B} the field is '
@@ -512,9 +522,11 @@ FRS = {
          f'<b>G</b> for Ground or <b>B2</b> for Basement 2, and Save stores it.',
          f'Admin clicks the order icon in Manage floors {B} the cards are listed bottom to top instead of top to '
          f'bottom, or back.',
-         f'Admin clicks <b>Cancel</b> or the close icon {B} the dialog closes and nothing is saved.'],
+         f'Admin clicks <b>Cancel</b>, or the close icon in Manage floors {B} the dialog closes and nothing is '
+         f'saved.',
+         f'A tag or name is empty in Manage floors {B} the card and the empty field are outlined in red. '
+         f'<b>Save</b> still saves the floor.'],
     err=[f'<b>Floor name</b> is empty in Edit floor {B} the field is outlined in red and <b>Save</b> is disabled.',
-         f'A tag or name is empty in Manage floors {B} the card and the empty field are outlined in red.',
          f'The file is not a PNG, JPG or WEBP image {B} it is not uploaded.']),
 
  'fr7': dict(fid='FR-07', name='View a floor plan',
@@ -539,13 +551,13 @@ FRS = {
 
  'fr8': dict(fid='FR-08', name='Place doors on a floor plan',
     claim='An admin can pin each of the floor&rsquo;s doors at its place on the floor plan, move a pin, remove '
-          'it, and give it a short marker. The doors listed are the doors added to this floor in the Doors '
-          'module; the dialog does not add a door.',
+          'it, and give it a short marker. The list shows the floor&rsquo;s doors '
+          '(<a href="#br-14">BR-14</a>).',
     actor='User Admin',
     surface='Web',
     trigger='The admin clicks <b>Manage doors</b> on the floor plan, or in the floor&rsquo;s <b>More actions</b> '
             'menu.',
-    pre=['The floor is selected.', 'A door appears in the list once it is added to this floor in the Doors module.'],
+    pre=['The floor is selected.'],
     steps=['Admin clicks <b>Manage doors</b>. Each door is listed as <b>Placed</b> or <b>Not placed</b>.',
            'Admin may upload a plan when the floor has none, or click <b>Replace plan</b> or <b>Remove plan</b>.',
            'Admin clicks the plan. The next door that is not placed is pinned there.',
@@ -554,14 +566,15 @@ FRS = {
            'Admin may type a marker of up to 4 characters in a door&rsquo;s circle in the list.',
            'Admin clicks <b>Save</b>.'],
     post='Each door has its new place and marker on the floor plan.',
-    alt=[f'Admin clicks <b>Reset</b> {B} every marker returns to the door&rsquo;s number in the list.',
+    alt=[f'No door has a marker {B} <b>Reset</b> is disabled.',
+         f'Admin clicks <b>Reset</b> {B} every marker returns to the door&rsquo;s number in the list.',
          f'The floor has no doors {B} the list shows <b>No doors on this floor yet.</b>',
          f'Admin clicks <b>Cancel</b> or the close icon {B} the dialog closes and nothing is saved.'],
     err=[f'The file is not a PNG, JPG or WEBP image {B} it is not uploaded.']),
 
  'fr9': dict(fid='FR-09', name='Delete a site, building or floor',
-    claim='An admin can delete a site, a building or a floor. Deleting a site also deletes its buildings and '
-          'floors, and deleting a building also deletes its floors.',
+    claim='An admin can delete a site, a building or a floor, with everything under it '
+          '(<a href="#br-15">BR-15</a>).',
     actor='User Admin',
     surface='Web',
     trigger='The admin clicks <b>Delete site</b>, <b>Delete building</b> or <b>Delete floor</b> in the selected '
@@ -569,12 +582,14 @@ FRS = {
     pre=['The site, building or floor is selected.'],
     steps=['Admin clicks <b>Delete site</b>, <b>Delete building</b> or <b>Delete floor</b>.',
            'The confirmation names the location and counts what is deleted with it.',
+           'Admin types the location&rsquo;s name in the confirmation.',
            'Admin clicks <b>Delete site</b>, <b>Delete building</b> or <b>Delete floor</b> to confirm.'],
     post='The location, and every location under it, no longer exists. The parent location is selected; after a '
          'site is deleted, the first site is selected.',
     alt=[f'A site is deleted {B} the confirmation counts its buildings and floors.',
          f'A building is deleted {B} the confirmation counts its floors.',
          f'A floor that has doors is deleted {B} the confirmation counts its doors.',
+         f'The typed name does not match the location&rsquo;s name exactly {B} the delete button is disabled.',
          f'Admin clicks <b>Cancel</b> {B} the confirmation closes and nothing is deleted.']),
 }
 
@@ -590,8 +605,8 @@ UI = {
  'fr5': [('05-add-wifi.webp', 'Add Wi-Fi, listing the registered networks the building does not allow yet.', '')],
  'fr6': [('06-edit-floor.webp', 'Edit floor: name, tag and floor plan.', ''),
          ('06-manage-floors.webp', 'Manage floors: every floor of the building as a card.', '')],
- 'fr7': [('07-floor-plan.webp', 'A floor plan with two doors placed; pin 2 is an emergency exit.', 'wide'),
-         ('07-door-card.webp', 'The card for Interview Room Door, opened from its pin.', 'wide')],
+ 'fr7': [('07-floor-plan.webp', 'A floor plan with three doors placed; pin 3 is an emergency exit.', 'wide'),
+         ('07-door-card.webp', 'The card for Level 8 Fire Exit, opened from its pin.', 'wide')],
  'fr8': [('08-manage-doors.webp', 'Manage doors: the floor plan with its pins, and the floor’s doors.', '')],
  'fr9': [('09-delete-site.webp', 'Deleting a site: the confirmation counts its buildings and floors.', ''),
          ('09-delete-floor.webp', 'Deleting a floor that has doors.', '')],
@@ -611,8 +626,6 @@ DATA_MODEL = {
          'Map points drawn by the admin. Saved only with at least three points. See <a href="#br-04">BR-04</a>.'),
         ('Bluetooth Unlock, Remote Unlock', 'Yes / No', 'Yes', 'Yes',
          'Whether the method is allowed at the site. See <a href="#br-05">BR-05</a>.'),
-        ('Status', 'Choice<div class="enum-vals">(Active &middot; Inactive)</div>', 'Yes', 'Active',
-         'No screen changes it. What an Inactive site does is not yet settled; Aisyah Razali settles it.'),
         ('Created', 'Date and time', 'Yes', 'On create', '&mdash;'),
     ]),
  ],
@@ -638,7 +651,7 @@ DATA_MODEL = {
         ('Floor name', 'Text', 'Yes', '&mdash;', 'Not checked for duplicates. See <a href="#br-03">BR-03</a>.'),
         ('Tag', 'Text', 'No', '&mdash;', 'At most 4 characters, such as G, L8 or B2. Shown on the floor&rsquo;s slab.'),
         ('Building', 'Link to Building', 'Yes', 'The selected building', 'The direct parent.'),
-        ('Order', 'Number', 'Yes', 'Last', 'The floor&rsquo;s place in its building, set by dragging in Manage floors.'),
+        ('Order', 'Number', 'Yes', 'Top of the building', 'The floor&rsquo;s place in its building, set by dragging in Manage floors.'),
         ('Floor plan', 'Image', 'No', '&mdash;', 'A PNG, JPG or WEBP image.'),
         ('Created', 'Date and time', 'Yes', 'On create', '&mdash;'),
     ]),
@@ -647,7 +660,7 @@ DATA_MODEL = {
     ('Door placement', 'What this module stores on a door. The door itself belongs to the Doors module.', [
         ('Place on plan', 'Two numbers', 'No', '&mdash;',
          'Across and down, each from 0 to 1 of the plan. Empty means Not placed. See <a href="#br-13">BR-13</a>.'),
-        ('Marker', 'Text', 'No', 'The door&rsquo;s number in the list', 'At most 4 characters. Shown on the pin.'),
+        ('Marker', 'Text', 'No', 'The door&rsquo;s number in the Manage doors list', 'At most 4 characters. Shown on the pin.'),
         ('Emergency exit', 'Yes / No', 'Yes', 'No',
          'Set in the Doors module; shown here only. See <a href="#br-12">BR-12</a>.'),
     ]),
@@ -658,13 +671,15 @@ DATA_MODEL = {
 RULES = {
  'fr1': [
     ('The structure is fixed',
-     'Four levels: Site &rarr; Building &rarr; Floor &rarr; Door. A door cannot belong to a building or a site '
-     'directly, and a level cannot contain another of the same level.'),
+     'Four levels: Site &rarr; Building &rarr; Floor &rarr; Door. A floor belongs to one building and a '
+     'building to one site. A door belongs to at most one floor; it has none after its floor is deleted '
+     '(<a href="#br-16">BR-16</a>). A level cannot contain another of the same level.'),
     ('How the counts are worked out',
      '<ul style="margin:0;padding-left:18px">'
      '<li><b>Buildings</b> — the buildings in the site.</li>'
      '<li><b>Floors</b> — the floors in the building.</li>'
-     '<li><b>Doors</b> — the doors placed on a floor of the selected location.</li>'
+     '<li><b>Doors</b> — the doors on a floor of the selected location, whether or not they are placed on its '
+     'floor plan.</li>'
      '<li><b>Devices</b> — the same number as Doors.</li>'
      '<li><b>Users</b> — the users whose user groups are assigned an access level that covers at least one of '
      'those doors.</li>'
@@ -677,7 +692,7 @@ RULES = {
      'settles it.'),
     ('A site’s map pin and boundary restrict nothing',
      'They only show where the site is. No unlock, credential or door is checked against them, and a site has no '
-     'geofence. Other modules and the Sentritec Pass app show the boundary as a reference. Geofencing belongs to '
+     'geofence. Geofencing belongs to '
      'each building; see <a href="#br-07">BR-07</a>.'),
     ('A site can only narrow the organisation’s unlock methods',
      'Bluetooth Unlock and Remote Unlock are on at a new site, and the admin can turn either off for that site. A '
@@ -686,24 +701,29 @@ RULES = {
  ],
  'fr3': [
     ('How a floor’s slab is labelled',
-     'The front of the slab shows the floor name up to its first dash or colon, such as <b>Level 8</b>. The side '
-     'shows the floor&rsquo;s tag. A slab is shaded when the floor has at least one door.'),
+     'The front of the slab shows the floor name up to its first &mdash;, &ndash;, : or &middot;, such as '
+     '<b>Level 8</b>. A name longer than 14 characters is cut to 13 characters and &hellip;. The side shows the '
+     'floor&rsquo;s tag, or its position when it has none. A slab is shaded when the floor has at least one door.'),
  ],
  'fr4': [
     ('A building’s geofence restricts app unlocks',
      'While Geofencing is on in Settings &rarr; Mobile Restriction, the Sentritec Pass app unlocks a door only for '
      'a user inside the geofence of the door&rsquo;s building. For example, Ali cannot unlock a Tower A door from '
      'the app while he is outside Tower A&rsquo;s geofence. A keycard, PIN or face at the reader is not checked '
-     'against the geofence.'),
+     'against the geofence. A user or user group listed with <b>Exempt from GPS</b> in Settings &rarr; Mobile '
+     'Restriction &rarr; <b>Exemptions</b> is not checked against the geofence either.'),
  ],
  'fr5': [
     ('A building’s Wi-Fi allow-list restricts app unlocks',
      'While WiFi Networks is on in Settings &rarr; Mobile Restriction, the Sentritec Pass app unlocks a door only '
      'from a phone connected to a network on the allow-list of the door&rsquo;s building. A keycard, PIN or face '
-     'at the reader is not checked against the allow-list.'),
+     'at the reader is not checked against the allow-list. A user or user group listed with <b>Exempt from '
+     'WiFi</b> in Settings &rarr; Mobile Restriction &rarr; <b>Exemptions</b> is not checked against the '
+     'allow-list either.'),
     ('Which networks can be added',
-     'The networks registered in Settings &rarr; Mobile Restriction &rarr; WiFi Networks, except those limited to '
-     'other buildings and those the building already allows.'),
+     'Any network registered in Settings &rarr; Mobile Restriction &rarr; WiFi Networks that the building does not '
+     'allow yet. Settings holds the list of the organisation&rsquo;s networks; a network can be added to any '
+     'number of buildings.'),
  ],
  'fr6': [
     ('Deleting a floor in Manage floors',
@@ -713,7 +733,8 @@ RULES = {
  'fr7': [
     ('What a pin shows',
      '<ul style="margin:0;padding-left:18px">'
-     '<li><b>Label</b> — the door&rsquo;s marker, or its number when it has none.</li>'
+     '<li><b>Label</b> — the door&rsquo;s marker. A door with no marker shows its number in the Manage doors list, '
+     'such as <b>2</b>, whether or not the doors before it are placed.</li>'
      '<li><b>Colour</b> — purple for a door, green for an emergency exit.</li>'
      '<li><b>Tooltip</b> — the door&rsquo;s name, followed by &ldquo;· Emergency exit&rdquo; for an emergency '
      'exit.</li></ul>'),
@@ -733,9 +754,9 @@ RULES = {
     ('Deleting a location deletes every location under it',
      'Deleting a site deletes its buildings and their floors. Deleting a building deletes its floors. A deletion '
      'cannot be undone.'),
-    ('Doors on a deleted floor become unassigned',
-     'The doors are not deleted. The confirmation states that they lose their floor and become unassigned, so each '
-     'can be placed on another floor in the Doors module. The prototype does not do this yet: each door keeps the '
+    ('Doors under a deleted location become unassigned',
+     'Deleting a site, building or floor does not delete its doors. Each door loses its floor and becomes '
+     'unassigned, and the confirmation says so. Each door can then be moved to another floor in the Doors module. The prototype does not do this yet: each door keeps the '
      'deleted floor, and the Sites page no longer shows it.'),
  ],
 }
@@ -1209,7 +1230,11 @@ parts.append(f'''<header class="masthead">
 parts.append(f'''<section class="sec" id="s1"><h2><span class="num">1</span>Introduction</h2>
 <h3 id="n1-1"><span class="num">1.1</span>Purpose</h3><p class="body">{PURPOSE}</p>
 <h3 id="n1-2"><span class="num">1.2</span>Scope</h3>
+<p class="body">{SCOPE_INTRO}</p>
+<p class="body"><b>Covered in this document</b></p>
 <ul class="body">{''.join(li(x) for x in SCOPE)}</ul>
+<p class="body" style="margin-top:18px"><b>Covered in other modules</b></p>
+{table(['Item', 'Set in', 'Specified in'], SCOPE_ELSEWHERE)}
 </section>''')
 
 # 2 System Overview
@@ -1237,7 +1262,6 @@ parts.append(f'''<section class="sec" id="s3"><h2><span class="num">3</span>Modu
 <h3 id="n3-2"><span class="num">3.2</span>Actors</h3>
 {table(['Role', 'Interaction', 'Where'], ACTORS, merge_first=True)}
 <h3 id="frs"><span class="num">3.3</span>Functional Requirements</h3>
-<p class="hint">{FRS_HINT}</p>
 </section>''')
 
 # one sheet per functional requirement: table, diagram, screens, data model, rules
@@ -1363,5 +1387,9 @@ _srs_style.check(_os.path.abspath(__file__),
                  next(n for n, l in enumerate(_src, 1) if l.startswith('# =') and 'DOCUMENT CONTENT' in l),
                  next(n for n, l in enumerate(_src, 1) if l.startswith('# Page shell')))
 
+import _last_updated
+import _changelog
+html = _changelog.apply(html, out, _last_updated.TOKEN)   # confirmed SRSs only; see _changelog.py
+html = _last_updated.stamp(html, out)
 open(out, 'w', encoding='utf-8').write(html)
 print('ok', out, f'({len(html)//1024} KB)')

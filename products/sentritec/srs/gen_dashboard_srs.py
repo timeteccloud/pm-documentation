@@ -201,7 +201,8 @@ def wrap(text, limit):
 # Matches docs/srs/org-admin-dashboard-srs.html (reviewed 22 Sep 2026).
 # Edit here and re-run; the page shell at the bottom is taken from that file.
 DOC_TITLE = 'ST220926-1 - SentriTec One - (Dashboard) SRS'
-BYLINE = 'Prepared (by Siti Aisyah) 17/09/2026; Last Updated 22/09/2026, 8:49 AM'
+from _last_updated import TOKEN as LAST_UPDATED   # the generator fills in the date and time
+BYLINE = 'Prepared (by Siti Aisyah) 17/09/2026; Last Updated ' + LAST_UPDATED
 MODULE = 'Dashboard'
 
 B = '→'
@@ -951,7 +952,14 @@ if inline:
 # if anything fails. See docs/srs/_srs_style.py.
 _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '.'))
 import _srs_style
-_srs_style.check(_os.path.abspath(__file__), 198, 451)
+_src = open(_os.path.abspath(__file__), encoding='utf-8').read().splitlines()
+_srs_style.check(_os.path.abspath(__file__),
+                 next(n for n, l in enumerate(_src, 1) if l.startswith('# =') and 'DOCUMENT CONTENT' in l),
+                 next(n for n, l in enumerate(_src, 1) if l.startswith('# Page shell')))
 
+import _last_updated
+import _changelog
+html = _changelog.apply(html, out, _last_updated.TOKEN)   # confirmed SRSs only; see _changelog.py
+html = _last_updated.stamp(html, out)
 open(out, 'w', encoding='utf-8').write(html)
 print('ok', out, f'({len(html)//1024} KB)')

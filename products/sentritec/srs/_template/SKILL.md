@@ -47,6 +47,7 @@ for that requirement. A stakeholder reads sections 1–3 and stops.
 # in the folder where the SRS will live; <skill> is this skill's folder
 cp <skill>/scripts/gen_srs_template.py gen_<module>_srs.py
 cp <skill>/scripts/_srs_style.py .        # the style gate, beside the generator
+cp <skill>/scripts/_last_updated.py <skill>/scripts/_changelog.py .   # Last Updated, revision history
 cp -r <skill>/references .                # the gate reads references/house-style.md
 python3 gen_<module>_srs.py <module>-srs.html            # screenshots read from ui/
 python3 gen_<module>_srs.py <module>-srs.html --inline   # one self-contained file
@@ -64,7 +65,27 @@ document already exists, edit that one; do not start a second.
 | `references/house-style.md` | This team's values for the rules. Replace it to use the skill for another team. |
 | `scripts/gen_srs_template.py` | The generator: swimlane renderer, page shell, and the content blocks to fill. |
 | `scripts/_srs_style.py` | The style gate the generator runs before writing. Keep it beside the generator copy. |
+| `scripts/_last_updated.py` | Fills in the byline's Last Updated date and time. Keep it beside the generator copy. |
+| `scripts/_changelog.py` | The revision history of a confirmed SRS. Keep it beside the generator copy. |
 | `README.md` | Running the generator and the house rules of the page shell. |
+
+## Revision history
+
+Once a document is confirmed, every change to it is logged. Outside the SentriTec repo,
+say that a document is confirmed, and its version, on each run:
+
+```bash
+python3 gen_<module>_srs.py <module>-srs.html --inline --confirmed v0.1 --baseline   # first run after confirming
+python3 gen_<module>_srs.py <module>-srs.html --inline --confirmed v0.1 --note "BR-05: ..."
+```
+
+- A run that changes the content stops and lists the changed parts until each has a
+  note: `--note "<part>: ..."` for one part, or a note with no part name for the rest.
+- The page gets a Revision history panel, and the changes in the current version are
+  highlighted. Printed, the history is appendix A.
+- The log is `changelog/<page>.json` beside the page. Keep it with the page: losing it
+  loses the history, and the generator stops rather than start a new one silently.
+- For a new version, pass the new `--confirmed` value; the highlights clear.
 
 ## Which flow are you in?
 

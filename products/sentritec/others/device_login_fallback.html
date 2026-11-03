@@ -1248,14 +1248,17 @@ body.ai-docked .lightbox{right:var(--ai-rail,440px)}
   // no position to track: the panel and the greeting take their place from the
   // same corner in CSS.
 
-  // The greeting opens every page: dismissing it clears it for that page only,
-  // so a reload always shows the same welcome.
+  // The greeting shows until the reader first dismisses it. The dismissal is
+  // remembered in this browser, so no page shows the greeting again.
+  var GREET_KEY = 'otus.greetDismissed';
   function dismissGreet(){
     if (!greet || greet.classList.contains('ai-gone')) return;
     greet.classList.add('ai-gone');
+    try { localStorage.setItem(GREET_KEY, '1'); } catch (e) {}
     if (idleTimer){ clearTimeout(idleTimer); idleTimer = null; }
     fab.classList.add('ai-idle');                 // free to idle now
   }
+  try { if (greet && localStorage.getItem(GREET_KEY) === '1') greet.classList.add('ai-gone'); } catch (e) {}
   if (greet){
     greet.style.visibility = 'hidden';
     document.getElementById('ai-greet-x').addEventListener('click', dismissGreet);

@@ -440,7 +440,8 @@ MODULE = 'Doors & Access Levels'
 FR_PREFIX = 'FR'
 DOC_TITLE = 'ST051026-4 - SentriTec One - (Doors &amp; Access Levels) SRS'
 DOC_TITLE_PLAIN = 'ST051026-4 - SentriTec One - (Doors & Access Levels) SRS'
-BYLINE = 'Prepared (by Siti Aisyah) 05/10/2026; Last Updated 09/10/2026, 5:00 PM'
+from _last_updated import TOKEN as LAST_UPDATED   # the generator fills in the date and time
+BYLINE = 'Prepared (by Siti Aisyah) 05/10/2026; Last Updated ' + LAST_UPDATED
 
 B = '→'
 KIV = lambda t: t
@@ -474,8 +475,8 @@ CONSTRAINTS = [
     'The module runs on the web portal. It is not available in the Sentritec Pass app.',
     'The role editor grants the five features above separately, under the Doors / Access Levels module. In this '
     'release the page does not check them: every admin who can open the page can use every action on it.',
-    'A door belongs to exactly one floor, which belongs to one building, which belongs to one site. A door with no '
-    'floor is not placed, and the Doors tab does not list it.',
+    'A door belongs to at most one floor, which belongs to one building, which belongs to one site. A door with no '
+    'floor is unassigned, and the Doors tab does not list it.',
     'Phase 1 ships three device types: Access Core, Access Core Pro and Face Core. The device type determines which '
     'credentials the door accepts.',
     'A door has no open or closed sensor in this release. The portal reports whether a door is locked, not whether '
@@ -506,8 +507,6 @@ ACTORS = [
     ('Admin with Lockdowns access', 'Create / edit / duplicate / delete', 'Lockdown scenarios.'),
     ('Admin with Activate / Release Lockdown', 'Activate / release', 'A lockdown.'),
 ]
-FRS_HINT = ('Sixteen requirements, in the order of the tabs: FR-01 to FR-10 cover doors, FR-11 and FR-12 cover '
-            'access levels, and FR-13 to FR-16 cover lockdowns.')
 
 # ---------------------------------------------------------------- diagrams, one per FR
 figures = [dict(id=f'fr{i}', svg=None) for i in range(1, 17)]
@@ -618,7 +617,7 @@ FRS = {
          f'No reader is free {B} the reader list shows <b>No unassigned readers. Claim one in the Device module first.</b>']),
 
  'fr6': dict(fid='FR-06', name='Edit / delete a door',
-    claim='The admin can rename a door, change its photo, reader, auto-lock delay, location and access levels, or delete it.',
+    claim='The admin can rename a door, change its photo, reader, auto-lock delay, location and access levels, mark it as an emergency exit, or delete it.',
     actor='Admin with Doors access',
     surface='Web',
     trigger='The admin clicks the edit or the delete icon on the <b>Door Details</b> card of a door’s page.',
@@ -626,6 +625,7 @@ FRS = {
     steps='<b>EDIT DOOR</b><ol>'
           '<li>Admin clicks the edit icon on <b>Door Details</b>. <b>Edit door</b> opens with the door’s details.</li>'
           '<li>Admin changes any field except the door type (FR-05).</li>'
+          '<li>Admin may check <b>Emergency exit</b>. The door is then shown as a green pin on its floor plan in Sites.</li>'
           '<li>Admin clicks <b>Save</b>.</li>'
           '</ol>'
           '<b style="display:block;margin-top:18px">DELETE DOOR</b><ol>'
@@ -1446,7 +1446,6 @@ parts.append(f'''<section class="sec" id="s3"><h2><span class="num">3</span>Modu
 <h3 id="n3-2"><span class="num">3.2</span>Actors</h3>
 {table(['Role', 'Interaction', 'Where'], ACTORS, merge_first=True)}
 <h3 id="frs"><span class="num">3.3</span>Functional Requirements</h3>
-<p class="hint">{FRS_HINT}</p>
 </section>''')
 
 # one sheet per functional requirement: table, diagram, screens, data model, rules
@@ -1552,7 +1551,14 @@ if inline:
 # if anything fails. See docs/srs/_srs_style.py.
 _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..'))
 import _srs_style
-_srs_style.check(_os.path.abspath(__file__), 198, 957)
+_src = open(_os.path.abspath(__file__), encoding='utf-8').read().splitlines()
+_srs_style.check(_os.path.abspath(__file__),
+                 next(n for n, l in enumerate(_src, 1) if l.startswith('# =') and 'DOCUMENT CONTENT' in l),
+                 next(n for n, l in enumerate(_src, 1) if l.startswith('# Page shell')))
 
+import _last_updated
+import _changelog
+html = _changelog.apply(html, out, _last_updated.TOKEN)   # confirmed SRSs only; see _changelog.py
+html = _last_updated.stamp(html, out)
 open(out, 'w', encoding='utf-8').write(html)
 print('ok', out, f'({len(html)//1024} KB)')

@@ -848,6 +848,7 @@
             <button type="button" id="view-template" class="active" role="tab" aria-selected="true">Template</button>
             <button type="button" id="view-example" role="tab" aria-selected="false">Example</button>
           </div>
+          <button class="btn" id="rev-btn" type="button" aria-expanded="false" aria-controls="hubRev" hidden>Revision history <span class="rev-n" id="rev-n"></span></button>
           <a class="btn" id="open-new-tab" href="#" target="_blank" rel="noopener">Open in new tab</a>
           <button class="btn btn-icon" id="reload-btn" type="button" title="Reload preview" aria-label="Reload">&#x21bb;</button>
         </div>
@@ -1636,6 +1637,77 @@
       // Auto-select if there's only one template.
       select(0);
     }
+  </script>
+
+  <!-- Revision history rail. A confirmed SRS in the preview sends its history
+       here (docs/srs/_changelog.py), so the panel opens at the window's right
+       edge like Otus, and the layout makes room for it. -->
+  <style id="hubRevBase">
+    :root{--rev-rail:400px}
+    #hubRev[hidden]{display:none}
+    #rev-btn[hidden]{display:none}
+    #rev-btn{display:inline-flex;align-items:center;gap:6px}
+    #rev-btn[aria-expanded="true"]{background:#F5F4F1}
+    .rev-n{display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:#FFF1D6;border:1px solid #F0D49B;
+      color:#7A4B00;font-size:11px;font-weight:600;line-height:16px;text-align:center}
+    .rev-n:empty{display:none}
+    #hubRev{position:fixed;top:0;right:0;bottom:0;z-index:2147483000;width:min(var(--rev-rail),100vw);
+      overflow:auto;padding:0 22px 28px;background:var(--surface,#fff);border-left:1px solid var(--rule-strong,#CFCBC2);
+      box-shadow:-18px 0 44px -24px rgba(25,25,25,.35);font-family:"IBM Plex Sans",system-ui,sans-serif;color:var(--ink,#191919)}
+    body.rev-docked .layout{width:calc(100vw - var(--rev-rail))}
+    body.ai-docked #hubRev{right:var(--ai-rail,440px)}
+    body.ai-docked.rev-docked .layout{width:calc(100vw - var(--ai-rail,440px) - var(--rev-rail))}
+    @media (max-width:900px){body.rev-docked .layout,body.ai-docked.rev-docked .layout{width:100vw}body.ai-docked #hubRev{right:0}}
+  </style>
+  <aside id="hubRev" aria-label="Revision history" hidden></aside>
+  <script>
+  (function(){
+    var rail=document.getElementById('hubRev'),btn=document.getElementById('rev-btn'),num=document.getElementById('rev-n');
+    var css=null,src=null,data=null;
+    function send(msg){if(src)src.postMessage(msg,'*');}
+    function open(){
+      if(!data)return;
+      if(!css){css=document.createElement('style');document.head.appendChild(css);}
+      css.textContent=data.css||'';
+      rail.innerHTML=data.html;
+      var sw=rail.querySelector('#revShow');if(sw)sw.checked=data.show!==false;
+      rail.hidden=false;document.body.classList.add('rev-docked');btn.setAttribute('aria-expanded','true');
+    }
+    function close(){
+      rail.hidden=true;rail.innerHTML='';document.body.classList.remove('rev-docked');btn.setAttribute('aria-expanded','false');
+    }
+    // A confirmed SRS with a history reports it when it loads; the header button appears.
+    window.addEventListener('message',function(e){
+      var d=e.data;if(!d||d.sentritecRev!=='avail')return;
+      // Only the document loaded in the preview may fill the panel.
+      var main=document.querySelector('.main');
+      if(!main||![].some.call(main.querySelectorAll('iframe'),function(f){return f.contentWindow===e.source;}))return;
+      data=d;src=e.source;num.textContent=d.count||'';btn.hidden=false;
+      if(!rail.hidden)open();                // refresh an open panel after a reload
+    });
+    btn.addEventListener('click',function(){rail.hidden?open():close();});
+    rail.addEventListener('click',function(e){
+      if(e.target.closest('.rev-x')){close();return;}
+      var a=e.target.closest('a[href^="#"]');if(!a)return;
+      e.preventDefault();
+      send({sentritecRevGo:a.getAttribute('href').slice(1)});
+      if(window.innerWidth<=900)close();
+    });
+    rail.addEventListener('change',function(e){
+      if(e.target.id!=='revShow')return;
+      if(data)data.show=e.target.checked;
+      send({sentritecRevShow:e.target.checked});
+    });
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!rail.hidden)close();});
+    // The document that sent the history has left the preview: hide its button and panel.
+    var main=document.querySelector('.main');
+    if(main)new MutationObserver(function(){
+      if(!src)return;
+      var still=[].some.call(main.querySelectorAll('iframe'),function(f){return f.contentWindow===src;});
+      if(still)return;
+      data=null;src=null;btn.hidden=true;num.textContent='';close();
+    }).observe(main,{childList:true,subtree:true});
+  })();
   </script>
 
 
@@ -2668,14 +2740,17 @@ body.ai-docked .lightbox{right:var(--ai-rail,440px)}
   // no position to track: the panel and the greeting take their place from the
   // same corner in CSS.
 
-  // The greeting opens every page: dismissing it clears it for that page only,
-  // so a reload always shows the same welcome.
+  // The greeting shows until the reader first dismisses it. The dismissal is
+  // remembered in this browser, so no page shows the greeting again.
+  var GREET_KEY = 'otus.greetDismissed';
   function dismissGreet(){
     if (!greet || greet.classList.contains('ai-gone')) return;
     greet.classList.add('ai-gone');
+    try { localStorage.setItem(GREET_KEY, '1'); } catch (e) {}
     if (idleTimer){ clearTimeout(idleTimer); idleTimer = null; }
     fab.classList.add('ai-idle');                 // free to idle now
   }
+  try { if (greet && localStorage.getItem(GREET_KEY) === '1') greet.classList.add('ai-gone'); } catch (e) {}
   if (greet){
     greet.style.visibility = 'hidden';
     document.getElementById('ai-greet-x').addEventListener('click', dismissGreet);

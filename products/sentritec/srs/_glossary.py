@@ -122,8 +122,8 @@ TERMS = {
         'The system role. It has access to everything and cannot be changed '
         'or deleted.',
     'Geofence':
-        'The boundary drawn around a building; remote unlock works only '
-        'inside it.',
+        'The circle around a building’s map pin, set by its Geofence '
+        'radius.',
     'Group membership':
         'The link that places a user in a user group and grants them its '
         'door access.',

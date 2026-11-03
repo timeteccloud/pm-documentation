@@ -440,7 +440,8 @@ MODULE = 'Schedules'
 FR_PREFIX = 'FR'
 DOC_TITLE = 'ST051026-5 - SentriTec One - (Schedules) SRS'
 DOC_TITLE_PLAIN = 'ST051026-5 - SentriTec One - (Schedules) SRS'
-BYLINE = 'Prepared (by Siti Aisyah) 05/10/2026; Last Updated 09/10/2026, 3:30 PM'
+from _last_updated import TOKEN as LAST_UPDATED   # the generator fills in the date and time
+BYLINE = 'Prepared (by Siti Aisyah) 05/10/2026; Last Updated ' + LAST_UPDATED
 
 B = '→'
 KIV = lambda t: t
@@ -505,8 +506,6 @@ ACTORS = [
     ('Admin with Schedules access', 'Create', 'Holiday calendars. A holiday calendar cannot be renamed or deleted.'),
     ('Admin with Schedules access', 'Delete', 'Door schedules, door exceptions, access exceptions and holidays.'),
 ]
-FRS_HINT = ('Twelve requirements, in the order of the tabs: FR-01 to FR-03 cover door schedules, FR-04 to FR-06 '
-            'door exceptions, FR-07 to FR-09 access exceptions, and FR-10 to FR-12 holidays and holiday calendars.')
 
 # ---------------------------------------------------------------- diagrams, one per FR
 figures = []
@@ -1435,7 +1434,6 @@ parts.append(f'''<section class="sec" id="s3"><h2><span class="num">3</span>Modu
 <h3 id="n3-2"><span class="num">3.2</span>Actors</h3>
 {table(['Role', 'Interaction', 'Where'], ACTORS, merge_first=True)}
 <h3 id="frs"><span class="num">3.3</span>Functional Requirements</h3>
-<p class="hint">{FRS_HINT}</p>
 </section>''')
 
 # one sheet per functional requirement: table, diagram, screens, data model, rules
@@ -1541,7 +1539,14 @@ if inline:
 # if anything fails. See docs/srs/_srs_style.py.
 _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..'))
 import _srs_style
-_srs_style.check(_os.path.abspath(__file__), 198, 936)
+_src = open(_os.path.abspath(__file__), encoding='utf-8').read().splitlines()
+_srs_style.check(_os.path.abspath(__file__),
+                 next(n for n, l in enumerate(_src, 1) if l.startswith('# =') and 'DOCUMENT CONTENT' in l),
+                 next(n for n, l in enumerate(_src, 1) if l.startswith('# Page shell')))
 
+import _last_updated
+import _changelog
+html = _changelog.apply(html, out, _last_updated.TOKEN)   # confirmed SRSs only; see _changelog.py
+html = _last_updated.stamp(html, out)
 open(out, 'w', encoding='utf-8').write(html)
 print('ok', out, f'({len(html)//1024} KB)')

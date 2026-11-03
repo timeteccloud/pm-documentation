@@ -321,8 +321,8 @@ SHOTS = {
              wait=5000),
     ],
     # Sites: KL HQ — Menara TechHub is selected on load. Tower A's
-    # Level 8 — HR & People Ops has an emergency exit (Interview Room
-    # Door), so the floor shots use it. Map tiles load from the internet.
+    # Level 8 — HR & People Ops has an emergency exit (Level 8 Fire
+    # Exit), so the floor shots use it. Map tiles load from the internet.
     'sites': [
         dict(file='01-site.webp',
              route='/user-admin/sites',
@@ -366,7 +366,7 @@ SHOTS = {
         dict(file='07-door-card.webp',
              route='/user-admin/sites',
              steps=[CLICK_TEXT('Tower A'), CLICK_TEXT('Level 8 — HR & People Ops'),
-                    CLICK('[aria-label="Interview Room Door · Emergency exit"]')],
+                    CLICK('[aria-label="Level 8 Fire Exit · Emergency exit"]')],
              crop=(88, 90, 1745, 935), viewport=(1750, 1280), wait=6000),
         dict(file='08-manage-doors.webp',
              route='/user-admin/sites',

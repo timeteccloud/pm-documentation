@@ -243,7 +243,10 @@ def dtable(headers, rows):
 MODULE = 'Module name'                        # e.g. 'Users & User Groups'
 FR_PREFIX = 'FR'                              # FR ids: FR-01, FR-02 …
 DOC_TITLE = f'&lt;ST&gt;&lt;DDMMYY&gt;-&lt;N&gt; - SentriTec One - ({MODULE}) SRS'   # heading and tab title
-BYLINE = 'Prepared (by [ name ]) DD/MM/YYYY; Last Updated DD/MM/YYYY, H:MM AM'
+_here = _os.path.dirname(_os.path.abspath(__file__))
+_sys.path[:0] = [_here, _os.path.join(_here, '..')]   # beside this file, or docs/srs
+from _last_updated import TOKEN as LAST_UPDATED   # the generator fills in the date and time
+BYLINE = 'Prepared (by [ name ]) DD/MM/YYYY; Last Updated ' + LAST_UPDATED
 
 B = '→'                                   # arrow used in alternate and error paths
 # No KIV marking: an unsettled point is written as ordinary prose, naming what
@@ -308,7 +311,6 @@ ACTORS = [
     ('[ Role ]', 'Receive alert', _ul(['When: [ what happens ]',
                                        'Where: [ which indicator or banner, and its colour ]'])),
 ]
-FRS_HINT = ('[ How many requirements, what they cover, and what each block contains. ]')
 
 # ---------------------------------------------------------------- diagrams, one per FR
 # Flow(lanes, columns): lanes are the rows of the swimlane, in order.
@@ -906,7 +908,6 @@ parts.append(f'''<section class="sec" id="s3"><h2><span class="num">3</span>Modu
 <h3 id="n3-2"><span class="num">3.2</span>Actors</h3>
 {table(['Role', 'Interaction', 'Where'], ACTORS, merge_first=True)}
 <h3 id="frs"><span class="num">3.3</span>Functional Requirements</h3>
-<p class="hint">{FRS_HINT}</p>
 </section>''')
 
 # one sheet per functional requirement: table, diagram, screens, data model, rules
@@ -1012,5 +1013,9 @@ _srs_style.check(_os.path.abspath(__file__),
                  next(n for n, l in enumerate(_src, 1) if l.startswith('# =') and 'DOCUMENT CONTENT' in l),
                  next(n for n, l in enumerate(_src, 1) if l.startswith('# Page shell')))
 
+import _last_updated
+import _changelog
+html = _changelog.apply(html, out, _last_updated.TOKEN)   # confirmed SRSs only; see _changelog.py
+html = _last_updated.stamp(html, out)
 open(out, 'w', encoding='utf-8').write(html)
 print('ok', out, f'({len(html)//1024} KB)')
