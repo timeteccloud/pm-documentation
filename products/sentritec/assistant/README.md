@@ -146,9 +146,8 @@ are adopted in place; otherwise the default is the project-root `mastra.db`.
 An explicit `TURSO_DATABASE_URL` overrides this, with relative file paths resolved
 from the project root. Browser history keeps the original memory thread IDs.
 
-Run `npm test` and `npm run build` in `ts/docs-chatbot` to check the tools,
-installed streaming route, client parser, Markdown, and A2UI contract. The
-automated stream test uses a mock model and does not make provider calls.
+Run `npx tsc --noEmit` and `npm run build` in `ts/docs-chatbot` for type and
+bundle validation.
 
 Keep the API restricted to authorized readers: repository tools make eligible
 source files available to anyone who can call the agent. CORS is not authentication.
@@ -157,8 +156,8 @@ The separate `chatbot/new_ui` console preview remains a scripted demonstration.
 ## Production installation and deployment
 
 `install.sh` configures an enabled `otus-assistant.service`; `deploy.sh` installs
-and promotes a built release. The **Deploy Docs** GitHub workflow runs tests and
-builds the assistant, uploads its private release, calls `deploy.sh`, then copies
+and promotes a built release. The **Deploy Docs** GitHub workflow builds the
+assistant, uploads its private release, calls `deploy.sh`, then copies
 the static documentation. It uses the existing `SERVER_KEY`, `SERVER_HOST`,
 `SERVER_USERNAME`, `SERVER_PORT`, and `SERVER_TARGET` secrets. The SSH user must
 be the same non-root user passed to the installer (for example, `myadmin`).

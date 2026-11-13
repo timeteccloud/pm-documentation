@@ -72,7 +72,7 @@ The index uses `TURSO_DATABASE_URL` when configured, or the project-root `mastra
 
 Run the Express docs server with `npm run serve:docs`, then open [http://localhost:8000](http://localhost:8000). Keep `npm run dev` running in another terminal for the Otus API.
 
-Run `npm test` for repository tool, native stream-route, widget parser/Markdown, and A2UI checks. Tests use temporary fixture repositories and a mock model; no provider calls are made. Run `npx tsc --noEmit` and `npm run build` for type and bundle validation.
+Run `npx tsc --noEmit` and `npm run build` for type and bundle validation.
 
 ## Making it yours
 
