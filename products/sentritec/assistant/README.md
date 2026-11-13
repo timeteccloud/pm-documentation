@@ -210,6 +210,25 @@ It grants the deployment user passwordless sudo only for restarting/stopping
 `otus-assistant.service`; it does not grant general sudo privileges. The service
 runs as that non-root account and loads dotenv through Node, never shell `source`.
 
+If CI connects as `runner`, the sudoers entry must name `runner`, not `myadmin`.
+From a root shell, use `visudo -f /etc/sudoers.d/otus-assistant` and allow only:
+
+```sudoers
+runner ALL=(root) NOPASSWD: /usr/bin/systemctl restart otus-assistant.service, /usr/bin/systemctl stop otus-assistant.service
+```
+
+Verify `command -v systemctl` matches this path, run `visudo -c`, and check the
+policy without restarting anything:
+
+```sh
+sudo -u runner sudo -n -l /usr/bin/systemctl restart otus-assistant.service
+sudo -u runner sudo -n -l /usr/bin/systemctl stop otus-assistant.service
+systemctl show -p User --value otus-assistant.service
+```
+
+The service user must also match the deployment user. The deploy script checks
+restart/stop permission before installing dependencies or promoting a release.
+
 Then run **Actions → Deploy Docs → Run workflow**, or push a committed docs change
 to `main`. The first deployment starts the enabled service; later deployments
 restart it. No `nohup`, open SSH terminal, PM2, or manual process start is needed.

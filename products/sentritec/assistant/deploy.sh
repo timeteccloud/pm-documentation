@@ -13,8 +13,13 @@ root=$(cd -- "$root" && pwd -P)
 [[ $(id -u) == $(stat -c '%u' "$root") ]] || fail 'Run deployment as the non-root SSH user configured by install.sh.'
 archive=$(readlink -f -- "$archive")
 [[ -f $root/shared/.env && -f $root/shared/node-path ]] || fail 'Server environment or Node configuration is missing; rerun install.sh.'
-for command in git python3 flock curl sudo; do
+for command in git python3 flock curl sudo systemctl; do
   command -v "$command" >/dev/null || fail "Missing required command: $command"
+done
+systemctl_bin=$(command -v systemctl)
+for operation in restart stop; do
+  sudo -n -l -- "$systemctl_bin" "$operation" "$service" >/dev/null 2>&1 \
+    || fail "SSH user $(id -un) needs passwordless sudo for: $systemctl_bin $operation $service. Configure /etc/sudoers.d/otus-assistant for this user before retrying."
 done
 node_bin=$(cat "$root/shared/node-path")
 [[ -x $node_bin ]] || fail 'The installed Node executable is unavailable; rerun install.sh.'
@@ -47,9 +52,9 @@ rollback() {
     if [[ -n $previous ]]; then
       ln -s -- "$previous" "$next_link"
       mv -Tf -- "$next_link" "$root/current"
-      sudo -n systemctl restart "$service" || printf 'Rollback restart failed; inspect journalctl -u %s.\n' "$service" >&2
+      sudo -n "$systemctl_bin" restart "$service" || printf 'Rollback restart failed; inspect journalctl -u %s.\n' "$service" >&2
     else
-      sudo -n systemctl stop "$service" || true
+      sudo -n "$systemctl_bin" stop "$service" || true
       [[ ! -L $root/current ]] || rm -- "$root/current"
     fi
   fi
@@ -90,7 +95,7 @@ git -C "$release" add -A
 ln -s -- "$release" "$next_link"
 promoted=true
 mv -Tf -- "$next_link" "$root/current"
-sudo -n systemctl restart "$service"
+sudo -n "$systemctl_bin" restart "$service"
 
 attempts=${OTUS_HEALTH_ATTEMPTS:-30}
 [[ $attempts =~ ^[1-9][0-9]*$ ]] || fail 'OTUS_HEALTH_ATTEMPTS must be a positive integer.'
