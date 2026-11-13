@@ -2,7 +2,8 @@
 """Inject the assistant widget into the docs pages that have no generator.
 
 The four SRS documents get the widget from their own generators (which import
-ASSISTANT from assistant_widget.py). This script covers the rest:
+ASSISTANT from assistant_widget.py). This script also refreshes existing SRS
+widgets without rebuilding their content, and covers the other pages:
 
   - docs/index.html              the knowledge-base hub shell
   - docs/others/*.html           standalone reference pages
@@ -54,6 +55,15 @@ TARGETS = [
     os.path.join('others', 'links.html'),
     os.path.join('pages', 'password-verified.html'),
 ]
+
+# Refresh only existing SRS widgets; their generators remain the content source.
+for directory, _, filenames in os.walk(os.path.join(DOCS, 'srs')):
+    for filename in sorted(filenames):
+        if filename.endswith('.html'):
+            path = os.path.join(directory, filename)
+            with io.open(path, encoding='utf-8') as source:
+                if '<button class="ai-fab"' in source.read():
+                    TARGETS.append(os.path.relpath(path, DOCS))
 
 MARKER = '<button class="ai-fab"'
 # The greeting bubble sits just before the button, so a re-run must start the

@@ -8,6 +8,7 @@
     "dev": "mastra dev",
     "build": "mastra build",
     "start": "mastra start",
+    "test": "node --experimental-strip-types --test src/mastra/tools/repository-tools.test.mjs tests/*.test.mjs ../../widget_*.test.mjs",
     "serve:docs": "node server.js",
     "ingest:docs": "node --env-file-if-exists=.env --experimental-strip-types src/mastra/knowledge/indexer.ts"
   },
