@@ -473,7 +473,7 @@ DATA_MODEL = {
     ('Admin', 'One user who may operate the portal. Not a record of its own: it is a user in Users holding a role.', [
         ('Name', 'Text', 'Yes', '&mdash;', 'The user&rsquo;s first and last name from Users. Shown in the <b>Name</b> column and changed in the Edit User dialog on the user&rsquo;s details page.'),
         ('Email', 'Text', 'Yes', '&mdash;', 'The user&rsquo;s email from Users. Shown in the <b>Email</b> column and changed in the Edit User dialog on the user&rsquo;s details page.'),
-        ('Admin role', 'Link to Admin role', 'Yes', 'Full Access Admin', 'Exactly one. An admin with none set is treated as Full Access Admin.'),
+        ('Admin role', 'Link to Admin role', 'Yes', 'Full Access Admin', 'Exactly one.'),
     ]),
  ],
  'fr2': [
