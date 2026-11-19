@@ -1,6 +1,7 @@
 import { createTool } from '@mastra/core/tools';
 import { z } from 'zod';
-import { DOCS_INDEX_NAME, docsVector, embedTexts } from '../knowledge/indexer';
+import { DOCS_INDEX_NAME, docsVector, embedTexts } from '../knowledge/indexer.ts';
+import { withSourceSurface } from '../ui/source-surface.ts';
 
 export const docsSearchTool = createTool({
   id: 'search_product_docs',
@@ -23,15 +24,19 @@ export const docsSearchTool = createTool({
       minScore: 0.15,
     });
 
-    return {
-      sources: matches.map((match) => ({
+    const sources = matches.map((match) => ({
         text: match.metadata?.text ?? '',
         title: match.metadata?.title ?? 'Sentritec documentation',
         section: match.metadata?.section ?? '',
         source: match.metadata?.source ?? '',
         url: match.metadata?.url ?? '',
         score: match.score,
-      })),
-    };
+      }));
+    return withSourceSurface({ sources }, sources.map((source) => ({
+      title: String(source.section || source.title),
+      path: String(source.source),
+      url: String(source.url),
+      excerpt: String(source.text),
+    })));
   },
 });

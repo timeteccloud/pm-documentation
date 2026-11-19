@@ -12,14 +12,17 @@ import { agent } from './agents/agent';
 import { otusAgent } from './agents/otus';
 import { startScheduleTool, stopScheduleTool } from './tools/schedule-tools';
 import { docsSearchTool } from './tools/docs-search';
+import { findRepositoryFilesTool, searchRepositoryTool, readRepositoryFileTool, searchSrsTool, readSrsTool } from './tools/repository-tools';
 import { docsVector } from './knowledge/indexer';
+import { renderAnswerUiTool } from './tools/answer-ui';
+import { memoryDatabaseUrl } from './storage-config';
 
 export const mastra = new Mastra({
   bundler: {
     externals: ['@duckdb/node-bindings'],
   },
   agents: { agent, otus: otusAgent },
-  tools: { startScheduleTool, stopScheduleTool, docsSearchTool },
+  tools: { startScheduleTool, stopScheduleTool, docsSearchTool, findRepositoryFilesTool, searchRepositoryTool, readRepositoryFileTool, searchSrsTool, readSrsTool, renderAnswerUiTool },
   vectors: { otusDocs: docsVector },
   server: {
     cors: {
@@ -33,7 +36,7 @@ export const mastra = new Mastra({
     id: 'composite-storage',
     default: new LibSQLStore({
       id: 'mastra-storage',
-      url: process.env.TURSO_DATABASE_URL || 'file:./mastra.db',
+      url: memoryDatabaseUrl(),
       authToken: process.env.TURSO_AUTH_TOKEN || undefined,
     }),
     domains: {
