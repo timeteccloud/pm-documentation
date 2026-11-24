@@ -202,6 +202,25 @@ TERMS = {
         'the doors those levels grant.',
     'Validity period':
         'The date range within which a user may open doors.',
+    'Roll call':
+        'A list of the people on a site at one moment, started by an admin '
+        'from a roll call template, showing who is Safe and who is still '
+        'Unknown. It is '
+        'separate from a lockdown.',
+    'Roll call template':
+        'A saved set of roll call settings for one site: its Entrance Doors, '
+        'Exit Doors, Start Time and the users notified.',
+    'Entrance Door':
+        'A door a roll call template names as a way into its site.',
+    'Exit Door':
+        'A door a roll call template names as a way out. Not the same as an emergency exit on a floor plan.',
+    'Counting window':
+        'The stretch of time before a roll call starts in which coming in at '
+        'an Entrance Door puts a person on the roll call. The template’s '
+        'Start Time sets where it begins.',
+    'Temp key holder':
+        'A visitor who opens doors with a temporary key from the Temporary '
+        'Keys module, rather than as a user.',
     'Wi-Fi allow-list':
         'The networks whose connection counts as on-premises for app '
         'unlocks at a building.',

@@ -6,10 +6,9 @@ copy this file, keep the headings, and replace the values.
 
 ## Product
 
-- **Product:** SentriTec One
+- **Product:** Sentritec One. The app is Sentritec Pass. Lowercase t in both, in titles too.
 - **Rule owner:** Aisyah Razali. A correction she makes to SRS wording is a
-  lesson: add it as an example under the principle it belongs to in
-  `writing-rules.md` (or to this file, if it is a house value).
+  lesson, added as "Updating these rules" in `writing-rules.md` says.
 - **Decision owner:** Aisyah Razali settles every point written as `Not yet settled`.
 
 ## SRS references
@@ -21,7 +20,7 @@ counts for a claim is set by principle 1, "Every statement has a source", in
 | Reference | Where | Source for |
 | --- | --- | --- |
 | The prototype | `frontend/src/features/user-admin/` | What the portal shows and does |
-| Decisions agreed with Aisyah | the conversation or note where they were made; name it in the byline | What the system enforces beyond the screen, and anything the prototype does not yet build |
+| Decisions agreed with Aisyah | the conversation or note where they were made. The SRS states the decision as fact: no `(agreed with …)` beside the claim, and nothing in the byline (the byline is `Prepared (by <name>) DD/MM/YYYY; Last Updated …` only) | What the system enforces beyond the screen, and anything the prototype does not yet build |
 | Wireframes | `knowledge-base/` | Intended screens before the prototype builds them (Flow C) |
 | Access Control Structure primer | `docs/srs/access-control-structure.html` | How the modules fit together; decision tables whose inputs come from several modules |
 | Sibling SRSs | `docs/srs/` | Wording and rules to keep consistent |
@@ -39,7 +38,17 @@ page `docs/srs/org-admin-users-srs.html`. Every FR matches its tone and structur
 
 ## Notation
 
-- **Path arrow:** `→`, written `{B}` in the generator: `Condition → what the user sees.`
+One symbol per meaning:
+
+- **`→` means condition → result**, and nothing else. It is used only in alternate
+  and error paths and in the case bullets of a business rule. Written `{B}` in the
+  generator. The path shape is in `methods/behaviour.md`.
+- **`›` is a menu path:** `Settings › Admins & Roles`, `More actions › Edit`.
+  Written `&rsaquo;` in the generator.
+- **A hierarchy is written in words**, never with arrows: `Four levels, from largest
+  to smallest: Site, Building, Floor, Door.` The concept figure shows it; the
+  sentence is the fact.
+- No symbol in an ordinary sentence: a claim, a step or a rule's text.
 - **Requirement ids:** `FR-01`, `FR-02` …; business rules `BR-01`, `BR-02` …,
   numbered continuously across the document.
 - **Empty value:** `—` (a view-only FR's postcondition, an FR with no alternate path).
@@ -81,7 +90,8 @@ filler :: \b(actually|simply|basically|just)\b :: delete it
 
 One shared glossary for every SRS: `docs/srs/_glossary.py`. A glossary change goes
 to every SRS, confirmed ones included — regenerate every generator with `--inline`
-and check that each confirmed document's diff touches only the glossary.
+and check that each confirmed document's diff touches only the glossary. A
+glossary change is not logged in the revision history, so it needs no `--note`.
 
 ## Document status
 

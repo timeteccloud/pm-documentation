@@ -438,8 +438,8 @@ def wrap(text, limit):
 
 MODULE = 'Schedules'
 FR_PREFIX = 'FR'
-DOC_TITLE = 'ST051026-5 - SentriTec One - (Schedules) SRS'
-DOC_TITLE_PLAIN = 'ST051026-5 - SentriTec One - (Schedules) SRS'
+DOC_TITLE = 'ST051026-5 - Sentritec One - (Schedules) SRS'
+DOC_TITLE_PLAIN = 'ST051026-5 - Sentritec One - (Schedules) SRS'
 from _last_updated import TOKEN as LAST_UPDATED   # the generator fills in the date and time
 BYLINE = 'Prepared (by Siti Aisyah) 05/10/2026; Last Updated ' + LAST_UPDATED
 
@@ -447,7 +447,7 @@ B = '→'
 KIV = lambda t: t
 
 # ---------------------------------------------------------------- 1 Introduction
-PURPOSE = ('This document specifies the Schedules page, where the admin sets how each door behaves through the '
+PURPOSE = ('This document specifies the Schedules module of Sentritec One, where the admin sets how each door behaves through the '
            'week and on chosen dates, such as public holidays.')
 SCOPE = [
     '<b>Door schedules:</b> the Door Schedules tab, creating, editing and deleting a schedule.',
@@ -951,7 +951,7 @@ LEGEND = [('step', 'Actor action'), ('decision', 'Check'), ('system', 'System re
 FOOTER = f'Software Requirement Specification — {MODULE}, Sentritec One. [ version ], [ date ].'
 # Page shell taken verbatim from the reviewed SRS (styles, glossary widget, page badge).
 # Edit the document content above, not this.
-SHELL_HEAD = r'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ST220926-1 - SentriTec One - (Dashboard) SRS</title></head><body>
+SHELL_HEAD = r'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ST220926-1 - Sentritec One - (Dashboard) SRS</title></head><body>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
@@ -1063,6 +1063,7 @@ table.sub td p{margin:0 0 6px}
 .col-list li{margin-bottom:5px}
 .col-list li::marker{color:var(--chrome-soft);font-weight:600}
 .state-list{margin:5px 0 2px;padding-left:18px;list-style:disc}
+blockquote.dev-note,blockquote.reader-note{margin:6px 0 2px;padding:6px 12px;border-left:3px solid var(--chrome-soft);background:var(--sunk);color:var(--ink-soft);font-size:12.5px;border-radius:0 4px 4px 0}
 .state-list li{margin-bottom:2px}
 table.sub td p.note{margin:6px 0 0;font-size:12.3px;color:var(--muted)}
 table.sub td ul{margin:0;padding-left:16px}
@@ -1495,7 +1496,7 @@ for i, fg in enumerate(figures):
     for case, beh in RULES.get(fg['id'], []):
         BR[0] += 1
         brs.append((f'<span id="br-{BR[0]:02d}">BR-{BR[0]:02d}</span>', esc(case), beh))
-    rules_html = ('<p class="ui-label">BUSINESS RULES &amp; EDGE CASES</p><div style="overflow-x:auto">'
+    rules_html = ('<p class="ui-label">BUSINESS RULES</p><div style="overflow-x:auto">'
                   + table(['ID', 'Rule', 'Behaviour'], brs, 'sub br') + '</div>') if brs else ''
 
     parts.append(f'''<section class="sec flow-sheet"><div class="flow-block" id="{fg['id']}">

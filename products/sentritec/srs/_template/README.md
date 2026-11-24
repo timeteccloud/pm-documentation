@@ -55,6 +55,9 @@ gate reads its banned words from `house-style.md`.
 Change these in the generator only, and apply the change to every SRS at once so the
 set stays consistent:
 
+- A note for developers (`<blockquote class="dev-note">`) and a note for every
+  reader (`<blockquote class="reader-note">`) share one quote style (left bar, grey
+  background); the CSS is in the shell. The wording rule is in `writing-rules.md`.
 - Masthead title on one line, 22.5px in every document — the size the longest title
   (ST220926-3) needs. A script shrinks it further if a future title is longer.
 - Figures, screenshots and their captions centred. A lone half-width screenshot spans

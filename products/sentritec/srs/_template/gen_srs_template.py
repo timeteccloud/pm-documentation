@@ -242,7 +242,7 @@ def dtable(headers, rows):
 
 MODULE = 'Module name'                        # e.g. 'Users & User Groups'
 FR_PREFIX = 'FR'                              # FR ids: FR-01, FR-02 …
-DOC_TITLE = f'&lt;ST&gt;&lt;DDMMYY&gt;-&lt;N&gt; - SentriTec One - ({MODULE}) SRS'   # heading and tab title
+DOC_TITLE = f'&lt;ST&gt;&lt;DDMMYY&gt;-&lt;N&gt; - Sentritec One - ({MODULE}) SRS'   # heading and tab title
 _here = _os.path.dirname(_os.path.abspath(__file__))
 _sys.path[:0] = [_here, _os.path.join(_here, '..')]   # beside this file, or docs/srs
 from _last_updated import TOKEN as LAST_UPDATED   # the generator fills in the date and time
@@ -354,9 +354,9 @@ FRS = {
            '[ What the system shows in return. ]',
            '[ Where the actor ends up. ]'],
     post='[ End state on success. ]',
-    alt=[f'[ The case ] {B} [ what happens instead ].',
-         f'[ Another case ] {B} [ what happens instead ].'],
-    err=[f'[ Invalid input or refused action ] {B} [ what the user sees; nothing is saved ].']),
+    alt=[f'[ Condition ] {B} [ result ].',
+         f'[ Another condition ] {B} [ result ].'],
+    err=[f'[ Invalid input or refused action ] {B} [ what the actor sees; nothing is saved ].']),
  'fr2': dict(fid='FR-02', name='[ Requirement name ]',
     claim='[ What the actor can do. ]',
     actor='[ Role ]',
@@ -365,7 +365,7 @@ FRS = {
     pre=['[ Precondition. ]'],
     steps=['[ Step. ]', '[ Step. ]'],
     post='[ End state. ]',
-    alt=[f'[ Edge case ] {B} [ behaviour ].']),
+    alt=[f'[ Condition ] {B} [ result ].']),
 }
 
 # ---------------------------------------------------------------- screenshots per FR
@@ -419,7 +419,7 @@ LEGEND = [('step', 'Actor action'), ('decision', 'Check'), ('system', 'System re
 FOOTER = f'Software Requirement Specification — {MODULE}, Sentritec One. [ version ], [ date ].'
 # Page shell taken verbatim from the reviewed SRS (styles, glossary widget, page badge).
 # Edit the document content above, not this.
-SHELL_HEAD = r'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ST220926-1 - SentriTec One - (Dashboard) SRS</title></head><body>
+SHELL_HEAD = r'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ST220926-1 - Sentritec One - (Dashboard) SRS</title></head><body>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
@@ -531,6 +531,7 @@ table.sub td p{margin:0 0 6px}
 .col-list li{margin-bottom:5px}
 .col-list li::marker{color:var(--chrome-soft);font-weight:600}
 .state-list{margin:5px 0 2px;padding-left:18px;list-style:disc}
+blockquote.dev-note,blockquote.reader-note{margin:6px 0 2px;padding:6px 12px;border-left:3px solid var(--chrome-soft);background:var(--sunk);color:var(--ink-soft);font-size:12.5px;border-radius:0 4px 4px 0}
 .state-list li{margin-bottom:2px}
 table.sub td p.note{margin:6px 0 0;font-size:12.3px;color:var(--muted)}
 table.sub td ul{margin:0;padding-left:16px}
@@ -962,7 +963,7 @@ for i, fg in enumerate(figures):
     for case, beh in RULES.get(fg['id'], []):
         BR[0] += 1
         brs.append((f'<span id="br-{BR[0]:02d}">BR-{BR[0]:02d}</span>', esc(case), beh))
-    rules_html = ('<p class="ui-label">BUSINESS RULES &amp; EDGE CASES</p><div style="overflow-x:auto">'
+    rules_html = ('<p class="ui-label">BUSINESS RULES</p><div style="overflow-x:auto">'
                   + table(['ID', 'Rule', 'Behaviour'], brs, 'sub br') + '</div>') if brs else ''
 
     parts.append(f'''<section class="sec flow-sheet"><div class="flow-block" id="{fg['id']}">

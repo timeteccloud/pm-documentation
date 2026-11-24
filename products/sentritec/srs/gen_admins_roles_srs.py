@@ -226,7 +226,7 @@ SCOPE = [
     '<b>Roles:</b> the roles list, and creating, editing or deleting a role.',
     '<b>Permissions:</b> the modules a role has access to, the actions it allows, and the personal information the role may see and change.',
     '<b>Assignment:</b> assigning a role to an admin or to a user who is not yet an admin, and removing it.',
-    '<b>Notifications:</b> the email and the app and portal notifications a user receives when they are made an admin, their role changes, or their admin role is removed.',
+    '<b>Notifications:</b> the email and the app notification a user receives when they are made an admin, their role changes, or their admin role is removed.',
 ]
 # Stated after the list, as exclusions rather than coverage.
 SCOPE_NOTE = ('Adding users, groups and credentials, and making a user an admin from Add User or Edit User, are specified separately, in the '
@@ -271,7 +271,7 @@ ACTORS = [
     ('Full Access Admin', 'Create / edit', 'Admins, roles, the permissions on a role, and which admins hold it.'),
     ('Admin holding a custom role', 'View', 'Only the modules their own role has access to.'),
     ('Admin holding a custom role', 'Create / edit', 'Admins, if their role allows Admins. Roles, if their role allows Roles &amp; Permissions. Both within the limits in <a href="#br-22">BR-22</a>.'),
-    ('User being promoted', 'Receive notification', 'An email (<a href="../mailers/admin-access-granted.html" target="_blank" rel="noopener">Admin Access Granted</a>, <a href="../mailers/admin-role-changed.html" target="_blank" rel="noopener">Admin Role Changed</a> or <a href="../mailers/admin-access-removed.html" target="_blank" rel="noopener">Admin Access Removed</a>), a notification in the Sentritec Pass app, and a notification in the Notifications bell in Sentritec One. They sign in with the account they already have. See <a href="#br-05">BR-05</a>.'),
+    ('User being promoted', 'Receive notification', 'An email (<a href="../mailers/admin-access-granted.html" target="_blank" rel="noopener">Admin Access Granted</a>, <a href="../mailers/admin-role-changed.html" target="_blank" rel="noopener">Admin Role Changed</a> or <a href="../mailers/admin-access-removed.html" target="_blank" rel="noopener">Admin Access Removed</a>) and a notification in the Sentritec Pass app. They sign in with the account they already have. See <a href="#br-05">BR-05</a>.'),
 ]
 FRS_HINT = ('Seven requirements: FR-01 to FR-03 cover the admins, FR-04 to FR-07 cover the roles. Each has its own '
             'screens, records and rules; a flow diagram appears only where the flow branches.')
@@ -543,13 +543,18 @@ RULES = {
      'It never deletes the user, who remains in Users. '
      'They can be made an admin again through <b>Add Admin</b> or <b>Assign as admin</b> in Users.'),
     ('A change to portal access notifies the user',
-     'The user is notified by email, in the Sentritec Pass app, and in the Notifications bell in Sentritec One. '
-     'No invitation is sent. The user signs in with the account they already have.'
-     '<ul><li><b>Made an admin</b> &mdash; &ldquo;You have been assigned as <i>role</i> in Sentritec One, with access to <i>modules</i>.&rdquo; Email: <a href="../mailers/admin-access-granted.html" target="_blank" rel="noopener">Admin Access Granted</a>.</li>'
-     '<li><b>Role changed</b> &mdash; &ldquo;Your role has been updated to <i>role</i>, with access to <i>modules</i>.&rdquo; Email: <a href="../mailers/admin-role-changed.html" target="_blank" rel="noopener">Admin Role Changed</a>.</li>'
-     '<li><b>Admin role removed</b> &mdash; &ldquo;You can no longer sign in to Sentritec One. Your door access and the Sentritec Pass app are not affected.&rdquo; Email: <a href="../mailers/admin-access-removed.html" target="_blank" rel="noopener">Admin Access Removed</a>.</li></ul>'
-     '<i>modules</i> names the modules the role has access to, for example &ldquo;Users, Schedules and Reports&rdquo;. '
-     'For Full Access Admin it is &ldquo;every module of Sentritec One&rdquo;.'),
+     'The user is notified by email and in the Sentritec Pass app. '
+     'No invitation is sent. The user signs in with the account they already have. '
+     'The app notification shows this title and body. '
+     '<i>role</i> is the name of the user&rsquo;s admin role.'
+     '<table class="sub"><thead><tr><th>Scenario</th><th>Title</th><th>Body</th><th>Email</th></tr></thead><tbody>'
+     '<tr><td><b>Made an admin</b></td><td>You are now an admin</td><td>You have been assigned as <i>role</i> in Sentritec One.</td>'
+     '<td><a href="../mailers/admin-access-granted.html" target="_blank" rel="noopener">Admin Access Granted</a></td></tr>'
+     '<tr><td><b>Role changed</b></td><td>Your admin role has changed</td><td>Your role in Sentritec One has been updated to <i>role</i>.</td>'
+     '<td><a href="../mailers/admin-role-changed.html" target="_blank" rel="noopener">Admin Role Changed</a></td></tr>'
+     '<tr><td><b>Admin role removed</b></td><td>You are no longer an admin</td><td>You can no longer sign in to Sentritec One. Your door access is not affected.</td>'
+     '<td><a href="../mailers/admin-access-removed.html" target="_blank" rel="noopener">Admin Access Removed</a></td></tr>'
+     '</tbody></table>'),
  ],
  'fr4': [
     ('The modules',
@@ -833,6 +838,7 @@ section.sec>h2{font-size:26px;padding-bottom:10px;border-bottom:2px solid var(--
 .flow-block h4 .fid{font-family:"IBM Plex Mono",monospace;font-size:12px;color:#fff;background:var(--chrome);border-radius:4px;padding:2px 7px;margin-right:9px;vertical-align:2px}
 table.flow{table-layout:fixed}table.flow thead th:first-child{width:170px}
 table.br td:first-child{width:76px;white-space:nowrap;font-family:"IBM Plex Mono",monospace;font-size:12px}table.br td:nth-child(2){width:24%;font-weight:600;color:var(--ink)}
+table.br table.sub td,table.br table.sub td:first-child{width:auto;white-space:normal;font-family:inherit;font-size:inherit;font-weight:400;color:var(--ink-soft)}
 figure.fig{padding-top:14px}
 figure.fig figcaption{margin-top:8px;font-size:12.8px;color:var(--muted);overflow:visible}
 figure.fig figcaption b{color:var(--ink-soft)}

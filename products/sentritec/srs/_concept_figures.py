@@ -302,3 +302,98 @@ def sites_figures():
         (fig2, 'On the KL HQ map, the site pin and boundary only show where the site is. Each building has its '
                'own geofence, which is checked for app unlocks.'),
     ]
+
+
+# ---------------------------------------------------------------- Roll Call
+
+def roll_call_figures():
+    # Figure 1 — who is on the KL HQ Fire Drill roll call (Start Time 24 hours
+    # ago, Entrance Doors include Main Lobby Entrance, Exit Door Loading Bay
+    # Door). Priya Sharma is a temp key holder in the demo: in at Main Lobby
+    # Entrance 8:40 AM, out at its exit reader 9:30 AM on 19 May 2026.
+    b = []
+    x0, x1 = 210, 560
+    b.append(f'<rect x="{x0}" y="56" width="{x1 - x0}" height="176" rx="8" fill="{GREY_FILL}"/>')
+    b.append(_head(x0, 34, 'COUNTING STARTS'))
+    b.append(_text(x0, 50, '24 hours earlier', size=11.5, fill=MUTED))
+    b.append(_head(x1, 34, 'ROLL CALL STARTS'))
+    b.append(_text(x1, 50, '19 May, 11:48 AM', size=11.5, fill=MUTED))
+    for x in (x0, x1):
+        b.append(f'<path d="M{x} 56 V232" stroke="{FRAME}" stroke-width="1.6" stroke-dasharray="5 4"/>')
+    # Ali: in at an Entrance Door inside the window, has not left
+    b.append(_person(58, 92))
+    b.append(_text(58, 140, 'Ali Rahman', size=12.5, fill=INK, weight='600'))
+    b.append(f'<path d="M100 110 H{x1}" stroke="{ARROW}" stroke-width="3"/>')
+    b.append(f'<circle cx="330" cy="110" r="7" fill="{INK}"/>')
+    b.append(_text(330, 96, 'In at Main Lobby Entrance', size=11.5))
+    b.append(f'<path d="M{x1 + 40} 110 l7 8 l14 -16" fill="none" stroke="{GREEN}" stroke-width="3" '
+             f'stroke-linecap="round" stroke-linejoin="round"/>')
+    b.append(_text(x1 + 50, 140, 'On the roll call', size=12, fill=GREEN, weight='600'))
+    # Priya: in, then out at the door's exit reader
+    b.append(_person(58, 172, filled=False))
+    b.append(_text(58, 220, 'Priya Sharma', size=12.5, fill=INK, weight='600'))
+    b.append(f'<path d="M100 190 H430" stroke="{ARROW}" stroke-width="3"/>')
+    b.append(f'<circle cx="290" cy="190" r="7" fill="{INK}"/>')
+    b.append(_text(290, 176, 'In at Main Lobby Entrance', size=11.5))
+    b.append(f'<circle cx="430" cy="190" r="7" fill="none" stroke="{INK}" stroke-width="2"/>')
+    b.append(_text(430, 214, 'Out at Main Lobby Entrance (exit reader)', size=11.5))
+    mx = x1 + 51
+    b.append(f'<path d="M{mx - 9} 181 l18 18 M{mx + 9} 181 l-18 18" stroke="{RED}" stroke-width="3" '
+             f'stroke-linecap="round"/>')
+    b.append(_text(mx, 222, 'Not on it', size=12, fill=RED, weight='600'))
+    fig1 = _svg(720, 250, 'Ali came in at Main Lobby Entrance after counting starts and has not left, so he is '
+                'on the roll call; Priya Sharma came in and went out again, so she is not', ''.join(b))
+
+    # Figure 2 — the KL HQ Fire Drill template's doors: Ali comes in at Main
+    # Lobby Entrance (an Entrance Door) and is Unknown; he presents his
+    # credential at Loading Bay Door (the Exit Door) on the way to the
+    # assembly point and becomes Safe.
+    AMBER = '#B45309'
+    b = []
+    b.append(_head(290, 34, 'KL HQ'))
+    b.append(_head(655, 34, 'SAFE'))
+    b.append(f'<rect x="130" y="50" width="320" height="280" rx="8" fill="{GREY_FILL}" stroke="{FRAME}" stroke-width="1.6"/>')
+    b.append(f'<rect x="610" y="50" width="90" height="280" rx="10" fill="{GREEN_FILL}" stroke="{GREEN}" stroke-width="1.6"/>')
+    # In at the Entrance Door.
+    b.append(_text(64, 126, 'Main Lobby', size=12, fill=INK, weight='600'))
+    b.append(_text(64, 141, 'Entrance', size=12, fill=INK, weight='600'))
+    b.append(_arrow(16, 170, 128))
+    b.append(_head(64, 200, 'ENTRANCE'))
+    b.append(_head(64, 215, 'DOOR'))
+    b.append(f'<rect x="120" y="136" width="20" height="68" rx="3" fill="#FFFFFF" stroke="{INK}" stroke-width="2"/>')
+    # Ali inside, Unknown, with three ways out to Safe.
+    b.append(_person(205, 150))
+    b.append(_text(205, 198, 'Ali Rahman', size=12.5, fill=INK, weight='600'))
+    b.append(_text(205, 215, 'Unknown', size=12, fill=AMBER, weight='600'))
+    ox, oy = 236, 165
+    b.append(f'<path d="M{ox} {oy} L440 90" stroke="{ARROW}" stroke-width="3"/>')
+    for y in (190, 290):
+        b.append(f'<path d="M{ox} {oy} L450 {y}" stroke="{ARROW}" stroke-width="3" stroke-dasharray="7 5"/>')
+    # 1 — through the Exit Door (solid).
+    b.append(f'<rect x="440" y="56" width="20" height="68" rx="3" fill="#FFFFFF" stroke="{INK}" stroke-width="2"/>')
+    b.append(_arrow(462, 90, 608))
+    # 2, 3 — not through a door (dashed).
+    for y in (190, 290):
+        b.append(f'<path d="M450 {y} H586" stroke="{ARROW}" stroke-width="3" stroke-dasharray="7 5"/>')
+        b.append(f'<path d="M584 {y - 10} L606 {y} L584 {y + 10} Z" fill="{ARROW}"/>')
+    for y, head, sub in ((90, 'Loading Bay Door', 'EXIT DOOR'),
+                         (190, 'Sentritec Pass', 'taps I&#8217;m safe'),
+                         (290, 'An admin', 'clicks Mark Safe')):
+        b.append(_text(530, y - 26, head, size=12.5, fill=INK, weight='600'))
+        if sub == 'EXIT DOOR':
+            b.append(_head(530, y + 28, sub))
+        else:
+            b.append(_text(530, y - 11, sub, size=11.5, fill=MUTED))
+    b.append(_person(655, 150))
+    b.append(_text(655, 198, 'Ali Rahman', size=12.5, fill=INK, weight='600'))
+    b.append(_text(655, 215, 'Safe', size=12, fill=GREEN, weight='600'))
+    fig2 = _svg(720, 344, 'Ali comes in at Main Lobby Entrance, an Entrance Door, and is Unknown. He becomes Safe when '
+                'he presents his credential at Loading Bay Door, the Exit Door, when he taps I am safe in Sentritec '
+                'Pass, or when an admin clicks Mark Safe', ''.join(b))
+
+    return [
+        (fig1, 'KL HQ Fire Drill counts everyone who came in at an Entrance Door after counting starts and has '
+               'not left. Ali is on the roll call; Priya Sharma, who went out again, is not.'),
+        (fig2, 'The KL HQ Fire Drill template&rsquo;s doors. Ali comes in at Main Lobby Entrance and is Unknown. '
+               'He becomes Safe in one of three ways: at Loading Bay Door, in Sentritec Pass, or by an admin.'),
+    ]

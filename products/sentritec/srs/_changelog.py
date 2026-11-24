@@ -15,7 +15,8 @@ highlights are measured against.
 How it works, each time a generator writes a confirmed SRS:
 
 1. The content is cut into parts at its anchors: each section and subsection,
-   FR, BR, data model and figure, plus the glossary.
+   FR, BR, data model and figure. The glossary is not a part: it is shared by
+   every SRS, so a glossary change logs nothing.
 2. Each part is compared with the text saved in changelog/<page>.json.
    The first run after a document is confirmed must say so with --baseline:
    it saves the text as the baseline and logs nothing. Without --baseline, a
@@ -24,7 +25,10 @@ How it works, each time a generator writes a confirmed SRS:
        python gen_users_srs.py org-admin-users-srs.html --inline --note "..."
    Without one, the generator lists the changed parts and stops without writing.
    The note is checked against the banned words, like the rest of the SRS.
-4. The entry (date and time, changed parts, note) is saved, and the page gets:
+4. The entry (date and time, changed parts, note) is saved. Entries not yet
+   committed are one change in progress: the new entry is merged into them, so
+   a commit adds one entry, with one note per part. A part changed twice
+   before the commit keeps both notes, joined by "; ". The page then gets:
    - a Revision history side panel (button under Glossary) and, for print
      only, appendix A, both listing every entry, newest first,
      grouped by version;
@@ -44,6 +48,7 @@ import html as _html
 import json
 import os
 import re
+import subprocess
 import sys
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
@@ -51,7 +56,6 @@ _INDEX = os.path.join(_HERE, '..', 'index.html')
 
 # Anchors that start a part, in the order they appear in the page.
 _ANCHOR = re.compile(r'<(\w+)[^>]*\sid="(s\d+|n\d+-\d+|frs|fr-\d+|br-\d+|ent-[a-z0-9-]+|fig-\d+)"[^>]*>')
-_GLOSS = re.compile(r'<dl id="glossList">.*?</dl>', re.S)
 _NON_CONTENT = re.compile(r'<script\b.*?</script>|<style\b.*?</style>', re.S)
 _B64 = re.compile(r'(;base64,)([A-Za-z0-9+/=]{40,})')
 _TOKEN = re.compile(r'<[^>]+>|[^<\s]+\s*|\s+')
@@ -109,10 +113,18 @@ def _norm(chunk):
     return _B64.sub(lambda m: m.group(1) + '#' + hashlib.sha1(m.group(2).encode()).hexdigest()[:16], chunk)
 
 
+def _content_end(page_html):
+    """Where the document's last section closes. The Otus widget after it has
+    sections of its own, so this is the last <section class="sec">, not the last
+    </section> in the page."""
+    last = page_html.rfind('<section class="sec')
+    return -1 if last < 0 else page_html.find('</section>', last)
+
+
 def _parts(page_html):
     """{anchor id: (label, stored content, start, end)} for every part."""
     start = page_html.find('id="s1"')
-    end = page_html.rfind('</section>')
+    end = _content_end(page_html)
     if start < 0 or end < 0:
         return {}
     marks = [(m.start(), m.group(1), m.group(2)) for m in _ANCHOR.finditer(page_html[:end], start - 40)]
@@ -120,10 +132,22 @@ def _parts(page_html):
     for i, (at, tag, aid) in enumerate(marks):
         stop = marks[i + 1][0] if i + 1 < len(marks) else end
         parts[aid] = (_label(tag, aid, page_html, at), _norm(page_html[at:stop]), at, stop)
-    gloss = _GLOSS.search(page_html)
-    if gloss:
-        parts['glossary'] = ('Glossary', _norm(gloss.group(0)), gloss.start(), gloss.end())
     return parts
+
+
+def _drop_glossary(log):
+    """Remove the glossary from a log written before it stopped being a part."""
+    had = 'glossary' in log['parts'] or 'glossary' in log['base']['parts']
+    log['parts'].pop('glossary', None)
+    log['base']['parts'].pop('glossary', None)
+    entries = []
+    for e in log['entries']:
+        kept = [c for c in e['changed'] if c[0] != 'glossary']
+        had = had or len(kept) != len(e['changed'])
+        if kept:
+            entries.append(dict(e, changed=kept))
+    log['entries'] = entries
+    return had
 
 
 def _stored(parts):
@@ -142,6 +166,44 @@ def _save(out, log):
     with open(_log_path(out), 'w', encoding='utf-8', newline='\n') as f:
         json.dump(log, f, ensure_ascii=False, indent=1)
         f.write('\n')
+
+
+def _committed(out):
+    """The date and time of each entry in the log in git HEAD; None outside git."""
+    path = _log_path(out)
+    try:
+        top = subprocess.run(['git', 'rev-parse', '--show-toplevel'], cwd=os.path.dirname(path),
+                             capture_output=True, text=True, check=True).stdout.strip()
+        rel = os.path.relpath(path, top).replace(os.sep, '/')
+        r = subprocess.run(['git', 'show', f'HEAD:{rel}'], cwd=top,
+                           capture_output=True, text=True, encoding='utf-8')
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    if r.returncode != 0:                       # the log is not committed yet
+        return set()
+    return {e['at'] for e in json.loads(r.stdout).get('entries', [])}
+
+
+def _merge_pending(log, out, version):
+    """Merge the entries not yet committed, of this version, into the last one."""
+    done = _committed(out)
+    if done is None:
+        return
+    pending = [e for e in log['entries'] if e['at'] not in done and e['version'] == version]
+    if len(pending) < 2:
+        return
+    rows = {}
+    for e in pending:
+        for aid, label, note in e['changed']:
+            if aid in rows:
+                pieces = rows[aid][1].split('; ')
+                pieces += [x for x in note.split('; ') if x not in pieces]
+                rows[aid] = [label, '; '.join(pieces)]
+            else:
+                rows[aid] = [label, note]
+    merged = {'at': pending[-1]['at'], 'version': version,
+              'changed': [[aid, label, note] for aid, (label, note) in rows.items()]}
+    log['entries'] = [e for e in log['entries'] if not any(e is p for p in pending)] + [merged]
 
 
 def baseline(page_html, out, version):
@@ -213,6 +275,8 @@ def apply(page_html, out, token=None):
         print(f'  changelog: baseline saved for {page}')
         return page_html
     log = json.load(open(_log_path(out), encoding='utf-8'))
+    if _drop_glossary(log):
+        _save(out, log)
     if log['base']['version'] != version:      # a new version starts from the last state
         log['base'] = {'version': version, 'parts': log['parts']}
         _save(out, log)
@@ -235,6 +299,7 @@ def apply(page_html, out, token=None):
         at = datetime.datetime.now().strftime('%d/%m/%Y, %I:%M %p')
         log['entries'].append({'at': at, 'version': version,
                                'changed': [[aid, label, notes[aid]] for aid, label in changed]})
+        _merge_pending(log, out, version)
         log['parts'] = _stored(now)
         _save(out, log)
         print(f'  changelog: {len(changed)} part(s) logged')
@@ -348,6 +413,7 @@ _CSS = ('<style id="revCss">mark.chg{background:#FFE9A8;color:inherit;padding:0 
         'a.rev-item:hover{border-color:var(--chrome-soft,#8389B5);background:#FAFAFC}'
         '.rev-item b{display:block;font-size:13px;font-weight:600;color:var(--chrome,#454B6B)}'
         '.rev-item span{display:block;margin-top:3px;font-size:12.8px;line-height:1.5;color:var(--ink-soft)}'
+        '.rev-points{margin:0;padding-left:18px}.rev-points li+li{margin-top:2px}'
         'body.rev-docked{margin-right:var(--rev-rail)}'
         'body.rev-docked .toc-bar,body.rev-docked .lightbox{right:var(--rev-rail)}'
         'body.rev-docked .gloss-fab,body.rev-docked .zoom-ctl{right:calc(var(--rev-rail) + 18px)}'
@@ -373,6 +439,14 @@ _CHEVRON = ('<svg class="rev-chev" width="18" height="18" viewBox="0 0 24 24" fi
             'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>')
 
 
+def _note_html(note):
+    """A note; one made of several points ("a; b") is a bullet list."""
+    points = [x for x in note.split('; ') if x]
+    if len(points) < 2:
+        return _html.escape(note)
+    return '<ul class="rev-points">' + ''.join(f'<li>{_html.escape(x)}</li>' for x in points) + '</ul>'
+
+
 def _changes(entry):
     """(anchor id, label, note) for each part an entry changed."""
     return [(c[0], c[1], c[2] if len(c) > 2 else entry.get('note', '')) for c in entry['changed']]
@@ -395,7 +469,7 @@ def _render(page_html, log, version, now):
     for aid in sorted(latest, key=lambda a: now[a][2], reverse=True):
         _, stored, start, stop = now[aid]
         raw = page_html[start:stop]
-        if aid == 'glossary' or aid not in base or _NON_CONTENT.search(raw) or base[aid][1] == stored:
+        if aid not in base or _NON_CONTENT.search(raw) or base[aid][1] == stored:
             continue
         page_html = page_html[:start] + _highlight(raw, base[aid][1], aid) + page_html[stop:]
 
@@ -409,11 +483,11 @@ def _render(page_html, log, version, now):
             rows.append(f'<p class="rev-ver">{_html.escape(current)}</p><div style="overflow-x:auto">'
                         '<table class="sub rev"><thead><tr><th>Date</th><th>Changed</th><th>Note</th></tr></thead><tbody>')
         for k, (aid, label, note) in enumerate(_changes(e)):
-            part = (f'<a href="#{aid}">{_html.escape(label)}</a>' if aid in now and aid != 'glossary'
+            part = (f'<a href="#{aid}">{_html.escape(label)}</a>' if aid in now
                     else _html.escape(label))
             rid = f' id="chg-{n}"' if k == 0 else ''
             rows.append(f'<tr{rid}><td>{_html.escape(e["at"])}</td><td>{part}</td>'
-                        f'<td>{_html.escape(note)}</td></tr>')
+                        f'<td>{_note_html(note)}</td></tr>')
     rows.append('</tbody></table></div>')
     # On screen the side panel holds the history; the appendix is for print and PDF only.
     appendix = ('<section class="sec" id="changelog"><h2><span class="num">A</span>Revision history</h2>'
@@ -422,7 +496,7 @@ def _render(page_html, log, version, now):
                 'are <mark class="chg chg-key">highlighted</mark>, and removed words are '
                 '<del class="chg-del chg-key">struck through</del>.</p>'
                 + ''.join(rows) + '</section>')
-    end = page_html.rfind('</section>') + len('</section>')
+    end = _content_end(page_html) + len('</section>')
     page_html = page_html[:end] + '\n' + appendix + page_html[end:]
     page_html = page_html.replace('</nav>', '<a href="#changelog"><span class="k">A</span>Revision history</a></nav>', 1)
     # A button under Glossary that opens a summary: each entry links to the parts it changed.
@@ -449,8 +523,8 @@ def _render(page_html, log, version, now):
         items.append(f'<div class="rev-group"><p class="rev-at">{_html.escape(e["at"])}</p>')
         group = True
         for aid, label, note in _changes(e):
-            body = f'<b>{_html.escape(label)}</b><span>{_html.escape(note)}</span>'
-            items.append(f'<a class="rev-item" href="#{aid}">{body}{_CHEVRON}</a>' if aid in now and aid != 'glossary'
+            body = f'<b>{_html.escape(label)}</b><span>{_note_html(note)}</span>'
+            items.append(f'<a class="rev-item" href="#{aid}">{body}{_CHEVRON}</a>' if aid in now
                          else f'<div class="rev-item">{body}</div>')
     if group:
         items.append('</div>')

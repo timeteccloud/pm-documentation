@@ -63,11 +63,22 @@ document already exists, edit that one; do not start a second.
 | --- | --- |
 | `references/writing-rules.md` | The writing rules. Read first. |
 | `references/house-style.md` | This team's values for the rules. Replace it to use the skill for another team. |
+| `references/methods/` | How to write each kind of section: what to read, the steps, a model, and when it is done. See "Which method" below. |
 | `scripts/gen_srs_template.py` | The generator: swimlane renderer, page shell, and the content blocks to fill. |
 | `scripts/_srs_style.py` | The style gate the generator runs before writing. Keep it beside the generator copy. |
 | `scripts/_last_updated.py` | Fills in the byline's Last Updated date and time. Keep it beside the generator copy. |
 | `scripts/_changelog.py` | The revision history of a confirmed SRS. Keep it beside the generator copy. |
 | `README.md` | Running the generator and the house rules of the page shell. |
+
+**Which method.** The principles in `writing-rules.md` apply to every section. A
+method adds how to write one kind of section:
+
+| Writing | Read |
+| --- | --- |
+| An FR's claim, trigger, steps, postcondition, paths, notes | `methods/behaviour.md` |
+| Business rules, decision tables, the data model | `methods/rules-and-data.md` |
+| Checking that the rules hold up in every situation | `methods/logic-check.md` |
+| Sections 1–3.2, the glossary | the Reference part of `writing-rules.md` (methods to come) |
 
 ## Revision history
 
@@ -117,7 +128,9 @@ source *before* changing the words. Most review findings are not style; they are
 statements no one checked.
 
 **Flow C** is planning-led: the document is the specification the UI gets built to.
-Write the FRs and the data model together, leave the screenshot list empty, never
+Write the FRs and the data model together, then run the logic check in
+`references/methods/logic-check.md` on the FRs and business rules, and settle its gaps
+with the decision owner. Leave the screenshot list empty, never
 mock a screen up or describe one as though it exists, and say plainly where a
 layout decision is still open. Prefer a flow diagram to a described screen. When
 the module is built, run Flow A over the document.
@@ -138,7 +151,7 @@ concept figures, then 3.3 Functional Requirements.
    state.
 4. **The spec table** — Actor · Surface · Trigger · Preconditions · Main steps ·
    Postcondition · Alternate paths · Error paths (only when the FR has one). Paths
-   read `Condition → what the user sees.`
+   follow `references/methods/behaviour.md`.
 5. **Screens** — the screenshots for this requirement, one carousel when there are
    several.
 6. **Data model** — one table per entity: Field · Type · Required · Default ·

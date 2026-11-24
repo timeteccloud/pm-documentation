@@ -243,8 +243,8 @@ def dtable(headers, rows):
 
 MODULE = 'Sites'
 FR_PREFIX = 'FR'
-DOC_TITLE = 'ST021026-5 - SentriTec One - (Sites) SRS'
-DOC_TITLE_PLAIN = 'ST021026-5 - SentriTec One - (Sites) SRS'
+DOC_TITLE = 'ST021026-5 - Sentritec One - (Sites) SRS'
+DOC_TITLE_PLAIN = 'ST021026-5 - Sentritec One - (Sites) SRS'
 from _last_updated import TOKEN as LAST_UPDATED   # the generator fills in the date and time
 BYLINE = ('Prepared (by Siti Aisyah) 02/10/2026; Last Updated ' + LAST_UPDATED + '. '
           'Sources: the prototype, and decisions agreed with Aisyah Razali on 06/10/2026 and 23/10/2026')
@@ -276,17 +276,17 @@ SCOPE_ELSEWHERE = [
     ('A door and its reader', 'Doors module', f'{DOORS_SRS}; <a href="#br-14">BR-14</a>'),
     ('Whether a door is an emergency exit', 'Doors module', f'{DOORS_SRS}; <a href="#br-12">BR-12</a>'),
     ('Whether the Sentritec Pass app must be inside the building&rsquo;s geofence',
-     'Settings &rarr; Mobile Restriction &rarr; Geofencing', '<a href="#br-07">BR-07</a>'),
+     'Settings &rsaquo; Mobile Restriction &rsaquo; Geofencing', '<a href="#br-07">BR-07</a>'),
     ('Whether the Sentritec Pass app must be on a network in the building&rsquo;s Wi-Fi allow-list',
-     'Settings &rarr; Mobile Restriction &rarr; WiFi Networks', '<a href="#br-08">BR-08</a>'),
+     'Settings &rsaquo; Mobile Restriction &rsaquo; WiFi Networks', '<a href="#br-08">BR-08</a>'),
 ]
 # Every SRS shares one glossary — see docs/srs/_glossary.py.
 GLOSSARY = glossary()
 
 # ---------------------------------------------------------------- 2 System Overview
 PERSPECTIVE = ('Sentritec One is the web portal organisations use to manage access control. The Sites module is '
-               'where an admin records the organisation&rsquo;s sites, buildings and floors, and sees where each '
-               'door is on its floor.')
+               'where an admin records the organisation&rsquo;s sites, buildings and floors, and marks where each '
+               'door is on its floor plan.')
 OVERVIEW_SHOT = None
 ROLES = [
     ('User Admin', '<ul style="margin:0;padding-left:18px"><li>Adds, edits and deletes sites, buildings and floors</li>'
@@ -433,7 +433,7 @@ FRS = {
     alt=[f'The building has no floors {B} the page shows no floor drawing and no Details panel.',
          f'The building has no geofence {B} the Details panel shows no <b>Coordinates</b> or <b>Geofence radius</b>.',
          f'The building has no address {B} the Details panel shows no <b>About</b> section.',
-         f'WiFi Networks is off in Settings &rarr; Mobile Restriction {B} the Wi-Fi allow-list section is hidden.',
+         f'WiFi Networks is off in Settings &rsaquo; Mobile Restriction {B} the Wi-Fi allow-list section is hidden.',
          f'The allow-list is empty {B} the section shows <b>No networks assigned. Mobile unlocks will rely on the '
          f'geofence alone.</b>']),
 
@@ -475,7 +475,7 @@ FRS = {
     surface='Web',
     trigger='The admin clicks <b>Add</b> in the Wi-Fi allow-list section of a building&rsquo;s Details panel, or '
             'the remove icon on a network.',
-    pre=['The building is selected.', 'WiFi Networks is on in Settings &rarr; Mobile Restriction.'],
+    pre=['The building is selected.', 'WiFi Networks is on in Settings &rsaquo; Mobile Restriction.'],
     steps='<b>ADD</b><ol>'
           '<li>Admin clicks <b>Add</b>. The <b>Add Wi-Fi</b> dialog lists the registered networks the building '
           'does not allow yet.</li>'
@@ -671,7 +671,7 @@ DATA_MODEL = {
 RULES = {
  'fr1': [
     ('The structure is fixed',
-     'Four levels: Site &rarr; Building &rarr; Floor &rarr; Door. A floor belongs to one building and a '
+     'Four levels, from largest to smallest: Site, Building, Floor, Door. A floor belongs to one building and a '
      'building to one site. A door belongs to at most one floor; it has none after its floor is deleted '
      '(<a href="#br-16">BR-16</a>). A level cannot contain another of the same level.'),
     ('How the counts are worked out',
@@ -707,21 +707,21 @@ RULES = {
  ],
  'fr4': [
     ('A building’s geofence restricts app unlocks',
-     'While Geofencing is on in Settings &rarr; Mobile Restriction, the Sentritec Pass app unlocks a door only for '
+     'While Geofencing is on in Settings &rsaquo; Mobile Restriction, the Sentritec Pass app unlocks a door only for '
      'a user inside the geofence of the door&rsquo;s building. For example, Ali cannot unlock a Tower A door from '
      'the app while he is outside Tower A&rsquo;s geofence. A keycard, PIN or face at the reader is not checked '
-     'against the geofence. A user or user group listed with <b>Exempt from GPS</b> in Settings &rarr; Mobile '
-     'Restriction &rarr; <b>Exemptions</b> is not checked against the geofence either.'),
+     'against the geofence. A user or user group listed with <b>Exempt from GPS</b> in Settings &rsaquo; Mobile '
+     'Restriction &rsaquo; <b>Exemptions</b> is not checked against the geofence either.'),
  ],
  'fr5': [
     ('A building’s Wi-Fi allow-list restricts app unlocks',
-     'While WiFi Networks is on in Settings &rarr; Mobile Restriction, the Sentritec Pass app unlocks a door only '
+     'While WiFi Networks is on in Settings &rsaquo; Mobile Restriction, the Sentritec Pass app unlocks a door only '
      'from a phone connected to a network on the allow-list of the door&rsquo;s building. A keycard, PIN or face '
      'at the reader is not checked against the allow-list. A user or user group listed with <b>Exempt from '
-     'WiFi</b> in Settings &rarr; Mobile Restriction &rarr; <b>Exemptions</b> is not checked against the '
+     'WiFi</b> in Settings &rsaquo; Mobile Restriction &rsaquo; <b>Exemptions</b> is not checked against the '
      'allow-list either.'),
     ('Which networks can be added',
-     'Any network registered in Settings &rarr; Mobile Restriction &rarr; WiFi Networks that the building does not '
+     'Any network registered in Settings &rsaquo; Mobile Restriction &rsaquo; WiFi Networks that the building does not '
      'allow yet. Settings holds the list of the organisation&rsquo;s networks; a network can be added to any '
      'number of buildings.'),
  ],
@@ -879,6 +879,7 @@ table.sub td p{margin:0 0 6px}
 .col-list li{margin-bottom:5px}
 .col-list li::marker{color:var(--chrome-soft);font-weight:600}
 .state-list{margin:5px 0 2px;padding-left:18px;list-style:disc}
+blockquote.dev-note,blockquote.reader-note{margin:6px 0 2px;padding:6px 12px;border-left:3px solid var(--chrome-soft);background:var(--sunk);color:var(--ink-soft);font-size:12.5px;border-radius:0 4px 4px 0}
 .state-list li{margin-bottom:2px}
 table.sub td p.note{margin:6px 0 0;font-size:12.3px;color:var(--muted)}
 table.sub td ul{margin:0;padding-left:16px}
@@ -1337,7 +1338,7 @@ for i, fg in enumerate(figures):
     for case, beh in RULES.get(fg['id'], []):
         BR[0] += 1
         brs.append((f'<span id="br-{BR[0]:02d}">BR-{BR[0]:02d}</span>', esc(case), beh))
-    rules_html = ('<p class="ui-label">BUSINESS RULES &amp; EDGE CASES</p><div style="overflow-x:auto">'
+    rules_html = ('<p class="ui-label">BUSINESS RULES</p><div style="overflow-x:auto">'
                   + table(['ID', 'Rule', 'Behaviour'], brs, 'sub br') + '</div>') if brs else ''
 
     parts.append(f'''<section class="sec flow-sheet"><div class="flow-block" id="{fg['id']}">
