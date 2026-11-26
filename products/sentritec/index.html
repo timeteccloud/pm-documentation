@@ -779,6 +779,7 @@
           <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="7 9 12 4 17 9"></polyline><polyline points="7 15 12 20 17 15"></polyline></svg>
         </button>
         <div class="folder-menu" id="folder-menu" role="listbox" hidden>
+          <button type="button" data-folder="user-guide" role="option">User Guide</button>
           <button type="button" data-folder="srs" class="active" role="option">SRS (Software Requirement)</button>
           <button type="button" data-folder="mailers" role="option">Mailer Templates</button>
           <button type="button" data-folder="others" role="option">Others</button>
@@ -1129,6 +1130,16 @@
         ],
       },
 
+      // --- User Guide (folder: task-based guides, built by user-guide/build_guides.py) ---
+      {
+        folder: 'user-guide',
+        category: 'User Admin Portal',
+        file: 'user-guide/manage-users-and-user-groups.html',
+        label: 'Manage users and user groups',
+        draft: true,
+        description: 'Every task on the Users page: add and import users, give them credentials, find, invite, edit and delete users, and create and manage user groups.',
+      },
+
       // --- Others (folder: standalone pages and reference material, not mailers) ---
       {
         folder: 'others',
@@ -1182,7 +1193,7 @@
     // ------- Folder switcher (sidebar header dropdown) -------
     // Header shows the short name; the dropdown carries the longer
     // "SRS (Software Requirement)" label in its button text.
-    const FOLDERS = { mailers: 'Mailer Templates', srs: 'SRS', others: 'Others' };
+    const FOLDERS = { 'user-guide': 'User Guide', mailers: 'Mailer Templates', srs: 'SRS', others: 'Others' };
     // SRS is the hub's default view; switch folders via the header.
     let currentFolder = 'srs';
     const folderSwitch = document.getElementById('folder-switch');
@@ -2284,7 +2295,7 @@ body.ai-docked .lightbox{right:var(--ai-rail,440px)}
   // ---------------- the agent ----------------
   // The docs root, as a path. The hub sits at the root; SRS, standalone and
   // reference pages sit one folder below it.
-  var DOCS_ROOT = location.pathname.replace(/\/(srs|others|pages)\/[^\/]*$/, '/')
+  var DOCS_ROOT = location.pathname.replace(/\/(srs|user-guide|others|pages)\/[^\/]*$/, '/')
                                    .replace(/[^\/]*$/, '');
 
   // Replies are Markdown. Rendered here with a small, escape-first parser:

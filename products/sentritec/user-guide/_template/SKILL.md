@@ -1,0 +1,186 @@
+---
+name: writing-user-guide
+description: Write or edit a task-based user guide for Sentritec One (User Admin Portal, Partner Portal, SentriTec Admin) or Sentritec Pass — one guide per module, one section per task, numbered steps with the exact UI labels, real screenshots, built from Markdown into an HTML page in docs/user-guide/. Use when asked to write, extend, edit or proofread a user guide, help article, how-to or walkthrough, even a one-word change.
+---
+
+# Writing a Sentritec user guide
+
+A user guide covers one module (one page of the portal, such as Users) and tells
+the reader how to do each task on it. An SRS says
+what the system must do; a guide says what to click. Both describe the same
+screens, so a guide never contradicts the SRS or the prototype.
+
+## Before you write a single word
+
+Read `references/style-guide.md` and `references/template-how-to.md` in full —
+before a new guide, before an edit, and before a one-word fix. They are the only
+copy of the rules.
+
+The rules come down to five principles:
+
+1. **Every step has a source.** The prototype's code (`frontend/src/`) is the
+   source for every label, menu path, field and result. A guide describes only
+   what is built. If a feature is not built, there is no guide for it yet.
+2. **One guide per module, one section per task.** The guide's title names the
+   module's job (`Manage users and user groups`). Each task (`Add a user`) is its
+   own section with its own steps, so a reader can jump straight to it.
+3. **One action per step.** The step names the control letter for letter, in
+   bold. The result goes after the action, in italics.
+4. **Write for the reader, not the developer.** Second person, present tense,
+   the short common word. No internal terms (`payload`, `endpoint`, `modal`,
+   `state`, `FR-03`).
+5. **One name per thing.** The same UI word everywhere, spelled as the screen
+   spells it; the same product names everywhere (`Sentritec One`, `Sentritec
+   Pass` — lowercase t).
+
+**The final check is a reading:** could someone who has never seen the portal
+jump to any task and follow it from the first step to the end without asking anyone?
+
+## Workflow
+
+1. **Name the module, its tasks and the reader.** One module (`Users`), the
+   tasks on it (`Add a user`, `Edit a user` …), one portal, one role (`an admin
+   whose role allows Users`). If the request is unclear about
+   either, ask Aisyah before drafting.
+2. **Read the code.** Find the route and component under
+   `frontend/src/features/`. Write down, exactly as the code spells them:
+   - the side menu path to the page
+   - every button, tab, field and menu item the reader touches
+   - which fields are required, and what the defaults are
+   - the result of each action: the dialog that opens, the toast text, the row
+     that appears, the status that changes
+   - who cannot do the task (the permission that hides or disables the control)
+3. **Check the SRS.** If the module has an SRS in `docs/srs/`, read its FRs for the
+   task. Use the same names. Where the SRS and the code disagree, the code wins
+   for what the screen shows — tell Aisyah about the difference; do not fix the
+   SRS from here.
+4. **Draft** `docs/user-guide/src/<slug>.md` from `_template/guide-template.md`.
+   Follow the structure below. Use `references/template-how-to.md` when the task
+   branches or needs a troubleshooting section.
+5. **Capture screenshots.** Add the shots to `docs/user-guide/capture_guide_ui.py`
+   and run it (see "Screenshots"). Never mock a screen up.
+6. **Build.** From `docs/user-guide/`: `python build_guides.py <slug>`. The style
+   gate refuses to write the page while a banned word is in the guide.
+7. **Add the guide to `docs/index.html`** with `folder: 'user-guide'` and
+   `draft: true`, under the category of its portal. Aisyah removes `draft` when
+   she confirms it.
+8. **Hand over** with a list of anything you could not confirm from the code.
+
+## Guide structure
+
+One guide per module. Front matter, then:
+
+```markdown
+---
+title: Manage users and user groups
+portal: User Admin Portal
+section: Managing people
+order: 1
+summary: One sentence: what the reader can do with this module.
+---
+
+Overview: one or two sentences. What the module is for.
+
+## Before you begin
+- what every task needs: role or permission, how to reach the page
+
+## Add users                       <- a group of related tasks (h2)
+
+### Add a user                     <- one task (h3)
+One sentence: when and why.
+> **Important:** Before you begin:      (only what this task adds)
+> - …
+1. Numbered steps, one action each.
+#### Good to know                  <- optional, at most five bullets
+#### Troubleshooting               <- optional; each problem as a bold line,
+**I click Create and the dialog stays open**     then Cause and Solution
+- **Cause:** …
+- **Solution:** …
+
+### Import users from a CSV file
+…
+```
+
+- **h2** groups tasks by what the reader is doing (`Add users`, `Look after
+  users`, `Manage user groups`), in the order a new admin needs them.
+- **h3** is one task, named as a verb phrase. "On this page" lists h2 and h3,
+  so every task is one click away.
+- **h4** (`Good to know`, `Troubleshooting`, `Option A: …`) stays inside the
+  task and out of "On this page".
+- Start every task from the side menu, even though earlier tasks did too: a
+  reader who jumps to a task has not read the ones above it.
+- Link another task on the same page with its heading's anchor:
+  `[Find a user](#find-a-user)`.
+- No "What's next": the next task is already on the page.
+
+`section` places the guide in the left list. It is one of these, by what the
+reader is trying to do, not by the module's name:
+
+| Section | Guides about |
+| --- | --- |
+| Getting started | Signing in, finding your way round, the first setup tasks in order |
+| Managing people | Users, user groups, admins and roles |
+| Sites and devices | Sites, buildings, floors, controllers and readers |
+| Doors and access | Doors, access levels, schedules, temporary keys, lockdowns |
+| Monitoring and reports | Monitoring, access logs, roll call, audit trail |
+| Account and settings | Organisation settings, your profile |
+
+`order` sets the guide's place within its section. A new section goes in `SECTIONS` in `build_guides.py` and in this table.
+
+## Writing a step
+
+- Start with the verb. `Click **Add user**.` — not `You can now click on Add user.`
+- Bold the exact label, letter for letter, including its capitals.
+- Menu paths use `›`: `In the side menu, click **Settings › Admins & Roles**.`
+- The result goes at the end of the step, in italics, on its own line:
+
+  ```markdown
+  3. Click **Add user**.
+     *The Add user dialog opens.*
+  ```
+
+- A field step names the field and what to enter:
+  `In **Email**, enter the person's work email.`
+- Required fields are named as required: `**Name** and **Email** are required.`
+  The form marks a missing required field with a red border, so the guide says
+  that — never an error message the screen does not show.
+
+## Screenshots
+
+Screenshots come from the running prototype, never a mock-up.
+
+```
+cd frontend && npx vite build              # once, or after a UI change
+python docs/user-guide/capture_guide_ui.py <slug>
+```
+
+Each shot is declared in `SHOTS` in `capture_guide_ui.py`, with the same fields as
+`docs/srs/capture_srs_ui.py` (`route`, `crop`, `mark`, `steps` …). Files go in
+`docs/user-guide/ui/<slug>/`, named `NN-what-it-shows.webp` where NN is the step
+number. Use `mark` to draw the red box around the control the step names.
+
+In the guide: `![The Add user button, top right of the Users list](ui/add-user/03-add-user-button.webp)`.
+The alt text says what the shot shows. Add a screenshot where the reader could
+not find the control from the words alone — not after every step.
+
+`frontend/node_modules` is a Windows install; build from Windows, not WSL.
+
+## Callouts
+
+Three kinds. Each shows as a coloured box with an icon; the bold label is
+not printed, so the first words must make sense on their own.
+
+- `> **Note:** …` (purple, i icon) — a fact that saves the reader time or a
+  mistake, or a pointer to another guide.
+- `> **Important:** …` (yellow, ! icon) — something that blocks the task or
+  changes its result if missed: a prerequisite, a limit, a field that cannot
+  be changed later.
+- `> **Warning:** …` (red, triangle) — an action that cannot be undone, or one
+  that removes someone's access. Every permanent delete gets one.
+
+## Updating these rules
+
+When Aisyah corrects a guide's wording, the correction is a lesson. Add it to
+`references/style-guide.md` as an example under the rule it belongs to (a new
+rule only when no existing rule covers it; at most three examples per rule).
+Then apply it to every draft guide, not only the one being corrected.

@@ -553,7 +553,7 @@ body.ai-docked .lightbox{right:var(--ai-rail,440px)}
   // ---------------- the agent ----------------
   // The docs root, as a path. The hub sits at the root; SRS, standalone and
   // reference pages sit one folder below it.
-  var DOCS_ROOT = location.pathname.replace(/\/(srs|others|pages)\/[^\/]*$/, '/')
+  var DOCS_ROOT = location.pathname.replace(/\/(srs|user-guide|others|pages)\/[^\/]*$/, '/')
                                    .replace(/[^\/]*$/, '');
 
   // Replies are Markdown. Rendered here with a small, escape-first parser:
