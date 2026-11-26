@@ -61,8 +61,9 @@ jump to any task and follow it from the first step to the end without asking any
    and run it (see "Screenshots"). Never mock a screen up.
 6. **Build.** From `docs/user-guide/`: `python build_guides.py <slug>`. The style
    gate refuses to write the page while a banned word is in the guide.
-7. **Add the guide to `docs/index.html`** with `folder: 'user-guide'` and
-   `draft: true`, under the category of its portal. Aisyah removes `draft` when
+7. **Add the guide to `docs/index.html`** with `folder: 'user-guide'`,
+   `category` set to the guide's `section` (e.g. `'Getting started'`) and
+   `draft: true`, in the same order as the guide list. Aisyah removes `draft` when
    she confirms it.
 8. **Hand over** with a list of anything you could not confirm from the code.
 
@@ -118,14 +119,22 @@ reader is trying to do, not by the module's name:
 
 | Section | Guides about |
 | --- | --- |
-| Getting started | Signing in, finding your way round, the first setup tasks in order |
+| Getting started | Signing in, finding your way round, the first setup tasks in order, your own profile |
 | Managing people | Users, user groups, admins and roles |
-| Sites and devices | Sites, buildings, floors, controllers and readers |
+| Sites and devices | Sites, buildings, floors and devices |
 | Doors and access | Doors, access levels, schedules, temporary keys, lockdowns |
 | Monitoring and reports | Monitoring, access logs, roll call, audit trail |
-| Account and settings | Organisation settings, your profile |
+| Account and settings | Organisation settings |
 
-`order` sets the guide's place within its section. A new section goes in `SECTIONS` in `build_guides.py` and in this table.
+`order` sets the guide's place within its section.
+
+**Getting started is the exception to one guide per module.** Its guides cover
+a topic a new admin needs before any one module: signing in, finding the way
+round, the first-day setup order, their own profile. Each is one goal with
+plain `## Steps` sections. A Getting started guide never repeats a module's
+task: it says what the step is for in a sentence and links the module guide
+(`[Manage users and user groups](manage-users-and-user-groups.html#add-a-user)`).
+A module with no guide yet is named without a link. A new section goes in `SECTIONS` in `build_guides.py` and in this table.
 
 ## Writing a step
 
@@ -160,10 +169,43 @@ Each shot is declared in `SHOTS` in `capture_guide_ui.py`, with the same fields 
 number. Use `mark` to draw the red box around the control the step names.
 
 In the guide: `![The Add user button, top right of the Users list](ui/add-user/03-add-user-button.webp)`.
-The alt text says what the shot shows. Add a screenshot where the reader could
-not find the control from the words alone — not after every step.
+The alt text says what the shot shows.
+
+**Keep screenshots few.** Every screenshot must be recaptured when the screen
+changes, so each one has to earn its place. Add one only when:
+
+- the reader could not find the control from the words alone (a small icon,
+  a control hidden in a menu), or
+- a dialog or page has several fields the reader fills in, shown once.
+
+Leave out:
+
+- confirmation dialogs (the step already quotes their title and button)
+- results the step already describes in italics
+- a second shot of the same dialog or page
+- menus with one or two items, and anything named by a plain text label
+
+Aim for at most one screenshot per task, two for a long one. Delete a shot's
+`SHOTS` entry and its file when the guide stops using it.
 
 `frontend/node_modules` is a Windows install; build from Windows, not WSL.
+
+## Templates and other files
+
+When a task starts from a file the app provides (a CSV template), offer the
+same file under that task's "Before you begin", so the reader can prepare it
+before opening Sentritec One. Never put the link inside a sentence: list the
+files on their own, one per line, and the build turns the list into download
+cards:
+
+```markdown
+- [users_template.csv](files/users_template.csv) - Import many people at once
+```
+
+The copies live in `docs/user-guide/files/` and are read
+from the prototype's code by `python docs/user-guide/export_csv_templates.py`,
+never retyped. Run it again when a template changes, and add any new template
+to its `TEMPLATES` list.
 
 ## Callouts
 

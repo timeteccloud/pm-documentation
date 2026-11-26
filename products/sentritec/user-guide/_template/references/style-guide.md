@@ -13,6 +13,14 @@ this file has the wording. Aisyah Razali owns these rules.
 ✅ `Click **Save**.`
 ❌ `Simply click on the Save button and you're done!`
 
+## Choices
+
+- When the reader can do something more than one way, list the ways, each
+  linked to its section. Don't narrate them as a sequence.
+
+✅ `There are three ways to sign in: …` followed by a linked list.
+❌ `After you enter your email, you sign in with a link or with your password. You can also sign in with Google.`
+
 ## Every step has a source
 
 - Every label, path, field and result comes from the prototype's code.
@@ -27,18 +35,38 @@ this file has the wording. Aisyah Razali owns these rules.
 - Only requirements go here. Facts about the page (its tabs, how to open it)
   go in the overview.
 
-✅ `You need an admin role that includes **Users**. If you are not sure, ask the admin who manages roles in **Settings › Admins & Roles**.`
+✅ `You need an admin role that includes permission on **Users**. If you are not sure, ask your Full Access Admin.`
 ❌ `Your admin role allows **Users**.`
+
+- Two or more prerequisites: say "You need:" once, then list the items. Don't
+  start every bullet with "You need".
+
+✅ `You need:` · `- **Full Access Admin**, or a role that includes permission on …` · `- the serial number on each device's label`
+❌ `- You need an admin role that … - You need the serial number … - You need a list of …`
 
 ## UI names
 
 - Bold every UI label, letter for letter as the screen spells it: **Add User**,
   not **Add user** or **"Add User"**.
-- Menu paths use `›`: **Settings › Admins & Roles**.
+- Paths use `›`, from the side menu through tabs to the button:
+  **Settings › Admins & Roles**, **Schedules › Door Schedules › New Schedule**.
+  One path replaces "In the side menu, click X. On the Y tab, click Z." The
+  first item is always a side menu item, so "in the side menu" is not needed.
 - Call the menu on the left the **side menu**. Never "sidebar", "left menu" or "nav".
 - Call a pop-up window a **dialog**. Never "modal" or "pop-up".
 - Product names: **Sentritec One** (the portal), **Sentritec Pass** (the mobile
   app). Lowercase t, in titles too.
+
+One word per thing:
+
+| Use | Not |
+| --- | --- |
+| sign in, sign out | log in, log out |
+| dialog | confirmation, pop-up |
+| appears (a message, a page) | shows |
+| greyed out | grey, disabled |
+| the Sentritec Pass app | the app, the mobile app |
+| your organisation | your company |
 
 ## Verbs
 
@@ -87,7 +115,7 @@ filler :: \b(simply|just|easily|basically|actually|please)\b :: delete it
 hedging :: \bshould\b :: state the fact: "The dialog opens."
 "click on" :: \bclick on\b :: click
 vague verb :: \b(utili[sz]e\w*|leverage\w*|hit|press(es)?)\b :: use / click / tap
-control verb :: \b(toggles?|ticks?|untick\w*|picks?|choose)\b :: click / select / check / turn on
+control verb :: \b(toggles?|ticks?|untick\w*|picks?|choose|chose|chosen|choosing)\b :: click / select / check / turn on (selected, not chosen)
 side menu :: \b(sidebar|side bar|left menu|left nav\w*|navbar)\b :: side menu
 dialog :: \b(modal|pop-?up)s?\b :: dialog
 internal term :: \b(payload|endpoint|CRUD|FR-\d+|BR-\d+)\b :: the word the screen uses

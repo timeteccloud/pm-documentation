@@ -88,7 +88,9 @@ def inline(text):
     text = re.sub(r'`([^`]+)`', keep_code, text)
     text = html.escape(text, quote=False)
     text = re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)',
-                  lambda m: f'<a href="{html.escape(m.group(2))}">{m.group(1)}</a>', text)
+                  lambda m: f'<a href="{html.escape(m.group(2))}"'
+                  + (' download' if m.group(2).endswith('.csv') else '')
+                  + f'>{m.group(1)}</a>', text)
     text = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', text)
     text = re.sub(r'(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])', r'<em>\1</em>', text)
     text = text.replace('›', '<span class="path">›</span>')
@@ -104,6 +106,13 @@ CALLOUT_ICONS = {
     'Warning': '<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8 19 17.5H1z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>'
                '<path d="M10 7.5v4.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><circle cx="10" cy="14.6" r="1.1" fill="#fff"/></svg>',
 }
+
+FILE_ITEM_RE = re.compile(r'^\[([^\]]+)\]\((files/[^)\s]+)\)(?:\s+[-–—]\s+(.+))?$')
+FILE_ICON = ('<svg class="fi" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2h7l4 4v12H5z" fill="none" '
+             'stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 2v4h4" fill="none" '
+             'stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>')
+DOWNLOAD_ICON = ('<svg class="dl" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10M6 9l4 4 4-4M4 16h12" '
+                 'fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 
 LIST_RE = re.compile(r'^(\s*)(\d+\.|[-*])\s+(.*)$')
 IMG_RE = re.compile(r'^!\[([^\]]*)\]\(([^)\s]+)\)\s*$')
@@ -213,10 +222,17 @@ def blocks(lines):
             tag = 'ol' if ordered else 'ul'
             items = []
             first_no = m.group(2)[:-1] if ordered else '1'
+            firsts = []
             while i < len(lines):
-                m = LIST_RE.match(lines[i])
+                # A blank line between items (after a screenshot inside a
+                # step) does not end the list.
+                k = i
+                while k < len(lines) and lines[k].strip() == '':
+                    k += 1
+                m = LIST_RE.match(lines[k]) if k < len(lines) else None
                 if not m or len(m.group(1)) != indent or m.group(2)[0].isdigit() != ordered:
                     break
+                i = k
                 content_col = len(m.group(1)) + len(m.group(2)) + 1
                 item = [m.group(3)]
                 i += 1
@@ -238,9 +254,20 @@ def blocks(lines):
                         continue
                     break
                 first, rest = item[0], dedent(item[1:], content_col)
+                firsts.append((first, rest))
                 # A result line right after the action stays in the step.
                 body = f'<p>{inline(first)}</p>' + blocks(rest)
                 items.append(f'<li>{body}</li>')
+            # A bullet list of nothing but file links becomes download cards:
+            #   - [users_template.csv](files/users_template.csv) - What it is for
+            cards = [FILE_ITEM_RE.match(f) for f, r in firsts]
+            if not ordered and all(cards) and not any(r for f, r in firsts):
+                out.append('<ul class="files">' + ''.join(
+                    f'<li><a href="{html.escape(c.group(2))}" download>{FILE_ICON}'
+                    f'<span><b>{html.escape(c.group(1))}</b>'
+                    + (f'<small>{inline(c.group(3))}</small>' if c.group(3) else '')
+                    + f'</span>{DOWNLOAD_ICON}</a></li>' for c in cards) + '</ul>')
+                continue
             start = (f' start="{first_no}" style="--start:{first_no}"'
                      if first_no != '1' else '')
             out.append(f'<{tag}{start}>' + ''.join(items) + f'</{tag}>')
@@ -288,7 +315,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.7 'Plus Jakart
 .side a.on{color:var(--brand);font-weight:500}
 .nav-portal{font-size:14px;color:var(--ink);margin:0 0 18px}
 .nav-portal:not(:first-child){margin-top:28px}
-.nav-section{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:#5d6472;margin:18px 0 6px}
+.nav-section{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--ink);margin:18px 0 6px}
 .nav-section:first-child{margin-top:4px}
 .rail{position:sticky;top:32px;align-self:start;min-height:calc(100vh - 64px);max-height:calc(100vh - 64px);overflow-y:auto;overflow-x:hidden;padding-right:8px}
 .crumbs{font-size:13px;color:var(--muted);margin:0 0 14px}
@@ -328,6 +355,16 @@ figure{margin:16px 0 22px}
 figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;box-shadow:0 1px 3px rgba(16,24,40,.06)}
 figcaption{font-size:13px;color:var(--muted);margin-top:8px}
 .shot-todo{border:2px dashed var(--todo);color:var(--todo);border-radius:10px;padding:18px;margin:12px 0;text-align:center;font-size:13px}
+.files{list-style:none;margin:12px 0 16px;padding:0;display:grid;gap:8px}
+.files li{margin:0}
+.files a{display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;transition:border-color .15s,background .15s}
+.files a:hover{border-color:var(--brand-line);background:var(--brand-soft);text-decoration:none}
+.files .fi{width:20px;height:20px;flex:none;color:var(--brand)}
+.files span{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.35}
+.files b{font-weight:600;font-size:14px}
+.files small{color:var(--muted);font-size:13px}
+.files .dl{width:18px;height:18px;flex:none;color:var(--muted)}
+.files a:hover .dl{color:var(--brand)}
 .callout{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--brand-line);background:var(--brand-soft);border-radius:10px;padding:14px 18px;margin:18px 0;color:var(--ink)}
 .callout .ic{width:18px;height:18px;flex:none;margin-top:4px;color:var(--brand)}
 .callout>div{min-width:0}
