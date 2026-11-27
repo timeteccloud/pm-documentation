@@ -19,7 +19,7 @@ This guide covers every task on the Doors / Access Levels page. To open the page
 
 Two settings decide whether a credential opens a door at a given time:
 
-- The door's schedule sets the door's state through the week. A door with no schedule is **Access Controlled** at all times: it stays locked, and a credential unlocks it. See [Manage schedules](manage-schedules.html).
+- The door's schedule sets the door's access mode through the week. A door with no schedule is **Access Controlled** at all times: it stays locked, and a credential unlocks it. See [Manage schedules](manage-schedules.html).
 - The access level sets when its user groups can use their credentials at its doors: **Access Granted** or **No Access**.
 
 A credential opens the door only when both allow it. For example, the Finance & Legal Entry door has no schedule, so it is Access Controlled all day. The Finance & Legal Floor access level grants 9 AM to 6 PM on weekdays. Ali Rahman, in the Finance group, opens the door with his keycard from 9 AM to 6 PM on weekdays, and at no other time.
@@ -48,7 +48,7 @@ Add a door on the controller it is wired to. A **Door** uses the controller's bu
 2. On the controller's row, click the **Add Entity** icon (+), at the right end of the row.
    *The Add Entity dialog opens with four types: **Door**, **In/Out door**, **AUX input** and **AUX output**. A type that cannot be added on this controller is greyed out and shows the reason, for example **No free relay.***
 
-![The Controllers tab, with the Add Entity icon on the first controller marked](ui/doors-add-a-door/02-add-entity-icon.webp)
+   ![The Controllers tab, with the Add Entity icon on the first controller marked](ui/doors-add-a-door/02-add-entity-icon.webp)
 
 3. Click **Door** or **In/Out door**.
    *The Add Door dialog opens at **Settings**, the first of three steps: **Settings**, **Installer setup** and **Access**.*
@@ -93,7 +93,7 @@ Add a door on the controller it is wired to. A **Door** uses the controller's bu
 
 #### Good to know
 
-- A new door opens for nobody until it is in an access level that a user group is assigned. See [Create an access level](#create-an-access-level).
+- A new door opens for nobody until it is in an access level that a user group is assigned to. See [Create an access level](#create-an-access-level).
 - Every type in the Add Entity dialog is greyed out with **Add a floor in Sites first** while your organisation has no floor.
 - In the panel beside the list, under **Entities**, each type the controller still has room for is listed with a + sign, for example **Door**. Clicking it opens the same dialog at **Settings**.
 
@@ -109,6 +109,9 @@ Find a door to check its status, open its page or unlock it. The Doors tab lists
    *The list shows only the doors whose name, site, building, floor or serial number contains what you entered.*
 3. (Optional) To narrow the list further, click the **Filter** icon beside the search box, then select one or more values in **Site**, **Building / Floor** and **Door Type**.
    *The list changes as you select. The number on the **Filter** icon counts the filters in use. To remove them, click **Clear all**.*
+
+   ![The Doors tab with Finance entered in Search doors…, and the Filter icon beside it marked](ui/doors-find-a-door/03-filter-icon.webp)
+
 4. Click the door's row.
    *The panel on the right shows the door's location, **Reader**, **Device Type**, **Schedule** and **Access Levels**.*
 5. To open the door's own page, click the door's name.
@@ -132,18 +135,21 @@ Edit a door when its name, photo, location or access levels change, or to mark i
 3. On the **Door Details** card, click the **Edit door** icon (the pencil).
    *The Edit door dialog opens, filled in with the door's details.*
 
-![The Finance & Legal Entry door's page, with the Edit door icon on the Door Details card marked](ui/doors-edit-a-door/03-edit-door-icon.webp)
+   ![The Finance & Legal Entry door's page, with the Edit door icon on the Door Details card marked](ui/doors-edit-a-door/03-edit-door-icon.webp)
 
 4. Change the details as needed:
    - **Name**
    - the door thumbnail: point at the photo and click **Change image** or **Remove image**
    - **Device/Reader**, to move the door to another controller with a free relay. An In/Out door cannot change controller.
-   - **Auto-lock delay**, from 1 to 30 seconds
+   - **Auto-lock delay**, from 1 to 30 seconds: the same setting as **Unlock Time** in [Add a door](#add-a-door)
    - **Site** and **Building / Floor**
    - **Emergency exit**: check it to show the door in green on the floor plan
    - **Assign Access Level**: check each access level that includes the door, and uncheck each one that no longer does. To find a level, enter its name in **Search by name…**.
 
    **Name**, **Site** and **Building / Floor** are required. A required field left empty is outlined in red when you click **Save**.
+
+   ![The Edit door dialog for Finance & Legal Entry](ui/doors-edit-a-door/04-edit-door-dialog.webp)
+
 5. Click **Save**.
    *The dialog closes and the message **Door "Finance & Legal Entry" updated** appears.*
 
@@ -156,14 +162,17 @@ The lock type, sensors and monitoring are set on the door's controller:
 1. Click **Doors / Access Levels › Controllers**, then click the controller's name.
    *The controller's page opens. The **Ports & Entities** card lists the doors and AUX entities on it.*
 2. On the **Ports & Entities** card, click the door.
-   *The Edit Door dialog opens at **Settings**, with the same three steps as [Add a door](#add-a-door).*
+   *The Edit Door dialog opens at **Settings** (Edit In/Out Door for an in/out door), with the same three steps as [Add a door](#add-a-door).*
 3. Click **Next** to reach **Installer setup**, change the settings and click **Next**.
+
+   ![The Edit In/Out Door dialog for Finance & Legal Entry at the Installer setup step](ui/doors-edit-a-door/03-installer-setup-step.webp)
+
 4. On the **Access** step, click **Save**.
    *The message **Door "Finance & Legal Entry" saved** appears.*
 
 ### Set a door's schedule and exceptions
 
-A door schedule sets the door's state through the week, for example **Unlocked** during office hours. A door exception changes the usual week on set dates. Select them on the door's Schedule tab, and create them on the Schedules page. See [Manage schedules](manage-schedules.html).
+A door schedule sets the door's access mode through the week, for example **Unlocked** during office hours. A door exception changes the usual week on set dates. Select them on the door's Schedule tab, and create them on the Schedules page. See [Manage schedules](manage-schedules.html).
 
 > **Important:** Before you begin:
 > - The schedule and the exceptions must already exist, or create a schedule from the dialog with **New schedule**.
@@ -175,7 +184,7 @@ A door schedule sets the door's state through the week, for example **Unlocked**
 3. On the **Door Schedule** card, click the **Edit schedule** icon (the pencil).
    *The Edit Door Schedule dialog opens.*
 
-![The Schedule tab of the Finance & Legal Entry door, with the Edit schedule icon marked](ui/doors-set-a-doors-schedule-and-exceptions/03-edit-schedule-icon.webp)
+   ![The Schedule tab of the Finance & Legal Entry door, with the Edit schedule icon marked](ui/doors-set-a-doors-schedule-and-exceptions/03-edit-schedule-icon.webp)
 
 4. In **Schedule**, select the schedule, or **None** to remove the door's schedule.
    *A preview of the selected schedule's week appears.*
@@ -201,7 +210,7 @@ Access methods decide how users can unlock the door with the Sentritec Pass app:
 2. At the top right of the page, click the **Access methods** icon.
    *The Access methods panel opens on the right.*
 
-![The Finance & Legal Entry door's page, with the Access methods icon marked](ui/doors-set-a-doors-access-methods/02-access-methods-icon.webp)
+   ![The Finance & Legal Entry door's page, with the Access methods icon marked](ui/doors-set-a-doors-access-methods/02-access-methods-icon.webp)
 
 3. Turn **Bluetooth Unlock** and **Remote Unlock** on or off.
 4. If **Bluetooth Unlock** is on, select the **Trigger**:
@@ -231,6 +240,9 @@ Delete a door when it is removed from the building.
    *The door's page opens on the **Overview** tab.*
 2. On the **Door Details** card, click the **Delete door** icon (the bin), beside the **Edit door** icon.
    *The Delete door? dialog opens and names the door.*
+
+   ![The Finance & Legal Entry door's page, with the Delete door icon on the Door Details card marked](ui/doors-delete-a-door/02-delete-door-icon.webp)
+
 3. Click **Delete**.
    *The Doors tab opens with the message **Door "Finance & Legal Entry" deleted**.*
 
@@ -250,7 +262,7 @@ Unlock a door from Sentritec One to let someone in who has no credential with th
 3. In the panel, click the **Remote unlock** icon (the padlock), at the top right.
    *The Remote Unlock dialog opens and names the door and its location.*
 
-![The Doors tab, with the Remote unlock icon in the panel marked](ui/doors-unlock-one-door/03-remote-unlock-icon.webp)
+   ![The Doors tab, with the Remote unlock icon in the panel marked](ui/doors-unlock-one-door/03-remote-unlock-icon.webp)
 
 4. Click **Unlock for 5s**.
    *The message **Unlock command sent to "Main Lobby Entrance"** appears. The door's row turns green and shows **Unlocked**, with a countdown, until the door locks again.*
@@ -267,10 +279,13 @@ Override a door's schedule to keep the door **Unlocked**, **Locked** or **Access
    *The door's page opens on the **Overview** tab.*
 2. Under **Current Schedule**, click **Override**.
    *The Override Door Schedule dialog opens. It shows the door's current schedule.*
-3. Under **Override Schedule**, select the state: **Unlocked**, **Locked** or **Access Controlled**. **Unlocked** is selected first.
+
+   ![The Override Door Schedule dialog for Finance & Legal Entry](ui/doors-override-a-doors-schedule/02-override-door-schedule.webp)
+
+3. Under **Override Schedule**, select the access mode: **Unlocked**, **Locked** or **Access Controlled**. **Unlocked** is selected first.
 4. Select how long: **15 minutes**, **30 minutes**, **1 hour**, **2 hours**, **4 hours**, **8 hours** or **24 hours**. **30 minutes** is selected first.
 5. Click **Override**.
-   *The message **Override applied — Unlocked for 30 min** appears. The card shows **Active Override**, the state and the time left, for example **Ends in 29 min 59 sec**. When the time ends, the door returns to its schedule.*
+   *The message **Override applied — Unlocked for 30 min** appears. The card shows **Active Override**, the access mode and the time left, for example **Ends in 29 min 59 sec**. When the time ends, the door returns to its schedule.*
 
 To end the override early, click **Cancel override**. No dialog opens, and the message **Override cancelled** appears.
 
@@ -287,7 +302,7 @@ Unlock every door at once, for example to let a crowd through. Every door whose 
 2. Click the **Unlock all doors** icon (the open padlock), beside **Search doors…**.
    *The Unlock all doors? dialog opens and gives the number of online doors.*
 
-![The Doors tab, with the Unlock all doors icon marked](ui/doors-unlock-every-door/02-unlock-all-doors-icon.webp)
+   ![The Doors tab, with the Unlock all doors icon marked](ui/doors-unlock-every-door/02-unlock-all-doors-icon.webp)
 
 3. In **Unlocked for**, select how long: **5 seconds**, **5 minutes**, **15 minutes**, **30 minutes** or **Indefinitely**. **5 minutes** is selected first.
 4. Click **Unlock**.
@@ -297,13 +312,13 @@ With **Indefinitely**, the header shows **until reverted**, and the doors stay u
 
 #### Good to know
 
-- For a longer unlock, or one planned in advance, use a door exception instead. See [Manage schedules](manage-schedules.html).
+- To unlock doors on set dates, use a door exception instead. See [Create a door exception](manage-schedules.html#create-a-door-exception).
 
 ## Manage access levels
 
 ### Create an access level
 
-An access level gives its user groups the doors it covers, at the times it allows. Most sites need three or four, for example All Staff, After Hours, Contractors and Facilities.
+An access level gives its user groups the doors it covers, at the times it allows. Most organisations need three or four, for example All Staff, After Hours, Contractors and Facilities.
 
 > **Important:** Before you begin:
 > - The doors must already be on a floor. See [Add a door](#add-a-door).
@@ -320,7 +335,7 @@ An access level gives its user groups the doors it covers, at the times it allow
 6. Click **Assign Doors**, then check each door the level covers.
    To find a door, enter its name, site, building or floor in **Search by site, building, floor, or door**, or click a site to see its doors.
 
-![The New Access Level dialog: Finance Office Hours with Access Granted from 9 AM to 6 PM on Mon to Fri, and Finance & Legal Entry checked under Assign Doors](ui/doors-create-an-access-level/06-new-access-level.webp)
+   ![The New Access Level dialog: Finance Office Hours with Access Granted from 9 AM to 6 PM on Mon to Fri, and Finance & Legal Entry checked under Assign Doors](ui/doors-create-an-access-level/06-new-access-level.webp)
 
 7. (Optional) Click **Assign User Groups**, then check each user group that gets this level, for example **Finance**.
 8. Click **Create**.
@@ -339,7 +354,7 @@ An access level gives its user groups the doors it covers, at the times it allow
 
 ### Change an access level's doors or user groups
 
-The Access Levels tab has no edit or delete action. Change a level's doors from each door, and its user groups from each group.
+An access level cannot be edited or deleted once it is created. Instead, change a level's doors from each door, and its user groups from each group.
 
 1. Do one of the following:
 
@@ -349,6 +364,9 @@ The Access Levels tab has no edit or delete action. Change a level's doors from 
    2. On the **Door Details** card, click the **Edit door** icon (the pencil).
       *The Edit door dialog opens.*
    3. Under **Assign Access Level**, check the level to add the door to it, or uncheck it to take the door out.
+
+      ![The Edit door dialog for Finance & Legal Entry, with the Assign Access Level card marked](ui/doors-change-an-access-levels-doors-or-user-groups/03-assign-access-level.webp)
+
    4. Click **Save**.
       *The message **Door "Finance & Legal Entry" updated** appears. The level's count in the **Doors** column changes.*
 
@@ -376,7 +394,7 @@ Change a controller's name, timezone or location, turn its tamper alarm on, or f
 3. At the top right of the page, click the **Controller settings** icon.
    *The Controller settings panel opens on the right.*
 
-![The page of the controller SNTC-QF-100205, with the Controller settings icon marked](ui/doors-change-a-controllers-settings/03-controller-settings-icon.webp)
+   ![The page of the controller SNTC-QF-100205, with the Controller settings icon marked](ui/doors-change-a-controllers-settings/03-controller-settings-icon.webp)
 
 4. Change the settings as needed:
    - **Name**
@@ -385,7 +403,7 @@ Change a controller's name, timezone or location, turn its tamper alarm on, or f
    - **Tamper Alarm**: turn on to raise an alarm when the unit is removed from the wall
 5. Click **Save changes**.
    *The panel closes and the message **Settings saved for** appears, followed by the controller's name.*
-   If you changed **Site** on a controller that has doors or AUX entities, the Move to … dialog opens first. Click **Move**: the doors and AUX entities move to the new floor and lose their floor-plan pins.
+   If you changed **Site** on a controller that has doors or AUX entities, a dialog titled **Move to** followed by the site's name opens first. Click **Move**: the doors and AUX entities move to the floor you selected in **Building / floor** and lose their floor-plan pins.
 
 #### Good to know
 
@@ -406,6 +424,9 @@ An AUX input is a contact wired to the controller, such as a panic button. An AU
    1. Click **AUX input**.
       *The Add AUX Input dialog opens at **Settings**.*
    2. Enter the **Name**, then select the **Input** it is wired to and its **Connection Type**: **Normally Open (NO)** or **Normally Closed (NC)**.
+
+      ![The Add AUX Input dialog at Settings, with Lobby panic button entered in Name](ui/doors-add-an-aux-input-or-output/03-add-aux-input-dialog.webp)
+
    3. Select the **Site** and **Building / floor**, then click **Next**.
    4. In **Input Type**, select what the input does:
 
@@ -439,7 +460,7 @@ Every field marked * is required. A required field left empty is outlined in red
 
 ### Create a lockdown scenario
 
-A lockdown scenario is decided calmly in advance, so nobody has to decide in an incident. It names the doors and the user groups allowed to activate and release it.
+A lockdown scenario is decided in advance, so nobody has to decide in an incident. It names the doors and the user groups allowed to activate and release it.
 
 > **Important:** Before you begin:
 > - The doors must already be on a floor, and the user groups must already exist.
@@ -451,7 +472,7 @@ A lockdown scenario is decided calmly in advance, so nobody has to decide in an 
 3. In **Lockdown Name**, enter a name, for example `Finance Floor Lockdown`.
 4. (Optional) In **Emergency Message**, enter the message for people at the site, up to 250 characters.
 
-![The Create Lockdown Scenario dialog, with a name and an emergency message entered](ui/doors-create-a-lockdown-scenario/04-create-lockdown-scenario.webp)
+   ![The Create Lockdown Scenario dialog, with a name and an emergency message entered](ui/doors-create-a-lockdown-scenario/04-create-lockdown-scenario.webp)
 
 5. Under **Assign Doors**, check each door to lock. To find a door, enter its name, site, building or floor in **Search by site, building, floor, or door**, or click the **Filter doors** icon.
 6. Click **Permissions**, then select the user groups in each field:
@@ -473,6 +494,9 @@ If **Lockdown Name** is empty, no door is checked, or **Can activate lockdown** 
    *The scenario's doors appear in the panel on the right.*
 2. In the panel, click **Activate**.
    *The Activate Lockdown dialog opens and lists each site with its number of doors.*
+
+   ![The Lockdowns tab, with the Activate button in the panel marked](ui/doors-activate-and-release-a-lockdown/02-activate-button.webp)
+
 3. Click **Activate**.
    *The message **Lockdown "Finance Floor Lockdown" activated.** appears. The header at the top of every page turns red and shows **LOCKDOWN**, the scenario's name, its sites and **Release**. The row and the panel show **Lockdown Active**, with who activated it and when.*
 
@@ -489,7 +513,7 @@ To end the lockdown, click **Release** in the panel or in the header, then click
 2. In the panel, click the **More actions** icon (the three dots), beside **Activate**.
    *A menu opens with **Edit**, **Duplicate** and **Delete**.*
 
-![The Lockdowns tab, with the More actions icon in the panel marked](ui/doors-edit-duplicate-or-delete-a-lockdown-scenario/02-more-actions-icon.webp)
+   ![The Lockdowns tab, with the More actions icon in the panel marked](ui/doors-edit-duplicate-or-delete-a-lockdown-scenario/02-more-actions-icon.webp)
 
 3. Do one of the following:
    - Click **Edit**, change the scenario as in [Create a lockdown scenario](#create-a-lockdown-scenario), and click **Save**. *The message **Lockdown "Finance Floor Lockdown" updated.** appears.* **Edit** is greyed out while the scenario is active.

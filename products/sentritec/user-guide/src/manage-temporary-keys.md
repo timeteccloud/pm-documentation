@@ -26,7 +26,7 @@ Expired and revoked keys stay in the list, so you can see who had access and whe
 You need:
 
 - **Full Access Admin**, or a role that includes permission on **Temporary Keys**. If you are not sure, ask your Full Access Admin.
-- at least one access level, because a key borrows the doors and times of existing access levels. See [Create an access level](manage-doors-and-access-levels.html#create-an-access-level).
+- at least one access level, because a key uses the doors of existing access levels. See [Create an access level](manage-doors-and-access-levels.html#create-an-access-level).
 - doors with **Access Core Pro** or **Face Core** readers. Temporary keys work only on these readers, because they read QR codes and PINs.
 
 > **Note:** The side menu shows icons only. Point at an icon to see its name.
@@ -52,9 +52,9 @@ Issue a key for each visitor, for example a supplier coming to a meeting. Access
 7. Click **Create**.
    *The dialog closes and the message **Temporary key sent to Andrew Lim** appears. The key appears at the top of the list, with your name under **Host**.*
 
-**Guest Name**, **Valid From**, **Valid To** and at least one access level are required. If **Guest Name** is empty, it is outlined in red. If no level is checked, the **Assign Access Level** panel is outlined in red. If **Valid From** is not before **Valid To**, both are outlined in red. In each case the key is not created.
+Sentritec One does not email the visitor. To give the visitor the key, see [Share a temporary key](#share-a-temporary-key).
 
-To give the visitor the QR code and PIN, see [Share a temporary key](#share-a-temporary-key).
+**Guest Name**, **Valid From**, **Valid To** and at least one access level are required. If **Guest Name** is empty, it is outlined in red. If no level is checked, the **Assign Access Level** panel is outlined in red. If **Valid From** is not before **Valid To**, both are outlined in red. In each case the key is not created.
 
 #### Good to know
 
@@ -93,6 +93,9 @@ Find a key to check its status or share it again. The list shows 10 keys to a pa
    *The list of keys appears.*
 2. In the box under the **Name** column heading, enter part of the visitor's name, for example `Andrew`.
    *The list shows only the keys whose visitor name or purpose contains what you entered.*
+
+   ![The list of temporary keys, with Andrew entered in the box under Name and the box marked](ui/tempkeys-find-a-temporary-key/02-filter-by-name.webp)
+
 3. (Optional) To narrow the list further, use the boxes under the other column headings:
    - **Access Level**: enter part of an access level's name.
    - **Status**: check each status to show, for example **Active**. **All** shows every status.
@@ -118,7 +121,7 @@ Each row shows:
 #### Good to know
 
 - To sort the list, click a column heading. Click it again to reverse the order, and a third time to stop sorting. The **Reset sorting** icon, beside **Clear filters**, puts the list back in its first order.
-- To save keys to a CSV file that Excel opens, check the box at the start of each key's row. In the bar above the list, click the download icon, named for example **Export 2 rows to Excel**.
+- To save keys to a CSV file that Excel opens, check the box at the start of each key's row. In the bar above the list, click the download icon. Its tooltip reads, for example, **Export 2 rows to Excel**.
 
 ### Revoke temporary keys
 
@@ -133,13 +136,16 @@ Revoke a key when the visit is cancelled or ends early, or when the QR code or P
    #### Option A: Revoke one key
    1. On the key's row, click the **Revoke** icon (the red circular arrow), at the right end of the row.
       *The Revoke guest key? dialog opens and names the visitor.*
+
+      ![The list of temporary keys, with the Revoke icon on Andrew Lim's row marked](ui/tempkeys-revoke-temporary-keys/02-revoke-icon.webp)
+
    2. Click **Revoke**.
       *The message **Temporary key for Andrew Lim revoked** appears. The key's **Status** changes to Revoked, and the **Revoke** icon leaves its row.*
 
    #### Option B: Revoke several keys at once
    1. Check the box at the start of each key's row.
       *A bar appears above the list, showing how many rows are selected.*
-   2. In the bar, click the revoke icon (the circular arrow), named for example **Revoke 2 keys**.
+   2. In the bar, click the revoke icon (the circular arrow). Its tooltip reads, for example, **Revoke 2 keys**.
       *The Revoke 2 temporary keys? dialog opens, with the number of rows you selected.*
    3. Click **Revoke**.
       *The message **2 temporary keys revoked** appears. Each key's **Status** changes to Revoked.*

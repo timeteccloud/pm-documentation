@@ -36,7 +36,7 @@ Add a device when new hardware is installed at one of your sites. You enter the 
    ![The Add Device dialog on the Manual Entry tab, with Serial number, Device name and Timezone filled in](ui/devices-add-a-device/04-add-device-dialog.webp)
 
 5. Click **Create**.
-   *The dialog closes and the message **Device "SNTC-CR-100310" claimed** appears. The device is added to the list and counted under **Unassigned** until you add a door on it.*
+   *The dialog closes and the message **Device "SNTC-CR-100310" claimed** appears. The device is added to the list and counted under **Unassigned** until you add a door that uses it, on the **Doors / Access Levels** page.*
 
 **Serial number**, **Device name** and **Timezone** are required. A required field left empty is outlined in red when you click **Create**.
 
@@ -48,13 +48,13 @@ Add a device when new hardware is installed at one of your sites. You enter the 
   - **SNTC-CR-100310 is already claimed.** The device is already in your organisation's list.
 - **Solution:**
   1. Check the serial number against the device's label, and correct **Serial number**.
-  2. If the device is already claimed, look for it in the list. See [Find a device](#find-a-device).
+  2. If the device is already added, look for it in the list. See [Find a device](#find-a-device).
 
 #### Good to know
 
 - The model, such as **Access Core** or **Face Core**, comes from the serial number. You do not select it.
 - To change a device's timezone later, click **Controller settings** in the device's row menu (the three dots). The device's settings open on the **Doors / Access Levels** page. See [Manage doors and access levels](manage-doors-and-access-levels.html).
-- To place the device on a floor, add a door on it. See [Manage doors and access levels](manage-doors-and-access-levels.html).
+- To place the device on a floor, add a door that uses it, on the **Doors / Access Levels** page. See [Manage doors and access levels](manage-doors-and-access-levels.html).
 
 ### Import devices from a CSV file
 
@@ -87,10 +87,10 @@ Import devices when you have many to add at once, for example when an installer 
 
 6. In **Timezone**, select the timezone for the rows that have none. **Asia/Kuala_Lumpur (GMT+8)** is selected by default.
 7. Click **Create**.
-   *If every row is claimed, the dialog closes and a message gives the number of devices and the file name, for example **3 devices claimed from new-devices.csv**.*
-   *If any row is refused, the dialog changes to **CSV import summary**. It gives the number of devices claimed and lists each refused row with its row number and reason.*
+   *If every row is added, the dialog closes and a message gives the number of devices and the file name, for example **3 devices claimed from new-devices.csv**.*
+   *If any row is refused, the dialog changes to **CSV import summary**. It gives the number of devices added and lists each refused row with its row number and reason.*
 8. If the **CSV import summary** appears, click **Done**.
-   *The dialog closes. The claimed devices are in the list; the refused rows are not.*
+   *The dialog closes. The added devices are in the list; the refused rows are not.*
 
 #### Troubleshooting
 
@@ -98,8 +98,8 @@ Import devices when you have many to add at once, for example when an installer 
 - **Cause:** No file is selected, or the file has no rows with a serial number.
 - **Solution:** Add at least one row with a `serial` value, save the file as CSV and select it again.
 
-**Some rows were not claimed**
-- **Cause:** The summary gives the reason for each row: the serial number matches no known device model, or the device is already claimed.
+**Some rows were not added**
+- **Cause:** The summary gives the reason for each row: the serial number matches no known device model, or the device is already added.
 - **Solution:**
   1. Check each refused serial number against its device's label.
   2. Make a file with the corrected rows only, and import it, starting again from step 1.
@@ -108,7 +108,7 @@ Import devices when you have many to add at once, for example when an installer 
 
 - The header row is optional.
 - A value cannot contain a comma: Sentritec One reads every comma as the start of the next column.
-- Every claimed device is counted under **Unassigned** until you add a door on it.
+- Every added device is counted under **Unassigned** until you add a door that uses it, on the **Doors / Access Levels** page.
 
 ## Check devices
 
@@ -126,7 +126,7 @@ Find a device when you need to check one device's status or act on it. The list 
    | **Total** | Every device |
    | **Online** | Devices reporting to Sentritec One now |
    | **Offline** | Devices not reporting to Sentritec One |
-   | **Unassigned** | Devices not placed on a floor yet |
+   | **Unassigned** | Devices not placed on a floor yet. Their details dialog reads **In catalog — not yet installed**. |
 
 3. (Optional) To narrow the list further, use the box under a column heading. Enter part of a name, or check each value to show.
    *The list shows only the rows that match every filter you set.*
@@ -135,11 +135,11 @@ Find a device when you need to check one device's status or act on it. The list 
    | --- | --- |
    | **Door** | Part of the door's name |
    | **Status** | Online, Offline |
-   | **Firmware** | Latest (3.5.4), Outdated |
+   | **Firmware** | **Latest**, followed by the latest version number, or **Outdated** |
    | **Site** | Unassigned, or a site's name |
    | **Building / Floor** | Part of the building's or floor's name |
 
-![The Devices page, with the four cards above the list and the filter boxes under the column headings](ui/devices-find-a-device/03-devices-page.webp)
+   ![The Devices page, with the four cards above the list and the filter boxes under the column headings](ui/devices-find-a-device/03-devices-page.webp)
 
 4. Click the device's row.
    *The device's details dialog opens. See [View a device's details](#view-a-device-s-details).*
@@ -156,8 +156,8 @@ Find a device when you need to check one device's status or act on it. The list 
 
 - To sort the list, click a column heading. Click it again to reverse the order.
 - A firmware version in orange is older than the latest release.
-- **Users**, **Faces**, **Fingerprints** and **Transactions** count what the device holds: the users allowed through its door, their enrolled faces and fingerprints, and the access records at its door. A dash means the device's model cannot store that item.
-- To save rows as a file, check the box at the start of each row, then click the download icon in the bar above the list. Its name gives the number of rows, for example **Export 3 rows to Excel**.
+- **Users**, **Faces**, **Fingerprints** and **Transactions** count what the device holds: the users allowed through its door, their faces and fingerprints, and the access records at its door. A dash means the device's model cannot store that item.
+- To save rows as a file, check the box at the start of each row, then click the download icon in the bar above the list. Its tooltip gives the number of rows, for example **Export 3 rows to Excel**.
 
 ### View a device's details
 
@@ -168,12 +168,12 @@ View a device's details to check where it is installed, its firmware and its lic
 2. Click the device's row, for example **Reception Reader**. To find the device, see [Find a device](#find-a-device).
    *The device's details dialog opens, with the device's name and model as its title.*
 
-![The details dialog for Reception Reader](ui/devices-view-a-devices-details/02-device-details.webp)
+   ![The details dialog for Reception Reader](ui/devices-view-a-devices-details/02-device-details.webp)
 
 The dialog shows:
 
 - **Online** or **Offline**, with the time the device last reported, for example **Last seen 3 min ago**
-- where the device is, as site › building › floor, or **In catalog — not yet installed** for a device with no door
+- where the device is, as site › building › floor, or **In catalog — not yet installed** for a device not placed on a floor yet (a device the **Unassigned** card counts)
 - under **Hardware**: **Door**, **Device name**, **Model**, **Serial number** and **Firmware**. **Update available** appears beside a firmware version older than the latest release.
 - under **License**: **License key**, **Status** and **Expires**, or **No license on file**
 - under **Accepts**: the credentials the device's reader accepts, for example **Keycard** and **Mobile App**
@@ -198,6 +198,9 @@ View a device's configuration when you or your installer need its network detail
    *The Device Config dialog opens. It shows **Device Name**, **Serial**, **Model**, **Firmware**, **MAC Address**, **IP Address**, **Status** and **Last Seen**.*
 4. Click **Get Config**.
    *The message **Fetching config from device…** appears. Then the settings stored on the device appear under **Raw Configuration**.*
+
+   ![The Device Config dialog for Reception Reader, with its settings under Raw Configuration](ui/devices-view-a-devices-configuration/04-device-config-dialog.webp)
+
 5. (Optional) To paste the settings somewhere else, click **Copy JSON**.
    *The message **Configuration copied to clipboard** appears.*
 6. Click **Close**.
@@ -219,6 +222,9 @@ Rename a device when its name no longer says where it is, for example after the 
    *A menu opens.*
 3. Click **Edit**.
    *The Edit device dialog opens. **Serial** and **Model** are shown but cannot be changed.*
+
+   ![The Edit device dialog for Reception Reader](ui/devices-rename-a-device/03-edit-device-dialog.webp)
+
 4. In **Device name**, enter the new name, for example `Reception Reader West`.
    **Device name** is required. While it is empty, it is outlined in red and **Save** is greyed out.
 5. Click **Save**.
@@ -238,8 +244,11 @@ Sync a device when it has missed changes, for example after it was offline. Sync
    *A menu opens.*
 3. Click **Sync Device**.
    *The Sync Device dialog opens, with the device's name under the title. **Users** and **Schedules** are both checked.*
+
+   ![The Sync Device dialog for Reception Reader, with Users and Schedules checked](ui/devices-sync-a-device/03-sync-device-dialog.webp)
+
 4. (Optional) Uncheck what you do not want to send:
-   - **Users**: the list of users enrolled on the device, and their details
+   - **Users**: the users allowed through the device's door, and their details
    - **Schedules**: the access schedules and the door exceptions
 
    **Sync** is greyed out while nothing is checked.
@@ -256,6 +265,9 @@ Reboot a device when it stops responding or behaves oddly.
    *The Devices page opens.*
 2. On the device's row, click the three dots at the right end of the row.
    *A menu opens.*
+
+   ![The menu of a device's row, with Reboot marked](ui/devices-reboot-a-device/02-row-menu-reboot.webp)
+
 3. Click **Reboot**.
    *The Reboot device? dialog opens and names the device.*
 4. Click **Reboot**.
@@ -267,14 +279,17 @@ The device reconnects by itself once it has restarted.
 
 Decommission a device when it is taken out of service, or moved to another site. Decommissioning removes the device from your organisation and resets it to factory settings.
 
-> **Warning:** Decommissioning cannot be undone. The device's doors and other items are removed with it, and access through those doors stops straight away. Rules that used those items lose a trigger or an output.
+> **Warning:** Decommissioning cannot be undone. The device's doors, readers, AUX inputs and AUX outputs are removed with it, and access through those doors stops straight away. A lockdown scenario, AUX input or AUX output that used them loses that trigger or output. Under **Rules that lose a trigger or an output:**, the dialog lists each one.
 
 1. Click **Devices**.
    *The Devices page opens.*
 2. On the device's row, click the three dots at the right end of the row.
    *A menu opens.*
+
+   ![The menu of a device's row, with Decommission marked at the bottom](ui/devices-decommission-a-device/02-row-menu-decommission.webp)
+
 3. Click **Decommission**, at the bottom of the menu.
-   *The Decommission controller Reception Reader? dialog opens. It lists the doors and readers removed with the device, and any rules that lose a trigger or an output.*
+   *The Decommission controller Reception Reader? dialog opens (the dialog says controller for every device). It lists the doors and readers removed with the device, and any rules that lose a trigger or an output.*
 4. In **Type Reception Reader to confirm**, enter the device's name exactly as the box label shows it.
    *The **Decommission controller** button becomes available.*
 5. Click **Decommission controller**.

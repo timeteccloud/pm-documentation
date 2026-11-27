@@ -399,7 +399,9 @@ th{font-size:12.5px;color:var(--muted);font-weight:600;border-bottom-width:2px}
 .faces{display:inline-flex;gap:4px;padding:4px 6px;border:1px solid var(--line);border-radius:999px}
 .faces button{width:32px;height:32px;border:0;border-radius:50%;background:none;color:#9aa0aa;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s,color .15s}
 .faces button:hover{background:var(--soft);color:var(--ink)}
-.faces button[aria-pressed="true"]{background:var(--brand-mid);color:var(--brand)}
+.faces button[data-v="yes"][aria-pressed="true"]{background:#dcf3e4;color:#15803d}
+.faces button[data-v="meh"][aria-pressed="true"]{background:#fdf1cc;color:#b45309}
+.faces button[data-v="no"][aria-pressed="true"]{background:#fde2e0;color:#c4320a}
 .faces svg{width:20px;height:20px}
 .feedback .thanks{display:none;margin:12px 0 0;font-size:13.5px;color:var(--brand)}
 .feedback.done .thanks{display:block}

@@ -19,12 +19,12 @@ You open the page from the menu under your name, at the top right of every page.
 1. At the top right of any page, click your name.
    *A menu opens with **My Profile**, your email and **Logout**.*
 
-![The menu under your name, with My Profile marked](ui/manage-your-profile/01-my-profile-menu.webp)
+   ![The menu under your name, with My Profile marked](ui/manage-your-profile/01-my-profile-menu.webp)
 
 2. Click **My Profile**.
    *The **My Profile** page opens.*
 
-![The My Profile page: your name and role on the left, Account Details and Security on the right](ui/manage-your-profile/02-my-profile-page.webp)
+   ![The My Profile page: your name and role on the left, Account Details and Security on the right](ui/manage-your-profile/02-my-profile-page.webp)
 
 The **Account Details** card shows:
 
@@ -58,6 +58,8 @@ Change your password when you think someone else knows it, or when you want a ne
    **Current Password**, **New Password** and **Confirm New Password** are required.
 6. Click **Update Password**.
    *The **Password updated** message appears.*
+
+   ![The Change Password part of the Security card: Current Password, New Password, Confirm New Password, with Update Password marked](ui/manage-your-profile/06-update-password.webp)
 
 #### Troubleshooting
 

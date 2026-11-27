@@ -26,6 +26,9 @@ Find a location when you need to check it or change it. Sites opens on the first
    *The Sites page opens, with the first site selected.*
 2. In **Search sites, buildings, floors…**, above the site list, enter part of the name, for example `Level 8`.
    *The site list shows only the locations whose name matches, with the site and building each one is in.*
+
+   ![The Sites page with Level 8 in the search box, marked, and the site list showing Level 8 — HR & People Ops under Tower A](ui/sites-find-a-site-building-or-floor/02-search-site-list.webp)
+
 3. In the site list, select the site, building or floor.
    *The right of the page shows its name, its counts and its map, building drawing or floor plan.*
 
@@ -64,7 +67,7 @@ Add a site for each location your organisation controls. Buildings, floors and d
 7. Click **Create**.
    *The dialog closes and the message **Site "Penang Office" created — add buildings next** appears. The site appears in the site list.*
 
-> **Note:** The map pin and the boundary only show where the site is. They do not restrict who can open a door. A building's geofence does: see [Add a building](#add-a-building).
+> **Note:** The map pin and the boundary only show where the site is. They do not limit where the Sentritec Pass app can unlock a door. A building's geofence does, while **Geofencing** is turned on in **Settings › Mobile Restriction**. See [Add a building](#add-a-building).
 
 #### Troubleshooting
 
@@ -116,7 +119,7 @@ Add a building for each structure at a site. Sentritec One creates the building'
 
    ![The Add Building dialog, starting with the KL HQ address and coordinates](ui/sites-add-a-building/04-add-building-dialog.webp)
 
-9. (Optional) Click **Wi-Fi restriction** and check each network a phone must be on to unlock the building's doors from the Sentritec Pass app.
+9. (Optional) Click **Wi-Fi restriction** and check each network a phone must be on to unlock the building's doors from the Sentritec Pass app. The networks you check make up the building's Wi-Fi allow-list.
 10. Click **Create**.
     *The dialog closes and the message **Building "Tower C" added to KL HQ — Menara TechHub with 3 floors** appears. The building appears under the site in the site list, with floors named Level 1, Level 2 and Level 3.*
 
@@ -130,24 +133,27 @@ Add a building for each structure at a site. Sentritec One creates the building'
 
 #### Good to know
 
-- The geofence and the Wi-Fi networks limit the Sentritec Pass app only while **Geofencing** and **WiFi Networks** are turned on in **Settings › Mobile Restriction**. A keycard, Pin or face at the reader is never checked against them.
+- The geofence and the Wi-Fi allow-list limit the Sentritec Pass app only while **Geofencing** and **WiFi Networks** are turned on in **Settings › Mobile Restriction**. A keycard, PIN or face at the reader is never checked against them.
 - A building with no **Latitude** and **Longitude** has no geofence, and the site map does not show it.
 - To rename the floors, see [Manage the floors of a building](#manage-the-floors-of-a-building).
 
 ### Edit a building
 
-Edit a building when its name, address, geofence or Wi-Fi networks change.
+Edit a building when its name, address, geofence or Wi-Fi allow-list changes.
 
 1. Click **Sites**.
    *The Sites page opens.*
 2. In the site list, select the building, for example **Tower A**.
 3. Click the **More actions** icon (the three dots), at the top right of the building, then click **Edit building**.
    *The Edit Building dialog opens, filled in with the building's details.*
+
+   ![The Edit Building dialog for Tower A, with its address, geofence radius and Wi-Fi restriction](ui/sites-edit-a-building/03-edit-building-dialog.webp)
+
 4. Change the fields you need. They are the same as in [Add a building](#add-a-building), without **Number of floors**.
 5. Click **Save**.
    *The dialog closes and the message **Building "Tower A" updated** appears.*
 
-> **Important:** A smaller **Geofence radius**, or a network you remove from **Wi-Fi restriction**, can stop people unlocking the building's doors from the Sentritec Pass app.
+> **Important:** A smaller **Geofence radius**, or a network you remove from the Wi-Fi allow-list, can stop people unlocking the building's doors from the Sentritec Pass app.
 
 ### Add a Wi-Fi network to a building
 
@@ -177,7 +183,7 @@ To remove a network, click the **x** on its name under **Wi-Fi allow-list**. The
 
 - With no network in the list, the section reads **No networks assigned. Mobile unlocks will rely on the geofence alone.**
 - When every registered network is already allowed, the dialog reads **No networks to add**. To add a new network, register it in **Settings › Mobile Restriction › WiFi Networks**.
-- You can also change the networks in **Wi-Fi restriction** when you edit the building. See [Edit a building](#edit-a-building).
+- You can also change the Wi-Fi allow-list when you edit the building. In the Edit Building dialog, the field is named **Wi-Fi restriction**. See [Edit a building](#edit-a-building).
 
 ## Set up floors and floor plans
 
@@ -213,8 +219,8 @@ Manage a building's floors to rename them, add or delete a floor, put them in or
 #### Good to know
 
 - A floor plan must be a PNG, JPG or WEBP image. Any other file is not uploaded.
-- A card with an empty tag or name is outlined in red. **Save** still saves it, so fill both in first.
-- The **Showing top → bottom** icon, beside **Add floor**, lists the floors from the bottom up instead. It does not change their order.
+- Fill in every tag and name before you click **Save**. An empty one is outlined in red, but **Save** does not stop it.
+- Click the **Showing top → bottom** icon, beside **Add floor**, to list the floors from bottom to top. It changes only the view, not the order.
 - To leave without saving, click **Cancel**.
 
 ### Edit a floor
@@ -227,6 +233,9 @@ Edit one floor to rename it, change its tag, or upload, replace or remove its fl
    *The floor plan appears on the right.*
 3. Click the **More actions** icon (the three dots), at the top right of the floor, then click **Edit floor**.
    *The Edit floor dialog opens.*
+
+   ![The Edit floor dialog for Level 8 — HR & People Ops, with its tag and floor plan](ui/sites-edit-a-floor/03-edit-floor-dialog.webp)
+
 4. Change the fields you need:
    - **Floor name**: required.
    - **Tag**: up to 4 characters, for example `L8`.
@@ -239,7 +248,7 @@ Edit one floor to rename it, change its tag, or upload, replace or remove its fl
 Pin each door where it is on the floor plan, so anyone looking at the plan can find it. A pin keeps its place if you replace the plan.
 
 > **Important:** Before you begin:
-> - The doors must already be on this floor. A door is added, and marked as an emergency exit, in the Doors module. See [Manage doors and access levels](manage-doors-and-access-levels.html).
+> - The doors must already be on this floor. A door is added, and marked as an emergency exit, on the **Doors / Access Levels** page. See [Manage doors and access levels](manage-doors-and-access-levels.html).
 
 1. Click **Sites**.
    *The Sites page opens.*
@@ -288,7 +297,6 @@ Add an area when you need to know who is inside a space, or to stop people passi
 
 > **Important:** Before you begin:
 > - The area's doors must already be on a floor of the site. See [Place doors on a floor plan](#place-doors-on-a-floor-plan).
-> - Bluetooth Unlock is turned off on every door you select for an area.
 
 1. Click **Sites**.
    *The Sites page opens.*
@@ -312,7 +320,7 @@ Add an area when you need to know who is inside a space, or to stop people passi
 
 8. (Optional, **Soft** or **Hard** only) Set the exceptions:
    - In **Exempt Groups**, select each user group anti-passback does not apply to.
-   - To clear each violation on its own, check **Violation Expiration**, then set **Clear after**, for example `60` **minutes**.
+   - To clear each violation automatically after a set time, check **Violation Expiration**, then set **Clear after**, for example `60` **minutes**.
 9. (Optional) To count a person as outside when they do not badge out, check **Force Outside**, then set **After**, for example `12` **hours**. With **Soft** or **Hard**, check **Mark as Violation** to log it as a violation too.
 10. Click **Save**.
     *The panel closes and the message **Server Room added** appears. The area appears in the **Areas** list, with its doors, its mode and the counts **People Inside** and **In Violation**.*
@@ -333,6 +341,7 @@ Add an area when you need to know who is inside a space, or to stop people passi
 
 #### Good to know
 
+- Bluetooth Unlock is turned off on every door you select for an area. The warning at the bottom of the Configure Area panel says so.
 - With no **Exit Doors**, turn on **Force Outside**. Otherwise people are never counted as outside.
 - **Add area** is also in the site's **More actions** menu.
 
@@ -343,15 +352,18 @@ Open an area to see who is inside it and who is in violation, and to correct the
 1. Click **Sites**.
    *The Sites page opens.*
 2. In the site list, select the site, for example **KL HQ — Menara TechHub**.
-3. In the **Areas** list, select the area, for example **Server Room**.
+3. In the **Areas** list, select the area, for example **Lobby Area**.
    *The area's page opens on the **People Inside** tab. It lists each person inside, with their user groups, the time they entered and the door.*
+
+   ![The Lobby Area page on the People Inside tab, with Mark as Outside on each row](ui/sites-see-who-is-inside-an-area/03-area-page.webp)
+
 4. To see who is in violation, click the **People in Violation** tab.
    *Each row gives the person, the violation (**Double entrance**, **Double exit** or **Forced outside**), the time and the door. Select a row to see the person's badges at the area.*
 5. Do one of the following:
 
    #### Option A: Mark a person as outside
    1. On the **People Inside** tab, on the person's row, click **Mark as Outside**.
-      *The Mark Ali Rahman as outside Server Room? dialog opens.*
+      *The Mark Ali Rahman as outside Lobby Area? dialog opens.*
    2. Click **Mark as Outside**.
       *The message **Ali Rahman marked as outside** appears, and Ali leaves the list. He can badge in again at an entrance.*
 
@@ -374,14 +386,17 @@ Edit an area when its doors change, or to change how anti-passback works.
 
 1. Click **Sites**.
    *The Sites page opens.*
-2. In the site list, select the site, then in the **Areas** list select the area, for example **Server Room**.
+2. In the site list, select the site, then in the **Areas** list select the area, for example **Lobby Area**.
    *The area's page opens.*
 3. Click **Edit**, at the top right.
    *The Configure Area panel opens, filled in with the area's settings.*
+
+   ![The Configure Area panel filled in with the Lobby Area's doors and Soft anti-passback](ui/sites-edit-an-area/03-configure-area-panel.webp)
+
 4. Change the fields you need. They are the same as in [Add an area](#add-an-area).
 5. Click **Save**.
-   *The panel closes and the message **Server Room saved** appears.*
-   If people are inside and you changed the doors or the mode, the Save changes to Server Room? dialog opens first. The people inside stay inside, and the change applies from their next badge. Click **Save**.
+   *The panel closes and the message **Lobby Area saved** appears.*
+   If people are inside and you changed the doors or the mode, the Save changes to Lobby Area? dialog opens first. The people inside stay inside, and the change applies from their next badge. Click **Save**.
 
 ### Delete an area
 
@@ -391,11 +406,14 @@ Delete an area when you no longer need to track the space. Its doors are not del
 
 1. Click **Sites**.
    *The Sites page opens.*
-2. In the site list, select the site, then in the **Areas** list select the area, for example **Server Room**.
+2. In the site list, select the site, then in the **Areas** list select the area, for example **Lobby Area**.
    *The area's page opens.*
 3. Click **Delete**, at the top right.
-   *The Delete Server Room? dialog opens.*
-4. Enter the area's name, letter for letter, for example `Server Room`.
+   *The Delete Lobby Area? dialog opens.*
+
+   ![The top of the Lobby Area page, with Delete marked at the top right](ui/sites-delete-an-area/03-delete-button.webp)
+
+4. Enter the area's name, letter for letter, for example `Lobby Area`.
    ***Delete** becomes available.*
 5. Click **Delete**.
    *The Sites page opens, and the area is no longer in the **Areas** list.*
@@ -413,6 +431,9 @@ Delete a location when your organisation no longer uses it, for example a closed
 2. In the site list, select the site, building or floor, for example **Training Centre**.
 3. Click the **More actions** icon (the three dots), at the top right, then click **Delete site**, **Delete building** or **Delete floor**.
    *The Delete building? dialog opens. It names what is deleted with the location, for example **2 floors**.*
+
+   ![The More actions menu of the Training Centre building, with Delete building marked](ui/sites-delete-a-site-building-or-floor/03-delete-building-menu.webp)
+
 4. Enter the location's name, letter for letter, for example `Training Centre`.
    *The **Delete building** button becomes available.*
 5. Click **Delete building**.
@@ -429,7 +450,7 @@ Delete a location when your organisation no longer uses it, for example a closed
   | **Controllers** | A site, building or floor they are on | [Manage devices](manage-devices.html) |
   | **Areas** | Their site | [Delete an area](#delete-an-area) |
   | **Lockdown scenarios** | A site they cover | [Manage doors and access levels](manage-doors-and-access-levels.html) |
-  | **Allowed Wi-Fi networks** | A building, or its site, they are limited to | **Settings › Mobile Restriction › WiFi Networks** |
+  | **Allowed Wi-Fi networks** | A building, or its site, that a registered network is limited to in Settings. This is set in Settings, not in the building's Wi-Fi allow-list. | **Settings › Mobile Restriction › WiFi Networks** |
 
 - **Solution:**
   1. Click **Close**.

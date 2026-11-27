@@ -30,6 +30,9 @@ A site is one location, such as an office, a tower or a campus. Each site has bu
 Add them first: every door you add later goes on a floor.
 
 1. Click **Sites › Add Site**.
+
+   ![The Sites page, with the Add Site button at the top right marked](ui/set-up-sentritec-one-for-the-first-time/01-add-site-button.webp)
+
 2. Fill in the **New Site** dialog and save it.
 3. Select the site, then click **Add building**.
 4. In the **Add Building** dialog, enter **Number of floors**.
@@ -42,11 +45,14 @@ For the full steps, see [Add a site](manage-sites-buildings-and-floors.html#add-
 A device is any hardware you connect to Sentritec One, such as a controller or a reader. Adding a device links it to your organisation.
 
 1. Click **Devices › Add Device**.
+
+   ![The Devices page, with the Add Device button at the top right marked](ui/set-up-sentritec-one-for-the-first-time/02-add-device-button.webp)
+
 2. In the **Add Device** dialog, do one of the following:
    - On the **Manual Entry** tab, enter one device's serial number.
    - On the **Import CSV** tab, upload a list of devices.
 3. Select the **Timezone**. The device's door schedules run in this timezone.
-   *The device appears in the **Devices** list. It is counted under **Unassigned** until you add its doors in step 4.*
+   *The device appears in the **Devices** list. It is counted under **Unassigned** until you add a door that uses it, in step 4.*
 
 For the full steps, see [Add a device](manage-devices.html#add-a-device) and [Import devices from a CSV file](manage-devices.html#import-devices-from-a-csv-file) in [Manage devices](manage-devices.html).
 
@@ -58,14 +64,16 @@ Create the groups now, so they are ready when you set up access levels in step 4
 
 To open a door, a user needs both:
 
-- a credential, such as a Pin or a keycard
-- a place in a user group that has an access level
+- a credential, such as a PIN or a keycard
+- membership of a user group that has an access level
 
 Click **Users**. For the steps, see [Manage users and user groups](manage-users-and-user-groups.html):
 
 - [Add a user](manage-users-and-user-groups.html#add-a-user), or [Import users from a CSV file](manage-users-and-user-groups.html#import-users-from-a-csv-file) for many people at once.
 - [Give a user a credential](manage-users-and-user-groups.html#give-a-user-a-credential).
 - [Create a user group](manage-users-and-user-groups.html#create-a-user-group). A group needs at least one member. You can leave its access levels empty and add them in step 4.
+
+![The Users page, with the Add User button marked](ui/set-up-sentritec-one-for-the-first-time/03-add-user-button.webp)
 
 ## Step 4: Add doors and access levels
 
@@ -108,9 +116,11 @@ Click **Schedules › Door Schedules › New Schedule**. In the **New Door Sched
 - To set exact times, click a time block, then change **From** and **To** under **Edit Time Block**.
 - Under **Assign Doors**, select the doors that follow the schedule.
 
+![The Schedules page on the Door Schedules tab, with the New Schedule button marked](ui/set-up-sentritec-one-for-the-first-time/05-new-schedule-button.webp)
+
 For the full steps, see [Create a door schedule](manage-schedules.html#create-a-door-schedule) in [Manage schedules](manage-schedules.html).
 
-> **Note:** A credential opens a door only when, at that time, the door schedule accepts credentials (for example **Access Controlled**) and the access level is **Access Granted**.
+> **Note:** A door needs a credential only while its access mode requires one, such as **Access Controlled**. An **Unlocked** door opens for anyone, with no credential. Where a credential is needed, the credential opens the door only while the user's access level is **Access Granted**.
 
 #### Good to know
 

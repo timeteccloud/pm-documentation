@@ -97,6 +97,18 @@ Use the prototype's demo data, so the screenshots and the text match. Where the
 guide needs a person, use **Ali Rahman** in the **Finance** group, the same
 person every SRS uses.
 
+## Technical terms
+
+- Use the product's technical terms as they are (controller, relay, AUX,
+  SCIM, DPI …). Do not add a plain-language explanation beside them: the
+  reader who needs the term already knows it, and an explanation makes the
+  step harder to read for everyone else.
+
+## Undecided behaviour
+
+- If what the product does is not decided, leave it out. Never write "not
+  yet settled", "not decided" or "to be confirmed" in a guide.
+
 ## No internal terms
 
 Do not use the words developers use for the screen: payload, endpoint, modal,

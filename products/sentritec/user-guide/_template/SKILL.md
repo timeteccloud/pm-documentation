@@ -171,22 +171,24 @@ number. Use `mark` to draw the red box around the control the step names.
 In the guide: `![The Add user button, top right of the Users list](ui/add-user/03-add-user-button.webp)`.
 The alt text says what the shot shows.
 
-**Keep screenshots few.** Every screenshot must be recaptured when the screen
-changes, so each one has to earn its place. Add one only when:
+**Every task has at least one screenshot.** Readers want to see the screen
+they are looking for. Each task (each h3 in a module guide, each section in a
+Getting started guide) shows:
 
-- the reader could not find the control from the words alone (a small icon,
-  a control hidden in a menu), or
-- a dialog or page has several fields the reader fills in, shown once.
+- the main dialog or page the task works in, once, and
+- the control the reader must find, marked with the red box, when it is small
+  or hidden (an icon, a row menu, a control inside a menu).
 
-Leave out:
+Still leave out, because they add upkeep without helping:
 
 - confirmation dialogs (the step already quotes their title and button)
-- results the step already describes in italics
-- a second shot of the same dialog or page
-- menus with one or two items, and anything named by a plain text label
+- a second shot of the same dialog or page in the same task
+- results the step already describes in italics, unless the result is a
+  screen the reader has not seen yet
 
-Aim for at most one screenshot per task, two for a long one. Delete a shot's
-`SHOTS` entry and its file when the guide stops using it.
+Every screenshot must be recaptured when the screen changes, so keep to what
+the reader needs. Delete a shot's `SHOTS` entry and its file when the guide
+stops using it.
 
 `frontend/node_modules` is a Windows install; build from Windows, not WSL.
 

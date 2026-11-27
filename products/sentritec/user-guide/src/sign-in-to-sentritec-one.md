@@ -17,7 +17,7 @@ Each way starts on the **Get started** page. Once you are signed in, the **Dashb
 ## Before you begin
 
 - You need a Sentritec One admin account. If you do not have one, ask your Full Access Admin to add you.
-- To sign in with a link or to reset your password, you need to open the inbox of your work email. If you cannot, sign in with your password instead.
+- To sign in with a link or reset your password, you need access to your work email inbox.
 
 ## Sign in with an email link
 
@@ -27,17 +27,21 @@ Use this way when you do not want to type a password. Sentritec One emails you a
    *The **Get started** page opens.*
 2. In **Email Address**, enter your work email.
 
-![The Get started page, with the Email Address field marked and the Google and Microsoft buttons below it](ui/sign-in-to-sentritec-one/02-get-started.webp)
+   ![The Get started page, with the Email Address field marked and the Google and Microsoft buttons below it](ui/sign-in-to-sentritec-one/02-get-started.webp)
 
 3. Click **Continue**.
    *The **How would you like to sign in?** page opens, with **Continuing as** and your email.*
 
+   ![The How would you like to sign in? page, with Send me a link marked](ui/sign-in-to-sentritec-one/03-how-would-you-like-to-sign-in.webp)
+
 4. Click **Send me a link**.
    *The **Check your inbox** page opens, with the email address the link went to.*
 
+   ![The Check your inbox page, with the email address the link went to and the Resend button](ui/sign-in-to-sentritec-one/04-check-your-inbox.webp)
+
 5. In your inbox, open the email **Sign in to SentriTec**.
 6. In the email, click **Sign in to SentriTec**.
-   *Your first Sentritec One tab shows **Signing you in...**, then the **Dashboard** opens.*
+   *The browser tab where you started signing in shows **Signing you in...**, then the **Dashboard** opens.*
 
 #### Troubleshooting
 
@@ -49,7 +53,7 @@ Use this way when you do not want to type a password. Sentritec One emails you a
 - **Cause:** The email is still on its way, or it went to your spam folder.
 - **Solution:**
   1. Check your spam folder.
-  2. When the countdown ends, click **Resend link**.
+  2. **Resend link** becomes available after a short countdown. Then click it.
 
 #### Good to know
 
@@ -66,6 +70,8 @@ Use this way when you do not want to type a password. Sentritec One emails you a
    *The **How would you like to sign in?** page opens.*
 4. Click **Password**.
    *The **Enter your password** page opens, with **Signing in as** and your email.*
+
+   ![The Enter your password page, with the Password field, Sign In and Forgot Password?](ui/sign-in-to-sentritec-one/04-enter-your-password.webp)
 
 5. In **Password**, enter your password.
    To see what you typed, click the eye icon at the right end of the field.
@@ -84,9 +90,11 @@ Use this way when you do not want to type a password. Sentritec One emails you a
 2. Under **or sign in with**, click **Google** or **Microsoft**.
    *The **Signing you in...** page appears, then the **Dashboard** opens.*
 
+   ![The Get started page, with the Google and Microsoft buttons marked](ui/sign-in-to-sentritec-one/02-google-and-microsoft.webp)
+
 ## Reset a forgotten password
 
-Reset your password when you cannot remember it. Sentritec One emails you a link to set a new one.
+Reset your password when you cannot remember it. Sentritec One emails you a link to reset it.
 
 1. Open Sentritec One in your web browser.
    *The **Get started** page opens.*
@@ -98,11 +106,12 @@ Reset your password when you cannot remember it. Sentritec One emails you a link
 5. Under **Sign In**, click **Forgot Password?**.
    *The **Reset your password** page opens. **Email Address** holds the email you entered.*
 
-6. Click **Send reset link**.
-   *The **Check your inbox** page opens, with **We sent a password reset link to** and your email.*
+   ![The Enter your password page, with Forgot Password? marked under Sign In](ui/sign-in-to-sentritec-one/05-forgot-password-link.webp)
 
-7. Click **Back to sign in**.
-   *The **Get started** page opens.*
+6. Click **Send reset link**.
+   *The **Check your inbox** page opens, with **We sent a password reset link to** and your email. Open that email and follow its link to reset your password.*
+
+   ![The Reset your password page, with your email in Email Address and Send reset link marked](ui/sign-in-to-sentritec-one/06-reset-your-password.webp)
 
 #### Troubleshooting
 
@@ -119,6 +128,8 @@ Reset your password when you cannot remember it. Sentritec One emails you a link
 Sign out when you finish, especially on a shared computer.
 
 1. At the top right of any page, click your name.
-   *A menu opens with **My Profile** and **Logout**.*
+   *A menu opens with **My Profile**, your email and **Logout**.*
 2. Click **Logout**.
    *The **Get started** page opens. You are signed out.*
+
+   ![The menu under your name, with Logout marked](ui/sign-in-to-sentritec-one/02-logout-menu.webp)

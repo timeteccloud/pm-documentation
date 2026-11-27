@@ -12,14 +12,14 @@ Without a schedule, a door stays locked. Users unlock it with their credential, 
 
 | Access mode | What the door does |
 | --- | --- |
-| **Access Controlled** | The door stays locked. A user unlocks it with a valid credential, such as a keycard, a Pin or their face. |
+| **Access Controlled** | The door stays locked. A user unlocks it with a valid credential, such as a keycard, a PIN or their face. |
 | **Unlocked** | The door is open. Anyone walks through, with no credential. |
 | **Locked** | The door stays locked for everyone, even a user whose access level includes the door. |
-| **Card + PIN** | The user taps a keycard, then enters their Pin. |
-| **Face + PIN** | The user shows their face to the reader, then enters their Pin. |
+| **Card + PIN** | The user taps a keycard, then enters their PIN. |
+| **Face + PIN** | The user shows their face to the reader, then enters their PIN. |
 | **Face + Card** | The user shows their face to the reader, then taps a keycard. |
 
-On any date, one of these sets what a door does:
+Apart from [an override](manage-doors-and-access-levels.html#override-a-door-s-schedule), [**Unlock all doors**](manage-doors-and-access-levels.html#unlock-every-door) or [a lockdown](manage-doors-and-access-levels.html#activate-and-release-a-lockdown), one of these sets what a door does on any date:
 
 1. A **door exception** for that door on that date. Its time blocks replace the door schedule for the whole day.
 2. Otherwise, the **door schedule** the door is assigned to, for that day of the week.
@@ -27,12 +27,14 @@ On any date, one of these sets what a door does:
 
 A user opens a door with a credential only when both of these allow it at that moment:
 
-- the door is in an access mode that takes credentials, such as **Access Controlled**
+- the door is in an access mode that needs a credential: **Access Controlled**, **Card + PIN**, **Face + PIN** or **Face + Card**
 - the user's access level is **Access Granted**
 
 For example, Ali Rahman is in the Finance group, which has the **Finance & Legal Floor** access level. If the floor's door is **Access Controlled** from 8:00 AM to 8:00 PM, and the access level grants access from 9:00 AM to 6:00 PM, Ali's keycard opens the door from 9:00 AM to 6:00 PM.
 
-An **access exception** changes the access level's side of that check on selected dates. A **holiday** changes nothing on its own: it gives a door exception or an access exception the dates to run on.
+An **Unlocked** door opens for anyone, with no credential. A **Locked** door opens for no one.
+
+An **access exception** changes when an access level grants access, on selected dates. A **holiday** changes nothing on its own: it gives a door exception or an access exception the dates to run on.
 
 ## Before you begin
 
@@ -77,9 +79,9 @@ Create a door schedule to set how one or more doors behave each day of the week,
 
 - A new time block replaces the hours it covers. Click **Remove** in **Edit Time Block** to put a time block's hours back to **Access Controlled**.
 - With an access mode selected, click a time block once to change the whole block to that access mode.
-- Dragging sets times in half-hour steps. Hold Alt while you drag for 15-minute steps.
+- In the New Door Schedule and New Door Exception dialogs, dragging sets times in half-hour steps. Hold Alt while you drag for 15-minute steps.
 - **Face + PIN** and **Face + Card** are not beside **Access Mode** above the grid. Select them in the **Access Mode** list of **Edit Time Block**.
-- A door whose reader has no Pin keypad cannot take a schedule that uses **Card + PIN**. Under **Assign Doors**, such a door is greyed out with **No PIN keypad**. Once such a door is checked, **Card + PIN** is no longer offered.
+- A door whose reader has no PIN keypad cannot take a schedule that uses **Card + PIN**. Under **Assign Doors**, such a door is greyed out with **No PIN keypad**. Once such a door is checked, **Card + PIN** is no longer offered.
 - A schedule with no doors shows **None assigned** in **Doors**. You can assign doors later. See [Edit a door schedule](#edit-a-door-schedule).
 
 ### Edit a door schedule
@@ -90,6 +92,9 @@ Edit a door schedule to change its hours or the doors that follow it. The change
    *The list of door schedules appears.*
 2. On the schedule's row, click the **Edit schedule** icon (the pencil).
    *The Edit Door Schedule dialog opens with the schedule's name, time blocks and doors.*
+
+   ![The Door Schedules list, with the Edit schedule icon on the Office Hours row marked](ui/schedules-edit-a-door-schedule/02-edit-schedule-icon.webp)
+
 3. Change **Schedule Name**, the time blocks or the doors under **Assign Doors**, the same way as in [Create a door schedule](#create-a-door-schedule).
 4. Click **Save**.
    *The Save changes to "Finance Floor Hours"? dialog opens. It says how many doors the schedule applies to.*
@@ -108,6 +113,9 @@ Delete a door schedule when no door needs it any more.
    *The list of door schedules appears.*
 2. On the schedule's row, click the **Delete schedule** icon (the bin).
    *The Delete "Finance Floor Hours"? dialog opens. If the schedule applies to doors, it says how many, for example **Currently applied to 4 doors.***
+
+   ![The Door Schedules list, with the Delete schedule icon on the Office Hours row marked](ui/schedules-delete-a-door-schedule/02-delete-schedule-icon.webp)
+
 3. Click **Delete**.
    *The message **Schedule "Finance Floor Hours" deleted** appears, and the schedule leaves the list.*
 
@@ -147,7 +155,7 @@ A door exception sets what selected doors do on selected dates, in place of thei
 - An exception that follows a holiday calendar follows changes to it. A holiday added to the calendar later adds its date to the exception, and a holiday turned off removes it. See [Turn a holiday off or on](#turn-a-holiday-off-or-on).
 - When a custom date falls on a holiday, a note under the calendar names it, for example **Falls on Christmas Day**.
 - In the list, **Effect** and **Time** sum up the exception in one access mode and one time range. Click the **Edit exception** icon to see every time block.
-- Nothing stops two door exceptions from covering the same door on the same date. Avoid this: which one takes effect is not yet settled.
+- Do not give two door exceptions the same door on the same date.
 
 ### Edit a door exception
 
@@ -155,6 +163,9 @@ A door exception sets what selected doors do on selected dates, in place of thei
    *The list of door exceptions appears.*
 2. On the exception's row, click the **Edit exception** icon (the pencil).
    *The Edit Door Exception dialog opens with the exception's name, dates, time blocks and doors.*
+
+   ![The Door Exceptions list, with the Edit exception icon on the first row marked](ui/schedules-edit-a-door-exception/02-edit-exception-icon.webp)
+
 3. Change any of them, the same way as in [Create a door exception](#create-a-door-exception).
 4. Click **Save**.
    *The dialog closes and the message **Exception "Office Renovation" updated** appears, with the number of dates and doors.*
@@ -169,6 +180,9 @@ To find an exception, enter its name in **Search door exceptions…**, or select
    *The list of door exceptions appears.*
 2. On the exception's row, click the **Delete exception** icon (the bin).
    *The Delete "Office Renovation"? dialog opens.*
+
+   ![The Door Exceptions list, with the Delete exception icon on the first row marked](ui/schedules-delete-a-door-exception/02-delete-exception-icon.webp)
+
 3. Click **Delete**.
    *The message **Exception "Office Renovation" deleted** appears, and the exception leaves the list.*
 
@@ -176,7 +190,7 @@ To find an exception, enter its name in **Search door exceptions…**, or select
 
 ### Create an access exception
 
-An access exception changes when access levels let their user groups in, on selected dates. Use one when a room is closed for work, or open for shorter hours. On each of its dates, the access levels you check grant access only in the exception's **Access Granted** windows. Every other hour of that date is **No Access**.
+An access exception changes when access levels let their user groups in, on selected dates. Use one when the doors of an access level are closed for work, or open for shorter hours. It affects every door in the access levels you check. On each of its dates, the access levels you check grant access only in the exception's **Access Granted** windows. Every other hour of that date is **No Access**.
 
 For example, an access exception on **Finance & Legal Floor** for one date, with one window from 9:00 AM to 5:00 PM, lets Ali Rahman open its doors that day only between those times.
 
@@ -205,7 +219,7 @@ For example, an access exception on **Finance & Legal Floor** for one date, with
 
 #### Good to know
 
-- Windows on one row that overlap or touch join into one window. Dragging sets times in 15-minute steps.
+- Windows on one row that overlap or touch join into one window. In the New Access Exception dialog, dragging sets times in 15-minute steps.
 - To delete one window, click it, then click **Remove** in **Edit Time Block**. To delete every window, click **Clear schedule** under the grid.
 - An access exception changes only the access level's hours. The door still follows its door schedule and door exceptions.
 
@@ -215,6 +229,9 @@ For example, an access exception on **Finance & Legal Floor** for one date, with
    *The list of access exceptions appears.*
 2. On the exception's row, click the **Edit access exception** icon (the pencil).
    *The Edit Access Exception dialog opens with the exception's name, dates, windows and access levels.*
+
+   ![The Access Exceptions list, with the Edit access exception icon on the first row marked](ui/schedules-edit-an-access-exception/02-edit-access-exception-icon.webp)
+
 3. Change any of them, the same way as in [Create an access exception](#create-an-access-exception).
 4. Click **Save**.
    *The dialog closes and the message **Access exception "Gym Refurbishment" updated** appears, with the number of access levels.*
@@ -227,6 +244,9 @@ For example, an access exception on **Finance & Legal Floor** for one date, with
    *The list of access exceptions appears.*
 2. On the exception's row, click the **Delete access exception** icon (the bin).
    *The Delete "Gym Refurbishment"? dialog opens.*
+
+   ![The Access Exceptions list, with the Delete access exception icon on the first row marked](ui/schedules-delete-an-access-exception/02-delete-access-exception-icon.webp)
+
 3. Click **Delete**.
    *The message **Access exception "Gym Refurbishment" deleted** appears, and the exception leaves the list.*
 
@@ -250,7 +270,7 @@ A holiday calendar is a named list of holidays for one place, such as one office
 5. (Optional) Change the list before you create it:
    - Change a holiday's name or date in its row.
    - Check **Repeat** for a holiday on the same date every year. It is already checked for holidays such as New Year's Day, and unchecked for holidays whose date moves.
-   - Turn off **Status** for a holiday that no exception follows.
+   - Turn off **Status** for a holiday your organisation works on, so that no exception runs on it.
    - Click the **x** at the end of a row to leave that holiday out.
 6. Click **Create**. The button shows how many holidays it creates, for example **Create (15)**.
    *The dialog closes and the message **Calendar "Penang Office" created with 15 holidays** appears. The **Holidays** tab shows the new calendar.*
@@ -268,11 +288,14 @@ Add a holiday by hand for a day the import does not include, such as a company d
 
 1. Click **Schedules › Holidays**.
    *The holidays of the first calendar appear.*
-2. In the calendar list above the table, select the calendar, for example **Penang Branch**.
+2. In the calendar list above the table, select the calendar, for example **HQ Kuala Lumpur**.
 3. Click **Add Holiday**.
    *The Add Holiday dialog opens.*
 4. (Optional) In **Calendars**, select each calendar the holiday belongs to. The calendar on screen is already selected. **Calendars** appears only when you have more than one calendar.
 5. In **Name**, enter the holiday's name, for example `Company Day`.
+
+   ![The Add Holiday dialog, with Company Day entered in Name](ui/schedules-add-a-holiday/05-add-holiday-dialog.webp)
+
 6. In **Date**, enter the date.
 7. Leave **Repeats on this date every year** on for a holiday on the same date each year. Turn it off for a one-off day.
 8. Leave **Active · Apply on Holiday Exception** on, so that exceptions that follow the calendar run on this date.
@@ -285,12 +308,14 @@ Add a holiday by hand for a day the import does not include, such as a company d
 
 ### Turn a holiday off or on
 
-Turn a holiday off when your organisation works on that day this time. The holiday stays in the calendar, but no exception runs on it.
+Turn a holiday off when your organisation works on that day this year. The holiday stays in the calendar, but no exception runs on it.
 
 1. Click **Schedules › Holidays**.
 2. Select the calendar and the year above the table.
 3. On the holiday's row, turn off the switch under **Status**.
    *The holiday becomes Inactive. Door exceptions and access exceptions that follow this calendar no longer run on its date.*
+
+   ![The Holidays tab, with the Status switch on the New Year's Day row marked](ui/schedules-turn-a-holiday-off-or-on/03-status-switch.webp)
 
 To turn the holiday back on, turn on the switch.
 
@@ -300,6 +325,9 @@ To turn the holiday back on, turn on the switch.
 2. Select the calendar and the year above the table.
 3. On the holiday's row, click the **Edit holiday** icon (the pencil).
    *The Edit Holiday dialog opens.*
+
+   ![The Holidays tab, with the Edit holiday icon on the New Year's Day row marked](ui/schedules-edit-a-holiday/03-edit-holiday-icon.webp)
+
 4. Change **Name**, **Date** or the switches. With more than one calendar, you can select another **Calendar** to move the holiday to.
 5. Click **Save**.
    *The message **Holiday "Company Day" updated** appears. If you moved the holiday, the tab shows its new calendar.*
@@ -312,6 +340,9 @@ To turn the holiday back on, turn on the switch.
 2. Select the calendar and the year above the table.
 3. On the holiday's row, click the **Delete holiday** icon (the bin).
    *The Delete "Company Day"? dialog opens.*
+
+   ![The Holidays tab, with the Delete holiday icon on the New Year's Day row marked](ui/schedules-delete-a-holiday/03-delete-holiday-icon.webp)
+
 4. Click **Delete**.
    *The message **Holiday "Company Day" deleted** appears, and the holiday leaves the list.*
 
