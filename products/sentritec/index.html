@@ -754,18 +754,10 @@
 
 
 
-    /* Per section, the illustration brings that kind of document forward and
-       fades the other two (filter, so it never fights the fade-in animation). */
+    /* The documents behind the section's own drawing are dimmed (filter, so it
+       never fights the fade-in animation). */
     .welcome-art .wa-sheet { transition: filter .35s ease; }
-    .empty[data-folder="user-guide"] .wa-left,
-    .empty[data-folder="user-guide"] .wa-right,
-    .empty[data-folder="srs"] .wa-front,
-    .empty[data-folder="srs"] .wa-right,
-    .empty[data-folder="mailers"] .wa-front,
-    .empty[data-folder="mailers"] .wa-left { filter: grayscale(1) opacity(.3); }
-    .empty[data-folder="srs"] .wa-left { filter: drop-shadow(0 10px 16px rgba(55, 60, 90, .2)); }
-    .empty[data-folder="mailers"] .wa-right { filter: drop-shadow(0 10px 16px rgba(55, 60, 90, .2)); }
-    .empty[data-folder="others"] .wa-sheet { filter: grayscale(.6) opacity(.55); }
+    .welcome-art .wa-dim { filter: grayscale(1) opacity(.3); }
 
     /* Tip under the welcome text. */
     .ws-tip { font-size: 12.5px; color: var(--text-muted); margin-top: 18px; animation: waFadeUp .6s .95s cubic-bezier(.2,.7,.3,1) both; }
@@ -849,11 +841,7 @@
           <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="7 9 12 4 17 9"></polyline><polyline points="7 15 12 20 17 15"></polyline></svg>
         </button>
         <div class="folder-menu" id="folder-menu" role="listbox" hidden>
-          <button type="button" data-folder="welcome" class="active" role="option">Welcome</button>
-          <button type="button" data-folder="user-guide" role="option">User Guide</button>
-          <button type="button" data-folder="srs" role="option">SRS (Software Requirement)</button>
-          <button type="button" data-folder="mailers" role="option">Mailer Templates</button>
-          <button type="button" data-folder="others" role="option">Others</button>
+          <!-- built from DOC_TYPES -->
         </div>
       </div>
 
@@ -928,41 +916,7 @@
 
       <div class="preview" id="preview">
         <div class="empty rise" id="empty-state">
-          <svg class="welcome-art" viewBox="0 0 320 210" role="img" aria-label="">
-            <ellipse class="wa-shadow" cx="160" cy="196" rx="112" ry="9"/>
-            <g class="wa-sheet wa-left"><g transform="rotate(-11 92 112)">
-              <rect x="44" y="40" width="96" height="128" rx="10" class="wa-paper"/>
-              <rect x="58" y="56" width="40" height="8" rx="4" class="wa-ink"/>
-              <rect x="58" y="74" width="68" height="5" rx="2.5" class="wa-line"/>
-              <rect x="58" y="86" width="60" height="5" rx="2.5" class="wa-line"/>
-              <rect x="58" y="98" width="64" height="5" rx="2.5" class="wa-line"/>
-              <rect x="58" y="118" width="22" height="22" rx="5" class="wa-soft"/>
-              <rect x="86" y="120" width="38" height="5" rx="2.5" class="wa-line"/>
-              <rect x="86" y="131" width="28" height="5" rx="2.5" class="wa-line"/>
-            </g></g>
-            <g class="wa-sheet wa-right"><g transform="rotate(11 228 112)">
-              <rect x="180" y="58" width="100" height="74" rx="10" class="wa-paper"/>
-              <path d="M184 64 L230 98 L276 64" class="wa-stroke"/>
-              <rect x="196" y="112" width="44" height="5" rx="2.5" class="wa-line"/>
-            </g></g>
-            <g class="wa-sheet wa-front">
-              <rect x="104" y="26" width="112" height="150" rx="12" class="wa-paper wa-raised"/>
-              <rect x="120" y="44" width="52" height="9" rx="4.5" class="wa-brand"/>
-              <circle cx="128" cy="76" r="8" class="wa-brand"/><text x="128" y="79.5" class="wa-num">1</text>
-              <rect x="142" y="73" width="58" height="6" rx="3" class="wa-line"/>
-              <circle cx="128" cy="102" r="8" class="wa-brand"/><text x="128" y="105.5" class="wa-num">2</text>
-              <rect x="142" y="99" width="50" height="6" rx="3" class="wa-line"/>
-              <circle cx="128" cy="128" r="8" class="wa-brand"/><text x="128" y="131.5" class="wa-num">3</text>
-              <rect x="142" y="125" width="56" height="6" rx="3" class="wa-line"/>
-              <rect x="120" y="148" width="80" height="14" rx="7" class="wa-soft"/>
-            </g>
-            <g class="wa-sparkles">
-              <path d="M40 34 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" class="wa-spark s1"/>
-              <path d="M286 30 l2.4 6 6 2.4 -6 2.4 -2.4 6 -2.4 -6 -6 -2.4 6 -2.4z" class="wa-spark s2"/>
-              <circle cx="296" cy="150" r="3.5" class="wa-spark s3"/>
-              <circle cx="24" cy="132" r="3" class="wa-spark s4"/>
-            </g>
-          </svg>
+          <svg class="welcome-art" viewBox="0 0 320 210" role="img" aria-label=""></svg>
           <strong id="empty-title">Welcome to the Sentritec Knowledge Hub</strong>
           <span id="empty-sub">All Sentritec One documents in one place.</span>
           <span class="ws-tip">Pick a document from the sidebar, or press <kbd>/</kbd> to search</span>
@@ -1371,68 +1325,166 @@
     // ------- Folder switcher (sidebar header dropdown) -------
     // Header shows the short name; the dropdown carries the longer
     // "SRS (Software Requirement)" label in its button text.
-    const FOLDERS = { 'user-guide': 'User Guide', mailers: 'Mailer Templates', srs: 'SRS', others: 'Others' };
+    // =====================================================================
+    // DOC_TYPES — every kind of document in the hub, defined once.
+    //
+    // The folder menu, the Welcome sidebar, the screen shown before a
+    // document is opened and its illustration are all built from this list.
+    // To add a kind of document: add an entry here (and its documents to
+    // TEMPLATES with that `folder`). `art` picks a drawing from ART below; a
+    // type with no drawing of its own uses the generic page.
+    //
+    //   id      the `folder` its TEMPLATES entries use
+    //   name    short name: sidebar header, toolbar, Welcome sidebar
+    //   menu    the folder menu's label (defaults to name)
+    //   desc    one line under its name in the Welcome sidebar
+    //   empty   { title, sub, tip } for the screen before a document is opened
+    //   art     drawing key in ART
+    // =====================================================================
+    const DOC_TYPES = [
+      {
+        id: 'user-guide', name: 'User Guide', art: 'guide',
+        desc: 'Step-by-step help for admins',
+        empty: {
+          title: 'User guides',
+          sub: 'Step-by-step help for admins: what to click to get each task done.',
+          tip: 'Pick a guide from the sidebar',
+        },
+      },
+      {
+        id: 'srs', name: 'SRS', menu: 'SRS (Software Requirement)', art: 'spec',
+        desc: 'Software requirement specifications',
+        empty: {
+          title: 'Software requirement specifications',
+          sub: 'What each Sentritec One module must do: its requirements, rules and data.',
+          tip: 'Pick a specification from the sidebar',
+        },
+      },
+      {
+        id: 'mailers', name: 'Mailer Templates', art: 'mail',
+        desc: 'Emails Sentritec One sends',
+        empty: {
+          title: 'Mailer templates',
+          sub: 'The emails Sentritec One sends. Each opens as a template, with an example beside it.',
+          tip: 'Pick an email from the sidebar',
+        },
+      },
+      {
+        id: 'others', name: 'Others', art: 'page',
+        desc: 'Reference pages',
+        empty: {
+          title: 'Other references',
+          sub: 'Links, empty states and standalone pages that support the documents.',
+          tip: 'Pick a page from the sidebar',
+        },
+      },
+    ];
+
+    // The Welcome state (no type chosen yet).
+    const WELCOME = {
+      name: 'Welcome',
+      empty: {
+        title: 'Welcome to the Sentritec Knowledge Hub',
+        sub: 'All Sentritec One documents in one place.',
+        tip: 'Pick a document from the sidebar',
+      },
+    };
+
+    const FOLDERS = Object.fromEntries(DOC_TYPES.map((t) => [t.id, t.name]));
+    const docType = (id) => DOC_TYPES.find((t) => t.id === id);
+
+    // ------- Drawings, one per kind of document -------
+    // Each is drawn in a 112 x 150 box. buildArt() places up to three of them:
+    // the section's own drawing in front, two others dimmed behind it.
+    const ART = {
+      // Steps sheet: a user guide.
+      guide: `<rect width="112" height="150" rx="12" class="wa-paper"/>
+        <rect x="16" y="18" width="52" height="9" rx="4.5" class="wa-brand"/>
+        <circle cx="24" cy="50" r="8" class="wa-brand"/><text x="24" y="53.5" class="wa-num">1</text>
+        <rect x="38" y="47" width="58" height="6" rx="3" class="wa-line"/>
+        <circle cx="24" cy="76" r="8" class="wa-brand"/><text x="24" y="79.5" class="wa-num">2</text>
+        <rect x="38" y="73" width="50" height="6" rx="3" class="wa-line"/>
+        <circle cx="24" cy="102" r="8" class="wa-brand"/><text x="24" y="105.5" class="wa-num">3</text>
+        <rect x="38" y="99" width="56" height="6" rx="3" class="wa-line"/>
+        <rect x="16" y="122" width="80" height="14" rx="7" class="wa-soft"/>`,
+      // Specification: heading, text and a table row.
+      spec: `<rect width="112" height="150" rx="12" class="wa-paper"/>
+        <rect x="16" y="18" width="46" height="9" rx="4.5" class="wa-ink"/>
+        <rect x="16" y="40" width="80" height="6" rx="3" class="wa-line"/>
+        <rect x="16" y="54" width="70" height="6" rx="3" class="wa-line"/>
+        <rect x="16" y="68" width="74" height="6" rx="3" class="wa-line"/>
+        <rect x="16" y="92" width="26" height="26" rx="6" class="wa-soft"/>
+        <rect x="50" y="95" width="44" height="6" rx="3" class="wa-line"/>
+        <rect x="50" y="108" width="32" height="6" rx="3" class="wa-line"/>`,
+      // Envelope: an email template.
+      mail: `<rect y="33" width="112" height="84" rx="12" class="wa-paper"/>
+        <path d="M5 41 L56 80 L107 41" class="wa-stroke"/>
+        <rect x="18" y="100" width="48" height="6" rx="3" class="wa-line"/>`,
+      // Generic page with a link: references, and any type without a drawing.
+      page: `<rect width="112" height="150" rx="12" class="wa-paper"/>
+        <rect x="16" y="18" width="40" height="9" rx="4.5" class="wa-ink"/>
+        <rect x="16" y="40" width="80" height="6" rx="3" class="wa-line"/>
+        <rect x="16" y="54" width="62" height="6" rx="3" class="wa-line"/>
+        <path d="M40 98 a10 10 0 0 1 0 -14 l6 -6 a10 10 0 0 1 14 14 l-3 3 M72 82 a10 10 0 0 1 0 14 l-6 6 a10 10 0 0 1 -14 -14 l3 -3" class="wa-stroke"/>
+        <rect x="16" y="122" width="56" height="6" rx="3" class="wa-line"/>`,
+    };
+
+    // Where the three drawings sit: front (centre) and the two behind it.
+    const ART_SLOTS = {
+      left:  'translate(40 46) scale(.86) rotate(-11 56 75)',
+      right: 'translate(184 46) scale(.86) rotate(11 56 75)',
+      front: 'translate(104 26)',
+    };
+    const SPARKLES = `<g class="wa-sparkles">
+        <path d="M40 34 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" class="wa-spark s1"/>
+        <path d="M286 30 l2.4 6 6 2.4 -6 2.4 -2.4 6 -2.4 -6 -6 -2.4 6 -2.4z" class="wa-spark s2"/>
+        <circle cx="296" cy="150" r="3.5" class="wa-spark s3"/>
+        <circle cx="24" cy="132" r="3" class="wa-spark s4"/>
+      </g>`;
+
+    // Welcome: the first three types fanned out, the first in front.
+    // A section: its own drawing in front, two other types dimmed behind.
+    function buildArt(folder) {
+      const own = docType(folder);
+      const order = own ? [own, ...DOC_TYPES.filter((t) => t !== own)] : DOC_TYPES;
+      const [front, left, right] = order;
+      const draw = (t, slot, dim) => t ? `<g class="wa-sheet wa-${slot}${dim ? ' wa-dim' : ''}">`
+        + `<g transform="${ART_SLOTS[slot]}"${slot === 'front' ? ' class="wa-raised"' : ''}>`
+        + (ART[t.art] || ART.page) + '</g></g>' : '';
+      return '<ellipse class="wa-shadow" cx="160" cy="196" rx="112" ry="9"/>'
+        + draw(left, 'left', !!own) + draw(right, 'right', !!own) + draw(front, 'front', false)
+        + SPARKLES;
+    }
+
     // SRS is the hub's default view; switch folders via the header.
     // null = the welcome state: the sidebar lists the sections themselves.
     let currentFolder = null;
     const folderSwitch = document.getElementById('folder-switch');
     const folderMenu = document.getElementById('folder-menu');
     const folderTitle = document.getElementById('folder-title');
+    folderMenu.innerHTML = '<button type="button" data-folder="welcome" class="active" role="option">Welcome</button>'
+      + DOC_TYPES.map((t) => `<button type="button" data-folder="${t.id}" role="option">${t.menu || t.name}</button>`).join('');
 
     function folderOf(t) {
       return t.folder || 'mailers';
     }
 
-    // The screen shown before a document is opened: one per section, and
-    // the illustration brings that section's kind of document forward.
-    const EMPTY_TEXT = {
-      welcome: {
-        toolbar: 'Welcome',
-        title: 'Welcome to the Sentritec Knowledge Hub',
-        sub: 'All Sentritec One documents in one place.',
-        tip: 'Pick a document from the sidebar',
-      },
-      'user-guide': {
-        toolbar: 'User Guide',
-        title: 'User guides',
-        sub: 'Step-by-step help for admins: what to click to get each task done.',
-        tip: 'Pick a guide from the sidebar',
-      },
-      srs: {
-        toolbar: 'SRS',
-        title: 'Software requirement specifications',
-        sub: 'What each Sentritec One module must do: its requirements, rules and data.',
-        tip: 'Pick a specification from the sidebar',
-      },
-      mailers: {
-        toolbar: 'Mailer Templates',
-        title: 'Mailer templates',
-        sub: 'The emails Sentritec One sends. Each opens as a template, with an example beside it.',
-        tip: 'Pick an email from the sidebar',
-      },
-      others: {
-        toolbar: 'Others',
-        title: 'Other references',
-        sub: 'Links, empty states and standalone pages that support the documents.',
-        tip: 'Pick a page from the sidebar',
-      },
-    };
-
-    function updateEmptyState(folder) {
+    // The screen shown before a document is opened, drawn from DOC_TYPES.
+    function updateEmptyState(folder, replay = true) {
       const el = document.getElementById('empty-state');
       if (!el) return; // a preview has already replaced it
-      const key = EMPTY_TEXT[folder] ? folder : 'welcome';
-      const text = EMPTY_TEXT[key];
-      el.dataset.folder = key;
-      // Draw the section's own document last, so it sits on top of the others.
+      const type = docType(folder) || WELCOME;
+      el.dataset.folder = docType(folder) ? folder : 'welcome';
       const art = el.querySelector('.welcome-art');
-      const lead = art && art.querySelector({ srs: '.wa-left', mailers: '.wa-right' }[key] || '.wa-front');
-      if (lead) art.insertBefore(lead, art.querySelector('.wa-sparkles'));
-      document.getElementById('empty-title').textContent = text.title;
-      document.getElementById('empty-sub').textContent = text.sub;
+      if (art) art.innerHTML = buildArt(folder);
+      document.getElementById('empty-title').textContent = type.empty.title;
+      document.getElementById('empty-sub').textContent = type.empty.sub;
       const tip = el.querySelector('.ws-tip');
-      if (tip) tip.innerHTML = text.tip + ', or press <kbd>/</kbd> to search';
-      toolbarTitle.textContent = text.toolbar;
+      if (tip) tip.innerHTML = escapeHtml(type.empty.tip) + ', or press <kbd>/</kbd> to search';
+      toolbarTitle.textContent = type.name;
+      // Replay the entrance on a section switch. Not during page load: restarting
+      // it then leaves the fade-ins stuck before their first frame.
+      if (!replay) return;
       el.classList.remove('rise');
       void el.offsetWidth; // restart the animation
       el.classList.add('rise');
@@ -1452,7 +1504,7 @@
     function resetPreview() {
       activeIndex = -1;
       preview.innerHTML = EMPTY_HTML;
-      toolbarTitle.textContent = 'Welcome';
+      updateEmptyState(currentFolder);
       toolbarMeta.textContent = 'Sentritec Knowledge Hub';
       openNewTab.setAttribute('href', '#');
       document.getElementById('view-segmented').style.display = 'none';
@@ -1540,14 +1592,6 @@
       if (e.key === 'Escape' && !folderMenu.hidden) toggleFolderMenu(false);
     });
 
-    // What each section holds, shown under its name in the welcome sidebar.
-    const SECTION_DESC = {
-      'user-guide': 'Step-by-step help for admins',
-      srs: 'Software requirement specifications',
-      mailers: 'Emails Sentritec One sends',
-      others: 'Reference pages',
-    };
-
     function renderSidebar(query = '') {
       const q = query.trim().toLowerCase();
 
@@ -1558,12 +1602,13 @@
         heading.className = 'category';
         heading.textContent = 'Browse';
         list.appendChild(heading);
-        ['user-guide', 'srs', 'mailers', 'others'].forEach((f) => {
+        DOC_TYPES.forEach((type) => {
+          const f = type.id;
           const n = TEMPLATES.filter((t) => folderOf(t) === f && !t.deprecated).length;
           const btn = document.createElement('button');
           btn.className = 'template-link section-link';
-          btn.innerHTML = '<span class="doc-label">' + escapeHtml(FOLDERS[f]) + '</span>'
-            + '<span class="section-meta">' + escapeHtml(SECTION_DESC[f] || '') + ' &middot; ' + n + '</span>';
+          btn.innerHTML = '<span class="doc-label">' + escapeHtml(type.name) + '</span>'
+            + '<span class="section-meta">' + escapeHtml(type.desc || '') + ' &middot; ' + n + '</span>';
           btn.addEventListener('click', () => setFolder(f));
           list.appendChild(btn);
         });
@@ -1922,6 +1967,7 @@
     });
 
     renderSidebar();
+    updateEmptyState(null, false);
     if (location.hash) {
       selectFromHash();
     } else if (TEMPLATES.length === 1) {
