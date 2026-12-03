@@ -764,6 +764,9 @@
     .ws-tip kbd { font: 600 11px ui-monospace, Consolas, monospace; padding: 1px 6px; border: 1px solid var(--border-strong);
       border-bottom-width: 2px; border-radius: 5px; background: #fff; color: var(--text-secondary); }
 
+    /* Reader view (opened with "Open in new tab"): one type's list, no hub navigation. */
+    body.reader .folder-switch, body.reader #open-new-tab { display: none; }
+
     /* Welcome sidebar: one row per section, with what it holds. */
     .section-link { flex-direction: column; align-items: flex-start; gap: 2px; padding-top: 9px; padding-bottom: 9px; }
     .section-link .section-meta { font-size: 12px; color: var(--text-muted); font-weight: 400; }
@@ -1504,6 +1507,8 @@
     const folderSwitch = document.getElementById('folder-switch');
     const folderMenu = document.getElementById('folder-menu');
     const folderTitle = document.getElementById('folder-title');
+    const READER = new URLSearchParams(location.search).has('reader');
+    if (READER) document.body.classList.add('reader');
     folderMenu.innerHTML = '<button type="button" data-folder="welcome" class="active" role="option">Welcome</button>'
       + DOC_TYPES.map((t) => `<button type="button" data-folder="${t.id}" role="option">${t.menu || t.name}</button>`).join('');
 
@@ -1800,6 +1805,16 @@
 
     /** The file the preview shows for `tpl`: a chosen snapshot, else
      *  the Example sibling in Example mode, else the document itself. */
+    // "Open in new tab": a user guide opens its own page, which has its own
+    // list of guides. Every other document opens the reader view of this hub
+    // (index.html?reader#<file>): the same left list, for that type only.
+    // An older version or a mailer's example opens as the file itself.
+    function newTabHref(tpl) {
+      const file = fileFor(tpl);
+      if (folderOf(tpl) === 'user-guide' || file !== tpl.file) return file;
+      return location.pathname + '?reader#' + encodeURIComponent(tpl.file);
+    }
+
     function fileFor(tpl) {
       if (activeVersionFile) return activeVersionFile;
       return (viewMode === 'example' && tpl.example) ? tpl.example : tpl.file;
@@ -1824,7 +1839,7 @@
       if (activeIndex < 0) return;
       const tpl = TEMPLATES[activeIndex];
       activeVersionFile = versionSelect.value || null;
-      openNewTab.href = fileFor(tpl);
+      openNewTab.href = newTabHref(tpl);
       loadIntoIframe(tpl);
     });
 
@@ -1857,7 +1872,7 @@
       // description stays in the data, so the sidebar search still finds it.
       toolbarMeta.hidden = folderOf(tpl) === 'srs';
       renderVersionSelect(tpl);
-      openNewTab.href = fileFor(tpl);
+      openNewTab.href = newTabHref(tpl);
 
       // Disable Example toggle when no companion example file is declared.
       const hasExample = Boolean(tpl.example);
@@ -1918,7 +1933,7 @@
       // Update "Open in new tab" to point at the currently-active view.
       if (activeIndex >= 0) {
         const tpl = TEMPLATES[activeIndex];
-        openNewTab.href = fileFor(tpl);
+        openNewTab.href = newTabHref(tpl);
       }
       if (!opts.silent && activeIndex >= 0) {
         loadIntoIframe(TEMPLATES[activeIndex]);
