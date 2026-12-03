@@ -249,6 +249,13 @@ the module's core relationship, real demo-data names, drawn in
 generator and the style gate for writing an SRS from another Claude account. Rebuild it
 with `build_skill_zip.py`; never edit it by hand.
 
+## Notification list
+
+`products/sentritec/notifications/notification-list.html` lists every notification
+(email, Sentritec Pass push, banner): trigger, recipient, channel, text, email
+template and status. Edit `notifications.json` beside it, then build with
+`python toolkit/notifications/build_list.py products/sentritec`. Never edit the HTML.
+
 ## User guides
 
 `products/sentritec/user-guide/` holds user guides (one guide per module, one section per task), shown in the
