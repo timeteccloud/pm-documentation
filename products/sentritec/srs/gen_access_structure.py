@@ -14,7 +14,10 @@ import sys, os
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.join(
     _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), 'assistant'))
-from assistant_widget import ASSISTANT
+try:
+    from assistant_widget import ASSISTANT
+except ImportError:          # pm-documentation has no Otus widget
+    ASSISTANT = ''
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from _glossary import glossary
 

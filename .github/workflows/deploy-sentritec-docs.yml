@@ -6,6 +6,8 @@ name: Deploy Sentritec Docs
 #     branches: [main]
 #     paths: ['products/sentritec/**', '.github/workflows/deploy-sentritec-docs.yml']
 # Both repos deploy to the same server folder with --delete, so only one may run.
+# Otus (the docs assistant) is not part of pm-documentation: this workflow
+# deploys the pages only. The Otus service on the server is left as it is.
 on:
   workflow_dispatch:
 
@@ -26,47 +28,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
 
-      - name: Setup Node
-        uses: actions/setup-node@v5
-        with:
-          node-version: 22
-
-      - name: Install assistant dependencies
-        working-directory: products/sentritec/assistant/ts/docs-chatbot
-        run: npm ci --no-audit --no-fund
-
-      - name: Build assistant
-        working-directory: products/sentritec/assistant/ts/docs-chatbot
-        run: npm run build
-
-      - name: Package private assistant release
-        run: |
-          set -euo pipefail
-          staging_dir="$(mktemp -d "${RUNNER_TEMP}/otus-release.XXXXXX")"
-          trap 'rm -rf -- "$staging_dir"' EXIT
-          # The server's deploy.sh expects the docs under docs/ in the package.
-          mkdir -p "$staging_dir/docs"
-          git archive HEAD:products/sentritec | tar -x -C "$staging_dir/docs"
-          mkdir -p "$staging_dir/docs/assistant/ts/docs-chatbot/.mastra"
-          cp -a products/sentritec/assistant/ts/docs-chatbot/.mastra/output "$staging_dir/docs/assistant/ts/docs-chatbot/.mastra/output"
-          mkdir -p .otus-deploy
-          tar --exclude=node_modules --exclude='.env*' --exclude='*.db' --exclude='*.db-*' --exclude='*.duckdb*' -czf .otus-deploy/otus-assistant.tar.gz -C "$staging_dir" .
-          cp products/sentritec/assistant/deploy.sh .otus-deploy/deploy.sh
-
-      - name: Deploy private assistant and restart service
-        uses: easingthemes/ssh-deploy@v5.1.2
-        env:
-          SSH_PRIVATE_KEY: ${{ secrets.SERVER_KEY }}
-          REMOTE_HOST: ${{ secrets.SERVER_HOST }}
-          REMOTE_USER: ${{ secrets.SERVER_USERNAME }}
-          REMOTE_PORT: ${{ secrets.SERVER_PORT }}
-          SOURCE: ".otus-deploy/"
-          TARGET: "/opt/otus-assistant/incoming/"
-          ARGS: "-avz"
-          SSH_CMD_ARGS: "-o StrictHostKeyChecking=no"
-          SCRIPT_AFTER: "bash /opt/otus-assistant/incoming/deploy.sh /opt/otus-assistant/incoming/otus-assistant.tar.gz"
-          SCRIPT_AFTER_REQUIRED: "true"
-
       - name: Deploy docs to server
         uses: easingthemes/ssh-deploy@v5.1.2
         env:
@@ -77,5 +38,5 @@ jobs:
           SOURCE: "products/sentritec/"
           TARGET: ${{ secrets.SERVER_TARGET }}
           ARGS: "-avz --delete"
-          EXCLUDE: ".git*,.env*,*.db,*.db-*,*.duckdb,*.duckdb.wal,node_modules/,.mastra/,__pycache__/,/assistant/ts/,/assistant/install.sh,/assistant/deploy.sh"
+          EXCLUDE: ".git*,.env*,__pycache__/"
           SSH_CMD_ARGS: "-o StrictHostKeyChecking=no"
