@@ -46,7 +46,8 @@ def load_rules(base):
     paths = house_style_paths(base)
     for path in paths:
         if os.path.exists(path):
-            text = open(path, encoding='utf-8').read()
+            with open(path, encoding='utf-8') as f:
+                text = f.read()
             m = re.search(r'```style-gate\r?\n(.*?)```', text, re.S)
             if not m:
                 sys.exit(f'No ```style-gate block in {path}')
@@ -58,7 +59,8 @@ def load_rules(base):
 def check(path: str, start: int, end: int) -> None:
     """Scan lines [start, end) of `path` (1-indexed) and exit on failure."""
     rules = load_rules(os.path.dirname(os.path.abspath(path)))
-    lines = open(path, encoding='utf-8').read().split('\n')
+    with open(path, encoding='utf-8') as f:
+        lines = f.read().split('\n')
     problems = []
     for n in range(start, min(end, len(lines)) + 1):
         line = lines[n - 1]

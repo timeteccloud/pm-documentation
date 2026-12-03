@@ -67,6 +67,9 @@ relative to this repo's root (the repos are cloned next to pm-documentation).
 ## Working in this repo
 
 - Work on a branch and open a pull request; never push to `main` directly.
+- Run `python -m unittest discover -s tests` after changing `toolkit/`, after
+  migrating a product, and before merging. All must pass. A new shared behaviour
+  gets a test and a row in `tests/TEST-CASES.md`.
 - Each product's site deploys from `main` through its workflow in
   `.github/workflows/`.
 

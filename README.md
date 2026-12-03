@@ -78,3 +78,7 @@ its glossary by copying `toolkit/srs/_glossary_starter.py` to `srs/_glossary.py`
 
 Work on a branch and open a pull request to `main`. Each product's site
 deploys from `main`.
+
+Run the tests after changing `toolkit/`, after migrating a product and before
+merging: `python -m unittest discover -s tests -v`. The test cases and their
+scenarios are in [tests/TEST-CASES.md](tests/TEST-CASES.md).
