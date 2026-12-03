@@ -19,10 +19,11 @@ prototype repo (`sources.prototype`), not inside this repo.
 
 Read these in full, every time. They are the only copy of the rules; do not work from memory:
 
-1. `products/<product>/user-guide/_template/SKILL.md` (principles, workflow, structure, screenshots)
-2. `products/<product>/user-guide/_template/references/style-guide.md` (voice, verbs, UI names, banned words)
-3. `products/<product>/user-guide/_template/references/template-how-to.md` (branching steps, troubleshooting)
-4. Any existing guide in `products/<product>/user-guide/src/`, to match its tone
+1. `toolkit/user-guide/rules/SKILL.md` (principles, workflow, structure, screenshots)
+2. `toolkit/user-guide/rules/style-guide.md` (voice, verbs, UI names, shared banned words)
+3. `toolkit/user-guide/rules/template-how-to.md` (branching steps, troubleshooting)
+4. `products/<product>/house-style.md` (the product's names, top admin role, example person, sections, extra banned words)
+5. Any existing guide in `products/<product>/user-guide/src/`, to match its tone
 
 Then state in your first line of output: the module, its tasks, its portal and the role of the reader. One guide covers one module; each task is an h3 section inside it (see "Guide structure" in SKILL.md). To add a task to a module that already has a guide, add a section to that guide — never a new guide.
 
@@ -39,7 +40,7 @@ Then state in your first line of output: the module, its tasks, its portal and t
 
 1. **Read the code.** Find the route in the prototype repo's `frontend/src/` and the page and dialog components for the task. Read what decides who can see each control (role and permission checks) and what each action changes. Write down every label letter for letter.
 2. **Read the SRS** for the module in `products/<product>/srs/`, if there is one, and use its names. Note any difference from the code.
-3. **Draft** `products/<product>/user-guide/src/<slug>.md` from `products/<product>/user-guide/_template/guide-template.md`. The slug is the title in kebab case (`manage-users-and-user-groups`).
+3. **Draft** `products/<product>/user-guide/src/<slug>.md` from `toolkit/user-guide/rules/guide-template.md`. The slug is the title in kebab case (`manage-users-and-user-groups`).
 4. **Screenshots.** Add the guide's shots to `SHOTS` in `products/<product>/user-guide/capture_guide_ui.py`, one key per task, e.g. `add-a-user` (named `NN-what-it-shows.webp`, NN = step number, `mark` on the control the step names). Then: `cd frontend && npx vite build` (in the prototype repo), and `python products/<product>/user-guide/capture_guide_ui.py <task key>`. Look at each image before you reference it.
 5. **Build.** `python products/<product>/user-guide/build_guides.py <slug>`. Fix every style error by rewording; never change the gate to pass. Clear every warning (missing screenshot, placeholder).
 6. **Add to the hub.** In `products/<product>/index.html`, add an entry to `TEMPLATES` with `folder: 'user-guide'`, `category: '<section>'` (the guide's `section`, so the hub groups guides the same way as the guide list), `file: 'user-guide/<slug>.html'`, `label`, `description` and `draft: true`.

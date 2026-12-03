@@ -1,7 +1,12 @@
-# User guide style guide — Sentritec
+# User guide style guide
 
-The rules every user guide follows. `SKILL.md` has the workflow and the structure;
-this file has the wording. Aisyah Razali owns these rules.
+The wording rules every product's user guides follow. `SKILL.md` has the
+workflow and the structure. Each product's own values — product names, the top
+admin role, the example person, extra words to use or avoid — are in
+`products/<product>/house-style.md`, which every guide also follows.
+
+The examples below use Sentritec's names; use your product's names from its
+house style.
 
 ## Voice and tense
 
@@ -32,6 +37,7 @@ this file has the wording. Aisyah Razali owns these rules.
 
 - Write each prerequisite as something the reader needs, and say what to do
   if they lack it. A bare statement reads as a fact, not a requirement.
+  Who to ask is the product's top admin role, from its house style.
 - Only requirements go here. Facts about the page (its tabs, how to open it)
   go in the overview.
 
@@ -54,10 +60,9 @@ this file has the wording. Aisyah Razali owns these rules.
   first item is always a side menu item, so "in the side menu" is not needed.
 - Call the menu on the left the **side menu**. Never "sidebar", "left menu" or "nav".
 - Call a pop-up window a **dialog**. Never "modal" or "pop-up".
-- Product names: **Sentritec One** (the portal), **Sentritec Pass** (the mobile
-  app). Lowercase t, in titles too.
+- Product and app names exactly as the product's house style spells them.
 
-One word per thing:
+One word per thing (the product's house style adds its own rows):
 
 | Use | Not |
 | --- | --- |
@@ -65,7 +70,6 @@ One word per thing:
 | dialog | confirmation, pop-up |
 | appears (a message, a page) | shows |
 | greyed out | grey, disabled |
-| the Sentritec Pass app | the app, the mobile app |
 | your organisation | your company |
 
 ## Verbs
@@ -94,8 +98,8 @@ One verb per kind of control:
 ## Example people and data
 
 Use the prototype's demo data, so the screenshots and the text match. Where the
-guide needs a person, use **Ali Rahman** in the **Finance** group, the same
-person every SRS uses.
+guide needs a person, use the product's example person from its house style,
+the same person its SRSs use.
 
 ## Technical terms
 
@@ -117,9 +121,10 @@ screen uses.
 
 ## Banned words
 
-`build_guides.py` reads this block and refuses to write a page while a match is in
-the guide. One rule per line: `name :: pattern (regular expression,
-case-insensitive) :: what to use instead`. A deliberate exception takes a trailing
+The guide builder reads this block, and the `style-gate` block in the product's
+house style, and refuses to write a page while a match is in the guide. One
+rule per line: `name :: pattern (regular expression, case-insensitive) :: what
+to use instead`. A deliberate exception takes a trailing
 `<!-- guide-style: ok -->` on its line.
 
 ```style-gate
@@ -131,6 +136,5 @@ control verb :: \b(toggles?|ticks?|untick\w*|picks?|choose|chose|chosen|choosing
 side menu :: \b(sidebar|side bar|left menu|left nav\w*|navbar)\b :: side menu
 dialog :: \b(modal|pop-?up)s?\b :: dialog
 internal term :: \b(payload|endpoint|CRUD|FR-\d+|BR-\d+)\b :: the word the screen uses
-product name :: (?-i:SentriTec (One|Pass)|Sentritec one|Sentritec pass) :: Sentritec One / Sentritec Pass
 future tense result :: \bwill (appear|open|show|be)\b :: present tense: appears / opens / shows / is
 ```

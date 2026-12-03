@@ -1,28 +1,33 @@
 #!/usr/bin/env python3
 """
-Capture the user guide screenshots from the running app.
+Sentritec's user guide screenshots: the shot list and its helpers.
 
-Same engine as docs/srs/capture_srs_ui.py (headless Chrome over a static
-`vite build`, crop, red `mark` box, WebP); only the shot list and the
-output folder differ. Shots go to docs/user-guide/ui/<slug>/.
+The engine is shared (toolkit/screenshots/capture.py): headless Chrome over a
+static build of the prototype named in products/sentritec/product.yml.
+Shots go to ui/<key>/ beside this file. The shot fields are listed at the
+top of the engine.
 
     cd frontend && npx vite build                  # in the prototype repo (product.yml)
-    python docs/user-guide/capture_guide_ui.py            # every guide
-    python docs/user-guide/capture_guide_ui.py add-user   # one guide
+    python capture_guide_ui.py                     # every key
+    python capture_guide_ui.py add-a-user          # one key, matched exactly
 
-Each entry takes the fields documented above SHOTS in capture_srs_ui.py
-(file, route, crop, mark, click, then_click, steps, wait, viewport).
 Name files NN-what-it-shows.webp, where NN is the step number in the guide.
 """
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / 'srs'))
-import capture_srs_ui as engine  # noqa: E402
+sys.path.insert(0, str(HERE.parents[2] / 'toolkit' / 'screenshots'))
+import capture as engine  # noqa: E402  the shared screenshot engine
 
 CLICK_TEXT = engine.CLICK_TEXT
 CLICK = engine.CLICK
+
+# Ticks the 2nd and 3rd row checkboxes on the Users list (the 1st is
+# ticked by the shot's `click`), so the bulk-actions bar shows.
+SELECT_ROWS_2_3 = ("(()=>{const b=[...document.querySelectorAll('tbody tr input[type=checkbox]')];"
+                   "b[1].click();b[2].click();return null;})()")
+
 
 # add-a-user: fills the Add User dialog's First Name, Last Name and Email
 # with the demo person (Ali Rahman). React reads a controlled input through
@@ -627,7 +632,7 @@ SHOTS = {
         dict(file='03-assign-to-group-icon.webp',
              route='/user-admin/users',
              steps=[CLICK('tbody tr:first-child input[type=checkbox]'),
-                    engine.SELECT_ROWS_2_3],
+                    SELECT_ROWS_2_3],
              crop=(88, 200, 1732, 560),
              mark=(1401, 16, 1441, 56),
              wait=4000),
@@ -635,7 +640,7 @@ SHOTS = {
         dict(file='03-assign-to-group-dialog.webp',
              route='/user-admin/users',
              steps=[CLICK('tbody tr:first-child input[type=checkbox]'),
-                    engine.SELECT_ROWS_2_3,
+                    SELECT_ROWS_2_3,
                     CLICK('button[aria-label="Assign to group"]'),
                     CLICK_TEXT('IT', '.MuiDialog-paper p'),
                     CLICK_TEXT('Executive', '.MuiDialog-paper p')],
@@ -1046,43 +1051,6 @@ SHOTS = {
     ],
 }
 
-def capture_lock():
-    """One capture at a time: the engine always serves on the same ports,
-    so two writers capturing together would fight over them."""
-    import os
-    import time
-    lock = HERE / '.capture.lock'
-    for _ in range(600):
-        try:
-            fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
-            os.write(fd, str(os.getpid()).encode())
-            os.close(fd)
-            return lock
-        except FileExistsError:
-            # A lock older than 15 minutes belongs to a run that died.
-            if time.time() - lock.stat().st_mtime > 900:
-                lock.unlink(missing_ok=True)
-                continue
-            if _ == 0:
-                print('another capture is running; waiting for it to finish')
-            time.sleep(2)
-    sys.exit('gave up waiting for the capture lock (.capture.lock)')
-
 
 if __name__ == '__main__':
-    engine.UI = HERE / 'ui'
-    # The engine matches its argument as a substring ('edit-a-user' would
-    # also take 'edit-a-user-group'), so narrow SHOTS to the exact slug here.
-    if len(sys.argv) > 1:
-        slug = sys.argv[1]
-        if slug not in SHOTS:
-            sys.exit(f'No shots for "{slug}". Guides with shots: ' + ', '.join(SHOTS))
-        engine.SHOTS = {slug: SHOTS[slug]}
-        del sys.argv[1:]
-    else:
-        engine.SHOTS = SHOTS
-    lock = capture_lock()
-    try:
-        engine.main()
-    finally:
-        lock.unlink(missing_ok=True)
+    engine.run(HERE.parent, SHOTS, HERE / 'ui', sys.argv[1:])

@@ -1,0 +1,65 @@
+# House style — Sentritec
+
+Sentritec's own values for its user guides. The shared rules are in
+`toolkit/user-guide/rules/`; this file adds what only Sentritec uses. Its
+sources, owner, guide sections, theme colour and CSV templates are in
+`product.yml`.
+
+(Sentritec's SRSs keep their own house style, in
+`srs/_template/references/house-style.md`.)
+
+## Owner
+
+**Aisyah Razali** owns these rules, settles every open question and confirms
+each guide (removes `draft: true` in `index.html`).
+
+## Product names
+
+- **Sentritec One** — the web portal. **Sentritec Pass** — the mobile app.
+- Lowercase t, in titles too: never "SentriTec".
+- Portals named in a guide's `portal:` front matter: **User Admin Portal**,
+  **Partner Portal**, **SentriTec Admin** (as the product labels it).
+
+## Top admin role
+
+**Full Access Admin.** Every "Before you begin" that needs permission says:
+"**Full Access Admin**, or a role that includes permission on **<module>**",
+and "If you are not sure, ask your Full Access Admin." Use the module names as
+the role editor spells them (Settings › Admins & Roles).
+
+## Example person
+
+**Ali Rahman** in the **Finance** group, the same person every Sentritec SRS
+uses. Where a screen can only show demo data that does not include him, name
+who the screenshot shows in its alt text.
+
+## One word per thing
+
+Added to the shared table in the style guide:
+
+| Use | Not |
+| --- | --- |
+| the Sentritec Pass app | the app, the mobile app |
+
+## Guide sections
+
+The left list's sections, in reading order (`user_guide_sections:` in
+`product.yml` lists the same names). Grouped by what the reader is trying to
+do, not by module name.
+
+| Section | Guides about |
+| --- | --- |
+| Getting started | Signing in, finding your way round, the first setup tasks in order, your own profile |
+| Managing people | Users, user groups, admins and roles |
+| Sites and devices | Sites, buildings, floors and devices |
+| Doors and access | Doors, access levels, schedules, temporary keys, lockdowns |
+| Monitoring and reports | Monitoring, access logs, roll call, audit trail |
+| Account and settings | Organisation settings |
+
+## Banned words
+
+Added to the shared style gate. Same format as the block in the style guide.
+
+```style-gate
+product name :: (?-i:SentriTec (One|Pass)|Sentritec one|Sentritec pass) :: Sentritec One / Sentritec Pass
+```

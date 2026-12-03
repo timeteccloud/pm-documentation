@@ -10,13 +10,12 @@ by hand: the next build overwrites it.
     python toolkit/user-guide/build_guides.py products/sentritec/user-guide
     python products/sentritec/user-guide/build_guides.py add-a-user   # same, via the product's wrapper
 
-The look is in user-guide.css beside this file; a product may override only
-its brand colours (theme: in its product.yml). The writing rules and banned
-words stay per product, in its user-guide/_template/.
-
-The rules are in _template/SKILL.md and _template/references/. The banned
-words are read from the ```style-gate block in references/style-guide.md;
-a guide with a banned word is not written, and the build exits non-zero.
+The look is in user-guide.css beside this file, in the product's theme colour
+(theme: brand in its product.yml). The writing rules are shared, in rules/
+beside this file; each product adds its own values in its house-style.md.
+The banned words are read from the ```style-gate blocks in
+rules/style-guide.md and the product's house-style.md; a guide with a banned
+word is not written, and the build exits non-zero.
 
 Only a small Markdown subset is read, the one the guide template uses:
 front matter, ## and ### headings, numbered and bulleted lists (nested by
@@ -34,39 +33,39 @@ from pathlib import Path
 
 ALLOW = '<!-- guide-style: ok -->'
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from product import Product  # noqa: E402  the shared product.yml reader
+
+RULES_DIR = Path(__file__).resolve().parent / 'rules'
+
 # Set by configure() for the product being built.
-HERE = SRC = STYLE_GUIDE = None
+HERE = SRC = None
 SECTIONS = []
-
-
-def _yml_block(text, key):
-    """Indented lines under a top-level `key:` in product.yml."""
-    out, inside = [], False
-    for line in text.splitlines():
-        if not line.strip() or line.lstrip().startswith('#'):
-            continue
-        if not line[0].isspace():
-            inside = line.split(':')[0].strip() == key
-        elif inside:
-            out.append(line)
-    return out
+# The banned words come from the shared style guide and the product's house style.
+GATE_FILES = []
 
 
 def configure(guide_dir):
     """Point the builder at one product's user-guide folder.
 
-    The folder holds src/, ui/, files/ and _template/ (that product's writing
-    rules and banned words). The product's product.yml, one level up, gives:
+    The folder holds src/, ui/ and files/. The product folder one level up
+    holds house-style.md (its own banned words, added to the shared ones in
+    rules/style-guide.md) and product.yml, which gives:
       user_guide_sections:   the left list's sections, in reading order
-      theme:                 optional brand colours (brand, brand-soft,
-                             brand-line, brand-mid) over the shared defaults
+      theme: brand:          the product's theme colour (required)
     """
-    global HERE, SRC, STYLE_GUIDE, SECTIONS, CSS
+    global HERE, SRC, SECTIONS, CSS, GATE_FILES
     HERE = Path(guide_dir).resolve()
     SRC = HERE / 'src'
-    STYLE_GUIDE = HERE / '_template' / 'references' / 'style-guide.md'
-    yml_path = HERE.parent / 'product.yml'
-    yml = yml_path.read_text(encoding='utf-8') if yml_path.exists() else ''
+    GATE_FILES = [RULES_DIR / 'style-guide.md']
+    if (HERE.parent / 'house-style.md').exists():
+        GATE_FILES.append(HERE.parent / 'house-style.md')
+    product = Product(HERE.parent)
+    yml_path = product.yml_path
+
+    def _yml_block(_text, key):
+        return product.block(key)
+    yml = product.yml
     # A comment is "#" after a space, so a colour such as "#6B4E9E" is kept.
     def clean(line):
         return re.sub(r'\s+#.*$', '', line).strip()
@@ -122,12 +121,17 @@ def apply_theme(css, theme):
 
 # ---------------------------------------------------------------- style gate
 def load_rules():
-    text = STYLE_GUIDE.read_text(encoding='utf-8')
-    m = re.search(r'```style-gate\r?\n(.*?)```', text, re.S)
-    if not m:
-        sys.exit(f'No ```style-gate block in {STYLE_GUIDE}')
-    return [tuple(p.strip() for p in line.split(' :: '))
-            for line in m.group(1).splitlines() if line.strip()]
+    """Banned-word rules: the shared style guide's, then the product's own."""
+    rules = []
+    for path in GATE_FILES:
+        text = path.read_text(encoding='utf-8')
+        m = re.search(r'```style-gate\r?\n(.*?)```', text, re.S)
+        if m:
+            rules += [tuple(p.strip() for p in line.split(' :: '))
+                      for line in m.group(1).splitlines() if line.strip()]
+        elif path.parent == RULES_DIR:
+            sys.exit(f'No ```style-gate block in {path}')
+    return rules
 
 
 def style_check(path, lines, first_body_line):
@@ -467,7 +471,8 @@ def build(path, guides):
         for n, name, word, fix, text in problems:
             print(f'  {n:>4}  {name}: "{word}"  ->  {fix}', file=sys.stderr)
             print(f'        {text}', file=sys.stderr)
-        print(f'\n  Rules: {STYLE_GUIDE.relative_to(HERE)}', file=sys.stderr)
+        print('\n  Rules: ' + ', '.join(str(p.relative_to(HERE.parents[2])) for p in GATE_FILES),
+              file=sys.stderr)
         print(f'  A deliberate exception takes a trailing  {ALLOW}\n', file=sys.stderr)
         return False
 

@@ -36,3 +36,17 @@ user_guide_sections:
 # Default, main). The lighter tints are worked out from it.
 theme:
   brand: "#616794"
+
+# CSV templates the guides offer for download. Copied from the prototype by
+#   python toolkit/user-guide/export_csv_templates.py products/sentritec
+# source: a file inside the prototype repo; rows: the line that opens the array.
+csv_templates:
+  - file: users_template.csv
+    source: frontend/src/features/user-admin/modules/users/dialogs/ImportUsersDialog.tsx
+    rows: const TEMPLATE_CSV = [
+  - file: credentials_template.csv
+    source: frontend/src/features/user-admin/modules/doors/dialogs/ImportCredentialsDialog.tsx
+    rows: const TEMPLATE_CSV = [
+  - file: claim-devices-template.csv
+    source: frontend/src/features/user-admin/modules/devices/ClaimDeviceDialog.tsx
+    rows: const csv = [

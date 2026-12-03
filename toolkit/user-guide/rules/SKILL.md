@@ -1,26 +1,36 @@
 ---
 name: writing-user-guide
-description: Write or edit a task-based user guide for Sentritec One (User Admin Portal, Partner Portal, SentriTec Admin) or Sentritec Pass — one guide per module, one section per task, numbered steps with the exact UI labels, real screenshots, built from Markdown into an HTML page in docs/user-guide/. Use when asked to write, extend, edit or proofread a user guide, help article, how-to or walkthrough, even a one-word change.
+description: Write or edit a task-based user guide for a product (Sentritec, iNeighbour, …) — one guide per module, one section per task, numbered steps with the exact UI labels, real screenshots, built from Markdown into an HTML page in products/<product>/user-guide/. Use when asked to write, extend, edit or proofread a user guide, help article, how-to or walkthrough, even a one-word change.
 ---
 
-# Writing a Sentritec user guide
+# Writing a user guide
 
-A user guide covers one module (one page of the portal, such as Users) and tells
-the reader how to do each task on it. An SRS says
-what the system must do; a guide says what to click. Both describe the same
-screens, so a guide never contradicts the SRS or the prototype.
+A user guide covers one module (one page of the product, such as Users) and
+tells the reader how to do each task on it. An SRS says what the system must
+do; a guide says what to click. Both describe the same screens, so a guide
+never contradicts the SRS or the prototype.
+
+These rules are shared by every product. Each product adds its own values —
+product names, the top admin role, the example person, its guide sections and
+extra banned words — in `products/<product>/house-style.md`. Its sources,
+owner, sections, theme colour and CSV templates are in
+`products/<product>/product.yml`.
 
 ## Before you write a single word
 
-Read `references/style-guide.md` and `references/template-how-to.md` in full —
-before a new guide, before an edit, and before a one-word fix. They are the only
-copy of the rules.
+Read, in full — before a new guide, before an edit, and before a one-word fix:
+
+- `toolkit/user-guide/rules/style-guide.md` and `toolkit/user-guide/rules/template-how-to.md`
+- the product's `house-style.md` and `product.yml`
+
+They are the only copy of the rules.
 
 The rules come down to five principles:
 
-1. **Every step has a source.** The prototype's code (`frontend/src/`) is the
-   source for every label, menu path, field and result. A guide describes only
-   what is built. If a feature is not built, there is no guide for it yet.
+1. **Every step has a source.** The prototype's code (`frontend/src/` in the
+   product's prototype repo) is the source for every label, menu path, field and
+   result. A guide describes only what is built. If a feature is not built,
+   there is no guide for it yet.
 2. **One guide per module, one section per task.** The guide's title names the
    module's job (`Manage users and user groups`). Each task (`Add a user`) is its
    own section with its own steps, so a reader can jump straight to it.
@@ -30,41 +40,42 @@ The rules come down to five principles:
    the short common word. No internal terms (`payload`, `endpoint`, `modal`,
    `state`, `FR-03`).
 5. **One name per thing.** The same UI word everywhere, spelled as the screen
-   spells it; the same product names everywhere (`Sentritec One`, `Sentritec
-   Pass` — lowercase t).
+   spells it; the product names exactly as the product's `house-style.md` spells
+   them.
 
-**The final check is a reading:** could someone who has never seen the portal
+**The final check is a reading:** could someone who has never seen the product
 jump to any task and follow it from the first step to the end without asking anyone?
 
 ## Workflow
 
 1. **Name the module, its tasks and the reader.** One module (`Users`), the
    tasks on it (`Add a user`, `Edit a user` …), one portal, one role (`an admin
-   whose role allows Users`). If the request is unclear about
-   either, ask Aisyah before drafting.
-2. **Read the code.** Find the route and component under
-   `frontend/src/features/`. Write down, exactly as the code spells them:
+   whose role allows Users`). If the request is unclear about either, ask the
+   product's owner (`owner:` in its `product.yml`) before drafting.
+2. **Read the code.** Find the route and component under the prototype's
+   `frontend/src/`. Write down, exactly as the code spells them:
    - the side menu path to the page
    - every button, tab, field and menu item the reader touches
    - which fields are required, and what the defaults are
    - the result of each action: the dialog that opens, the toast text, the row
      that appears, the status that changes
    - who cannot do the task (the permission that hides or disables the control)
-3. **Check the SRS.** If the module has an SRS in `docs/srs/`, read its FRs for the
-   task. Use the same names. Where the SRS and the code disagree, the code wins
-   for what the screen shows — tell Aisyah about the difference; do not fix the
-   SRS from here.
-4. **Draft** `docs/user-guide/src/<slug>.md` from `_template/guide-template.md`.
-   Follow the structure below. Use `references/template-how-to.md` when the task
-   branches or needs a troubleshooting section.
-5. **Capture screenshots.** Add the shots to `docs/user-guide/capture_guide_ui.py`
-   and run it (see "Screenshots"). Never mock a screen up.
-6. **Build.** From `docs/user-guide/`: `python build_guides.py <slug>`. The style
-   gate refuses to write the page while a banned word is in the guide.
-7. **Add the guide to `docs/index.html`** with `folder: 'user-guide'`,
-   `category` set to the guide's `section` (e.g. `'Getting started'`) and
-   `draft: true`, in the same order as the guide list. Aisyah removes `draft` when
-   she confirms it.
+3. **Check the SRS.** If the module has an SRS in `products/<product>/srs/`, read
+   its FRs for the task. Use the same names. Where the SRS and the code
+   disagree, the code wins for what the screen shows — tell the owner about the
+   difference; do not fix the SRS from here.
+4. **Draft** `products/<product>/user-guide/src/<slug>.md` from
+   `toolkit/user-guide/rules/guide-template.md`. Follow the structure below. Use
+   `template-how-to.md` when the task branches or needs a troubleshooting section.
+5. **Capture screenshots.** Add the shots to the product's
+   `user-guide/capture_guide_ui.py` and run it (see "Screenshots"). Never mock a
+   screen up.
+6. **Build.** `python products/<product>/user-guide/build_guides.py <slug>`. The
+   style gate refuses to write the page while a banned word is in the guide.
+7. **Add the guide to `products/<product>/index.html`** with
+   `folder: 'user-guide'`, `category` set to the guide's `section` (e.g.
+   `'Getting started'`) and `draft: true`, in the same order as the guide list.
+   The owner removes `draft` when confirming it.
 8. **Hand over** with a list of anything you could not confirm from the code.
 
 ## Guide structure
@@ -114,17 +125,10 @@ One sentence: when and why.
   `[Find a user](#find-a-user)`.
 - No "What's next": the next task is already on the page.
 
-`section` places the guide in the left list. It is one of these, by what the
-reader is trying to do, not by the module's name:
-
-| Section | Guides about |
-| --- | --- |
-| Getting started | Signing in, finding your way round, the first setup tasks in order, your own profile |
-| Managing people | Users, user groups, admins and roles |
-| Sites and devices | Sites, buildings, floors and devices |
-| Doors and access | Doors, access levels, schedules, temporary keys, lockdowns |
-| Monitoring and reports | Monitoring, access logs, roll call, audit trail |
-| Account and settings | Organisation settings |
+`section` places the guide in the left list. It is one of the product's
+sections, listed in `user_guide_sections:` in its `product.yml` and described
+in its `house-style.md` — grouped by what the reader is trying to do, not by
+the module's name. A new section goes in both places.
 
 `order` sets the guide's place within its section.
 
@@ -134,7 +138,7 @@ round, the first-day setup order, their own profile. Each is one goal with
 plain `## Steps` sections. A Getting started guide never repeats a module's
 task: it says what the step is for in a sentence and links the module guide
 (`[Manage users and user groups](manage-users-and-user-groups.html#add-a-user)`).
-A module with no guide yet is named without a link. A new section goes in `SECTIONS` in `build_guides.py` and in this table.
+A module with no guide yet is named without a link.
 
 ## Writing a step
 
@@ -159,14 +163,16 @@ A module with no guide yet is named without a link. A new section goes in `SECTI
 Screenshots come from the running prototype, never a mock-up.
 
 ```
-cd frontend && npx vite build              # once, or after a UI change
-python docs/user-guide/capture_guide_ui.py <slug>
+cd frontend && npx vite build              # in the prototype repo, once or after a UI change
+python products/<product>/user-guide/capture_guide_ui.py <key>
 ```
 
-Each shot is declared in `SHOTS` in `capture_guide_ui.py`, with the same fields as
-`docs/srs/capture_srs_ui.py` (`route`, `crop`, `mark`, `steps` …). Files go in
-`docs/user-guide/ui/<slug>/`, named `NN-what-it-shows.webp` where NN is the step
-number. Use `mark` to draw the red box around the control the step names.
+Each shot is declared in `SHOTS` in the product's `capture_guide_ui.py`; the
+fields (`route`, `crop`, `mark`, `steps` …) are listed at the top of the shared
+engine, `toolkit/screenshots/capture.py`. Files go in
+`products/<product>/user-guide/ui/<key>/`, named `NN-what-it-shows.webp` where
+NN is the step number. Use `mark` to draw the red box around the control the
+step names.
 
 In the guide: `![The Add user button, top right of the Users list](ui/add-user/03-add-user-button.webp)`.
 The alt text says what the shot shows.
@@ -190,13 +196,14 @@ Every screenshot must be recaptured when the screen changes, so keep to what
 the reader needs. Delete a shot's `SHOTS` entry and its file when the guide
 stops using it.
 
-`frontend/node_modules` is a Windows install; build from Windows, not WSL.
+A prototype whose `frontend/node_modules` is a Windows install is built from
+Windows, not WSL.
 
 ## Templates and other files
 
 When a task starts from a file the app provides (a CSV template), offer the
 same file under that task's "Before you begin", so the reader can prepare it
-before opening Sentritec One. Never put the link inside a sentence: list the
+before opening the product. Never put the link inside a sentence: list the
 files on their own, one per line, and the build turns the list into download
 cards:
 
@@ -204,18 +211,19 @@ cards:
 - [users_template.csv](files/users_template.csv) - Import many people at once
 ```
 
-The copies live in `docs/user-guide/files/` and are read
-from the prototype's code by `python docs/user-guide/export_csv_templates.py`,
-never retyped. Run it again when a template changes, and add any new template
-to its `TEMPLATES` list.
+The copies live in `products/<product>/user-guide/files/` and are read from the
+prototype's code by
+`python toolkit/user-guide/export_csv_templates.py products/<product>`, never
+retyped. Run it again when a template changes, and add any new template to
+`csv_templates:` in the product's `product.yml`.
 
 ## Callouts
 
 Three kinds. Each shows as a coloured box with an icon; the bold label is
 not printed, so the first words must make sense on their own.
 
-- `> **Note:** …` (purple, i icon) — a fact that saves the reader time or a
-  mistake, or a pointer to another guide.
+- `> **Note:** …` (theme colour, i icon) — a fact that saves the reader time or
+  a mistake, or a pointer to another guide.
 - `> **Important:** …` (yellow, ! icon) — something that blocks the task or
   changes its result if missed: a prerequisite, a limit, a field that cannot
   be changed later.
@@ -224,7 +232,9 @@ not printed, so the first words must make sense on their own.
 
 ## Updating these rules
 
-When Aisyah corrects a guide's wording, the correction is a lesson. Add it to
-`references/style-guide.md` as an example under the rule it belongs to (a new
-rule only when no existing rule covers it; at most three examples per rule).
-Then apply it to every draft guide, not only the one being corrected.
+When a product's owner corrects a guide's wording, the correction is a lesson.
+If it holds for any product, add it to `toolkit/user-guide/rules/style-guide.md`
+as an example under the rule it belongs to (a new rule only when no existing
+rule covers it; at most three examples per rule). If it is about that
+product's own names or values, add it to the product's `house-style.md`. Then
+apply it to every draft guide it affects, not only the one being corrected.

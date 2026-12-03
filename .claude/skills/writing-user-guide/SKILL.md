@@ -5,7 +5,7 @@ description: Write, edit or proofread a task-based user guide for a product (Sen
 
 # Writing a user guide
 
-The rules live in one place, `products/<product>/user-guide/_template/`. This skill only loads them.
+The rules live in one place: the shared rules in `toolkit/user-guide/rules/`, plus each product's `house-style.md`. This skill only loads them.
 
 ## Which product
 
@@ -19,8 +19,9 @@ prototype repo (`sources.prototype`), not inside this repo.
 ## Steps
 
 1. Read in full, before writing or changing a word:
-   - `products/<product>/user-guide/_template/SKILL.md` (principles, workflow, structure, screenshots)
-   - `products/<product>/user-guide/_template/references/style-guide.md`
-   - `products/<product>/user-guide/_template/references/template-how-to.md`
+   - `toolkit/user-guide/rules/SKILL.md` (principles, workflow, structure, screenshots)
+   - `toolkit/user-guide/rules/style-guide.md`
+   - `toolkit/user-guide/rules/template-how-to.md`
+   - `products/<product>/house-style.md` and `products/<product>/product.yml`
 2. Follow the workflow in that SKILL.md in this conversation, so the owner can correct the wording as it goes.
 3. For drafting several guides at once, or a long first draft, hand the work to the `guide-writer` agent instead.

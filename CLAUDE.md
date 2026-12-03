@@ -12,10 +12,14 @@ pm-documentation/
 ├── .claude/agents, skills/  shared agents and skills (srs-writer, guide-writer, …)
 ├── .github/workflows/       one deploy workflow per product site
 ├── toolkit/
-│   └── user-guide/          shared user guide builder and look (user-guide.css)
+│   ├── product.py           reads a product's product.yml
+│   ├── screenshots/         shared screenshot engine (capture.py)
+│   └── user-guide/          shared guide builder, look (user-guide.css), writing
+│                            rules (rules/) and CSV template copier
 └── products/
     └── <product>/
-        ├── product.yml      where the product's source repos are, who owns its documents
+        ├── product.yml      source repos, owner, guide sections, theme colour, CSV templates
+        ├── house-style.md   the product's own names and values for its guides
         ├── index.html       the product's docs hub
         ├── srs/  user-guide/  mailers/  others/  …
         └── _product.py      reads product.yml for the product's scripts
@@ -41,10 +45,14 @@ relative to this repo's root (the repos are cloned next to pm-documentation).
   colour is the product's own primary colour, taken from its prototype, not a
   separate choice; the lighter tints are worked out from it. Its
   `user-guide/build_guides.py` is a short wrapper around the shared builder.
-- The shared agents read each product's own rules from
-  `products/<product>/srs/_template/` and `products/<product>/user-guide/_template/`.
-  Until those move to a shared toolkit, a new product starts by copying them
-  from `products/sentritec/` and filling in its own house style.
+- User guide rules are shared (`toolkit/user-guide/rules/`); a product adds only
+  its `house-style.md`. A new product needs a `product.yml`, a `house-style.md`,
+  and in `user-guide/` its guides, its `capture_guide_ui.py` shot list and the
+  short `build_guides.py` wrapper (copy Sentritec's two scripts and change
+  nothing but the shots).
+- SRS rules are not shared yet: they live in `products/<product>/srs/_template/`.
+  Until they move to the toolkit, a product that needs an SRS starts by copying
+  them from `products/sentritec/` and filling in its own house style.
 
 ## Working in this repo
 
@@ -243,11 +251,13 @@ with `build_skill_zip.py`; never edit it by hand.
 `products/sentritec/user-guide/` holds user guides (one guide per module, one section per task), shown in the
 hub's **User Guide** folder. Agent: `guide-writer`.
 
-- Rules: `products/sentritec/user-guide/_template/SKILL.md` and its `references/` — read them before
-  any guide edit, even one word.
+- Rules: `toolkit/user-guide/rules/` (shared) and `products/sentritec/house-style.md`
+  (Sentritec's values) — read them before any guide edit, even one word.
 - Source: `products/sentritec/user-guide/src/<slug>.md`. Build: `python products/sentritec/user-guide/build_guides.py <slug>`
   (style gate included). Never edit a built `<slug>.html` by hand.
-- Screenshots: real, from `python products/sentritec/user-guide/capture_guide_ui.py <slug>`, into
-  `products/sentritec/user-guide/ui/<slug>/`.
+- Screenshots: real, from `python products/sentritec/user-guide/capture_guide_ui.py <key>`, into
+  `products/sentritec/user-guide/ui/<key>/`. The engine is shared (`toolkit/screenshots/`).
+- CSV templates: `python toolkit/user-guide/export_csv_templates.py products/sentritec`,
+  from the list in `product.yml`.
 - Every label and result comes from the prototype's code; a feature that is not built
   gets no guide. New guides go in `products/sentritec/index.html` with `folder: 'user-guide'`, `category` = the guide's section, `draft: true`.

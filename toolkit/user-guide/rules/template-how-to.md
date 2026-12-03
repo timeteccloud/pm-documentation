@@ -33,8 +33,9 @@ The labels below show the layout only; take every label in a real guide from the
 **Branching rules:**
 
 - Keep the shared steps in the main numbered list.
-- Each path gets a `### Option A: …` subheading (or `### In Sentritec Pass`,
-  `### In Sentritec One`) — never an "if … otherwise …" sentence.
+- Each path gets a `### Option A: …` subheading (or one named for where the
+  path happens, such as `### In Sentritec Pass` and `### In Sentritec One`) —
+  never an "if … otherwise …" sentence.
 - Go back to the main list once the paths meet again.
 - Mark the usual path `(Recommended)` only when the product recommends it.
 
