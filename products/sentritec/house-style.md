@@ -13,6 +13,19 @@ sources, owner, guide sections, theme colour and CSV templates are in
 **Aisyah Razali** owns these rules, settles every open question and confirms
 each guide (removes `draft: true` in `index.html`).
 
+## Sources for user guides
+
+Guides describe the real product, not the prototype (the SRSs keep the
+prototype). Read the code on the branches named in `product.yml`, pulled first.
+
+| App | Repo (folder) | Where to look |
+| --- | --- | --- |
+| Sentritec One, User Admin Portal | `sentritec-web` (branch master) | `web-portal/src/pages/admin/` for the pages, `web-portal/src/components/admin/` for dialogs and wizards, `web-portal/src/components/layout/` for the side menu and top bar, `web-portal/src/App.tsx` for routes. `TimeTec.IoT.Platform.Frontend/` is the old Vue app: ignore it. |
+| Sentritec Pass (mobile) | `sentritec-mobile` (branch main) | `lib/v2/` (current app; `lib/v1/` is old). Screen text, letter for letter: `lib/v2/l10n/app_en.arb`. |
+
+Where the real product and the prototype differ, the guide follows the real
+product. Tell the owner about the difference.
+
 ## Product names
 
 - **Sentritec One** — the web portal. **Sentritec Pass** — the mobile app.

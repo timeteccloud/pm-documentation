@@ -7,18 +7,30 @@ owner: Aisyah Razali               # settles open questions and confirms documen
 
 sources:
   prototype: ../SentriTec          # prototype repo (frontend/ inside it)
-  # live repos, once there is code to read:
-  # web: ../sentritec-web
-  # api: ../sentritec-api
-  # mobile: ../SentriTec App
+  # Live repos. Cloned under these folder names: on Windows "sentritec" would
+  # clash with the "SentriTec" prototype folder.
+  web: ../sentritec-web            # github.com/timeteccloud/sentritec, branch master
+  mobile: ../sentritec-mobile      # github.com/timeteccloud/sentritec-mobile, branch main
 
+# The branch of each live repo that a document describes. Before reading a
+# repo, check it out and pull: git -C <repo> checkout <branch> && git -C <repo> pull
+branches:
+  web: master
+  mobile: main
+
+# Which sources each kind of document is written from.
 documents:
-  srs: prototype
-  user-guide: prototype            # switch to the live repos once the app is out
+  srs: prototype                   # the SRS specifies the product before it is built
+  user-guide: web, mobile          # guides describe what customers actually get
 
 screenshots:
   prototype:
-    build: cd frontend && npx vite build    # run inside the prototype repo
+    build: cd frontend && npx vite build    # run inside the prototype repo; used by the SRS
+  # User guide screenshots come from a running test environment of the live
+  # app, signed in with a test Full Access Admin. Not set up yet:
+  # live:
+  #   url: https://…                  # the test environment
+  #   account: …                      # a test Full Access Admin (password kept out of git)
 
 # User guides: the left list's sections, in reading order. A guide's
 # `section:` must be one of these.

@@ -28,7 +28,8 @@ house style.
 
 ## Every step has a source
 
-- Every label, path, field and result comes from the prototype's code.
+- Every label, path, field and result comes from the product's code: its live
+  app where it has one (see `documents: user-guide:` in `product.yml`), otherwise its prototype.
 - Never write a result the screen does not show. If the code shows no toast, the
   guide says what the reader sees instead (the row in the list, the changed status).
 - If a feature is not built, it is not in the guide. Do not write "coming soon".

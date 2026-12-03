@@ -27,10 +27,13 @@ They are the only copy of the rules.
 
 The rules come down to five principles:
 
-1. **Every step has a source.** The prototype's code (`frontend/src/` in the
-   product's prototype repo) is the source for every label, menu path, field and
-   result. A guide describes only what is built. If a feature is not built,
-   there is no guide for it yet.
+1. **Every step has a source.** The product's code is the source for every
+   label, menu path, field and result: the repos named under
+   `documents: user-guide:` in its `product.yml` (the live app, on the branch
+   named under `branches:`), or its prototype while it has no live code. The
+   product's `house-style.md` says where in those repos to look. A guide
+   describes only what is built. If a feature is not built, there is no guide
+   for it yet.
 2. **One guide per module, one section per task.** The guide's title names the
    module's job (`Manage users and user groups`). Each task (`Add a user`) is its
    own section with its own steps, so a reader can jump straight to it.
@@ -52,8 +55,9 @@ jump to any task and follow it from the first step to the end without asking any
    tasks on it (`Add a user`, `Edit a user` …), one portal, one role (`an admin
    whose role allows Users`). If the request is unclear about either, ask the
    product's owner (`owner:` in its `product.yml`) before drafting.
-2. **Read the code.** Find the route and component under the prototype's
-   `frontend/src/`. Write down, exactly as the code spells them:
+2. **Read the code.** Check out and pull the branch named in `product.yml`,
+   then find the route and component in the user guide sources (see the
+   product's `house-style.md`). Write down, exactly as the code spells them:
    - the side menu path to the page
    - every button, tab, field and menu item the reader touches
    - which fields are required, and what the defaults are
@@ -160,7 +164,9 @@ A module with no guide yet is named without a link.
 
 ## Screenshots
 
-Screenshots come from the running prototype, never a mock-up.
+Screenshots come from the running product, never a mock-up: the test
+environment named under `screenshots: live:` in `product.yml`, or the
+prototype's build while the product has none.
 
 ```
 cd frontend && npx vite build              # in the prototype repo, once or after a UI change
@@ -216,7 +222,7 @@ cards:
 ```
 
 The copies live in `products/<product>/user-guide/files/` and are read from the
-prototype's code by
+code (the repo each entry names) by
 `python toolkit/user-guide/export_csv_templates.py products/<product>`, never
 retyped. Run it again when a template changes, and add any new template to
 `csv_templates:` in the product's `product.yml`.

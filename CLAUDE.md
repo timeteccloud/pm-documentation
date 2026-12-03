@@ -64,7 +64,8 @@ relative to this repo's root (the repos are cloned next to pm-documentation).
 
 # Sentritec
 
-Sources: `products/sentritec/product.yml` (prototype repo `../SentriTec`).
+Sources: `products/sentritec/product.yml` — prototype `../SentriTec` (for SRSs),
+web portal `../sentritec-web` and mobile app `../sentritec-mobile` (for user guides).
 Owner: Aisyah Razali.
 
 ## Docs and SRS
@@ -262,5 +263,7 @@ hub's **User Guide** folder. Agent: `guide-writer`.
   guide in `shots/<guide>.py`. The engine is shared (`toolkit/screenshots/`).
 - CSV templates: `python toolkit/user-guide/export_csv_templates.py products/sentritec`,
   from the list in `product.yml`.
-- Every label and result comes from the prototype's code; a feature that is not built
-  gets no guide. New guides go in `products/sentritec/index.html` with `folder: 'user-guide'`, `category` = the guide's section, `draft: true`.
+- Every label and result comes from the real product's code: the web portal
+  (`../sentritec-web`, branch master) and the mobile app (`../sentritec-mobile`,
+  branch main), as `product.yml` and `house-style.md` say. The SRSs keep reading the
+  prototype. A feature that is not built gets no guide. New guides go in `products/sentritec/index.html` with `folder: 'user-guide'`, `category` = the guide's section, `draft: true`.

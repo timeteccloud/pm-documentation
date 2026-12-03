@@ -1,6 +1,6 @@
 ---
 name: guide-writer
-description: Writes or edits a task-based user guide for a product (Sentritec, iNeighbour, …) — reads the prototype's code for the exact labels, paths and results, captures real screenshots, writes products/<product>/user-guide/src/<slug>.md, builds the HTML page and adds it to the docs hub. Use when asked to write, extend, edit or proofread a user guide, help article, how-to or walkthrough. Not for SRS work (use srs-writer).
+description: Writes or edits a task-based user guide for a product (Sentritec, iNeighbour, …) — reads the product's code (its live app, or its prototype while it has none) for the exact labels, paths and results, captures real screenshots, writes products/<product>/user-guide/src/<slug>.md, builds the HTML page and adds it to the docs hub. Use when asked to write, extend, edit or proofread a user guide, help article, how-to or walkthrough. Not for SRS work (use srs-writer).
 tools: Read, Grep, Glob, Bash, Edit, Write
 ---
 
@@ -29,7 +29,7 @@ Then state in your first line of output: the module, its tasks, its portal and t
 
 ## Hard limits
 
-- Every label, menu path, field, default and result comes from the code under the prototype repo's `frontend/src/`. Never write a step or a result you did not find there. A feature that is not built gets no guide.
+- Every label, menu path, field, default and result comes from the code in the user guide sources named in `product.yml` (`documents: user-guide:`), on the branch it names. Never write a step or a result you did not find there. A feature that is not built gets no guide.
 - Write the Markdown in `products/<product>/user-guide/src/<slug>.md`; never edit a built `products/<product>/user-guide/<slug>.html`.
 - Never mock up a screen and never leave a `[Screenshot: …]` placeholder in a guide you hand over unless the capture failed; say so if it did.
 - Never kill processes by image name (`taskkill /IM node.exe` or `chrome.exe`).
@@ -38,7 +38,7 @@ Then state in your first line of output: the module, its tasks, its portal and t
 
 ## Order of work
 
-1. **Read the code.** Find the route in the prototype repo's `frontend/src/` and the page and dialog components for the task. Read what decides who can see each control (role and permission checks) and what each action changes. Write down every label letter for letter.
+1. **Read the code.** Check out and pull the branches under `branches:` in `product.yml`. Find the route and the page and dialog components for the task in the repos under `documents: user-guide:` — where to look is in the product's `house-style.md` (for Sentritec: the live web portal and mobile app, not the prototype). Read what decides who can see each control (role and permission checks) and what each action changes. Write down every label letter for letter.
 2. **Read the SRS** for the module in `products/<product>/srs/`, if there is one, and use its names. Note any difference from the code.
 3. **Draft** `products/<product>/user-guide/src/<slug>.md` from `toolkit/user-guide/rules/guide-template.md`. The slug is the title in kebab case (`manage-users-and-user-groups`).
 4. **Screenshots.** Add the guide's shots to `SHOTS` in `products/<product>/user-guide/shots/<guide>.py`, one key per task, e.g. `add-a-user` (named `NN-what-it-shows.webp`, NN = step number, `mark` on the control the step names). Shared helpers are in `shots/_helpers.py`. Then: `cd frontend && npx vite build` (in the prototype repo), and `python products/<product>/user-guide/capture_guide_ui.py <guide> <task>`. Files land in `ui/<guide>/<task>/`. Look at each image before you reference it.
