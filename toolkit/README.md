@@ -7,6 +7,7 @@ changes only its own `product.yml`.
 | Tool | What it does | Settings it reads in `product.yml` |
 | --- | --- | --- |
 | `product.py` | Reads a product's `product.yml`. Every other tool uses it. | — |
+| `hub/build_hub.py`, `hub/hub.html` | Builds a product's docs hub (`index.html`) from the one shared hub. The product's own document list (`TEMPLATES`) and section descriptions (`DOC_TYPES`) are kept as they are. | `name`, `hub: name`, `hub: logo`, `theme: brand`, `theme: hub-soft` |
 | `user-guide/build_guides.py` | Builds the user guides from Markdown into HTML pages, and stops on a banned word. | `user_guide_sections`, `theme: brand` |
 | `user-guide/user-guide.css` | The look of every product's user guides, in the product's theme colour. | `theme: brand` |
 | `user-guide/rules/` | The writing rules for user guides. A product adds its own names in its `house-style.md`. | — |

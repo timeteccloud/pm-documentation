@@ -51,10 +51,16 @@ PDT/
 2. For user guides, add `user-guide/src/` for the guides, `user-guide/shots/` for
    the screenshot lists, and copy an existing product's `build_guides.py` and
    `capture_guide_ui.py` unchanged.
-3. Copy an existing product's `index.html` as the docs hub and replace its
-   document list.
+3. Build the docs hub: set `hub: name` and `hub: logo` in `product.yml`, put the
+   icon in the product's folder, then run
+   `python toolkit/hub/build_hub.py products/<product>`. Its document list starts
+   empty; add each document to `TEMPLATES` in the new `index.html`. Never copy
+   another product's `index.html`.
 4. Add the product to the Products table above, and a deploy workflow in
-   `.github/workflows/`.
+   `.github/workflows/` (copy an existing one). **Give it its own server folder
+   secret, for example `INEIGHBOUR_SERVER_TARGET`. Never reuse `SERVER_TARGET`:**
+   the deploy deletes whatever is in the target folder, so a shared secret would
+   replace another product's live site.
 
 For SRSs, the writing rules, page shell, glossary panel, style gate and revision
 history are shared (`toolkit/srs/`). A product copies an existing product's

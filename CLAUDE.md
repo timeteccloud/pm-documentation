@@ -13,6 +13,7 @@ pm-documentation/
 ├── .github/workflows/       one deploy workflow per product site
 ├── toolkit/
 │   ├── product.py           reads a product's product.yml
+│   ├── hub/                 the shared docs hub (hub.html) and build_hub.py
 │   ├── screenshots/         shared screenshot engine (capture.py)
 │   ├── srs/                 shared SRS writing rules (rules/), diagram engine, page shell, style gate
 │   └── user-guide/          shared guide builder, look (user-guide.css), writing
@@ -22,7 +23,8 @@ pm-documentation/
         ├── CLAUDE.md        the product's own rules
         ├── product.yml      source repos, owner, guide sections, theme colour, CSV templates
         ├── house-style.md   the product's own names and values for its guides
-        ├── index.html       the product's docs hub
+        ├── index.html       the product's docs hub, built from toolkit/hub/ (edit only its
+        │                    TEMPLATES and DOC_TYPES blocks)
         ├── srs/  user-guide/  mailers/  others/  …
         └── _product.py      reads product.yml for the product's scripts
 ```
@@ -67,6 +69,19 @@ relative to this repo's root (the repos are cloned next to pm-documentation).
 - Work on a branch and open a pull request; never push to `main` directly.
 - Each product's site deploys from `main` through its workflow in
   `.github/workflows/`.
+
+## Docs hubs
+
+Every product's `index.html` is built from one shared hub, `toolkit/hub/hub.html`, by
+`python toolkit/hub/build_hub.py products/<product>`. A product's `index.html` keeps
+only two blocks of its own: `TEMPLATES` (its documents) and `DOC_TYPES` (the line
+describing each kind of document). Change anything else in `hub.html`, then rebuild
+every product's hub. The name, icon and colours come from `product.yml` (`name`,
+`hub:`, `theme:`).
+
+Each product deploys to its own server folder, named by its own secret (for example
+`INEIGHBOUR_SERVER_TARGET`). Never give two workflows the same target: the deploy
+deletes what is not in the product's folder.
 
 ## Products
 

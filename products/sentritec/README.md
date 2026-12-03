@@ -38,7 +38,7 @@ user guide describes what customers actually get, so it reads the live code.
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The docs hub. Its `TEMPLATES` list is every document the hub shows. |
+| `index.html` | The docs hub, built from the shared hub (`python toolkit/hub/build_hub.py products/sentritec`). Edit only its `TEMPLATES` list (every document the hub shows) and `DOC_TYPES`; anything else is changed in `toolkit/hub/hub.html`. |
 | `product.yml` | Sentritec's settings: source repos, branches, guide sections, theme colour, CSV templates. |
 | `house-style.md` | Sentritec's own names and values for the user guides. |
 | `_product.py` | Lets Sentritec's scripts read `product.yml`. |
