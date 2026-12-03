@@ -140,7 +140,7 @@ from _glossary import glossary
 #     next desk, it does not go in the document.
 #
 # STYLE — the house register. Several of these are enforced by the style
-# gate (products/sentritec/srs/_srs_style.py) and will fail the build, not just review.
+# gate (toolkit/srs/srs_style.py) and will fail the build, not just review.
 #   * Formal register, plain words. 'are removed with them', not 'go with
 #     them'; 'remains Enabled', not 'stays enabled'; 'determines', not 'only
 #     decides'. Formal never means complicated — prefer the short common word

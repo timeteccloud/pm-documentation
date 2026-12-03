@@ -13,6 +13,7 @@ changes only its own `product.yml`.
 | `user-guide/export_csv_templates.py` | Copies the CSV templates a guide offers for download, straight from the source code. | `sources`, `csv_templates` |
 | `screenshots/capture.py` | Takes real screenshots with headless Chrome, crops them and saves them as WebP. A product keeps only its list of shots. | `sources` (it shoots a build of the prototype) |
 | `srs/srs_engine.py`, `srs/srs_page.py` | The SRS diagram engine and page shell. A product's SRS generator holds only its document and ends with `srs_engine.build(globals())`. Used by draft SRSs; confirmed SRSs keep their own copy until they are next revised. | — |
+| `srs/srs_style.py` | The SRS style gate: stops a generator writing the page while a banned word from the product's `house-style.md` is in it. | — |
 | `srs/rules/` | The SRS writing rules and methods. A product adds its own values in its `srs/_template/references/house-style.md`. | — |
 | `notifications/build_list.py` | Builds one notification page per module from `notifications.json`, and lists the pages in the docs hub. | `name`, `theme: brand` |
 

@@ -14,7 +14,7 @@ pm-documentation/
 ├── toolkit/
 │   ├── product.py           reads a product's product.yml
 │   ├── screenshots/         shared screenshot engine (capture.py)
-│   ├── srs/                 shared SRS writing rules (rules/), diagram engine and page shell
+│   ├── srs/                 shared SRS writing rules (rules/), diagram engine, page shell, style gate
 │   └── user-guide/          shared guide builder, look (user-guide.css), writing
 │                            rules (rules/) and CSV template copier
 └── products/

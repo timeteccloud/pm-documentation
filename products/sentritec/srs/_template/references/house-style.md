@@ -70,7 +70,7 @@ States a tester checks for:
 
 ## Banned words
 
-The style gate (`_srs_style.py`) reads this block and refuses to write the page
+The style gate (`toolkit/srs/srs_style.py`) reads this block and refuses to write the page
 while a match is in the document content. One rule per line:
 `name :: pattern (regular expression, case-insensitive) :: what to use instead`.
 A deliberate exception takes a trailing `# srs-style: ok` on its line.

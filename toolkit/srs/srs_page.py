@@ -627,12 +627,14 @@ if inline:
 # --- style gate -------------------------------------------------------------
 # The writing rules are mechanical here so a banned word cannot reach the
 # page. Scans the DOCUMENT CONTENT block above and exits without writing
-# if anything fails. See docs/srs/_srs_style.py.
+# if anything fails. See toolkit/srs/srs_style.py; the banned words are in
+# the product's house-style.md.
 _here = _os.path.dirname(_os.path.abspath(__file__))
-_sys.path[:0] = [_here, _os.path.join(_here, '..')]   # beside this file, or docs/srs
-import _srs_style
+_sys.path[:0] = [_here, _os.path.join(_here, '..')]   # _last_updated and _changelog: beside the generator, or srs/
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(srs_engine.__file__)))   # toolkit/srs
+import srs_style
 _src = open(_os.path.abspath(__file__), encoding='utf-8').read().splitlines()
-_srs_style.check(_os.path.abspath(__file__),
+srs_style.check(_os.path.abspath(__file__),
                  next(n for n, l in enumerate(_src, 1) if l.startswith('# =') and 'DOCUMENT CONTENT' in l),
                  next(n for n, l in enumerate(_src, 1) if l.startswith('# Page shell')))
 

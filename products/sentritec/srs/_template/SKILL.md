@@ -31,7 +31,7 @@ verbs, banned words, notation). This file covers the workflow. The rules come do
 each understand it correctly on the first read? If a rewrite is more exact but
 harder to read, it is not finished.
 
-The style gate (`scripts/_srs_style.py`) reads the banned words from the house
+The style gate (`scripts/srs_style.py`) reads the banned words from the house
 style: the generator refuses to write the page while one is in the content.
 
 ## What this produces
@@ -45,9 +45,8 @@ for that requirement. A stakeholder reads sections 1–3 and stops.
 
 ```bash
 # in the folder where the SRS will live; <skill> is this skill's folder
-cp <skill>/scripts/gen_srs_template.py gen_<module>_srs.py
-cp <skill>/scripts/_srs_style.py .        # the style gate, beside the generator
-cp <skill>/scripts/_last_updated.py <skill>/scripts/_changelog.py .   # Last Updated, revision history
+cp <skill>/scripts/*.py .                 # the generator, shared shell, style gate, Last Updated, revision history
+mv gen_srs_template.py gen_<module>_srs.py
 cp -r <skill>/references .                # the gate reads references/house-style.md
 python3 gen_<module>_srs.py <module>-srs.html            # screenshots read from ui/
 python3 gen_<module>_srs.py <module>-srs.html --inline   # one self-contained file
@@ -66,7 +65,7 @@ document already exists, edit that one; do not start a second.
 | `references/methods/` | How to write each kind of section: what to read, the steps, a model, and when it is done. See "Which method" below. |
 | `scripts/gen_srs_template.py` | The generator: the content blocks to fill. |
 | `scripts/srs_engine.py`, `scripts/srs_page.py` | The swimlane renderer and the page shell the generator builds with. Keep them beside the generator copy. |
-| `scripts/_srs_style.py` | The style gate the generator runs before writing. Keep it beside the generator copy. |
+| `scripts/srs_style.py` | The style gate the generator runs before writing. Keep it beside the generator copy. `scripts/_srs_style.py` points to it, for `_changelog.py`. |
 | `scripts/_last_updated.py` | Fills in the byline's Last Updated date and time. Keep it beside the generator copy. |
 | `scripts/_changelog.py` | The revision history of a confirmed SRS. Keep it beside the generator copy. |
 | `README.md` | Running the generator and the house rules of the page shell. |
