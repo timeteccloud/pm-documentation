@@ -1,14 +1,21 @@
 # pm-documentation
 
 The PDT team's shared repository for product documents: SRSs, user guides,
-mailers, notification lists and the tools that build them. Sentritec is the
-first product here. iNeighbour and others follow.
+mailers, notification lists and the tools that build them.
+
+## Products
+
+| Product | Folder |
+| --- | --- |
+| Sentritec | [products/sentritec/](products/sentritec/README.md) |
+
+Each product's README says which documents it has and how to update them.
 
 ## What is where
 
 | Folder | What it holds |
 | --- | --- |
-| `products/<product>/` | Everything for one product: its documents, its docs hub (`index.html`) and its settings (`product.yml`). See [products/sentritec/](products/sentritec/README.md). |
+| `products/<product>/` | Everything for one product: its documents, its docs hub (`index.html`) and its settings (`product.yml`). |
 | `toolkit/` | Tools every product shares: the user guide builder and look, the screenshot engine, the notification list builder. See [toolkit/](toolkit/README.md). |
 | `.claude/` | The Claude agents and skills that write and check the documents (`srs-writer`, `guide-writer`, `srs-proofreader`, `logic-checker`, `srs-sync`). |
 | `.github/workflows/` | One deploy workflow per product's docs site. |
@@ -32,23 +39,24 @@ product's `product.yml` names its repos and which document reads which.
 ```
 PDT/
 ├── pm-documentation/     this repo
-├── SentriTec/            Sentritec prototype (the SRSs read it)
-├── sentritec-web/        Sentritec web portal (the user guides read it)
-└── sentritec-mobile/     Sentritec Pass app (the user guides read it)
+├── <product prototype>/  the SRSs read it
+└── <product live code>/  the user guides read it
 ```
 
 ## Add a product
 
-1. Create `products/<product>/` with a `product.yml` (copy Sentritec's and change
-   the values) and a `house-style.md` for the product's own names.
+1. Create `products/<product>/` with a `product.yml` (copy an existing product's
+   and change the values) and a `house-style.md` for the product's own names.
 2. For user guides, add `user-guide/src/` for the guides, `user-guide/shots/` for
-   the screenshot lists, and copy Sentritec's `build_guides.py` and
+   the screenshot lists, and copy an existing product's `build_guides.py` and
    `capture_guide_ui.py` unchanged.
-3. Copy Sentritec's `index.html` as the docs hub and replace its document list.
-4. Add a deploy workflow in `.github/workflows/`.
+3. Copy an existing product's `index.html` as the docs hub and replace its
+   document list.
+4. Add the product to the Products table above, and a deploy workflow in
+   `.github/workflows/`.
 
-SRS rules are not shared yet. A product that needs an SRS copies
-`products/sentritec/srs/_template/` and fills in its own house style.
+SRS rules are not shared yet. A product that needs an SRS copies an existing
+product's `srs/_template/` and fills in its own house style.
 
 ## Working here
 

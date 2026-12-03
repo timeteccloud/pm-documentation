@@ -19,9 +19,9 @@ changes only its own `product.yml`.
 Every tool takes the product's folder:
 
 ```
-python toolkit/user-guide/build_guides.py products/sentritec/user-guide
-python toolkit/user-guide/export_csv_templates.py products/sentritec
-python toolkit/notifications/build_list.py products/sentritec
+python toolkit/user-guide/build_guides.py products/<product>/user-guide
+python toolkit/user-guide/export_csv_templates.py products/<product>
+python toolkit/notifications/build_list.py products/<product>
 ```
 
 A product's own `user-guide/build_guides.py` and `user-guide/capture_guide_ui.py`
