@@ -5,11 +5,11 @@ Capture the SRS screenshots from the running app.
 The SRS method says screenshots come from the real application, never
 from a mock-up. This drives headless Chrome over a static `vite build`,
 crops each shot to the region that matters, and writes the WebP files
-the generators read from `docs/srs/ui/<module>/`.
+the generators read from `products/sentritec/srs/ui/<module>/`.
 
     cd frontend && npx vite build          # in the prototype repo (product.yml)
-    python3 docs/srs/capture_srs_ui.py            # every shot
-    python3 docs/srs/capture_srs_ui.py admins     # one module
+    python3 products/sentritec/srs/capture_srs_ui.py            # every shot
+    python3 products/sentritec/srs/capture_srs_ui.py admins     # one module
 
 Chrome's --screenshot grabs the whole viewport, so each SHOT names a
 crop box in CSS pixels; Pillow does the cropping and the WebP encode.

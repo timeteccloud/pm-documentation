@@ -12,6 +12,7 @@ changes only its own `product.yml`.
 | `user-guide/rules/` | The writing rules for user guides. A product adds its own names in its `house-style.md`. | — |
 | `user-guide/export_csv_templates.py` | Copies the CSV templates a guide offers for download, straight from the source code. | `sources`, `csv_templates` |
 | `screenshots/capture.py` | Takes real screenshots with headless Chrome, crops them and saves them as WebP. A product keeps only its list of shots. | `sources` (it shoots a build of the prototype) |
+| `srs/srs_engine.py`, `srs/srs_page.py` | The SRS diagram engine and page shell. A product's SRS generator holds only its document and ends with `srs_engine.build(globals())`. Used by draft SRSs; confirmed SRSs keep their own copy until they are next revised. | — |
 | `notifications/build_list.py` | Builds one notification page per module from `notifications.json`, and lists the pages in the docs hub. | `name`, `theme: brand` |
 
 ## Run a tool

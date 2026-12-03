@@ -52,8 +52,11 @@ gate reads its banned words from `house-style.md`.
 
 ## House rules baked into the shell
 
-Change these in the generator only, and apply the change to every SRS at once so the
-set stays consistent:
+The draft SRSs and the template share one page shell: `toolkit/srs/srs_page.py`, with
+the diagram engine in `toolkit/srs/srs_engine.py`. A generator holds its document
+content only and ends with `srs_engine.build(globals())`. Change the shell there, then
+re-run every draft generator. The confirmed SRSs still carry their own copy of the
+shell and move to the shared one when they are next revised.
 
 - A note for developers (`<blockquote class="dev-note">`) and a note for every
   reader (`<blockquote class="reader-note">`) share one quote style (left bar, grey
@@ -67,7 +70,7 @@ set stays consistent:
   undecided and who settles it.
 - A refresh keeps the reader's place: a script in the page saves the scroll position
   (`srs.scroll:<path>` in localStorage) and restores it on load, unless the URL has
-  a `#` anchor. Every generator carries it; copy it from the template.
+  a `#` anchor. It is part of the shared shell.
 - A pop-up screenshot (any shot not marked `wide`) is shown at its real on-screen
   size — its pixel width divided by the capture scale of 2 — never stretched to
   fill the column.
@@ -75,7 +78,7 @@ set stays consistent:
 ## Using it in another Claude account
 
 Unzip `writing-srs-skill.zip`. It holds `SKILL.md`, `references/` and `scripts/` (the
-generator and the style gate), and the generator runs on its own outside this repo.
+generator, the shared shell and the style gate), and the generator runs on its own outside this repo.
 Another team replaces `references/house-style.md` with its own persona, reference FR
 and banned words, and keeps everything else. Install the folder as a skill where that account keeps skills on disk, or attach
 the files to the chat and say "write the SRS for *module* using this generator".

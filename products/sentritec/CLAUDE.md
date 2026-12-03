@@ -174,7 +174,10 @@ started. Moving to a new version clears the highlights. Drafts log nothing. Last
 
 ### Shell rules shared by every SRS
 
-Apply a change to all the generators at once so the set stays consistent: masthead title
+The draft SRSs share one page shell, `toolkit/srs/srs_page.py` (diagram engine:
+`toolkit/srs/srs_engine.py`); each draft generator holds its content only. Change the
+shell there and re-run every draft generator. The confirmed SRSs keep their own copy
+until they are next revised. The rules the shell carries: masthead title
 on one line at 22.5px (the size the longest title needs); figures, screenshots and their
 captions centred; A4-proportioned sheets; light theme only; no KIV badge — an
 unsettled point is written as ordinary prose; a refresh keeps the reader's place
@@ -185,7 +188,7 @@ the module's core relationship, real demo-data names, drawn in
 `products/sentritec/srs/_concept_figures.py`).
 
 `products/sentritec/srs/_template/writing-srs-skill.zip` packages `SKILL.md`, the two `references/` files, the
-generator and the style gate for writing an SRS from another Claude account. Rebuild it
+generator, the shared shell and the style gate for writing an SRS from another Claude account. Rebuild it
 with `build_skill_zip.py`; never edit it by hand.
 
 ## Notification lists

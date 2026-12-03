@@ -73,7 +73,7 @@ Read these before writing a word:
 
 ## Model
 
-**Users SRS, FR-02 Add user** (`docs/srs/gen_users_srs.py`, `'fr2'`). Read it
+**Users SRS, FR-02 Add user** (`products/sentritec/srs/gen_users_srs.py`, `'fr2'`). Read it
 before writing an FR with a form. It shows optional steps (`Admin may …`), an
 alternate path for each checkbox, error paths that end `nothing is created`,
 and links to FR-06 instead of describing the invitation again.

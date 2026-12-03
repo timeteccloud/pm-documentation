@@ -14,6 +14,7 @@ pm-documentation/
 ├── toolkit/
 │   ├── product.py           reads a product's product.yml
 │   ├── screenshots/         shared screenshot engine (capture.py)
+│   ├── srs/                 shared SRS diagram engine and page shell (draft SRSs)
 │   └── user-guide/          shared guide builder, look (user-guide.css), writing
 │                            rules (rules/) and CSV template copier
 └── products/
@@ -53,7 +54,7 @@ relative to this repo's root (the repos are cloned next to pm-documentation).
   copied unchanged. A shot list can import `CLICK_TEXT` and `CLICK` from the
   shared engine (`from capture import CLICK_TEXT, CLICK`); `shots/_helpers.py`
   is only for a product's own extra helpers and is optional.
-- SRS rules are not shared yet: they live in `products/<product>/srs/_template/`.
+- The SRS page shell is shared (`toolkit/srs/`); SRS rules are not shared yet: they live in `products/<product>/srs/_template/`.
   Until they move to the toolkit, a product that needs an SRS starts by copying
   them from `products/sentritec/` and filling in its own house style.
 

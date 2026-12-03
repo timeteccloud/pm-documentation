@@ -2,7 +2,7 @@
 Style gate for the SRS generators.
 
 The writing rules are in references/writing-rules.md; the banned words are
-in references/house-style.md (both under docs/srs/_template/). Knowing them has
+in references/house-style.md (both under products/sentritec/srs/_template/). Knowing them has
 repeatedly not been enough: banned words get reintroduced while editing
 the very sentence that has them. This makes the rules mechanical, so
 a violation cannot reach the HTML.
@@ -28,7 +28,7 @@ import sys
 import os
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
-# The repo keeps the gate in docs/srs; the skill zip keeps it in scripts/;
+# The repo keeps the gate in products/sentritec/srs; the skill zip keeps it in scripts/;
 # a working folder may hold the gate with a references/ folder beside it.
 _HOUSE_STYLE = [os.path.join(_HERE, '_template', 'references', 'house-style.md'),
                 os.path.join(_HERE, '..', 'references', 'house-style.md'),

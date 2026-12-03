@@ -4,7 +4,7 @@ Capture the Users SRS's export screenshot (Figure 4,
 ui/users/01-export-spreadsheet.webp) from a REAL export.
 
     cd frontend && npx vite build          # in the prototype repo (product.yml)
-    python docs/srs/capture_export_xlsx.py
+    python products/sentritec/srs/capture_export_xlsx.py
 
 What it does:
   1. Serves the static build and opens /user-admin/users in headless

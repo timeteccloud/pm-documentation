@@ -32,8 +32,8 @@ Stakeholders read sections 1 to 3 only.
 **Writers:** the SentriTec product team and Claude. Every SRS is generated from
 Python; nobody edits the HTML by hand.
 
-**Covers:** the wording of every module SRS in `docs/srs/`, including a one-word fix.
-The page layout rules are in `docs/srs/_template/README.md`.
+**Covers:** the wording of every module SRS in `products/sentritec/srs/`, including a one-word fix.
+The page layout rules are in `products/sentritec/srs/_template/README.md`.
 
 ## About our Google base
 

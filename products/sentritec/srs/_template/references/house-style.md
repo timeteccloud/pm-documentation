@@ -22,8 +22,8 @@ counts for a claim is set by principle 1, "Every statement has a source", in
 | The prototype | `frontend/src/features/user-admin/` | What the portal shows and does |
 | Decisions agreed with Aisyah | the conversation or note where they were made. The SRS states the decision as fact: no `(agreed with …)` beside the claim, and nothing in the byline (the byline is `Prepared (by <name>) DD/MM/YYYY; Last Updated …` only) | What the system enforces beyond the screen, and anything the prototype does not yet build |
 | Wireframes | `knowledge-base/` | Intended screens before the prototype builds them (Flow C) |
-| Access Control Structure primer | `docs/srs/access-control-structure.html` | How the modules fit together; decision tables whose inputs come from several modules |
-| Sibling SRSs | `docs/srs/` | Wording and rules to keep consistent |
+| Access Control Structure primer | `products/sentritec/srs/access-control-structure.html` | How the modules fit together; decision tables whose inputs come from several modules |
+| Sibling SRSs | `products/sentritec/srs/` | Wording and rules to keep consistent |
 
 ## Example persona
 
@@ -33,8 +33,8 @@ kind, Ali is the one acting.
 
 ## Reference FR
 
-**The Users SRS's FR-01 (View user list)** — generator `docs/srs/gen_users_srs.py`,
-page `docs/srs/org-admin-users-srs.html`. Every FR matches its tone and structure.
+**The Users SRS's FR-01 (View user list)** — generator `products/sentritec/srs/gen_users_srs.py`,
+page `products/sentritec/srs/org-admin-users-srs.html`. Every FR matches its tone and structure.
 
 ## Notation
 
@@ -88,7 +88,7 @@ filler :: \b(actually|simply|basically|just)\b :: delete it
 
 ## Glossary
 
-One shared glossary for every SRS: `docs/srs/_glossary.py`. A glossary change goes
+One shared glossary for every SRS: `products/sentritec/srs/_glossary.py`. A glossary change goes
 to every SRS, confirmed ones included — regenerate every generator with `--inline`
 and check that each confirmed document's diff touches only the glossary. A
 glossary change is not logged in the revision history, so it needs no `--note`.
