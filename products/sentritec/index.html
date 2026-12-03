@@ -1528,7 +1528,7 @@
         list.innerHTML = '';
         const heading = document.createElement('div');
         heading.className = 'category';
-        heading.textContent = 'Sections';
+        heading.textContent = 'Browse';
         list.appendChild(heading);
         ['user-guide', 'srs', 'mailers', 'others'].forEach((f) => {
           const n = TEMPLATES.filter((t) => folderOf(t) === f && !t.deprecated).length;
