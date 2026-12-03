@@ -1,5 +1,6 @@
 [
   {
+    "id": "NT-01",
     "module": "Admins & Roles",
     "event": "A user is made an admin.",
     "recipient": "The new admin",
@@ -14,6 +15,7 @@
     "source": "frontend/src/features/user-admin/modules/shared/data/adminPermissions.ts:129-151 (adminNotice 'granted', NOTIFIED); settings/AdminsSection.tsx:100; settings/RolesSection.tsx:135-198; users/UsersPage.tsx:312-317; users/UserDetailPage.tsx:1524-1530; pm-documentation/products/sentritec/mailers/admin-access-granted.txt + .example.html (subject 'You are now an admin', body 'You have been assigned as {{ROLE_NAME}} in Sentritec One.' + 'Your access:' module list); index.html TEMPLATES 'Admin Access Granted'; srs/gen_admins_roles_srs.py:277, 548-560 (BR-05 body 'You have been assigned as <i>role</i> in Sentritec One.'); srs/gen_users_srs.py:367, 659"
   },
   {
+    "id": "NT-02",
     "module": "Admins & Roles",
     "event": "An admin's role is changed.",
     "recipient": "The admin whose role changed",
@@ -28,6 +30,7 @@
     "source": "frontend/src/features/user-admin/modules/shared/data/adminPermissions.ts:141-143 (adminNotice 'changed'); settings/AdminsSection.tsx:111; settings/RolesSection.tsx:135-220; users/UserDetailPage.tsx:1524-1530; mailers/admin-role-changed.txt + .example.html (body 'Your role has been updated to {{ROLE_NAME}}.'); srs/gen_admins_roles_srs.py:277, 556-557 (body 'Your role in Sentritec One has been updated to <i>role</i>.'), 620, 637; srs/gen_users_srs.py:457"
   },
   {
+    "id": "NT-03",
     "module": "Admins & Roles",
     "event": "A user's admin role is removed.",
     "recipient": "The former admin",
@@ -42,6 +45,7 @@
     "source": "frontend/src/features/user-admin/modules/shared/data/adminPermissions.ts:144-146 (adminNotice 'removed'); settings/AdminsSection.tsx:117; settings/RolesSection.tsx:214-221; users/UserDetailPage.tsx:1524-1530; mailers/admin-access-removed.txt + .example.html (same body as code); srs/gen_admins_roles_srs.py:277, 371, 558-559 (body 'You can no longer sign in to Sentritec One. Your door access is not affected.'), 639; srs/gen_users_srs.py:458"
   },
   {
+    "id": "NT-04",
     "module": "Admins & Roles",
     "event": "A user is invited as an admin.",
     "recipient": "The invited admin",
@@ -55,6 +59,7 @@
     "source": "pm-documentation/products/sentritec/mailers/admin-invitation.example.html; index.html TEMPLATES 'User Admin Invitation (Deprecated)' (deprecated: true — 'no longer sent … Kept for reference, and as the starting point for onboarding a new organisation's first admin'); frontend adminPermissions.ts:132-134 ('Replaces the admin invitation email')"
   },
   {
+    "id": "NT-05",
     "module": "Users",
     "event": "An admin sends a user the Sentritec Pass invitation.",
     "recipient": "The user, at their email address",
@@ -68,6 +73,7 @@
     "source": "frontend/src/features/user-admin/modules/users/dialogs/AddUserDialog.tsx:487-500 ('Send invitation mailer now'); users/UsersPage.tsx:299-317, 400-410, 519-535, 1205-1222 (confirm 'Send invitation?' / 'Resend invitation?'), 1614; users/dialogs/ImportUsersDialog.tsx:72-91, 840 ('Send invitation mailer'); mailers/user-invitation.example.html; index.html TEMPLATES 'Pass User Invitation'; srs/gen_users_srs.py:272, 361-366, 382, 426-440 (FR-06), 577, 584, 656-658"
   },
   {
+    "id": "NT-06",
     "module": "Temporary Keys",
     "event": "An admin creates a temporary key for a guest with an email address.",
     "recipient": "The guest (temporary key holder)",
@@ -81,6 +87,7 @@
     "source": "frontend/src/features/user-admin/modules/temporary-keys/TemporaryKeysPage.tsx:87-110 (toast 'Temporary key sent to ${guestName}'); users/UsersPage.tsx:3003-3005, 3562-3571 (optional Email: 'where the key's QR/PIN mailer is sent'); mailers/temporary-key.example.html; index.html TEMPLATES 'Temporary Key'"
   },
   {
+    "id": "NT-07",
     "module": "Temporary Keys",
     "event": "An admin shares a temporary key by email.",
     "recipient": "The guest, through the admin's own email app",
@@ -94,6 +101,7 @@
     "source": "frontend/src/features/user-admin/modules/users/UsersPage.tsx:4040-4071 (Share button, mailto draft); settings/RolesSection.tsx:671 (permission 'Share / Resend Key')"
   },
   {
+    "id": "NT-08",
     "module": "Roll Call",
     "event": "An admin starts a roll call.",
     "recipient": "The users under Select Who To Notify on the template",
@@ -108,6 +116,7 @@
     "source": "frontend/src/features/user-admin/modules/roll-call/rollCallStore.ts:79-81 ('Notifications always go by app push and email.'), 740-745 (toast '${Type}: roll call started. ${n} people notified.'); roll-call/RollCallTemplateDialog.tsx:241-247, 372 ('Select Who To Notify' — 'These people get a notification when this roll call runs.'); roll-call/RollCallReportPage.tsx:463-464 (Notified fact); srs/gen_roll_call_srs.py:286, 322, 502, 518, 875-879 (BR-08: 'Each notification starts with Emergency: or Drill: … Not yet settled: the rest of what the notification says. Aisyah Razali settles it.')"
   },
   {
+    "id": "NT-09",
     "module": "Devices",
     "event": "A Monitor AUX input is triggered.",
     "recipient": "Admins, when Notify Admins is on (which admins not stated)",
@@ -119,6 +128,7 @@
     "source": "frontend/src/features/user-admin/modules/controllers/AddEntityDialog.tsx:1034-1042 (toggle 'Notify Admins' — 'Send a notification as well as logging the event'); modules/shared/data/entities.ts:58-59"
   },
   {
+    "id": "NT-10",
     "module": "Lockdowns",
     "event": "A lockdown is activated.",
     "recipient": "Every admin with Sentritec One open",
@@ -132,6 +142,7 @@
     "source": "frontend/src/layouts/DashboardLayout/TopNav.tsx:42-47, 266-302 (red header, 'Lockdown', name, sites, Release); layouts/DashboardLayout/Sidebar.tsx:427-439 (Lockdowns icon red); modules/lockdowns/LockdownActivator.tsx:10-12; srs/gen_doors_access_levels_srs.py:766-783 (header shows LOCKDOWN, scenario name, sites and Release)"
   },
   {
+    "id": "NT-11",
     "module": "Doors / Access Levels",
     "event": "An admin unlocks all doors.",
     "recipient": "Every admin with Sentritec One open",
@@ -145,6 +156,7 @@
     "source": "frontend/src/layouts/DashboardLayout/TopNav.tsx:49-56, 313-362; srs/gen_doors_access_levels_srs.py:666-668 ('ALL DOORS UNLOCKED', 'reverts in …', 'until reverted', 'Revert')"
   },
   {
+    "id": "NT-12",
     "module": "Dashboard",
     "event": "A door is forced open or tampered with.",
     "recipient": "Admins using Sentritec One (any page)",
@@ -158,6 +170,7 @@
     "source": "frontend/src/layouts/DashboardLayout/TopNav.tsx:57-88, 398-427 (header alarm pill, dismissable per session, opens Door alarms pop-up); modules/shared/data/activeAlarms.ts:1-15; srs/gen_dashboard_srs.py:338-340 ('Top bar: alarm indicator (red)')"
   },
   {
+    "id": "NT-13",
     "module": "Dashboard",
     "event": "A door is forced open or tampered with.",
     "recipient": "Admins viewing the Dashboard",
@@ -171,6 +184,7 @@
     "source": "frontend/src/features/user-admin/modules/dashboard/opsDashboardScript.ts:804-812, 864-870; opsDashboardMarkup.ts:184-185; srs/gen_dashboard_srs.py:248-250, 338-340, 387"
   },
   {
+    "id": "NT-14",
     "module": "Dashboard",
     "event": "A door is held open past its limit.",
     "recipient": "Admins viewing the Dashboard (not shown in the top bar)",
@@ -184,6 +198,7 @@
     "source": "frontend/src/features/user-admin/modules/dashboard/opsDashboardScript.ts:813-821; opsDashboardMarkup.ts:190-191; srs/gen_dashboard_srs.py:263, 341-343, 401-402"
   },
   {
+    "id": "NT-15",
     "module": "Reports",
     "event": "A scheduled report runs.",
     "recipient": "The recipients picked on the schedule (users from the directory)",
@@ -197,6 +212,7 @@
     "source": "frontend/src/features/user-admin/modules/reports/ScheduleReportDialog.tsx:1-8, 78, 337 ('Schedule report delivery'); reports/ReportSchedulePage.tsx:365 ('A schedule runs a report on its own and emails it out.')"
   },
   {
+    "id": "NT-16",
     "module": "Settings (License)",
     "event": "An admin requests a license transfer to another dealer.",
     "recipient": "The dealer with that dealer code",
@@ -210,6 +226,7 @@
     "source": "frontend/src/features/user-admin/modules/settings/LicenseTab.tsx:188 (toast), 536 ('The dealer will be notified by email.'), 603 ('They'll receive a notification and the transfer becomes active once they accept.')"
   },
   {
+    "id": "NT-17",
     "module": "Profile",
     "event": "An access event or alarm happens.",
     "recipient": "The signed-in admin, when Email Alerts is on",
@@ -223,6 +240,7 @@
     "source": "frontend/src/features/user-admin/modules/profile/ProfilePage.tsx:41, 104-110 (toggle 'Email Alerts' — 'Access events & alarms'; session-local preference only)"
   },
   {
+    "id": "NT-18",
     "module": "Profile",
     "event": "Sentritec posts an update or maintenance notice.",
     "recipient": "The signed-in admin, when System Notices is on",
@@ -234,6 +252,7 @@
     "source": "frontend/src/features/user-admin/modules/profile/ProfilePage.tsx:111-116 (toggle 'System Notices' — 'Updates & maintenance'); settings/GeneralTab.tsx:377 (org inbox 'for billing and system notifications')"
   },
   {
+    "id": "NT-19",
     "module": "Sign in",
     "event": "A person asks for a sign-in link.",
     "recipient": "The person signing in (admin or Pass user)",
@@ -247,6 +266,7 @@
     "source": "frontend/src/features/auth/pages/CheckInboxPage.tsx:44, 82; auth/pages/EmailDemoPage.tsx:69-115 (subject 'Sign in to SentriTec', heading 'Sign in to your account', body 'Hi there — click the button below to sign in to SentriTec. This link will expire in 15 minutes.', button 'Sign in to SentriTec'); mailers/magic-link.example.html (title 'Sign in to your account', CTA 'Sign In'); index.html TEMPLATES 'Magic Sign-In Link'"
   },
   {
+    "id": "NT-20",
     "module": "Sign in",
     "event": "A person asks for a password reset.",
     "recipient": "The person who asked, at the email entered",
@@ -260,6 +280,7 @@
     "source": "frontend/src/features/auth/pages/ForgotPasswordPage.tsx:23-26, 41-42 ('We sent a password reset link to'), 72, 94 ('Send reset link'); mailers/password-reset.example.html; index.html TEMPLATES 'Password Reset'"
   },
   {
+    "id": "NT-21",
     "module": "Sign in",
     "event": "A Pass user sets a new password in Sentritec Pass.",
     "recipient": "The Pass user",
@@ -273,6 +294,7 @@
     "source": "pm-documentation/products/sentritec/mailers/verify-password.example.html; index.html TEMPLATES 'Password Verification (Deprecated)' (deprecated: true)"
   },
   {
+    "id": "NT-22",
     "module": "Partner (reseller preview)",
     "event": "A reseller is invited to preview Sentritec One and Sentritec Pass.",
     "recipient": "The reseller",

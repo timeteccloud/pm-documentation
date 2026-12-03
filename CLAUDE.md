@@ -256,6 +256,8 @@ table of that module's notifications (email, Sentritec Pass push, banner): trigg
 recipient, channel, text, email template and status. Edit `notifications.json`, then
 build with `python toolkit/notifications/build_list.py products/sentritec`. The build
 also writes the hub's entries for these pages; never edit the pages or those entries.
+Each notification has a fixed ID (`NT-01`, …): never renumber or reuse one. Leave `id`
+out of a new entry and the build gives it the next free number.
 
 ## User guides
 

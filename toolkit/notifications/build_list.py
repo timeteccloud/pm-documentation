@@ -13,6 +13,8 @@ so the hub's sidebar lists the modules. Never edit the pages or those entries
 by hand: change the JSON and rebuild.
 
 Each entry in notifications.json:
+  id         NT-01, NT-02, … fixed for good: never renumber or reuse one. A new
+             entry without an id gets the next free number on the next build.
   module     the page or area it belongs to (Users, Lockdowns, …); one page each
   event      what triggers it, one short sentence
   recipient  who receives it
@@ -91,6 +93,7 @@ table{border-collapse:collapse;width:100%;min-width:900px;font-size:13.5px}
 thead th{background:var(--soft);text-align:left;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding:10px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
 tbody td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
 tbody tr:last-child td{border-bottom:0}
+td.id{white-space:nowrap;color:var(--muted);font-variant-numeric:tabular-nums}
 td.event b{display:block;font-weight:600}
 td.msg .t{font-weight:600}
 td.msg .m{color:var(--muted);margin-top:2px}
@@ -118,7 +121,8 @@ def row(n):
               if n.get('mailer') else '<span class="none">—</span>')
     status = n.get('status') or 'Built'
     chans = n.get('channels') or []
-    return (f'<tr><td class="event"><b>{esc(n["event"])}</b></td>'
+    return (f'<tr><td class="id">{esc(n["id"])}</td>'
+            f'<td class="event"><b>{esc(n["event"])}</b></td>'
             f'<td>{esc(n.get("recipient"))}</td>'
             f'<td>{"".join(chip(c) for c in chans) or "<span class=none>—</span>"}</td>'
             f'<td class="msg">{title}{msg or ("" if title else "<span class=none>—</span>")}</td>'
@@ -148,7 +152,7 @@ def page(product_name, module, items, css, updated):
 <h1>{esc(module)}</h1>
 <p class="summary">Last updated {updated.day} {updated:%B %Y}</p>
 <div class="table-wrap"><table>
-<thead><tr><th>Event</th><th>Recipient</th><th>Channel</th><th>Title and message</th><th>Email template</th><th>Status</th></tr></thead>
+<thead><tr><th>ID</th><th>Event</th><th>Recipient</th><th>Channel</th><th>Title and message</th><th>Email template</th><th>Status</th></tr></thead>
 <tbody>{rows}</tbody>
 </table></div>
 </div>
@@ -157,11 +161,41 @@ def page(product_name, module, items, css, updated):
 """
 
 
+ID_RE = re.compile(r'^NT-(\d+)$')
+
+
+def assign_ids(data_path, items):
+    """Give every entry without an id the next free NT-nn, and write the ids
+    back to the JSON so they stay fixed. Stops on a duplicate or bad id."""
+    seen = {}
+    for n in items:
+        if 'id' not in n:
+            continue
+        m = ID_RE.match(n['id'])
+        if not m:
+            sys.exit(f'{data_path}: id {n["id"]!r} is not NT-nn')
+        if n['id'] in seen:
+            sys.exit(f'{data_path}: id {n["id"]} is used twice')
+        seen[n['id']] = int(m.group(1))
+    nxt = max(seen.values(), default=0) + 1
+    added = 0
+    for i, n in enumerate(items):
+        if 'id' not in n:
+            items[i] = {'id': f'NT-{nxt:02d}', **n}
+            nxt += 1
+            added += 1
+    if added:
+        data_path.write_text(json.dumps(items, indent=2, ensure_ascii=False) + '\n',
+                             encoding='utf-8', newline='\n')
+        print(f'  gave {added} new notification(s) an id in {data_path.name}')
+
+
 def build(product_dir):
     product = Product(product_dir)
     folder = product.dir / 'notifications'
     data_path = folder / 'notifications.json'
     items = json.loads(data_path.read_text(encoding='utf-8'))
+    assign_ids(data_path, items)
     order = []
     for n in items:
         if n['module'] not in order:
