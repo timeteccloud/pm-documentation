@@ -1,0 +1,19 @@
+Subject: Your admin role has changed
+
+Hi {{USER_NAME}},
+
+Your role has been updated to {{ROLE_NAME}}.
+
+Sign in with: {{USER_EMAIL}}
+
+Your access:
+- {{MODULE_NAME}}   (one line per module)
+
+Sign in to Sentritec One:
+{{SIGN_IN_URL}}
+
+If you believe this change is incorrect, please contact your administrator.
+
+View online: {{VIEW_ONLINE_URL}}
+
+Sentritec (c) {{COPYRIGHT_YEAR}}. All Rights Reserved.

@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sentritec:otus-sources-v1",
+  "description": "Application A2UI 1.0 catalog. Supports inline createSurface with a rooted, bounded tree of Column, Card, Text and SourceList components. Text is rendered using the host's safe Markdown renderer. Other messages, catalogs, components, bindings and actions are unsupported.",
+  "catalogId": "sentritec:otus-sources-v1",
+  "protocolVersion": "1.0",
+  "title": "OTUS Source Catalog",
+  "components": {
+    "Column": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "component", "children"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1, "maxLength": 120},
+        "component": {"const": "Column"},
+        "children": {"type": "array", "minItems": 1, "maxItems": 12, "items": {"type": "string"}}
+      }
+    },
+    "Card": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "component", "child"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1, "maxLength": 120},
+        "component": {"const": "Card"},
+        "child": {"type": "string", "minLength": 1, "maxLength": 120}
+      }
+    },
+    "Text": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "component", "text"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1, "maxLength": 120},
+        "component": {"const": "Text"},
+        "text": {"type": "string", "minLength": 1, "maxLength": 4000},
+        "variant": {"enum": ["h2", "h3", "body"]}
+      }
+    },
+    "SourceList": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "component",
+        "sources"
+      ],
+      "properties": {
+        "id": {
+          "type": "string", "minLength": 1, "maxLength": 120
+        },
+        "component": {
+          "const": "SourceList"
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "title",
+              "path",
+              "url"
+            ],
+            "properties": {
+              "title": {
+                "type": "string",
+                "maxLength": 300
+              },
+              "path": {
+                "type": "string",
+                "maxLength": 500
+              },
+              "url": {
+                "type": "string"
+              },
+              "startLine": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "endLine": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "excerpt": {
+                "type": "string",
+                "maxLength": 800
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "anyComponent": {
+      "oneOf": [
+        {"$ref": "#/components/Column"},
+        {"$ref": "#/components/Card"},
+        {"$ref": "#/components/Text"},
+        {
+          "$ref": "#/components/SourceList"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "component"
+      }
+    },
+    "anyFunction": {
+      "not": {}
+    }
+  }
+}
