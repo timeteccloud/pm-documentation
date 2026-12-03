@@ -16,11 +16,11 @@ SRS until the decision owner approves it.
 ## Inputs
 
 1. **The design under check** — a proposal, or a draft SRS read through its
-   generator (`products/sentritec/srs/gen_<module>_srs.py`).
+   generator (`products/<product>/srs/gen_<module>_srs.py`).
 2. **The prototype**, when the module exists
-   (`frontend/src/features/user-admin/modules/<module>/`). A gap the code already
+   (its folder in the prototype; the path is under SRS references in `house-style.md`). A gap the code already
    closes is not a gap.
-3. **The earlier runs** in `products/sentritec/srs/logic-checks/<module>.md`, if the file exists.
+3. **The earlier runs** in `products/<product>/srs/logic-checks/<module>.md`, if the file exists.
 4. **The settled decisions.** A point the SRS states as decided is not raised
    again, unless the decision itself leaves a case undefined.
 
@@ -100,7 +100,7 @@ entries below it show the method at work, including the simplify step
 
 ## Log
 
-Every run is saved to `products/sentritec/srs/logic-checks/<module>.md`, newest first: the date,
+Every run is saved to `products/<product>/srs/logic-checks/<module>.md`, newest first: the date,
 what was checked, the findings and the simplest rule set. The next run reads it
 first, so it can say which findings are closed. The logic-checker agent is
 read-only; whoever runs it saves the report.

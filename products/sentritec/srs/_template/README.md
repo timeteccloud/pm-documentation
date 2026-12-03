@@ -2,12 +2,12 @@
 
 | File | What it is |
 | --- | --- |
-| `references/writing-rules.md` | **The writing rules — the only copy.** The same for every team. |
-| `references/house-style.md` | SentriTec's values for those rules: persona, reference FR, UI verbs, banned words, notation, document status. Another team replaces this file. |
+| `toolkit/srs/rules/` | **The writing rules and methods — the only copy**, shared by every product. Not in this folder. |
+| `references/house-style.md` | Sentritec's values for those rules: persona, reference FR, UI verbs, banned words, notation, document status. Another team replaces this file. |
 | `SKILL.md` | The skill's instructions, for the zip. |
 | `gen_srs_template.py` | The generator. Copy it per module. |
 | `srs-template-preview.html` | What the unfilled template produces. |
-| `build_skill_zip.py` | Rebuilds `writing-srs-skill.zip` from the files in this folder. |
+| `build_skill_zip.py` | Rebuilds `writing-srs-skill.zip` from the files in this folder and the shared rules and shell in `toolkit/srs/`. |
 | `writing-srs-skill.zip` | The generator, the rules and a SKILL.md — for another Claude account. |
 | `README.md` | This file. |
 
@@ -45,8 +45,8 @@ version come from `docs/index.html`; elsewhere, from `--confirmed <version>`.
 
 ## Writing style
 
-Every writing rule is in [`references/writing-rules.md`](references/writing-rules.md), and
-SentriTec's own values are in [`references/house-style.md`](references/house-style.md).
+Every writing rule is in [`toolkit/srs/rules/writing-rules.md`](../../../../toolkit/srs/rules/writing-rules.md), and
+Sentritec's own values are in [`references/house-style.md`](references/house-style.md).
 This README repeats none of them, so there is one copy to keep up to date. The style
 gate reads its banned words from `house-style.md`.
 

@@ -56,8 +56,9 @@ PDT/
 4. Add the product to the Products table above, and a deploy workflow in
    `.github/workflows/`.
 
-SRS rules are not shared yet. A product that needs an SRS copies an existing
-product's `srs/_template/` and fills in its own house style.
+For SRSs, the writing rules and the page shell are shared (`toolkit/srs/`). A
+product copies an existing product's `srs/_template/` and replaces its
+`house-style.md` with its own values.
 
 ## Working here
 

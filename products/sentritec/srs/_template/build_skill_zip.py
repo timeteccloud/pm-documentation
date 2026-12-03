@@ -10,14 +10,16 @@ import os
 import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+TOOLKIT = os.path.join(HERE, '..', '..', '..', '..', 'toolkit', 'srs')
+RULES = os.path.join(TOOLKIT, 'rules')       # the shared writing rules and methods
 FILES = {                                   # path in the zip: source path
     'SKILL.md': os.path.join(HERE, 'SKILL.md'),
     'README.md': os.path.join(HERE, 'README.md'),
-    'references/writing-rules.md': os.path.join(HERE, 'references', 'writing-rules.md'),
+    'references/writing-rules.md': os.path.join(RULES, 'writing-rules.md'),
     'references/house-style.md': os.path.join(HERE, 'references', 'house-style.md'),
-    'references/methods/behaviour.md': os.path.join(HERE, 'references', 'methods', 'behaviour.md'),
-    'references/methods/rules-and-data.md': os.path.join(HERE, 'references', 'methods', 'rules-and-data.md'),
-    'references/methods/logic-check.md': os.path.join(HERE, 'references', 'methods', 'logic-check.md'),
+    'references/methods/behaviour.md': os.path.join(RULES, 'methods', 'behaviour.md'),
+    'references/methods/rules-and-data.md': os.path.join(RULES, 'methods', 'rules-and-data.md'),
+    'references/methods/logic-check.md': os.path.join(RULES, 'methods', 'logic-check.md'),
     'scripts/gen_srs_template.py': os.path.join(HERE, 'gen_srs_template.py'),
     'scripts/srs_engine.py': os.path.join(HERE, '..', '..', '..', '..', 'toolkit', 'srs', 'srs_engine.py'),
     'scripts/srs_page.py': os.path.join(HERE, '..', '..', '..', '..', 'toolkit', 'srs', 'srs_page.py'),

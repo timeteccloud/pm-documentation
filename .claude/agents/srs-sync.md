@@ -17,7 +17,7 @@ prototype repo (`sources.prototype`), not inside this repo.
 
 ## Before anything
 
-Read `products/<product>/srs/_template/references/house-style.md` (references, document status) and the "Every statement has a source" principle in `products/<product>/srs/_template/references/writing-rules.md`.
+Read `products/<product>/srs/_template/references/house-style.md` (references, document status) and the "Every statement has a source" principle in `toolkit/srs/rules/writing-rules.md`.
 
 ## Inputs
 

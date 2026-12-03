@@ -19,9 +19,9 @@ prototype repo (`sources.prototype`), not inside this repo.
 
 Read these in full, every time:
 
-1. `products/<product>/srs/_template/references/methods/logic-check.md` — the inputs, steps, traps, shape and model. It is the only copy; do not work from memory.
+1. `toolkit/srs/rules/methods/logic-check.md` — the inputs, steps, traps, shape and model. It is the only copy; do not work from memory.
 2. `products/<product>/srs/_template/references/house-style.md` — the decision owner and the references.
-3. `products/<product>/srs/_template/references/methods/rules-and-data.md`, step 4 — where each fix goes.
+3. `toolkit/srs/rules/methods/rules-and-data.md`, step 4 — where each fix goes.
 
 Then read the method's inputs. Report locations as generator line numbers.
 

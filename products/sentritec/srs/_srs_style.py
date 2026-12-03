@@ -1,8 +1,8 @@
 """
 Style gate for the SRS generators.
 
-The writing rules are in references/writing-rules.md; the banned words are
-in references/house-style.md (both under products/sentritec/srs/_template/). Knowing them has
+The writing rules are in toolkit/srs/rules/writing-rules.md; the banned words
+are in references/house-style.md, under products/sentritec/srs/_template/. Knowing them has
 repeatedly not been enough: banned words get reintroduced while editing
 the very sentence that has them. This makes the rules mechanical, so
 a violation cannot reach the HTML.

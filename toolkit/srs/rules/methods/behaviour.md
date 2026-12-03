@@ -16,7 +16,7 @@ repeat them.
 Read these before writing a word:
 
 1. The module's code, for what the screen shows and does
-   (`frontend/src/features/user-admin/modules/<module>/`). Read the handlers and
+   (its folder in the prototype; the path is under SRS references in `house-style.md`). Read the handlers and
    the functions that compute values, not only the ones that render.
 2. The agreed decisions, for what the system enforces beyond the screen.
 3. The FR's screenshots, open beside you.

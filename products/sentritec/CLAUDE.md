@@ -14,15 +14,15 @@ never from memory or from an older document. The prototype (`frontend/`) is one
 reference, not the only one: it is the source for what the portal shows and does.
 What the system enforces beyond the screen (a credential accepted at a door, which
 of schedule, exception, override and lockdown takes effect) comes from decisions
-agreed with Aisyah. The list of references is in `references/house-style.md`.
+agreed with Aisyah. The list of references is in `products/sentritec/srs/_template/references/house-style.md`.
 
 ### Writing or updating an SRS
 
 SRS pages are **generated**, never hand-written.
 
 > **STOP — before changing a single word of any SRS, including a one-word
-> proofreading fix, read `products/sentritec/srs/_template/references/writing-rules.md` and
-> `references/house-style.md` in full.** They are the only copy of the rules,
+> proofreading fix, read `toolkit/srs/rules/writing-rules.md` and
+> `products/sentritec/srs/_template/references/house-style.md` in full.** They are the only copy of the rules,
 > and they are binding. They apply to
 > edits and proofreads, not only to writing a new module. Do not rewrite SRS prose
 > from your own sense of what sounds formal — that is how wrong words get in.
@@ -49,12 +49,12 @@ harder to read, it is not finished.
 
 **When Aisyah corrects SRS wording, update the guidelines too.** A correction is a lesson,
 not a one-off fix — and not automatically a new rule. Follow "Updating these rules" in
-`products/sentritec/srs/_template/references/writing-rules.md`: an example under an existing rule
+`toolkit/srs/rules/writing-rules.md`: an example under an existing rule
 before a new rule, at most three examples per rule. Then apply the lesson to every
 draft SRS, not only the document being proofread.
 
 - Template: `products/sentritec/srs/_template/gen_srs_template.py`
-- Writing rules: `products/sentritec/srs/_template/references/writing-rules.md` — read it first
+- Writing rules (shared by every product): `toolkit/srs/rules/writing-rules.md` — read it first
 - House style (persona, reference FR, UI verbs, banned words the style gate enforces):
   `products/sentritec/srs/_template/references/house-style.md`
 - Running the generator and the shell's house rules: `products/sentritec/srs/_template/README.md`
@@ -107,8 +107,8 @@ overwrites the edit silently. Change the generator and re-run it.
    embedded screenshots.
 4. If the UI changed, recapture the affected screenshots
    (`python products/sentritec/srs/capture_srs_ui.py <module>`).
-5. If the correction is a rule rather than a one-off, add it to `references/writing-rules.md`
-   (or `references/house-style.md`) and run `build_skill_zip.py`.
+5. If the correction is a rule rather than a one-off, add it to `toolkit/srs/rules/writing-rules.md`
+   (or `products/sentritec/srs/_template/references/house-style.md`) and run `build_skill_zip.py`.
 
 #### Flow C — writing an SRS for a module that does not exist yet
 
@@ -122,7 +122,7 @@ all still apply; only the source of truth moves.
    text, and nothing in the byline, which is only `Prepared (by <name>) DD/MM/YYYY; Last Updated …`.
 2. Write the FRs first and the data model with them. A requirement with no data
    model row is usually a requirement that has not been thought through. Then run
-   the logic check (`products/sentritec/srs/_template/references/methods/logic-check.md`, agent
+   the logic check (`toolkit/srs/rules/methods/logic-check.md`, agent
    `logic-checker`) on the FRs and business rules, save its report to
    `products/sentritec/srs/logic-checks/<module>.md`, and settle its gaps with Aisyah before the
    document goes further. Run it again whenever a business rule is

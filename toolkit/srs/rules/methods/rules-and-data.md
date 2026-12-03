@@ -19,7 +19,7 @@ repeat them.
 2. The agreed decisions, for what the system enforces beyond the screen.
 3. The editor that saves each record, every pane of it. The data model lists what
    the record holds, not only what its list shows.
-4. `products/sentritec/srs/logic-checks/<module>.md`, if it exists: decisions already settled.
+4. `products/<product>/srs/logic-checks/<module>.md`, if it exists: decisions already settled.
 
 ## Steps
 
@@ -119,7 +119,7 @@ Only the rules this method adds to the principles.
 - Every edge case has one home: a path, an exception inside a rule, a rule, or a
   table row. None is written in two places.
 - The logic check has been run, and its report is saved to
-  `products/sentritec/srs/logic-checks/<module>.md`.
+  `products/<product>/srs/logic-checks/<module>.md`.
 
 ## For the style gate
 

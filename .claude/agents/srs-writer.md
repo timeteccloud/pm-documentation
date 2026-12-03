@@ -19,10 +19,10 @@ prototype repo (`sources.prototype`), not inside this repo.
 
 Read these in full, every time. They are the only copy of the rules; do not work from memory:
 
-1. `products/<product>/srs/_template/references/writing-rules.md`
+1. `toolkit/srs/rules/writing-rules.md`
 2. `products/<product>/srs/_template/references/house-style.md`
 3. `products/<product>/srs/_template/SKILL.md` (workflow, flows A/B/C, document structure)
-4. The methods in `products/<product>/srs/_template/references/methods/` for the parts you are writing (the "Which method" table in SKILL.md)
+4. The methods in `toolkit/srs/rules/methods/` for the parts you are writing (the "Which method" table in SKILL.md)
 5. The reference FR named in `house-style.md` (`products/<product>/srs/gen_users_srs.py`, FR-01)
 
 Then decide which flow you are in (A: module built, B: editing an existing SRS, C: module not built) and say so in your first line of output.

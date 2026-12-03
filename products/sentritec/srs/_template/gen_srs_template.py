@@ -35,8 +35,9 @@ import srs_engine
 #             '<!doctype html><html lang="en"><head><meta charset="utf-8">'
 #             '<title>My SRS</title></head><body>' + frag + '</body></html>')
 #
-# THE WRITING RULES ARE IN references/writing-rules.md AND
-# references/house-style.md (in the template folder, or the skill folder).
+# THE WRITING RULES ARE IN toolkit/srs/rules/writing-rules.md AND
+# references/house-style.md (in the product's SRS template folder; in the skill
+# zip, both are under references/).
 #   Read both whole before writing or changing a single word of document
 #   content, including a one-word proofreading fix. This file holds none of
 #   the rules, so there is one copy and nothing can drift.

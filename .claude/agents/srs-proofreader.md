@@ -19,9 +19,9 @@ prototype repo (`sources.prototype`), not inside this repo.
 
 Read these in full, every time:
 
-1. `products/<product>/srs/_template/references/writing-rules.md`. Its ✅/❌ examples are the owner's past corrections, and they show what gets caught.
+1. `toolkit/srs/rules/writing-rules.md`. Its ✅/❌ examples are the owner's past corrections, and they show what gets caught.
 2. `products/<product>/srs/_template/references/house-style.md`
-3. `products/<product>/srs/_template/references/methods/behaviour.md` and `rules-and-data.md` — how FRs, paths, rules and the data model are written
+3. `toolkit/srs/rules/methods/behaviour.md` and `rules-and-data.md` — how FRs, paths, rules and the data model are written
 
 Then read the generator (`products/<product>/srs/gen_<module>_srs.py`), not the HTML. Report locations as generator line numbers.
 

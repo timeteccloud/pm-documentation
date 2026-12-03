@@ -1,11 +1,12 @@
 # SRS writing rules
 
-The one copy of the rules for writing an SRS. The values they refer to — the
-example persona, the reference FR, the UI verbs, the banned words, the notation —
-are in `house-style.md`. Read both before changing any word of an SRS, including a
-one-word proofreading fix.
+The one copy of the rules for writing an SRS, shared by every product. The values
+they refer to — the example persona, the reference FR, the UI verbs, the banned
+words, the notation — are in the product's `house-style.md`
+(`products/<product>/srs/_template/references/house-style.md`). Read both before
+changing any word of an SRS, including a one-word proofreading fix.
 
-Examples come from the SentriTec product. Where an example names Ali, read it as
+Examples come from the Sentritec product. Where an example names Ali, read it as
 your house persona.
 
 ## What an SRS is for
@@ -144,7 +145,7 @@ An SRS describes what the product does, in the present tense, in plain words.
 ## Reference: what goes where
 
 Read the part you are writing. FRs, paths, notes, business rules, decision tables
-and the data model are in `methods/` (see the table in `SKILL.md`).
+and the data model are in `methods/` (see the table in the SRS template's `SKILL.md`).
 
 ### Sections
 
@@ -197,5 +198,5 @@ Before adding anything, read the whole principle or method it belongs to.
 4. **At most three examples per rule.** A fourth replaces the weakest one, or one
    that no longer matches the product.
 5. **A house value** (persona, verb, banned word, notation) goes in `house-style.md`.
-6. Run `python build_skill_zip.py` in the template folder, and apply the lesson to
+6. Run `python build_skill_zip.py` in the product's SRS template folder, and apply the lesson to
    the SRSs `house-style.md` allows to change.
