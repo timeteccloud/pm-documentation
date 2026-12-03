@@ -6,7 +6,7 @@ Same engine as docs/srs/capture_srs_ui.py (headless Chrome over a static
 `vite build`, crop, red `mark` box, WebP); only the shot list and the
 output folder differ. Shots go to docs/user-guide/ui/<slug>/.
 
-    cd frontend && npx vite build                  # once, or after a UI change
+    cd frontend && npx vite build                  # in the prototype repo (product.yml)
     python docs/user-guide/capture_guide_ui.py            # every guide
     python docs/user-guide/capture_guide_ui.py add-user   # one guide
 

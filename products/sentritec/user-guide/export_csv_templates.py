@@ -14,7 +14,10 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-MODULES = HERE.parents[1] / 'frontend' / 'src' / 'features' / 'user-admin' / 'modules'
+sys.path.insert(0, str(HERE.parent))
+import _product  # noqa: E402  product.yml: where the prototype repo is
+
+MODULES = _product.prototype_frontend() / 'src' / 'features' / 'user-admin' / 'modules'
 OUT = HERE / 'files'
 
 # (source file, array that holds the rows, file name the app downloads)
@@ -43,7 +46,7 @@ def main():
             rows.append(','.join(headers))
         rows += re.findall(r"^\s*'([^']*)',?\s*$", body, re.M)
         (OUT / name).write_text('\n'.join(rows) + '\n', encoding='utf-8', newline='\n')
-        print(f'  wrote {(OUT / name).relative_to(HERE.parents[1])}  ({len(rows) - 1} example rows)')
+        print(f'  wrote {(OUT / name).relative_to(_product.REPO)}  ({len(rows) - 1} example rows)')
 
 
 if __name__ == '__main__':

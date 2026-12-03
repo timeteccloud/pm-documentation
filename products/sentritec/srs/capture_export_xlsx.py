@@ -3,7 +3,7 @@
 Capture the Users SRS's export screenshot (Figure 4,
 ui/users/01-export-spreadsheet.webp) from a REAL export.
 
-    cd frontend && npx vite build          # once, or after a UI change
+    cd frontend && npx vite build          # in the prototype repo (product.yml)
     python docs/srs/capture_export_xlsx.py
 
 What it does:
@@ -123,7 +123,7 @@ def export_xlsx(chrome: str, dl_dir: Path) -> Path:
 
 def main() -> None:
     if not (c.DIST / 'index.html').exists():
-        sys.exit(f'No build at {c.DIST}. Run: cd frontend && npx vite build')
+        sys.exit(f'No build at {c.DIST}. In the prototype repo, run: cd frontend && npx vite build')
     chrome = c.find_chrome()
     work = Path(tempfile.mkdtemp(prefix='srs-export-'))
     srv = c.serve()

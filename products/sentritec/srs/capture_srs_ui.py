@@ -7,7 +7,7 @@ from a mock-up. This drives headless Chrome over a static `vite build`,
 crops each shot to the region that matters, and writes the WebP files
 the generators read from `docs/srs/ui/<module>/`.
 
-    cd frontend && npx vite build          # once, or after a UI change
+    cd frontend && npx vite build          # in the prototype repo (product.yml)
     python3 docs/srs/capture_srs_ui.py            # every shot
     python3 docs/srs/capture_srs_ui.py admins     # one module
 
@@ -34,8 +34,11 @@ try:
 except ImportError:
     sys.exit('Pillow is required: python -m pip install Pillow')
 
-ROOT = Path(__file__).resolve().parents[2]
-DIST = ROOT / 'frontend' / 'dist'
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import _product  # noqa: E402  product.yml: where the prototype repo is
+
+ROOT = _product.REPO
+DIST = _product.prototype_frontend() / 'dist'
 UI = Path(__file__).resolve().parent / 'ui'
 PORT = 4399
 
@@ -768,7 +771,7 @@ def send_cdp(ws, mid, method, params):
 def main() -> None:
     only = sys.argv[1] if len(sys.argv) > 1 else None
     if not (DIST / 'index.html').exists():
-        sys.exit(f'No build at {DIST}. Run: cd frontend && npx vite build')
+        sys.exit(f'No build at {DIST}. In the prototype repo, run: cd frontend && npx vite build')
 
     chrome = find_chrome()
     srv = serve()

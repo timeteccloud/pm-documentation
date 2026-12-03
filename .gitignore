@@ -1,0 +1,12 @@
+# Python bytecode
+__pycache__/
+*.pyc
+
+# Per-user Claude Code settings
+.claude/settings.local.json
+
+# Screenshot capture lock
+.capture.lock
+
+# Office lock files
+~$*

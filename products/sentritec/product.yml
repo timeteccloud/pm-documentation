@@ -1,0 +1,21 @@
+# Sentritec — sources and settings read by this product's scripts and agents.
+# Paths are relative to the pm-documentation repo root. Source repos are
+# cloned next to pm-documentation and are only ever read, never written.
+
+name: Sentritec One
+owner: Aisyah Razali               # settles open questions and confirms documents
+
+sources:
+  prototype: ../SentriTec          # prototype repo (frontend/ inside it)
+  # live repos, once there is code to read:
+  # web: ../sentritec-web
+  # api: ../sentritec-api
+  # mobile: ../SentriTec App
+
+documents:
+  srs: prototype
+  user-guide: prototype            # switch to the live repos once the app is out
+
+screenshots:
+  prototype:
+    build: cd frontend && npx vite build    # run inside the prototype repo
