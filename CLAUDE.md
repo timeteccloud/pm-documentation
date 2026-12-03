@@ -79,6 +79,11 @@ describing each kind of document). Change anything else in `hub.html`, then rebu
 every product's hub. The name, icon and colours come from `product.yml` (`name`,
 `hub:`, `theme:`).
 
+**When migrating a product, ask its owner first: use the shared hub style, or keep
+the product's own?** Do not decide for them. Shared is the default. A product that
+keeps its own style sets `hub: style: own` in its `product.yml`; `build_hub.py` then
+leaves its `index.html` alone, and fixes to the shared hub do not reach it.
+
 Each product deploys to its own server folder, named by its own secret (for example
 `INEIGHBOUR_SERVER_TARGET`). Never give two workflows the same target: the deploy
 deletes what is not in the product's folder.

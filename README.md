@@ -51,7 +51,14 @@ PDT/
 2. For user guides, add `user-guide/src/` for the guides, `user-guide/shots/` for
    the screenshot lists, and copy an existing product's `build_guides.py` and
    `capture_guide_ui.py` unchanged.
-3. Build the docs hub: set `hub: name` and `hub: logo` in `product.yml`, put the
+3. **Ask the product's owner whether to use the shared hub style or keep the
+   product's own.** Shared: the product gets the same hub as every other product,
+   and every later fix to the hub reaches it. Own: the product keeps its existing
+   hub page, sets `hub: style: own` in `product.yml`, and maintains that page
+   itself; fixes to the shared hub do not reach it. Its `TEMPLATES` list still
+   needs the `// --- Notifications` and `// --- Others` comments for the
+   notification builder.
+   For the shared style, set `hub: name` and `hub: logo` in `product.yml`, put the
    icon in the product's folder, then run
    `python toolkit/hub/build_hub.py products/<product>`. Its document list starts
    empty; add each document to `TEMPLATES` in the new `index.html`. Never copy

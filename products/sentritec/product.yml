@@ -54,6 +54,7 @@ theme:
 # The docs hub (index.html), built from toolkit/hub/hub.html by
 #   python toolkit/hub/build_hub.py products/sentritec
 hub:
+  style: shared                    # shared (built from toolkit/hub/) or own
   name: Sentritec                  # "Sentritec Knowledge Hub"
   logo: _assets/brand/sentritec-docs-icon.svg
 

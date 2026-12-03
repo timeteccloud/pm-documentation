@@ -23,6 +23,9 @@ The rest comes from the product's product.yml:
   theme: brand         the theme colour
   theme: hub-soft      the light tint behind the Welcome drawing; worked out
                        from the brand colour when not set
+  hub: style           shared (the default) or own. A product that keeps its own
+                       hub style sets `own`: the build then leaves its index.html
+                       alone, and changes to the shared hub do not reach it.
 """
 import re
 import sys
@@ -73,6 +76,13 @@ def tint(hex_colour, white):
 def build(product_dir):
     product = Product(product_dir)
     out = product.dir / 'index.html'
+    style = next((re.sub(r'\s+#.*$', '', l).partition(':')[2].strip().strip('"\'')
+                  for l in product.block('hub') if l.strip().startswith('style:')), 'shared')
+    if style == 'own':
+        print(f'  {product.dir.name} keeps its own hub style (hub: style: own); index.html not changed')
+        return
+    if style != 'shared':
+        sys.exit(f'{product.yml_path}: hub: style must be shared or own, not {style!r}')
     shell = SHELL.read_text(encoding='utf-8')
     crlf = False
     if out.exists():
