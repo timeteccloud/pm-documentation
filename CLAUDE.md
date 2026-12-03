@@ -47,9 +47,9 @@ relative to this repo's root (the repos are cloned next to pm-documentation).
   `user-guide/build_guides.py` is a short wrapper around the shared builder.
 - User guide rules are shared (`toolkit/user-guide/rules/`); a product adds only
   its `house-style.md`. A new product needs a `product.yml`, a `house-style.md`,
-  and in `user-guide/` its guides, its `capture_guide_ui.py` shot list and the
-  short `build_guides.py` wrapper (copy Sentritec's two scripts and change
-  nothing but the shots).
+  and in `user-guide/` its guides (`src/`), a shot list per guide (`shots/`) and
+  Sentritec's two short scripts, `build_guides.py` and `capture_guide_ui.py`,
+  copied unchanged.
 - SRS rules are not shared yet: they live in `products/<product>/srs/_template/`.
   Until they move to the toolkit, a product that needs an SRS starts by copying
   them from `products/sentritec/` and filling in its own house style.
@@ -255,8 +255,9 @@ hub's **User Guide** folder. Agent: `guide-writer`.
   (Sentritec's values) — read them before any guide edit, even one word.
 - Source: `products/sentritec/user-guide/src/<slug>.md`. Build: `python products/sentritec/user-guide/build_guides.py <slug>`
   (style gate included). Never edit a built `<slug>.html` by hand.
-- Screenshots: real, from `python products/sentritec/user-guide/capture_guide_ui.py <key>`, into
-  `products/sentritec/user-guide/ui/<key>/`. The engine is shared (`toolkit/screenshots/`).
+- Screenshots: real, from `python products/sentritec/user-guide/capture_guide_ui.py <guide> [<task>]`,
+  into `ui/<guide>/<task>/` (a Getting started guide: `ui/<guide>/`). One shot list per
+  guide in `shots/<guide>.py`. The engine is shared (`toolkit/screenshots/`).
 - CSV templates: `python toolkit/user-guide/export_csv_templates.py products/sentritec`,
   from the list in `product.yml`.
 - Every label and result comes from the prototype's code; a feature that is not built

@@ -428,7 +428,7 @@ def run(product_dir, shots, out_dir, args):
         SHOTS = dict(shots)
     sys.argv[1:] = []          # main() reads an optional filter from argv
     Path(out_dir).mkdir(parents=True, exist_ok=True)
-    lock = _lock(out_dir)
+    lock = _lock(product_dir)      # one lock per product: every run uses the same ports
     try:
         main()
     finally:

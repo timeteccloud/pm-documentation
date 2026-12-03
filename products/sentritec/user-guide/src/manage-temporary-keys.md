@@ -47,7 +47,7 @@ Issue a key for each visitor, for example a supplier coming to a meeting. Access
    *The number of levels checked appears beside **Assign Access Level**, for example **1 selected**.*
    To see a level's doors, click the arrow before its name. The doors appear under **Grants access to**. To find a level, enter its name in **Search by name**.
 
-   ![The Add Temp Key dialog filled in for Andrew Lim, with Lobby & Reception checked and its doors listed](ui/tempkeys-issue-a-temporary-key/06-add-temp-key-dialog.webp)
+   ![The Add Temp Key dialog filled in for Andrew Lim, with Lobby & Reception checked and its doors listed](ui/manage-temporary-keys/issue-a-temporary-key/06-add-temp-key-dialog.webp)
 
 7. Click **Create**.
    *The dialog closes and the message **Temporary key sent to Andrew Lim** appears. The key appears at the top of the list, with your name under **Host**.*
@@ -71,7 +71,7 @@ Share the key so the visitor has the PIN before they arrive. The same dialog sho
 2. On the key's row, click the **View temporary key** icon (the QR code), at the right end of the row.
    *The Temporary Key dialog opens. It shows the visitor's name and email, the QR code, the PIN, and the key's **Validity**, **Access Level**, **Host** and **Purpose**.*
 
-   ![The list of temporary keys, with the View temporary key icon on Andrew Lim's row marked](ui/tempkeys-share-a-temporary-key/02-view-temporary-key-icon.webp)
+   ![The list of temporary keys, with the View temporary key icon on Andrew Lim's row marked](ui/manage-temporary-keys/share-a-temporary-key/02-view-temporary-key-icon.webp)
 
 3. Click **Share**.
    *Your email program opens a new email with the subject **Temporary access key for Andrew Lim**, addressed to the key's email. The email holds the PIN, the validity, the access levels and the host's name. The dialog closes.*
@@ -94,7 +94,7 @@ Find a key to check its status or share it again. The list shows 10 keys to a pa
 2. In the box under the **Name** column heading, enter part of the visitor's name, for example `Andrew`.
    *The list shows only the keys whose visitor name or purpose contains what you entered.*
 
-   ![The list of temporary keys, with Andrew entered in the box under Name and the box marked](ui/tempkeys-find-a-temporary-key/02-filter-by-name.webp)
+   ![The list of temporary keys, with Andrew entered in the box under Name and the box marked](ui/manage-temporary-keys/find-a-temporary-key/02-filter-by-name.webp)
 
 3. (Optional) To narrow the list further, use the boxes under the other column headings:
    - **Access Level**: enter part of an access level's name.
@@ -137,7 +137,7 @@ Revoke a key when the visit is cancelled or ends early, or when the QR code or P
    1. On the key's row, click the **Revoke** icon (the red circular arrow), at the right end of the row.
       *The Revoke guest key? dialog opens and names the visitor.*
 
-      ![The list of temporary keys, with the Revoke icon on Andrew Lim's row marked](ui/tempkeys-revoke-temporary-keys/02-revoke-icon.webp)
+      ![The list of temporary keys, with the Revoke icon on Andrew Lim's row marked](ui/manage-temporary-keys/revoke-temporary-keys/02-revoke-icon.webp)
 
    2. Click **Revoke**.
       *The message **Temporary key for Andrew Lim revoked** appears. The key's **Status** changes to Revoked, and the **Revoke** icon leaves its row.*
@@ -163,7 +163,7 @@ The settings decide whether temporary keys are in use in your organisation, who 
 2. Click the **Temporary Keys settings** icon (the sliders), beside **Add Temp Key**.
    *The Temporary Keys settings panel opens on the right. A note at the top says that temporary keys only work on **Access Core Pro** and **Face Core** readers.*
 
-   ![The Temporary Keys settings panel, with Enable feature on and nothing checked under Allowed groups or Allowed access levels](ui/tempkeys-change-the-temporary-keys-settings/02-settings-panel.webp)
+   ![The Temporary Keys settings panel, with Enable feature on and nothing checked under Allowed groups or Allowed access levels](ui/manage-temporary-keys/change-the-temporary-keys-settings/02-settings-panel.webp)
 
 3. Change the settings as needed. To check groups or access levels, click the list under the setting.
 

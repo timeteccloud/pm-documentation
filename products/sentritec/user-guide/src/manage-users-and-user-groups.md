@@ -33,7 +33,7 @@ Add a user when a new person needs to get through your doors. In the same dialog
 1. In the side menu, click **Users**.
    *The Users page opens.*
 
-   ![The side menu, with the Users icon marked](ui/add-a-user/01-users-in-side-menu.webp)
+   ![The side menu, with the Users icon marked](ui/manage-users-and-user-groups/add-a-user/01-users-in-side-menu.webp)
 
 2. Click the **User** tab.
    *The list of users appears.*
@@ -50,7 +50,7 @@ Add a user when a new person needs to get through your doors. In the same dialog
    1. In **End date**, enter the last day the person has access. **End date** is required once the box is checked.
    2. (Optional) To start access on a later day, enter that day in **Start date**. **Start date** cannot be changed after the user is created.
 
-   ![The Add User dialog filled in for Ali Rahman in Finance, with Set validity period checked and the Start date and End date fields marked](ui/add-a-user/08-set-validity-period.webp)
+   ![The Add User dialog filled in for Ali Rahman in Finance, with Set validity period checked and the Start date and End date fields marked](ui/manage-users-and-user-groups/add-a-user/08-set-validity-period.webp)
 
 9. (Optional) To let the person sign in to Sentritec One as an admin, check **Assign as admin**.
    *The **Role** field appears.*
@@ -108,7 +108,7 @@ Import users when you have many people to add at once. Each row of the file beco
 2. On the **User** tab, click **Import › Import users (CSV)**.
    *The Import Users dialog opens at Step 1 of 3 — Upload.*
 
-   ![The Import menu open, with Import users (CSV) marked](ui/import-users-from-a-csv-file/02-import-users-menu-item.webp)
+   ![The Import menu open, with Import users (CSV) marked](ui/manage-users-and-user-groups/import-users-from-a-csv-file/02-import-users-menu-item.webp)
 
 3. Click **Download template**.
    *The file users_template.csv downloads. It holds the column names and three example rows.*
@@ -138,13 +138,13 @@ Import users when you have many people to add at once. Each row of the file beco
    | **Send to new users only** | Only the people the import creates |
    | **Don't send invitations** | Nobody. You can invite each person later from the User list. |
 
-   ![Step 2 of 3 — Configure, with the Overwrite existing users switch marked](ui/import-users-from-a-csv-file/06-configure-step.webp)
+   ![Step 2 of 3 — Configure, with the Overwrite existing users switch marked](ui/manage-users-and-user-groups/import-users-from-a-csv-file/06-configure-step.webp)
 
 7. Click **Next**.
    *Step 3 of 3 — Review appears. If every row can be imported, a green banner counts the users to import. If some rows cannot be imported, a yellow banner counts them, and the table lists each of those rows with its **Reason**.*
    When some rows cannot be imported, click **Show all rows** to see every row. A row that updates an existing user shows **Update** in its **Status** column.
 
-   ![Step 3 of 3 — Review, with two rows that will not be imported and their reasons](ui/import-users-from-a-csv-file/07-review-step.webp)
+   ![Step 3 of 3 — Review, with two rows that will not be imported and their reasons](ui/manage-users-and-user-groups/import-users-from-a-csv-file/07-review-step.webp)
 
 8. Click **Create**.
    *The dialog closes and an Importing message appears for a few seconds. Then the **Import complete** dialog shows how many users were imported, updated and not imported, and whether the invitation emails were sent. The new users appear in the User list.*
@@ -189,7 +189,7 @@ A credential is what a person shows at a door: a **Pin**, a **Keycard**, their f
 2. On the **User** tab, click the person's name.
    *The person's details page opens on the **Credentials** tab. The tab shows the number of credentials the person holds, for example **Credentials (0)**.*
 
-   ![Sarah Chen's details page, with the Credentials tab marked and the Pin, Keycard, Face Unlock and Mobile App rows below it](ui/give-a-user-a-credential/02-credentials-tab.webp)
+   ![Sarah Chen's details page, with the Credentials tab marked and the Pin, Keycard, Face Unlock and Mobile App rows below it](ui/manage-users-and-user-groups/give-a-user-a-credential/02-credentials-tab.webp)
 
 3. Do one of the following:
 
@@ -198,7 +198,7 @@ A credential is what a person shows at a door: a **Pin**, a **Keycard**, their f
       *The Set Pin dialog opens.*
    2. Enter 4 to 6 digits. To have Sentritec One make up a 6-digit PIN, click the **Generate random Pin** icon instead.
 
-      ![The Set Pin dialog with a 6-digit PIN and the Generate random Pin icon beside it](ui/give-a-user-a-credential/03-set-pin-dialog.webp)
+      ![The Set Pin dialog with a 6-digit PIN and the Generate random Pin icon beside it](ui/manage-users-and-user-groups/give-a-user-a-credential/03-set-pin-dialog.webp)
 
    3. Click **Save**. **Save** is available once you have entered at least 4 digits.
       *The message **Pin saved** appears, and the PIN's digits appear on the **Pin** row.*
@@ -208,7 +208,7 @@ A credential is what a person shows at a door: a **Pin**, a **Keycard**, their f
       *The Add new keycard dialog opens.*
    2. In **Card UID**, enter the UID printed on the card, at least 6 characters. To read the UID from the card instead, click the **Scan card** icon.
 
-      ![The Add new keycard dialog with a card UID in Card UID and the Scan card icon at the right of the field](ui/give-a-user-a-credential/03-add-new-keycard-dialog.webp)
+      ![The Add new keycard dialog with a card UID in Card UID and the Scan card icon at the right of the field](ui/manage-users-and-user-groups/give-a-user-a-credential/03-add-new-keycard-dialog.webp)
 
    3. Click **Create**.
       *The message **Card added** appears. The card appears under the **Keycard** row, with its UID and the status Active.*
@@ -217,7 +217,7 @@ A credential is what a person shows at a door: a **Pin**, a **Keycard**, their f
    1. On the **Face Unlock** row, click **Upload photo**.
       *The Upload Photos dialog opens.*
 
-      ![The Upload Photos dialog: the drop area with browse, and Import from URL with Upload below it](ui/give-a-user-a-credential/03-upload-photos-dialog.webp)
+      ![The Upload Photos dialog: the drop area with browse, and Import from URL with Upload below it](ui/manage-users-and-user-groups/give-a-user-a-credential/03-upload-photos-dialog.webp)
 
    2. Add a photo of the person's face. The photo must be a PNG, JPG, JPEG or WEBP file of 5 MB or less. Add it in one of two ways:
       - Drag the photo onto the dialog, or click **browse** and select the photo.
@@ -259,7 +259,7 @@ Import credentials when many users need a PIN, a keycard or a face photo at the 
 2. On the **User** tab, click **Import › Import credentials (CSV)**.
    *The Import Credentials dialog opens at Step 1 of 3 — Upload.*
 
-   ![The Import menu open, with Import credentials (CSV) marked](ui/import-credentials-from-a-csv-file/02-import-credentials-menu-item.webp)
+   ![The Import menu open, with Import credentials (CSV) marked](ui/manage-users-and-user-groups/import-credentials-from-a-csv-file/02-import-credentials-menu-item.webp)
 
 3. Click **Download template**.
    *The file credentials_template.csv downloads. It holds the column names and example rows.*
@@ -281,7 +281,7 @@ Import credentials when many users need a PIN, a keycard or a face photo at the 
    *Step 2 of 3 — Review appears. If every row can be imported, a green banner counts the credentials to import. If some rows cannot be imported, a yellow banner counts them, and the table lists each of those rows with its **Reason**.*
    When some rows cannot be imported, click **Show all rows** to see every row and the credentials it gives.
 
-   ![Step 2 of 3 — Review, with one row that will not be imported because its PIN has 2 digits](ui/import-credentials-from-a-csv-file/06-review-step.webp)
+   ![Step 2 of 3 — Review, with one row that will not be imported because its PIN has 2 digits](ui/manage-users-and-user-groups/import-credentials-from-a-csv-file/06-review-step.webp)
 
 7. Click **Create**.
    *A **Hold tight** message appears for a few seconds. Then Step 3 of 3 — Import shows the result: **Import completed successfully**, or the number of errors with the counts **Imported** and **Skipped**. A message gives the number of credentials added, for example **4 credentials imported**.*
@@ -322,7 +322,7 @@ Find a user when you need to check or change one person's access. The User list 
 3. In the box under the **User** column heading, enter part of the person's name or email, for example `Ali`.
    *The list shows only the users whose name or email contains what you entered.*
 
-   ![Ali entered in the box under the User heading, with Ali Rahman the only row left](ui/find-a-user/03-filter-by-name.webp)
+   ![Ali entered in the box under the User heading, with Ali Rahman the only row left](ui/manage-users-and-user-groups/find-a-user/03-filter-by-name.webp)
 
 4. (Optional) To narrow the list further, click the box under another column heading and check each value to show, for example **Not invited** under **Status**.
    *The list shows only the rows that match every filter you set. You can check more than one value in a box.*
@@ -372,7 +372,7 @@ The invitation email lets a person download the Sentritec Pass app and sign in w
    2. On the person's row, click the **Send invitation** icon, at the right end of the row.
       *The Send invitation? dialog opens and shows the email address the invitation goes to.*
 
-      ![Ali Rahman's row, with the Send invitation icon marked](ui/send-an-invitation/03-send-invitation-icon.webp)
+      ![Ali Rahman's row, with the Send invitation icon marked](ui/manage-users-and-user-groups/send-an-invitation/03-send-invitation-icon.webp)
 
    3. Click **Send**.
       *The message **Invitation sent to Ali Rahman** appears. Ali's **Status** changes from Not invited to Pending: he has the invitation but has not signed in to the Sentritec Pass app yet.*
@@ -383,7 +383,7 @@ The invitation email lets a person download the Sentritec Pass app and sign in w
    2. In the bar, click the **Send invitation** icon.
       *The Send 3 invitations? dialog opens, with the number of rows you selected.*
 
-      ![Ali Rahman, Sarah Chen and Rohan Kumar checked, with the Send invitation icon marked in the bar above the list](ui/send-an-invitation/03-bulk-send-invitation-icon.webp)
+      ![Ali Rahman, Sarah Chen and Rohan Kumar checked, with the Send invitation icon marked in the bar above the list](ui/manage-users-and-user-groups/send-an-invitation/03-bulk-send-invitation-icon.webp)
 
    3. Click **Send**.
       *The message **3 invitations sent** appears. Each person whose Status was Not invited changes to Pending.*
@@ -394,7 +394,7 @@ The invitation email lets a person download the Sentritec Pass app and sign in w
    2. In the **Mobile App** section, click **Send invitation**.
       *The Send invitation? dialog opens.*
 
-      ![Adam Yusof's details page, with Send invitation marked in the Mobile App section](ui/send-an-invitation/03-details-send-invitation.webp)
+      ![Adam Yusof's details page, with Send invitation marked in the Mobile App section](ui/manage-users-and-user-groups/send-an-invitation/03-details-send-invitation.webp)
 
    3. Click **Send**.
       *The message **Invitation sent to** appears, followed by the person's email address.*
@@ -422,11 +422,11 @@ Edit a user when a person's details change, when they move to another team, or w
    1. On the **User Details** card, click the **Edit** icon (the pencil).
       *The Edit User dialog opens, filled in with the person's current details.*
 
-      ![Adam Yusof's User Details card, with the Edit icon marked](ui/edit-a-user/03-edit-icon.webp)
+      ![Adam Yusof's User Details card, with the Edit icon marked](ui/manage-users-and-user-groups/edit-a-user/03-edit-icon.webp)
 
    2. Change **First Name**, **Last Name** or **Email** as needed. All three are required. A required field left empty is outlined in red when you click **Save**.
 
-      ![The Edit User dialog for Adam Yusof, filled in with his name, email and user groups](ui/edit-a-user/03-edit-user-dialog.webp)
+      ![The Edit User dialog for Adam Yusof, filled in with his name, email and user groups](ui/manage-users-and-user-groups/edit-a-user/03-edit-user-dialog.webp)
 
    3. (Optional) In **User Groups**, select each group to add the person to. To take the person out of a group, click the **x** on the group's name.
    4. (Optional) To end the person's access on a set day, check **Set validity period**, then enter the last day in **End date**.
@@ -495,7 +495,7 @@ Delete a user when a person leaves your organisation and will not come back. You
    2. On the person's row, click the **Delete user** icon (the bin), at the right end of the row.
       *The Delete user? dialog opens and names the person.*
 
-      ![Ali Rahman's row, with the Delete user icon marked](ui/delete-users/03-delete-user-icon.webp)
+      ![Ali Rahman's row, with the Delete user icon marked](ui/manage-users-and-user-groups/delete-users/03-delete-user-icon.webp)
 
    3. Click **Delete**.
       *The message **Ali Rahman deleted** appears, and Ali's row leaves the list.*
@@ -506,7 +506,7 @@ Delete a user when a person leaves your organisation and will not come back. You
    2. In the bar, click the **Delete users** icon (the bin).
       *The Delete 3 users? dialog opens, with the number of rows you selected.*
 
-      ![Ali Rahman, Sarah Chen and Rohan Kumar checked, with the Delete users icon marked in the bar above the list](ui/delete-users/03-bulk-delete-users-icon.webp)
+      ![Ali Rahman, Sarah Chen and Rohan Kumar checked, with the Delete users icon marked in the bar above the list](ui/manage-users-and-user-groups/delete-users/03-bulk-delete-users-icon.webp)
 
    3. Click **Delete**.
       *The message **3 users deleted** appears, and the rows leave the list.*
@@ -517,7 +517,7 @@ Delete a user when a person leaves your organisation and will not come back. You
    2. On the **User Details** card, click the **Delete user** icon (the bin).
       *The Delete user? dialog opens.*
 
-      ![Adam Yusof's User Details card, with the Delete user icon marked](ui/delete-users/03-details-delete-user-icon.webp)
+      ![Adam Yusof's User Details card, with the Delete user icon marked](ui/manage-users-and-user-groups/delete-users/03-details-delete-user-icon.webp)
 
    3. Click **Delete**.
       *The User list opens with the message **Ali Rahman deleted**.*
@@ -555,7 +555,7 @@ A user group is a list of people and the access levels they share. Every member 
 5. Under **Assign Access Levels**, check each access level the group needs.
    Click the arrow beside an access level to see its doors.
 
-   ![The New Group dialog: Name and Users on the left, Assign Access Levels on the right](ui/create-a-user-group/03-new-group-dialog.webp)
+   ![The New Group dialog: Name and Users on the left, Assign Access Levels on the right](ui/manage-users-and-user-groups/create-a-user-group/03-new-group-dialog.webp)
 
 6. Click **Create**.
    *The group appears at the top of the Group list, and the message **Group "Finance Team" created** appears.*
@@ -582,12 +582,12 @@ Add users to a group when people who already exist in Sentritec One need the doo
    2. In the bar, click the **Assign to group** icon.
       *The Assign to group dialog opens.*
 
-      ![Three users checked, with the Assign to group icon marked in the bar above the list](ui/add-users-to-a-group/03-assign-to-group-icon.webp)
+      ![Three users checked, with the Assign to group icon marked in the bar above the list](ui/manage-users-and-user-groups/add-users-to-a-group/03-assign-to-group-icon.webp)
 
    3. Check each group to add the people to, for example **IT** and **Executive**.
       To find a group, enter its name in **Search groups…**. **Create** is greyed out until you check at least one group.
 
-      ![The Assign to group dialog for 3 users, with IT and Executive checked](ui/add-users-to-a-group/03-assign-to-group-dialog.webp)
+      ![The Assign to group dialog for 3 users, with IT and Executive checked](ui/manage-users-and-user-groups/add-users-to-a-group/03-assign-to-group-dialog.webp)
 
    4. Click **Create**.
       *The dialog closes and the message **3 users added to 2 groups** appears.*
@@ -622,13 +622,13 @@ Edit a user group when people join or leave a team, or when the team needs diffe
    *The Edit Group dialog opens. Under the title, it shows how many members the group has.*
    Another way: click the group's name, then click the **Edit group** icon (the pencil) on the **Group Details** card.
 
-   ![The Group list, with the Edit group members icon marked on the IT row](ui/edit-a-user-group/03-edit-group-icon.webp)
+   ![The Group list, with the Edit group members icon marked on the IT row](ui/manage-users-and-user-groups/edit-a-user-group/03-edit-group-icon.webp)
 
 4. (Optional) In **Group name**, enter the new name.
 5. (Optional) To add people, check each one under **Available**, then click the right arrow between the two lists.
    *The people move to **Members**. Under the title, the number of members goes up, followed by the number added but not saved yet, for example **(+1 pending)**.*
 
-   ![The Edit Group dialog for IT, with Sarah Chen checked under Available and the right arrow marked](ui/edit-a-user-group/05-edit-group-dialog.webp)
+   ![The Edit Group dialog for IT, with Sarah Chen checked under Available and the right arrow marked](ui/manage-users-and-user-groups/edit-a-user-group/05-edit-group-dialog.webp)
 
 6. (Optional) To remove people, check each one under **Members**, then click the left arrow between the two lists.
    *The people move back to **Available**.*
@@ -658,14 +658,14 @@ Import a group from SCIM when your organisation already keeps the team in its id
 4. Click **Import SCIM Group**.
    *The Import SCIM group dialog opens. Under **Discovered SCIM groups**, it lists the groups in your identity provider that are not yet imported, with each group's number of members.*
 
-   ![The menu under the New Group arrow, with Import SCIM Group marked](ui/import-groups-from-scim/04-import-scim-group-menu.webp)
+   ![The menu under the New Group arrow, with Import SCIM Group marked](ui/manage-users-and-user-groups/import-groups-from-scim/04-import-scim-group-menu.webp)
 
 5. Under **Discovered SCIM groups**, check each group to import, for example **Customer Success**.
    To find a group, enter its name in **Search by name…**. To import every group in the list, check **Select all**. **Create** is greyed out until you check at least one group.
 6. (Optional) Under **Assign Access Levels**, check each access level the groups need, for example **Lobby & Reception**.
    Click the arrow beside an access level to see its doors. To make a new access level without leaving the dialog, click **Add** beside **Assign Access Levels**.
 
-   ![The Import SCIM group dialog, with Customer Success checked under Discovered SCIM groups and Lobby & Reception checked under Assign Access Levels](ui/import-groups-from-scim/06-import-scim-group-dialog.webp)
+   ![The Import SCIM group dialog, with Customer Success checked under Discovered SCIM groups and Lobby & Reception checked under Assign Access Levels](ui/manage-users-and-user-groups/import-groups-from-scim/06-import-scim-group-dialog.webp)
 
 7. Click **Create**.
    *The dialog closes and the message **Imported "Customer Success" from SCIM** appears. The group appears at the top of the Group list, with **Source** SCIM.*
@@ -694,7 +694,7 @@ Delete a user group when the team it stands for no longer exists, for example a 
 4. Click **Delete group**.
    *The Delete 1 group? dialog opens.*
 
-   ![The Project Phoenix row menu, with Delete group marked](ui/delete-a-user-group/04-delete-group-menu.webp)
+   ![The Project Phoenix row menu, with Delete group marked](ui/manage-users-and-user-groups/delete-a-user-group/04-delete-group-menu.webp)
 
 5. Click **Delete**.
    *The dialog closes and the message **1 group deleted** appears. The group is no longer in the Group list.*

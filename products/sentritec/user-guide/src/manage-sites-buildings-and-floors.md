@@ -27,7 +27,7 @@ Find a location when you need to check it or change it. Sites opens on the first
 2. In **Search sites, buildings, floors…**, above the site list, enter part of the name, for example `Level 8`.
    *The site list shows only the locations whose name matches, with the site and building each one is in.*
 
-   ![The Sites page with Level 8 in the search box, marked, and the site list showing Level 8 — HR & People Ops under Tower A](ui/sites-find-a-site-building-or-floor/02-search-site-list.webp)
+   ![The Sites page with Level 8 in the search box, marked, and the site list showing Level 8 — HR & People Ops under Tower A](ui/manage-sites-buildings-and-floors/find-a-site-building-or-floor/02-search-site-list.webp)
 
 3. In the site list, select the site, building or floor.
    *The right of the page shows its name, its counts and its map, building drawing or floor plan.*
@@ -62,7 +62,7 @@ Add a site for each location your organisation controls. Buildings, floors and d
    *A dashed line joins the points.* Drag a point to move it, or right-click it to delete it. To start again, click **Clear boundary**.
 6. (Optional) Under **Access methods**, turn off **Bluetooth Unlock** or **Remote Unlock** to stop people using that method at this site. Both are on by default.
 
-   ![The New Site dialog for Penang Office, with its address, map pin and access methods](ui/sites-add-a-site/03-new-site-dialog.webp)
+   ![The New Site dialog for Penang Office, with its address, map pin and access methods](ui/manage-sites-buildings-and-floors/add-a-site/03-new-site-dialog.webp)
 
 7. Click **Create**.
    *The dialog closes and the message **Site "Penang Office" created — add buildings next** appears. The site appears in the site list.*
@@ -91,7 +91,7 @@ Edit a site when its name, address or boundary changes, or to change which unloc
 3. Click the **More actions** icon (the three dots), at the top right beside **Add building**, then click **Edit site**.
    *The Edit Site dialog opens, filled in with the site's details.*
 
-   ![The site's More actions menu, with Edit site marked](ui/sites-edit-a-site/03-edit-site-menu.webp)
+   ![The site's More actions menu, with Edit site marked](ui/manage-sites-buildings-and-floors/edit-a-site/03-edit-site-menu.webp)
 
 4. Change the fields you need. They are the same as in [Add a site](#add-a-site).
 5. Click **Save**.
@@ -117,7 +117,7 @@ Add a building for each structure at a site. Sentritec One creates the building'
 7. (Optional) In **Geofence radius**, enter how far from the pin, in meters, a person can be to unlock the building's doors from the Sentritec Pass app. Leave it empty to use your organisation's default.
 8. In **Number of floors**, enter how many floors the building has, for example `3`. It starts at 1.
 
-   ![The Add Building dialog, starting with the KL HQ address and coordinates](ui/sites-add-a-building/04-add-building-dialog.webp)
+   ![The Add Building dialog, starting with the KL HQ address and coordinates](ui/manage-sites-buildings-and-floors/add-a-building/04-add-building-dialog.webp)
 
 9. (Optional) Click **Wi-Fi restriction** and check each network a phone must be on to unlock the building's doors from the Sentritec Pass app. The networks you check make up the building's Wi-Fi allow-list.
 10. Click **Create**.
@@ -147,7 +147,7 @@ Edit a building when its name, address, geofence or Wi-Fi allow-list changes.
 3. Click the **More actions** icon (the three dots), at the top right of the building, then click **Edit building**.
    *The Edit Building dialog opens, filled in with the building's details.*
 
-   ![The Edit Building dialog for Tower A, with its address, geofence radius and Wi-Fi restriction](ui/sites-edit-a-building/03-edit-building-dialog.webp)
+   ![The Edit Building dialog for Tower A, with its address, geofence radius and Wi-Fi restriction](ui/manage-sites-buildings-and-floors/edit-a-building/03-edit-building-dialog.webp)
 
 4. Change the fields you need. They are the same as in [Add a building](#add-a-building), without **Number of floors**.
 5. Click **Save**.
@@ -169,7 +169,7 @@ The Wi-Fi allow-list names the networks a phone must be on to unlock the buildin
 3. Beside **Wi-Fi allow-list**, click **Add**.
    *The Add Wi-Fi dialog opens. It lists the registered networks the building does not allow yet.*
 
-   ![Tower A's Details panel, with Add beside the Wi-Fi allow-list marked](ui/sites-add-a-wi-fi-network-to-a-building/03-wi-fi-allow-list.webp)
+   ![Tower A's Details panel, with Add beside the Wi-Fi allow-list marked](ui/manage-sites-buildings-and-floors/add-a-wi-fi-network-to-a-building/03-wi-fi-allow-list.webp)
 
 4. Check each network to add. To find one, enter its name in **Search SSID or BSSID**. To check every network in the list, check the box above it.
 5. Click **Create**. **Create** is greyed out until you check a network.
@@ -209,7 +209,7 @@ Manage a building's floors to rename them, add or delete a floor, put them in or
    | Remove a floor plan | Point at the plan, then click the **Remove plan** icon (x) in its middle. |
    | Delete a floor | Click the **Delete floor** icon (the bin), top right of the card. |
 
-   ![The Manage floors dialog for Tower A: the Uploads area on the left and a card for each floor](ui/sites-manage-the-floors-of-a-building/04-manage-floors-dialog.webp)
+   ![The Manage floors dialog for Tower A: the Uploads area on the left and a card for each floor](ui/manage-sites-buildings-and-floors/manage-the-floors-of-a-building/04-manage-floors-dialog.webp)
 
 5. Click **Save**.
    *The dialog closes. The site list and the building drawing show the floors in their new order and with their new names.*
@@ -234,7 +234,7 @@ Edit one floor to rename it, change its tag, or upload, replace or remove its fl
 3. Click the **More actions** icon (the three dots), at the top right of the floor, then click **Edit floor**.
    *The Edit floor dialog opens.*
 
-   ![The Edit floor dialog for Level 8 — HR & People Ops, with its tag and floor plan](ui/sites-edit-a-floor/03-edit-floor-dialog.webp)
+   ![The Edit floor dialog for Level 8 — HR & People Ops, with its tag and floor plan](ui/manage-sites-buildings-and-floors/edit-a-floor/03-edit-floor-dialog.webp)
 
 4. Change the fields you need:
    - **Floor name**: required.
@@ -263,7 +263,7 @@ Pin each door where it is on the floor plan, so anyone looking at the plan can f
 6. Repeat step 5 for each door.
    *The box under the list reads **All doors placed.***
 
-   ![The Manage doors dialog for Level 8, with two doors placed on the plan](ui/sites-place-doors-on-a-floor-plan/04-manage-doors-dialog.webp)
+   ![The Manage doors dialog for Level 8, with two doors placed on the plan](ui/manage-sites-buildings-and-floors/place-doors-on-a-floor-plan/04-manage-doors-dialog.webp)
 
 7. Click **Save**.
    *The dialog closes and the message **Door placements saved** appears. The pins appear on the floor plan.*
@@ -304,7 +304,7 @@ Add an area when you need to know who is inside a space, or to stop people passi
 3. In the **Areas** list, below the map, click **Add area**.
    *The Configure Area panel opens on the right. **Site** shows the selected site.*
 
-   ![The Configure Area panel for KL HQ — Menara TechHub](ui/sites-add-an-area/03-configure-area-panel.webp)
+   ![The Configure Area panel for KL HQ — Menara TechHub](ui/manage-sites-buildings-and-floors/add-an-area/03-configure-area-panel.webp)
 
 4. In **Name**, enter the area's name, for example `Server Room`. **Name** is required and must not be used by another area of the site.
 5. Click **Entrance Doors**, then check each door or reader people enter through. **Entrance Doors** is required.
@@ -355,7 +355,7 @@ Open an area to see who is inside it and who is in violation, and to correct the
 3. In the **Areas** list, select the area, for example **Lobby Area**.
    *The area's page opens on the **People Inside** tab. It lists each person inside, with their user groups, the time they entered and the door.*
 
-   ![The Lobby Area page on the People Inside tab, with Mark as Outside on each row](ui/sites-see-who-is-inside-an-area/03-area-page.webp)
+   ![The Lobby Area page on the People Inside tab, with Mark as Outside on each row](ui/manage-sites-buildings-and-floors/see-who-is-inside-an-area/03-area-page.webp)
 
 4. To see who is in violation, click the **People in Violation** tab.
    *Each row gives the person, the violation (**Double entrance**, **Double exit** or **Forced outside**), the time and the door. Select a row to see the person's badges at the area.*
@@ -391,7 +391,7 @@ Edit an area when its doors change, or to change how anti-passback works.
 3. Click **Edit**, at the top right.
    *The Configure Area panel opens, filled in with the area's settings.*
 
-   ![The Configure Area panel filled in with the Lobby Area's doors and Soft anti-passback](ui/sites-edit-an-area/03-configure-area-panel.webp)
+   ![The Configure Area panel filled in with the Lobby Area's doors and Soft anti-passback](ui/manage-sites-buildings-and-floors/edit-an-area/03-configure-area-panel.webp)
 
 4. Change the fields you need. They are the same as in [Add an area](#add-an-area).
 5. Click **Save**.
@@ -411,7 +411,7 @@ Delete an area when you no longer need to track the space. Its doors are not del
 3. Click **Delete**, at the top right.
    *The Delete Lobby Area? dialog opens.*
 
-   ![The top of the Lobby Area page, with Delete marked at the top right](ui/sites-delete-an-area/03-delete-button.webp)
+   ![The top of the Lobby Area page, with Delete marked at the top right](ui/manage-sites-buildings-and-floors/delete-an-area/03-delete-button.webp)
 
 4. Enter the area's name, letter for letter, for example `Lobby Area`.
    ***Delete** becomes available.*
@@ -432,7 +432,7 @@ Delete a location when your organisation no longer uses it, for example a closed
 3. Click the **More actions** icon (the three dots), at the top right, then click **Delete site**, **Delete building** or **Delete floor**.
    *The Delete building? dialog opens. It names what is deleted with the location, for example **2 floors**.*
 
-   ![The More actions menu of the Training Centre building, with Delete building marked](ui/sites-delete-a-site-building-or-floor/03-delete-building-menu.webp)
+   ![The More actions menu of the Training Centre building, with Delete building marked](ui/manage-sites-buildings-and-floors/delete-a-site-building-or-floor/03-delete-building-menu.webp)
 
 4. Enter the location's name, letter for letter, for example `Training Centre`.
    *The **Delete building** button becomes available.*

@@ -33,7 +33,7 @@ Add a device when new hardware is installed at one of your sites. You enter the 
 4. In **Timezone**, select the timezone of the device's site. **Asia/Kuala_Lumpur (GMT+8)** is selected by default.
    The device's door schedules run in this timezone.
 
-   ![The Add Device dialog on the Manual Entry tab, with Serial number, Device name and Timezone filled in](ui/devices-add-a-device/04-add-device-dialog.webp)
+   ![The Add Device dialog on the Manual Entry tab, with Serial number, Device name and Timezone filled in](ui/manage-devices/add-a-device/04-add-device-dialog.webp)
 
 5. Click **Create**.
    *The dialog closes and the message **Device "SNTC-CR-100310" claimed** appears. The device is added to the list and counted under **Unassigned** until you add a door that uses it, on the **Doors / Access Levels** page.*
@@ -83,7 +83,7 @@ Import devices when you have many to add at once, for example when an installer 
 5. Click **Click to select a CSV file**, then select the file.
    *The file's name appears in the box.*
 
-   ![The Import CSV tab of the Add Device dialog, with Download CSV template marked](ui/devices-import-devices-from-a-csv-file/05-import-csv-tab.webp)
+   ![The Import CSV tab of the Add Device dialog, with Download CSV template marked](ui/manage-devices/import-devices-from-a-csv-file/05-import-csv-tab.webp)
 
 6. In **Timezone**, select the timezone for the rows that have none. **Asia/Kuala_Lumpur (GMT+8)** is selected by default.
 7. Click **Create**.
@@ -139,7 +139,7 @@ Find a device when you need to check one device's status or act on it. The list 
    | **Site** | Unassigned, or a site's name |
    | **Building / Floor** | Part of the building's or floor's name |
 
-   ![The Devices page, with the four cards above the list and the filter boxes under the column headings](ui/devices-find-a-device/03-devices-page.webp)
+   ![The Devices page, with the four cards above the list and the filter boxes under the column headings](ui/manage-devices/find-a-device/03-devices-page.webp)
 
 4. Click the device's row.
    *The device's details dialog opens. See [View a device's details](#view-a-device-s-details).*
@@ -168,7 +168,7 @@ View a device's details to check where it is installed, its firmware and its lic
 2. Click the device's row, for example **Reception Reader**. To find the device, see [Find a device](#find-a-device).
    *The device's details dialog opens, with the device's name and model as its title.*
 
-   ![The details dialog for Reception Reader](ui/devices-view-a-devices-details/02-device-details.webp)
+   ![The details dialog for Reception Reader](ui/manage-devices/view-a-devices-details/02-device-details.webp)
 
 The dialog shows:
 
@@ -192,14 +192,14 @@ View a device's configuration when you or your installer need its network detail
 2. On the device's row, click the three dots at the right end of the row.
    *A menu opens.*
 
-   ![The menu of a device's row, with View Config marked](ui/devices-view-a-devices-configuration/02-row-menu.webp)
+   ![The menu of a device's row, with View Config marked](ui/manage-devices/view-a-devices-configuration/02-row-menu.webp)
 
 3. Click **View Config**.
    *The Device Config dialog opens. It shows **Device Name**, **Serial**, **Model**, **Firmware**, **MAC Address**, **IP Address**, **Status** and **Last Seen**.*
 4. Click **Get Config**.
    *The message **Fetching config from device…** appears. Then the settings stored on the device appear under **Raw Configuration**.*
 
-   ![The Device Config dialog for Reception Reader, with its settings under Raw Configuration](ui/devices-view-a-devices-configuration/04-device-config-dialog.webp)
+   ![The Device Config dialog for Reception Reader, with its settings under Raw Configuration](ui/manage-devices/view-a-devices-configuration/04-device-config-dialog.webp)
 
 5. (Optional) To paste the settings somewhere else, click **Copy JSON**.
    *The message **Configuration copied to clipboard** appears.*
@@ -223,7 +223,7 @@ Rename a device when its name no longer says where it is, for example after the 
 3. Click **Edit**.
    *The Edit device dialog opens. **Serial** and **Model** are shown but cannot be changed.*
 
-   ![The Edit device dialog for Reception Reader](ui/devices-rename-a-device/03-edit-device-dialog.webp)
+   ![The Edit device dialog for Reception Reader](ui/manage-devices/rename-a-device/03-edit-device-dialog.webp)
 
 4. In **Device name**, enter the new name, for example `Reception Reader West`.
    **Device name** is required. While it is empty, it is outlined in red and **Save** is greyed out.
@@ -245,7 +245,7 @@ Sync a device when it has missed changes, for example after it was offline. Sync
 3. Click **Sync Device**.
    *The Sync Device dialog opens, with the device's name under the title. **Users** and **Schedules** are both checked.*
 
-   ![The Sync Device dialog for Reception Reader, with Users and Schedules checked](ui/devices-sync-a-device/03-sync-device-dialog.webp)
+   ![The Sync Device dialog for Reception Reader, with Users and Schedules checked](ui/manage-devices/sync-a-device/03-sync-device-dialog.webp)
 
 4. (Optional) Uncheck what you do not want to send:
    - **Users**: the users allowed through the device's door, and their details
@@ -266,7 +266,7 @@ Reboot a device when it stops responding or behaves oddly.
 2. On the device's row, click the three dots at the right end of the row.
    *A menu opens.*
 
-   ![The menu of a device's row, with Reboot marked](ui/devices-reboot-a-device/02-row-menu-reboot.webp)
+   ![The menu of a device's row, with Reboot marked](ui/manage-devices/reboot-a-device/02-row-menu-reboot.webp)
 
 3. Click **Reboot**.
    *The Reboot device? dialog opens and names the device.*
@@ -286,7 +286,7 @@ Decommission a device when it is taken out of service, or moved to another site.
 2. On the device's row, click the three dots at the right end of the row.
    *A menu opens.*
 
-   ![The menu of a device's row, with Decommission marked at the bottom](ui/devices-decommission-a-device/02-row-menu-decommission.webp)
+   ![The menu of a device's row, with Decommission marked at the bottom](ui/manage-devices/decommission-a-device/02-row-menu-decommission.webp)
 
 3. Click **Decommission**, at the bottom of the menu.
    *The Decommission controller Reception Reader? dialog opens (the dialog says controller for every device). It lists the doors and readers removed with the device, and any rules that lose a trigger or an output.*

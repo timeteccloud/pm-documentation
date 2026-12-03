@@ -67,9 +67,9 @@ jump to any task and follow it from the first step to the end without asking any
 4. **Draft** `products/<product>/user-guide/src/<slug>.md` from
    `toolkit/user-guide/rules/guide-template.md`. Follow the structure below. Use
    `template-how-to.md` when the task branches or needs a troubleshooting section.
-5. **Capture screenshots.** Add the shots to the product's
-   `user-guide/capture_guide_ui.py` and run it (see "Screenshots"). Never mock a
-   screen up.
+5. **Capture screenshots.** Add the shots to the guide's shot list,
+   `user-guide/shots/<guide>.py`, and run the capture (see "Screenshots").
+   Never mock a screen up.
 6. **Build.** `python products/<product>/user-guide/build_guides.py <slug>`. The
    style gate refuses to write the page while a banned word is in the guide.
 7. **Add the guide to `products/<product>/index.html`** with
@@ -164,17 +164,21 @@ Screenshots come from the running prototype, never a mock-up.
 
 ```
 cd frontend && npx vite build              # in the prototype repo, once or after a UI change
-python products/<product>/user-guide/capture_guide_ui.py <key>
+python products/<product>/user-guide/capture_guide_ui.py <guide> [<task>]
 ```
 
-Each shot is declared in `SHOTS` in the product's `capture_guide_ui.py`; the
-fields (`route`, `crop`, `mark`, `steps` …) are listed at the top of the shared
-engine, `toolkit/screenshots/capture.py`. Files go in
-`products/<product>/user-guide/ui/<key>/`, named `NN-what-it-shows.webp` where
-NN is the step number. Use `mark` to draw the red box around the control the
-step names.
+One shot list per guide: `user-guide/shots/<guide>.py`, with one key per task
+(the task's heading, such as `add-a-user`). Helpers the lists share, such as
+steps that fill a dialog, are in `shots/_helpers.py`. The shot fields (`route`,
+`crop`, `mark`, `steps` …) are listed at the top of the shared engine,
+`toolkit/screenshots/capture.py`.
 
-In the guide: `![The Add user button, top right of the Users list](ui/add-user/03-add-user-button.webp)`.
+Files go in `user-guide/ui/<guide>/<task>/`, named `NN-what-it-shows.webp`
+where NN is the step number. A Getting started guide has no tasks: its list has
+one key, named after the guide, and its files go in `ui/<guide>/`. Use `mark` to
+draw the red box around the control the step names.
+
+In the guide: `![The Add User button, top right of the Users list](ui/manage-users-and-user-groups/add-a-user/03-add-user-button.webp)`.
 The alt text says what the shot shows.
 
 **Every task has at least one screenshot.** Readers want to see the screen
