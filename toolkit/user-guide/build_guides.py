@@ -83,11 +83,32 @@ def configure(guide_dir):
     CSS = apply_theme(CSS_BASE, theme)
 
 
+# Each tint is the brand colour mixed with white: the share of white.
+TINTS = {'brand-soft': 0.93, 'brand-mid': 0.83, 'brand-line': 0.80,
+         'brand-dot': 0.60, 'brand-faint': 0.45}
+
+
+def tint(hex_colour, white):
+    """The colour mixed with `white` (0 to 1) parts of white, as #rrggbb."""
+    h = hex_colour.lstrip('#')
+    rgb = [int(h[i:i + 2], 16) for i in (0, 2, 4)]
+    return '#' + ''.join(f'{round(c + (255 - c) * white):02x}' for c in rgb)
+
+
 def apply_theme(css, theme):
-    """Replace the brand colour variables the product sets; keep the rest."""
-    for name in ('brand', 'brand-soft', 'brand-line', 'brand-mid'):
-        if theme.get(name):
-            css = re.sub(rf'--{name}:[^;]+;', f'--{name}:{theme[name]};', css, count=1)
+    """Use the product's theme colour (theme: brand in product.yml).
+
+    The lighter tints are worked out from it, so a product sets one colour.
+    A tint the product sets itself (e.g. brand-soft) wins over the worked-out one.
+    """
+    brand = theme.get('brand')
+    values = {}
+    if brand:
+        values['brand'] = brand
+        values.update({name: tint(brand, white) for name, white in TINTS.items()})
+    values.update({k: v for k, v in theme.items() if k in TINTS})
+    for name, value in values.items():
+        css = re.sub(rf'--{name}:[^;]+;', f'--{name}:{value};', css, count=1)
     return css
 
 

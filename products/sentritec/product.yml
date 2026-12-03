@@ -30,10 +30,9 @@ user_guide_sections:
   - Monitoring and reports
   - Account and settings
 
-# Brand colours over the shared user guide style (toolkit/user-guide/).
-# Leave a line out to keep the shared default.
+# The product's theme colour, used by the user guides (toolkit/user-guide/).
+# Take it from the product, not a separate choice: for Sentritec it is the
+# prototype's primary colour, frontend/src/theme/index.ts (COLOR_OPTIONS,
+# Default, main). The lighter tints are worked out from it.
 theme:
-  brand: "#6B4E9E"
-  brand-soft: "#f5f2fa"
-  brand-line: "#e3dcee"
-  brand-mid: "#e7e0f1"
+  brand: "#616794"

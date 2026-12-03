@@ -36,8 +36,10 @@ relative to this repo's root (the repos are cloned next to pm-documentation).
 - Give Claude read access to the source repos, for example
   `claude --add-dir ../SentriTec`.
 - Every product's user guides share one builder and one look,
-  `toolkit/user-guide/`. A product sets its guide sections and, optionally,
-  its brand colours in `product.yml` (`user_guide_sections:`, `theme:`); its
+  `toolkit/user-guide/`. A product sets its guide sections and its theme
+  colour in `product.yml` (`user_guide_sections:`, `theme: brand:`). The theme
+  colour is the product's own primary colour, taken from its prototype, not a
+  separate choice; the lighter tints are worked out from it. Its
   `user-guide/build_guides.py` is a short wrapper around the shared builder.
 - The shared agents read each product's own rules from
   `products/<product>/srs/_template/` and `products/<product>/user-guide/_template/`.

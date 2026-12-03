@@ -1,5 +1,5 @@
 :root{--bg:#fff;--ink:#1d2330;--muted:#5d6472;--line:#e6e8ec;--soft:#f6f7f9;
---brand:#6B4E9E;--brand-soft:#f5f2fa;--brand-line:#e3dcee;--brand-mid:#e7e0f1;--imp:#8a6d00;--imp-soft:#fbf8e6;--imp-line:#efe6b4;--warn:#b42318;--warn-soft:#fdf0ef;--todo:#ed5145}
+--brand:#6B4E9E;--brand-soft:#f5f2fa;--brand-line:#e3dcee;--brand-mid:#e7e0f1;--brand-dot:#c8bddb;--brand-faint:#ada0c6;--imp:#8a6d00;--imp-soft:#fbf8e6;--imp-line:#efe6b4;--warn:#b42318;--warn-soft:#fdf0ef;--todo:#ed5145}
 *{box-sizing:border-box}
 html{background:var(--bg);scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.7 'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
@@ -31,7 +31,7 @@ ol[start]{counter-reset:step calc(var(--start) - 1)}
 ol>li{counter-increment:step;position:relative;padding:0 0 0 48px;margin:0;padding-bottom:20px}
 ol>li::before{content:counter(step);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;
 background:var(--brand);color:#fff;font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center}
-ol>li::after{content:'';position:absolute;left:14.5px;top:36px;bottom:4px;border-left:1.5px dotted #c8bddb}
+ol>li::after{content:'';position:absolute;left:14.5px;top:36px;bottom:4px;border-left:1.5px dotted var(--brand-dot)}
 ol>li:last-child::after{display:none}
 ol ol{margin:8px 0 4px}
 ol ol>li{padding:0 0 10px 34px}
@@ -108,7 +108,7 @@ padding:12px 14px 48px;font:inherit;font-size:14px;line-height:1.5;color:var(--i
 .comment textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
 .comment button{position:absolute;right:10px;bottom:10px;border:0;border-radius:8px;padding:6px 12px;font:inherit;font-size:13px;font-weight:500;
 background:var(--brand);color:#fff;cursor:pointer}
-.comment button:disabled{background:var(--brand-soft);color:#ada0c6;cursor:default}
+.comment button:disabled{background:var(--brand-soft);color:var(--brand-faint);cursor:default}
 .embedded .side{display:none}
 .embedded .layout{grid-template-columns:minmax(0,780px) 248px}
 @media (max-width:1200px){.layout{grid-template-columns:220px minmax(0,1fr)}.rail{position:static;grid-column:2;min-height:0;max-height:none;padding:0;border:0}.toc{display:none}.feedback{margin-top:8px}}
