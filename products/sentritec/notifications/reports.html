@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reports notifications</title>
+<meta name="description" content="The notifications Sentritec One sends from Reports.">
+<!-- Built by toolkit/notifications/build_list.py from notifications.json. Do not edit by hand. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{--ink:#1d2330;--muted:#5d6472;--faint:#8a909b;--line:#e6e8ec;--soft:#f6f7f9;
+--brand:#616794;--brand-soft:#f4f4f8}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:var(--ink);font:14.5px/1.55 'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:36px 32px 72px}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 10px}
+.crumbs span+span::before{content:'›';margin:0 8px;color:#a0a6b0}
+h1{font-size:30px;line-height:1.2;margin:0 0 8px;letter-spacing:-.01em}
+.summary{color:var(--muted);font-size:13px;margin:0 0 22px}
+.table-wrap{border:1px solid var(--line);border-radius:12px;overflow:auto}
+table{border-collapse:collapse;width:100%;min-width:900px;font-size:13.5px}
+thead th{background:var(--soft);text-align:left;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding:10px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+tbody td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+td.event b{display:block;font-weight:600}
+td.msg .t{font-weight:600}
+td.msg .m{color:var(--muted);margin-top:2px}
+.ch{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:600;margin:0 4px 4px 0;white-space:nowrap}
+.ch-email{background:#e8f0fb;color:#1d4f91}.ch-push{background:#ede9fe;color:#5b21b6}
+.ch-bell{background:#fef3c7;color:#92400e}.ch-banner{background:#fde2e0;color:#9f2a15}
+.ch-other{background:var(--soft);color:var(--muted)}
+.status{font-size:11.5px;font-weight:600;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.st-built{background:#dcfce7;color:#166534}.st-specified{background:#e0e7ff;color:#3730a3}.st-deprecated{background:#f1f2f4;color:#6b7280;text-decoration:line-through}
+a{color:var(--brand)}
+.none{color:var(--faint)}
+
+@media (max-width:700px){.wrap{padding:24px 16px 56px}h1{font-size:25px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="crumbs"><span>Notifications</span><span>Reports</span></p>
+<h1>Reports</h1>
+<p class="summary">Last updated 3 December 2026</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Event</th><th>Recipient</th><th>Channel</th><th>Title and message</th><th>Email template</th><th>Status</th></tr></thead>
+<tbody><tr><td class="event"><b>A scheduled report runs.</b></td><td>The recipients picked on the schedule (users from the directory)</td><td><span class="ch ch-email">Email</span></td><td class="msg"><span class=none>—</span></td><td><span class="none">—</span></td><td><span class="status st-built">Built</span></td></tr></tbody>
+</table></div>
+</div>
+</body>
+</html>

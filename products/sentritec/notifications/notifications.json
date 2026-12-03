@@ -1,7 +1,7 @@
 [
   {
     "module": "Admins & Roles",
-    "event": "A user is made an admin (Add Admin, Assign as admin in Add User or Edit User, or added to a role's Assigned Admin pane).",
+    "event": "A user is made an admin.",
     "recipient": "The new admin",
     "channels": [
       "Email",
@@ -15,7 +15,7 @@
   },
   {
     "module": "Admins & Roles",
-    "event": "An admin's role changes (Edit Admin, Edit User, editing a role's Assigned Admin pane, or a role deleted with its admins moved to another role).",
+    "event": "An admin's role is changed.",
     "recipient": "The admin whose role changed",
     "channels": [
       "Email",
@@ -29,7 +29,7 @@
   },
   {
     "module": "Admins & Roles",
-    "event": "A user's admin role is removed (Remove admin, Assign as admin unchecked in Edit User, or a role deleted with its admins removed).",
+    "event": "A user's admin role is removed.",
     "recipient": "The former admin",
     "channels": [
       "Email",
@@ -43,7 +43,7 @@
   },
   {
     "module": "Admins & Roles",
-    "event": "A user is invited as an admin of Sentritec One (old flow, replaced by Admin Access Granted).",
+    "event": "A user is invited as an admin.",
     "recipient": "The invited admin",
     "channels": [
       "Email"
@@ -56,8 +56,8 @@
   },
   {
     "module": "Users",
-    "event": "An admin sends a user the Sentritec Pass app invitation: Send invitation mailer now on Add User, the Send invitation mailer option on Import Users, the row send icon, the bulk-actions bar, or Send invitation on the user's details page (also Resend).",
-    "recipient": "The user (Pass user), at their email address",
+    "event": "An admin sends a user the Sentritec Pass invitation.",
+    "recipient": "The user, at their email address",
     "channels": [
       "Email"
     ],
@@ -69,7 +69,7 @@
   },
   {
     "module": "Temporary Keys",
-    "event": "An admin creates a temporary key for a guest who has an email address.",
+    "event": "An admin creates a temporary key for a guest with an email address.",
     "recipient": "The guest (temporary key holder)",
     "channels": [
       "Email"
@@ -82,8 +82,8 @@
   },
   {
     "module": "Temporary Keys",
-    "event": "An admin clicks Share on a temporary key; the admin's own email app opens a drafted email (mailto).",
-    "recipient": "The guest (recipient pre-filled from the key's Email, if any)",
+    "event": "An admin shares a temporary key by email.",
+    "recipient": "The guest, through the admin's own email app",
     "channels": [
       "Email"
     ],
@@ -95,7 +95,7 @@
   },
   {
     "module": "Roll Call",
-    "event": "An admin starts a roll call (Emergency or Drill) from a template.",
+    "event": "An admin starts a roll call.",
     "recipient": "The users under Select Who To Notify on the template",
     "channels": [
       "Email",
@@ -109,8 +109,8 @@
   },
   {
     "module": "Devices",
-    "event": "An AUX input set to Monitor is triggered and its Notify Admins toggle is on.",
-    "recipient": "Admins (which admins not stated)",
+    "event": "A Monitor AUX input is triggered.",
+    "recipient": "Admins, when Notify Admins is on (which admins not stated)",
     "channels": [],
     "title": null,
     "message": null,
@@ -120,7 +120,7 @@
   },
   {
     "module": "Lockdowns",
-    "event": "A lockdown scenario is activated.",
+    "event": "A lockdown is activated.",
     "recipient": "Every admin with Sentritec One open",
     "channels": [
       "Banner in Sentritec One"
@@ -133,7 +133,7 @@
   },
   {
     "module": "Doors / Access Levels",
-    "event": "An admin unlocks all doors (Unlock All window).",
+    "event": "An admin unlocks all doors.",
     "recipient": "Every admin with Sentritec One open",
     "channels": [
       "Banner in Sentritec One"
@@ -146,7 +146,7 @@
   },
   {
     "module": "Dashboard",
-    "event": "A door is forced open or tampered with (active door alarm).",
+    "event": "A door is forced open or tampered with.",
     "recipient": "Admins using Sentritec One (any page)",
     "channels": [
       "Banner in Sentritec One"
@@ -159,7 +159,7 @@
   },
   {
     "module": "Dashboard",
-    "event": "A door is forced open or tampered with — the dashboard's door card banner.",
+    "event": "A door is forced open or tampered with.",
     "recipient": "Admins viewing the Dashboard",
     "channels": [
       "Banner in Sentritec One"
@@ -172,7 +172,7 @@
   },
   {
     "module": "Dashboard",
-    "event": "A door stays open past its limit (held open).",
+    "event": "A door is held open past its limit.",
     "recipient": "Admins viewing the Dashboard (not shown in the top bar)",
     "channels": [
       "Banner in Sentritec One"
@@ -185,7 +185,7 @@
   },
   {
     "module": "Reports",
-    "event": "A scheduled report runs (Daily / Weekly / Monthly).",
+    "event": "A scheduled report runs.",
     "recipient": "The recipients picked on the schedule (users from the directory)",
     "channels": [
       "Email"
@@ -198,7 +198,7 @@
   },
   {
     "module": "Settings (License)",
-    "event": "An admin requests a license transfer to another dealer by dealer code.",
+    "event": "An admin requests a license transfer to another dealer.",
     "recipient": "The dealer with that dealer code",
     "channels": [
       "Email"
@@ -211,8 +211,8 @@
   },
   {
     "module": "Profile",
-    "event": "Access events and alarms (admin's Email Alerts preference on).",
-    "recipient": "The signed-in admin",
+    "event": "An access event or alarm happens.",
+    "recipient": "The signed-in admin, when Email Alerts is on",
     "channels": [
       "Email"
     ],
@@ -224,8 +224,8 @@
   },
   {
     "module": "Profile",
-    "event": "Sentritec updates and maintenance (admin's System Notices preference on).",
-    "recipient": "The signed-in admin",
+    "event": "Sentritec posts an update or maintenance notice.",
+    "recipient": "The signed-in admin, when System Notices is on",
     "channels": [],
     "title": null,
     "message": null,
@@ -235,7 +235,7 @@
   },
   {
     "module": "Sign in",
-    "event": "A person chooses Send link on /login/method (passwordless sign-in), or clicks Resend link.",
+    "event": "A person asks for a sign-in link.",
     "recipient": "The person signing in (admin or Pass user)",
     "channels": [
       "Email"
@@ -248,7 +248,7 @@
   },
   {
     "module": "Sign in",
-    "event": "A person asks for a password reset on /login/forgot-password.",
+    "event": "A person asks for a password reset.",
     "recipient": "The person who asked, at the email entered",
     "channels": [
       "Email"
@@ -261,7 +261,7 @@
   },
   {
     "module": "Sign in",
-    "event": "A Pass user sets a new password inside Sentritec Pass and must confirm it (old flow).",
+    "event": "A Pass user sets a new password in Sentritec Pass.",
     "recipient": "The Pass user",
     "channels": [
       "Email"
@@ -274,7 +274,7 @@
   },
   {
     "module": "Partner (reseller preview)",
-    "event": "A reseller is invited to a hands-on preview test of Sentritec One and Sentritec Pass.",
+    "event": "A reseller is invited to preview Sentritec One and Sentritec Pass.",
     "recipient": "The reseller",
     "channels": [
       "Email"

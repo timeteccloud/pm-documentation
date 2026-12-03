@@ -764,8 +764,30 @@
     .ws-tip kbd { font: 600 11px ui-monospace, Consolas, monospace; padding: 1px 6px; border: 1px solid var(--border-strong);
       border-bottom-width: 2px; border-radius: 5px; background: #fff; color: var(--text-secondary); }
 
-    /* Reader view (opened with "Open in new tab"): one type's list, no hub navigation. */
-    body.reader .folder-switch, body.reader #open-new-tab { display: none; }
+    /* Reader view (opened with "Open in new tab"): looks like a user guide's own
+       page — a plain white page, a simple list of that type's documents on the
+       left (capital headings, plain links, the open one in the theme colour),
+       the document beside it. No cards, search, folder switch or hub toolbar. */
+    body.reader { background: #fff; }
+    body.reader .layout { grid-template-columns: 300px minmax(0, 1fr); gap: 0; padding: 0; }
+    body.reader .sidebar { background: transparent; border: 0; border-radius: 0; box-shadow: none; padding: 34px 8px 24px 24px; }
+    body.reader .sidebar-header, body.reader .sidebar-search, body.reader .deprecated-footer { display: none; }
+    body.reader .category { color: #1d2330; font-size: 11.5px; letter-spacing: .07em; padding: 18px 16px 6px; }
+    body.reader .category:first-child { padding-top: 4px; }
+    body.reader .template-link { color: #6b7280; font-size: 13.5px; padding: 5px 16px; border-radius: 6px; }
+    body.reader .template-link:hover { background: none; color: #1d2330; }
+    body.reader .template-link.active,
+    body.reader .doc-row:has(.template-link.active) { background: none; color: #616794; font-weight: 500; }
+    body.reader .doc-row:has(.template-link.active) .template-link { color: #616794; font-weight: 500; }
+    body.reader .draft-badge, body.reader .sec-toggle { display: none; }
+    body.reader .fr-link { font-size: 13px; }
+    body.reader .main { gap: 0; }
+    body.reader .preview, body.reader .preview iframe { background: #fff; }
+    /* The toolbar stays only for the controls a document needs (an SRS's
+       version and revision history, a mailer's Template / Example switch). */
+    body.reader .toolbar { min-height: 0; padding: 10px 20px 0; background: transparent; border: 0; box-shadow: none; justify-content: flex-end; }
+    body.reader .toolbar > div:first-child, body.reader #reload-btn, body.reader #open-new-tab { display: none; }
+    body.reader .toolbar:not(:has(#rev-btn:not([hidden]), #view-segmented:not([style*="none"]))) { display: none; }
 
     /* Welcome sidebar: one row per section, with what it holds. */
     .section-link { flex-direction: column; align-items: flex-start; gap: 2px; padding-top: 9px; padding-bottom: 9px; }
@@ -1275,29 +1297,111 @@
         description: 'Every task on the Temporary Keys page: issue a QR code and PIN to a visitor, share it, find and revoke keys, and set who can issue them.',
       },
 
-      // --- Notifications (folder: built by toolkit/notifications/build_list.py) ---
+      // --- Notifications (folder: one page per module, written by
+      //     toolkit/notifications/build_list.py — do not edit by hand) ---
       {
         folder: 'notifications',
-        category: 'Lists',
-        file: 'notifications/notification-list.html',
-        label: 'Notification list',
+        category: 'Modules',
+        file: 'notifications/admins-roles.html',
+        label: "Admins & Roles",
         draft: true,
-        description: 'Every email, Sentritec Pass push and Sentritec One alert: what triggers it, who receives it, on which channel and what it says.',
-        sections: [
-          { id: 'm-admins-roles', code: "Admins & Roles", label: "Admins & Roles", full: '4 notifications' },
-          { id: 'm-users', code: "Users", label: "Users", full: '1 notification' },
-          { id: 'm-temporary-keys', code: "Temporary Keys", label: "Temporary Keys", full: '2 notifications' },
-          { id: 'm-roll-call', code: "Roll Call", label: "Roll Call", full: '1 notification' },
-          { id: 'm-devices', code: "Devices", label: "Devices", full: '1 notification' },
-          { id: 'm-lockdowns', code: "Lockdowns", label: "Lockdowns", full: '1 notification' },
-          { id: 'm-doors-access-levels', code: "Doors / Access Levels", label: "Doors / Access Levels", full: '1 notification' },
-          { id: 'm-dashboard', code: "Dashboard", label: "Dashboard", full: '3 notifications' },
-          { id: 'm-reports', code: "Reports", label: "Reports", full: '1 notification' },
-          { id: 'm-settings-license', code: "Settings (License)", label: "Settings (License)", full: '1 notification' },
-          { id: 'm-profile', code: "Profile", label: "Profile", full: '2 notifications' },
-          { id: 'm-sign-in', code: "Sign in", label: "Sign in", full: '3 notifications' },
-          { id: 'm-partner-reseller-preview', code: "Partner (reseller preview)", label: "Partner (reseller preview)", full: '1 notification' },
-        ],
+        description: "4 notifications · Email, Sentritec Pass push",
+      },
+      {
+        folder: 'notifications',
+        category: 'Modules',
+        file: 'notifications/users.html',
+        label: "Users",
+        draft: true,
+        description: "1 notification · Email",
+      },
+      {
+        folder: 'notifications',
+        category: 'Modules',
+        file: 'notifications/temporary-keys.html',
+        label: "Temporary Keys",
+        draft: true,
+        description: "2 notifications · Email",
+      },
+      {
+        folder: 'notifications',
+        category: 'Modules',
+        file: 'notifications/roll-call.html',
+        label: "Roll Call",
+        draft: true,
+        description: "1 notification · Email, Sentritec Pass push",
+      },
+      {
+        folder: 'notifications',
+        category: 'Modules',
+        file: 'notifications/devices.html',
+        label: "Devices",
+        draft: true,
+        description: "1 notification",
+      },
+      {
+        folder: 'notifications',
+        category: 'Modules',
+        file: 'notifications/lockdowns.html',
+        label: "Lockdowns",
+        draft: true,
+        description: "1 notification · Banner in Sentritec One",
+      },
+      {
+        folder: 'notifications',
+        category: 'Modules',
+        file: 'notifications/doors-access-levels.html',
+        label: "Doors / Access Levels",
+        draft: true,
+        description: "1 notification · Banner in Sentritec One",
+      },
+      {
+        folder: 'notifications',
+        category: 'Modules',
+        file: 'notifications/dashboard.html',
+        label: "Dashboard",
+        draft: true,
+        description: "3 notifications · Banner in Sentritec One",
+      },
+      {
+        folder: 'notifications',
+        category: 'Modules',
+        file: 'notifications/reports.html',
+        label: "Reports",
+        draft: true,
+        description: "1 notification · Email",
+      },
+      {
+        folder: 'notifications',
+        category: 'Modules',
+        file: 'notifications/settings-license.html',
+        label: "Settings (License)",
+        draft: true,
+        description: "1 notification · Email",
+      },
+      {
+        folder: 'notifications',
+        category: 'Modules',
+        file: 'notifications/profile.html',
+        label: "Profile",
+        draft: true,
+        description: "2 notifications · Email",
+      },
+      {
+        folder: 'notifications',
+        category: 'Modules',
+        file: 'notifications/sign-in.html',
+        label: "Sign in",
+        draft: true,
+        description: "3 notifications · Email",
+      },
+      {
+        folder: 'notifications',
+        category: 'Modules',
+        file: 'notifications/partner-reseller-preview.html',
+        label: "Partner (reseller preview)",
+        draft: true,
+        description: "1 notification · Email",
       },
 
       // --- Others (folder: standalone pages and reference material, not mailers) ---
@@ -1846,14 +1950,15 @@
     function select(idx) {
       const tpl = TEMPLATES[idx];
       if (!tpl) return;
+      // Deep links can point into the other folder — switch to it so the
+      // sidebar shows the selection. Switch first: switching clears the
+      // selection.
+      if (folderOf(tpl) !== currentFolder) setFolder(folderOf(tpl));
+
       if (idx !== activeIndex) activeVersionFile = null;
       activeIndex = idx;
       // A plain document click clears any highlighted FR.
       if (!pendingAnchor) activeSection = null;
-
-      // Deep links can point into the other folder — switch to it so the
-      // sidebar shows the selection.
-      if (folderOf(tpl) !== currentFolder) setFolder(folderOf(tpl));
 
       // Update active state in sidebar.
       list.querySelectorAll('.template-link').forEach((el) => {
