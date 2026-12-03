@@ -60,7 +60,7 @@ MODULE = 'Sites'
 FR_PREFIX = 'FR'
 DOC_TITLE = 'ST021026-5 - Sentritec One - (Sites) SRS'
 DOC_TITLE_PLAIN = 'ST021026-5 - Sentritec One - (Sites) SRS'
-from _last_updated import TOKEN as LAST_UPDATED   # the generator fills in the date and time
+from last_updated import TOKEN as LAST_UPDATED   # the generator fills in the date and time
 BYLINE = ('Prepared (by Siti Aisyah) 02/10/2026; Last Updated ' + LAST_UPDATED + '. '
           'Sources: the prototype, and decisions agreed with Aisyah Razali on 06/10/2026 and 23/10/2026')
 

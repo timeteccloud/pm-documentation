@@ -61,7 +61,7 @@ DOC_TITLE = 'ST121126-1 - Sentritec One - (Roll Call) SRS'
 DOC_TITLE_PLAIN = 'ST121126-1 - Sentritec One - (Roll Call) SRS'
 _here = _os.path.dirname(_os.path.abspath(__file__))
 _sys.path[:0] = [_here, _os.path.join(_here, '..')]   # beside this file, or srs/
-from _last_updated import TOKEN as LAST_UPDATED   # the generator fills in the date and time
+from last_updated import TOKEN as LAST_UPDATED   # the generator fills in the date and time
 from _glossary import glossary
 BYLINE = 'Prepared (by Siti Aisyah) 12/11/2026; Last Updated ' + LAST_UPDATED
 

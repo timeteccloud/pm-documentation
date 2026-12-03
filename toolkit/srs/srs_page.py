@@ -630,7 +630,6 @@ if inline:
 # if anything fails. See toolkit/srs/srs_style.py; the banned words are in
 # the product's house-style.md.
 _here = _os.path.dirname(_os.path.abspath(__file__))
-_sys.path[:0] = [_here, _os.path.join(_here, '..')]   # _last_updated and _changelog: beside the generator, or srs/
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(srs_engine.__file__)))   # toolkit/srs
 import srs_style
 _src = open(_os.path.abspath(__file__), encoding='utf-8').read().splitlines()
@@ -638,9 +637,9 @@ srs_style.check(_os.path.abspath(__file__),
                  next(n for n, l in enumerate(_src, 1) if l.startswith('# =') and 'DOCUMENT CONTENT' in l),
                  next(n for n, l in enumerate(_src, 1) if l.startswith('# Page shell')))
 
-import _last_updated
-import _changelog
-html = _changelog.apply(html, out, _last_updated.TOKEN)   # confirmed SRSs only; see _changelog.py
+import last_updated as _last_updated   # toolkit/srs/
+import changelog as _changelog
+html = _changelog.apply(html, out, _last_updated.TOKEN)   # confirmed SRSs only; see changelog.py
 html = _last_updated.stamp(html, out)
 open(out, 'w', encoding='utf-8').write(html)
 print('ok', out, f'({len(html)//1024} KB)')

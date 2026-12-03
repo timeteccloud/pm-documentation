@@ -33,7 +33,7 @@ your changes.
 
 ## Revision history of a confirmed SRS
 
-`../_changelog.py` logs every change to a confirmed SRS; the log is
+`toolkit/srs/changelog.py` logs every change to a confirmed SRS; the log is
 `../changelog/<page>.json`, committed with the page. In this repo, confirmed and the
 version come from `docs/index.html`; elsewhere, from `--confirmed <version>`.
 

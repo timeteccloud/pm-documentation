@@ -61,7 +61,7 @@ DOC_TITLE = f'&lt;ST&gt;&lt;DDMMYY&gt;-&lt;N&gt; - Sentritec One - ({MODULE}) SR
 DOC_TITLE_PLAIN = f'<ST><DDMMYY>-<N> - Sentritec One - ({MODULE}) SRS'   # browser tab title: the same, without HTML entities
 _here = _os.path.dirname(_os.path.abspath(__file__))
 _sys.path[:0] = [_here, _os.path.join(_here, '..')]   # beside this file, or srs/
-from _last_updated import TOKEN as LAST_UPDATED   # the generator fills in the date and time
+from last_updated import TOKEN as LAST_UPDATED   # the generator fills in the date and time
 BYLINE = 'Prepared (by [ name ]) DD/MM/YYYY; Last Updated ' + LAST_UPDATED
 
 B = '→'                                   # arrow used in alternate and error paths

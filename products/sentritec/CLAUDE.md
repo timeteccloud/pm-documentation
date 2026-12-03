@@ -155,7 +155,7 @@ logged in the revision history, so it needs no `--note`.
 
 ### Revision history of a confirmed SRS
 
-A confirmed SRS logs every change to its content (`products/sentritec/srs/_changelog.py`; the log
+A confirmed SRS logs every change to its content (`toolkit/srs/changelog.py`; the log
 is `products/sentritec/srs/changelog/<page>.json`). After a change, its generator stops and lists
 the changed parts until it is re-run with a one-line note, which the style gate checks:
 `python gen_<module>_srs.py org-admin-<module>-srs.html --inline --note "..."`.
@@ -170,7 +170,7 @@ history prints as appendix A, which is hidden on screen. Each part changed in th
 (`version:` in `products/sentritec/index.html`) has its added or changed words highlighted and its
 removed words struck through, against its text when the version
 started. Moving to a new version clears the highlights. Drafts log nothing. Last Updated is filled in by the generator
-(`_last_updated.py`); never type a date into a byline.
+(`toolkit/srs/last_updated.py`); never type a date into a byline.
 
 ### Shell rules shared by every SRS
 

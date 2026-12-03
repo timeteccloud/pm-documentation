@@ -24,9 +24,8 @@ FILES = {                                   # path in the zip: source path
     'scripts/srs_engine.py': os.path.join(HERE, '..', '..', '..', '..', 'toolkit', 'srs', 'srs_engine.py'),
     'scripts/srs_page.py': os.path.join(HERE, '..', '..', '..', '..', 'toolkit', 'srs', 'srs_page.py'),
     'scripts/srs_style.py': os.path.join(TOOLKIT, 'srs_style.py'),
-    'scripts/_srs_style.py': os.path.join(HERE, '..', '_srs_style.py'),
-    'scripts/_last_updated.py': os.path.join(HERE, '..', '_last_updated.py'),
-    'scripts/_changelog.py': os.path.join(HERE, '..', '_changelog.py'),
+    'scripts/last_updated.py': os.path.join(TOOLKIT, 'last_updated.py'),
+    'scripts/changelog.py': os.path.join(TOOLKIT, 'changelog.py'),
 }
 
 out = os.path.join(HERE, 'writing-srs-skill.zip')

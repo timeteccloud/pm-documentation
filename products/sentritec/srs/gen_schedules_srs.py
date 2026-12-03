@@ -262,7 +262,7 @@ MODULE = 'Schedules'
 FR_PREFIX = 'FR'
 DOC_TITLE = 'ST051026-5 - Sentritec One - (Schedules) SRS'
 DOC_TITLE_PLAIN = 'ST051026-5 - Sentritec One - (Schedules) SRS'
-from _last_updated import TOKEN as LAST_UPDATED   # the generator fills in the date and time
+from last_updated import TOKEN as LAST_UPDATED   # the generator fills in the date and time
 BYLINE = 'Prepared (by Siti Aisyah) 05/10/2026; Last Updated ' + LAST_UPDATED
 
 B = '→'

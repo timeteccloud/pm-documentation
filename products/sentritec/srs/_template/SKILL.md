@@ -65,9 +65,9 @@ document already exists, edit that one; do not start a second.
 | `references/methods/` | How to write each kind of section: what to read, the steps, a model, and when it is done. See "Which method" below. |
 | `scripts/gen_srs_template.py` | The generator: the content blocks to fill. |
 | `scripts/srs_engine.py`, `scripts/srs_page.py` | The swimlane renderer and the page shell the generator builds with. Keep them beside the generator copy. |
-| `scripts/srs_style.py` | The style gate the generator runs before writing. Keep it beside the generator copy. `scripts/_srs_style.py` points to it, for `_changelog.py`. |
-| `scripts/_last_updated.py` | Fills in the byline's Last Updated date and time. Keep it beside the generator copy. |
-| `scripts/_changelog.py` | The revision history of a confirmed SRS. Keep it beside the generator copy. |
+| `scripts/srs_style.py` | The style gate the generator runs before writing. Keep it beside the generator copy. |
+| `scripts/last_updated.py` | Fills in the byline's Last Updated date and time. Keep it beside the generator copy. |
+| `scripts/changelog.py` | The revision history of a confirmed SRS. Keep it beside the generator copy. |
 | `README.md` | Running the generator and the house rules of the page shell. |
 
 **Which method.** The principles in `writing-rules.md` apply to every section. A
