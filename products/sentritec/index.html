@@ -13,7 +13,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sentritec One | Documentation</title>
+  <title>Sentritec | Knowledge Base</title>
   <link rel="icon" type="image/svg+xml" href="images/brand/sentritec-docs-icon.svg">
   <style>
     :root {
@@ -752,49 +752,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Home: the landing page shown while no document is open. Built by
-       renderHome() from TEMPLATES, so it lists exactly what the sidebar does. */
-    .home {
-      width: 100%; max-width: 1040px; margin: 0 auto; padding: 44px 40px 64px;
-      color: var(--text); background: var(--bg); align-self: flex-start;
-    }
-    .home.rise { animation: emptyRise 0.35s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
-    .home-hero { display: flex; align-items: center; gap: 18px; margin-bottom: 30px; }
-    .home-hero img { width: 52px; height: 52px; flex: none; }
-    .home-hero h1 { font-size: 26px; line-height: 1.2; margin: 0 0 4px; letter-spacing: -0.01em; }
-    .home-hero p { margin: 0; color: var(--text-secondary); font-size: 14.5px; }
-    .home h2 {
-      font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
-      color: var(--text-secondary); margin: 34px 0 12px;
-    }
-    .home-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
-    .home-card {
-      display: flex; flex-direction: column; gap: 6px; text-align: left; cursor: pointer;
-      padding: 16px 18px; border: 1px solid var(--border); border-radius: 12px;
-      background: var(--sidebar-bg); font: inherit; color: inherit;
-      transition: border-color .15s, box-shadow .15s, transform .15s;
-    }
-    .home-card:hover { border-color: var(--border-strong); box-shadow: 0 4px 14px -8px rgba(17,24,39,.25); transform: translateY(-1px); }
-    .home-card .hc-top { display: flex; flex-direction: column; gap: 2px; }
-    .home-card strong { font-size: 15px; }
-    .home-card .hc-count { font-size: 12.5px; color: var(--text-muted); white-space: nowrap; }
-    .home-card .hc-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.45; }
-    .home-list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--border); border-radius: 12px; background: var(--sidebar-bg); overflow: hidden; }
-    .home-list li + li { border-top: 1px solid var(--border); }
-    .home-list button {
-      display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px 16px;
-      border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer;
-    }
-    .home-list button:hover { background: var(--highlight); }
-    .home-list .hl-name { flex: 1; min-width: 0; font-size: 14px; }
-    .home-list .hl-name small { display: block; color: var(--text-muted); font-size: 12.5px; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .home-list .hl-meta { font-size: 12.5px; color: var(--text-secondary); white-space: nowrap; }
-    .home-tag { font-size: 11.5px; font-weight: 600; border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
-    .home-tag.draft { background: #FEF3C7; color: #92400E; }
-    .home-tag.confirmed { background: #DCFCE7; color: #166534; }
-    .home-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 22px; }
-    @media (max-width: 900px) { .home-two { grid-template-columns: 1fr; } .home { padding: 28px 18px 48px; } }
-
     /* Responsive — stack on narrow screens */
     @media (max-width: 720px) {
       .layout {
@@ -883,9 +840,9 @@
         <div style="flex: 1; min-width: 0;">
           <div class="toolbar-title-row">
             <select class="version-select" id="version-select" aria-label="Document version" hidden></select>
-            <div class="toolbar-title" id="toolbar-title">Home</div>
+            <div class="toolbar-title" id="toolbar-title">No document selected</div>
           </div>
-          <div class="toolbar-meta" id="toolbar-meta">Every Sentritec One document</div>
+          <div class="toolbar-meta" id="toolbar-meta">&mdash;</div>
         </div>
         <div class="toolbar-actions">
           <div class="segmented" id="view-segmented" role="tablist" aria-label="Preview mode" style="display: none;">
@@ -899,7 +856,11 @@
       </div>
 
       <div class="preview" id="preview">
-        <div class="home rise" id="empty-state"></div>
+        <div class="empty rise" id="empty-state">
+          <img class="empty-img" src="images/no-doc-selected.svg" alt="" aria-hidden="true">
+          <strong id="empty-title">No document selected</strong>
+          <span id="empty-sub">Select a document from the sidebar to preview it here.</span>
+        </div>
       </div>
     </main>
   </div>
@@ -1329,74 +1290,11 @@
     // restore it after a document was open.
     const EMPTY_HTML = preview.innerHTML;
 
-    // ------- Home: the landing page while no document is open -------
-    // Built from TEMPLATES, so it always matches the sidebar: add a document
-    // to TEMPLATES and it appears here too. Deprecated mailers are left out.
-    const HOME_FOLDERS = [
-      { id: 'user-guide', desc: 'Step-by-step help for admins: what to click to get each task done.' },
-      { id: 'srs', desc: 'Software requirement specifications: what each module must do.' },
-      { id: 'mailers', desc: 'The emails Sentritec One sends, with example content.' },
-      { id: 'others', desc: 'Reference pages: links, empty states and standalone screens.' },
-    ];
-
-    function homeEsc(s) {
-      return String(s == null ? '' : s).replace(/[&<>"']/g, (c) =>
-        ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    }
-
-    function homeItem(t) {
-      const idx = TEMPLATES.indexOf(t);
-      const sub = t.description ? `<small>${homeEsc(t.description)}</small>` : '';
-      const meta = [];
-      if (t.version) meta.push(`<span class="hl-meta">${homeEsc(t.version)}</span>`);
-      if (folderOf(t) === 'srs' || folderOf(t) === 'user-guide') {
-        meta.push(t.draft ? '<span class="home-tag draft">Draft</span>'
-                          : '<span class="home-tag confirmed">Confirmed</span>');
-      }
-      return `<li><button type="button" data-home-idx="${idx}">
-        <span class="hl-name">${homeEsc(t.label)}${sub}</span>${meta.join('')}</button></li>`;
-    }
-
-    function renderHome() {
-      const el = document.getElementById('empty-state');
-      if (!el) return;
-      const live = TEMPLATES.filter((t) => !t.deprecated);
-      const inFolder = (f) => live.filter((t) => folderOf(t) === f);
-      const cards = HOME_FOLDERS.map((f) => {
-        const n = inFolder(f.id).length;
-        const drafts = inFolder(f.id).filter((t) => t.draft).length;
-        const count = n + (n === 1 ? ' document' : ' documents') + (drafts ? ` · ${drafts} draft` : '');
-        return `<button type="button" class="home-card" data-home-folder="${f.id}">
-          <span class="hc-top"><strong>${homeEsc(FOLDERS[f.id])}</strong><span class="hc-count">${count}</span></span>
-          <span class="hc-desc">${homeEsc(f.desc)}</span></button>`;
-      }).join('');
-      const start = inFolder('user-guide').filter((t) => t.category === 'Getting started');
-      const srs = inFolder('srs');
-      el.innerHTML = `
-        <div class="home-hero">
-          <img src="images/brand/sentritec-docs-icon.svg" alt="">
-          <div><h1>Sentritec One documentation</h1>
-          <p>Specifications, user guides and email templates for Sentritec One, in one place.</p></div>
-        </div>
-        <h2>Browse</h2>
-        <div class="home-cards">${cards}</div>
-        <div class="home-two">
-          <div><h2>Start here</h2><ul class="home-list">${start.map(homeItem).join('')}</ul></div>
-          <div><h2>Specifications</h2><ul class="home-list">${srs.map(homeItem).join('')}</ul></div>
-        </div>`;
-      el.querySelectorAll('[data-home-folder]').forEach((b) =>
-        b.addEventListener('click', () => setFolder(b.dataset.homeFolder)));
-      el.querySelectorAll('[data-home-idx]').forEach((b) =>
-        b.addEventListener('click', () => select(Number(b.dataset.homeIdx))));
-    }
-    renderHome();
-
     function resetPreview() {
       activeIndex = -1;
       preview.innerHTML = EMPTY_HTML;
-      renderHome();
-      toolbarTitle.textContent = 'Home';
-      toolbarMeta.textContent = 'Every Sentritec One document';
+      toolbarTitle.textContent = 'No document selected';
+      toolbarMeta.textContent = '—';
       openNewTab.setAttribute('href', '#');
       document.getElementById('view-segmented').style.display = 'none';
       // Drop the deep link too — a refresh after switching folders
