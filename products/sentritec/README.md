@@ -32,7 +32,7 @@ user guide describes what customers actually get, so it reads the live code.
 - **Notification IDs are fixed** (`NT-US-01`). Never renumber or reuse one. Mark a
   dropped notification Deprecated instead of deleting it.
 
-`../../CLAUDE.md` has the full rules for each type.
+`CLAUDE.md` in this folder has the full rules for each type.
 
 ## Files in this folder
 

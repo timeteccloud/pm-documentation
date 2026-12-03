@@ -20,8 +20,9 @@ Each product's README says which documents it has and how to update them.
 | `.claude/` | The Claude agents and skills that write and check the documents (`srs-writer`, `guide-writer`, `srs-proofreader`, `logic-checker`, `srs-sync`). |
 | `.github/workflows/` | One deploy workflow per product's docs site. |
 
-`CLAUDE.md` holds the full rules for writing each kind of document. Read it before
-changing a document, or let Claude read it for you.
+`CLAUDE.md` holds the repo-wide rules, and each product's folder has its own `CLAUDE.md`
+with its rules for each kind of document. Read them before changing a
+document, or let Claude read them for you.
 
 ## Documents are built, not hand-written
 

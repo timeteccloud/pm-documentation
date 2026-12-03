@@ -38,5 +38,5 @@ jobs:
           SOURCE: "products/sentritec/"
           TARGET: ${{ secrets.SERVER_TARGET }}
           ARGS: "-avz --delete"
-          EXCLUDE: ".git*,.env*,__pycache__/"
+          EXCLUDE: ".git*,.env*,__pycache__/,CLAUDE.md,README.md"
           SSH_CMD_ARGS: "-o StrictHostKeyChecking=no"
