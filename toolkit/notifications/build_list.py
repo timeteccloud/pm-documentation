@@ -12,9 +12,15 @@ these pages (between the "Notifications" and "Others" comments in index.html),
 so the hub's sidebar lists the modules. Never edit the pages or those entries
 by hand: change the JSON and rebuild.
 
-Each entry in notifications.json:
-  id         NT-01, NT-02, … fixed for good: never renumber or reuse one. A new
-             entry without an id gets the next free number on the next build.
+notifications.json has two parts:
+  modules        each module's code, once: {"Users": "US", …}
+  notifications  the entries, below
+
+Each entry:
+  id         NT-<module code>-nn (NT-US-01), fixed for good: never renumber or
+             reuse one; mark a dropped notification Deprecated, never delete it.
+             A new entry without an id gets its module's next number on the
+             next build.
   module     the page or area it belongs to (Users, Lockdowns, …); one page each
   event      what triggers it, one short sentence
   recipient  who receives it
@@ -161,32 +167,45 @@ def page(product_name, module, items, css, updated):
 """
 
 
-ID_RE = re.compile(r'^NT-(\d+)$')
+ID_RE = re.compile(r'^NT-([A-Z]{2,4})-(\d+)$')
 
 
-def assign_ids(data_path, items):
-    """Give every entry without an id the next free NT-nn, and write the ids
-    back to the JSON so they stay fixed. Stops on a duplicate or bad id."""
-    seen = {}
+def save(data_path, data):
+    data_path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n',
+                         encoding='utf-8', newline='\n')
+
+
+def assign_ids(data_path, data):
+    """Give every entry without an id the next free NT-<code>-nn of its
+    module, and write the ids back to the JSON so they stay fixed. Stops on a
+    module with no code, a duplicate id or an id that does not match its
+    module."""
+    codes, items = data['modules'], data['notifications']
+    if len(set(codes.values())) != len(codes):
+        sys.exit(f'{data_path}: two modules share a code')
+    seen, top = set(), {}
     for n in items:
+        code = codes.get(n['module'])
+        if not code:
+            sys.exit(f'{data_path}: module {n["module"]!r} has no code under "modules"')
         if 'id' not in n:
             continue
         m = ID_RE.match(n['id'])
-        if not m:
-            sys.exit(f'{data_path}: id {n["id"]!r} is not NT-nn')
+        if not m or m.group(1) != code:
+            sys.exit(f'{data_path}: id {n["id"]!r} is not NT-{code}-nn ({n["module"]})')
         if n['id'] in seen:
             sys.exit(f'{data_path}: id {n["id"]} is used twice')
-        seen[n['id']] = int(m.group(1))
-    nxt = max(seen.values(), default=0) + 1
+        seen.add(n['id'])
+        top[code] = max(top.get(code, 0), int(m.group(2)))
     added = 0
     for i, n in enumerate(items):
         if 'id' not in n:
-            items[i] = {'id': f'NT-{nxt:02d}', **n}
-            nxt += 1
+            code = codes[n['module']]
+            top[code] = top.get(code, 0) + 1
+            items[i] = {'id': f'NT-{code}-{top[code]:02d}', **n}
             added += 1
     if added:
-        data_path.write_text(json.dumps(items, indent=2, ensure_ascii=False) + '\n',
-                             encoding='utf-8', newline='\n')
+        save(data_path, data)
         print(f'  gave {added} new notification(s) an id in {data_path.name}')
 
 
@@ -194,8 +213,9 @@ def build(product_dir):
     product = Product(product_dir)
     folder = product.dir / 'notifications'
     data_path = folder / 'notifications.json'
-    items = json.loads(data_path.read_text(encoding='utf-8'))
-    assign_ids(data_path, items)
+    data = json.loads(data_path.read_text(encoding='utf-8'))
+    assign_ids(data_path, data)
+    items = data['notifications']
     order = []
     for n in items:
         if n['module'] not in order:
