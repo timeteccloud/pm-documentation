@@ -76,9 +76,10 @@ SCOPE = [
     '[ Anything outside the module that this document still defines, e.g. an indicator in the top bar. ]',
     '[ Add a line for anything deliberately left out, if that needs saying. ]',
 ]
-GLOSSARY = [
-    ('[ Term ]', '[ what it means, in one line. ]'),
-]
+# One glossary for every SRS of the product: srs/_glossary.py (a new product
+# starts it from toolkit/srs/_glossary_starter.py). Add a term there, not here.
+from _glossary import glossary
+GLOSSARY = glossary()
 
 # ---------------------------------------------------------------- 2 System Overview
 PERSPECTIVE = ('[ One short paragraph: what Sentritec One is, where this module belongs in it, and what '

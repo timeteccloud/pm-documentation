@@ -56,9 +56,10 @@ PDT/
 4. Add the product to the Products table above, and a deploy workflow in
    `.github/workflows/`.
 
-For SRSs, the writing rules and the page shell are shared (`toolkit/srs/`). A
-product copies an existing product's `srs/_template/` and replaces its
-`house-style.md` with its own values.
+For SRSs, the writing rules, page shell, glossary panel, style gate and revision
+history are shared (`toolkit/srs/`). A product copies an existing product's
+`srs/_template/`, replaces its `house-style.md` with its own values, and starts
+its glossary by copying `toolkit/srs/_glossary_starter.py` to `srs/_glossary.py`.
 
 ## Working here
 

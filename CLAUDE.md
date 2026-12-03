@@ -57,7 +57,9 @@ relative to this repo's root (the repos are cloned next to pm-documentation).
 - SRS writing rules and methods are shared (`toolkit/srs/rules/`), and so is the
   page shell (`toolkit/srs/srs_engine.py`, `srs_page.py`). A product adds only its
   `srs/_template/references/house-style.md` (its persona, reference FR, banned words,
-  document status) and its generators. A product that needs an SRS copies an existing
+  document status), its glossary terms in `srs/_glossary.py` (started from
+  `toolkit/srs/_glossary_starter.py`) and its generators. The glossary panel, style
+  gate, revision history and Last Updated are shared too. A product that needs an SRS copies an existing
   product's `srs/_template/` and replaces the house style.
 
 ## Working in this repo

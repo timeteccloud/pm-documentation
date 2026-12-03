@@ -66,6 +66,7 @@ document already exists, edit that one; do not start a second.
 | `scripts/gen_srs_template.py` | The generator: the content blocks to fill. |
 | `scripts/srs_engine.py`, `scripts/srs_page.py` | The swimlane renderer and the page shell the generator builds with. Keep them beside the generator copy. |
 | `scripts/srs_style.py` | The style gate the generator runs before writing. Keep it beside the generator copy. |
+| `scripts/_glossary.py` | The glossary every SRS of the product shares. Replace the starter term with the product's terms. Keep it beside the generator copy. |
 | `scripts/last_updated.py` | Fills in the byline's Last Updated date and time. Keep it beside the generator copy. |
 | `scripts/changelog.py` | The revision history of a confirmed SRS. Keep it beside the generator copy. |
 | `README.md` | Running the generator and the house rules of the page shell. |

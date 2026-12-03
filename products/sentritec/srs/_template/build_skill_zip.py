@@ -24,6 +24,7 @@ FILES = {                                   # path in the zip: source path
     'scripts/srs_engine.py': os.path.join(HERE, '..', '..', '..', '..', 'toolkit', 'srs', 'srs_engine.py'),
     'scripts/srs_page.py': os.path.join(HERE, '..', '..', '..', '..', 'toolkit', 'srs', 'srs_page.py'),
     'scripts/srs_style.py': os.path.join(TOOLKIT, 'srs_style.py'),
+    'scripts/_glossary.py': os.path.join(TOOLKIT, '_glossary_starter.py'),
     'scripts/last_updated.py': os.path.join(TOOLKIT, 'last_updated.py'),
     'scripts/changelog.py': os.path.join(TOOLKIT, 'changelog.py'),
 }
