@@ -39,6 +39,11 @@ CHANNEL_CLASS = {
 }
 
 
+def module_id(module):
+    """Anchor of a module's rows: 'Admins & Roles' -> 'm-admins-roles'."""
+    return 'm-' + re.sub(r'[^a-z0-9]+', '-', module.lower()).strip('-')
+
+
 def esc(s):
     return html.escape(s or '', quote=True)
 
@@ -97,6 +102,7 @@ thead th{position:sticky;top:0;background:var(--soft);text-align:left;font-size:
 tbody td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
 tbody tr:last-child td{border-bottom:0}
 tbody tr:hover td{background:#fbfbfd}
+tr.group{scroll-margin-top:48px}
 tr.group td{background:var(--brand-soft);color:var(--brand);font-weight:600;font-size:12.5px;letter-spacing:.03em;padding:8px 14px}
 td.event b{display:block;font-weight:600}
 td.msg .t{font-weight:600}
@@ -165,7 +171,8 @@ def build(product_dir):
     for n in items:
         if n['module'] != current:
             current = n['module']
-            body.append(f'<tr class="group" data-module="{esc(current)}"><td colspan="6">{esc(current)}</td></tr>')
+            body.append(f'<tr class="group" id="{module_id(current)}" data-module="{esc(current)}">'
+                        f'<td colspan="6">{esc(current)}</td></tr>')
         title = f'<div class="t">{esc(n.get("title"))}</div>' if n.get('title') else ''
         msg = f'<div class="m">{esc(n.get("message"))}</div>' if n.get('message') else ''
         mailer = (f'<a href="../{esc(n["mailer"])}" target="_blank" rel="noopener">{esc(Path(n["mailer"]).stem)}</a>'
@@ -230,6 +237,38 @@ def build(product_dir):
     out = folder / 'notification-list.html'
     out.write_text(page, encoding='utf-8', newline='\n')
     print(f'  wrote {out}  ({len(items)} notifications)')
+    update_hub(product, order, items)
+
+
+def update_hub(product, order, items):
+    """Write the module list into the hub's entry for this page (`sections:`),
+    so the hub's sidebar lists the modules under the notification list."""
+    hub = product.dir / 'index.html'
+    if not hub.exists():
+        return
+    raw = hub.read_bytes().decode('utf-8')
+    crlf = '\r\n' in raw
+    s = raw.replace('\r\n', '\n')
+    m = re.search(r"\n(\s*)file: 'notifications/notification-list\.html',.*?\n\s*\},", s, re.S)
+    if not m:
+        print('  hub: no entry for notifications/notification-list.html; sidebar not updated')
+        return
+    indent = m.group(1)
+
+    def count(mod):
+        n = sum(i['module'] == mod for i in items)
+        return f"{n} notification{'s' if n != 1 else ''}"
+
+    rows = ''.join(f"\n{indent}  {{ id: '{module_id(mod)}', code: {json.dumps(mod)}, "
+                   f"label: {json.dumps(mod)}, full: '{count(mod)}' }}," for mod in order)
+    block = re.sub(r"\n\s*sections: \[.*?\n\s*\],", '', m.group(0), flags=re.S)
+    cut = block.rindex('\n')                      # before the entry's closing "},"
+    block = block[:cut] + f"\n{indent}sections: [{rows}\n{indent}]," + block[cut:]
+    s = s[:m.start()] + block + s[m.end():]
+    if crlf:
+        s = s.replace('\n', '\r\n')
+    hub.write_bytes(s.encode('utf-8'))
+    print(f'  hub: {len(order)} modules listed under the notification list')
 
 
 if __name__ == '__main__':
