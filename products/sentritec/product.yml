@@ -19,3 +19,21 @@ documents:
 screenshots:
   prototype:
     build: cd frontend && npx vite build    # run inside the prototype repo
+
+# User guides: the left list's sections, in reading order. A guide's
+# `section:` must be one of these.
+user_guide_sections:
+  - Getting started
+  - Managing people
+  - Sites and devices
+  - Doors and access
+  - Monitoring and reports
+  - Account and settings
+
+# Brand colours over the shared user guide style (toolkit/user-guide/).
+# Leave a line out to keep the shared default.
+theme:
+  brand: "#6B4E9E"
+  brand-soft: "#f5f2fa"
+  brand-line: "#e3dcee"
+  brand-mid: "#e7e0f1"

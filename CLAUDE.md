@@ -11,6 +11,8 @@ pm-documentation/
 ├── CLAUDE.md                this file
 ├── .claude/agents, skills/  shared agents and skills (srs-writer, guide-writer, …)
 ├── .github/workflows/       one deploy workflow per product site
+├── toolkit/
+│   └── user-guide/          shared user guide builder and look (user-guide.css)
 └── products/
     └── <product>/
         ├── product.yml      where the product's source repos are, who owns its documents
@@ -33,6 +35,10 @@ relative to this repo's root (the repos are cloned next to pm-documentation).
   prototype repo, not inside this repo.
 - Give Claude read access to the source repos, for example
   `claude --add-dir ../SentriTec`.
+- Every product's user guides share one builder and one look,
+  `toolkit/user-guide/`. A product sets its guide sections and, optionally,
+  its brand colours in `product.yml` (`user_guide_sections:`, `theme:`); its
+  `user-guide/build_guides.py` is a short wrapper around the shared builder.
 - The shared agents read each product's own rules from
   `products/<product>/srs/_template/` and `products/<product>/user-guide/_template/`.
   Until those move to a shared toolkit, a new product starts by copying them

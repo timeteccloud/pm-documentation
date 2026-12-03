@@ -1,0 +1,541 @@
+#!/usr/bin/env python3
+"""
+Build the user guides.
+
+Shared by every product. Each product's guides are written in Markdown
+under products/<product>/user-guide/src/<slug>.md and built into <slug>.html
+in that folder, which the product's docs hub opens. Never edit a built .html
+by hand: the next build overwrites it.
+
+    python toolkit/user-guide/build_guides.py products/sentritec/user-guide
+    python products/sentritec/user-guide/build_guides.py add-a-user   # same, via the product's wrapper
+
+The look is in user-guide.css beside this file; a product may override only
+its brand colours (theme: in its product.yml). The writing rules and banned
+words stay per product, in its user-guide/_template/.
+
+The rules are in _template/SKILL.md and _template/references/. The banned
+words are read from the ```style-gate block in references/style-guide.md;
+a guide with a banned word is not written, and the build exits non-zero.
+
+Only a small Markdown subset is read, the one the guide template uses:
+front matter, ## and ### headings, numbered and bulleted lists (nested by
+indentation), > callouts, ![alt](src) images on their own line, **bold**,
+*italic*, `code`, [links](href), ``` fences and pipe tables. No third-party
+package is needed.
+"""
+import datetime
+import html
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ALLOW = '<!-- guide-style: ok -->'
+
+# Set by configure() for the product being built.
+HERE = SRC = STYLE_GUIDE = None
+SECTIONS = []
+
+
+def _yml_block(text, key):
+    """Indented lines under a top-level `key:` in product.yml."""
+    out, inside = [], False
+    for line in text.splitlines():
+        if not line.strip() or line.lstrip().startswith('#'):
+            continue
+        if not line[0].isspace():
+            inside = line.split(':')[0].strip() == key
+        elif inside:
+            out.append(line)
+    return out
+
+
+def configure(guide_dir):
+    """Point the builder at one product's user-guide folder.
+
+    The folder holds src/, ui/, files/ and _template/ (that product's writing
+    rules and banned words). The product's product.yml, one level up, gives:
+      user_guide_sections:   the left list's sections, in reading order
+      theme:                 optional brand colours (brand, brand-soft,
+                             brand-line, brand-mid) over the shared defaults
+    """
+    global HERE, SRC, STYLE_GUIDE, SECTIONS, CSS
+    HERE = Path(guide_dir).resolve()
+    SRC = HERE / 'src'
+    STYLE_GUIDE = HERE / '_template' / 'references' / 'style-guide.md'
+    yml_path = HERE.parent / 'product.yml'
+    yml = yml_path.read_text(encoding='utf-8') if yml_path.exists() else ''
+    # A comment is "#" after a space, so a colour such as "#6B4E9E" is kept.
+    def clean(line):
+        return re.sub(r'\s+#.*$', '', line).strip()
+
+    SECTIONS = [clean(l)[2:].strip() for l in _yml_block(yml, 'user_guide_sections')
+                if l.strip().startswith('- ')]
+    if not SECTIONS:
+        sys.exit(f'{yml_path}: add a user_guide_sections: list')
+    theme = {}
+    for line in _yml_block(yml, 'theme'):
+        key, _, value = clean(line).partition(':')
+        if value.strip():
+            theme[key.strip()] = value.strip().strip('"').strip("'")
+    CSS = apply_theme(CSS_BASE, theme)
+
+
+def apply_theme(css, theme):
+    """Replace the brand colour variables the product sets; keep the rest."""
+    for name in ('brand', 'brand-soft', 'brand-line', 'brand-mid'):
+        if theme.get(name):
+            css = re.sub(rf'--{name}:[^;]+;', f'--{name}:{theme[name]};', css, count=1)
+    return css
+
+
+# ---------------------------------------------------------------- style gate
+def load_rules():
+    text = STYLE_GUIDE.read_text(encoding='utf-8')
+    m = re.search(r'```style-gate\r?\n(.*?)```', text, re.S)
+    if not m:
+        sys.exit(f'No ```style-gate block in {STYLE_GUIDE}')
+    return [tuple(p.strip() for p in line.split(' :: '))
+            for line in m.group(1).splitlines() if line.strip()]
+
+
+def style_check(path, lines, first_body_line):
+    """Lines of the guide outside fences and comments; returns problems."""
+    rules = load_rules()
+    problems, in_fence = [], False
+    for n, line in enumerate(lines, 1):
+        if line.lstrip().startswith('```'):
+            in_fence = not in_fence
+            continue
+        if in_fence or ALLOW in line:
+            continue
+        # Front matter keys are not prose; their values are.
+        text = re.sub(r'^\w+:\s*', '', line) if n < first_body_line else line
+        # Image and link targets are paths, not prose.
+        text = re.sub(r'\]\([^)]*\)', ']', text)
+        for name, pattern, fix in rules:
+            m = re.search(pattern, text, re.I)
+            if m:
+                problems.append((n, name, m.group(0), fix, line.strip()[:96]))
+    return problems
+
+
+# ---------------------------------------------------------------- markdown
+def inline(text):
+    """Inline Markdown on one escaped run of text."""
+    codes = []
+
+    def keep_code(m):
+        codes.append('<code>' + html.escape(m.group(1)) + '</code>')
+        return f'\x00{len(codes) - 1}\x00'
+
+    text = re.sub(r'`([^`]+)`', keep_code, text)
+    text = html.escape(text, quote=False)
+    text = re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)',
+                  lambda m: f'<a href="{html.escape(m.group(2))}"'
+                  + (' download' if m.group(2).endswith('.csv') else '')
+                  + f'>{m.group(1)}</a>', text)
+    text = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', text)
+    text = re.sub(r'(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])', r'<em>\1</em>', text)
+    text = text.replace('›', '<span class="path">›</span>')
+    return re.sub(r'\x00(\d+)\x00', lambda m: codes[int(m.group(1))], text)
+
+
+# Callout icons, one per kind (Verkada/GitBook-style hints).
+CALLOUT_ICONS = {
+    'Note': '<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/>'
+            '<path d="M10 9v5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><circle cx="10" cy="6.2" r="1.1" fill="#fff"/></svg>',
+    'Important': '<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/>'
+                 '<path d="M10 5.5v5.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><circle cx="10" cy="14" r="1.1" fill="#fff"/></svg>',
+    'Warning': '<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8 19 17.5H1z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>'
+               '<path d="M10 7.5v4.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><circle cx="10" cy="14.6" r="1.1" fill="#fff"/></svg>',
+}
+
+FILE_ITEM_RE = re.compile(r'^\[([^\]]+)\]\((files/[^)\s]+)\)(?:\s+[-–—]\s+(.+))?$')
+FILE_ICON = ('<svg class="fi" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2h7l4 4v12H5z" fill="none" '
+             'stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 2v4h4" fill="none" '
+             'stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>')
+DOWNLOAD_ICON = ('<svg class="dl" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10M6 9l4 4 4-4M4 16h12" '
+                 'fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+
+LIST_RE = re.compile(r'^(\s*)(\d+\.|[-*])\s+(.*)$')
+IMG_RE = re.compile(r'^!\[([^\]]*)\]\(([^)\s]+)\)\s*$')
+PLACEHOLDER_RE = re.compile(r'^\[Screenshot:\s*(.*)\]\s*$')
+warnings = []
+used_ids = set()
+
+
+def dedent(lines, n):
+    return [l[n:] if l[:n].strip() == '' else l.lstrip() for l in lines]
+
+
+def blocks(lines):
+    """Markdown lines -> HTML string."""
+    out, i = [], 0
+    while i < len(lines):
+        line = lines[i]
+        s = line.strip()
+        if not s or (s.startswith('<!--') and s.endswith('-->')):
+            i += 1
+            continue
+
+        if s.startswith('```'):
+            j = i + 1
+            while j < len(lines) and not lines[j].strip().startswith('```'):
+                j += 1
+            body = '\n'.join(dedent(lines[i + 1:j], len(line) - len(line.lstrip())))
+            out.append(f'<pre><code>{html.escape(body)}</code></pre>')
+            i = j + 1
+            continue
+
+        m = re.match(r'^(#{2,4})\s+(.*)$', s)
+        if m:
+            level = len(m.group(1))
+            text = m.group(2)
+            slug = base = re.sub(r'[^a-z0-9]+', '-', re.sub(r'\*|`', '', text).lower()).strip('-')
+            n = 2
+            while slug in used_ids:
+                slug, n = f'{base}-{n}', n + 1
+            used_ids.add(slug)
+            out.append(f'<h{level} id="{slug}">{inline(text)}</h{level}>')
+            i += 1
+            continue
+
+        m = IMG_RE.match(s)
+        if m:
+            alt, src = m.groups()
+            size = ''
+            if not (HERE / src).exists():
+                warnings.append(f'missing screenshot: {src}')
+            else:
+                # Shots are captured at 2x; show them at their on-screen
+                # size, never stretched to fill the column.
+                try:
+                    from PIL import Image
+                    w, h = Image.open(HERE / src).size
+                    size = f' width="{w // 2}" height="{h // 2}"'
+                except ImportError:
+                    pass
+            out.append(f'<figure><img src="{html.escape(src)}"{size} alt="{html.escape(alt)}">'
+                       f'<figcaption>{inline(alt)}</figcaption></figure>')
+            i += 1
+            continue
+
+        m = PLACEHOLDER_RE.match(s)
+        if m:
+            warnings.append(f'screenshot placeholder: {m.group(1)}')
+            out.append(f'<div class="shot-todo">Screenshot to capture: {inline(m.group(1))}</div>')
+            i += 1
+            continue
+
+        if s.startswith('>'):
+            j = i
+            quote = []
+            while j < len(lines) and lines[j].strip().startswith('>'):
+                quote.append(re.sub(r'^\s*>\s?', '', lines[j]))
+                j += 1
+            first = quote[0]
+            m2 = re.match(r'\*\*(Note|Important|Warning):\*\*\s*', first)
+            kind = m2.group(1) if m2 else 'Note'
+            if m2:
+                quote[0] = first[m2.end():]
+            out.append(f'<aside class="callout {kind.lower()}" role="note" aria-label="{kind}">'
+                       f'{CALLOUT_ICONS[kind]}<div>{blocks(quote)}</div></aside>')
+            i = j
+            continue
+
+        if s.startswith('|'):
+            j = i
+            rows = []
+            while j < len(lines) and lines[j].strip().startswith('|'):
+                rows.append([c.strip() for c in lines[j].strip().strip('|').split('|')])
+                j += 1
+            head, body = rows[0], [r for r in rows[1:] if not re.match(r'^:?-+:?$', r[0])]
+            out.append('<table><thead><tr>' + ''.join(f'<th>{inline(c)}</th>' for c in head)
+                       + '</tr></thead><tbody>'
+                       + ''.join('<tr>' + ''.join(f'<td>{inline(c)}</td>' for c in r) + '</tr>'
+                                 for r in body)
+                       + '</tbody></table>')
+            i = j
+            continue
+
+        m = LIST_RE.match(line)
+        if m:
+            indent = len(m.group(1))
+            ordered = m.group(2)[0].isdigit()
+            tag = 'ol' if ordered else 'ul'
+            items = []
+            first_no = m.group(2)[:-1] if ordered else '1'
+            firsts = []
+            while i < len(lines):
+                # A blank line between items (after a screenshot inside a
+                # step) does not end the list.
+                k = i
+                while k < len(lines) and lines[k].strip() == '':
+                    k += 1
+                m = LIST_RE.match(lines[k]) if k < len(lines) else None
+                if not m or len(m.group(1)) != indent or m.group(2)[0].isdigit() != ordered:
+                    break
+                i = k
+                content_col = len(m.group(1)) + len(m.group(2)) + 1
+                item = [m.group(3)]
+                i += 1
+                # Continuation: blank lines, or lines indented past the marker.
+                while i < len(lines):
+                    nxt = lines[i]
+                    if nxt.strip() == '':
+                        k = i
+                        while k < len(lines) and lines[k].strip() == '':
+                            k += 1
+                        if k < len(lines) and len(lines[k]) - len(lines[k].lstrip()) > indent:
+                            item.extend(lines[i:k])
+                            i = k
+                            continue
+                        break
+                    if len(nxt) - len(nxt.lstrip()) > indent:
+                        item.append(nxt)
+                        i += 1
+                        continue
+                    break
+                first, rest = item[0], dedent(item[1:], content_col)
+                firsts.append((first, rest))
+                # A result line right after the action stays in the step.
+                body = f'<p>{inline(first)}</p>' + blocks(rest)
+                items.append(f'<li>{body}</li>')
+            # A bullet list of nothing but file links becomes download cards:
+            #   - [users_template.csv](files/users_template.csv) - What it is for
+            cards = [FILE_ITEM_RE.match(f) for f, r in firsts]
+            if not ordered and all(cards) and not any(r for f, r in firsts):
+                out.append('<ul class="files">' + ''.join(
+                    f'<li><a href="{html.escape(c.group(2))}" download>{FILE_ICON}'
+                    f'<span><b>{html.escape(c.group(1))}</b>'
+                    + (f'<small>{inline(c.group(3))}</small>' if c.group(3) else '')
+                    + f'</span>{DOWNLOAD_ICON}</a></li>' for c in cards) + '</ul>')
+                continue
+            start = (f' start="{first_no}" style="--start:{first_no}"'
+                     if first_no != '1' else '')
+            out.append(f'<{tag}{start}>' + ''.join(items) + f'</{tag}>')
+            continue
+
+        # Paragraph: consecutive plain lines.
+        j = i
+        para = []
+        while j < len(lines):
+            t = lines[j].strip()
+            if (not t or t.startswith(('#', '>', '```', '|')) or LIST_RE.match(lines[j])
+                    or IMG_RE.match(t) or PLACEHOLDER_RE.match(t)):
+                break
+            para.append(t)
+            j += 1
+        text = ' '.join(para)
+        cls = ' class="result"' if re.fullmatch(r'\*[^*].*\*', text) else ''
+        out.append(f'<p{cls}>{inline(text)}</p>')
+        i = j
+    return ''.join(out)
+
+
+# ---------------------------------------------------------------- page
+def last_updated(path):
+    try:
+        out = subprocess.run(['git', 'log', '-1', '--format=%cs', '--', str(path)],
+                             capture_output=True, text=True, cwd=HERE).stdout.strip()
+        if out:
+            return datetime.date.fromisoformat(out)
+    except (OSError, ValueError):
+        pass
+    return datetime.date.fromtimestamp(path.stat().st_mtime)
+
+
+# The shared look of every product's guides. A product may change only its
+# brand colours, through `theme:` in its product.yml (see apply_theme).
+CSS_BASE = '\n' + (Path(__file__).resolve().parent / 'user-guide.css').read_text(encoding='utf-8')
+CSS = CSS_BASE
+
+TOC_JS = """
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.toc a'));
+  if(!links.length||!('IntersectionObserver' in window))return;
+  var byId={};links.forEach(function(a){byId[a.getAttribute('href').slice(1)]=a;});
+  links[0].classList.add('on');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){links.forEach(function(a){a.classList.remove('on');});
+      var a=byId[e.target.id];if(a)a.classList.add('on');}});},{rootMargin:'0px 0px -70% 0px'});
+  document.querySelectorAll('main > h2[id], main > h3[id]').forEach(function(h){io.observe(h);});
+})();
+
+(function(){
+  // Feedback: a face, then an optional comment. Kept in this browser
+  // only (localStorage); nothing is sent anywhere yet.
+  var box=document.querySelector('.feedback');if(!box)return;
+  var key='guide-feedback:'+location.pathname;
+  var faces=box.querySelectorAll('.faces button'), form=box.querySelector('.comment'),
+      text=form.querySelector('textarea'), send=form.querySelector('button');
+  var state={};
+  try{state=JSON.parse(localStorage.getItem(key))||{};}catch(e){}
+  function save(){try{localStorage.setItem(key,JSON.stringify(state));}catch(e){}}
+  function render(){
+    faces.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.v===state.vote));});
+    box.classList.toggle('voted',!!state.vote&&!state.sent);
+    box.classList.toggle('done',!!state.sent);
+    send.disabled=!text.value.trim();
+  }
+  faces.forEach(function(b){b.addEventListener('click',function(){
+    state.vote=b.dataset.v;state.sent=false;save();render();text.focus();});});
+  text.addEventListener('input',render);
+  form.addEventListener('submit',function(e){e.preventDefault();
+    if(!text.value.trim())return;state.comment=text.value.trim();state.sent=true;save();render();});
+  render();
+})();
+"""
+
+
+def read_meta(path):
+    """(front matter dict, index of the first body line, all lines)."""
+    lines = path.read_text(encoding='utf-8').split('\n')
+    meta, body_start = {}, 0
+    if lines and lines[0].strip() == '---':
+        end = lines.index('---', 1) if '---' in lines[1:] else -1
+        if end < 0:
+            sys.exit(f'{path.name}: front matter has no closing ---')
+        for l in lines[1:end]:
+            if ':' in l:
+                k, v = l.split(':', 1)
+                meta[k.strip()] = v.strip()
+        body_start = end + 1
+    for key in ('title', 'portal', 'section', 'summary'):
+        if not meta.get(key):
+            sys.exit(f'{path.name}: front matter is missing "{key}"')
+    if meta['section'] not in SECTIONS:
+        sys.exit(f'{path.name}: section "{meta["section"]}" is not one of: '
+                 + ', '.join(SECTIONS))
+    meta['slug'] = path.stem
+    return meta, body_start, lines
+
+
+def nav_html(guides, current):
+    """The left list: every guide, under its section, in SECTIONS order."""
+    out, portal, section = [], None, None
+    for g in guides:
+        if g['portal'] != portal:
+            portal, section = g['portal'], None
+        if g['section'] != section:
+            section = g['section']
+            out.append(f'<p class="nav-section">{html.escape(section)}</p>')
+        cls = ' class="on" aria-current="page"' if g['slug'] == current else ''
+        out.append(f'<a href="{g["slug"]}.html"{cls}>{html.escape(g["title"])}</a>')
+    return ''.join(out)
+
+
+def build(path, guides):
+    meta, body_start, lines = read_meta(path)
+
+    problems = style_check(path, lines, body_start + 1)
+    if problems:
+        print(f'\nSTYLE ERRORS in {path.name} ({len(problems)}) - the page was NOT written.\n',
+              file=sys.stderr)
+        for n, name, word, fix, text in problems:
+            print(f'  {n:>4}  {name}: "{word}"  ->  {fix}', file=sys.stderr)
+            print(f'        {text}', file=sys.stderr)
+        print(f'\n  Rules: {STYLE_GUIDE.relative_to(HERE)}', file=sys.stderr)
+        print(f'  A deliberate exception takes a trailing  {ALLOW}\n', file=sys.stderr)
+        return False
+
+    warnings.clear()
+    used_ids.clear()
+    content = blocks(lines[body_start:])
+    d = last_updated(path)
+    updated = f'{d.day} {d:%B %Y}'  # month in words: 03/04 reads two ways
+    title = html.escape(meta['title'])
+    # Top-level sections only; the Option subheadings sit inside steps.
+    # Two levels, like the page: task groups (h2) and the tasks in them
+    # (h3). Headings inside steps are h4 and stay out of the list.
+    toc, open_sub = [], False
+    for level, i, t in re.findall(r'<h([23]) id="([^"]+)">(.*?)</h\1>', content):
+        t = re.sub(r'<[^>]+>', '', t)
+        if level == '2':
+            if open_sub:
+                toc.append('</ul>')
+            if toc:
+                toc.append('</li>')
+            toc.append(f'<li><a href="#{i}">{t}</a>')
+            open_sub = False
+        else:
+            if not open_sub:
+                toc.append('<ul class="sub">')
+                open_sub = True
+            toc.append(f'<li><a href="#{i}">{t}</a></li>')
+    if open_sub:
+        toc.append('</ul>')
+    if toc:
+        toc.append('</li>')
+    toc = ''.join(toc)
+    page = f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{html.escape(meta['summary'])}">
+<!-- Built by docs/user-guide/build_guides.py from src/{path.name}. Do not edit by hand. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<style>{CSS}</style>
+<script>
+// Inside the docs hub the hub's own sidebar lists the guides, so the
+// left list shows only when the guide is opened in its own tab.
+try{{if(window.self!==window.top)document.documentElement.classList.add('embedded');}}catch(e){{document.documentElement.classList.add('embedded');}}
+</script>
+</head>
+<body>
+<div class="layout">
+<nav class="side" aria-label="User guides">{nav_html(guides, meta['slug'])}</nav>
+<main>
+<p class="crumbs"><span>User Guide</span><span>{html.escape(meta['portal'])}</span><span>{html.escape(meta['section'])}</span></p>
+<h1>{inline(meta['title'])}</h1>
+<p class="summary">{inline(meta['summary'])}</p>
+{content}
+<p class="updated">Last updated {updated}</p>
+</main>
+<aside class="rail"><nav class="toc" aria-label="On this page"><p><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2 4h1M2 8h1M2 12h1M6 4h8M6 8h8M6 12h8"/></svg>On this page</p><ul>{toc}</ul></nav>
+<section class="feedback" aria-label="Feedback"><p>Was this helpful?</p><div class="faces"><button type="button" data-v="yes" aria-label="Yes" title="Yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".14"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/><path d="M8.5 14.5c1 1.3 2.2 2 3.5 2s2.5-.7 3.5-2"/></svg></button><button type="button" data-v="meh" aria-label="Somewhat" title="Somewhat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".14"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/><path d="M9 15h6"/></svg></button><button type="button" data-v="no" aria-label="No" title="No"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".14"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/><path d="M8.5 16.5c1-1.3 2.2-2 3.5-2s2.5.7 3.5 2"/></svg></button></div><form class="comment"><textarea aria-label="Anything you'd like to add?" placeholder="Anything you'd like to add?"></textarea><button type="submit" disabled>Submit</button></form><p class="thanks">Thanks for your feedback.</p></section></aside>
+</div>
+<script>{TOC_JS}</script>
+</body>
+</html>
+"""
+    out = HERE / (path.stem + '.html')
+    out.write_text(page, encoding='utf-8', newline='\n')
+    print(f'  wrote {out.relative_to(HERE.parent.parent)}')
+    for w in warnings:
+        print(f'    warning: {w}')
+    return True
+
+
+def run(guide_dir, args):
+    """Build one product's guides: every guide, or the one named in args."""
+    configure(guide_dir)
+    only = args[0] if args else None
+    files = sorted(SRC.glob('*.md'))
+    if only:
+        files = [f for f in files if f.stem == only]
+        if not files:
+            sys.exit(f'No guide src/{only}.md')
+    if not files:
+        print('No guides in src/ yet.')
+        return
+    # Every page lists every guide, so the list is read from all of them.
+    guides = sorted((read_meta(f)[0] for f in sorted(SRC.glob('*.md'))),
+                    key=lambda g: (g['portal'], SECTIONS.index(g['section']),
+                                   int(g.get('order', 999)), g['title']))
+    ok = all([build(f, guides) for f in files])
+    sys.exit(0 if ok else 1)
+
+
+if __name__ == '__main__':
+    # python toolkit/user-guide/build_guides.py products/<product>/user-guide [slug]
+    if len(sys.argv) < 2:
+        sys.exit('Usage: build_guides.py <products/<product>/user-guide> [slug]')
+    run(sys.argv[1], sys.argv[2:])
