@@ -80,6 +80,14 @@ def configure(guide_dir):
         key, _, value = clean(line).partition(':')
         if value.strip():
             theme[key.strip()] = value.strip().strip('"').strip("'")
+    # Every product's guides take the product's own theme colour, so a product
+    # that has not set one is stopped rather than left on the shared default.
+    brand = theme.get('brand', '')
+    if not re.fullmatch(r'#[0-9a-fA-F]{6}', brand):
+        sys.exit(f'{yml_path}: set the product\'s theme colour, for example\n'
+                 f'  theme:\n    brand: "#616794"\n'
+                 f'Use the primary colour from the product\'s prototype (six-digit #rrggbb).'
+                 + (f' "{brand}" is not one.' if brand else ''))
     CSS = apply_theme(CSS_BASE, theme)
 
 
