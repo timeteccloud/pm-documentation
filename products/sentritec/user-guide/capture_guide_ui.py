@@ -22,10 +22,11 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SHOTS_DIR = HERE / 'shots'
+# The shared engine; shot lists may also import CLICK_TEXT / CLICK from it.
+sys.path.insert(0, str(HERE.parents[2] / 'toolkit' / 'screenshots'))
+# The product's own helpers (shots/_helpers.py), if it has any.
 sys.path.insert(0, str(SHOTS_DIR))
-import _helpers  # noqa: E402  loads the shared engine
-
-engine = _helpers.engine
+import capture as engine  # noqa: E402
 
 
 def guide_shots(guide):

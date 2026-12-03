@@ -49,7 +49,9 @@ relative to this repo's root (the repos are cloned next to pm-documentation).
   its `house-style.md`. A new product needs a `product.yml`, a `house-style.md`,
   and in `user-guide/` its guides (`src/`), a shot list per guide (`shots/`) and
   Sentritec's two short scripts, `build_guides.py` and `capture_guide_ui.py`,
-  copied unchanged.
+  copied unchanged. A shot list can import `CLICK_TEXT` and `CLICK` from the
+  shared engine (`from capture import CLICK_TEXT, CLICK`); `shots/_helpers.py`
+  is only for a product's own extra helpers and is optional.
 - SRS rules are not shared yet: they live in `products/<product>/srs/_template/`.
   Until they move to the toolkit, a product that needs an SRS starts by copying
   them from `products/sentritec/` and filling in its own house style.
