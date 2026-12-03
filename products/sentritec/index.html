@@ -794,10 +794,6 @@
     .home-tag.confirmed { background: #DCFCE7; color: #166534; }
     .home-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 22px; }
     @media (max-width: 900px) { .home-two { grid-template-columns: 1fr; } .home { padding: 28px 18px 48px; } }
-    /* At home the landing page is the whole page: no sidebar, no toolbar. */
-    body.at-home .layout { grid-template-columns: 1fr; }
-    body.at-home .sidebar, body.at-home .toolbar { display: none; }
-    body.at-home .preview { border: 0; box-shadow: none; background: var(--bg); }
 
     /* Responsive — stack on narrow screens */
     @media (max-width: 720px) {
@@ -897,7 +893,6 @@
             <button type="button" id="view-example" role="tab" aria-selected="false">Example</button>
           </div>
           <button class="btn" id="rev-btn" type="button" aria-expanded="false" aria-controls="hubRev" hidden>Revision history <span class="rev-n" id="rev-n"></span></button>
-          <button class="btn" id="home-btn" type="button" title="Back to the documentation home">Home</button>
           <a class="btn" id="open-new-tab" href="#" target="_blank" rel="noopener">Open in new tab</a>
           <button class="btn btn-icon" id="reload-btn" type="button" title="Reload preview" aria-label="Reload">&#x21bb;</button>
         </div>
@@ -1390,27 +1385,11 @@
           <div><h2>Specifications</h2><ul class="home-list">${srs.map(homeItem).join('')}</ul></div>
         </div>`;
       el.querySelectorAll('[data-home-folder]').forEach((b) =>
-        b.addEventListener('click', () => openFolder(b.dataset.homeFolder)));
+        b.addEventListener('click', () => setFolder(b.dataset.homeFolder)));
       el.querySelectorAll('[data-home-idx]').forEach((b) =>
         b.addEventListener('click', () => select(Number(b.dataset.homeIdx))));
     }
-    // Open a folder at its first document (cards on the home page, and the
-    // folder switch), so the hub never shows an empty viewer.
-    function openFolder(folder) {
-      setFolder(folder);
-      const first = TEMPLATES.find((t) => folderOf(t) === folder && !t.deprecated);
-      if (first) select(TEMPLATES.indexOf(first));
-    }
-
-    // The full-page landing page: no sidebar, no toolbar.
-    function goHome() {
-      resetPreview();
-      document.body.classList.add('at-home');
-    }
-
     renderHome();
-    if (!location.hash) document.body.classList.add('at-home');
-    document.getElementById('home-btn').addEventListener('click', goHome);
 
     function resetPreview() {
       activeIndex = -1;
@@ -1493,7 +1472,7 @@
     folderSwitch.addEventListener('click', () => toggleFolderMenu());
     folderMenu.querySelectorAll('button').forEach((b) => {
       b.addEventListener('click', () => {
-        openFolder(b.dataset.folder);
+        setFolder(b.dataset.folder);
         toggleFolderMenu(false);
       });
     });
@@ -1681,7 +1660,6 @@
     function select(idx) {
       const tpl = TEMPLATES[idx];
       if (!tpl) return;
-      document.body.classList.remove('at-home');
       if (idx !== activeIndex) activeVersionFile = null;
       activeIndex = idx;
       // A plain document click clears any highlighted FR.
