@@ -754,6 +754,19 @@
 
 
 
+    /* Per section, the illustration brings that kind of document forward and
+       fades the other two (filter, so it never fights the fade-in animation). */
+    .welcome-art .wa-sheet { transition: filter .35s ease; }
+    .empty[data-folder="user-guide"] .wa-left,
+    .empty[data-folder="user-guide"] .wa-right,
+    .empty[data-folder="srs"] .wa-front,
+    .empty[data-folder="srs"] .wa-right,
+    .empty[data-folder="mailers"] .wa-front,
+    .empty[data-folder="mailers"] .wa-left { filter: grayscale(1) opacity(.3); }
+    .empty[data-folder="srs"] .wa-left { filter: drop-shadow(0 10px 16px rgba(55, 60, 90, .2)); }
+    .empty[data-folder="mailers"] .wa-right { filter: drop-shadow(0 10px 16px rgba(55, 60, 90, .2)); }
+    .empty[data-folder="others"] .wa-sheet { filter: grayscale(.6) opacity(.55); }
+
     /* Tip under the welcome text. */
     .ws-tip { font-size: 12.5px; color: var(--text-muted); margin-top: 18px; animation: waFadeUp .6s .95s cubic-bezier(.2,.7,.3,1) both; }
     .ws-tip kbd { font: 600 11px ui-monospace, Consolas, monospace; padding: 1px 6px; border: 1px solid var(--border-strong);
@@ -1370,11 +1383,56 @@
       return t.folder || 'mailers';
     }
 
-    // One generic empty state for every folder — the folder switch
-    // just replays the entrance animation.
-    function updateEmptyState() {
+    // The screen shown before a document is opened: one per section, and
+    // the illustration brings that section's kind of document forward.
+    const EMPTY_TEXT = {
+      welcome: {
+        toolbar: 'Welcome',
+        title: 'Welcome to the Sentritec Knowledge Hub',
+        sub: 'All Sentritec One documents in one place.',
+        tip: 'Pick a document from the sidebar',
+      },
+      'user-guide': {
+        toolbar: 'User Guide',
+        title: 'User guides',
+        sub: 'Step-by-step help for admins: what to click to get each task done.',
+        tip: 'Pick a guide from the sidebar',
+      },
+      srs: {
+        toolbar: 'SRS',
+        title: 'Software requirement specifications',
+        sub: 'What each Sentritec One module must do: its requirements, rules and data.',
+        tip: 'Pick a specification from the sidebar',
+      },
+      mailers: {
+        toolbar: 'Mailer Templates',
+        title: 'Mailer templates',
+        sub: 'The emails Sentritec One sends. Each opens as a template, with an example beside it.',
+        tip: 'Pick an email from the sidebar',
+      },
+      others: {
+        toolbar: 'Others',
+        title: 'Other references',
+        sub: 'Links, empty states and standalone pages that support the documents.',
+        tip: 'Pick a page from the sidebar',
+      },
+    };
+
+    function updateEmptyState(folder) {
       const el = document.getElementById('empty-state');
       if (!el) return; // a preview has already replaced it
+      const key = EMPTY_TEXT[folder] ? folder : 'welcome';
+      const text = EMPTY_TEXT[key];
+      el.dataset.folder = key;
+      // Draw the section's own document last, so it sits on top of the others.
+      const art = el.querySelector('.welcome-art');
+      const lead = art && art.querySelector({ srs: '.wa-left', mailers: '.wa-right' }[key] || '.wa-front');
+      if (lead) art.insertBefore(lead, art.querySelector('.wa-sparkles'));
+      document.getElementById('empty-title').textContent = text.title;
+      document.getElementById('empty-sub').textContent = text.sub;
+      const tip = el.querySelector('.ws-tip');
+      if (tip) tip.innerHTML = text.tip + ', or press <kbd>/</kbd> to search';
+      toolbarTitle.textContent = text.toolbar;
       el.classList.remove('rise');
       void el.offsetWidth; // restart the animation
       el.classList.add('rise');
