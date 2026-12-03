@@ -6,7 +6,8 @@ name: Sentritec One
 owner: Aisyah Razali               # settles open questions and confirms documents
 
 sources:
-  prototype: ../SentriTec          # prototype repo (frontend/ inside it)
+  prototype: ../SentriTec          # github.com/timeteccloud/prototype-sentritec (frontend/ inside it).
+                                   # Read as checked out, including work not yet committed (Aisyah works on branch Aisyah).
   # Live repos. Cloned under these folder names: on Windows "sentritec" would
   # clash with the "SentriTec" prototype folder.
   web: ../sentritec-web            # github.com/timeteccloud/sentritec, branch master
@@ -18,10 +19,10 @@ branches:
   web: master
   mobile: main
 
-# Which sources each kind of document is written from.
+# Which sources each kind of document is written from (names from sources:).
 documents:
-  srs: prototype                   # the SRS specifies the product before it is built
-  user-guide: web, mobile          # guides describe what customers actually get
+  srs: prototype                   # prototype-sentritec — the SRS specifies the product before it is built
+  user-guide: web, mobile          # sentritec (web portal) + sentritec-mobile (Sentritec Pass) — what customers actually get
 
 screenshots:
   prototype:
