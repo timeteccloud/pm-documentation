@@ -753,6 +753,10 @@
     }
 
 
+    /* Welcome sidebar: one row per section, with what it holds. */
+    .section-link { flex-direction: column; align-items: flex-start; gap: 2px; padding-top: 9px; padding-bottom: 9px; }
+    .section-link .section-meta { font-size: 12px; color: var(--text-muted); font-weight: 400; }
+
     /* Welcome screen (the empty state): an illustration of the hub's three
        kinds of document, floating, with the brand colour of Sentritec One. */
     .empty { --wa-brand: #616794; --wa-soft: #ECEDF4; gap: 6px; padding: 24px; text-align: center; }
@@ -821,13 +825,14 @@
           <img class="brand-icon" src="images/brand/sentritec-docs-icon.svg" alt="">
           <svg class="panel-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9H9.5V20H5.5A2.5 2.5 0 0 1 3 17.5V9Z" fill="#616794" stroke="none"></path><rect x="3" y="4" width="18" height="16" rx="2.5"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9.5" y1="9" x2="9.5" y2="20"></line></svg>
         </button>
-        <h1 class="sidebar-title" id="folder-title">SRS</h1>
+        <h1 class="sidebar-title" id="folder-title">Welcome</h1>
         <button class="folder-switch" id="folder-switch" type="button" title="Change folder" aria-haspopup="listbox" aria-expanded="false">
           <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="7 9 12 4 17 9"></polyline><polyline points="7 15 12 20 17 15"></polyline></svg>
         </button>
         <div class="folder-menu" id="folder-menu" role="listbox" hidden>
+          <button type="button" data-folder="welcome" class="active" role="option">Welcome</button>
           <button type="button" data-folder="user-guide" role="option">User Guide</button>
-          <button type="button" data-folder="srs" class="active" role="option">SRS (Software Requirement)</button>
+          <button type="button" data-folder="srs" role="option">SRS (Software Requirement)</button>
           <button type="button" data-folder="mailers" role="option">Mailer Templates</button>
           <button type="button" data-folder="others" role="option">Others</button>
         </div>
@@ -940,7 +945,7 @@
             </g>
           </svg>
           <strong id="empty-title">Welcome to the Sentritec Knowledge Hub</strong>
-          <span id="empty-sub">Specifications, user guides and email templates for Sentritec One, in one place.</span>
+          <span id="empty-sub">All Sentritec One documents in one place.</span>
           <span class="welcome-hint"><span class="wh-arrow" aria-hidden="true">&larr;</span> Choose a document from the sidebar to get started</span>
         </div>
       </div>
@@ -1349,7 +1354,8 @@
     // "SRS (Software Requirement)" label in its button text.
     const FOLDERS = { 'user-guide': 'User Guide', mailers: 'Mailer Templates', srs: 'SRS', others: 'Others' };
     // SRS is the hub's default view; switch folders via the header.
-    let currentFolder = 'srs';
+    // null = the welcome state: the sidebar lists the sections themselves.
+    let currentFolder = null;
     const folderSwitch = document.getElementById('folder-switch');
     const folderMenu = document.getElementById('folder-menu');
     const folderTitle = document.getElementById('folder-title');
@@ -1431,10 +1437,10 @@
     deprecatedDialog.addEventListener('click', (e) => { if (e.target === deprecatedDialog) deprecatedDialog.close(); });
 
     function setFolder(folder) {
-      if (!FOLDERS[folder]) return;
-      currentFolder = folder;
+      if (folder !== 'welcome' && !FOLDERS[folder]) return;
+      currentFolder = folder === 'welcome' ? null : folder;
       updateDeprecatedFooter();
-      folderTitle.textContent = FOLDERS[folder];
+      folderTitle.textContent = currentFolder ? FOLDERS[folder] : 'Welcome';
       folderMenu.querySelectorAll('button').forEach((b) => {
         b.classList.toggle('active', b.dataset.folder === folder);
       });
@@ -1463,14 +1469,41 @@
       if (e.key === 'Escape' && !folderMenu.hidden) toggleFolderMenu(false);
     });
 
+    // What each section holds, shown under its name in the welcome sidebar.
+    const SECTION_DESC = {
+      'user-guide': 'Step-by-step help for admins',
+      srs: 'Software requirement specifications',
+      mailers: 'Emails Sentritec One sends',
+      others: 'Reference pages',
+    };
+
     function renderSidebar(query = '') {
       const q = query.trim().toLowerCase();
+
+      // Welcome state with no search: list the sections themselves.
+      if (currentFolder === null && !q) {
+        list.innerHTML = '';
+        const heading = document.createElement('div');
+        heading.className = 'category';
+        heading.textContent = 'Sections';
+        list.appendChild(heading);
+        ['user-guide', 'srs', 'mailers', 'others'].forEach((f) => {
+          const n = TEMPLATES.filter((t) => folderOf(t) === f && !t.deprecated).length;
+          const btn = document.createElement('button');
+          btn.className = 'template-link section-link';
+          btn.innerHTML = '<span class="doc-label">' + escapeHtml(FOLDERS[f]) + '</span>'
+            + '<span class="section-meta">' + escapeHtml(SECTION_DESC[f] || '') + ' &middot; ' + n + '</span>';
+          btn.addEventListener('click', () => setFolder(f));
+          list.appendChild(btn);
+        });
+        return;
+      }
 
       // Filter to the active folder, then by label / file / category /
       // description match.
       const filtered = TEMPLATES
         .map((t, i) => ({ ...t, _idx: i }))
-        .filter((t) => folderOf(t) === currentFolder)
+        .filter((t) => currentFolder === null || folderOf(t) === currentFolder)
         .filter((t) => !t.deprecated)
         .filter((t) => {
           if (!q) return true;
