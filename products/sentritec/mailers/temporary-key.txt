@@ -1,0 +1,22 @@
+Subject: Your access key for {{HOST_ORG}}
+
+Dear {{RECIPIENT_NAME}},
+
+Your temporary key is ready. Use the QR code or PIN below to access {{HOST_ORG}}.
+
+{{RECIPIENT_NAME}}
+{{ACCESS_PURPOSE}} - {{VALIDITY_RANGE}}
+
+QR code: {{QR_URL}}
+PIN: {{PIN_DIGITS}}
+
+How to use your key:
+1. Save this email or take a screenshot before you arrive - you'll need the QR or PIN at the door.
+2. At the reader, hold the QR up to scan, or enter the PIN on the keypad.
+3. Your key is personal to you and stops working after {{VALIDITY_END}}. Please don't share it with anyone else.
+
+This message was sent on behalf of {{HOST_ORG}}. Please do not reply to this email.
+
+View online: {{VIEW_ONLINE_URL}}
+
+Sentritec (c) {{COPYRIGHT_YEAR}}. All Rights Reserved.

@@ -1,0 +1,17 @@
+Subject: You're invited to join Sentritec Pass
+
+Dear {{USER_NAME}},
+
+You're receiving this email because you've been added as an access user at {{ORG_NAME}}. Download Sentritec Pass on your phone to unlock doors, see live access events, and manage your guests - all from one app.
+
+Sign in with: {{USER_EMAIL}}
+
+Download Sentritec Pass:
+Google Play: {{PLAY_STORE_URL}}
+App Store: {{APP_STORE_URL}}
+
+This message was sent on behalf of {{INVITER_ORG}}. Please do not reply to this email.
+
+View online: {{VIEW_ONLINE_URL}}
+
+Sentritec (c) {{COPYRIGHT_YEAR}}. All Rights Reserved.

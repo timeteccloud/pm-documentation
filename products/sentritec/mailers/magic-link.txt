@@ -1,0 +1,16 @@
+Subject: Sign in to your account
+
+Hi {{USER_NAME}},
+
+Use the link below to sign in to Sentritec.
+
+Sign in:
+{{SIGN_IN_URL}}
+
+This link expires in 15 minutes and can only be used once.
+
+If you didn't request this email, you can safely ignore it. The link will expire on its own.
+
+View online: {{VIEW_ONLINE_URL}}
+
+Sentritec (c) {{COPYRIGHT_YEAR}}. All Rights Reserved.

@@ -1,0 +1,39 @@
+Subject: Preview the new Sentritec portal
+
+The new Sentritec, first in your hands
+
+Here's an early preview of Sentritec One (web) and Sentritec Pass (mobile) - yours to try first.
+
+What to try:
+
+- Sites
+  Add your physical access locations - site, buildings, and floors.
+- Devices
+  Add access devices into your organization.
+- Users
+  Add a user, put them in a group, and give them credentials.
+  Using an identity provider? Try SSO and auto-provisioning.
+- Doors & Access Levels
+  Add doors, create access levels, and assign user groups.
+- Temporary Keys
+  Issue a temporary key and share it with a visitor or contractor.
+  Works on QR-capable readers - Access Core Pro and Face Core.
+- Settings
+  Explore company info, app rules, and sign-in options.
+  Set up geofencing and WiFi networks to limit where mobile unlock works.
+- Sentritec Pass - Mobile App
+  Download the app and unlock a door with your phone.
+
+Please skip for now: Dashboard, Schedules, Lockdowns, Event Log, Audit Trail, and Reports - we're still putting the finishing touches on these, and they'll be worth the wait.
+
+Download Sentritec Pass:
+Google Play: {{PLAY_STORE_URL}}
+App Store: {{APP_STORE_URL}}
+
+Loved something? Stuck somewhere? Tell us everything: {{FEEDBACK_EMAIL}}
+
+This message was sent on behalf of {{SENDER_ORG}}. Please do not reply to this email.
+
+View online: {{VIEW_ONLINE_URL}}
+
+Sentritec (c) {{COPYRIGHT_YEAR}}. All Rights Reserved.
