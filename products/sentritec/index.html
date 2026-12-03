@@ -1909,13 +1909,13 @@
 
     /** The file the preview shows for `tpl`: a chosen snapshot, else
      *  the Example sibling in Example mode, else the document itself. */
-    // "Open in new tab": a user guide opens its own page, which has its own
-    // list of guides. Every other document opens the reader view of this hub
-    // (index.html?reader#<file>): the same left list, for that type only.
-    // An older version or a mailer's example opens as the file itself.
+    // "Open in new tab": a notification page opens the reader view of this
+    // hub (index.html?reader#<file>), so its list of modules stays on the
+    // left. Every other document opens as the file itself: a user guide has
+    // its own list of guides, and an SRS or mailer stands alone.
     function newTabHref(tpl) {
       const file = fileFor(tpl);
-      if (folderOf(tpl) === 'user-guide' || file !== tpl.file) return file;
+      if (folderOf(tpl) !== 'notifications' || file !== tpl.file) return file;
       return location.pathname + '?reader#' + encodeURIComponent(tpl.file);
     }
 
