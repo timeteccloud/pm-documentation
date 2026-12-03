@@ -1,0 +1,39 @@
+# Toolkit
+
+Tools every product shares. Each tool reads the product's settings from
+`products/<product>/product.yml`, so a new product reuses the tool as it is and
+changes only its own `product.yml`.
+
+| Tool | What it does | Settings it reads in `product.yml` |
+| --- | --- | --- |
+| `product.py` | Reads a product's `product.yml`. Every other tool uses it. | — |
+| `user-guide/build_guides.py` | Builds the user guides from Markdown into HTML pages, and stops on a banned word. | `user_guide_sections`, `theme: brand` |
+| `user-guide/user-guide.css` | The look of every product's user guides, in the product's theme colour. | `theme: brand` |
+| `user-guide/rules/` | The writing rules for user guides. A product adds its own names in its `house-style.md`. | — |
+| `user-guide/export_csv_templates.py` | Copies the CSV templates a guide offers for download, straight from the source code. | `sources`, `csv_templates` |
+| `screenshots/capture.py` | Takes real screenshots with headless Chrome, crops them and saves them as WebP. A product keeps only its list of shots. | `sources` (it shoots a build of the prototype) |
+| `notifications/build_list.py` | Builds one notification page per module from `notifications.json`, and lists the pages in the docs hub. | `name`, `theme: brand` |
+
+## Run a tool
+
+Every tool takes the product's folder:
+
+```
+python toolkit/user-guide/build_guides.py products/sentritec/user-guide
+python toolkit/user-guide/export_csv_templates.py products/sentritec
+python toolkit/notifications/build_list.py products/sentritec
+```
+
+A product's own `user-guide/build_guides.py` and `user-guide/capture_guide_ui.py`
+are short wrappers around these tools, so a product can also run them from its
+own folder.
+
+Each tool explains its options and input format at the top of its file.
+
+## Changing a tool
+
+A change here changes every product's documents. Rebuild each product's
+documents after the change and check them before you merge.
+
+You need Python 3 and Google Chrome. The screenshot engine also needs Pillow
+(`pip install pillow`).
