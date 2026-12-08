@@ -21,7 +21,7 @@ and its house style says where in the code to look for each module.
 
 Read these in full, every time:
 
-1. `.claude/skills/write-srs/references/writing-rules.md`. Its ✅/❌ examples are the owner's past corrections, and they show what gets caught.
+1. `.claude/skills/write-srs/references/writing-rules.md`. Its Use and Not examples are the owner's past corrections, and they show what gets caught.
 2. `products/<product>/house-style/srs.md`
 3. `.claude/skills/write-srs/references/methods/behaviour.md` and `rules-and-data.md` — how FRs, paths, rules and the data model are written
 
@@ -66,7 +66,7 @@ Keep each proposed rewrite in the house style: plain words, one idea per sentenc
 
 Then list:
 
-- **Lessons to add**: findings that are a new kind of mistake not yet shown as an example in writing-rules.md. Give one ✅/❌ line each and name the rule it goes under — or say "new rule" and why no existing rule covers it — so Aisyah can approve adding it (see "Updating these rules" in writing-rules.md).
+- **Lessons to add**: findings that are a new kind of mistake not yet shown as an example in writing-rules.md. Give one Use and Not line each and name the rule it goes under — or say "new rule" and why no existing rule covers it — so Aisyah can approve adding it (see "Updating these rules" in writing-rules.md).
 - **Same issue in other drafts**: other draft SRSs (`draft: true`) where the same pattern appears, with file and line.
 
 Report at most 40 findings. If there are more, say how many are left and which kinds they are.

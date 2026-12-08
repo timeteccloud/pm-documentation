@@ -27,43 +27,43 @@ SRS until the decision owner approves it.
 ## Steps
 
 1. **List the states.** Every thing the rule touches, and every state it can be in.
-   ✅ `Person: not on the list · Unknown · Safe` ❌ `a person is tracked`
+   **Use:** `Person: not on the list · Unknown · Safe` **Not:** `a person is tracked`
 2. **Walk actor × event × timing.** Each actor, each thing they can do, before,
    during and after the process.
-   ✅ `Ali taps I'm safe — before start / while running / after end`
+   **Use:** `Ali taps I'm safe — before start / while running / after end`
 3. **Every case ends in a defined state, for a stated reason.** No case falls
    through.
-   ✅ `Not on the list + taps I'm safe → added, Safe, "Added by check-in"`
-   ❌ the rule says what happens on the list and nothing about off it
+   **Use:** `Not on the list + taps I'm safe → added, Safe, "Added by check-in"`
+   **Not:** the rule says what happens on the list and nothing about off it
 4. **Run the traps** (below) against every rule.
 5. **Test each new or changed rule against the existing ones**, in this SRS and
    in the sibling SRSs it touches. Two rules that give one case two answers are a
-   gap. ✅ `one rule: the latest event determines the status; another: Safe is
+   gap. **Use:** `one rule: the latest event determines the status; another: Safe is
    final → which applies when Ali is Safe and then enters again?`
 6. **Flag loose terms.** A term two readers could draw differently gets a
    definition, stated once.
-   ✅ `access to the site = an access level with at least one door on that site`
-   ❌ `users at the site`
+   **Use:** `access to the site = an access level with at least one door on that site`
+   **Not:** `users at the site`
 7. **Simplify.** A fix per gap piles up rules. Group the cases by their answer;
    where several share an answer, one general rule replaces their rules. Prefer
    one rule with no exceptions over several special cases. Count the rules before
    and after.
-   ✅ `the latest event decides the status` ❌ a precedence table with a row for each pair of states
-   ✅ `everyone starts Unknown` ❌ `Safe at the start if an Exit Door was used before it, unless …`
+   **Use:** `the latest event decides the status` **Not:** a precedence table with a row for each pair of states
+   **Use:** `everyone starts Unknown` **Not:** `Safe at the start if an Exit Door was used before it, unless …`
 8. **Say where each fix goes**, by the routing in `rules-and-data.md` (step 4):
    a path in FR-NN, an exception inside BR-NN, a new BR, or a decision-table row.
 
 ## Traps
 
-- **Switched off** — a setting, toggle or permission is off. ✅ `check-in unchecked → no prompt; Add person is the fallback`
-- **Missing data** — no reader, no record, no app, no network. ✅ `left by a door with no reader`
-- **Not in the system** — a person or thing with no record. ✅ `contractor → Add person takes a typed name`
-- **Duplicate** — the same thing twice. ✅ `already on the list → not offered`
-- **Wrong input** — a mis-tap, a lie, a stale screen. ✅ `taps I'm safe from home → added as Safe, labelled; harmless`
-- **At the same time** — two processes or two actors at once. ✅ `two sites run roll calls → one prompt per site`
-- **Too late / too early** — an action after the end or before the start. ✅ `tap after end → prompt closed; ended report never changes`
-- **On the boundary** — exactly at a limit. ✅ `starts exactly at 08:00 → counts from yesterday`
-- **The safe default** — when unsure, which state protects people? ✅ `unsure → remains Unknown, never removed silently`
+- **Switched off** — a setting, toggle or permission is off. **Use:** `check-in unchecked → no prompt; Add person is the fallback`
+- **Missing data** — no reader, no record, no app, no network. **Use:** `left by a door with no reader`
+- **Not in the system** — a person or thing with no record. **Use:** `contractor → Add person takes a typed name`
+- **Duplicate** — the same thing twice. **Use:** `already on the list → not offered`
+- **Wrong input** — a mis-tap, a lie, a stale screen. **Use:** `taps I'm safe from home → added as Safe, labelled; harmless`
+- **At the same time** — two processes or two actors at once. **Use:** `two sites run roll calls → one prompt per site`
+- **Too late / too early** — an action after the end or before the start. **Use:** `tap after end → prompt closed; ended report never changes`
+- **On the boundary** — exactly at a limit. **Use:** `starts exactly at 08:00 → counts from yesterday`
+- **The safe default** — when unsure, which state protects people? **Use:** `unsure → remains Unknown, never removed silently`
 
 ## Shape
 
@@ -72,7 +72,7 @@ One table, most serious first, at most 20 findings:
 | # | Situation | Gap | Proposed fix | Where the fix goes |
 
 Every situation is concrete and names an actor (the house persona in
-the house style). ✅ `Ali taps I'm safe after the roll call ends` ❌ `late check-ins`
+the house style). **Use:** `Ali taps I'm safe after the roll call ends` **Not:** `late check-ins`
 
 Then:
 

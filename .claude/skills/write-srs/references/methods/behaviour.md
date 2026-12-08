@@ -23,7 +23,7 @@ Read these before writing a word:
 
 ## Steps
 
-1. **Name the FR** with a verb phrase. ✅ `Add user` ❌ `User creation`
+1. **Name the FR** with a verb phrase. **Use:** `Add user` **Not:** `User creation`
 2. **Write the claim** from the screen: what the actor can do, in on-screen
    order, including row actions. Add at most one sentence for the limit the
    reader asks about next. Nothing the screen does not show.
@@ -64,12 +64,12 @@ Read these before writing a word:
 **A path** is `Condition → result.`, with the arrow written `{B}` in the generator.
 
 - **Condition** — the state or action that makes this path differ from the main
-  steps. ✅ `No group is selected` · `Ali holds a custom role`
+  steps. **Use:** `No group is selected` · `Ali holds a custom role`
 - **Result** — what the actor sees, then what the system saves, sends or refuses.
   Not "what the user sees": the actor is usually an admin, and a user is someone
   else.
-  - Alternate path: a valid result. ✅ `→ the user is created without access to any door.`
-  - Error path: nothing is saved. ✅ `→ the field is outlined in red and nothing is created.`
+  - Alternate path: a valid result. **Use:** `→ the user is created without access to any door.`
+  - Error path: nothing is saved. **Use:** `→ the field is outlined in red and nothing is created.`
 
 ## Model
 
@@ -85,19 +85,19 @@ For a view-only FR, the model is **FR-01 View user list** in the same file.
 Only the rules this method adds to the principles.
 
 - The claim's limit sentence answers the question the reader asks next.
-  ✅ `An admin's name and email are changed in the Users module, not on the Admins tab.`
-  ❌ `On an admin who already holds access, only the role can be changed.`
-- Main steps are actions only. ❌ toast text · counts
+  **Use:** `An admin's name and email are changed in the Users module, not on the Admins tab.`
+  **Not:** `On an admin who already holds access, only the role can be changed.`
+- Main steps are actions only. **Not:** toast text · counts
 - Two symptoms on two screens are two paths.
-  ✅ `Ali holds a custom role → Full Access Admin is hidden from the Role options.` and, separately, `Ali holds a custom role → Edit admin is disabled on every row whose Admin Role is Full Access Admin.`
-  ❌ both in one path
+  **Use:** `Ali holds a custom role → Full Access Admin is hidden from the Role options.` and, separately, `Ali holds a custom role → Edit admin is disabled on every row whose Admin Role is Full Access Admin.`
+  **Not:** both in one path
 - A path and a rule pair when the rule states the law and the path shows it on screen (`an end date is required` / `the field is outlined in red`). A path that only repeats a rule is deleted, and the rule is linked.
-  ❌ `Ali holds a custom role → every permission his own role does not grant is disabled.` (repeated BR-08 and BR-22; nothing was refused)
+  **Not:** `Ali holds a custom role → every permission his own role does not grant is disabled.` (repeated BR-08 and BR-22; nothing was refused)
 - A failure the prototype cannot show is the agreed behaviour, or `Not yet settled`.
-- A note for developers sits right after the statement it concerns. ✅ `Note for developers: the role editor does not list a Roll Call permission yet. Add it under Reports in Roles & Permissions.`
+- A note for developers sits right after the statement it concerns. **Use:** `Note for developers: the role editor does not list a Roll Call permission yet. Add it under Reports in Roles & Permissions.`
 - A note for readers is short and plain.
-  ✅ `Note: This list shows only people the system has recorded. Wardens must still check every floor.`
-  ❌ `The roll call list shows the people the system has recorded. It does not replace a physical sweep of each floor by the wardens.` (formal words)
+  **Use:** `Note: This list shows only people the system has recorded. Wardens must still check every floor.`
+  **Not:** `The roll call list shows the people the system has recorded. It does not replace a physical sweep of each floor by the wardens.` (formal words)
 - A note is not a revision note. `--note` goes in the revision history, not on the page.
 - A fact the reader can act on is a business rule, not a note for readers.
 

@@ -53,13 +53,13 @@ correctly on the first read? If not, it is not done.
 - **G-1:** No exclamation points.
 - **G-2:** Contractions: not yet settled. Aisyah Razali settles it. The confirmed
   SRSs use none.
-- **G-3:** No "please". ✅ "The admin clicks Save." ❌ "Please click Save."
-- **G-26:** Present tense, no "shall", "will" or "should". ✅ "The system sends."
-  ❌ "The system shall send."
-- **G-27:** Describe, don't instruct. ✅ "The admin can schedule a notification."
-  ❌ "Add a Notification section."
-- **G-28:** Say who does what, not what something "means". ✅ "The admin edits the
-  role and unchecks the permission." ❌ "Withholding it means unchecking it."
+- **G-3:** No "please". **Use:** "The admin clicks Save." **Not:** "Please click Save."
+- **G-26:** Present tense, no "shall", "will" or "should". **Use:** "The system sends."
+  **Not:** "The system shall send."
+- **G-27:** Describe, don't instruct. **Use:** "The admin can schedule a notification."
+  **Not:** "Add a Notification section."
+- **G-28:** Say who does what, not what something "means". **Use:** "The admin edits the
+  role and unchecks the permission." **Not:** "Withholding it means unchecking it."
 - **G-29:** No file paths, routes, code or component names.
 
 ---
@@ -68,10 +68,10 @@ correctly on the first read? If not, it is not done.
 
 - **G-4:** Use the terms in the tables in this section.
 - **G-5:** No filler: "simply", "easily", "just", "basically", "actually",
-  "obviously", "of course". ✅ "Run the import." ❌ "Simply run the import."
+  "obviously", "of course". **Use:** "Run the import." **Not:** "Simply run the import."
 - **G-6:** No time anchors: "currently", "at present", "is now available". A UI
-  label keeps its words. ✅ "Send invitation mailer now". "New" meaning "did not
-  exist before" is fine. ✅ "new users".
+  label keeps its words. **Use:** "Send invitation mailer now". "New" meaning "did not
+  exist before" is fine. **Use:** "new users".
 - **G-7:** "Click", not "click on".
 - **G-30:** One verb per control: **clicks** a button, link or icon · **selects**
   an option or row · **checks** a checkbox · **toggles** a switch.
@@ -90,9 +90,9 @@ correctly on the first read? If not, it is not done.
   | confers, immutable, utilise, commence, ascertain | grants, cannot be changed, use, start, check |
   | as described below, as shown below | a link to the FR or BR |
 
-- **G-33:** The short common word. ✅ "sends", "grants". ❌ "blasts", "confers".
-- **G-34:** UI names letter for letter. ✅ "Status". ❌ "account state".
-- **G-35:** State words match the UI. ✅ "enabled", "disabled". ❌ "on", "off".
+- **G-33:** The short common word. **Use:** "sends", "grants". **Not:** "blasts", "confers".
+- **G-34:** UI names letter for letter. **Use:** "Status". **Not:** "account state".
+- **G-35:** State words match the UI. **Use:** "enabled", "disabled". **Not:** "on", "off".
 - **G-36:** A dropdown has options; a table is a list.
 
 | Term | Use | Don't use |
@@ -108,17 +108,17 @@ correctly on the first read? If not, it is not done.
 
 - **G-37:** One idea per sentence. Split a semicolon or a mid-sentence aside into
   two sentences.
-- **G-38:** No "it", "both" or "here" that could mean two things. ✅ "the Admins
-  and Roles & Permissions tabs". ❌ "both tabs".
-- **G-39:** Name the actor, object and recipient. ✅ "grant portal access to an
-  existing user". ❌ "grant portal access".
-- **G-40:** Give a status its consequence. ✅ "Pending — invited, cannot sign in yet".
+- **G-38:** No "it", "both" or "here" that could mean two things. **Use:** "the Admins
+  and Roles & Permissions tabs". **Not:** "both tabs".
+- **G-39:** Name the actor, object and recipient. **Use:** "grant portal access to an
+  existing user". **Not:** "grant portal access".
+- **G-40:** Give a status its consequence. **Use:** "Pending — invited, cannot sign in yet".
 - **G-41:** For two things easily confused, say what each does not affect.
-  ✅ "Revoking portal access leaves door access untouched."
-- **G-42:** Use the UI's word for the action. ✅ "unchecks an admin to remove their
-  admin access". ❌ "unchecks an admin to take it away".
-- **G-43:** Numbers have units; limits have boundaries. ✅ "six events", "after
-  three letters". ❌ "a few", "when enough is typed".
+  **Use:** "Revoking portal access leaves door access untouched."
+- **G-42:** Use the UI's word for the action. **Use:** "unchecks an admin to remove their
+  admin access". **Not:** "unchecks an admin to take it away".
+- **G-43:** Numbers have units; limits have boundaries. **Use:** "six events", "after
+  three letters". **Not:** "a few", "when enough is typed".
 - **G-44:** Items in one list share one subject and one direction.
 - **G-45:** For a value that never changes, write "always".
 
@@ -157,7 +157,7 @@ correctly on the first read? If not, it is not done.
   "To …". One sentence each.
 - **G-59:** 1.2 Scope says what is covered and names the document that covers the
   rest.
-- **G-60:** One FR per behaviour, named with a verb. ✅ "Add a user". ❌ "User
+- **G-60:** One FR per behaviour, named with a verb. **Use:** "Add a user". **Not:** "User
   creation".
 
 ### The FR block
@@ -174,7 +174,7 @@ Model every FR on FR-01 (View user list) in the Users SRS.
   | Alternate paths | Another valid route with a result: Cancel, empty list. |
   | Error paths | The user is stopped and nothing is saved. Left out if none. |
 
-- **G-62:** A postcondition names the column that shows the result. ✅ "Its Last
+- **G-62:** A postcondition names the column that shows the result. **Use:** "Its Last
   Modified shows the admin who saved it, with the date and time."
 - **G-63:** The document agrees with itself: the FR's actor is the actor in its text.
 
@@ -186,8 +186,8 @@ Model every FR on FR-01 (View user list) in the Users SRS.
 
 ### Business rules and decision tables
 
-- **G-67:** A rule's title names what it governs. ✅ "Deleting a role that admins
-  hold". ❌ "Deleting a held role settles what happens to its admins".
+- **G-67:** A rule's title names what it governs. **Use:** "Deleting a role that admins
+  hold". **Not:** "Deleting a held role settles what happens to its admins".
 - **G-68:** A status is one rule, one line per value: **Value** — cause; effect.
 - **G-69:** A decision table opens with its result, puts inputs before the result,
   and uses UI values, not True / False.
@@ -198,9 +198,9 @@ Model every FR on FR-01 (View user list) in the Users SRS.
 ### Data model and glossary
 
 - **G-70:** List every field the record holds, one sentence each, linking its rule.
-  ✅ "The role may see the feature. See BR-09." Mark derived fields **Derived**.
+  **Use:** "The role may see the feature. See BR-09." Mark derived fields **Derived**.
 - **G-71:** A glossary entry defines a thing in one sentence, plus at most one that
-  prevents a misreading. ✅ "Admin — A user who operates the portal. Every admin is
+  prevents a misreading. **Use:** "Admin — A user who operates the portal. Every admin is
   also a user in Users."
 
 ---
@@ -210,10 +210,10 @@ Model every FR on FR-01 (View user list) in the Users SRS.
 In an SRS, procedures are an FR's main steps.
 
 - **G-18:** Number the steps. A single step takes a bullet.
-- **G-19:** Location before action. ✅ "On the Admins tab, the admin clicks Add."
-- **G-20:** One action per step. ✅ "Admin clicks Save." ❌ "Admin clicks Save, and
+- **G-19:** Location before action. **Use:** "On the Admins tab, the admin clicks Add."
+- **G-20:** One action per step. **Use:** "Admin clicks Save." **Not:** "Admin clicks Save, and
   then clicks OK."
-- **G-21:** Name the actor in each step. ✅ "Admin clicks Save." ❌ "Click Save."
+- **G-21:** Name the actor in each step. **Use:** "Admin clicks Save." **Not:** "Click Save."
 
 ## Content types and templates
 
@@ -230,14 +230,14 @@ branches), spec table, screens, data model, business rules.
 ## Accessible writing
 
 - **G-22:** Every diagram gets one sentence of alt text.
-- **G-23:** Name the element, not its colour or position. ✅ "Save". ❌ "the green
+- **G-23:** Name the element, not its colour or position. **Use:** "Save". **Not:** "the green
   button", "the panel on the right".
 - G-16 applies here too: link text says where the link goes.
 
 ## Inclusive language
 
 - **G-24:** Use "they" for anyone unnamed. Ali is "he".
-- **G-25:** No ableist or violent idioms. ✅ "confirmation check". ❌ "sanity check".
+- **G-25:** No ableist or violent idioms. **Use:** "confirmation check". **Not:** "sanity check".
 
 ---
 

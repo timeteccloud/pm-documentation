@@ -19,16 +19,16 @@ house style.
 - One idea per sentence.
 - No filler and no reassurance: no "simply", "just", "easily", "please".
 
-✅ `Click **Save**.`
-❌ `Simply click on the Save button and you're done!`
+**Use:** `Click **Save**.`
+**Not:** `Simply click on the Save button and you're done!`
 
 ## Choices
 
 - When the reader can do something more than one way, list the ways, each
   linked to its section. Don't narrate them as a sequence.
 
-✅ `There are three ways to sign in: …` followed by a linked list.
-❌ `After you enter your email, you sign in with a link or with your password. You can also sign in with Google.`
+**Use:** `There are three ways to sign in: …` followed by a linked list.
+**Not:** `After you enter your email, you sign in with a link or with your password. You can also sign in with Google.`
 
 ## Every step has a source
 
@@ -46,14 +46,14 @@ house style.
 - Only requirements go here. Facts about the page (its tabs, how to open it)
   go in the overview.
 
-✅ `You need an admin role that includes permission on **Users**. If you are not sure, ask your Full Access Admin.`
-❌ `Your admin role allows **Users**.`
+**Use:** `You need an admin role that includes permission on **Users**. If you are not sure, ask your Full Access Admin.`
+**Not:** `Your admin role allows **Users**.`
 
 - Two or more prerequisites: say "You need:" once, then list the items. Don't
   start every bullet with "You need".
 
-✅ `You need:` · `- **Full Access Admin**, or a role that includes permission on …` · `- the serial number on each device's label`
-❌ `- You need an admin role that … - You need the serial number … - You need a list of …`
+**Use:** `You need:` · `- **Full Access Admin**, or a role that includes permission on …` · `- the serial number on each device's label`
+**Not:** `- You need an admin role that … - You need the serial number … - You need a list of …`
 
 ## UI names
 
@@ -90,8 +90,8 @@ One verb per kind of control:
 | Text field | **Enter** (what to type) |
 | Mobile screen | **Tap** |
 
-✅ `Turn on **Door access**.`
-❌ `Toggle the Door Access switch.`
+**Use:** `Turn on **Door access**.`
+**Not:** `Toggle the Door Access switch.`
 
 ## Results
 

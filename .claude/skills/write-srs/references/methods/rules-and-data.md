@@ -38,14 +38,14 @@ repeat them.
    - what a date in the past or the future does to it.
 4. **Place each edge case.** Ask: would it still be true on a different screen?
    - **No** → an alternate or error path in that FR (`behaviour.md`).
-     ✅ `No group is selected → the user is created without access to any door.`
+     **Use:** `No group is selected → the user is created without access to any door.`
    - **Yes, and it bends a rule** → an exception inside that rule, after its main
-     fact. ✅ `A user whose end date has passed is Inactive even if they were never invited.`
+     fact. **Use:** `A user whose end date has passed is Inactive even if they were never invited.`
    - **Yes, and it is a law of its own** → a new rule, named for the situation.
-     ✅ `Groups are only ever added`
+     **Use:** `Groups are only ever added`
    - **Yes, and two or more inputs decide it** → a row in a decision table.
-5. **Name each rule for what it governs.** ✅ `Deleting a role that admins hold`
-   ❌ `Deleting a held role settles what happens to its admins`
+5. **Name each rule for what it governs.** **Use:** `Deleting a role that admins hold`
+   **Not:** `Deleting a held role settles what happens to its admins`
 6. **Write each rule's main fact first**, then its exceptions as bullets.
 7. **A status or enum is one rule**: a per-value list, each value with its cause
    and its effect. Then say what the status does not change.
@@ -104,11 +104,11 @@ There is no decision table in a confirmed SRS yet. Until there is, follow Shape.
 Only the rules this method adds to the principles.
 
 - The data model lists everything the record holds.
-  ✅ a Privacy & Personal Info row beside Modules ❌ only the list columns (the role editor sets Privacy & Personal Info on a pane of its own)
+  **Use:** a Privacy & Personal Info row beside Modules **Not:** only the list columns (the role editor sets Privacy & Personal Info on a pane of its own)
 - A thing and its state share one row.
-  ✅ one `Module` row, default `Enabled`, whose rules list the modules and say what a disabled module does ❌ a `Module` row and a separate `Module enabled — Yes / No` row
+  **Use:** one `Module` row, default `Enabled`, whose rules list the modules and say what a disabled module does **Not:** a `Module` row and a separate `Module enabled — Yes / No` row
 - A status gives its consequence and says what it does not change.
-  ✅ `App Access does not change Status: a user whose app access is revoked after signing in remains Active.`
+  **Use:** `App Access does not change Status: a user whose app access is revoked after signing in remains Active.`
 - An undecided rule says `Not yet settled` and names who settles it. Never a guess that reads as a decision.
 
 ## Done when

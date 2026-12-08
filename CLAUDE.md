@@ -66,6 +66,8 @@ relative to this repo's root (the repos are cloned next to pm-documentation).
   for the skeleton a document starts from, and `<file it becomes>.example.<ext>`
   for a file a product fills in once (`product.example.yml`,
   `house-style.example.md`).
+- No icons or emoji in Markdown files, including tick and cross marks. Use words: a good
+  and a bad example are labelled **Use:** and **Not:**.
 - User guide rules are shared (`.claude/skills/write-user-guide/`); a product adds only
   its `house-style/user-guide.md`, copied from the skill's
   `assets/house-style.example.md`. A new product needs a `product.yml` (copied from
