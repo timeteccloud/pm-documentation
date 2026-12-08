@@ -3,7 +3,7 @@ title: Manage <what the page holds>, e.g. Manage users and user groups
 portal: User Admin Portal
 section: Managing people
 order: 1
-summary: One sentence: what the reader can do on this page.
+summary: One sentence saying what the reader can do on this page.
 ---
 
 One or two sentences: what the page is for.

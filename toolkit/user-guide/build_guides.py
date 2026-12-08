@@ -764,7 +764,12 @@ def read_meta(path):
         for l in lines[1:end]:
             if ':' in l:
                 k, v = l.split(':', 1)
-                meta[k.strip()] = v.strip()
+                v = v.strip()
+                # A value holding ": " is quoted so GitHub can read the front
+                # matter; the quotes are not part of the value.
+                if len(v) > 1 and v[0] == v[-1] and v[0] in '"\'':
+                    v = v[1:-1]
+                meta[k.strip()] = v
         body_start = end + 1
     for key in ('title', 'portal', 'section', 'summary'):
         if not meta.get(key):

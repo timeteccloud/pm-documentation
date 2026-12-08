@@ -30,6 +30,11 @@ summary: One sentence: what the reader can do with this module.
 | `summary` | Yes | The grey line under the title, and the page's search description |
 | `order` | No | The guide's place within its section |
 
+A value that holds a colon followed by a space goes in double quotes
+(`summary: "The order to set up: sites, devices …"`); otherwise GitHub cannot
+read the front matter and shows an error at the top of the file. The quotes
+are not shown on the page.
+
 ## Headings
 
 | Write | Becomes | In "On this page" |
