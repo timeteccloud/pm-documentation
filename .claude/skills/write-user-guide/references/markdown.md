@@ -113,6 +113,24 @@ How to capture them: `screenshots.md`.
 - A callout can hold paragraphs and a list. No callout inside a callout.
 - Which one to use: `content-types.md`.
 
+## Troubleshooting and Good to know
+
+`#### Troubleshooting` and `#### Good to know` show as small capital labels, not
+headings. Under Troubleshooting, a bold problem line followed by its two
+bullets becomes one card:
+
+```markdown
+**I click Create and the dialog stays open**
+
+- **Cause:** **Serial number** is empty.
+- **Solution:** Enter the serial number, then click **Create** again.
+```
+
+In the card, the problem is the title and **Cause** and **Solution** are small
+grey labels beside their text (above it on a phone), so only UI names stay
+bold. A Solution can hold numbered steps; they show as small numbers. The
+layout of the entry is in `content-types.md`.
+
 ## Download cards
 
 A bulleted list of nothing but links into `files/` becomes download cards:

@@ -395,6 +395,12 @@ def footnote_section():
 
 FOOTNOTE_RE = re.compile(r'^\[\^([\w-]+)\]:\s*(.*)$')
 TASK_RE = re.compile(r'^\[( |x|X)\]\s+(.*)$')
+# A troubleshooting entry: a bold problem line, then "- **Cause:** …" and
+# "- **Solution:** …". It is shown as a card, the two as labelled rows.
+PAIR_RE = re.compile(r'^\*\*(Cause|Solution):\*\*\s*(.*)$')
+PROBLEM_RE = re.compile(r'^\*\*([^*]+)\*\*$')
+# Task parts shown as small labels rather than headings.
+LABEL_HEADINGS = {'troubleshooting', 'good to know'}
 warnings = []
 used_ids = set()
 # What the page being built uses, so its <head> loads only what it needs.
@@ -458,7 +464,8 @@ def blocks(lines):
             while slug in used_ids:
                 slug, n = f'{base}-{n}', n + 1
             used_ids.add(slug)
-            out.append(f'<h{level} id="{slug}">{inline(text)}</h{level}>')
+            label = ' class="label"' if level == 4 and text.strip().lower() in LABEL_HEADINGS else ''
+            out.append(f'<h{level}{label} id="{slug}">{inline(text)}</h{level}>')
             i += 1
             continue
         if s.startswith('#'):
@@ -576,6 +583,15 @@ def blocks(lines):
                     continue
                 body = f'<p>{inline(first)}</p>' + blocks(rest)
                 items.append(f'<li>{body}</li>')
+            # A troubleshooting entry's Cause and Solution: two labelled rows.
+            pairs = [PAIR_RE.match(f) for f, r in firsts]
+            if not ordered and all(pairs):
+                rows = ''
+                for p, (f, rest) in zip(pairs, firsts):
+                    text = f'<p>{inline(p.group(2))}</p>' if p.group(2) else ''
+                    rows += f'<dt>{p.group(1)}</dt><dd>{text}{blocks(rest)}</dd>'
+                out.append(f'<dl class="pair">{rows}</dl>')
+                continue
             # A bullet list of nothing but file links becomes download cards:
             #   - [users_template.csv](files/users_template.csv) - What it is for
             cards = [FILE_ITEM_RE.match(f) for f, r in firsts]
@@ -603,9 +619,22 @@ def blocks(lines):
             j += 1
         text = ' '.join(para)
         cls = ' class="result"' if re.fullmatch(r'\*[^*].*\*', text) else ''
+        k = j
+        while k < len(lines) and not lines[k].strip():
+            k += 1
+        nxt = LIST_RE.match(lines[k]) if k < len(lines) else None
+        if PROBLEM_RE.match(text) and nxt and PAIR_RE.match(nxt.group(3)):
+            cls = ' class="problem"'                    # a troubleshooting entry's problem
         out.append(f'<p{cls}>{inline(text)}</p>')
         i = j
-    return ''.join(out)
+    # A problem and the Cause and Solution after it make one card.
+    merged = []
+    for part in out:
+        if part.startswith('<dl class="pair">') and merged and merged[-1].startswith('<p class="problem">'):
+            merged[-1] = f'<div class="trouble">{merged[-1]}{part}</div>'
+        else:
+            merged.append(part)
+    return ''.join(merged)
 
 
 # ---------------------------------------------------------------- page
