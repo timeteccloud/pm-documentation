@@ -19,9 +19,9 @@ prototype repo (`sources.prototype`), not inside this repo.
 
 Read these in full, every time:
 
-1. `toolkit/srs/rules/writing-rules.md`. Its ✅/❌ examples are the owner's past corrections, and they show what gets caught.
-2. `products/<product>/srs/_template/references/house-style.md`
-3. `toolkit/srs/rules/methods/behaviour.md` and `rules-and-data.md` — how FRs, paths, rules and the data model are written
+1. `.claude/skills/write-srs/references/writing-rules.md`. Its ✅/❌ examples are the owner's past corrections, and they show what gets caught.
+2. `products/<product>/house-style/srs.md`
+3. `.claude/skills/write-srs/references/methods/behaviour.md` and `rules-and-data.md` — how FRs, paths, rules and the data model are written
 
 Then read the generator (`products/<product>/srs/gen_<module>_srs.py`), not the HTML. Report locations as generator line numbers.
 
@@ -44,9 +44,9 @@ The first two passes find the errors that matter most. Spend most of your effort
    - a marker or status without its meaning or consequence;
    - a requirement with no trigger, result or boundary;
    - a long sentence a stakeholder would need to read twice.
-4. **Mechanics**. Grep the generator's DOCUMENT CONTENT block for each pattern in the `style-gate` block of house-style.md. The gate only runs inside the generator, and running the generator rewrites the HTML, so do not run it. Also check:
+4. **Mechanics**. Grep the generator's DOCUMENT CONTENT block for each pattern in the `style-gate` block of the house style. The gate only runs inside the generator, and running the generator rewrites the HTML, so do not run it. Also check:
    - UI verbs (clicks, selects, checks, toggles);
-   - path shape (`methods/behaviour.md`) and notation: `→` only for condition → result, `›` for a menu path, a hierarchy in words (house-style.md);
+   - path shape (`methods/behaviour.md`) and notation: `→` only for condition → result, `›` for a menu path, a hierarchy in words (the house style);
    - BR and FR links resolve;
    - Ali is the only persona;
    - no FR summary paragraph under 3.3;

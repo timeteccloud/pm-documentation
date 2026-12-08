@@ -35,7 +35,7 @@ import srs_engine
 #             '<!doctype html><html lang="en"><head><meta charset="utf-8">'
 #             '<title>My SRS</title></head><body>' + frag + '</body></html>')
 #
-# THE WRITING RULES ARE IN toolkit/srs/rules/writing-rules.md AND
+# THE WRITING RULES ARE IN .claude/skills/write-srs/references/writing-rules.md AND
 # references/house-style.md (in the product's SRS template folder; in the skill
 # zip, both are under references/).
 #   Read both whole before writing or changing a single word of document
@@ -51,7 +51,7 @@ import srs_engine
 #   * B is the arrow used in alternate and error paths.
 #   * DATA_MODEL[...] = [] drops the data model section.
 #   * The style gate at the bottom scans this DOCUMENT CONTENT block and
-#     refuses to write the page while a banned word from house-style.md is
+#     refuses to write the page while a banned word from the house style is
 #     in it.
 # ----------------------------------------------------------------------------
 

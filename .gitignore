@@ -10,3 +10,6 @@ __pycache__/
 
 # Office lock files
 ~$*
+
+# Built by toolkit/srs/build_skill_zip.py when needed; never committed
+write-srs-skill.zip

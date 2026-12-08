@@ -1,17 +1,32 @@
 ---
-name: writing-srs
-description: Write, edit or proofread a module SRS (software requirement specification) as a self-contained HTML page generated from Python — numbered sections, then one sheet per functional requirement with its swimlane diagram, screens, data model, alternate and error paths, and business rules. Use whenever the user asks to write, extend, restructure, review, reword or proofread an SRS or a functional requirement, even a one-word change, because every edit is bound by the writing rules in references/writing-rules.md.
+name: write-srs
+description: Write, edit or proofread a module SRS (software requirement specification) for a product (Sentritec, iNeighbour, …) in products/<product>/srs/ — a functional requirement, its business rules, diagram, screens or data model. Use for any SRS work, even a one-word change.
 ---
 
 # Writing a module SRS
 
+## Which product
+
+Every task is for one product under `products/`. If the task does not name it,
+ask. Before anything else, read `products/<product>/product.yml`: `sources:`
+names the product's source repos (read only, cloned next to this repo) and
+`owner:` names the person who settles open questions. Below, `<product>` is
+that folder name, and a path such as `frontend/src/…` is inside the product's
+prototype repo (`sources.prototype`), not inside this repo.
+
+For a new SRS or a long first draft, hand the work to the `srs-writer` agent
+instead; for a proofread, to `srs-proofreader`.
+
 ## Before you write a single word
 
-**Read `references/writing-rules.md` and `references/house-style.md` in full** —
-before writing a new SRS, before editing one, and before a one-word proofreading
-fix. They are the only copy of the rules: the writing rules are the same for every
-team, and the house style holds this team's values (persona, reference FR, UI
-verbs, banned words, notation). This file covers the workflow. The rules come down to seven principles:
+**Read `references/writing-rules.md` in this skill and the product's house style,
+`products/<product>/house-style/srs.md`, in full** — before writing a new SRS,
+before editing one, and before a one-word proofreading fix. They are the only
+copy of the rules: the writing rules are the same for every product, and the
+house style holds the product's values (persona, reference FR, UI verbs, banned
+words, notation). This file covers the workflow; follow it in this conversation,
+so the owner can correct the wording as it goes. The rules come down to seven
+principles:
 
 1. **Every statement has a source** — the prototype's code for what the portal
    shows; the agreed decision for what the system enforces beyond the screen;
@@ -31,8 +46,9 @@ verbs, banned words, notation). This file covers the workflow. The rules come do
 each understand it correctly on the first read? If a rewrite is more exact but
 harder to read, it is not finished.
 
-The style gate (`scripts/srs_style.py`) reads the banned words from the house
-style: the generator refuses to write the page while one is in the content.
+The style gate (`toolkit/srs/srs_style.py`) reads the banned words from the
+product's house style: the generator refuses to write the page while one is in
+the content.
 
 ## What this produces
 
@@ -44,32 +60,29 @@ for that requirement. A stakeholder reads sections 1–3 and stops.
 **Build it with the generator, never by hand-writing HTML.**
 
 ```bash
-# in the folder where the SRS will live; <skill> is this skill's folder
-cp <skill>/scripts/*.py .                 # the generator, shared shell, style gate, Last Updated, revision history
-mv gen_srs_template.py gen_<module>_srs.py
-cp -r <skill>/references .                # the gate reads references/house-style.md
-python3 gen_<module>_srs.py <module>-srs.html            # screenshots read from ui/
-python3 gen_<module>_srs.py <module>-srs.html --inline   # one self-contained file
+cp .claude/skills/write-srs/assets/template.py products/<product>/srs/gen_<module>_srs.py
+cd products/<product>/srs
+python gen_<module>_srs.py <page>.html --inline   # screenshots read from ui/, embedded
 ```
 
-Fill in the DOCUMENT CONTENT block at the top of the copy; nothing below the
-"PAGE" marker needs editing. Sections left empty are skipped. Every later change
-edits the generator and re-runs it with the same output filename — hand-editing
-the HTML means the next run silently throws the edit away. If a generator for this
-document already exists, edit that one; do not start a second.
+The product's `CLAUDE.md` names its pages (`org-admin-<module>-srs.html` for
+Sentritec). Fill in the DOCUMENT CONTENT block at the top of the copy; nothing
+below the "PAGE" marker needs editing. Sections left empty are skipped. Every
+later change edits the generator and re-runs it with the same output filename —
+hand-editing the HTML means the next run silently throws the edit away. If a
+generator for this document already exists, edit that one, and only a draft SRS
+unless the task names a confirmed one.
 
-| File in this skill | What it is |
+| File | What it is |
 | --- | --- |
 | `references/writing-rules.md` | The writing rules. Read first. |
-| `references/house-style.md` | This team's values for the rules. Replace it to use the skill for another team. |
 | `references/methods/` | How to write each kind of section: what to read, the steps, a model, and when it is done. See "Which method" below. |
-| `scripts/gen_srs_template.py` | The generator: the content blocks to fill. |
-| `scripts/srs_engine.py`, `scripts/srs_page.py` | The swimlane renderer and the page shell the generator builds with. Keep them beside the generator copy. |
-| `scripts/srs_style.py` | The style gate the generator runs before writing. Keep it beside the generator copy. |
-| `scripts/_glossary.py` | The glossary every SRS of the product shares. Replace the starter term with the product's terms. Keep it beside the generator copy. |
-| `scripts/last_updated.py` | Fills in the byline's Last Updated date and time. Keep it beside the generator copy. |
-| `scripts/changelog.py` | The revision history of a confirmed SRS. Keep it beside the generator copy. |
-| `README.md` | Running the generator and the house rules of the page shell. |
+| `assets/template.py` | The generator: the content blocks to fill. Copy it per module. |
+| `assets/template-preview.html` | What the unfilled generator produces. |
+| `assets/_glossary.example.py` | The starter glossary. A new product copies it to `products/<product>/srs/_glossary.py`, the one term list all its SRSs share. |
+| `assets/house-style.example.md` | The starter house style for a new product. |
+| `products/<product>/house-style/srs.md` | The product's values for the rules. |
+| `toolkit/srs/` | The code the generator builds with: diagram engine, page shell, style gate, Last Updated, revision history. Its `README.md` covers running the generator and the shell's house rules. |
 
 **Which method.** The principles in `writing-rules.md` apply to every section. A
 method adds how to write one kind of section:
@@ -83,8 +96,10 @@ method adds how to write one kind of section:
 
 ## Revision history
 
-Once a document is confirmed, every change to it is logged. Outside the SentriTec repo,
-say that a document is confirmed, and its version, on each run:
+Once a document is confirmed, every change to it is logged. In this repo, a
+document is confirmed when it is not marked `draft: true` in the product's
+`index.html`, and its version is `version:` there. Outside this repo, say that a
+document is confirmed, and its version, on each run:
 
 ```bash
 python3 gen_<module>_srs.py <module>-srs.html --inline --confirmed v0.1 --baseline   # first run after confirming
@@ -199,3 +214,23 @@ svg = f.render('One sentence describing the figure for a screen reader.')
 - Check that state names are identical across figures, tables and rules.
 - Confirm the numbering: FR ids sequential, BR ids continuous, figure numbers
   matching their captions.
+
+## Outside this repo
+
+`python toolkit/srs/build_skill_zip.py products/<product>` packs this skill,
+the product's house style and the code in `toolkit/srs/` into
+`write-srs-skill.zip`, for writing an SRS from another Claude account. The zip
+holds `SKILL.md`, `references/` (with the house style as
+`references/house-style.md`), `assets/` and `scripts/`, and the generator runs
+on its own:
+
+```bash
+# in the folder where the SRS will live; <skill> is the unzipped write-srs folder
+cp <skill>/scripts/*.py <skill>/assets/template.py .
+mv template.py gen_<module>_srs.py
+cp -r <skill>/references .                # the gate reads references/house-style.md
+python3 gen_<module>_srs.py <module>-srs.html --inline
+```
+
+Another team replaces `references/house-style.md` with its own values. The zip
+is built when it is needed and never committed.

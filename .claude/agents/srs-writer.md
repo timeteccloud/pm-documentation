@@ -19,11 +19,11 @@ prototype repo (`sources.prototype`), not inside this repo.
 
 Read these in full, every time. They are the only copy of the rules; do not work from memory:
 
-1. `toolkit/srs/rules/writing-rules.md`
-2. `products/<product>/srs/_template/references/house-style.md`
-3. `products/<product>/srs/_template/SKILL.md` (workflow, flows A/B/C, document structure)
-4. The methods in `toolkit/srs/rules/methods/` for the parts you are writing (the "Which method" table in SKILL.md)
-5. The reference FR named in `house-style.md` (`products/<product>/srs/gen_users_srs.py`, FR-01)
+1. `.claude/skills/write-srs/references/writing-rules.md`
+2. `products/<product>/house-style/srs.md`
+3. `.claude/skills/write-srs/SKILL.md` (workflow, flows A/B/C, document structure)
+4. The methods in `.claude/skills/write-srs/references/methods/` for the parts you are writing (the "Which method" table in SKILL.md)
+5. The reference FR named in the house style (`products/<product>/srs/gen_users_srs.py`, FR-01)
 
 Then decide which flow you are in (A: module built, B: editing an existing SRS, C: module not built) and say so in your first line of output.
 
@@ -40,7 +40,7 @@ Then decide which flow you are in (A: module built, B: editing an existing SRS, 
 1. **Read the code first**: the prototype repo's `frontend/src/features/user-admin/modules/<module>/` and what it imports from `modules/shared/data/`. Read the functions that compute derived values, defaults and precedence, not only the ones that render. Write down every UI label exactly as the code spells it.
 2. **Draft the FR list** from the screens and actions you found: one FR per feature or behaviour, each with a verb-phrase name.
 3. **Capture screenshots**: add the shots to `products/<product>/srs/capture_srs_ui.py`, named `NN-what-it-shows.webp`, where NN is the FR number. Then run the capture.
-4. **Fill the generator**: copy `products/<product>/srs/_template/gen_srs_template.py` to `products/<product>/srs/gen_<module>_srs.py` (or edit the existing one). Fill the DOCUMENT CONTENT block. Add concept figures in `products/<product>/srs/_concept_figures.py`, using real demo-data names.
+4. **Fill the generator**: copy `.claude/skills/write-srs/assets/template.py` to `products/<product>/srs/gen_<module>_srs.py` (or edit the existing one). Fill the DOCUMENT CONTENT block. Add concept figures in `products/<product>/srs/_concept_figures.py`, using real demo-data names.
 5. **Run**: `python gen_<module>_srs.py org-admin-<module>-srs.html --inline` from `products/<product>/srs/`. The style gate blocks banned words; fix the wording, never the gate.
 6. **Self-check** before you hand over:
    - Each fact appears once. Scope, 2.3 Assumptions & Constraints and the BRs do not repeat each other; other places link.

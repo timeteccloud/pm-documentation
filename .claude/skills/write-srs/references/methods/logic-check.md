@@ -5,7 +5,7 @@ business rules, its flows and the states they leave a person or a thing in.
 Wording and sources are `writing-rules.md`. How a rule is written is
 `rules-and-data.md`.
 
-**Reader and job:** the decision owner in `house-style.md`. The check finds gaps
+**Reader and job:** the decision owner in the house style. The check finds gaps
 and proposes fixes; the decision owner settles them. A design can read well, cite
 every source, and still leave a person in no state.
 
@@ -18,7 +18,7 @@ SRS until the decision owner approves it.
 1. **The design under check** — a proposal, or a draft SRS read through its
    generator (`products/<product>/srs/gen_<module>_srs.py`).
 2. **The prototype**, when the module exists
-   (its folder in the prototype; the path is under SRS references in `house-style.md`). A gap the code already
+   (its folder in the prototype; the path is under SRS references in the house style). A gap the code already
    closes is not a gap.
 3. **The earlier runs** in `products/<product>/srs/logic-checks/<module>.md`, if the file exists.
 4. **The settled decisions.** A point the SRS states as decided is not raised
@@ -72,7 +72,7 @@ One table, most serious first, at most 20 findings:
 | # | Situation | Gap | Proposed fix | Where the fix goes |
 
 Every situation is concrete and names an actor (the house persona in
-`house-style.md`). ✅ `Ali taps I'm safe after the roll call ends` ❌ `late check-ins`
+the house style). ✅ `Ali taps I'm safe after the roll call ends` ❌ `late check-ins`
 
 Then:
 

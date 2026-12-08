@@ -1,9 +1,9 @@
 # House style — Sentritec
 
-The values that the shared writing rules (`toolkit/srs/rules/writing-rules.md`)
-refer to. The writing rules are the same for every team; this file is what a team
-swaps for its own. To use the skill elsewhere, copy this file, keep the headings,
-and replace the values.
+The values that the shared writing rules
+(`.claude/skills/write-srs/references/writing-rules.md`) refer to. The writing
+rules are the same for every product; this file is what a product swaps for its
+own. A new product starts from `.claude/skills/write-srs/assets/house-style.example.md`.
 
 ## Product
 
@@ -43,7 +43,7 @@ One symbol per meaning:
 
 - **`→` means condition → result**, and nothing else. It is used only in alternate
   and error paths and in the case bullets of a business rule. Written `{B}` in the
-  generator. The path shape is in `toolkit/srs/rules/methods/behaviour.md`.
+  generator. The path shape is in `.claude/skills/write-srs/references/methods/behaviour.md`.
 - **`›` is a menu path:** `Settings › Admins & Roles`, `More actions › Edit`.
   Written `&rsaquo;` in the generator.
 - **A hierarchy is written in words**, never with arrows: `Four levels, from largest

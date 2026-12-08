@@ -1,9 +1,10 @@
-# User guide style guide
+# User guide writing rules
 
-The wording rules every product's user guides follow. `SKILL.md` has the
-workflow and the structure. Each product's own values — product names, the top
+**Job:** how a guide is worded, for every product. **Read:** in full, before
+any change to a guide, even one word. How a guide is put together is in
+`format-rules.md`. Each product's own values — product names, the top
 admin role, the example person, extra words to use or avoid — are in
-`products/<product>/house-style.md`, which every guide also follows.
+`products/<product>/house-style/user-guide.md`, which every guide also follows.
 
 The examples below use Sentritec's names; use your product's names from its
 house style.
@@ -139,3 +140,15 @@ dialog :: \b(modal|pop-?up)s?\b :: dialog
 internal term :: \b(payload|endpoint|CRUD|FR-\d+|BR-\d+)\b :: the word the screen uses
 future tense result :: \bwill (appear|open|show|be)\b :: present tense: appears / opens / shows / is
 ```
+
+## Updating these rules
+
+When a product's owner corrects a guide's wording, the correction is a lesson.
+
+1. **It holds for any product** → add it here, as an example under the rule it
+   belongs to. A new rule only when no existing rule covers it; at most three
+   examples per rule.
+2. **It is about one product's names or values** → add it to that product's
+   `house-style/user-guide.md`.
+3. **It is about how a guide is put together** → `format-rules.md`.
+4. Apply it to every draft guide it affects, not only the one being corrected.

@@ -6,6 +6,9 @@ name: Deploy Sentritec Docs
 #     branches: [main]
 #     paths: ['products/sentritec/**', '.github/workflows/deploy-sentritec-docs.yml']
 # Both repos deploy to the same server folder with --delete, so only one may run.
+# SERVER_TARGET is Sentritec's server folder. Another product's workflow must use
+# its own secret (e.g. INEIGHBOUR_SERVER_TARGET): with --delete, a shared target
+# would replace one product's live site with another's.
 # Otus (the docs assistant) is not part of pm-documentation: this workflow
 # deploys the pages only. The Otus service on the server is left as it is.
 on:

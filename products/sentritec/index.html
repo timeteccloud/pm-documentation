@@ -102,7 +102,7 @@
       color: var(--text);
     }
 
-    /* Expanded: SentriTec brand icon. Collapsed: panel icon. */
+    /* Expanded: the product's icon. Collapsed: panel icon. */
     .brand-toggle .panel-icon { display: none; }
     body.sb-collapsed .brand-toggle .brand-icon { display: none; }
     body.sb-collapsed .brand-toggle .panel-icon { display: block; }
@@ -794,7 +794,7 @@
     .section-link .section-meta { font-size: 12px; color: var(--text-muted); font-weight: 400; }
 
     /* Welcome screen (the empty state): an illustration of the hub's three
-       kinds of document, floating, with the brand colour of Sentritec One. */
+       kinds of document, floating, with the product's brand colour. */
     .empty { --wa-brand: #616794; --wa-soft: #ECEDF4; gap: 6px; padding: 24px; text-align: center; }
     .empty strong#empty-title {
       color: var(--text); font-size: 22px; letter-spacing: -0.01em; margin-top: 6px;
@@ -2098,6 +2098,8 @@
       sidebarToggle.title = on ? 'Expand sidebar' : 'Collapse sidebar';
     });
 
+    // Message names start with "sentritec" for every product: the SRS pages
+    // already send them, so they are kept as they are.
     // Previewed documents post {sentritecTocbar:true/false} when their
     // sticky contents bar shows/hides — shift the collapsed toggle
     // down so it never sits on top of that bar.
