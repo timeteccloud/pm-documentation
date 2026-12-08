@@ -61,7 +61,10 @@ guide has no tasks: its list has one key, named after the guide.
 - A shot list can import `CLICK_TEXT` and `CLICK` from the engine
   (`from capture import CLICK_TEXT, CLICK`). A product's own extra helpers go in
   `shots/_helpers.py`.
-- Use `mark` to draw the red box around the control the step names.
+- Use `mark` to draw the red box around the control the step names. Its four
+  numbers (left, top, right, bottom) count from the top-left of the **crop**,
+  not of the page: take the control's position on the page and subtract the
+  crop's left and top. Look at the shot to check the box landed on the control.
 
 ## Files and names
 
