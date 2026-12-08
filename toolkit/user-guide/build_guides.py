@@ -874,7 +874,7 @@ def permission_line(meta):
     perm = inline(value) if '**' in value else f'<b>{html.escape(value)}</b>'
     role = html.escape(TOP_ROLE)
     return (f'<p class="needs">{LOCK_ICON}<span>You need <b>{role}</b>, or a role that includes '
-            f'permission on {perm}. If you are not sure, ask your {role}.</span></p>')
+            f'permission on {perm}.</span></p>')
 
 
 def parent_crumb(meta, guides):

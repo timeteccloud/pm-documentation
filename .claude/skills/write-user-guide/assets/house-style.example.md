@@ -37,8 +37,8 @@ product. Tell the owner about the difference.
 ## Top admin role
 
 **<The role with every permission>.** It is `top_admin_role:` in `product.yml`; the build names it in each
-page's permission line: "**<role>**, or a role that includes permission on **<module>**",
-and "If you are not sure, ask your <role>."
+page's permission line: "You need **<role>**, or a role that includes
+permission on **<module>**."
 
 ## Example person
 

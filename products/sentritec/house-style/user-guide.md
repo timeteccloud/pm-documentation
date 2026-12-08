@@ -35,10 +35,9 @@ product. Tell the owner about the difference.
 ## Top admin role
 
 **Full Access Admin.** It is `top_admin_role:` in `product.yml`; the build names it in each page's
-permission line:
-"**Full Access Admin**, or a role that includes permission on **<module>**",
-and "If you are not sure, ask your Full Access Admin." Use the module names as
-the role editor spells them (Settings › Admins & Roles).
+permission line: "You need **Full Access Admin**, or a role that includes
+permission on **<module>**." Use the module names as the role editor spells
+them (Settings › Admins & Roles).
 
 ## Example person
 
