@@ -69,9 +69,11 @@ figcaption{font-size:13px;color:var(--muted);margin-top:8px}
 .callout.warning .ic{color:#d92d20}
 .callout p:last-child{margin:0}
 .callout ul{margin:0;padding-left:18px}
-table{border-collapse:collapse;width:100%;margin:8px 0 16px;font-size:14px}
-th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
-th{font-size:12.5px;color:var(--muted);font-weight:600;border-bottom-width:2px}
+.table{border:1px solid var(--line);border-radius:10px;overflow-x:auto;margin:8px 0 16px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:10px 14px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+tbody tr:last-child td{border-bottom:0}
 .toc{font-size:13.5px}
 .rail,.side{scrollbar-width:thin;scrollbar-color:transparent transparent}
 .rail:hover,.side:hover{scrollbar-color:#cfd3da transparent}
@@ -112,8 +114,11 @@ background:var(--brand);color:#fff;cursor:pointer}
 .embedded .side{display:none}
 .embedded .layout{grid-template-columns:minmax(0,780px) 248px}
 h4.label{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:28px 0 10px}
-.trouble{border:1px solid var(--line);border-radius:10px;padding:14px 18px 10px;margin:0 0 12px}
-.trouble .problem{font-weight:600;margin:0 0 10px}
+.trouble{border:1px solid var(--line);border-radius:10px;margin:0 0 12px;overflow:hidden}
+.trouble .problem{display:flex;gap:10px;align-items:flex-start;margin:0;padding:11px 18px;background:var(--soft);border-bottom:1px solid var(--line);font-weight:600;line-height:1.5}
+.trouble .problem b{font-weight:600}
+.trouble .pi{flex:none;width:18px;height:18px;margin-top:2px;color:var(--brand)}
+.trouble dl.pair{padding:14px 18px 12px}
 dl.pair{display:grid;grid-template-columns:86px minmax(0,1fr);gap:6px 14px;margin:0}
 dl.pair dt{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:3px}
 dl.pair dd{margin:0}

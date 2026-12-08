@@ -146,6 +146,8 @@ downloads too, but shows as a plain link.
 
 Pipe tables with a header row and a `| --- |` line. Text formatting works
 inside cells. No merged cells.
+A table is shown in a rounded box with a grey header row; one too wide for a
+phone scrolls inside its box.
 
 ## Code blocks
 

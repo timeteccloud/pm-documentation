@@ -399,6 +399,10 @@ TASK_RE = re.compile(r'^\[( |x|X)\]\s+(.*)$')
 # "- **Solution:** …". It is shown as a card, the two as labelled rows.
 PAIR_RE = re.compile(r'^\*\*(Cause|Solution):\*\*\s*(.*)$')
 PROBLEM_RE = re.compile(r'^\*\*([^*]+)\*\*$')
+PROBLEM_ICON = ('<svg class="pi" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" '
+                'fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 6v5" '
+                'stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'
+                '<circle cx="10" cy="14" r="1.05" fill="currentColor"/></svg>')
 # Task parts shown as small labels rather than headings.
 LABEL_HEADINGS = {'troubleshooting', 'good to know'}
 warnings = []
@@ -524,11 +528,12 @@ def blocks(lines):
                 rows.append([c.strip() for c in lines[j].strip().strip('|').split('|')])
                 j += 1
             head, body = rows[0], [r for r in rows[1:] if not re.match(r'^:?-+:?$', r[0])]
-            out.append('<table><thead><tr>' + ''.join(f'<th>{inline(c)}</th>' for c in head)
+            # The wrapper draws the rounded border and scrolls a wide table on a phone.
+            out.append('<div class="table"><table><thead><tr>' + ''.join(f'<th>{inline(c)}</th>' for c in head)
                        + '</tr></thead><tbody>'
                        + ''.join('<tr>' + ''.join(f'<td>{inline(c)}</td>' for c in r) + '</tr>'
                                  for r in body)
-                       + '</tbody></table>')
+                       + '</tbody></table></div>')
             i = j
             continue
 
@@ -624,7 +629,10 @@ def blocks(lines):
             k += 1
         nxt = LIST_RE.match(lines[k]) if k < len(lines) else None
         if PROBLEM_RE.match(text) and nxt and PAIR_RE.match(nxt.group(3)):
-            cls = ' class="problem"'                    # a troubleshooting entry's problem
+            # A troubleshooting entry's problem: the card's header strip.
+            out.append(f'<p class="problem">{PROBLEM_ICON}<span>{inline(text)}</span></p>')
+            i = j
+            continue
         out.append(f'<p{cls}>{inline(text)}</p>')
         i = j
     # A problem and the Cause and Solution after it make one card.
