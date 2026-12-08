@@ -4,7 +4,7 @@ portal: User Admin Portal
 section: Doors and access
 parent: manage-doors-and-access-levels
 order: 1
-summary: Add a door.
+summary: Add a door on the controller it is wired to.
 permission: Doors / Access Levels
 ---
 
@@ -13,7 +13,7 @@ permission: Doors / Access Levels
 Add a door on the controller it is wired to. A **Door** uses the controller's built-in reader. An **In/Out door** also uses a second reader wired to the controller, so people badge in on one side and out on the other.
 
 > **Important:** Prerequisites:
-> - Your sites, buildings and floors must exist, because every door goes on a floor. See [Manage sites, buildings and floors](manage-sites-buildings-and-floors.html).
+> - Your sites, buildings and floors must exist. Every door goes on a floor. See [Manage sites, buildings and floors](manage-sites-buildings-and-floors.html).
 > - The controller must be added to Sentritec One. A controller appears on the **Controllers** tab once it is added on the Devices page. See [Manage devices](manage-devices.html).
 > - The controller must have a free relay and a free port. A controller with no room has its **Add Entity** icon greyed out. Point at the icon to see the reason, for example **No available relay or input**.
 

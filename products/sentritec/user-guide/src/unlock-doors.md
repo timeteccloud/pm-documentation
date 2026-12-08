@@ -4,7 +4,7 @@ portal: User Admin Portal
 section: Doors and access
 parent: manage-doors-and-access-levels
 order: 3
-summary: Unlock one door, override a door's schedule and unlock every door.
+summary: Let someone in from Sentritec One: unlock one door, override its schedule or unlock every door.
 permission: Doors / Access Levels
 ---
 

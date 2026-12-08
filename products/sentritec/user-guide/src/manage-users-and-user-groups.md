@@ -94,7 +94,7 @@ Import users when you have many people to add at once. Each row of the file beco
 
 > **Important:** Prerequisites:
 > - Every user group named in the file must already exist. See [Create a user group](#create-a-user-group).
-> - You need a spreadsheet program that can save a file as CSV.
+> - Your spreadsheet program must be able to save a file as CSV.
 
 - [users_template.csv](files/users_template.csv) - The same file as **Download template** in the dialog
 
@@ -245,7 +245,7 @@ Import credentials when many users need a PIN, a keycard or a face photo at the 
 
 > **Important:** Prerequisites:
 > - Every person in the file must already be a user. See [Import users from a CSV file](#import-users-from-a-csv-file).
-> - You need a spreadsheet program that can save a file as CSV.
+> - Your spreadsheet program must be able to save a file as CSV.
 
 - [credentials_template.csv](files/credentials_template.csv) - The same file as **Download template** in the dialog
 
@@ -538,7 +538,7 @@ Delete a user when a person leaves your organisation and will not come back. You
 A user group is a list of people and the access levels they share. Every member can open the doors that the group's access levels cover.
 
 > **Important:** Prerequisites:
-> - You need at least one user, because a group needs at least one member. See [Add a user](#add-a-user).
+> - At least one user must exist. A group needs at least one member. See [Add a user](#add-a-user).
 
 1. In the side menu, click **Users**.
    *The Users page opens on the User tab.*

@@ -7,8 +7,8 @@ Split a long guide into an overview page and one sub-page per task group.
 Each `## ` task group of src/<slug>.md becomes src/<group-slug>.md, a sub-page
 with `parent: <slug>`: the group's tasks,
 each heading one level up (a task becomes `##`), and the guide's `permission:`.
-src/<slug>.md becomes the overview: the guide's opening and a list of its
-sub-pages. Links are rewritten wherever they point: inside the guide, and in
+src/<slug>.md becomes the overview: the guide's opening; the build adds a
+card for each sub-page. Give each sub-page a one-sentence summary after. Links are rewritten wherever they point: inside the guide, and in
 every other guide that links to one of its tasks. The sub-pages are added to
 the product's docs hub under the guide. The text itself is moved, never
 rewritten; read the result, then build.
@@ -104,12 +104,8 @@ def main():
         (guide_dir / 'src' / f'{child}.md').write_text('\n'.join(page).rstrip() + '\n', encoding='utf-8')
         print(f'wrote src/{child}.md ({len(tasks)} tasks)')
 
-    listing = ['## The pages in this guide', '']
-    for child, title, lines, _ in pages:
-        tasks = task_titles(lines)
-        listing.append(f'- [{title}]({child}.html): ' + ' · '.join(tasks) if tasks else f'- [{title}]({child}.html)')
     overview = (['---'] + front.strip('\n').split('\n') + ['---']
-                + relink(intro, slug) + listing)
+                + relink(intro, slug))
     src.write_text('\n'.join(overview).rstrip() + '\n', encoding='utf-8')
     print(f'wrote src/{slug}.md (the overview)')
     if any(l.startswith('> **Important:** Prerequisites') for l in intro):

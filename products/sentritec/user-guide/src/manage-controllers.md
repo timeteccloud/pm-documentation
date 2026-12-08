@@ -4,7 +4,7 @@ portal: User Admin Portal
 section: Doors and access
 parent: manage-doors-and-access-levels
 order: 5
-summary: Change a controller's settings and add an AUX input or output.
+summary: Change a controller's settings, and add AUX inputs and outputs.
 permission: Doors / Access Levels
 ---
 

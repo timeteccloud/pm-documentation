@@ -15,8 +15,8 @@ There are three ways to sign in to Sentritec One:
 Each way starts on the **Get started** page. Once you are signed in, the **Dashboard** opens.
 
 > **Important:** Prerequisites:
-> - A Sentritec One admin account. If you do not have one, ask your Full Access Admin to add you.
-> - Access to your work email inbox, to sign in with a link or reset your password
+> - You must have a Sentritec One admin account. If you do not have one, ask your Full Access Admin to add you.
+> - To sign in with a link or reset your password, you must be able to open your work email inbox.
 
 ## Sign in with an email link
 

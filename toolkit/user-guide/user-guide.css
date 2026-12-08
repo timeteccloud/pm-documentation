@@ -136,6 +136,12 @@ figure.concept svg{display:block;width:100%;height:auto;max-width:680px;margin:0
 .cf .arrow{fill:none;stroke:var(--brand-faint);stroke-width:1.8}.cf .head{fill:var(--brand-faint)}
 .cf .neutral{fill:#f3f4f6;stroke:#e2e4e8}.cf .granted{fill:#e3f5ec;stroke:#7fd1a8}.cf .opens{fill:var(--brand);stroke:var(--brand)}
 .cf .tick{stroke:#d5d8de;stroke-width:1}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:8px 0 16px}
+.cards .card{display:block;border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:var(--ink);text-decoration:none;transition:border-color .15s,background .15s}
+.cards .card:hover{border-color:var(--brand-line);background:var(--brand-soft);text-decoration:none}
+.cards .card b{display:block;color:var(--brand);font-weight:600;margin:0 0 4px}
+.cards .card span{display:block;color:var(--muted);font-size:14px;line-height:1.55}
+@media (max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}}
 .tpanel{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:20px 0 16px}
 .tpanel .tbar{margin:0;padding:7px 16px;background:var(--soft);border-bottom:1px solid var(--line);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 details.trouble+details.trouble{border-top:1px solid var(--line)}

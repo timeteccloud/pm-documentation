@@ -4,7 +4,7 @@ portal: User Admin Portal
 section: Doors and access
 parent: manage-doors-and-access-levels
 order: 2
-summary: Find a door, edit a door, set a door's schedule and exceptions, set a door's access methods and delete a door.
+summary: Find a door, and change its details, its schedule or its access methods, or delete it.
 permission: Doors / Access Levels
 ---
 
@@ -84,7 +84,7 @@ The lock type, sensors and monitoring are set on the door's controller:
 A door schedule sets the door's access mode through the week, for example **Unlocked** during office hours. A door exception changes the usual week on set dates. Select them on the door's Schedule tab, and create them on the Schedules page. See [Manage schedules](manage-schedules.html).
 
 > **Important:** Prerequisites:
-> - The schedule and the exceptions must already exist, or create a schedule from the dialog with **New schedule**.
+> - The schedule and the exceptions must already exist. You can also create a schedule from the dialog with **New schedule**.
 
 1. Click **Doors / Access Levels**, then click the door's name.
    *The door's page opens on the **Overview** tab.*

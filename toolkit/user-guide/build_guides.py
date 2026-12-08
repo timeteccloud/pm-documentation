@@ -909,6 +909,17 @@ def check_links(built):
     return problems
 
 
+def subpage_cards(meta, guides):
+    """On a guide split into sub-pages: a card for each, with its summary."""
+    kids = sorted((g for g in guides if g.get('parent') == meta['slug']),
+                  key=lambda g: (int(g.get('order', 999)), g['title']))
+    if not kids:
+        return ''
+    cards = ''.join(f'<a class="card" href="{k["slug"]}.html"><b>{html.escape(k["title"])}</b>'
+                    f'<span>{inline(k["summary"])}</span></a>' for k in kids)
+    return f'<h2 id="pages-in-this-guide">Pages in this guide</h2><div class="cards">{cards}</div>'
+
+
 def build(path, guides):
     meta, body_start, lines = read_meta(path)
 
@@ -931,6 +942,7 @@ def build(path, guides):
     footnote_order.clear()
     content = blocks(lines[body_start:])
     content += footnote_section()
+    content += subpage_cards(meta, guides)
     for n, count, start in long_sentences(lines, body_start + 1):
         warnings.append(f'line {n}: a sentence of {count} words (over {MAX_WORDS}): "{start} …"')
     d = last_updated(path)

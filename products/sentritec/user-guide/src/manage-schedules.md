@@ -40,7 +40,7 @@ An **Unlocked** door opens for anyone, with no credential. A **Locked** door ope
 An **access exception** changes when an access level grants access, on selected dates. A **holiday** changes nothing on its own: it gives a door exception or an access exception the dates to run on.
 
 > **Important:** Prerequisites:
-> - Doors already added to Sentritec One, to assign a door schedule or a door exception to. See [Manage doors and access levels](manage-doors-and-access-levels.html).
+> - Your doors must be added to Sentritec One. You assign door schedules and door exceptions to them. See [Manage doors and access levels](manage-doors-and-access-levels.html).
 
 ## Door schedules
 

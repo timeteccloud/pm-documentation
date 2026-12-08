@@ -42,10 +42,15 @@ house style.
 
 - The page's permission is one `permission:` line in the front matter; the
   build writes the sentence, so do not write it yourself.
-- Anything else goes in a `> **Important:** Prerequisites:` box. Write each item
-  as something the reader needs, starting with a capital letter, and say what
-  to do if they lack it. A bare
+- Anything else goes in a `> **Important:** Prerequisites:` box. Each item is a
+  whole sentence saying what must be true, then why or where to do it.
+
+**Use:** `- Your sites, buildings and floors must exist. Every door goes on a floor. See [Manage sites, buildings and floors](…).`
+**Not:** `- Your sites, buildings and floors, because every door goes on a floor.` A bare
   statement reads as a fact, not a requirement.
+- A pointer to another page names the page first:
+  `[How door access works](…) explains how access levels and door schedules decide who gets in.`
+  Not "To see how …, see …".
 - Only requirements go in the box. Facts about the page (its tabs, how to open
   it) go in the overview.
 
@@ -55,7 +60,7 @@ house style.
 - Label the list "Prerequisites:" once. Don't start every bullet with
   "You need".
 
-**Use:** `Prerequisites:` · `- The serial number on each device's label`
+**Use:** `Prerequisites:` · `- Each device must be powered on, with its serial number to hand.`
 **Not:** `- You need the serial number … - You need a list of …`
 
 ## UI names

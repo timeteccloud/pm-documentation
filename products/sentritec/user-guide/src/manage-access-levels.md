@@ -4,7 +4,7 @@ portal: User Admin Portal
 section: Doors and access
 parent: manage-doors-and-access-levels
 order: 4
-summary: Create an access level and change an access level's doors or user groups.
+summary: Create access levels, and set their doors and user groups.
 permission: Doors / Access Levels
 ---
 

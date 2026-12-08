@@ -60,9 +60,14 @@ and not the others (adding a door, unlocking doors, preparing a lockdown).
 Keep it one page when its tasks are one job done together (find an event,
 export it). Length alone is not a reason.
 
-- The guide becomes a short overview page: its opening, its `Prerequisites:` box
-  if any, and `## The pages in this guide`, a list linking each sub-page with
-  its tasks.
+- The guide becomes a short overview page: its opening and its
+  `Prerequisites:` box, if any. The build adds **Pages in this guide**: a card
+  for each sub-page with its title and summary. Do not list the sub-pages
+  yourself.
+- Each sub-page's `summary:` is one plain sentence saying what the reader does
+  there, not its task names strung together.
+  **Use:** `Let someone in from Sentritec One: unlock one door, override its schedule or unlock every door.`
+  **Not:** `Unlock one door, override a door's schedule and unlock every door.`
 - Each `##` group becomes a sub-page with `parent: <guide slug>` and the
   guide's `permission:`; its tasks become `##`, their parts `###`.
 - One level of sub-pages only: section, guide, sub-page.

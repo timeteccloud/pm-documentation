@@ -4,7 +4,7 @@ portal: User Admin Portal
 section: Doors and access
 parent: manage-doors-and-access-levels
 order: 6
-summary: Create a lockdown scenario, activate and release a lockdown and edit, duplicate or delete a lockdown scenario.
+summary: Create lockdown scenarios, and activate and release a lockdown.
 permission: Doors / Access Levels
 ---
 
