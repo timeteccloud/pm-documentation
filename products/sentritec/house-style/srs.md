@@ -12,6 +12,11 @@ own. A new product starts from `.claude/skills/write-srs/assets/house-style.exam
   lesson, added as "Updating these rules" in `writing-rules.md` says.
 - **Decision owner:** Aisyah Razali settles every point written as `Not yet settled`.
 
+## Document code
+
+Every SRS has one, in its title: `<code> - Sentritec One - (<Module>) SRS`.
+**Format:** `ST`, the date as DDMMYY, `-`, a number: `ST220926-3`.
+
 ## SRS references
 
 An SRS draws on several references; the prototype is one of them. Which one

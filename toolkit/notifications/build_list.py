@@ -24,7 +24,9 @@ Each entry:
   module     the page or area it belongs to (Users, Lockdowns, …); one page each
   event      what triggers it, one short sentence
   recipient  who receives it
-  channels   any of: "Email", "Sentritec Pass push", "Banner in Sentritec One"
+  channels   each named as the product names it; the word in the name sets its
+             colour: "email", "push", "bell" or "banner" (Sentritec: "Email",
+             "Sentritec Pass push", "Banner in Sentritec One")
   title      title or email subject, letter for letter as the source has it
   message    body text, letter for letter (may be shortened with …)
   mailer     "mailers/<file>.html" when an email template exists
@@ -42,12 +44,14 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from product import Product  # noqa: E402
 
-CHANNEL_CLASS = {
-    'email': 'ch-email',
-    'sentritec pass push': 'ch-push',
-    'sentritec one bell': 'ch-bell',
-    'banner in sentritec one': 'ch-banner',
-}
+# A channel's colour comes from the kind of channel its name says, so each
+# product names its channels its own way ("Sentritec Pass push").
+CHANNEL_KINDS = ('email', 'push', 'bell', 'banner')
+
+
+def channel_class(c):
+    words = re.findall(r'[a-z]+', c.lower())
+    return next((f'ch-{k}' for k in CHANNEL_KINDS if k in words), 'ch-other')
 
 
 def slug(module):
@@ -117,7 +121,7 @@ a{color:var(--brand)}
 
 
 def chip(c):
-    return f'<span class="ch {CHANNEL_CLASS.get(c.lower(), "ch-other")}">{esc(c)}</span>'
+    return f'<span class="ch {channel_class(c)}">{esc(c)}</span>'
 
 
 def row(n):
