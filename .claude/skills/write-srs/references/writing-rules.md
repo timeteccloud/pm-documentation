@@ -2,8 +2,9 @@
 
 The one copy of the rules for writing an SRS, shared by every product. The values
 they refer to — the example persona, the reference FR, the UI verbs, the banned
-words, the notation — are in the product's `house-style.md`
-(`products/<product>/srs/_template/references/house-style.md`). Read both before
+words, the notation — are in the product's house style
+(`products/<product>/house-style/srs.md`; in the skill zip,
+`references/house-style.md`). Read both before
 changing any word of an SRS, including a one-word proofreading fix.
 
 Examples come from the Sentritec product. Where an example names Ali, read it as
@@ -48,7 +49,7 @@ were statements no one checked, not style.
 | What the system enforces beyond the screen — a credential accepted at a door, which of schedule, exception, override and lockdown takes effect | the agreed product decision; the prototype cannot show it |
 
 - Where the prototype and a decision disagree about the screen, follow the code and report the gap.
-- Where nothing is decided, write `Not yet settled` and name who settles it (the decision owner in `house-style.md`). Never a guess that reads as a decision.
+- Where nothing is decided, write `Not yet settled` and name who settles it (the decision owner in the house style). Never a guess that reads as a decision.
 - Check the screen, not your memory of it. ❌ a search box the page never renders · a field named for what it is not · a status derived from the wrong column
 - A path is an error path only if the action is stopped. ✅ `A tag or name is empty in Manage floors → outlined in red. Save still saves the floor.` as an alternate path ❌ the same, filed as an error path
 - Where two levels hold the same setting, name whose setting a panel shows. ❌ `a Details panel with its address, access methods and coordinates` (it showed the organisation's methods, not the site's)
@@ -101,7 +102,7 @@ A reader cannot ask what a word points at.
 An SRS describes what the product does, in the present tense, in plain words.
 
 - Describe, don't instruct. A note for developers is the one exception. ✅ `The admin can schedule a notification` ❌ `Add a Notification section`
-- Present tense, no hedging; the house verbs are in `house-style.md`. ✅ `The system sends` ❌ `shall send` · `will send` · `should send`
+- Present tense, no hedging; the house verbs are in the house style. ✅ `The system sends` ❌ `shall send` · `will send` · `should send`
 - The short common word; the style gate blocks the banned words. ✅ `sends` · `grants` ❌ `blasts` · `confers`
 - Say who does what, not what something "means". ✅ `To remove it from a role, the admin edits the role and unchecks the permission.` ❌ `Withholding it from a role means opening that role and unchecking it.`
 - A rule's title names what it governs. ✅ `Deleting a role that admins hold` ❌ `Deleting a held role settles what happens to its admins`
@@ -197,6 +198,5 @@ Before adding anything, read the whole principle or method it belongs to.
    belongs to. A new principle only if no principle fits; keep seven.
 4. **At most three examples per rule.** A fourth replaces the weakest one, or one
    that no longer matches the product.
-5. **A house value** (persona, verb, banned word, notation) goes in `house-style.md`.
-6. Run `python build_skill_zip.py` in the product's SRS template folder, and apply the lesson to
-   the SRSs `house-style.md` allows to change.
+5. **A house value** (persona, verb, banned word, notation) goes in the house style.
+6. Apply the lesson to the SRSs the house style allows to change.

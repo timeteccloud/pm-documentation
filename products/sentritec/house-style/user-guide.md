@@ -1,12 +1,11 @@
 # House style — Sentritec
 
-Sentritec's own values for its user guides. The shared rules are in
-`toolkit/user-guide/rules/`; this file adds what only Sentritec uses. Its
-sources, owner, guide sections, theme colour and CSV templates are in
-`product.yml`.
+Sentritec's own values for its user guides. The shared rules are in the
+`write-user-guide` skill (`.claude/skills/write-user-guide/`); this file adds
+what only Sentritec uses. Its sources, owner, guide sections, theme colour and
+CSV templates are in `product.yml`.
 
-(Sentritec's SRSs keep their own house style, in
-`srs/_template/references/house-style.md`.)
+(Sentritec's SRSs have their own house style, `srs.md` in this folder.)
 
 ## Owner
 

@@ -3,7 +3,7 @@
 The wording rules every product's user guides follow. `SKILL.md` has the
 workflow and the structure. Each product's own values — product names, the top
 admin role, the example person, extra words to use or avoid — are in
-`products/<product>/house-style.md`, which every guide also follows.
+`products/<product>/house-style/user-guide.md`, which every guide also follows.
 
 The examples below use Sentritec's names; use your product's names from its
 house style.

@@ -1,13 +1,13 @@
 """
 Style gate for the SRS generators, shared by every product.
 
-The writing rules are in toolkit/srs/rules/writing-rules.md; the banned words
-are in the product's house-style.md (srs/_template/references/house-style.md).
+The writing rules are in .claude/skills/write-srs/references/writing-rules.md;
+the banned words are in the product's house style (house-style/srs.md).
 Knowing them has repeatedly not been enough: banned words get reintroduced
 while editing the very sentence that has them. This makes the rules
 mechanical, so a violation cannot reach the HTML.
 
-The word list is read from the ```style-gate block in house-style.md, so a
+The word list is read from the ```style-gate block in the house style, so a
 team changes its banned words there, never in this file. The house style is
 found from the generator being checked, so each product's generators use that
 product's banned words.
@@ -32,16 +32,17 @@ ALLOW = '# srs-style: ok'
 
 
 def house_style_paths(base):
-    """Where house-style.md may be, seen from a generator's folder `base`:
-    a product's srs/ folder, its srs/_template/ folder, or the skill zip's
-    scripts/ folder (references/ beside it)."""
-    return [os.path.join(base, '_template', 'references', 'house-style.md'),
+    """Where the house style may be, seen from a generator's folder `base`:
+    a product's srs/ folder (house-style/srs.md beside it), or, outside this
+    repo, the skill zip's scripts/ folder (references/ beside it) or a folder
+    the references/ were copied into."""
+    return [os.path.join(base, '..', 'house-style', 'srs.md'),
             os.path.join(base, '..', 'references', 'house-style.md'),
             os.path.join(base, 'references', 'house-style.md')]
 
 
 def load_rules(base):
-    """(rule name, pattern, what to use instead) from the house-style.md
+    """(rule name, pattern, what to use instead) from the house style
     found from folder `base`."""
     paths = house_style_paths(base)
     for path in paths:
@@ -53,7 +54,7 @@ def load_rules(base):
                 sys.exit(f'No ```style-gate block in {path}')
             return [tuple(p.strip() for p in line.split(' :: '))
                     for line in m.group(1).splitlines() if line.strip()]
-    sys.exit('house-style.md not found; looked in: ' + ', '.join(paths))
+    sys.exit('The house style was not found; looked in: ' + ', '.join(paths))
 
 
 def check(path: str, start: int, end: int) -> None:
@@ -82,7 +83,7 @@ def check(path: str, start: int, end: int) -> None:
     for n, name, word, fix, text in problems:
         print(f'  {n:>4}  {name}: "{word}"  ->  {fix}', file=sys.stderr)
         print(f'        {text}', file=sys.stderr)
-    print('\n  The banned words are in references/house-style.md.',
+    print('\n  The banned words are in the house style (house-style/srs.md).',
           file=sys.stderr)
     print(f'  A deliberate exception takes a trailing  {ALLOW}\n', file=sys.stderr)
     sys.exit(1)

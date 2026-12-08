@@ -628,7 +628,7 @@ if inline:
 # The writing rules are mechanical here so a banned word cannot reach the
 # page. Scans the DOCUMENT CONTENT block above and exits without writing
 # if anything fails. See toolkit/srs/srs_style.py; the banned words are in
-# the product's house-style.md.
+# the product's house style (house-style/srs.md).
 _here = _os.path.dirname(_os.path.abspath(__file__))
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(srs_engine.__file__)))   # toolkit/srs
 import srs_style

@@ -46,8 +46,10 @@ PDT/
 
 ## Add a product
 
-1. Create `products/<product>/` with a `product.yml` (copy an existing product's
-   and change the values) and a `house-style.md` for the product's own names.
+1. Create `products/<product>/` with a `product.yml` (copy
+   `toolkit/product.example.yml` and fill it in) and a `house-style/user-guide.md`
+   for the product's own names (copy
+   `.claude/skills/write-user-guide/assets/house-style.example.md`).
 2. For user guides, add `user-guide/src/` for the guides, `user-guide/shots/` for
    the screenshot lists, and copy an existing product's `build_guides.py` and
    `capture_guide_ui.py` unchanged.
@@ -70,9 +72,9 @@ PDT/
    replace another product's live site.
 
 For SRSs, the writing rules, page shell, glossary panel, style gate and revision
-history are shared (`toolkit/srs/`). A product copies an existing product's
-`srs/_template/`, replaces its `house-style.md` with its own values, and starts
-its glossary by copying `toolkit/srs/_glossary_starter.py` to `srs/_glossary.py`.
+history are shared (the `write-srs` skill and `toolkit/srs/`). A product copies
+`.claude/skills/write-srs/assets/house-style.example.md` to `house-style/srs.md`,
+fills in its own values, and starts its glossary by copying `.claude/skills/write-srs/assets/_glossary_starter.py` to `srs/_glossary.py`.
 
 ## Working here
 

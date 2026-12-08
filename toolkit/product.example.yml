@@ -1,0 +1,66 @@
+# <Product> — sources and settings read by this product's scripts and agents.
+#
+# A new product copies this file to products/<product>/product.yml and replaces
+# each <placeholder>. Sentritec's (products/sentritec/product.yml) is a
+# filled-in example. Paths are relative to the pm-documentation repo root.
+# Source repos are cloned next to pm-documentation and only ever read.
+
+name: <Product name>               # required; the hub's title and the guides' header
+owner: <Full name>                 # required; settles open questions and confirms documents
+
+# Required. The product's repos. The prototype is what the SRS is written from;
+# the live repos are what the user guides describe once the product is built.
+# Leave the live repos out until they exist.
+sources:
+  prototype: ../<prototype-folder>   # github.com/<org>/<repo>
+  web: ../<web-folder>               # github.com/<org>/<repo>, branch <branch>
+  mobile: ../<mobile-folder>         # github.com/<org>/<repo>, branch <branch>
+
+# The branch of each live repo that a document describes. Before reading a
+# repo, check it out and pull: git -C <repo> checkout <branch> && git -C <repo> pull
+branches:
+  web: <branch>
+  mobile: <branch>
+
+# Which sources each kind of document is written from (names from sources:).
+# Until the product has live repos, user guides are written from the prototype.
+documents:
+  srs: prototype
+  user-guide: web, mobile
+
+screenshots:
+  prototype:
+    build: cd frontend && npx vite build    # run inside the prototype repo
+  # User guide screenshots from a running test environment of the live app:
+  # live:
+  #   url: https://…                  # the test environment
+  #   account: …                      # a test admin (password kept out of git)
+
+# Required for user guides. The left list's sections, in reading order. A
+# guide's `section:` must be one of these; house-style/user-guide.md describes each.
+user_guide_sections:
+  - Getting started
+  - <Section>
+
+# Required. The product's own primary colour, taken from its prototype (not a
+# separate choice); the lighter tints are worked out from it.
+theme:
+  brand: "#<hex>"
+  hub-soft: "#<hex>"               # the docs hub's Welcome drawing tint (a pale tint of brand)
+
+# The docs hub (index.html), built from toolkit/hub/hub.html by
+#   python toolkit/hub/build_hub.py products/<product>
+# Ask the owner before choosing: shared (the default) or own. With own,
+# build_hub.py leaves index.html alone and fixes to the shared hub do not reach it.
+hub:
+  style: shared                    # shared or own
+  name: <Short name>               # "<Short name> Knowledge Hub"
+  logo: _assets/brand/<icon>.svg
+
+# Optional. CSV templates the guides offer for download, copied from the code by
+#   python toolkit/user-guide/export_csv_templates.py products/<product>
+# source: a file inside the prototype repo; rows: the line that opens the array.
+csv_templates:
+  - file: <name>_template.csv
+    source: frontend/src/<path to the dialog that offers it>.tsx
+    rows: const TEMPLATE_CSV = [

@@ -9,20 +9,24 @@ the products that follow.
 ```
 pm-documentation/
 ├── CLAUDE.md                this file
-├── .claude/agents, skills/  shared agents and skills (srs-writer, guide-writer, …)
+├── .claude/
+│   ├── agents/              shared agents (srs-writer, guide-writer, …)
+│   └── skills/<skill>/      how to write each kind of document: SKILL.md, the
+│                            writing rules (references/) and the templates a
+│                            document starts from (assets/)
 ├── .github/workflows/       one deploy workflow per product site
-├── toolkit/
+├── toolkit/                 code only
 │   ├── product.py           reads a product's product.yml
+│   ├── product.example.yml  the starter product.yml for a new product
 │   ├── hub/                 the shared docs hub (hub.html) and build_hub.py
 │   ├── screenshots/         shared screenshot engine (capture.py)
-│   ├── srs/                 shared SRS writing rules (rules/), diagram engine, page shell, style gate
-│   └── user-guide/          shared guide builder, look (user-guide.css), writing
-│                            rules (rules/) and CSV template copier
+│   ├── srs/                 SRS diagram engine, page shell, style gate, skill zip builder
+│   └── user-guide/          shared guide builder, look (user-guide.css) and CSV template copier
 └── products/
     └── <product>/
         ├── CLAUDE.md        the product's own rules
         ├── product.yml      source repos, owner, guide sections, theme colour, CSV templates
-        ├── house-style.md   the product's own names and values for its guides
+        ├── house-style/     the product's own names and values: user-guide.md, srs.md
         ├── index.html       the product's docs hub, built from toolkit/hub/ (edit only its
         │                    TEMPLATES and DOC_TYPES blocks)
         ├── srs/  user-guide/  mailers/  others/  …
@@ -49,20 +53,25 @@ relative to this repo's root (the repos are cloned next to pm-documentation).
   colour is the product's own primary colour, taken from its prototype, not a
   separate choice; the lighter tints are worked out from it. Its
   `user-guide/build_guides.py` is a short wrapper around the shared builder.
-- User guide rules are shared (`toolkit/user-guide/rules/`); a product adds only
-  its `house-style.md`. A new product needs a `product.yml`, a `house-style.md`,
-  and in `user-guide/` its guides (`src/`), a shot list per guide (`shots/`) and
+- Where a file goes: shared and used as it is → `toolkit/` (code) or a skill's
+  `references/` (rules); a blank starting point that is copied and filled in →
+  a skill's `assets/` (or `toolkit/product.example.yml`); belongs to one product
+  → `products/<product>/`.
+- User guide rules are shared (`.claude/skills/write-user-guide/`); a product adds only
+  its `house-style/user-guide.md`, copied from the skill's
+  `assets/house-style.example.md`. A new product needs a `product.yml` (copied from
+  `toolkit/product.example.yml`), that house style, and in `user-guide/` its guides (`src/`), a shot list per guide (`shots/`) and
   Sentritec's two short scripts, `build_guides.py` and `capture_guide_ui.py`,
   copied unchanged. A shot list can import `CLICK_TEXT` and `CLICK` from the
   shared engine (`from capture import CLICK_TEXT, CLICK`); `shots/_helpers.py`
   is only for a product's own extra helpers and is optional.
-- SRS writing rules and methods are shared (`toolkit/srs/rules/`), and so is the
+- SRS writing rules and methods are shared (`.claude/skills/write-srs/references/`), and so is the
   page shell (`toolkit/srs/srs_engine.py`, `srs_page.py`). A product adds only its
-  `srs/_template/references/house-style.md` (its persona, reference FR, banned words,
-  document status), its glossary terms in `srs/_glossary.py` (started from
-  `toolkit/srs/_glossary_starter.py`) and its generators. The glossary panel, style
-  gate, revision history and Last Updated are shared too. A product that needs an SRS copies an existing
-  product's `srs/_template/` and replaces the house style.
+  `house-style/srs.md` (its persona, reference FR, banned words, document status),
+  copied from `.claude/skills/write-srs/assets/house-style.example.md`, its glossary terms in `srs/_glossary.py` (started from
+  `.claude/skills/write-srs/assets/_glossary_starter.py`) and its generators. The glossary panel, style
+  gate, revision history and Last Updated are shared too. Each generator is copied
+  from `.claude/skills/write-srs/assets/gen_srs_template.py`.
 
 ## Working in this repo
 

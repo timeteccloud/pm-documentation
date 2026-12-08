@@ -13,7 +13,7 @@ A generator writes:
 and gets all of it. The glossary panel that shows the terms is part of the
 shared page shell (toolkit/srs/srs_page.py).
 
-Entries follow the glossary rule in toolkit/srs/rules/writing-rules.md:
+Entries follow the glossary rule in .claude/skills/write-srs/references/writing-rules.md:
 define a THING, in the shape 'A <category> that <what sets it apart>.', plus
 at most one more sentence carrying the fact that stops a misreading. Not
 behaviour (that is an FR), not a constraint (that is a business rule), and

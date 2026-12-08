@@ -1,8 +1,8 @@
 # SentriTec One SRS style guide
 
 The rules for writing a SentriTec One SRS. Based on the Google developer
-documentation style guide. The binding copy is `references/writing-rules.md` and
-`references/house-style.md`. If this page disagrees with them, they win.
+documentation style guide. The binding copy is `.claude/skills/write-srs/references/writing-rules.md`
+and `srs.md` in this folder. If this page disagrees with them, they win.
 
 **About the rule IDs:** the AI flags a broken numbered rule and cites its ID.
 Unnumbered text is guidance only. New rules take the next free number (the highest is
@@ -33,7 +33,7 @@ Stakeholders read sections 1 to 3 only.
 Python; nobody edits the HTML by hand.
 
 **Covers:** the wording of every module SRS in `products/sentritec/srs/`, including a one-word fix.
-The page layout rules are in `products/sentritec/srs/_template/README.md`.
+The page layout rules are in `toolkit/srs/README.md`.
 
 ## About our Google base
 
@@ -251,8 +251,8 @@ branches), spec table, screens, data model, business rules.
 
 1. Add the failed and passed wording under the rule it belongs to.
 2. Add a new rule only if no rule covers it.
-3. Make the same change in `references/writing-rules.md` or
-   `references/house-style.md`, then run `build_skill_zip.py`.
+3. Make the same change in `.claude/skills/write-srs/references/writing-rules.md`
+   or `srs.md` in this folder.
 4. Apply it to every draft SRS.
 
 **Revisiting:** a confirmed SRS (not `draft: true` in `docs/index.html`) is frozen

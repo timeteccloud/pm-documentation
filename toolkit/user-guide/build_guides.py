@@ -11,11 +11,12 @@ by hand: the next build overwrites it.
     python products/sentritec/user-guide/build_guides.py add-a-user   # same, via the product's wrapper
 
 The look is in user-guide.css beside this file, in the product's theme colour
-(theme: brand in its product.yml). The writing rules are shared, in rules/
-beside this file; each product adds its own values in its house-style.md.
-The banned words are read from the ```style-gate blocks in
-rules/style-guide.md and the product's house-style.md; a guide with a banned
-word is not written, and the build exits non-zero.
+(theme: brand in its product.yml). The writing rules are shared, in the
+write-user-guide skill (.claude/skills/write-user-guide/references/); each
+product adds its own values in its house-style/user-guide.md. The banned words
+are read from the ```style-gate blocks in the skill's style-guide.md and the
+product's house-style/user-guide.md; a guide with a banned word is not written,
+and the build exits non-zero.
 
 Only a small Markdown subset is read, the one the guide template uses:
 front matter, ## and ### headings, numbered and bulleted lists (nested by
@@ -36,7 +37,7 @@ ALLOW = '<!-- guide-style: ok -->'
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from product import Product  # noqa: E402  the shared product.yml reader
 
-RULES_DIR = Path(__file__).resolve().parent / 'rules'
+RULES_DIR = Path(__file__).resolve().parents[2] / '.claude' / 'skills' / 'write-user-guide' / 'references'
 
 # Set by configure() for the product being built.
 HERE = SRC = None
@@ -49,8 +50,8 @@ def configure(guide_dir):
     """Point the builder at one product's user-guide folder.
 
     The folder holds src/, ui/ and files/. The product folder one level up
-    holds house-style.md (its own banned words, added to the shared ones in
-    rules/style-guide.md) and product.yml, which gives:
+    holds house-style/user-guide.md (its own banned words, added to the shared
+    ones in the skill's style-guide.md) and product.yml, which gives:
       user_guide_sections:   the left list's sections, in reading order
       theme: brand:          the product's theme colour (required)
     """
@@ -58,8 +59,8 @@ def configure(guide_dir):
     HERE = Path(guide_dir).resolve()
     SRC = HERE / 'src'
     GATE_FILES = [RULES_DIR / 'style-guide.md']
-    if (HERE.parent / 'house-style.md').exists():
-        GATE_FILES.append(HERE.parent / 'house-style.md')
+    if (HERE.parent / 'house-style' / 'user-guide.md').exists():
+        GATE_FILES.append(HERE.parent / 'house-style' / 'user-guide.md')
     product = Product(HERE.parent)
     yml_path = product.yml_path
 
