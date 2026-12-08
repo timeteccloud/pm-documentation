@@ -48,9 +48,11 @@ house style.
 **Use:** `- Your sites, buildings and floors must exist. Every door goes on a floor. See [Manage sites, buildings and floors](…).`
 **Not:** `- Your sites, buildings and floors, because every door goes on a floor.` A bare
   statement reads as a fact, not a requirement.
-- A pointer to another page names the page first:
-  `[How door access works](…) explains how access levels and door schedules decide who gets in.`
-  Not "To see how …, see …".
+- A pointer to another page starts with the reader's question, in their own
+  words, then names the page:
+  **Use:** `Not sure who can open a door, or when? See [How door access works](…).`
+  **Not:** `[How door access works](…) explains how access levels and door schedules decide who gets in.`
+  The reader does not know the terms yet; the page they are pointed to explains them.
 - Only requirements go in the box. Facts about the page (its tabs, how to open
   it) go in the overview.
 

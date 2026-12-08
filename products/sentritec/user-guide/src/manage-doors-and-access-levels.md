@@ -13,7 +13,7 @@ This guide covers every task on the Doors / Access Levels page. To open the page
 - **Access Levels** for who can open which doors, and when
 - **Lockdowns** for the lockdown scenarios
 
-> **Note:** [How door access works](how-door-access-works.html) explains how access levels and door schedules decide who gets in, and when.
+> **Note:** Not sure who can open a door, or when? See [How door access works](how-door-access-works.html).
 
 > **Important:** Prerequisites:
 > - Your sites, buildings and floors must exist. Every door goes on a floor. See [Manage sites, buildings and floors](manage-sites-buildings-and-floors.html).
