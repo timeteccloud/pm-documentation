@@ -91,4 +91,5 @@ A correction from the owner is a lesson: "Updating these rules" in
 | `references/content-types.md` | What to write for each kind of change, and the layout of each part |
 | `references/screenshots.md` | Which shots, and how to capture and name them |
 | `assets/template.md` | The guide a new page starts from |
+| `assets/template-preview.html` | What `template.md` looks like built. Rebuild it with `python toolkit/user-guide/build_template_preview.py` after changing the template, the builder or the look |
 | `assets/house-style.example.md` | The house style a new product starts from |
