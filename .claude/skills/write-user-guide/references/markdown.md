@@ -152,8 +152,7 @@ downloads too, but shows as a plain link.
 
 Pipe tables with a header row and a `| --- |` line. Text formatting works
 inside cells. No merged cells.
-A table is shown in a rounded box with a grey header row; one too wide for a
-phone scrolls inside its box.
+A table too wide for a phone scrolls sideways on its own; the page does not.
 
 ## Code blocks
 
