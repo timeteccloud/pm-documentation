@@ -72,4 +72,4 @@ With **Indefinitely**, the header shows **until reverted**, and the doors stay u
 
 ### Good to know
 
-- To unlock doors on set dates, use a door exception instead. See [Create a door exception](manage-schedules.html#create-a-door-exception).
+- To unlock doors on set dates, use a door exception instead. See [Create a door exception](manage-door-exceptions.html#create-a-door-exception).

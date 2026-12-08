@@ -14,7 +14,7 @@ An access level gives its user groups the doors it covers, at the times it allow
 
 > **Important:** Prerequisites:
 > - The doors must already be on a floor. See [Add a door](add-doors.html#add-a-door).
-> - To assign user groups now, the groups must already exist. See [Create a user group](manage-users-and-user-groups.html#create-a-user-group).
+> - To assign user groups now, the groups must already exist. See [Create a user group](manage-user-groups.html#create-a-user-group).
 
 1. Click **Doors / Access Levels › Access Levels**.
    *The list of access levels appears.*
@@ -69,6 +69,6 @@ An access level cannot be edited or deleted once it is created. Instead, change 
    3. Click **Save**.
       *The group's members can open the level's doors at its times, or can no longer.*
 
-   For the full steps, see [Edit a user group](manage-users-and-user-groups.html#edit-a-user-group).
+   For the full steps, see [Edit a user group](manage-user-groups.html#edit-a-user-group).
 
 > **Warning:** Taking a door out of a level, or a level away from a group, stops those users opening the door straight away, unless another of their access levels also covers it.

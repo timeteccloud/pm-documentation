@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set up sites and buildings</title>
+<meta name="description" content="Add your sites and their buildings, and give a building its Wi-Fi network.">
+<!-- Built by docs/user-guide/build_guides.py from src/set-up-sites-and-buildings.md. Do not edit by hand. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<style>
+:root{--bg:#fff;--ink:#1d2330;--muted:#5d6472;--line:#e6e8ec;--soft:#f6f7f9;
+--brand:#616794;--brand-soft:#f4f4f8;--brand-line:#dfe1ea;--brand-mid:#e4e5ed;--brand-dot:#c0c2d4;--brand-faint:#a8abc4;--imp:#8a6d00;--imp-soft:#fbf8e6;--imp-line:#efe6b4;--warn:#b42318;--warn-soft:#fdf0ef;--todo:#ed5145}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.7 'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
+.layout{display:grid;grid-template-columns:248px minmax(0,780px) 248px;gap:56px;justify-content:center;padding:32px 40px 96px}
+.side{position:sticky;top:32px;align-self:start;height:calc(100vh - 64px);overflow-y:auto;font-size:13.5px;padding-right:24px}
+.side a{display:block;color:#737985;padding:5px 0;line-height:1.4}
+.side a:hover{color:var(--ink);text-decoration:none}
+.side a.on{color:var(--brand);font-weight:500}
+.side .nav-parent{display:flex;align-items:center;gap:6px}
+.side .nav-parent a{flex:1;min-width:0}
+.side .nav-toggle{flex:none;width:24px;height:24px;border:0;border-radius:6px;background:none;cursor:pointer;color:#737985;display:flex;align-items:center;justify-content:center}
+.side .nav-toggle:hover{background:var(--soft);color:var(--ink)}
+.side .nav-toggle::before{content:'';width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+.side .nav-parent.open .nav-toggle::before{transform:rotate(45deg)}
+.side .nav-kids{margin:2px 0 6px 2px;padding-left:12px;border-left:1px solid var(--line)}
+.side .nav-kids a{font-size:13px;padding:4px 0}
+.crumbs a{color:inherit}
+.nav-portal{font-size:14px;color:var(--ink);margin:0 0 18px}
+.nav-portal:not(:first-child){margin-top:28px}
+.nav-section{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--ink);margin:18px 0 6px}
+.nav-section:first-child{margin-top:4px}
+.rail{position:sticky;top:32px;align-self:start;min-height:calc(100vh - 64px);max-height:calc(100vh - 64px);overflow-y:auto;overflow-x:hidden;padding-right:8px}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 14px}
+.crumbs span+span::before{content:'›';margin:0 8px;color:#a0a6b0}
+h1{font-size:32px;line-height:1.2;letter-spacing:-.01em;margin:0 0 12px}
+.summary{color:#7b818d;margin:0 0 32px;font-size:17px}
+.needs{display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:14px;margin:-14px 0 28px;padding:10px 14px;border:1px solid var(--line);border-radius:8px}
+.needs svg{flex:none;width:15px;height:15px;margin-top:3px}
+.updated{color:var(--muted);font-size:13px;margin:48px 0 0}
+h2{font-size:24px;margin:48px 0 8px;padding-top:32px;border-top:1px solid var(--line);scroll-margin-top:8px}
+h3{font-size:19px;margin:36px 0 10px;scroll-margin-top:24px}
+h2+h3{margin-top:20px}
+li h3,li h4{font-size:15.5px;margin:16px 0 6px}
+h4{font-size:15.5px;margin:22px 0 6px}
+p{margin:0 0 12px}
+ul{margin:0 0 14px;padding-left:22px}
+ul>li{margin:6px 0}
+ol{margin:0 0 14px;padding:0;list-style:none;counter-reset:step}
+ol[start]{counter-reset:step calc(var(--start) - 1)}
+ol>li{counter-increment:step;position:relative;padding:0 0 0 48px;margin:0;padding-bottom:20px}
+ol>li::before{content:counter(step);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;
+background:var(--brand);color:#fff;font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center}
+ol>li::after{content:'';position:absolute;left:14.5px;top:36px;bottom:4px;border-left:1.5px dotted var(--brand-dot)}
+ol>li:last-child::after{display:none}
+ol ol{margin:8px 0 4px}
+ol ol>li{padding:0 0 10px 34px}
+ol ol>li::before{width:22px;height:22px;font-size:12px;top:3px;background:var(--brand-soft);color:var(--brand)}
+ol ol>li::after{display:none}
+li>p{margin:0 0 4px}
+p.result{color:var(--muted)}
+b{font-weight:600}
+.path{color:var(--muted);padding:0 1px}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+code{font:13px/1.4 ui-monospace,Consolas,monospace;background:var(--soft);border-radius:4px;padding:1px 5px}
+pre{background:var(--soft);border-radius:8px;padding:12px 14px;overflow-x:auto}
+pre code{background:none;padding:0}
+figure{margin:16px 0 22px}
+figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;box-shadow:0 1px 3px rgba(16,24,40,.06)}
+figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.shot-todo{border:2px dashed var(--todo);color:var(--todo);border-radius:10px;padding:18px;margin:12px 0;text-align:center;font-size:13px}
+.files{list-style:none;margin:12px 0 16px;padding:0;display:grid;gap:8px}
+.files li{margin:0}
+.files a{display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;transition:border-color .15s,background .15s}
+.files a:hover{border-color:var(--brand-line);background:var(--brand-soft);text-decoration:none}
+.files .fi{width:20px;height:20px;flex:none;color:var(--brand)}
+.files span{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.35}
+.files b{font-weight:600;font-size:14px}
+.files small{color:var(--muted);font-size:13px}
+.files .dl{width:18px;height:18px;flex:none;color:var(--muted)}
+.files a:hover .dl{color:var(--brand)}
+.callout{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--brand-line);background:var(--brand-soft);border-radius:10px;padding:14px 18px;margin:18px 0;color:var(--ink)}
+.callout .ic{width:18px;height:18px;flex:none;margin-top:4px;color:var(--brand)}
+.callout>div{min-width:0}
+.callout.important{border-color:var(--imp-line);background:var(--imp-soft)}
+.callout.important .ic{color:var(--imp)}
+.callout.warning{border-color:#f5c9c4;background:var(--warn-soft)}
+.callout.warning .ic{color:#d92d20}
+.callout p:last-child{margin:0}
+.callout ul{margin:0;padding-left:18px}
+.table{overflow-x:auto;margin:8px 0 16px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}
+tr>:first-child{border-left:0}tr>:last-child{border-right:0}thead th{border-top:0}tbody tr:last-child td{border-bottom:0}
+th{background:#f3f4f6;color:var(--muted);font-weight:400}
+.toc{font-size:13.5px}
+.rail,.side{scrollbar-width:thin;scrollbar-color:transparent transparent}
+.rail:hover,.side:hover{scrollbar-color:#cfd3da transparent}
+.rail::-webkit-scrollbar,.side::-webkit-scrollbar{width:4px}
+.rail::-webkit-scrollbar-track,.side::-webkit-scrollbar-track{background:transparent}
+.rail::-webkit-scrollbar-thumb,.side::-webkit-scrollbar-thumb{background:transparent;border-radius:4px}
+.rail:hover::-webkit-scrollbar-thumb,.side:hover::-webkit-scrollbar-thumb{background:#cfd3da}
+.toc p{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:#5d6472;margin:0 0 12px}
+.toc p svg{width:13px;height:13px;flex:none}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc li{margin:0}
+.toc a{display:block;padding:4px 0;line-height:1.35;color:#5d6472}
+.toc ul.sub{margin:2px 0 8px 2px;padding-left:12px;border-left:1px solid var(--line)}
+.toc ul.sub{font-size:13px}
+.toc ul.sub a{color:#737985;padding:4px 0}
+.toc a:hover{color:var(--ink);text-decoration:none}
+.toc a.on{color:var(--brand);font-weight:500}
+.feedback{margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
+.feedback p{color:#5d6472;font-size:13.5px;margin:0 0 10px}
+.faces{display:inline-flex;gap:4px;padding:4px 6px;border:1px solid var(--line);border-radius:999px}
+.faces button{width:32px;height:32px;border:0;border-radius:50%;background:none;color:#9aa0aa;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s,color .15s}
+.faces button:hover{background:var(--soft);color:var(--ink)}
+.faces button[data-v="yes"][aria-pressed="true"]{background:#dcf3e4;color:#15803d}
+.faces button[data-v="meh"][aria-pressed="true"]{background:#fdf1cc;color:#b45309}
+.faces button[data-v="no"][aria-pressed="true"]{background:#fde2e0;color:#c4320a}
+.faces svg{width:20px;height:20px}
+.feedback .thanks{display:none;margin:12px 0 0;font-size:13.5px;color:var(--brand)}
+.feedback.done .thanks{display:block}
+.comment{display:none;position:relative;margin-top:12px}
+.feedback.voted .comment{display:block}
+.comment textarea{display:block;width:100%;min-height:112px;resize:vertical;border:1px solid var(--line);border-radius:12px;
+padding:12px 14px 48px;font:inherit;font-size:14px;line-height:1.5;color:var(--ink);background:#fff}
+.comment textarea::placeholder{color:#a0a6b0}
+.comment textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+.comment button{position:absolute;right:10px;bottom:10px;border:0;border-radius:8px;padding:6px 12px;font:inherit;font-size:13px;font-weight:500;
+background:var(--brand);color:#fff;cursor:pointer}
+.comment button:disabled{background:var(--brand-soft);color:var(--brand-faint);cursor:default}
+.embedded .side{display:none}
+.embedded .layout{grid-template-columns:minmax(0,780px) 248px}
+h3.label,h4.label{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:28px 0 10px}
+figure.concept{margin:16px 0 24px}
+figure.concept svg{display:block;width:100%;height:auto;max-width:680px;margin:0 auto}
+.cf text{font-family:inherit;font-size:13px;fill:var(--ink)}
+.cf .muted{fill:var(--muted)}.cf .small{font-size:11.5px}.cf .strong{font-weight:600}.cf .on-brand{fill:#fff;font-weight:600}
+.cf .group{fill:none;stroke:#c3c7cf;stroke-width:1.5;stroke-dasharray:5 4}
+.cf .box{fill:var(--brand-soft);stroke:var(--brand-line);stroke-width:1.5}
+.cf .person{fill:none;stroke:var(--ink);stroke-width:1.6}.cf .person.on{fill:var(--brand);stroke:var(--brand)}
+.cf .door{fill:#fff;stroke:var(--ink);stroke-width:1.8}.cf .knob{fill:var(--ink)}
+.cf .arrow{fill:none;stroke:var(--brand-faint);stroke-width:1.8}.cf .head{fill:var(--brand-faint)}
+.cf .neutral{fill:#f3f4f6;stroke:#e2e4e8}.cf .granted{fill:#e3f5ec;stroke:#7fd1a8}.cf .opens{fill:var(--brand);stroke:var(--brand)}
+.cf .tick{stroke:#d5d8de;stroke-width:1}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:8px 0 16px}
+.cards .card{display:block;border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:var(--ink);text-decoration:none;transition:border-color .15s,background .15s}
+.cards .card:hover{border-color:var(--brand-line);background:var(--brand-soft);text-decoration:none}
+.cards .card b{display:block;color:var(--brand);font-weight:600;margin:0 0 4px}
+.cards .card span{display:block;color:var(--muted);font-size:14px;line-height:1.55}
+@media (max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}}
+.callout .sub{display:block;font-size:13.5px;line-height:1.55;color:var(--muted);margin-top:2px}
+.tpanel{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:20px 0 16px}
+.tpanel .tbar{margin:0;padding:7px 16px;background:var(--soft);border-bottom:1px solid var(--line);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+details.trouble+details.trouble{border-top:1px solid var(--line)}
+details.trouble summary{cursor:pointer;padding:12px 16px;font-weight:600;list-style:none;display:flex;gap:12px;align-items:baseline}
+details.trouble summary::-webkit-details-marker{display:none}
+details.trouble summary::before{content:'';flex:none;width:7px;height:7px;border-right:1.8px solid var(--muted);border-bottom:1.8px solid var(--muted);transform:translateY(-2px) rotate(-45deg);transition:transform .15s}
+details.trouble[open] summary::before{transform:translateY(-4px) rotate(45deg)}
+details.trouble summary:hover{background:var(--soft)}
+details.trouble summary b{font-weight:600}
+details.trouble dl.pair{padding:0 16px 14px 35px}
+dl.pair{display:grid;grid-template-columns:86px minmax(0,1fr);gap:6px 14px;margin:0}
+dl.pair dt{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+dl.pair dd{margin:0}
+dl.pair dd>p{margin:0 0 6px}
+dl.pair ul{margin:0 0 6px}
+dl.pair ol>li{padding:0 0 8px 34px}
+dl.pair ol>li::before{width:22px;height:22px;font-size:12px;top:3px;background:var(--brand-soft);color:var(--brand)}
+dl.pair ol>li::after{display:none}
+dl.pair dd:last-child>:last-child,dl.pair dd:last-child ol>li:last-child{margin-bottom:0;padding-bottom:0}
+@media (max-width:600px){dl.pair{grid-template-columns:minmax(0,1fr);gap:2px}dl.pair dd{margin-bottom:8px}}
+@media (max-width:1200px){.layout{grid-template-columns:220px minmax(0,1fr)}.rail{position:static;grid-column:2;min-height:0;max-height:none;padding:0;border:0}.toc{display:none}.feedback{margin-top:8px}}
+@media (max-width:1200px){.embedded .layout{grid-template-columns:minmax(0,1fr)}.embedded .rail{grid-column:1}}
+@media (max-width:820px){.layout{grid-template-columns:minmax(0,1fr)}.side{display:none}.rail{grid-column:1}}
+@media (max-width:600px){.layout{padding:24px 16px 64px}h1{font-size:26px}}
+</style>
+<script>
+// Inside the docs hub the hub's own sidebar lists the guides, so the
+// left list shows only when the guide is opened in its own tab.
+try{if(window.self!==window.top)document.documentElement.classList.add('embedded');}catch(e){document.documentElement.classList.add('embedded');}
+</script>
+</head>
+<body>
+<div class="layout">
+<nav class="side" aria-label="User guides"><p class="nav-section">Getting started</p><a href="sign-in-to-sentritec-one.html">Sign in to Sentritec One</a><a href="find-your-way-around.html">Find your way around</a><a href="set-up-sentritec-one-for-the-first-time.html">Set up Sentritec One for the first time</a><a href="manage-your-profile.html">Manage your profile</a><p class="nav-section">Managing people</p><div class="nav-parent"><a href="manage-users-and-user-groups.html">Manage users and user groups</a><button type="button" class="nav-toggle" aria-expanded="false" aria-label="Show or hide its pages"></button></div><div class="nav-kids" hidden><a href="add-users.html">Add users</a><a href="give-users-credentials.html">Give users credentials</a><a href="look-after-users.html">Look after users</a><a href="manage-user-groups.html">Manage user groups</a></div><p class="nav-section">Sites and devices</p><div class="nav-parent open"><a href="manage-sites-buildings-and-floors.html">Manage sites, buildings and floors</a><button type="button" class="nav-toggle" aria-expanded="true" aria-label="Show or hide its pages"></button></div><div class="nav-kids"><a href="set-up-sites-and-buildings.html" class="on" aria-current="page">Set up sites and buildings</a><a href="set-up-floors-and-floor-plans.html">Set up floors and floor plans</a><a href="track-who-is-inside-an-area.html">Track who is inside an area</a><a href="delete-sites-buildings-and-floors.html">Delete sites, buildings and floors</a></div><div class="nav-parent"><a href="manage-devices.html">Manage devices</a><button type="button" class="nav-toggle" aria-expanded="false" aria-label="Show or hide its pages"></button></div><div class="nav-kids" hidden><a href="add-devices.html">Add devices</a><a href="check-devices.html">Check devices</a><a href="look-after-devices.html">Look after devices</a></div><p class="nav-section">Doors and access</p><a href="how-door-access-works.html">How door access works</a><div class="nav-parent"><a href="manage-doors-and-access-levels.html">Manage doors and access levels</a><button type="button" class="nav-toggle" aria-expanded="false" aria-label="Show or hide its pages"></button></div><div class="nav-kids" hidden><a href="add-doors.html">Add doors</a><a href="look-after-doors.html">Look after doors</a><a href="unlock-doors.html">Unlock doors</a><a href="manage-access-levels.html">Manage access levels</a><a href="manage-controllers.html">Manage controllers</a><a href="prepare-for-an-incident.html">Prepare for an incident</a></div><div class="nav-parent"><a href="manage-schedules.html">Manage schedules</a><button type="button" class="nav-toggle" aria-expanded="false" aria-label="Show or hide its pages"></button></div><div class="nav-kids" hidden><a href="manage-door-schedules.html">Manage door schedules</a><a href="manage-door-exceptions.html">Manage door exceptions</a><a href="manage-access-exceptions.html">Manage access exceptions</a><a href="manage-holidays.html">Manage holidays</a></div><a href="manage-temporary-keys.html">Manage temporary keys</a><p class="nav-section">Monitoring and reports</p><a href="review-the-audit-trail.html">Review the audit trail</a></nav>
+<main>
+<p class="crumbs"><span>User Guide</span><span>User Admin Portal</span><span>Sites and devices</span><span><a href="manage-sites-buildings-and-floors.html">Manage sites, buildings and floors</a></span></p>
+<h1>Set up sites and buildings</h1>
+<p class="summary">Add your sites and their buildings, and give a building its Wi-Fi network.</p><p class="needs"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span>You need <b>Full Access Admin</b>, or a role that includes permission on <b>Organization</b>.</span></p>
+<h2 id="find-a-site-building-or-floor">Find a site, building or floor</h2><p>Find a location when you need to check it or change it. Sites opens on the first site in the site list.</p><ol><li><p>Click <b>Sites</b>.</p><p class="result"><em>The Sites page opens, with the first site selected.</em></p></li><li><p>In <b>Search sites, buildings, floors…</b>, above the site list, enter part of the name, for example <code>Level 8</code>.</p><p class="result"><em>The site list shows only the locations whose name matches, with the site and building each one is in.</em></p><figure><img src="ui/manage-sites-buildings-and-floors/find-a-site-building-or-floor/02-search-site-list.webp" width="1644" height="400" alt="The Sites page with Level 8 in the search box, marked, and the site list showing Level 8 — HR &amp; People Ops under Tower A"><figcaption>The Sites page with Level 8 in the search box, marked, and the site list showing Level 8 — HR &amp; People Ops under Tower A</figcaption></figure></li><li><p>In the site list, select the site, building or floor.</p><p class="result"><em>The right of the page shows its name, its counts and its map, building drawing or floor plan.</em></p></li></ol><div class="table"><table><thead><tr><th>You select</th><th>The right of the page shows</th></tr></thead><tbody><tr><td>A site</td><td>The counts <b>Buildings</b>, <b>Doors</b>, <b>Devices</b>, <b>Users</b> and <b>Areas</b>, a map with the site's buildings, a <b>Details</b> panel with the address and access methods, and the <b>Areas</b> list</td></tr><tr><td>A building</td><td>The counts <b>Floors</b>, <b>Doors</b>, <b>Devices</b> and <b>Users</b>, a drawing with one slab per floor, and a <b>Details</b> panel with the address, the Wi-Fi allow-list and the geofence radius</td></tr><tr><td>A floor</td><td>The counts <b>Doors</b>, <b>Devices</b>, <b>Users</b> and <b>Emergency exits</b>, and the floor plan with a pin for each door placed on it</td></tr></tbody></table></div><h3 class="label" id="good-to-know">Good to know</h3><ul><li><p>To open a building from its site, click the building on the map. To open a floor from its building, click the floor's slab in the drawing.</p></li><li><p>Click the <b>Doors</b>, <b>Devices</b> or <b>Users</b> count to open that page, showing only what is at this location. A count of 0 cannot be clicked.</p></li><li><p>To hide the <b>Details</b> panel, click its close icon (<b>Hide</b>). To bring it back, click the <b>Show details</b> icon at the top right of the map.</p></li><li><p>A building without floors shows no drawing and no <b>Details</b> panel.</p></li></ul><h2 id="add-a-site">Add a site</h2><p>Add a site for each location your organisation controls. Buildings, floors and doors all go under a site.</p><ol><li><p>Click <b>Sites <span class="path">›</span> Add Site</b>.</p><p><em>The New Site dialog opens.</em> With no sites yet, click <b>Add your first site</b> instead.</p></li><li><p>In <b>Site Name</b>, enter the location's name, for example <code>Penang Office</code>. <b>Site Name</b> is required.</p></li><li><p>(Optional) To fill in the address and map pin, enter at least three characters in <b>Search address</b>, then select the matching address.</p><p><em>The address fields, <b>Latitude</b> and <b>Longitude</b> are filled in, and a map with the site's pin appears.</em> Or enter the address, <b>Latitude</b> and <b>Longitude</b> yourself. <b>Latitude</b> and <b>Longitude</b> go together: enter both or neither.</p></li><li><p>(Optional) To move the pin, drag it on the map.</p><p class="result"><em>The address fields change to the address at the new place.</em></p></li><li><p>(Optional) To draw the site's boundary, click the map at each corner of the site, at least three times.</p><p><em>A dashed line joins the points.</em> Drag a point to move it, or right-click it to delete it. To start again, click <b>Clear boundary</b>.</p></li><li><p>(Optional) Under <b>Access methods</b>, turn off <b>Bluetooth Unlock</b> or <b>Remote Unlock</b> to stop people using that method at this site. Both are on by default.</p><figure><img src="ui/manage-sites-buildings-and-floors/add-a-site/03-new-site-dialog.webp" width="900" height="1108" alt="The New Site dialog for Penang Office, with its address, map pin and access methods"><figcaption>The New Site dialog for Penang Office, with its address, map pin and access methods</figcaption></figure></li><li><p>Click <b>Create</b>.</p><p class="result"><em>The dialog closes and the message <b>Site "Penang Office" created — add buildings next</b> appears. The site appears in the site list.</em></p></li></ol><aside class="callout note" role="note" aria-label="Note"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M10 9v5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><circle cx="10" cy="6.2" r="1.1" fill="#fff"/></svg><div><p>The map pin and the boundary only show where the site is. They do not limit where the Sentritec Pass app can unlock a door. A building's geofence does, while <b>Geofencing</b> is turned on in <b>Settings <span class="path">›</span> Mobile Restriction</b>. See <a href="#add-a-building">Add a building</a>.</p></div></aside><div class="tpanel" id="troubleshooting"><h3 class="tbar">Troubleshooting</h3><details class="trouble"><summary><b>I click Create and the dialog stays open</b></summary><dl class="pair"><dt>Cause</dt><dd><p>A field outlined in red is empty or not valid: <b>Site Name</b> is empty, only one of <b>Latitude</b> and <b>Longitude</b> is filled in, or a latitude is outside −90 to 90 or a longitude outside −180 to 180.</p></dd><dt>Solution</dt><dd><ol><li><p>Correct each field outlined in red.</p></li><li><p>Click <b>Create</b> again.</p></li></ol></dd></dl></details><details class="trouble"><summary><b>The Bluetooth Unlock or Remote Unlock switch is greyed out</b></summary><dl class="pair"><dt>Cause</dt><dd><p>The method is turned off for your whole organisation in <b>Settings <span class="path">›</span> Mobile Restriction <span class="path">›</span> Access Methods</b>. The switch reads <b>Disabled org-wide — enable in Access methods first.</b></p></dd><dt>Solution</dt><dd><p>Ask your Full Access Admin to turn the method on in Settings. A site can only narrow what your organisation allows.</p></dd></dl></details></div><h2 id="edit-a-site">Edit a site</h2><p>Edit a site when its name, address or boundary changes, or to change which unlock methods work there.</p><ol><li><p>Click <b>Sites</b>.</p><p class="result"><em>The Sites page opens.</em></p></li><li><p>In the site list, select the site, for example <b>KL HQ — Menara TechHub</b>.</p></li><li><p>Click the <b>More actions</b> icon (the three dots), at the top right beside <b>Add building</b>, then click <b>Edit site</b>.</p><p class="result"><em>The Edit Site dialog opens, filled in with the site's details.</em></p><figure><img src="ui/manage-sites-buildings-and-floors/edit-a-site/03-edit-site-menu.webp" width="597" height="199" alt="The site&#x27;s More actions menu, with Edit site marked"><figcaption>The site's More actions menu, with Edit site marked</figcaption></figure></li><li><p>Change the fields you need. They are the same as in <a href="#add-a-site">Add a site</a>.</p></li><li><p>Click <b>Save</b>.</p><p class="result"><em>The dialog closes and the message <b>Site "KL HQ — Menara TechHub" updated</b> appears.</em></p></li></ol><aside class="callout important" role="note" aria-label="Important"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M10 5.5v5.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><circle cx="10" cy="14" r="1.1" fill="#fff"/></svg><div><p>Turning off <b>Bluetooth Unlock</b> or <b>Remote Unlock</b> stops everyone using that method at every door of the site.</p></div></aside><h2 id="add-a-building">Add a building</h2><p>Add a building for each structure at a site. Sentritec One creates the building's floors at the same time.</p><aside class="callout important" role="note" aria-label="Important"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M10 5.5v5.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><circle cx="10" cy="14" r="1.1" fill="#fff"/></svg><div><p>Prerequisites:</p><ul><li><p>The site must already exist.<span class="sub">See <a href="#add-a-site">Add a site</a>.</span></p></li></ul></div></aside><ol><li><p>Click <b>Sites</b>.</p><p class="result"><em>The Sites page opens.</em></p></li><li><p>In the site list, select the site, for example <b>KL HQ — Menara TechHub</b>.</p></li><li><p>Click <b>Add building</b>, at the top right of the site.</p><p class="result"><em>The Add Building dialog opens. The address, <b>Latitude</b> and <b>Longitude</b> start with the site's.</em></p></li><li><p>In <b>Building Name</b>, enter the building's name, for example <code>Tower C</code>. <b>Building Name</b> is required.</p></li><li><p>(Optional) Change the address. Enter at least three characters in <b>Search address</b> and select the address, or change the fields yourself.</p></li><li><p>(Optional) To place the building, drag its pin on the map. The map also shows the site's boundary and its other buildings.</p></li><li><p>(Optional) In <b>Geofence radius</b>, enter how far from the pin, in meters, a person can be to unlock the building's doors from the Sentritec Pass app. Leave it empty to use your organisation's default.</p></li><li><p>In <b>Number of floors</b>, enter how many floors the building has, for example <code>3</code>. It starts at 1.</p><figure><img src="ui/manage-sites-buildings-and-floors/add-a-building/04-add-building-dialog.webp" width="900" height="769" alt="The Add Building dialog, starting with the KL HQ address and coordinates"><figcaption>The Add Building dialog, starting with the KL HQ address and coordinates</figcaption></figure></li><li><p>(Optional) Click <b>Wi-Fi restriction</b> and check each network a phone must be on to unlock the building's doors from the Sentritec Pass app. The networks you check make up the building's Wi-Fi allow-list.</p></li><li><p>Click <b>Create</b>.</p><p class="result"><em>The dialog closes and the message <b>Building "Tower C" added to KL HQ — Menara TechHub with 3 floors</b> appears. The building appears under the site in the site list, with floors named Level 1, Level 2 and Level 3.</em></p></li></ol><div class="tpanel" id="troubleshooting-2"><h3 class="tbar">Troubleshooting</h3><details class="trouble"><summary><b>I click Create and the dialog stays open</b></summary><dl class="pair"><dt>Cause</dt><dd><p>A field outlined in red is empty or not valid: <b>Building Name</b> is empty, only one of <b>Latitude</b> and <b>Longitude</b> is filled in, a coordinate is out of range, or <b>Geofence radius</b> is 0 or less.</p></dd><dt>Solution</dt><dd><ol><li><p>Correct each field outlined in red.</p></li><li><p>Click <b>Create</b> again.</p></li></ol></dd></dl></details></div><h3 class="label" id="good-to-know-2">Good to know</h3><ul><li><p>The geofence and the Wi-Fi allow-list limit the Sentritec Pass app only while <b>Geofencing</b> and <b>WiFi Networks</b> are turned on in <b>Settings <span class="path">›</span> Mobile Restriction</b>. A keycard, PIN or face at the reader is never checked against them.</p></li><li><p>A building with no <b>Latitude</b> and <b>Longitude</b> has no geofence, and the site map does not show it.</p></li><li><p>To rename the floors, see <a href="set-up-floors-and-floor-plans.html#manage-the-floors-of-a-building">Manage the floors of a building</a>.</p></li></ul><h2 id="edit-a-building">Edit a building</h2><p>Edit a building when its name, address, geofence or Wi-Fi allow-list changes.</p><ol><li><p>Click <b>Sites</b>.</p><p class="result"><em>The Sites page opens.</em></p></li><li><p>In the site list, select the building, for example <b>Tower A</b>.</p></li><li><p>Click the <b>More actions</b> icon (the three dots), at the top right of the building, then click <b>Edit building</b>.</p><p class="result"><em>The Edit Building dialog opens, filled in with the building's details.</em></p><figure><img src="ui/manage-sites-buildings-and-floors/edit-a-building/03-edit-building-dialog.webp" width="900" height="720" alt="The Edit Building dialog for Tower A, with its address, geofence radius and Wi-Fi restriction"><figcaption>The Edit Building dialog for Tower A, with its address, geofence radius and Wi-Fi restriction</figcaption></figure></li><li><p>Change the fields you need. They are the same as in <a href="#add-a-building">Add a building</a>, without <b>Number of floors</b>.</p></li><li><p>Click <b>Save</b>.</p><p class="result"><em>The dialog closes and the message <b>Building "Tower A" updated</b> appears.</em></p></li></ol><aside class="callout important" role="note" aria-label="Important"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M10 5.5v5.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><circle cx="10" cy="14" r="1.1" fill="#fff"/></svg><div><p>A smaller <b>Geofence radius</b>, or a network you remove from the Wi-Fi allow-list, can stop people unlocking the building's doors from the Sentritec Pass app.</p></div></aside><h2 id="add-a-wi-fi-network-to-a-building">Add a Wi-Fi network to a building</h2><p>The Wi-Fi allow-list names the networks a phone must be on to unlock the building's doors from the Sentritec Pass app.</p><aside class="callout important" role="note" aria-label="Important"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M10 5.5v5.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><circle cx="10" cy="14" r="1.1" fill="#fff"/></svg><div><p>Prerequisites:</p><ul><li><p>The network must be registered in <b>Settings <span class="path">›</span> Mobile Restriction <span class="path">›</span> WiFi Networks</b>, and <b>WiFi Networks</b> must be turned on there.<span class="sub">Otherwise the Wi-Fi allow-list does not appear.</span></p></li></ul></div></aside><ol><li><p>Click <b>Sites</b>.</p><p class="result"><em>The Sites page opens.</em></p></li><li><p>In the site list, select the building, for example <b>Tower A</b>.</p><p class="result"><em>The building's <b>Details</b> panel appears on the right.</em></p></li><li><p>Beside <b>Wi-Fi allow-list</b>, click <b>Add</b>.</p><p class="result"><em>The Add Wi-Fi dialog opens. It lists the registered networks the building does not allow yet.</em></p><figure><img src="ui/manage-sites-buildings-and-floors/add-a-wi-fi-network-to-a-building/03-wi-fi-allow-list.webp" width="395" height="470" alt="Tower A&#x27;s Details panel, with Add beside the Wi-Fi allow-list marked"><figcaption>Tower A's Details panel, with Add beside the Wi-Fi allow-list marked</figcaption></figure></li><li><p>Check each network to add. To find one, enter its name in <b>Search SSID or BSSID</b>. To check every network in the list, check the box above it.</p></li><li><p>Click <b>Create</b>. <b>Create</b> is greyed out until you check a network.</p><p class="result"><em>The dialog closes and the message <b>1 network added to Tower A</b> appears. The network appears under <b>Wi-Fi allow-list</b>.</em></p></li></ol><p>To remove a network, click the <b>x</b> on its name under <b>Wi-Fi allow-list</b>. The network is removed at once, without a dialog, and the message <b>Wi-Fi network removed</b> appears.</p><aside class="callout important" role="note" aria-label="Important"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M10 5.5v5.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><circle cx="10" cy="14" r="1.1" fill="#fff"/></svg><div><p>Removing a network stops people on that network unlocking the building's doors from the Sentritec Pass app.</p></div></aside><h3 class="label" id="good-to-know-3">Good to know</h3><ul><li><p>With no network in the list, the section reads <b>No networks assigned. Mobile unlocks will rely on the geofence alone.</b></p></li><li><p>When every registered network is already allowed, the dialog reads <b>No networks to add</b>. To add a new network, register it in <b>Settings <span class="path">›</span> Mobile Restriction <span class="path">›</span> WiFi Networks</b>.</p></li><li><p>You can also change the Wi-Fi allow-list when you edit the building. In the Edit Building dialog, the field is named <b>Wi-Fi restriction</b>. See <a href="#edit-a-building">Edit a building</a>.</p></li></ul>
+<p class="updated">Last updated 8 December 2026</p>
+</main>
+<aside class="rail"><nav class="toc" aria-label="On this page"><p><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2 4h1M2 8h1M2 12h1M6 4h8M6 8h8M6 12h8"/></svg>On this page</p><ul><li><a href="#find-a-site-building-or-floor">Find a site, building or floor</a></li><li><a href="#add-a-site">Add a site</a></li><li><a href="#edit-a-site">Edit a site</a></li><li><a href="#add-a-building">Add a building</a></li><li><a href="#edit-a-building">Edit a building</a></li><li><a href="#add-a-wi-fi-network-to-a-building">Add a Wi-Fi network to a building</a></li></ul></nav>
+<section class="feedback" aria-label="Feedback"><p>Was this helpful?</p><div class="faces"><button type="button" data-v="yes" aria-label="Yes" title="Yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".14"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/><path d="M8.5 14.5c1 1.3 2.2 2 3.5 2s2.5-.7 3.5-2"/></svg></button><button type="button" data-v="meh" aria-label="Somewhat" title="Somewhat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".14"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/><path d="M9 15h6"/></svg></button><button type="button" data-v="no" aria-label="No" title="No"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".14"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/><path d="M8.5 16.5c1-1.3 2.2-2 3.5-2s2.5.7 3.5 2"/></svg></button></div><form class="comment"><textarea aria-label="Anything you'd like to add?" placeholder="Anything you'd like to add?"></textarea><button type="submit" disabled>Submit</button></form><p class="thanks">Thanks for your feedback.</p></section></aside>
+</div>
+<script>
+// The arrow beside a guide in the side menu opens or closes its sub-pages.
+document.addEventListener('click', function(e){
+  var b = e.target.closest('.nav-toggle');
+  if (!b) return;
+  var row = b.closest('.nav-parent'), kids = row.nextElementSibling;
+  var open = kids.hidden;
+  kids.hidden = !open;
+  row.classList.toggle('open', open);
+  b.setAttribute('aria-expanded', String(open));
+});
+
+// A printed or saved page shows every troubleshooting answer, open or not.
+addEventListener('beforeprint', function(){
+  document.querySelectorAll('details.trouble').forEach(function(d){d.open=true;});
+});
+
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.toc a'));
+  if(!links.length||!('IntersectionObserver' in window))return;
+  var byId={};links.forEach(function(a){byId[a.getAttribute('href').slice(1)]=a;});
+  links[0].classList.add('on');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){links.forEach(function(a){a.classList.remove('on');});
+      var a=byId[e.target.id];if(a)a.classList.add('on');}});},{rootMargin:'0px 0px -70% 0px'});
+  document.querySelectorAll('main > h2[id], main > h3[id]').forEach(function(h){io.observe(h);});
+})();
+
+(function(){
+  // Feedback: a face, then an optional comment. Kept in this browser
+  // only (localStorage); nothing is sent anywhere yet.
+  var box=document.querySelector('.feedback');if(!box)return;
+  var key='guide-feedback:'+location.pathname;
+  var faces=box.querySelectorAll('.faces button'), form=box.querySelector('.comment'),
+      text=form.querySelector('textarea'), send=form.querySelector('button');
+  var state={};
+  try{state=JSON.parse(localStorage.getItem(key))||{};}catch(e){}
+  function save(){try{localStorage.setItem(key,JSON.stringify(state));}catch(e){}}
+  function render(){
+    faces.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.v===state.vote));});
+    box.classList.toggle('voted',!!state.vote&&!state.sent);
+    box.classList.toggle('done',!!state.sent);
+    send.disabled=!text.value.trim();
+  }
+  faces.forEach(function(b){b.addEventListener('click',function(){
+    state.vote=b.dataset.v;state.sent=false;save();render();text.focus();});});
+  text.addEventListener('input',render);
+  form.addEventListener('submit',function(e){e.preventDefault();
+    if(!text.value.trim())return;state.comment=text.value.trim();state.sent=true;save();render();});
+  render();
+})();
+</script>
+</body>
+</html>

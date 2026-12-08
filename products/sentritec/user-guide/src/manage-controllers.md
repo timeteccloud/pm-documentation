@@ -34,7 +34,7 @@ Change a controller's name, timezone or location, turn its tamper alarm on, or f
 
 - **Identify** makes the controller flash its LED for 30 seconds, so you can find it on the wall.
 - **Restart** sends a restart to the controller.
-- **Decommission** removes the controller for good. See [Decommission a device](manage-devices.html#decommission-a-device).
+- **Decommission** removes the controller for good. See [Decommission a device](look-after-devices.html#decommission-a-device).
 
 ## Add an AUX input or output
 
