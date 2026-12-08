@@ -152,7 +152,12 @@ phone scrolls inside its box.
 
 ## Code blocks
 
-Fenced with three backticks. Shown as code, and skipped by the style gate.
+Fenced with three backticks, and skipped by the style gate. It looks like a
+code editor: a dark panel, a bar with the language and a **Copy** button that
+copies the code. Name the language after the backticks (```` ```json ````,
+```` ```bash ````, ```` ```http ````) and the code is coloured; with no language
+it is plain, labelled Text. A page with code loads its code font and the
+colouring from the web.
 
 ## Diagrams
 

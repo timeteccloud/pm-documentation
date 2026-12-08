@@ -253,6 +253,33 @@ DOWNLOAD_ICON = ('<svg class="dl" viewBox="0 0 20 20" aria-hidden="true"><path d
 LIST_RE = re.compile(r'^(\s*)(\d+\.|[-*])\s+(.*)$')
 IMG_RE = re.compile(r'^!\[([^\]]*)\]\(([^)\s]+)\)\s*$')
 PLACEHOLDER_RE = re.compile(r'^\[Screenshot:\s*(.*)\]\s*$')
+# A code block's Copy button: copies the code, then says Copied for a moment.
+COPY_JS = r"""
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('.codeblock .copy');
+  if (!b) return;
+  var text = b.closest('.codeblock').querySelector('code').innerText;
+  function done() { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); }
+  // The older way, for a browser that refuses the clipboard API.
+  function fallback() {
+    var t = document.createElement('textarea');
+    t.value = text; document.body.appendChild(t); t.select();
+    var ok = document.execCommand('copy'); t.remove();
+    if (ok) done();
+  }
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(done, fallback);
+  } else {
+    fallback();
+  }
+});
+"""
+# The name shown in a code block's bar, for the languages a guide is likely to use.
+CODE_NAMES = {'json': 'JSON', 'bash': 'Bash', 'sh': 'Shell', 'shell': 'Shell',
+              'powershell': 'PowerShell', 'csv': 'CSV', 'http': 'HTTP', 'xml': 'XML',
+              'yaml': 'YAML', 'yml': 'YAML', 'js': 'JavaScript', 'javascript': 'JavaScript',
+              'python': 'Python', 'py': 'Python', 'sql': 'SQL', 'text': 'Text'}
+
 # Loaded only by a page that uses the feature, so every other page stays as it was.
 # Versions are pinned; change them here for every product at once.
 FEATURE_HEAD = {
@@ -270,6 +297,26 @@ FEATURE_HEAD = {
         'font-size:14px;color:var(--muted)}.footnotes ol{counter-reset:none}'
         '.footnotes ol>li{counter-increment:none;padding:0;margin:0 0 6px;list-style:decimal inside}'
         '.footnotes ol>li::before,.footnotes ol>li::after{display:none}</style>\n'),
+    'code': (
+        '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">\n'
+        '<style>.codeblock{margin:8px 0 16px;border-radius:10px;overflow:hidden;background:#0f172a;'
+        'border:1px solid #1e293b}'
+        '.codebar{display:flex;justify-content:space-between;align-items:center;padding:6px 10px 6px 14px;'
+        'background:#1e293b;color:#94a3b8;font:600 11px/1.6 system-ui,sans-serif;letter-spacing:.06em;'
+        'text-transform:uppercase}'
+        '.codebar .copy{font:500 12px/1.5 system-ui,sans-serif;color:#cbd5e1;background:none;'
+        'border:1px solid #334155;border-radius:6px;padding:2px 10px;cursor:pointer;letter-spacing:0;'
+        'text-transform:none}'
+        '.codebar .copy:hover{background:#334155}'
+        '.codeblock pre{margin:0;background:none;border-radius:0;padding:14px 16px;overflow-x:auto}'
+        ".codeblock code{font:13px/1.65 'JetBrains Mono',ui-monospace,Consolas,monospace;color:#e2e8f0;"
+        'background:none;padding:0}</style>\n'
+        '<script>' + COPY_JS + '</script>\n'),
+    'highlight': (
+        '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">\n'
+        '<script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" '
+        'onload="hljs.highlightAll()"></script>\n'
+        '<style>.codeblock .hljs{background:none;padding:0;color:#e2e8f0}</style>\n'),
     'tasks': (
         '<style>li.task{list-style:none;margin-left:-22px}'
         'li.task input{margin:0 8px 0 0;vertical-align:-1px;accent-color:var(--brand)}</style>\n'),
@@ -428,11 +475,21 @@ def blocks(lines):
             while j < len(lines) and not lines[j].strip().startswith('```'):
                 j += 1
             body = '\n'.join(dedent(lines[i + 1:j], len(line) - len(line.lstrip())))
-            if s[3:].strip().lower() == 'mermaid':
+            lang = s[3:].strip().lower()
+            if lang == 'mermaid':
                 features.add('mermaid')
                 out.append(f'<pre class="mermaid">{html.escape(body)}</pre>')
             else:
-                out.append(f'<pre><code>{html.escape(body)}</code></pre>')
+                # A code block looks like an editor: a dark panel, a bar with the
+                # language and a Copy button, colours when the language is named.
+                features.add('code')
+                if lang:
+                    features.add('highlight')
+                name = CODE_NAMES.get(lang, lang.upper() if len(lang) <= 4 else lang.capitalize()) or 'Text'
+                cls = f'language-{html.escape(lang)}' if lang else 'nohighlight'
+                out.append(f'<div class="codeblock"><div class="codebar"><span>{html.escape(name)}</span>'
+                           f'<button type="button" class="copy">Copy</button></div>'
+                           f'<pre><code class="{cls}">{html.escape(body)}</code></pre></div>')
             i = j + 1
             continue
 
