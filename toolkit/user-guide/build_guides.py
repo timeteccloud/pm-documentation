@@ -280,13 +280,47 @@ FEATURE_HEAD = {
 
 MERMAID_URL = 'https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs'
 
+# Draws each diagram as written. A left-to-right flow wider than the column is
+# drawn again top to bottom, so it fits without scrolling or tiny text; it is
+# redrawn when the window's width changes (a phone turned, a window resized).
+MERMAID_DRAW = r"""
+const pres = [...document.querySelectorAll('pre.mermaid')];
+pres.forEach(p => { p.dataset.src = p.textContent; });
+const SIDEWAYS = /^(\s*(?:flowchart|graph)\s+)(LR|RL)\b/;
+let n = 0;
+async function draw() {
+  for (const p of pres) {
+    let src = p.dataset.src;
+    p.innerHTML = (await mermaid.render('mmd' + (++n), src)).svg;
+    const svg = p.querySelector('svg');
+    if (SIDEWAYS.test(src) && svg.getBoundingClientRect().width > p.clientWidth) {
+      src = src.replace(SIDEWAYS, '$1TD');
+      p.innerHTML = (await mermaid.render('mmd' + (++n), src)).svg;
+    }
+    // Still a little too wide (a phone): shrink to fit, but never below 70%,
+    // so the text stays readable; anything wider scrolls in its own box.
+    const drawn = p.querySelector('svg');
+    const fit = p.clientWidth / drawn.getBoundingClientRect().width;
+    if (fit < 1 && fit >= 0.7) {
+      drawn.style.maxWidth = '100%';
+      drawn.style.height = 'auto';
+    }
+  }
+}
+draw();
+let width = innerWidth;
+addEventListener('resize', () => {
+  if (Math.abs(innerWidth - width) > 40) { width = innerWidth; draw(); }
+});
+"""
+
 
 def mermaid_head():
     """Diagrams in the product's colour: soft tinted boxes with rounded
     corners, a thin border, curved arrows, the guides' own font."""
     ink, soft, line = '#1d2330', '#f6f7f9', '#e6e8ec'
     config = {
-        'startOnLoad': True,
+        'startOnLoad': False,             # MERMAID_DRAW draws them, to fit the column
         'theme': 'base',
         'themeVariables': {
             'fontFamily': "'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif",
@@ -312,7 +346,9 @@ def mermaid_head():
             'signalColor': tint(BRAND, 0.35),
             'signalTextColor': ink,
         },
-        # Full size, never shrunk to the column: a wide diagram scrolls instead.
+        # Full size, never shrunk to the column: a left-to-right flow too wide
+        # for it is redrawn top to bottom (MERMAID_DRAW); anything still too
+        # wide scrolls.
         'flowchart': {'curve': 'basis', 'padding': 18, 'nodeSpacing': 44,
                       'rankSpacing': 52, 'htmlLabels': True, 'useMaxWidth': False},
         'sequence': {'useMaxWidth': False},
@@ -327,8 +363,11 @@ def mermaid_head():
             '.cluster rect{rx:12px;ry:12px}'),
     }
     return ('<script type="module">import mermaid from "' + MERMAID_URL + '";'
-            'mermaid.initialize(' + json.dumps(config) + ');</script>\n'
+            'mermaid.initialize(' + json.dumps(config) + ');' + MERMAID_DRAW + '</script>\n'
             '<style>pre.mermaid{background:none;padding:4px 0;margin:16px 0 22px;text-align:center;overflow-x:auto}'
+            # A grid column grows to its widest content unless told not to;
+            # without this, one wide diagram pushes the whole page sideways.
+            'main{min-width:0}'
             '</style>\n')
 
 

@@ -149,8 +149,10 @@ follow each other. A page with a diagram loads Mermaid from the web.
 
 - It is drawn in the product's colour (`theme: brand:` in `product.yml`): soft
   tinted boxes with rounded corners, curved arrows, the guides' font.
-- It is shown at full size, never shrunk. Prefer `flowchart TD` (top to
-  bottom), which fits the column; a wide `flowchart LR` scrolls sideways.
+- It is shown at full size. A left-to-right flow (`flowchart LR`) too wide
+  for the screen is redrawn top to bottom, so it fits a laptop and a phone
+  without scrolling; one still slightly too wide shrinks to fit (never below
+  70%). Only a diagram wider than that scrolls, in its own box.
 - Keep box labels short, like a step: `Invitation sent`, not a sentence.
 
 ## Maths
