@@ -43,8 +43,9 @@ relative to this repo's root (the repos are cloned next to pm-documentation).
 - Never write to a source repo. Read it to verify what a document says.
 - Before working on a product, read its `product.yml`. The owner named there
   settles open questions and confirms documents.
-- A path such as `frontend/src/…` in the rules below is inside the product's
-  prototype repo, not inside this repo.
+- A path to code (Sentritec's `frontend/src/…`, for example) is inside one of the
+  product's source repos, not inside this repo. Each product says where its app
+  lives and how to build it in `product.yml` (`screenshots: prototype:`).
 - Give Claude read access to the source repos, for example
   `claude --add-dir ../SentriTec`.
 - Every product's user guides share one builder and one look,

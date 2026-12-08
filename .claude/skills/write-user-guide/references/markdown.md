@@ -108,7 +108,7 @@ How to capture them: `screenshots.md`.
 
 - The bold label is not printed. A `>` line with no label is a Note.
 - A callout can hold paragraphs and a list. No callout inside a callout.
-- Which one to use: `format-rules.md`.
+- Which one to use: `content-types.md`.
 
 ## Download cards
 

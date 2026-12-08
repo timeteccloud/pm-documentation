@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Module name SRS generator.
 
-Run from products/sentritec/srs:
-    python gen_<module>_srs.py org-admin-<module>-srs.html --inline
-Screenshots: python capture_srs_ui.py <module> (after a vite build).
+Run from products/<product>/srs:
+    python gen_<module>_srs.py <page>.html --inline
+Screenshots: python capture_srs_ui.py <module> (after building the prototype:
+screenshots: prototype: in product.yml).
 This file holds the document only. The diagram engine and the page shell are
 shared by every draft SRS, in toolkit/srs/ (srs_engine.py, srs_page.py).
 No dependencies; Python 3.8+.
@@ -55,10 +56,12 @@ import srs_engine
 #     in it.
 # ----------------------------------------------------------------------------
 
+PRODUCT = '[ Product name ]'                 # as `name:` in product.yml, e.g. 'Sentritec One'
+DOC_CODE = '[ Document code ]'               # from the house style's Document code, e.g. 'ST220926-3'
 MODULE = 'Module name'                        # e.g. 'Users & User Groups'
 FR_PREFIX = 'FR'                              # FR ids: FR-01, FR-02 …
-DOC_TITLE = f'&lt;ST&gt;&lt;DDMMYY&gt;-&lt;N&gt; - Sentritec One - ({MODULE}) SRS'   # heading
-DOC_TITLE_PLAIN = f'<ST><DDMMYY>-<N> - Sentritec One - ({MODULE}) SRS'   # browser tab title: the same, without HTML entities
+DOC_TITLE = f'{DOC_CODE} - {PRODUCT} - ({MODULE}) SRS'         # heading
+DOC_TITLE_PLAIN = f'{DOC_CODE} - {PRODUCT} - ({MODULE}) SRS'   # browser tab title: the same, without HTML entities
 _here = _os.path.dirname(_os.path.abspath(__file__))
 _sys.path[:0] = [_here, _os.path.join(_here, '..')]   # beside this file, or srs/
 from last_updated import TOKEN as LAST_UPDATED   # the generator fills in the date and time
@@ -82,7 +85,7 @@ from _glossary import glossary
 GLOSSARY = glossary()
 
 # ---------------------------------------------------------------- 2 System Overview
-PERSPECTIVE = ('[ One short paragraph: what Sentritec One is, where this module belongs in it, and what '
+PERSPECTIVE = ('[ One short paragraph: what the product is, where this module belongs in it, and what '
                'the module is for. Two sentences at most. ]')
 OVERVIEW_SHOT = None          # e.g. ('overview.webp', 'The module at a glance', 'wide') — or None
 ROLES = [
@@ -111,8 +114,9 @@ MODULE_INTRO = (
 # Hand-drawn concept figures for the module box, rendered before the FR
 # sheets and numbered Figure 1, Figure 2 \u2026 Each entry: (svg_markup, caption).
 # REQUIRED: every SRS has one or two. A figure shows the module's core
-# relationship with real demo-data names (Ali Rahman, Finance, a real door),
-# never a screen mock-up. Draw it in products/sentritec/srs/_concept_figures.py with the
+# relationship with real demo-data names (the house style's example person,
+# a real group or place), never a screen mock-up. Draw it in
+# products/<product>/srs/_concept_figures.py with the
 # shared helpers so every SRS matches: ink #191919 icons, indigo #8389B5
 # containers, grey #CFCBC2 arrows, IBM Plex Mono column labels
 # (letter-spacing 2). Captions are plain text (they are escaped): write &,
@@ -233,7 +237,7 @@ RULES = {
 LEGEND = [('step', 'Actor action'), ('decision', 'Check'), ('system', 'System response'),
           ('ok', 'End point'), ('alt', 'Other outcome'), ('stop', 'Refused')]
 
-FOOTER = f'Software Requirement Specification — {MODULE}, Sentritec One. [ version ], [ date ].'
+FOOTER = f'Software Requirement Specification — {MODULE}, {PRODUCT}. [ version ], [ date ].'
 
 # Page shell: shared by every draft SRS, in toolkit/srs/srs_page.py. No edits needed below.
 srs_engine.build(globals())

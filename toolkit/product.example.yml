@@ -30,7 +30,9 @@ documents:
 
 screenshots:
   prototype:
-    build: cd frontend && npx vite build    # run inside the prototype repo
+    app: <folder>                  # the folder in the prototype repo that holds the app ("." for the repo itself)
+    build: <command>               # the command that builds it, run inside app (e.g. npx vite build)
+    output: <folder>               # the folder the build writes, inside app (e.g. dist)
   # User guide screenshots from a running test environment of the live app:
   # live:
   #   url: https://…                  # the test environment
@@ -62,5 +64,5 @@ hub:
 # source: a file inside the prototype repo; rows: the line that opens the array.
 csv_templates:
   - file: <name>_template.csv
-    source: frontend/src/<path to the dialog that offers it>.tsx
+    source: <path inside the prototype repo to the file that holds it>
     rows: const TEMPLATE_CSV = [

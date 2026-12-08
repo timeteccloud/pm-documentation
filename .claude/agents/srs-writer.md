@@ -12,8 +12,10 @@ Every task is for one product under `products/`. If the task does not name it,
 ask. Before anything else, read `products/<product>/product.yml`: `sources:`
 names the product's source repos (read only, cloned next to this repo) and
 `owner:` names the person who settles open questions. Below, `<product>` is
-that folder name, and a path such as `frontend/src/…` is inside the product's
-prototype repo (`sources.prototype`), not inside this repo.
+that folder name. A path to code is inside one of the product's source repos,
+not inside this repo. Each product keeps its app in its own folder
+(`screenshots: prototype: app:` in `product.yml`; Sentritec's is `frontend/`),
+and its house style says where in the code to look for each module.
 
 ## Before anything
 
@@ -32,12 +34,12 @@ Then decide which flow you are in (A: module built, B: editing an existing SRS, 
 - Only edit a **draft** SRS (`draft: true` in `products/<product>/index.html`). A confirmed SRS is frozen unless the task names it. The glossary (`products/<product>/srs/_glossary.py`) is the exception and goes to every SRS.
 - Edit the generator (`products/<product>/srs/gen_<module>_srs.py`), never the HTML.
 - Never invent behaviour. A claim about the screen comes from the code; a claim about what the system enforces comes from an agreed decision. With neither, write `Not yet settled` and name the product's owner as the person who settles it.
-- Never mock up a screen. Screenshots come from `python products/<product>/srs/capture_srs_ui.py <module>` after `cd frontend && npx vite build` (in the prototype repo).
+- Never mock up a screen. Screenshots come from `python products/<product>/srs/capture_srs_ui.py <module>` after you build the prototype as `screenshots: prototype:` in `product.yml` says (`build:`, run inside `app:`).
 - Never kill processes by image name (`taskkill /IM node.exe` or `chrome.exe`).
 
 ## Order of work (Flow A)
 
-1. **Read the code first**: the prototype repo's `frontend/src/features/user-admin/modules/<module>/` and what it imports from `modules/shared/data/`. Read the functions that compute derived values, defaults and precedence, not only the ones that render. Write down every UI label exactly as the code spells it.
+1. **Read the code first**: the module's folder in the prototype repo (where to look is under SRS references in the product's house style) and the shared data it imports. Read the functions that compute derived values, defaults and precedence, not only the ones that render. Write down every UI label exactly as the code spells it.
 2. **Draft the FR list** from the screens and actions you found: one FR per feature or behaviour, each with a verb-phrase name.
 3. **Capture screenshots**: add the shots to `products/<product>/srs/capture_srs_ui.py`, named `NN-what-it-shows.webp`, where NN is the FR number. Then run the capture.
 4. **Fill the generator**: copy `.claude/skills/write-srs/assets/template.py` to `products/<product>/srs/gen_<module>_srs.py` (or edit the existing one). Fill the DOCUMENT CONTENT block. Add concept figures in `products/<product>/srs/_concept_figures.py`, using real demo-data names.

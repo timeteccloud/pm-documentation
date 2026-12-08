@@ -44,6 +44,7 @@ from product import REPO, Product  # noqa: E402
 
 ROOT = REPO
 DIST = None   # set by configure(): the product's prototype build
+BUILD_HINT = ''  # set by configure(): how to make that build
 UI = None     # set by configure(): where this run writes its shots
 PORT = 4399
 
@@ -339,7 +340,7 @@ def send_cdp(ws, mid, method, params):
 def main() -> None:
     only = sys.argv[1] if len(sys.argv) > 1 else None
     if not (DIST / 'index.html').exists():
-        sys.exit(f'No build at {DIST}. In the prototype repo, run: cd frontend && npx vite build')
+        sys.exit(f'No build at {DIST}. {BUILD_HINT}')
 
     chrome = find_chrome()
     srv = serve()
@@ -389,8 +390,10 @@ def main() -> None:
 
 
 def configure(product_dir, out_dir):
-    global DIST, UI
-    DIST = Product(product_dir).prototype_frontend() / 'dist'
+    global DIST, UI, BUILD_HINT
+    product = Product(product_dir)
+    DIST = product.prototype_build()[1]
+    BUILD_HINT = product.build_hint()
     UI = Path(out_dir)
 
 

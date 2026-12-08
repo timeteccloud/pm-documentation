@@ -1,0 +1,187 @@
+# Content types
+
+**Job:** say what to write when the product changes, and give the layout of
+each kind of content a guide is built from. **Read:** before drafting
+(workflow step 4), and whenever the product changes. How every guide is put
+together is in `format-rules.md`; the Markdown is in `markdown.md`.
+
+Find the change in the table, write the content type it names, then work
+through **Then check**: those are the other places the same change reaches.
+An existing guide with the same content type is a better model than the
+layouts below; each layout names one.
+
+## What to write for each change
+
+### Something new
+
+| The change | Content type | Where | Then check |
+| --- | --- | --- | --- |
+| A new side menu page is built | [Guide](#guide) | `src/<slug>.md` | Its section in `product.yml`, the hub entry, Getting started links |
+| A new task on a page that has a guide | [Task](#task) | Under the right `##` group in that page's guide | The `summary:` line, the overview sentence, the shot list |
+| A topic a new admin needs before any one page | [Getting started guide](#getting-started-guide) | The Getting started section | The first-setup guide's order |
+| A task now starts from a file (a CSV template) | [Download card](#download-card) | That task's "Before you begin" | `csv_templates:` in `product.yml`, then run the export |
+
+### Something changed
+
+| The change | Content type | Where | Then check |
+| --- | --- | --- | --- |
+| A task's steps changed: a new field, a new step, a new order | Edit the [task](#task)'s steps | That task | Step numbers in screenshot file names, "see step N" text |
+| A label renamed: a button, menu item, field or tab | Edit every mention | Every guide that names it | Alt text, the shot list's `mark` and `CLICK_TEXT`, screenshots to retake, the SRS (report it; do not edit it). Open question 1 |
+| A page moved in the side menu | Edit the path | The first step of every task on it | `section:`, the hub's `category` |
+| A new prerequisite: a permission, a limit, data that must exist first | [Before you begin](#before-you-begin) | The guide's, or the task's Important callout | Every task it applies to |
+| An action now cannot be undone, or removes someone's access | [Warning](#callouts) | Before the step | |
+| The steps now differ by a choice, a role or a portal | [Branching steps](#branching-steps) | Inside the task | |
+| The same task now exists in the mobile app too | [Branching steps](#branching-steps), one path per app | Inside the task | Mobile screenshots |
+| A new error message, or a problem readers keep hitting | [Troubleshooting](#troubleshooting) | That task | |
+| A default or a limit the reader should know but does not act on | [Good to know](#good-to-know) | That task | At most five bullets |
+
+### Something removed
+
+| The change | Content type | Where | Then check |
+| --- | --- | --- | --- |
+| A task or a control removed | Delete the [task](#task) or its steps | The guide | Links to its anchor from other guides, its shots and their files |
+| A whole page removed | Delete the [guide](#guide) | `src/` and the hub | Getting started links |
+
+### Nothing to write
+
+| The change | Why |
+| --- | --- |
+| Not built yet, or behind a flag | A guide describes only what is built. Never "coming soon" |
+| Nothing the reader sees changes (a refactor, a speed-up) | The guide is still true |
+
+### Open questions for the owner
+
+1. **A renamed control:** also keep the old name findable, as a Good to know
+   line ("**Add User** was called **New User** before <month year>")? Until the
+   owner decides, change the name and add nothing.
+2. **What's new:** a list of guide changes for readers? Until the owner
+   decides, there is none.
+
+## Guide
+
+One per side menu page. Start from `assets/template.md`; the parts and their
+order are in `format-rules.md`.
+Model: `products/sentritec/user-guide/src/manage-devices.md`.
+
+## Task
+
+One `###` section: one thing the reader does, named as a verb phrase.
+
+```markdown
+### Add a user
+
+One sentence: when and why the reader does this.
+
+> **Important:** Before you begin:
+> - Only what this task needs beyond the guide's "Before you begin".
+
+1. Click **Users**.
+   *The Users page opens.*
+2. …
+```
+
+It goes under the `##` group for what the reader is doing (`Add users`, `Look
+after users`). Then, in order and only if needed: Troubleshooting, then Good to
+know. Model: `manage-devices.md`, "Add a device".
+
+## Getting started guide
+
+For a topic a new admin needs before any one page: signing in, finding the way
+round, the first-day setup order, their own profile. It has one goal and plain
+`##` sections instead of tasks, and its screenshots go in `ui/<guide>/`.
+
+It never repeats a page's task: it says what the step is for in a sentence and
+links the page's guide
+(`[Manage users and user groups](manage-users-and-user-groups.html#add-a-user)`).
+A page with no guide yet is named without a link.
+Model: `sign-in-to-sentritec-one.md`.
+
+## Before you begin
+
+What a reader needs before they start: a permission, data that must already
+exist. The guide's own section holds what every task needs; a task's Important
+callout holds only what that task adds. The wording (`You need:`, who to ask)
+is in `writing-rules.md`. Model: `manage-schedules.md`.
+
+## Callouts
+
+The bold label is not printed, so the first words must make sense on their own.
+
+| Callout | Use it for |
+| --- | --- |
+| `> **Note:** …` | A fact that saves the reader time or a mistake, or a pointer to another guide |
+| `> **Important:** …` | Something that blocks the task or changes its result if missed: a prerequisite, a limit, a field that cannot be changed later |
+| `> **Warning:** …` | An action that cannot be undone, or one that removes someone's access. Every permanent delete gets one |
+
+Model of a Warning: `manage-devices.md`, "Decommission a device".
+
+## Download card
+
+When a task starts from a file the app provides (a CSV template), offer the
+same file under the task's "Before you begin", so the reader can prepare it
+before opening the product. List the files on their own, one per line, never
+inside a sentence; the build turns the list into cards.
+
+```markdown
+- [users_template.csv](files/users_template.csv) - Import many people at once
+```
+
+The copies in `products/<product>/user-guide/files/` are read from the code by
+`python toolkit/user-guide/export_csv_templates.py products/<product>`, never
+retyped. Run it again when a template changes, and add a new template to
+`csv_templates:` in `product.yml`.
+Model: `manage-users-and-user-groups.md`, "Import users from a CSV file".
+
+## Branching steps
+
+When the steps differ by a choice, a role, a portal or an app.
+
+```markdown
+2. Do one of the following:
+
+   #### Option A: Add a door to an access level
+   1. …
+
+   #### Option B: Give a user group an access level
+   1. …
+
+3. Click **Save**.
+```
+
+- Keep the shared steps in the main numbered list; go back to it once the
+  paths meet again.
+- Each path gets a `#### Option A: …` heading, or one named for where it
+  happens (`#### In Sentritec Pass`, `#### In Sentritec One`). Never an "if …
+  otherwise …" sentence.
+- Mark the usual path `(Recommended)` only when the product recommends it.
+
+Model: `manage-doors-and-access-levels.md`, "Manage access levels".
+
+## Troubleshooting
+
+After the task's steps, before Good to know, for a problem readers often hit.
+
+```markdown
+#### Troubleshooting
+
+**The person did not receive the invitation email**
+
+- **Cause:** The email went to their spam folder, or the address has a typo.
+- **Solution:**
+  1. Open the person's profile and check **Email**.
+  2. Click **Resend invitation**.
+```
+
+- Write each problem as a bold line, the way the reader would say it ("I
+  can't see the Delete button"), or as the exact error text the screen shows.
+- Give the **Cause** before the **Solution**, in one sentence.
+- Only list causes the product can produce. A cause comes from the code, the
+  same as every step.
+
+Model: `manage-users-and-user-groups.md`, "Add a user".
+
+## Good to know
+
+The task's last part: at most five bullets of facts the reader needs but does
+not act on (a default, a limit, where else to change it).
+Model: `manage-devices.md`, "Add a device".

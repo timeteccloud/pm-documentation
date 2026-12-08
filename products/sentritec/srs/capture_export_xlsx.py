@@ -3,12 +3,12 @@
 Capture the Users SRS's export screenshot (Figure 4,
 ui/users/01-export-spreadsheet.webp) from a REAL export.
 
-    cd frontend && npx vite build          # in the prototype repo (product.yml)
+    (build the prototype: screenshots: prototype: in product.yml)
     python products/sentritec/srs/capture_export_xlsx.py
 
 What it does:
   1. Serves the static build and opens /user-admin/users in headless
-     Chrome (the same CDP plumbing as capture_srs_ui.py).
+     Chrome (the shared screenshot engine's CDP plumbing).
   2. Ticks the header checkbox (the first page of users) and clicks
      the bulk bar's Export button, so the app itself writes the .xlsx.
   3. Opens that file in Excel through COM automation (PowerShell),
@@ -31,10 +31,12 @@ import urllib.request
 from pathlib import Path
 from urllib.error import URLError
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-import capture_srs_ui as c  # noqa: E402
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[2] / 'toolkit' / 'screenshots'))
+import capture as c  # noqa: E402  the shared screenshot engine
 from PIL import Image  # noqa: E402
 
+c.configure(HERE.parent, HERE / 'ui')
 OUT = c.UI / 'users' / '01-export-spreadsheet.webp'
 
 PS = r'''
@@ -123,7 +125,7 @@ def export_xlsx(chrome: str, dl_dir: Path) -> Path:
 
 def main() -> None:
     if not (c.DIST / 'index.html').exists():
-        sys.exit(f'No build at {c.DIST}. In the prototype repo, run: cd frontend && npx vite build')
+        sys.exit(f'No build at {c.DIST}. {c.BUILD_HINT}')
     chrome = c.find_chrome()
     work = Path(tempfile.mkdtemp(prefix='srs-export-'))
     srv = c.serve()

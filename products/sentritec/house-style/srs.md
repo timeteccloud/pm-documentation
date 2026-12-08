@@ -12,6 +12,11 @@ own. A new product starts from `.claude/skills/write-srs/assets/house-style.exam
   lesson, added as "Updating these rules" in `writing-rules.md` says.
 - **Decision owner:** Aisyah Razali settles every point written as `Not yet settled`.
 
+## Document code
+
+Every SRS has one, in its title: `<code> - Sentritec One - (<Module>) SRS`.
+**Format:** `ST`, the date as DDMMYY, `-`, a number: `ST220926-3`.
+
 ## SRS references
 
 An SRS draws on several references; the prototype is one of them. Which one
@@ -20,7 +25,7 @@ counts for a claim is set by principle 1, "Every statement has a source", in
 
 | Reference | Where | Source for |
 | --- | --- | --- |
-| The prototype | `frontend/src/features/user-admin/` | What the portal shows and does |
+| The prototype | `frontend/src/features/user-admin/modules/<module>/` for a module, and the shared demo data it imports from `modules/shared/data/` | What the portal shows and does |
 | Decisions agreed with Aisyah | the conversation or note where they were made. The SRS states the decision as fact: no `(agreed with …)` beside the claim, and nothing in the byline (the byline is `Prepared (by <name>) DD/MM/YYYY; Last Updated …` only) | What the system enforces beyond the screen, and anything the prototype does not yet build |
 | Wireframes | `knowledge-base/` | Intended screens before the prototype builds them (Flow C) |
 | Access Control Structure primer | `products/sentritec/srs/access-control-structure.html` | How the modules fit together; decision tables whose inputs come from several modules |

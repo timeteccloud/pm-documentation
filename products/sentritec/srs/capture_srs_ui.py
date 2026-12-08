@@ -4,11 +4,11 @@ Capture the SRS screenshots from the running app.
 
 The SRS method says screenshots come from the real application, never
 from a mock-up. The engine is shared (toolkit/screenshots/capture.py):
-headless Chrome over a static `vite build` of the prototype named in
+headless Chrome over a static build of the prototype named in
 product.yml, cropped to the region that matters, written as WebP into
 products/sentritec/srs/ui/<module>/. This file holds only the shot list.
 
-    cd frontend && npx vite build          # in the prototype repo (product.yml)
+    (build the prototype: screenshots: prototype: in product.yml)
     python products/sentritec/srs/capture_srs_ui.py            # every shot
     python products/sentritec/srs/capture_srs_ui.py admins     # modules whose key contains "admins"
 

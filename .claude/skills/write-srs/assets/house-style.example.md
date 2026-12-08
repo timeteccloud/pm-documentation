@@ -16,6 +16,11 @@ own.
   added as "Updating these rules" in `writing-rules.md` says.
 - **Decision owner:** <name> settles every point written as `Not yet settled`.
 
+## Document code
+
+Every SRS has one, in its title: `<code> - <Product> - (<Module>) SRS`.
+**Format:** <how the code is built, e.g. a prefix, the date as DDMMYY, a number>.
+
 ## SRS references
 
 An SRS draws on several references; the prototype is one of them. Which one
