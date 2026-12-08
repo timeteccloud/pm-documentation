@@ -127,9 +127,10 @@ background:var(--brand);color:#fff;cursor:pointer}
 .embedded .layout{grid-template-columns:minmax(0,780px) 248px}
 h4.label{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:28px 0 10px}
 .trouble{border:1px solid var(--line);border-radius:10px;margin:0 0 12px;overflow:hidden}
-.trouble .problem{display:flex;gap:10px;align-items:flex-start;margin:0;padding:11px 18px;background:var(--soft);border-bottom:1px solid var(--line);font-weight:600;line-height:1.5}
-.trouble .problem b{font-weight:600}
-.trouble .pi{flex:none;width:18px;height:18px;margin-top:2px;color:var(--brand)}
+.trouble .problem{margin:0;padding:11px 18px;background:var(--soft);border-bottom:1px solid var(--line);font-style:italic;line-height:1.5}
+.trouble .problem b{font-weight:400}
+.trouble .problem span::before{content:'\201C'}
+.trouble .problem span::after{content:'\201D'}
 .trouble dl.pair{padding:14px 18px 12px}
 dl.pair{display:grid;grid-template-columns:86px minmax(0,1fr);gap:6px 14px;margin:0}
 dl.pair dt{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:3px}

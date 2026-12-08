@@ -126,9 +126,10 @@ bullets becomes one card:
 - **Solution:** Enter the serial number, then click **Create** again.
 ```
 
-In the card, the problem is the title and **Cause** and **Solution** are small
-grey labels beside their text (above it on a phone), so only UI names stay
-bold. A Solution can hold numbered steps; they show as small numbers. The
+In the card, the problem sits in a grey strip in the reader's words: italic,
+in quotation marks the page adds (do not type them). **Cause** and
+**Solution** are small grey labels beside their text (above it on a phone), so
+only UI names stay bold. A Solution can hold numbered steps; they show as small numbers. The
 layout of the entry is in `content-types.md`.
 
 ## Download cards
