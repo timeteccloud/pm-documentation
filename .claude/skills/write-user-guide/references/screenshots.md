@@ -31,13 +31,24 @@ Screenshots come from the running product, never a mock-up: the test
 environment named under `screenshots: live:` in `product.yml`, or the
 prototype's build while the product has none.
 
+Build the prototype once, and again after a UI change. `product.yml` says
+how, under `screenshots: prototype:`:
+
+| Key | What it is | Sentritec's |
+| --- | --- | --- |
+| `app` | The folder in the prototype repo that holds the app | `frontend` |
+| `build` | The command that builds it, run inside `app` | `npx vite build` |
+| `output` | The folder the build writes, inside `app` | `dist` |
+
+Then capture:
+
 ```
-cd frontend && npx vite build              # in the prototype repo, once or after a UI change
 python products/<product>/user-guide/capture_guide_ui.py <guide> [<task>]
 ```
 
-A prototype whose `frontend/node_modules` is a Windows install is built from
-Windows, not WSL. Look at each image before you reference it.
+If the build is missing, the capture stops and prints the command to run. A
+prototype whose `node_modules` is a Windows install is built from Windows, not
+WSL. Look at each image before you reference it.
 
 ## The shot list
 

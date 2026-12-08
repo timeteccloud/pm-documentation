@@ -11,4 +11,4 @@ from product import REPO, Product  # noqa: E402
 
 _P = Product(HERE)
 source = _P.source
-prototype_frontend = _P.prototype_frontend
+prototype_app = _P.prototype_app

@@ -12,8 +12,10 @@ Every task is for one product under `products/`. If the task does not name it,
 ask. Before anything else, read `products/<product>/product.yml`: `sources:`
 names the product's source repos (read only, cloned next to this repo) and
 `owner:` names the person who settles open questions. Below, `<product>` is
-that folder name, and a path such as `frontend/src/…` is inside the product's
-prototype repo (`sources.prototype`), not inside this repo.
+that folder name. A path to code is inside one of the product's source repos,
+not inside this repo. Each product keeps its app in its own folder
+(`screenshots: prototype: app:` in `product.yml`; Sentritec's is `frontend/`),
+and its house style says where in the code to look for each module.
 
 ## Before anything
 

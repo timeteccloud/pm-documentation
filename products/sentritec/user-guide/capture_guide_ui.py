@@ -7,7 +7,7 @@ shots/_helpers.py). The engine is shared: toolkit/screenshots/capture.py,
 headless Chrome over a static build of the prototype named in
 products/sentritec/product.yml.
 
-    cd frontend && npx vite build                        # in the prototype repo
+    (build the prototype: screenshots: prototype: in product.yml)
     python capture_guide_ui.py                           # every guide
     python capture_guide_ui.py manage-devices            # one guide
     python capture_guide_ui.py manage-devices rename-a-device   # one task

@@ -41,5 +41,42 @@ class Product:
                 return path
         raise SystemExit(f'{self.yml_path} has no sources.{name}')
 
-    def prototype_frontend(self):
-        return self.source('prototype') / 'frontend'
+    def setting(self, *keys):
+        """The value at a nested key, e.g. setting('screenshots', 'prototype', 'app'),
+        or None if product.yml does not set it."""
+        stack = []                                  # (indent, key) of the lines above
+        for line in self.yml.splitlines():
+            if not line.strip() or line.lstrip().startswith('#'):
+                continue
+            indent = len(line) - len(line.lstrip())
+            key, _, value = re.sub(r'\s+#.*$', '', line.strip()).partition(':')
+            while stack and stack[-1][0] >= indent:
+                stack.pop()
+            stack.append((indent, key.strip()))
+            if tuple(k for _, k in stack) == keys:
+                return value.strip() or None
+        return None
+
+    def _prototype_setting(self, key, what):
+        value = self.setting('screenshots', 'prototype', key)
+        if value is None:
+            raise SystemExit(f'{self.yml_path} has no screenshots: prototype: {key}: ({what}).')
+        return value
+
+    def prototype_app(self):
+        """The folder in the prototype repo that holds the app (screenshots: prototype: app:)."""
+        app = self._prototype_setting('app', 'the folder in the prototype repo that holds the '
+                                      'app, "." for the repo itself')
+        return (self.source('prototype') / app).resolve()
+
+    def prototype_build(self):
+        """The build the screenshots are taken from: (command, output folder).
+        The command is run inside prototype_app(); the output is inside it too."""
+        command = self._prototype_setting('build', 'the command that builds the app')
+        output = self._prototype_setting('output', 'the folder the build writes, inside the app')
+        return command, self.prototype_app() / output
+
+    def build_hint(self):
+        """One line telling the reader how to make the build."""
+        command, _ = self.prototype_build()
+        return f'In {self.prototype_app()}, run: {command}'

@@ -12,8 +12,10 @@ Every task is for one product under `products/`. If the task does not name it,
 ask. Before anything else, read `products/<product>/product.yml`: `sources:`
 names the product's source repos (read only, cloned next to this repo) and
 `owner:` names the person who settles open questions. Below, `<product>` is
-that folder name, and a path such as `frontend/src/…` is inside the product's
-prototype repo (`sources.prototype`), not inside this repo.
+that folder name. A path to code is inside one of the product's source repos,
+not inside this repo. Each product keeps its app in its own folder
+(`screenshots: prototype: app:` in `product.yml`; Sentritec's is `frontend/`),
+and its house style says where in the code to look for each module.
 
 ## Before anything
 
@@ -21,7 +23,7 @@ Read `products/<product>/house-style/srs.md` (references, document status) and t
 
 ## Inputs
 
-- **The change.** Usually the uncommitted diff: `git -C <prototype repo> diff -- frontend/src` and `git -C <prototype repo> status --short frontend/src`. If the owner names a commit or a feature, diff that instead.
+- **The change.** Usually the uncommitted diff: `git -C <prototype repo> diff -- <app>` and `git -C <prototype repo> status --short <app>`, where `<app>` is `screenshots: prototype: app:` in `product.yml`. If the owner names a commit or a feature, diff that instead.
 - **The drafts.** Every SRS marked `draft: true` in `products/<product>/index.html`, read through its generator in `products/<product>/srs/gen_*_srs.py`. Confirmed SRSs are frozen: list their stale points separately, for information only.
 
 ## What to do
@@ -46,6 +48,6 @@ One table per draft SRS:
 
 Then:
 
-- **Recapture**: the command and the shots it refreshes, for example `cd frontend && npx vite build` (in the prototype repo), then `python products/<product>/srs/capture_srs_ui.py sites`.
+- **Recapture**: the command and the shots it refreshes, for example: build the prototype as `screenshots: prototype:` in `product.yml` says (`build:`, run inside `app:`), then `python products/<product>/srs/capture_srs_ui.py sites`.
 - **Confirmed SRSs affected** (frozen, for information): file and line.
 - **Not decidable from code**: changes that alter enforced behaviour, such as what a door accepts or which rule takes effect. These need a decision from the product's owner, not a text fix.

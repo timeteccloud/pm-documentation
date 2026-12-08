@@ -12,8 +12,10 @@ Every task is for one product under `products/`. If the task does not name it,
 ask. Before anything else, read `products/<product>/product.yml`: `sources:`
 names the product's source repos (read only, cloned next to this repo) and
 `owner:` names the person who settles open questions. Below, `<product>` is
-that folder name, and a path such as `frontend/src/…` is inside the product's
-prototype repo (`sources.prototype`), not inside this repo.
+that folder name. A path to code is inside one of the product's source repos,
+not inside this repo. Each product keeps its app in its own folder
+(`screenshots: prototype: app:` in `product.yml`; Sentritec's is `frontend/`),
+and its house style says where in the code to look for each module.
 
 ## Before anything
 
@@ -31,7 +33,7 @@ Check `products/<product>/index.html`. If the SRS is confirmed (no `draft: true`
 
 The first two passes find the errors that matter most. Spend most of your effort there.
 
-1. **Source** (principle 1). Check each claim in the claims, steps, paths, data model and BRs against the code under the prototype repo's `frontend/src/features/user-admin/modules/<module>/` and `modules/shared/data/`. Flag:
+1. **Source** (principle 1). Check each claim in the claims, steps, paths, data model and BRs against the module's code in the prototype repo and the shared data it imports (where to look is under SRS references in the product's house style). Flag:
    - a control, column, label or value the code does not have, or spells differently;
    - a field the editor saves that the data model leaves out;
    - a default or derived value that differs from the code;

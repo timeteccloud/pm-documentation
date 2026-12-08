@@ -26,7 +26,9 @@ documents:
 
 screenshots:
   prototype:
-    build: cd frontend && npx vite build    # run inside the prototype repo; used by the SRS
+    app: frontend                  # the folder in the prototype repo that holds the app
+    build: npx vite build          # run inside app; used by the SRS
+    output: dist                   # the folder the build writes, inside app
   # User guide screenshots come from a running test environment of the live
   # app, signed in with a test Full Access Admin. Not set up yet:
   # live:

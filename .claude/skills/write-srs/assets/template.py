@@ -3,7 +3,8 @@
 
 Run from products/sentritec/srs:
     python gen_<module>_srs.py org-admin-<module>-srs.html --inline
-Screenshots: python capture_srs_ui.py <module> (after a vite build).
+Screenshots: python capture_srs_ui.py <module> (after building the prototype:
+screenshots: prototype: in product.yml).
 This file holds the document only. The diagram engine and the page shell are
 shared by every draft SRS, in toolkit/srs/ (srs_engine.py, srs_page.py).
 No dependencies; Python 3.8+.
