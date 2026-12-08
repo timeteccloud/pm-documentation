@@ -1,5 +1,5 @@
 ---
-name: writing-user-guide
+name: write-user-guide
 description: Write or edit a task-based user guide for a product (Sentritec, iNeighbour, …) — one guide per module, one section per task, numbered steps with the exact UI labels, real screenshots, built from Markdown into an HTML page in products/<product>/user-guide/. Use when asked to write, extend, edit or proofread a user guide, help article, how-to or walkthrough, even a one-word change.
 ---
 

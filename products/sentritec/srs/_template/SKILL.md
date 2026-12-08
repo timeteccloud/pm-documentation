@@ -1,5 +1,5 @@
 ---
-name: writing-srs
+name: write-srs
 description: Write, edit or proofread a module SRS (software requirement specification) as a self-contained HTML page generated from Python — numbered sections, then one sheet per functional requirement with its swimlane diagram, screens, data model, alternate and error paths, and business rules. Use whenever the user asks to write, extend, restructure, review, reword or proofread an SRS or a functional requirement, even a one-word change, because every edit is bound by the writing rules in references/writing-rules.md.
 ---
 

@@ -7,8 +7,8 @@
 | `SKILL.md` | The skill's instructions, for the zip. |
 | `gen_srs_template.py` | The generator. Copy it per module. |
 | `srs-template-preview.html` | What the unfilled template produces. |
-| `build_skill_zip.py` | Rebuilds `writing-srs-skill.zip` from the files in this folder and the shared rules and shell in `toolkit/srs/`. |
-| `writing-srs-skill.zip` | The generator, the rules and a SKILL.md — for another Claude account. |
+| `build_skill_zip.py` | Rebuilds `write-srs-skill.zip` from the files in this folder and the shared rules and shell in `toolkit/srs/`. |
+| `write-srs-skill.zip` | The generator, the rules and a SKILL.md — for another Claude account. |
 | `README.md` | This file. |
 
 ## Writing an SRS
@@ -77,7 +77,7 @@ shell and move to the shared one when they are next revised.
 
 ## Using it in another Claude account
 
-Unzip `writing-srs-skill.zip`. It holds `SKILL.md`, `references/` and `scripts/` (the
+Unzip `write-srs-skill.zip`. It holds `SKILL.md`, `references/` and `scripts/` (the
 generator, the shared shell and the style gate), and the generator runs on its own outside this repo.
 Another team replaces `references/house-style.md` with its own persona, reference FR
 and banned words, and keeps everything else. Install the folder as a skill where that account keeps skills on disk, or attach

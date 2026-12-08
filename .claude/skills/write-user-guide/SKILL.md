@@ -1,5 +1,5 @@
 ---
-name: writing-user-guide
+name: write-user-guide
 description: Write, edit or proofread a task-based user guide for a product (Sentritec, iNeighbour, …) (help article, how-to, walkthrough) in products/<product>/user-guide/. Use for any user guide work, even a one-word change.
 ---
 

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Rebuild writing-srs-skill.zip from the files in this folder.
+"""Rebuild write-srs-skill.zip from the files in this folder.
 
 Run after changing anything in references/, SKILL.md, README.md, the
 generator or the style gate:   python build_skill_zip.py
-The zip holds one folder, writing-srs/, in the standard skill layout
+The zip holds one folder, write-srs/, in the standard skill layout
 (SKILL.md, references/, scripts/), ready to install as a skill.
 """
 import os
@@ -29,9 +29,9 @@ FILES = {                                   # path in the zip: source path
     'scripts/changelog.py': os.path.join(TOOLKIT, 'changelog.py'),
 }
 
-out = os.path.join(HERE, 'writing-srs-skill.zip')
+out = os.path.join(HERE, 'write-srs-skill.zip')
 with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
     for name, src in FILES.items():
-        z.write(src, 'writing-srs/' + name)
+        z.write(src, 'write-srs/' + name)
         print(f'  {name:<38} {sum(1 for _ in open(src, encoding="utf-8")):>5} lines')
 print('ok', out)

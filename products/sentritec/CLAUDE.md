@@ -187,7 +187,7 @@ module box in section 3 opens with one or two concept figures (simple diagrams o
 the module's core relationship, real demo-data names, drawn in
 `products/sentritec/srs/_concept_figures.py`).
 
-`products/sentritec/srs/_template/writing-srs-skill.zip` packages `SKILL.md`, the two `references/` files, the
+`products/sentritec/srs/_template/write-srs-skill.zip` packages `SKILL.md`, the two `references/` files, the
 generator, the shared shell and the style gate for writing an SRS from another Claude account. Rebuild it
 with `build_skill_zip.py`; never edit it by hand.
 
