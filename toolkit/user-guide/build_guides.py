@@ -156,6 +156,33 @@ def style_check(path, lines, first_body_line):
     return problems
 
 
+# A sentence longer than this is a build warning, not an error: split it,
+# or turn its list into bullets (writing-rules.md, Voice and tense).
+MAX_WORDS = 25
+
+
+def long_sentences(lines, first_body_line):
+    """(line number, word count, start of sentence) for each sentence in the
+    guide's prose that is longer than MAX_WORDS."""
+    found, in_fence = [], False
+    for n, line in enumerate(lines, 1):
+        s = line.strip()
+        if s.startswith('```'):
+            in_fence = not in_fence
+            continue
+        if (n < first_body_line or in_fence or not s
+                or s.startswith(('#', '|', '![', '<!--', '[Screenshot:'))):
+            continue
+        s = re.sub(r'^(>\s*)?([-*]|\d+\.)\s+', '', s)          # list or callout marker
+        s = re.sub(r'\[([^\]]*)\]\([^)]*\)', r'', s)        # link: keep its text
+        s = re.sub(r'\*\*?|`', '', s)
+        for sentence in re.split(r'(?<=[.!?])\s+', s):
+            words = sentence.split()
+            if len(words) > MAX_WORDS:
+                found.append((n, len(words), ' '.join(words[:8])))
+    return found
+
+
 # ---------------------------------------------------------------- markdown
 def inline(text):
     """Inline Markdown on one escaped run of text."""
@@ -485,6 +512,8 @@ def build(path, guides):
     warnings.clear()
     used_ids.clear()
     content = blocks(lines[body_start:])
+    for n, count, start in long_sentences(lines, body_start + 1):
+        warnings.append(f'line {n}: a sentence of {count} words (over {MAX_WORDS}): "{start} …"')
     d = last_updated(path)
     updated = f'{d.day} {d:%B %Y}'  # month in words: 03/04 reads two ways
     title = html.escape(meta['title'])

@@ -13,7 +13,10 @@ house style.
 
 - Second person and the imperative: "Click **Save**." Not "The Save button should be clicked."
 - Present tense for results: "*The user appears in the list.*" Not "will appear".
-- Keep sentences under 20 words. One idea per sentence.
+- Keep sentences short: most under 20 words, and none over 25. Split a longer
+  sentence, or turn its list into bullets when it names three or more things.
+  The build warns about any sentence over 25 words.
+- One idea per sentence.
 - No filler and no reassurance: no "simply", "just", "easily", "please".
 
 ✅ `Click **Save**.`
