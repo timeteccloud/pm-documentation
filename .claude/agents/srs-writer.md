@@ -40,7 +40,7 @@ Then decide which flow you are in (A: module built, B: editing an existing SRS, 
 1. **Read the code first**: the prototype repo's `frontend/src/features/user-admin/modules/<module>/` and what it imports from `modules/shared/data/`. Read the functions that compute derived values, defaults and precedence, not only the ones that render. Write down every UI label exactly as the code spells it.
 2. **Draft the FR list** from the screens and actions you found: one FR per feature or behaviour, each with a verb-phrase name.
 3. **Capture screenshots**: add the shots to `products/<product>/srs/capture_srs_ui.py`, named `NN-what-it-shows.webp`, where NN is the FR number. Then run the capture.
-4. **Fill the generator**: copy `.claude/skills/write-srs/assets/gen_srs_template.py` to `products/<product>/srs/gen_<module>_srs.py` (or edit the existing one). Fill the DOCUMENT CONTENT block. Add concept figures in `products/<product>/srs/_concept_figures.py`, using real demo-data names.
+4. **Fill the generator**: copy `.claude/skills/write-srs/assets/template.py` to `products/<product>/srs/gen_<module>_srs.py` (or edit the existing one). Fill the DOCUMENT CONTENT block. Add concept figures in `products/<product>/srs/_concept_figures.py`, using real demo-data names.
 5. **Run**: `python gen_<module>_srs.py org-admin-<module>-srs.html --inline` from `products/<product>/srs/`. The style gate blocks banned words; fix the wording, never the gate.
 6. **Self-check** before you hand over:
    - Each fact appears once. Scope, 2.3 Assumptions & Constraints and the BRs do not repeat each other; other places link.

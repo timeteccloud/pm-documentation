@@ -32,7 +32,7 @@ def files(product_dir):
                  'last_updated.py', 'changelog.py'):
         out['scripts/' + name] = os.path.join(HERE, name)
     # The generator imports the glossary as _glossary; the starter takes its place.
-    out['scripts/_glossary.py'] = os.path.join(SKILL, 'assets', '_glossary_starter.py')
+    out['scripts/_glossary.py'] = os.path.join(SKILL, 'assets', '_glossary.example.py')
     return out
 
 

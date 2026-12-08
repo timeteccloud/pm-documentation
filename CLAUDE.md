@@ -57,6 +57,14 @@ relative to this repo's root (the repos are cloned next to pm-documentation).
   `references/` (rules); a blank starting point that is copied and filled in →
   a skill's `assets/` (or `toolkit/product.example.yml`); belongs to one product
   → `products/<product>/`.
+- Names: lowercase with hyphens (`writing-rules.md`), except Python, which needs
+  underscores to import (`build_guides.py`). Skills are verb-noun (`write-srs`).
+  Inside a skill, a name does not repeat the skill's subject (`template.py`, not
+  `srs-template.py`), and the same role has the same name in every skill:
+  `references/writing-rules.md` for the wording rules, `assets/template.<ext>`
+  for the skeleton a document starts from, and `<file it becomes>.example.<ext>`
+  for a file a product fills in once (`product.example.yml`,
+  `house-style.example.md`).
 - User guide rules are shared (`.claude/skills/write-user-guide/`); a product adds only
   its `house-style/user-guide.md`, copied from the skill's
   `assets/house-style.example.md`. A new product needs a `product.yml` (copied from
@@ -69,9 +77,9 @@ relative to this repo's root (the repos are cloned next to pm-documentation).
   page shell (`toolkit/srs/srs_engine.py`, `srs_page.py`). A product adds only its
   `house-style/srs.md` (its persona, reference FR, banned words, document status),
   copied from `.claude/skills/write-srs/assets/house-style.example.md`, its glossary terms in `srs/_glossary.py` (started from
-  `.claude/skills/write-srs/assets/_glossary_starter.py`) and its generators. The glossary panel, style
+  `.claude/skills/write-srs/assets/_glossary.example.py`) and its generators. The glossary panel, style
   gate, revision history and Last Updated are shared too. Each generator is copied
-  from `.claude/skills/write-srs/assets/gen_srs_template.py`.
+  from `.claude/skills/write-srs/assets/template.py`.
 
 ## Working in this repo
 

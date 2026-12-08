@@ -18,9 +18,9 @@ owner, sections, theme colour and CSV templates are in
 
 | File in this skill | What it is |
 | --- | --- |
-| `references/style-guide.md` | The shared writing rules: voice, verbs, UI names, the banned words every product's style gate enforces. |
-| `assets/guide-template.md` | The guide to copy for a new module. |
-| `assets/template-how-to.md` | Layouts for a task that branches, and for troubleshooting. |
+| `references/writing-rules.md` | The shared writing rules: voice, verbs, UI names, the banned words every product's style gate enforces. |
+| `assets/template.md` | The guide to copy for a new module. |
+| `references/shapes.md` | Layouts for a task that branches, and for troubleshooting. |
 | `assets/house-style.example.md` | The starter house style for a new product. |
 
 ## Which product
@@ -39,7 +39,7 @@ the `guide-writer` agent instead.
 
 Read, in full — before a new guide, before an edit, and before a one-word fix:
 
-- `references/style-guide.md` and `assets/template-how-to.md` in this skill
+- `references/writing-rules.md` and `references/shapes.md` in this skill
 - the product's `house-style/user-guide.md` and `product.yml`
 
 They are the only copy of the rules. Follow the workflow below in this
@@ -89,8 +89,8 @@ jump to any task and follow it from the first step to the end without asking any
    disagree, the code wins for what the screen shows — tell the owner about the
    difference; do not fix the SRS from here.
 4. **Draft** `products/<product>/user-guide/src/<slug>.md` from
-   `assets/guide-template.md` in this skill. Follow the structure below. Use
-   `assets/template-how-to.md` when the task branches or needs a troubleshooting section.
+   `assets/template.md` in this skill. Follow the structure below. Use
+   `references/shapes.md` when the task branches or needs a troubleshooting section.
 5. **Capture screenshots.** Add the shots to the guide's shot list,
    `user-guide/shots/<guide>.py`, and run the capture (see "Screenshots").
    Never mock a screen up.
@@ -127,11 +127,11 @@ One sentence: when and why.
 > **Important:** Before you begin:      (only what this task adds)
 > - …
 1. Numbered steps, one action each.
-#### Good to know                  <- optional, at most five bullets
 #### Troubleshooting               <- optional; each problem as a bold line,
 **I click Create and the dialog stays open**     then Cause and Solution
 - **Cause:** …
 - **Solution:** …
+#### Good to know                  <- optional, at most five bullets
 
 ### Import users from a CSV file
 …
@@ -263,7 +263,7 @@ not printed, so the first words must make sense on their own.
 ## Updating these rules
 
 When a product's owner corrects a guide's wording, the correction is a lesson.
-If it holds for any product, add it to `references/style-guide.md` in this skill
+If it holds for any product, add it to `references/writing-rules.md` in this skill
 as an example under the rule it belongs to (a new rule only when no existing
 rule covers it; at most three examples per rule). If it is about that
 product's own names or values, add it to the product's `house-style/user-guide.md`. Then

@@ -33,15 +33,15 @@ One sentence: when and why the reader does this.
 4. Click **Save**.
    *What the reader now sees.*
 
-#### Good to know
-
-- A fact the reader needs but does not act on.
-
 #### Troubleshooting
 
 **The problem, as the reader would say it**
 
 - **Cause:** One sentence.
 - **Solution:** What to do.
+
+#### Good to know
+
+- A fact the reader needs but does not act on.
 
 ### Next task

@@ -53,7 +53,7 @@ not a one-off fix — and not automatically a new rule. Follow "Updating these r
 before a new rule, at most three examples per rule. Then apply the lesson to every
 draft SRS, not only the document being proofread.
 
-- Template: `.claude/skills/write-srs/assets/gen_srs_template.py`
+- Template: `.claude/skills/write-srs/assets/template.py`
 - Writing rules (shared by every product): `.claude/skills/write-srs/references/writing-rules.md` — read it first
 - House style (persona, reference FR, UI verbs, banned words the style gate enforces):
   `products/sentritec/house-style/srs.md`
@@ -85,7 +85,7 @@ For a new module:
    a copy of `src` elsewhere, not in place. Screenshots go in
    `products/sentritec/srs/ui/<module>/`, named `NN-what-it-shows.webp` where NN is the FR they
    belong to, so the folder sorts in reading order.
-3. Copy `.claude/skills/write-srs/assets/gen_srs_template.py` to `products/sentritec/srs/gen_<module>_srs.py`,
+3. Copy `.claude/skills/write-srs/assets/template.py` to `products/sentritec/srs/gen_<module>_srs.py`,
    fill in its DOCUMENT CONTENT block, and run it.
 4. Add the finished document to `products/sentritec/index.html` under the right category.
 

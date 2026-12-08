@@ -29,7 +29,7 @@ When asked to create a mailer, work through these steps:
 
 2. **Collect the content.** Subject line, preheader, headline, body copy, primary CTA label + URL, any secondary content (feature list, product image, order details), footer info (company name, physical address for CAN-SPAM, unsubscribe link).
 
-3. **Start from the product's nearest existing mailer.** If `products/<product>/mailers/` already has emails, copy the one closest in purpose, so the new email keeps the product's look (logo, colours, button shape, footer). Only for a product with no mailers yet, start from `assets/base_template.html` — don't build from scratch. It has all the email-client compatibility plumbing already wired up.
+3. **Start from the product's nearest existing mailer.** If `products/<product>/mailers/` already has emails, copy the one closest in purpose, so the new email keeps the product's look (logo, colours, button shape, footer). Only for a product with no mailers yet, start from `assets/template.html` — don't build from scratch. It has all the email-client compatibility plumbing already wired up.
 
 4. **Fill in content** using the block patterns in `assets/blocks.html` (hero, button, divider, feature-list, order-items, footer). These are copy-paste-ready table snippets that render correctly in Outlook.
 
@@ -63,7 +63,7 @@ These aren't arbitrary — each one exists because an email client breaks withou
 
 8. **Font stack, not web fonts.** Outlook ignores `@font-face`. Use a safe stack: `-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif`.
 
-9. **Dark mode awareness.** Don't hard-code colors that fail in dark mode (pure black text on pure white background inverts poorly on iOS). Use slightly off-white backgrounds and dark-but-not-black text. See `references/dark_mode.md` if the user asks for explicit dark mode support.
+9. **Dark mode awareness.** Don't hard-code colors that fail in dark mode (pure black text on pure white background inverts poorly on iOS). Use slightly off-white backgrounds and dark-but-not-black text. See `references/dark-mode.md` if the user asks for explicit dark mode support.
 
 ---
 
@@ -119,7 +119,7 @@ Suggest the user preview the email in a rendering testing tool like Litmus, Emai
 ## When the user wants something unusual
 
 - **AMP for Email / interactive email.** Possible but niche. Ask if they have an AMP-capable ESP set up first; most don't.
-- **Dark-mode-specific template.** Use `references/dark_mode.md` for the `[data-ocean-dark-mode]` / `prefers-color-scheme` patterns.
+- **Dark-mode-specific template.** Use `references/dark-mode.md` for the `[data-ocean-dark-mode]` / `prefers-color-scheme` patterns.
 - **React Email / MJML source output.** This skill outputs HTML. If someone explicitly asks for MJML or React Email components, note that and offer to output the plain HTML they can paste into their framework of choice.
 
 ---
@@ -137,8 +137,8 @@ Suggest the user preview the email in a rendering testing tool like Litmus, Emai
 
 ## Reference files
 
-- `assets/base_template.html` — The boilerplate you start from. Always read this before writing a template.
+- `assets/template.html` — The boilerplate you start from. Always read this before writing a template.
 - `assets/blocks.html` — Copy-paste blocks: hero, button, feature list, order table, divider, footer.
 - `assets/tokens.md` — Default color palette, spacing, font stack.
 - `references/clients.md` — Per-client rendering quirks (Outlook, Gmail, Apple Mail, Yahoo) and workarounds.
-- `references/dark_mode.md` — Patterns for dark mode support.
+- `references/dark-mode.md` — Patterns for dark mode support.

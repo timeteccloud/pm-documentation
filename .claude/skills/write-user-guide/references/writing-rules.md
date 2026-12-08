@@ -1,4 +1,4 @@
-# User guide style guide
+# User guide writing rules
 
 The wording rules every product's user guides follow. `SKILL.md` has the
 workflow and the structure. Each product's own values — product names, the top

@@ -86,7 +86,7 @@ filler :: \b(actually|simply|basically|just)\b :: delete it
 ## Glossary
 
 One shared glossary for every SRS: `products/<product>/srs/_glossary.py`, copied
-from `.claude/skills/write-srs/assets/_glossary_starter.py`. A glossary change goes
+from `.claude/skills/write-srs/assets/_glossary.example.py`. A glossary change goes
 to every SRS, confirmed ones included — regenerate every generator with `--inline`
 and check that each confirmed document's diff touches only the glossary.
 

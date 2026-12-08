@@ -60,7 +60,7 @@ for that requirement. A stakeholder reads sections 1–3 and stops.
 **Build it with the generator, never by hand-writing HTML.**
 
 ```bash
-cp .claude/skills/write-srs/assets/gen_srs_template.py products/<product>/srs/gen_<module>_srs.py
+cp .claude/skills/write-srs/assets/template.py products/<product>/srs/gen_<module>_srs.py
 cd products/<product>/srs
 python gen_<module>_srs.py <page>.html --inline   # screenshots read from ui/, embedded
 ```
@@ -77,9 +77,9 @@ unless the task names a confirmed one.
 | --- | --- |
 | `references/writing-rules.md` | The writing rules. Read first. |
 | `references/methods/` | How to write each kind of section: what to read, the steps, a model, and when it is done. See "Which method" below. |
-| `assets/gen_srs_template.py` | The generator: the content blocks to fill. Copy it per module. |
-| `assets/srs-template-preview.html` | What the unfilled generator produces. |
-| `assets/_glossary_starter.py` | The starter glossary. A new product copies it to `products/<product>/srs/_glossary.py`, the one term list all its SRSs share. |
+| `assets/template.py` | The generator: the content blocks to fill. Copy it per module. |
+| `assets/template-preview.html` | What the unfilled generator produces. |
+| `assets/_glossary.example.py` | The starter glossary. A new product copies it to `products/<product>/srs/_glossary.py`, the one term list all its SRSs share. |
 | `assets/house-style.example.md` | The starter house style for a new product. |
 | `products/<product>/house-style/srs.md` | The product's values for the rules. |
 | `toolkit/srs/` | The code the generator builds with: diagram engine, page shell, style gate, Last Updated, revision history. Its `README.md` covers running the generator and the shell's house rules. |
@@ -226,8 +226,8 @@ on its own:
 
 ```bash
 # in the folder where the SRS will live; <skill> is the unzipped write-srs folder
-cp <skill>/scripts/*.py <skill>/assets/gen_srs_template.py .
-mv gen_srs_template.py gen_<module>_srs.py
+cp <skill>/scripts/*.py <skill>/assets/template.py .
+mv template.py gen_<module>_srs.py
 cp -r <skill>/references .                # the gate reads references/house-style.md
 python3 gen_<module>_srs.py <module>-srs.html --inline
 ```

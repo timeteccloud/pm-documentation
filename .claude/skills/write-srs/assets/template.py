@@ -77,7 +77,7 @@ SCOPE = [
     '[ Add a line for anything deliberately left out, if that needs saying. ]',
 ]
 # One glossary for every SRS of the product: srs/_glossary.py (a new product
-# starts it from .claude/skills/write-srs/assets/_glossary_starter.py). Add a term there, not here.
+# starts it from .claude/skills/write-srs/assets/_glossary.example.py). Add a term there, not here.
 from _glossary import glossary
 GLOSSARY = glossary()
 

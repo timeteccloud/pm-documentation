@@ -14,7 +14,7 @@ The look is in user-guide.css beside this file, in the product's theme colour
 (theme: brand in its product.yml). The writing rules are shared, in the
 write-user-guide skill (.claude/skills/write-user-guide/references/); each
 product adds its own values in its house-style/user-guide.md. The banned words
-are read from the ```style-gate blocks in the skill's style-guide.md and the
+are read from the ```style-gate blocks in the skill's writing-rules.md and the
 product's house-style/user-guide.md; a guide with a banned word is not written,
 and the build exits non-zero.
 
@@ -51,14 +51,14 @@ def configure(guide_dir):
 
     The folder holds src/, ui/ and files/. The product folder one level up
     holds house-style/user-guide.md (its own banned words, added to the shared
-    ones in the skill's style-guide.md) and product.yml, which gives:
+    ones in the skill's writing-rules.md) and product.yml, which gives:
       user_guide_sections:   the left list's sections, in reading order
       theme: brand:          the product's theme colour (required)
     """
     global HERE, SRC, SECTIONS, CSS, GATE_FILES
     HERE = Path(guide_dir).resolve()
     SRC = HERE / 'src'
-    GATE_FILES = [RULES_DIR / 'style-guide.md']
+    GATE_FILES = [RULES_DIR / 'writing-rules.md']
     if (HERE.parent / 'house-style' / 'user-guide.md').exists():
         GATE_FILES.append(HERE.parent / 'house-style' / 'user-guide.md')
     product = Product(HERE.parent)

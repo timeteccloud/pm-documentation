@@ -3,7 +3,7 @@
 Defaults for a product with no mailers yet. A product that has mailers keeps
 the look of its existing ones; copy their colours instead of these.
 
-`#7C3AED` (and `#5B21B6`) in `base_template.html` and `blocks.html` is a
+`#7C3AED` (and `#5B21B6`) in `template.html` and `blocks.html` is a
 placeholder for the product's brand colour: replace it with `theme: brand:`
 from `products/<product>/product.yml`.
 

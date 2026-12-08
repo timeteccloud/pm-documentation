@@ -74,7 +74,7 @@ PDT/
 For SRSs, the writing rules, page shell, glossary panel, style gate and revision
 history are shared (the `write-srs` skill and `toolkit/srs/`). A product copies
 `.claude/skills/write-srs/assets/house-style.example.md` to `house-style/srs.md`,
-fills in its own values, and starts its glossary by copying `.claude/skills/write-srs/assets/_glossary_starter.py` to `srs/_glossary.py`.
+fills in its own values, and starts its glossary by copying `.claude/skills/write-srs/assets/_glossary.example.py` to `srs/_glossary.py`.
 
 ## Working here
 
