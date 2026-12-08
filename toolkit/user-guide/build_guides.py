@@ -26,6 +26,7 @@ package is needed.
 """
 import datetime
 import html
+import json
 import os
 import re
 import subprocess
@@ -42,6 +43,7 @@ RULES_DIR = Path(__file__).resolve().parents[2] / '.claude' / 'skills' / 'write-
 # Set by configure() for the product being built.
 HERE = SRC = None
 SECTIONS = []
+BRAND = ''        # the product's theme colour, #rrggbb
 # The banned words come from the shared style guide and the product's house style.
 GATE_FILES = []
 
@@ -55,7 +57,7 @@ def configure(guide_dir):
       user_guide_sections:   the left list's sections, in reading order
       theme: brand:          the product's theme colour (required)
     """
-    global HERE, SRC, SECTIONS, CSS, GATE_FILES
+    global HERE, SRC, SECTIONS, CSS, GATE_FILES, BRAND
     HERE = Path(guide_dir).resolve()
     SRC = HERE / 'src'
     GATE_FILES = [RULES_DIR / 'writing-rules.md']
@@ -89,6 +91,7 @@ def configure(guide_dir):
                  f'Use the primary colour from the product\'s prototype (six-digit #rrggbb).'
                  + (f' "{brand}" is not one.' if brand else ''))
     CSS = apply_theme(CSS_BASE, theme)
+    BRAND = brand
 
 
 # Each tint is the brand colour mixed with white: the share of white.
@@ -193,8 +196,33 @@ def inline(text):
         codes.append('<code>' + html.escape(m.group(1)) + '</code>')
         return f'\x00{len(codes) - 1}\x00'
 
+    def keep_math(m):
+        features.add('math')
+        codes.append(r'<span class="math">\(' + html.escape(m.group(1)) + r'\)</span>')
+        return f'\x00{len(codes) - 1}\x00'
+
+    def inline_image(m):
+        features.add('inline-image')
+        alt, src = m.groups()
+        if HERE and not (HERE / src).exists():
+            warnings.append(f'missing image: {src}')
+        alt = alt.replace('"', '&quot;')        # the text is already escaped, quotes aside
+        return f'<img class="inline" src="{html.escape(src)}" alt="{alt}">'
+
+    def footnote_ref(m):
+        key = m.group(1)
+        first = key not in footnote_order
+        if first:
+            footnote_order.append(key)
+        n = footnote_order.index(key) + 1
+        anchor = f' id="fnref-{key}"' if first else ''
+        return f'<sup class="fn"><a href="#fn-{key}"{anchor}>{n}</a></sup>'
+
     text = re.sub(r'`([^`]+)`', keep_code, text)
+    text = re.sub(r'\$\$(.+?)\$\$', keep_math, text)
     text = html.escape(text, quote=False)
+    text = re.sub(r'!\[([^\]]*)\]\(([^)\s]+)\)', inline_image, text)
+    text = re.sub(r'\[\^([\w-]+)\](?!\()', footnote_ref, text)
     text = re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)',
                   lambda m: f'<a href="{html.escape(m.group(2))}"'
                   + (' download' if m.group(2).endswith('.csv') else '')
@@ -225,8 +253,207 @@ DOWNLOAD_ICON = ('<svg class="dl" viewBox="0 0 20 20" aria-hidden="true"><path d
 LIST_RE = re.compile(r'^(\s*)(\d+\.|[-*])\s+(.*)$')
 IMG_RE = re.compile(r'^!\[([^\]]*)\]\(([^)\s]+)\)\s*$')
 PLACEHOLDER_RE = re.compile(r'^\[Screenshot:\s*(.*)\]\s*$')
+# A code block's Copy button: copies the code, then says Copied for a moment.
+COPY_JS = r"""
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('.codeblock .copy');
+  if (!b) return;
+  var text = b.closest('.codeblock').querySelector('code').innerText;
+  function done() { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); }
+  // The older way, for a browser that refuses the clipboard API.
+  function fallback() {
+    var t = document.createElement('textarea');
+    t.value = text; document.body.appendChild(t); t.select();
+    var ok = document.execCommand('copy'); t.remove();
+    if (ok) done();
+  }
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(done, fallback);
+  } else {
+    fallback();
+  }
+});
+"""
+# The name shown in a code block's bar, for the languages a guide is likely to use.
+CODE_NAMES = {'json': 'JSON', 'bash': 'Bash', 'sh': 'Shell', 'shell': 'Shell',
+              'powershell': 'PowerShell', 'csv': 'CSV', 'http': 'HTTP', 'xml': 'XML',
+              'yaml': 'YAML', 'yml': 'YAML', 'js': 'JavaScript', 'javascript': 'JavaScript',
+              'python': 'Python', 'py': 'Python', 'sql': 'SQL', 'text': 'Text'}
+
+# Loaded only by a page that uses the feature, so every other page stays as it was.
+# Versions are pinned; change them here for every product at once.
+FEATURE_HEAD = {
+    'math': (
+        '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">\n'
+        '<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>\n'
+        '<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" '
+        'onload="renderMathInElement(document.querySelector(\'main\'),{delimiters:['
+        '{left:\'\\\\[\',right:\'\\\\]\',display:true},{left:\'\\\\(\',right:\'\\\\)\',display:false}]})"></script>\n'
+        '<style>.math{overflow-x:auto}div.math{margin:0 0 14px}</style>\n'),
+    'mermaid': '',      # built by mermaid_head(), in the product's colour
+    'footnotes': (
+        '<style>sup.fn a{text-decoration:none;padding:0 1px}'
+        '.footnotes{margin:40px 0 0;padding-top:12px;border-top:1px solid var(--line);'
+        'font-size:14px;color:var(--muted)}.footnotes ol{counter-reset:none}'
+        '.footnotes ol>li{counter-increment:none;padding:0;margin:0 0 6px;list-style:decimal inside}'
+        '.footnotes ol>li::before,.footnotes ol>li::after{display:none}</style>\n'),
+    'code': (
+        '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">\n'
+        '<style>.codeblock{margin:8px 0 16px;border-radius:10px;overflow:hidden;background:#0f172a;'
+        'border:1px solid #1e293b}'
+        '.codebar{display:flex;justify-content:space-between;align-items:center;padding:6px 10px 6px 14px;'
+        'background:#1e293b;color:#94a3b8;font:600 11px/1.6 system-ui,sans-serif;letter-spacing:.06em;'
+        'text-transform:uppercase}'
+        '.codebar .copy{font:500 12px/1.5 system-ui,sans-serif;color:#cbd5e1;background:none;'
+        'border:1px solid #334155;border-radius:6px;padding:2px 10px;cursor:pointer;letter-spacing:0;'
+        'text-transform:none}'
+        '.codebar .copy:hover{background:#334155}'
+        '.codeblock pre{margin:0;background:none;border-radius:0;padding:14px 16px;overflow-x:auto}'
+        ".codeblock code{font:13px/1.65 'JetBrains Mono',ui-monospace,Consolas,monospace;color:#e2e8f0;"
+        'background:none;padding:0}</style>\n'
+        '<script>' + COPY_JS + '</script>\n'),
+    'highlight': (
+        '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">\n'
+        '<script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" '
+        'onload="hljs.highlightAll()"></script>\n'
+        '<style>.codeblock .hljs{background:none;padding:0;color:#e2e8f0}</style>\n'),
+    'tasks': (
+        '<style>li.task{list-style:none;margin-left:-22px}'
+        'li.task input{margin:0 8px 0 0;vertical-align:-1px;accent-color:var(--brand)}</style>\n'),
+    'inline-image': (
+        '<style>img.inline{height:1.3em;width:auto;vertical-align:-.3em;margin:0 2px}</style>\n'),
+}
+
+
+MERMAID_URL = 'https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs'
+
+# Draws each diagram as written. A left-to-right flow wider than the column is
+# drawn again top to bottom, so it fits without scrolling or tiny text; it is
+# redrawn when the window's width changes (a phone turned, a window resized).
+MERMAID_DRAW = r"""
+const pres = [...document.querySelectorAll('pre.mermaid')];
+pres.forEach(p => { p.dataset.src = p.textContent; });
+const SIDEWAYS = /^(\s*(?:flowchart|graph)\s+)(LR|RL)\b/;
+let n = 0;
+async function draw() {
+  for (const p of pres) {
+    let src = p.dataset.src;
+    p.innerHTML = (await mermaid.render('mmd' + (++n), src)).svg;
+    const svg = p.querySelector('svg');
+    if (SIDEWAYS.test(src) && svg.getBoundingClientRect().width > p.clientWidth) {
+      src = src.replace(SIDEWAYS, '$1TD');
+      p.innerHTML = (await mermaid.render('mmd' + (++n), src)).svg;
+    }
+    // Still a little too wide (a phone): shrink to fit, but never below 70%,
+    // so the text stays readable; anything wider scrolls in its own box.
+    const drawn = p.querySelector('svg');
+    const fit = p.clientWidth / drawn.getBoundingClientRect().width;
+    if (fit < 1 && fit >= 0.7) {
+      drawn.style.maxWidth = '100%';
+      drawn.style.height = 'auto';
+    }
+  }
+}
+draw();
+let width = innerWidth;
+addEventListener('resize', () => {
+  if (Math.abs(innerWidth - width) > 40) { width = innerWidth; draw(); }
+});
+"""
+
+
+def mermaid_head():
+    """Diagrams in the product's colour: soft tinted boxes with rounded
+    corners, a thin border, curved arrows, the guides' own font."""
+    ink, soft, line = '#1d2330', '#f6f7f9', '#e6e8ec'
+    config = {
+        'startOnLoad': False,             # MERMAID_DRAW draws them, to fit the column
+        'theme': 'base',
+        'themeVariables': {
+            'fontFamily': "'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif",
+            'fontSize': '14px',
+            'primaryColor': tint(BRAND, 0.90),
+            'primaryBorderColor': tint(BRAND, 0.45),
+            'primaryTextColor': ink,
+            'secondaryColor': tint(BRAND, 0.83),
+            'secondaryBorderColor': tint(BRAND, 0.55),
+            'tertiaryColor': soft,
+            'tertiaryBorderColor': line,
+            'lineColor': tint(BRAND, 0.25),
+            'textColor': ink,
+            'edgeLabelBackground': '#ffffff',
+            'clusterBkg': soft,
+            'clusterBorder': line,
+            'noteBkgColor': tint(BRAND, 0.93),
+            'noteBorderColor': tint(BRAND, 0.55),
+            'noteTextColor': ink,
+            'actorBkg': tint(BRAND, 0.93),
+            'actorBorder': tint(BRAND, 0.55),
+            'actorTextColor': ink,
+            'signalColor': tint(BRAND, 0.35),
+            'signalTextColor': ink,
+        },
+        # Full size, never shrunk to the column: a left-to-right flow too wide
+        # for it is redrawn top to bottom (MERMAID_DRAW); anything still too
+        # wide scrolls.
+        'flowchart': {'curve': 'basis', 'padding': 18, 'nodeSpacing': 44,
+                      'rankSpacing': 52, 'htmlLabels': True, 'useMaxWidth': False},
+        'sequence': {'useMaxWidth': False},
+        'state': {'useMaxWidth': False},
+        'themeCSS': (
+            '.node rect,.node polygon,.node circle,.node path{stroke-width:1.5px;'
+            'filter:drop-shadow(0 1px 2px rgba(16,24,40,.08))}'
+            '.node rect{rx:10px;ry:10px}'
+            '.nodeLabel{font-weight:500}'
+            '.edgePath .path,.flowchart-link{stroke-width:1.6px}'
+            '.edgeLabel{font-size:13px;color:#5d6472}'
+            '.cluster rect{rx:12px;ry:12px}'),
+    }
+    return ('<script type="module">import mermaid from "' + MERMAID_URL + '";'
+            'mermaid.initialize(' + json.dumps(config) + ');' + MERMAID_DRAW + '</script>\n'
+            '<style>pre.mermaid{background:none;padding:4px 0;margin:16px 0 22px;text-align:center;overflow-x:auto}'
+            # A grid column grows to its widest content unless told not to;
+            # without this, one wide diagram pushes the whole page sideways.
+            'main{min-width:0}'
+            '</style>\n')
+
+
+def feature_head():
+    return ''.join(mermaid_head() if f == 'mermaid' else FEATURE_HEAD[f]
+                   for f in sorted(features))
+
+
+def footnote_section():
+    """The page's footnotes, numbered in the order the text refers to them."""
+    for key in footnotes:
+        if key not in footnote_order:
+            warnings.append(f'footnote [^{key}] is never referred to')
+    if not footnote_order:
+        return ''
+    features.add('footnotes')
+    items = []
+    for key in footnote_order:
+        if key not in footnotes:
+            warnings.append(f'footnote [^{key}] has no text ([^{key}]: …)')
+        items.append(f'<li id="fn-{key}">{inline(footnotes.get(key, ""))} '
+                     f'<a href="#fnref-{key}" aria-label="Back to the text">↩</a></li>')
+    return '<section class="footnotes" aria-label="Notes"><ol>' + ''.join(items) + '</ol></section>'
+
+
+FOOTNOTE_RE = re.compile(r'^\[\^([\w-]+)\]:\s*(.*)$')
+TASK_RE = re.compile(r'^\[( |x|X)\]\s+(.*)$')
+# A troubleshooting entry: a bold problem line, then "- **Cause:** …" and
+# "- **Solution:** …". It is shown as a card, the two as labelled rows.
+PAIR_RE = re.compile(r'^\*\*(Cause|Solution):\*\*\s*(.*)$')
+PROBLEM_RE = re.compile(r'^\*\*([^*]+)\*\*$')
+# Task parts shown as small labels rather than headings.
+LABEL_HEADINGS = {'troubleshooting', 'good to know'}
 warnings = []
 used_ids = set()
+# What the page being built uses, so its <head> loads only what it needs.
+features = set()
+footnotes = {}          # id -> text, from the guide's [^id]: lines
+footnote_order = []     # ids, in the order the text first refers to them
 
 
 def dedent(lines, n):
@@ -248,8 +475,41 @@ def blocks(lines):
             while j < len(lines) and not lines[j].strip().startswith('```'):
                 j += 1
             body = '\n'.join(dedent(lines[i + 1:j], len(line) - len(line.lstrip())))
-            out.append(f'<pre><code>{html.escape(body)}</code></pre>')
+            lang = s[3:].strip().lower()
+            if lang == 'mermaid':
+                features.add('mermaid')
+                out.append(f'<pre class="mermaid">{html.escape(body)}</pre>')
+            else:
+                # A code block looks like an editor: a dark panel, a bar with the
+                # language and a Copy button, colours when the language is named.
+                features.add('code')
+                if lang:
+                    features.add('highlight')
+                name = CODE_NAMES.get(lang, lang.upper() if len(lang) <= 4 else lang.capitalize()) or 'Text'
+                cls = f'language-{html.escape(lang)}' if lang else 'nohighlight'
+                out.append(f'<div class="codeblock"><div class="codebar"><span>{html.escape(name)}</span>'
+                           f'<button type="button" class="copy">Copy</button></div>'
+                           f'<pre><code class="{cls}">{html.escape(body)}</code></pre></div>')
             i = j + 1
+            continue
+
+        if s.startswith('$$'):
+            # A maths block: $$ on its own lines around it, or $$ … $$ on one line.
+            if s == '$$':
+                j = i + 1
+                while j < len(lines) and lines[j].strip() != '$$':
+                    j += 1
+                body, i = '\n'.join(l.strip() for l in lines[i + 1:j]), j + 1
+            else:
+                body, i = s.strip('$').strip(), i + 1
+            features.add('math')
+            out.append(r'<div class="math">\[' + html.escape(body) + r'\]</div>')
+            continue
+
+        m = FOOTNOTE_RE.match(s)
+        if m:
+            footnotes[m.group(1)] = m.group(2)
+            i += 1
             continue
 
         m = re.match(r'^(#{2,4})\s+(.*)$', s)
@@ -261,7 +521,8 @@ def blocks(lines):
             while slug in used_ids:
                 slug, n = f'{base}-{n}', n + 1
             used_ids.add(slug)
-            out.append(f'<h{level} id="{slug}">{inline(text)}</h{level}>')
+            label = ' class="label"' if level == 4 and text.strip().lower() in LABEL_HEADINGS else ''
+            out.append(f'<h{level}{label} id="{slug}">{inline(text)}</h{level}>')
             i += 1
             continue
         if s.startswith('#'):
@@ -320,11 +581,12 @@ def blocks(lines):
                 rows.append([c.strip() for c in lines[j].strip().strip('|').split('|')])
                 j += 1
             head, body = rows[0], [r for r in rows[1:] if not re.match(r'^:?-+:?$', r[0])]
-            out.append('<table><thead><tr>' + ''.join(f'<th>{inline(c)}</th>' for c in head)
+            # The wrapper draws the rounded border and scrolls a wide table on a phone.
+            out.append('<div class="table"><table><thead><tr>' + ''.join(f'<th>{inline(c)}</th>' for c in head)
                        + '</tr></thead><tbody>'
                        + ''.join('<tr>' + ''.join(f'<td>{inline(c)}</td>' for c in r) + '</tr>'
                                  for r in body)
-                       + '</tbody></table>')
+                       + '</tbody></table></div>')
             i = j
             continue
 
@@ -369,8 +631,25 @@ def blocks(lines):
                 first, rest = item[0], dedent(item[1:], content_col)
                 firsts.append((first, rest))
                 # A result line right after the action stays in the step.
+                task = TASK_RE.match(first) if not ordered else None
+                if task:
+                    features.add('tasks')
+                    checked = ' checked' if task.group(1) != ' ' else ''
+                    body = (f'<p><input type="checkbox" disabled{checked}> {inline(task.group(2))}</p>'
+                            + blocks(rest))
+                    items.append(f'<li class="task">{body}</li>')
+                    continue
                 body = f'<p>{inline(first)}</p>' + blocks(rest)
                 items.append(f'<li>{body}</li>')
+            # A troubleshooting entry's Cause and Solution: two labelled rows.
+            pairs = [PAIR_RE.match(f) for f, r in firsts]
+            if not ordered and all(pairs):
+                rows = ''
+                for p, (f, rest) in zip(pairs, firsts):
+                    text = f'<p>{inline(p.group(2))}</p>' if p.group(2) else ''
+                    rows += f'<dt>{p.group(1)}</dt><dd>{text}{blocks(rest)}</dd>'
+                out.append(f'<dl class="pair">{rows}</dl>')
+                continue
             # A bullet list of nothing but file links becomes download cards:
             #   - [users_template.csv](files/users_template.csv) - What it is for
             cards = [FILE_ITEM_RE.match(f) for f, r in firsts]
@@ -391,16 +670,32 @@ def blocks(lines):
         para = []
         while j < len(lines):
             t = lines[j].strip()
-            if (not t or t.startswith(('#', '>', '```', '|')) or LIST_RE.match(lines[j])
-                    or IMG_RE.match(t) or PLACEHOLDER_RE.match(t)):
+            if (not t or t.startswith(('#', '>', '```', '|', '$$')) or LIST_RE.match(lines[j])
+                    or IMG_RE.match(t) or PLACEHOLDER_RE.match(t) or FOOTNOTE_RE.match(t)):
                 break
             para.append(t)
             j += 1
         text = ' '.join(para)
         cls = ' class="result"' if re.fullmatch(r'\*[^*].*\*', text) else ''
+        k = j
+        while k < len(lines) and not lines[k].strip():
+            k += 1
+        nxt = LIST_RE.match(lines[k]) if k < len(lines) else None
+        if PROBLEM_RE.match(text) and nxt and PAIR_RE.match(nxt.group(3)):
+            # A troubleshooting entry's problem: the card's header strip.
+            out.append(f'<p class="problem"><span>{inline(text)}</span></p>')
+            i = j
+            continue
         out.append(f'<p{cls}>{inline(text)}</p>')
         i = j
-    return ''.join(out)
+    # A problem and the Cause and Solution after it make one card.
+    merged = []
+    for part in out:
+        if part.startswith('<dl class="pair">') and merged and merged[-1].startswith('<p class="problem">'):
+            merged[-1] = f'<div class="trouble">{merged[-1]}{part}</div>'
+        else:
+            merged.append(part)
+    return ''.join(merged)
 
 
 # ---------------------------------------------------------------- page
@@ -512,7 +807,11 @@ def build(path, guides):
 
     warnings.clear()
     used_ids.clear()
+    features.clear()
+    footnotes.clear()
+    footnote_order.clear()
     content = blocks(lines[body_start:])
+    content += footnote_section()
     for n, count, start in long_sentences(lines, body_start + 1):
         warnings.append(f'line {n}: a sentence of {count} words (over {MAX_WORDS}): "{start} …"')
     d = last_updated(path)
@@ -558,7 +857,7 @@ def build(path, guides):
 // left list shows only when the guide is opened in its own tab.
 try{{if(window.self!==window.top)document.documentElement.classList.add('embedded');}}catch(e){{document.documentElement.classList.add('embedded');}}
 </script>
-</head>
+{feature_head()}</head>
 <body>
 <div class="layout">
 <nav class="side" aria-label="User guides">{nav_html(guides, meta['slug'])}</nav>

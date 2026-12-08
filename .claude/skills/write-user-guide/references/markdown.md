@@ -56,7 +56,10 @@ summary: One sentence: what the reader can do with this module.
 | `Devices › Add Device` | `›` is styled as a path separator |
 
 - Raw HTML is shown as text, not rendered.
-- No strikethrough, footnotes, reference-style links or inline images.
+- A small image inside a sentence, such as an icon:
+  `Click the ![Settings icon](ui/<guide>/icons/settings.webp) icon.` It is shown
+  at the height of the text. A missing file is a build warning.
+- No strikethrough (see Not supported) and no reference-style links: write each link in full.
 
 ## Steps and results
 
@@ -110,6 +113,25 @@ How to capture them: `screenshots.md`.
 - A callout can hold paragraphs and a list. No callout inside a callout.
 - Which one to use: `content-types.md`.
 
+## Troubleshooting and Good to know
+
+`#### Troubleshooting` and `#### Good to know` show as small capital labels, not
+headings. Under Troubleshooting, a bold problem line followed by its two
+bullets becomes one card:
+
+```markdown
+**I click Create and the dialog stays open**
+
+- **Cause:** **Serial number** is empty.
+- **Solution:** Enter the serial number, then click **Create** again.
+```
+
+In the card, the problem sits in a grey strip in the reader's words: italic,
+in quotation marks the page adds (do not type them). **Cause** and
+**Solution** are small grey labels beside their text (above it on a phone), so
+only UI names stay bold. A Solution can hold numbered steps; they show as small numbers. The
+layout of the entry is in `content-types.md`.
+
 ## Download cards
 
 A bulleted list of nothing but links into `files/` becomes download cards:
@@ -125,10 +147,69 @@ downloads too, but shows as a plain link.
 
 Pipe tables with a header row and a `| --- |` line. Text formatting works
 inside cells. No merged cells.
+A table is shown in a rounded box with a grey header row; one too wide for a
+phone scrolls inside its box.
 
 ## Code blocks
 
-Fenced with three backticks. Shown as code, and skipped by the style gate.
+Fenced with three backticks, and skipped by the style gate. It looks like a
+code editor: a dark panel, a bar with the language and a **Copy** button that
+copies the code. Name the language after the backticks (```` ```json ````,
+```` ```bash ````, ```` ```http ````) and the code is coloured; with no language
+it is plain, labelled Text. A page with code loads its code font and the
+colouring from the web.
+
+## Diagrams
+
+A code block marked `mermaid` is drawn as a diagram (Mermaid 11):
+
+````markdown
+```mermaid
+flowchart LR
+    Pending --> Active --> Inactive
+```
+````
+
+Use one only where a screenshot cannot show the idea, such as how statuses
+follow each other. A page with a diagram loads Mermaid from the web.
+
+- It is drawn in the product's colour (`theme: brand:` in `product.yml`): soft
+  tinted boxes with rounded corners, curved arrows, the guides' font.
+- It is shown at full size. A left-to-right flow (`flowchart LR`) too wide
+  for the screen is redrawn top to bottom, so it fits a laptop and a phone
+  without scrolling; one still slightly too wide shrinks to fit (never below
+  70%). Only a diagram wider than that scrolls, in its own box.
+- Keep box labels short, like a step: `Invitation sent`, not a sentence.
+
+## Maths
+
+Between `$$` signs: inside a sentence (`$$t \le 5$$`), or as a block, with
+`$$` on its own line above and below it. Typeset with KaTeX; a page with maths
+loads it from the web. A single `$` is an ordinary dollar sign.
+
+## Footnotes
+
+```markdown
+The limit is 500 users[^limit].
+
+[^limit]: Per organisation, set by your plan.
+```
+
+The note's text goes on its own line anywhere in the guide. The notes are
+listed at the end of the page, numbered in the order the text refers to them,
+each with a link back. A note never referred to, or a reference with no note,
+is a build warning.
+
+## Task lists
+
+```markdown
+- [x] Add your sites
+- [ ] Add your users
+```
+
+A bulleted item that starts with `[ ]` or `[x]` shows a checkbox, ticked for
+`[x]`. The reader cannot tick it: it shows what is done or still to do, as in
+a first-day setup checklist.
 
 ## Comments
 
@@ -139,6 +220,12 @@ Fenced with three backticks. Shown as code, and skipped by the style gate.
 
 ## Not supported
 
-`#` and `#####` headings, raw HTML, Mermaid diagrams, maths, strikethrough,
-footnotes, task lists (`- [ ]`), a callout inside a callout, an image inside a
-sentence.
+Each of these is left out on purpose:
+
+| Not supported | Why |
+| --- | --- |
+| `#` heading | The `title:` is the page's only top-level heading; a second would break "On this page" and screen readers. The build stops |
+| `#####` and smaller | A guide uses three levels: `##` group, `###` task, `####` part. A fifth means the task should be split. The build stops |
+| Raw HTML | Shown as text, so every guide looks the same and nothing in a guide can break the page |
+| A callout inside a callout | A box in a box is hard to read; write a second callout |
+| Strikethrough | A guide describes the product as it is now, never crossed-out old behaviour |
