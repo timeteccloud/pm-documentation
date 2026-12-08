@@ -193,8 +193,33 @@ def inline(text):
         codes.append('<code>' + html.escape(m.group(1)) + '</code>')
         return f'\x00{len(codes) - 1}\x00'
 
+    def keep_math(m):
+        features.add('math')
+        codes.append(r'<span class="math">\(' + html.escape(m.group(1)) + r'\)</span>')
+        return f'\x00{len(codes) - 1}\x00'
+
+    def inline_image(m):
+        features.add('inline-image')
+        alt, src = m.groups()
+        if HERE and not (HERE / src).exists():
+            warnings.append(f'missing image: {src}')
+        alt = alt.replace('"', '&quot;')        # the text is already escaped, quotes aside
+        return f'<img class="inline" src="{html.escape(src)}" alt="{alt}">'
+
+    def footnote_ref(m):
+        key = m.group(1)
+        first = key not in footnote_order
+        if first:
+            footnote_order.append(key)
+        n = footnote_order.index(key) + 1
+        anchor = f' id="fnref-{key}"' if first else ''
+        return f'<sup class="fn"><a href="#fn-{key}"{anchor}>{n}</a></sup>'
+
     text = re.sub(r'`([^`]+)`', keep_code, text)
+    text = re.sub(r'\$\$(.+?)\$\$', keep_math, text)
     text = html.escape(text, quote=False)
+    text = re.sub(r'!\[([^\]]*)\]\(([^)\s]+)\)', inline_image, text)
+    text = re.sub(r'\[\^([\w-]+)\](?!\()', footnote_ref, text)
     text = re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)',
                   lambda m: f'<a href="{html.escape(m.group(2))}"'
                   + (' download' if m.group(2).endswith('.csv') else '')
@@ -225,8 +250,64 @@ DOWNLOAD_ICON = ('<svg class="dl" viewBox="0 0 20 20" aria-hidden="true"><path d
 LIST_RE = re.compile(r'^(\s*)(\d+\.|[-*])\s+(.*)$')
 IMG_RE = re.compile(r'^!\[([^\]]*)\]\(([^)\s]+)\)\s*$')
 PLACEHOLDER_RE = re.compile(r'^\[Screenshot:\s*(.*)\]\s*$')
+# Loaded only by a page that uses the feature, so every other page stays as it was.
+# Versions are pinned; change them here for every product at once.
+FEATURE_HEAD = {
+    'math': (
+        '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">\n'
+        '<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>\n'
+        '<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" '
+        'onload="renderMathInElement(document.querySelector(\'main\'),{delimiters:['
+        '{left:\'\\\\[\',right:\'\\\\]\',display:true},{left:\'\\\\(\',right:\'\\\\)\',display:false}]})"></script>\n'
+        '<style>.math{overflow-x:auto}div.math{margin:0 0 14px}</style>\n'),
+    'mermaid': (
+        '<script type="module">import mermaid from '
+        '"https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs";'
+        'mermaid.initialize({startOnLoad:true,theme:"neutral"});</script>\n'
+        '<style>pre.mermaid{background:none;padding:0;margin:16px 0 22px;text-align:center}</style>\n'),
+    'footnotes': (
+        '<style>sup.fn a{text-decoration:none;padding:0 1px}'
+        '.footnotes{margin:40px 0 0;padding-top:12px;border-top:1px solid var(--line);'
+        'font-size:14px;color:var(--muted)}.footnotes ol{counter-reset:none}'
+        '.footnotes ol>li{counter-increment:none;padding:0;margin:0 0 6px;list-style:decimal inside}'
+        '.footnotes ol>li::before,.footnotes ol>li::after{display:none}</style>\n'),
+    'tasks': (
+        '<style>li.task{list-style:none;margin-left:-22px}'
+        'li.task input{margin:0 8px 0 0;vertical-align:-1px;accent-color:var(--brand)}</style>\n'),
+    'inline-image': (
+        '<style>img.inline{height:1.3em;width:auto;vertical-align:-.3em;margin:0 2px}</style>\n'),
+}
+
+
+def feature_head():
+    return ''.join(FEATURE_HEAD[f] for f in sorted(features))
+
+
+def footnote_section():
+    """The page's footnotes, numbered in the order the text refers to them."""
+    for key in footnotes:
+        if key not in footnote_order:
+            warnings.append(f'footnote [^{key}] is never referred to')
+    if not footnote_order:
+        return ''
+    features.add('footnotes')
+    items = []
+    for key in footnote_order:
+        if key not in footnotes:
+            warnings.append(f'footnote [^{key}] has no text ([^{key}]: …)')
+        items.append(f'<li id="fn-{key}">{inline(footnotes.get(key, ""))} '
+                     f'<a href="#fnref-{key}" aria-label="Back to the text">↩</a></li>')
+    return '<section class="footnotes" aria-label="Notes"><ol>' + ''.join(items) + '</ol></section>'
+
+
+FOOTNOTE_RE = re.compile(r'^\[\^([\w-]+)\]:\s*(.*)$')
+TASK_RE = re.compile(r'^\[( |x|X)\]\s+(.*)$')
 warnings = []
 used_ids = set()
+# What the page being built uses, so its <head> loads only what it needs.
+features = set()
+footnotes = {}          # id -> text, from the guide's [^id]: lines
+footnote_order = []     # ids, in the order the text first refers to them
 
 
 def dedent(lines, n):
@@ -248,8 +329,31 @@ def blocks(lines):
             while j < len(lines) and not lines[j].strip().startswith('```'):
                 j += 1
             body = '\n'.join(dedent(lines[i + 1:j], len(line) - len(line.lstrip())))
-            out.append(f'<pre><code>{html.escape(body)}</code></pre>')
+            if s[3:].strip().lower() == 'mermaid':
+                features.add('mermaid')
+                out.append(f'<pre class="mermaid">{html.escape(body)}</pre>')
+            else:
+                out.append(f'<pre><code>{html.escape(body)}</code></pre>')
             i = j + 1
+            continue
+
+        if s.startswith('$$'):
+            # A maths block: $$ on its own lines around it, or $$ … $$ on one line.
+            if s == '$$':
+                j = i + 1
+                while j < len(lines) and lines[j].strip() != '$$':
+                    j += 1
+                body, i = '\n'.join(l.strip() for l in lines[i + 1:j]), j + 1
+            else:
+                body, i = s.strip('$').strip(), i + 1
+            features.add('math')
+            out.append(r'<div class="math">\[' + html.escape(body) + r'\]</div>')
+            continue
+
+        m = FOOTNOTE_RE.match(s)
+        if m:
+            footnotes[m.group(1)] = m.group(2)
+            i += 1
             continue
 
         m = re.match(r'^(#{2,4})\s+(.*)$', s)
@@ -369,6 +473,14 @@ def blocks(lines):
                 first, rest = item[0], dedent(item[1:], content_col)
                 firsts.append((first, rest))
                 # A result line right after the action stays in the step.
+                task = TASK_RE.match(first) if not ordered else None
+                if task:
+                    features.add('tasks')
+                    checked = ' checked' if task.group(1) != ' ' else ''
+                    body = (f'<p><input type="checkbox" disabled{checked}> {inline(task.group(2))}</p>'
+                            + blocks(rest))
+                    items.append(f'<li class="task">{body}</li>')
+                    continue
                 body = f'<p>{inline(first)}</p>' + blocks(rest)
                 items.append(f'<li>{body}</li>')
             # A bullet list of nothing but file links becomes download cards:
@@ -391,8 +503,8 @@ def blocks(lines):
         para = []
         while j < len(lines):
             t = lines[j].strip()
-            if (not t or t.startswith(('#', '>', '```', '|')) or LIST_RE.match(lines[j])
-                    or IMG_RE.match(t) or PLACEHOLDER_RE.match(t)):
+            if (not t or t.startswith(('#', '>', '```', '|', '$$')) or LIST_RE.match(lines[j])
+                    or IMG_RE.match(t) or PLACEHOLDER_RE.match(t) or FOOTNOTE_RE.match(t)):
                 break
             para.append(t)
             j += 1
@@ -512,7 +624,11 @@ def build(path, guides):
 
     warnings.clear()
     used_ids.clear()
+    features.clear()
+    footnotes.clear()
+    footnote_order.clear()
     content = blocks(lines[body_start:])
+    content += footnote_section()
     for n, count, start in long_sentences(lines, body_start + 1):
         warnings.append(f'line {n}: a sentence of {count} words (over {MAX_WORDS}): "{start} …"')
     d = last_updated(path)
@@ -558,7 +674,7 @@ def build(path, guides):
 // left list shows only when the guide is opened in its own tab.
 try{{if(window.self!==window.top)document.documentElement.classList.add('embedded');}}catch(e){{document.documentElement.classList.add('embedded');}}
 </script>
-</head>
+{feature_head()}</head>
 <body>
 <div class="layout">
 <nav class="side" aria-label="User guides">{nav_html(guides, meta['slug'])}</nav>

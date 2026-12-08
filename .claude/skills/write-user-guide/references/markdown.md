@@ -56,7 +56,10 @@ summary: One sentence: what the reader can do with this module.
 | `Devices › Add Device` | `›` is styled as a path separator |
 
 - Raw HTML is shown as text, not rendered.
-- No strikethrough, footnotes, reference-style links or inline images.
+- A small image inside a sentence, such as an icon:
+  `Click the ![Settings icon](ui/<guide>/icons/settings.webp) icon.` It is shown
+  at the height of the text. A missing file is a build warning.
+- No strikethrough (see Not supported) and no reference-style links: write each link in full.
 
 ## Steps and results
 
@@ -130,6 +133,50 @@ inside cells. No merged cells.
 
 Fenced with three backticks. Shown as code, and skipped by the style gate.
 
+## Diagrams
+
+A code block marked `mermaid` is drawn as a diagram (Mermaid 11):
+
+````markdown
+```mermaid
+flowchart LR
+    Pending --> Active --> Inactive
+```
+````
+
+Use one only where a screenshot cannot show the idea, such as how statuses
+follow each other. A page with a diagram loads Mermaid from the web.
+
+## Maths
+
+Between `$$` signs: inside a sentence (`$$t \le 5$$`), or as a block, with
+`$$` on its own line above and below it. Typeset with KaTeX; a page with maths
+loads it from the web. A single `$` is an ordinary dollar sign.
+
+## Footnotes
+
+```markdown
+The limit is 500 users[^limit].
+
+[^limit]: Per organisation, set by your plan.
+```
+
+The note's text goes on its own line anywhere in the guide. The notes are
+listed at the end of the page, numbered in the order the text refers to them,
+each with a link back. A note never referred to, or a reference with no note,
+is a build warning.
+
+## Task lists
+
+```markdown
+- [x] Add your sites
+- [ ] Add your users
+```
+
+A bulleted item that starts with `[ ]` or `[x]` shows a checkbox, ticked for
+`[x]`. The reader cannot tick it: it shows what is done or still to do, as in
+a first-day setup checklist.
+
 ## Comments
 
 - A line that is only `<!-- … -->` is left out of the page: a note to the
@@ -139,6 +186,12 @@ Fenced with three backticks. Shown as code, and skipped by the style gate.
 
 ## Not supported
 
-`#` and `#####` headings, raw HTML, Mermaid diagrams, maths, strikethrough,
-footnotes, task lists (`- [ ]`), a callout inside a callout, an image inside a
-sentence.
+Each of these is left out on purpose:
+
+| Not supported | Why |
+| --- | --- |
+| `#` heading | The `title:` is the page's only top-level heading; a second would break "On this page" and screen readers. The build stops |
+| `#####` and smaller | A guide uses three levels: `##` group, `###` task, `####` part. A fifth means the task should be split. The build stops |
+| Raw HTML | Shown as text, so every guide looks the same and nothing in a guide can break the page |
+| A callout inside a callout | A box in a box is hard to read; write a second callout |
+| Strikethrough | A guide describes the product as it is now, never crossed-out old behaviour |
