@@ -101,6 +101,38 @@ are not shown on the page.
 
 How to capture them: `screenshots.md`.
 
+## Concept figures
+
+An `.svg` file placed like a screenshot becomes a concept figure. The builder
+puts the SVG into the page itself, so its text uses the guide's font and its
+colours follow the product's theme.
+
+```markdown
+![Who can open a door](figures/manage-doors-and-access-levels/who-opens-a-door.svg)
+```
+
+- Files go in `products/<product>/user-guide/figures/<guide>/`, named for what
+  they show.
+- The text in the brackets is the caption: a short title.
+- The `<svg>` takes `class="cf"`, a `viewBox` about 660 wide, `role="img"` and an
+  `aria-label` that says in a sentence what the figure shows.
+- Draw with the shared classes, never fixed colours, so every product's
+  figures take its own colour:
+
+  | Class | For |
+  | --- | --- |
+  | `group` | A dashed box round members, such as a user group |
+  | `box` | A brand-tinted box for the thing in the middle, such as an access level |
+  | `person`, `person on` | A person; `on` fills it in the brand colour for the example person |
+  | `door`, `knob` | A door |
+  | `arrow`, `head` | An arrow and its head (a `<marker>`) |
+  | `neutral`, `granted`, `opens` | Bars: grey, green, brand colour |
+  | `muted`, `small`, `strong`, `on-brand` | Text: grey, small, bold, white on the brand colour |
+
+- Copy the model's icons rather than drawing new ones:
+  `figures/manage-doors-and-access-levels/` in Sentritec.
+- On a phone the figure shrinks to fit, so keep labels short.
+
 ## Callouts
 
 ```markdown

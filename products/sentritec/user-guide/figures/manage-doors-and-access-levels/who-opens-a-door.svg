@@ -1,0 +1,35 @@
+<svg class="cf" viewBox="0 0 660 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Finance user group, which includes Ali Rahman, is assigned the Finance and Legal Floor access level. The access level covers the Finance and Legal Entry door from Monday to Friday, 9 AM to 6 PM.">
+  <defs>
+    <marker id="cf-a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="head" d="M0 0 10 5 0 10z"/></marker>
+  </defs>
+
+  <!-- User group -->
+  <text x="110" y="22" text-anchor="middle" class="muted small">User group</text>
+  <rect class="group" x="10" y="34" width="200" height="130" rx="12"/>
+  <text x="110" y="58" text-anchor="middle" class="strong">Finance</text>
+  <g transform="translate(52 76)"><circle class="person on" cx="0" cy="10" r="9"/><path class="person on" d="M-15 44a15 15 0 0 1 30 0z"/></g>
+  <g transform="translate(110 76)"><circle class="person" cx="0" cy="10" r="9"/><path class="person" d="M-15 44a15 15 0 0 1 30 0z"/></g>
+  <g transform="translate(168 76)"><circle class="person" cx="0" cy="10" r="9"/><path class="person" d="M-15 44a15 15 0 0 1 30 0z"/></g>
+  <text x="52" y="146" text-anchor="middle" class="strong small">Ali Rahman</text>
+
+  <!-- assigned -->
+  <text x="244" y="90" text-anchor="middle" class="muted small">assigned</text>
+  <path class="arrow" d="M218 100H270" marker-end="url(#cf-a1)"/>
+
+  <!-- Access level -->
+  <text x="370" y="22" text-anchor="middle" class="muted small">Access level</text>
+  <rect class="box" x="276" y="34" width="188" height="130" rx="12"/>
+  <text x="370" y="66" text-anchor="middle" class="strong">Finance &amp; Legal Floor</text>
+  <text x="370" y="104" text-anchor="middle">Mon to Fri</text>
+  <text x="370" y="126" text-anchor="middle">9 AM to 6 PM</text>
+
+  <!-- covers -->
+  <text x="492" y="90" text-anchor="middle" class="muted small">covers</text>
+  <path class="arrow" d="M470 100H514" marker-end="url(#cf-a1)"/>
+
+  <!-- Door -->
+  <text x="586" y="22" text-anchor="middle" class="muted small">Door</text>
+  <rect class="door" x="562" y="52" width="48" height="84" rx="4"/>
+  <circle class="knob" cx="599" cy="96" r="3"/>
+  <text x="586" y="160" text-anchor="middle" class="strong small">Finance &amp; Legal Entry</text>
+</svg>

@@ -81,9 +81,10 @@ figcaption{font-size:13px;color:var(--muted);margin-top:8px}
 .callout.warning .ic{color:#d92d20}
 .callout p:last-child{margin:0}
 .callout ul{margin:0;padding-left:18px}
-.table{overflow-x:auto;margin:8px 0 16px}
+.table{overflow-x:auto;margin:8px 0 16px;border:1px solid var(--line);border-radius:8px}
 table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}
+tr>:first-child{border-left:0}tr>:last-child{border-right:0}thead th{border-top:0}tbody tr:last-child td{border-bottom:0}
 th{background:#f3f4f6;color:var(--muted);font-weight:400}
 .toc{font-size:13.5px}
 .rail,.side{scrollbar-width:thin;scrollbar-color:transparent transparent}
@@ -125,6 +126,17 @@ background:var(--brand);color:#fff;cursor:pointer}
 .embedded .side{display:none}
 .embedded .layout{grid-template-columns:minmax(0,780px) 248px}
 h4.label{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:28px 0 10px}
+figure.concept{margin:16px 0 24px}
+figure.concept svg{display:block;width:100%;height:auto;max-width:680px;margin:0 auto}
+.cf text{font-family:inherit;font-size:13px;fill:var(--ink)}
+.cf .muted{fill:var(--muted)}.cf .small{font-size:11.5px}.cf .strong{font-weight:600}.cf .on-brand{fill:#fff;font-weight:600}
+.cf .group{fill:none;stroke:#c3c7cf;stroke-width:1.5;stroke-dasharray:5 4}
+.cf .box{fill:var(--brand-soft);stroke:var(--brand-line);stroke-width:1.5}
+.cf .person{fill:none;stroke:var(--ink);stroke-width:1.6}.cf .person.on{fill:var(--brand);stroke:var(--brand)}
+.cf .door{fill:#fff;stroke:var(--ink);stroke-width:1.8}.cf .knob{fill:var(--ink)}
+.cf .arrow{fill:none;stroke:var(--brand-faint);stroke-width:1.8}.cf .head{fill:var(--brand-faint)}
+.cf .neutral{fill:#f3f4f6;stroke:#e2e4e8}.cf .granted{fill:#e3f5ec;stroke:#7fd1a8}.cf .opens{fill:var(--brand);stroke:var(--brand)}
+.cf .tick{stroke:#d5d8de;stroke-width:1}
 .tpanel{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:20px 0 16px}
 .tpanel h4.tbar{margin:0;padding:7px 16px;background:var(--soft);border-bottom:1px solid var(--line);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 details.trouble+details.trouble{border-top:1px solid var(--line)}

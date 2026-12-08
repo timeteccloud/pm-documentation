@@ -1,0 +1,39 @@
+<svg class="cf" viewBox="0 0 660 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="On a weekday, the Finance and Legal Entry door has no schedule, so it is Access Controlled all day. The Finance and Legal Floor access level grants access from 9 AM to 6 PM. Ali's keycard opens the door only from 9 AM to 6 PM, when both allow it.">
+  <!-- Hours: x = 200 + h * 18.75 (12 AM at 200, 12 AM next day at 650) -->
+  <text x="425" y="18" text-anchor="middle" class="muted small">A weekday</text>
+
+  <!-- Row 1: door schedule -->
+  <text x="0" y="52" class="strong">Door schedule</text>
+  <text x="0" y="70" class="muted small">none, so always</text>
+  <rect class="neutral" x="200" y="38" width="450" height="34" rx="6"/>
+  <text x="425" y="60" text-anchor="middle">Access Controlled</text>
+
+  <!-- Row 2: access level -->
+  <text x="0" y="110" class="strong">Access level</text>
+  <text x="0" y="128" class="muted small">Finance &amp; Legal Floor</text>
+  <rect class="neutral" x="200" y="96" width="166" height="34" rx="6"/>
+  <text x="283" y="118" text-anchor="middle" class="muted">No Access</text>
+  <rect class="granted" x="370" y="96" width="165" height="34" rx="6"/>
+  <text x="452" y="118" text-anchor="middle">Access Granted</text>
+  <rect class="neutral" x="539" y="96" width="111" height="34" rx="6"/>
+  <text x="594" y="118" text-anchor="middle" class="muted">No Access</text>
+
+  <!-- Row 3: result -->
+  <text x="0" y="168" class="strong">Ali's keycard</text>
+  <text x="0" y="186" class="muted small">opens the door</text>
+  <rect class="neutral" x="200" y="154" width="166" height="34" rx="6"/>
+  <text x="283" y="176" text-anchor="middle" class="muted">Stays locked</text>
+  <rect class="opens" x="370" y="154" width="165" height="34" rx="6"/>
+  <text x="452" y="176" text-anchor="middle" class="on-brand">Opens</text>
+  <rect class="neutral" x="539" y="154" width="111" height="34" rx="6"/>
+  <text x="594" y="176" text-anchor="middle" class="muted">Stays locked</text>
+
+  <!-- Hour marks -->
+  <path class="tick" d="M200 196v6M312 196v6M369 196v6M425 196v6M537 196v6M650 196v6"/>
+  <text x="200" y="218" text-anchor="middle" class="muted small">12 AM</text>
+  <text x="312" y="218" text-anchor="middle" class="muted small">6 AM</text>
+  <text x="369" y="218" text-anchor="middle" class="muted small">9 AM</text>
+  <text x="425" y="218" text-anchor="middle" class="muted small">12 PM</text>
+  <text x="537" y="218" text-anchor="middle" class="muted small">6 PM</text>
+  <text x="634" y="218" text-anchor="middle" class="muted small">12 AM</text>
+</svg>

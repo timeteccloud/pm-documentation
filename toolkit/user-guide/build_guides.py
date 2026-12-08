@@ -532,6 +532,15 @@ def blocks(lines):
                      '(the title is the page\'s only h1).')
 
         m = IMG_RE.match(s)
+        if m and m.group(2).endswith('.svg') and (HERE / m.group(2)).exists():
+            # A concept figure: its SVG goes into the page itself, so its text
+            # uses the guide's font and its colours the product's theme.
+            alt, src = m.groups()
+            svg = (HERE / src).read_text(encoding='utf-8')
+            svg = re.sub(r'<\?xml[^>]*\?>\s*', '', svg).strip()
+            out.append(f'<figure class="concept">{svg}<figcaption>{inline(alt)}</figcaption></figure>')
+            i += 1
+            continue
         if m:
             alt, src = m.groups()
             size = ''

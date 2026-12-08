@@ -6,7 +6,9 @@ order: 1
 summary: Add doors on their controllers, decide which user groups can open them and when, unlock doors from Sentritec One and prepare lockdowns for an incident.
 ---
 
-A door is one entry point and the reader that controls it. An access level is a set of doors and the times its user groups can open them. A lockdown scenario is a list of doors prepared in advance, so that locking them in an incident is one action.
+An access level lets its user groups open its doors at set times. A lockdown scenario locks a prepared list of doors in one action.
+
+![Who can open a door](figures/manage-doors-and-access-levels/who-opens-a-door.svg)
 
 This guide covers every task on the Doors / Access Levels page. To open the page, click **Doors / Access Levels** in the side menu. The page is headed **Access Control** and has four tabs:
 
@@ -17,12 +19,9 @@ This guide covers every task on the Doors / Access Levels page. To open the page
 
 #### How access levels and door schedules work together
 
-Two settings decide whether a credential opens a door at a given time:
+A credential opens a door only when the door's schedule and the access level both allow it. A door with no schedule is **Access Controlled** at all times: it stays locked, and a credential unlocks it. See [Manage schedules](manage-schedules.html).
 
-- The door's schedule sets the door's access mode through the week. A door with no schedule is **Access Controlled** at all times: it stays locked, and a credential unlocks it. See [Manage schedules](manage-schedules.html).
-- The access level sets when its user groups can use their credentials at its doors: **Access Granted** or **No Access**.
-
-A credential opens the door only when both allow it. For example, the Finance & Legal Entry door has no schedule, so it is Access Controlled all day. The Finance & Legal Floor access level grants 9 AM to 6 PM on weekdays. Ali Rahman, in the Finance group, opens the door with his keycard from 9 AM to 6 PM on weekdays, and at no other time.
+![Both must allow it](figures/manage-doors-and-access-levels/both-must-allow.svg)
 
 ## Before you begin
 

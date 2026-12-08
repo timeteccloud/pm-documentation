@@ -34,6 +34,7 @@ layouts below; each layout names one.
 | The same task now exists in the mobile app too | [Branching steps](#branching-steps), one path per app | Inside the task | Mobile screenshots |
 | A new error message, or a problem readers keep hitting | [Troubleshooting](#troubleshooting) | That task | |
 | A default or a limit the reader should know but does not act on | [Good to know](#good-to-know) | That task | At most five bullets |
+| An explanation of how things relate (who can open what, which setting wins) runs past about three sentences | [Concept figure](#concept-figure) | Where the explanation was, usually the overview | Cut the text to one or two sentences |
 
 ### Something removed
 
@@ -179,6 +180,24 @@ After the task's steps, before Good to know, for a problem readers often hit.
   same as every step.
 
 Model: `manage-users-and-user-groups.md`, "Add a user".
+
+## Concept figure
+
+When the reader must understand how things relate before the tasks make sense
+(a group, an access level and a door; two settings that must both allow
+something), draw it instead of explaining it. A paragraph of "A is a set of
+B that C…" or "both X and Y must…" is the sign.
+
+- Keep one or two sentences of text, then the figure. The figure does the
+  explaining; do not repeat it in words.
+- Use real names from the demo data and the product's example person, the
+  same names the guide's steps use.
+- Its caption is a short title, such as `Who can open a door`. The full
+  description goes in the figure's `aria-label`, for screen readers.
+- One idea per figure. Two ideas, two figures.
+
+How to draw one: `markdown.md`, Concept figures.
+Model: `manage-doors-and-access-levels.md`, its overview.
 
 ## Good to know
 
