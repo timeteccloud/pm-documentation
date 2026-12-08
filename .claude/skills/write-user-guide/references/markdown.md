@@ -120,9 +120,9 @@ How to capture them: `screenshots.md`.
 
 ## Troubleshooting and Good to know
 
-`#### Troubleshooting` and `#### Good to know` show as small capital labels, not
-headings. Under Troubleshooting, a bold problem line followed by its two
-bullets becomes one card:
+`#### Good to know` shows as a small capital label. `#### Troubleshooting` and
+the problems under it show as one panel with a TROUBLESHOOTING bar. Each
+problem is written as a bold line followed by its two bullets:
 
 ```markdown
 **I click Create and the dialog stays open**
@@ -131,11 +131,11 @@ bullets becomes one card:
 - **Solution:** Enter the serial number, then click **Create** again.
 ```
 
-In the card, the problem sits in a grey strip in the reader's words: italic,
-in quotation marks the page adds (do not type them). **Cause** and
-**Solution** are small grey labels beside their text (above it on a phone), so
-only UI names stay bold. A Solution can hold numbered steps; they show as small numbers. The
-layout of the entry is in `content-types.md`.
+In the panel, each problem is a row the reader clicks to open its **Cause** and
+**Solution**, shown as small grey labels beside their text (above it on a
+phone). A Solution can hold numbered steps. A printed or saved page shows every
+answer. A link to the Troubleshooting heading (`#troubleshooting`) lands on the
+panel. The layout of the entry is in `content-types.md`.
 
 ## Download cards
 

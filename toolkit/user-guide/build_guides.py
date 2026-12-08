@@ -682,19 +682,36 @@ def blocks(lines):
             k += 1
         nxt = LIST_RE.match(lines[k]) if k < len(lines) else None
         if PROBLEM_RE.match(text) and nxt and PAIR_RE.match(nxt.group(3)):
-            # A troubleshooting entry's problem: the card's header strip.
-            out.append(f'<p class="problem"><span>{inline(text)}</span></p>')
+            # A troubleshooting entry's problem: the row the reader clicks.
+            out.append(f'<p class="problem">{inline(text)}</p>')
             i = j
             continue
         out.append(f'<p{cls}>{inline(text)}</p>')
         i = j
-    # A problem and the Cause and Solution after it make one card.
-    merged = []
+    # A problem and the Cause and Solution after it make one row that opens.
+    rows = []
     for part in out:
-        if part.startswith('<dl class="pair">') and merged and merged[-1].startswith('<p class="problem">'):
-            merged[-1] = f'<div class="trouble">{merged[-1]}{part}</div>'
+        if part.startswith('<dl class="pair">') and rows and rows[-1].startswith('<p class="problem">'):
+            problem = rows[-1][len('<p class="problem">'):-len('</p>')]
+            rows[-1] = f'<details class="trouble"><summary>{problem}</summary>{part}</details>'
         else:
-            merged.append(part)
+            rows.append(part)
+    # The Troubleshooting heading and the rows after it make one panel; the
+    # heading's id moves to the panel, so links to it still land there.
+    merged, k = [], 0
+    while k < len(rows):
+        m = re.match(r'<h4 class="label" id="([^"]+)">(Troubleshooting)</h4>$', rows[k], re.I)
+        if m and k + 1 < len(rows) and rows[k + 1].startswith('<details class="trouble">'):
+            k += 1
+            items = []
+            while k < len(rows) and rows[k].startswith('<details class="trouble">'):
+                items.append(rows[k])
+                k += 1
+            merged.append(f'<div class="tpanel" id="{m.group(1)}"><h4 class="tbar">{m.group(2)}</h4>'
+                          + ''.join(items) + '</div>')
+            continue
+        merged.append(rows[k])
+        k += 1
     return ''.join(merged)
 
 
@@ -716,6 +733,11 @@ CSS_BASE = '\n' + (Path(__file__).resolve().parent / 'user-guide.css').read_text
 CSS = CSS_BASE
 
 TOC_JS = """
+// A printed or saved page shows every troubleshooting answer, open or not.
+addEventListener('beforeprint', function(){
+  document.querySelectorAll('details.trouble').forEach(function(d){d.open=true;});
+});
+
 (function(){
   var links=[].slice.call(document.querySelectorAll('.toc a'));
   if(!links.length||!('IntersectionObserver' in window))return;
