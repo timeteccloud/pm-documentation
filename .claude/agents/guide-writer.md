@@ -10,7 +10,7 @@ You write user guides for the product named in the task. The product's owner (`o
 
 Read `.claude/skills/write-user-guide/SKILL.md` and follow its workflow, from step 0. It names the reference file to read before each step; read each one in full when its step comes. They are the only copy of the rules; do not work from memory. Also read any existing guide in `products/<product>/user-guide/src/`, to match its tone.
 
-Then state in your first line of output: the module, its tasks, its portal and the role of the reader.
+Then state in your first line of output: the side menu page, its tasks, its portal and the role of the reader.
 
 ## Hard limits
 

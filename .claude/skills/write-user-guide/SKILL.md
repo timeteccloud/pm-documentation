@@ -5,7 +5,7 @@ description: Write, edit or proofread a task-based user guide for a product (Sen
 
 # Writing a user guide
 
-A user guide covers one module (one page of the product, such as Users) and
+A user guide covers one side menu page of the product (such as Users) and
 tells the reader how to do each task on it. An SRS says what the system must
 do; a guide says what to click. Both describe the same screens, so a guide
 never contradicts the SRS or the code.
@@ -35,8 +35,8 @@ For several guides at once, or a long first draft, hand the work to the
    from the product's code: the repos under `documents: user-guide:` in its
    `product.yml`, on the branch under `branches:`, or its prototype while it has
    no live code. A feature that is not built has no guide.
-2. **One guide per module, one section per task**, so a reader can jump straight
-   to the task they need.
+2. **One guide per side menu page, one section per task**, so a reader can jump
+   straight to the task they need.
 3. **One action per step.** The control's label, letter for letter, in bold;
    the result after it, in italics.
 4. **Write for the reader, not the developer.** Second person, present tense,
@@ -53,10 +53,10 @@ Follow it in this conversation, so the owner can correct the wording as it goes.
 | Step | Do | Read first |
 | --- | --- | --- |
 | 0 | Before any change, even one word | `references/writing-rules.md`, `references/format-rules.md`, the product's `house-style/user-guide.md` — in full |
-| 1 | **Name the module, its tasks, the portal and the reader's role.** Unclear? Ask the owner before drafting | |
+| 1 | **Name the page, its tasks, the portal and the reader's role.** Unclear? Ask the owner before drafting | |
 | 2 | **Read the code.** Check out and pull the branches in `product.yml`; find the route and components (where to look is in the house style). Write down, as the code spells them: the menu path, every control the reader touches, required fields and defaults, each action's result, and who cannot do the task | |
 | 3 | **Check the SRS** in `products/<product>/srs/`, if the module has one, and use its names. Where it and the code disagree, the code wins for the screen; tell the owner, do not fix the SRS | |
-| 4 | **Draft** `products/<product>/user-guide/src/<slug>.md` (slug: the title in kebab case). A new module starts from `assets/template.md`; a new task is a section in the module's existing guide | `references/markdown.md`; `references/shapes.md` if the task branches or has troubleshooting |
+| 4 | **Draft** `products/<product>/user-guide/src/<slug>.md` (slug: the title in kebab case). What to write for the change is in `content-types.md`: a new page starts from `assets/template.md`; a new task is a section in the page's existing guide | `references/content-types.md`, `references/markdown.md` |
 | 5 | **Capture screenshots** from the running product. Never mock a screen up | `references/screenshots.md` |
 | 6 | **Build:** `python products/<product>/user-guide/build_guides.py <slug>`. Fix every style error by rewording, never by changing the gate; clear every warning | |
 | 7 | **Add a new guide to `products/<product>/index.html`**: `folder: 'user-guide'`, `category` = its `section`, `file`, `label`, `description`, `draft: true`, in the same order as the guide list. The owner removes `draft` when confirming it | |
@@ -86,9 +86,9 @@ A correction from the owner is a lesson: "Updating these rules" in
 | File | Job |
 | --- | --- |
 | `references/writing-rules.md` | How a guide is worded; the shared banned words |
-| `references/format-rules.md` | How a guide is put together: parts, steps, callouts, files to download |
+| `references/format-rules.md` | How every guide is put together: parts, headings, a step |
 | `references/markdown.md` | The Markdown the builder reads |
-| `references/shapes.md` | Layouts for branching steps and troubleshooting |
+| `references/content-types.md` | What to write for each kind of change, and the layout of each part |
 | `references/screenshots.md` | Which shots, and how to capture and name them |
-| `assets/template.md` | The guide a new module starts from |
+| `assets/template.md` | The guide a new page starts from |
 | `assets/house-style.example.md` | The house style a new product starts from |

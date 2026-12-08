@@ -7,7 +7,7 @@ shot.
 ## Which shots
 
 **Every task has at least one screenshot.** Readers want to see the screen they
-are looking for. Each task (each h3 in a module guide, each section in a Getting
+are looking for. Each task (each h3 in a page guide, each section in a Getting
 started guide) shows:
 
 - the main dialog or page the task works in, once, and
