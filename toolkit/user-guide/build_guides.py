@@ -26,6 +26,7 @@ package is needed.
 """
 import datetime
 import html
+import json
 import os
 import re
 import subprocess
@@ -42,6 +43,7 @@ RULES_DIR = Path(__file__).resolve().parents[2] / '.claude' / 'skills' / 'write-
 # Set by configure() for the product being built.
 HERE = SRC = None
 SECTIONS = []
+BRAND = ''        # the product's theme colour, #rrggbb
 # The banned words come from the shared style guide and the product's house style.
 GATE_FILES = []
 
@@ -55,7 +57,7 @@ def configure(guide_dir):
       user_guide_sections:   the left list's sections, in reading order
       theme: brand:          the product's theme colour (required)
     """
-    global HERE, SRC, SECTIONS, CSS, GATE_FILES
+    global HERE, SRC, SECTIONS, CSS, GATE_FILES, BRAND
     HERE = Path(guide_dir).resolve()
     SRC = HERE / 'src'
     GATE_FILES = [RULES_DIR / 'writing-rules.md']
@@ -89,6 +91,7 @@ def configure(guide_dir):
                  f'Use the primary colour from the product\'s prototype (six-digit #rrggbb).'
                  + (f' "{brand}" is not one.' if brand else ''))
     CSS = apply_theme(CSS_BASE, theme)
+    BRAND = brand
 
 
 # Each tint is the brand colour mixed with white: the share of white.
@@ -260,11 +263,7 @@ FEATURE_HEAD = {
         'onload="renderMathInElement(document.querySelector(\'main\'),{delimiters:['
         '{left:\'\\\\[\',right:\'\\\\]\',display:true},{left:\'\\\\(\',right:\'\\\\)\',display:false}]})"></script>\n'
         '<style>.math{overflow-x:auto}div.math{margin:0 0 14px}</style>\n'),
-    'mermaid': (
-        '<script type="module">import mermaid from '
-        '"https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs";'
-        'mermaid.initialize({startOnLoad:true,theme:"neutral"});</script>\n'
-        '<style>pre.mermaid{background:none;padding:0;margin:16px 0 22px;text-align:center}</style>\n'),
+    'mermaid': '',      # built by mermaid_head(), in the product's colour
     'footnotes': (
         '<style>sup.fn a{text-decoration:none;padding:0 1px}'
         '.footnotes{margin:40px 0 0;padding-top:12px;border-top:1px solid var(--line);'
@@ -279,8 +278,63 @@ FEATURE_HEAD = {
 }
 
 
+MERMAID_URL = 'https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs'
+
+
+def mermaid_head():
+    """Diagrams in the product's colour: soft tinted boxes with rounded
+    corners, a thin border, curved arrows, the guides' own font."""
+    ink, soft, line = '#1d2330', '#f6f7f9', '#e6e8ec'
+    config = {
+        'startOnLoad': True,
+        'theme': 'base',
+        'themeVariables': {
+            'fontFamily': "'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif",
+            'fontSize': '14px',
+            'primaryColor': tint(BRAND, 0.90),
+            'primaryBorderColor': tint(BRAND, 0.45),
+            'primaryTextColor': ink,
+            'secondaryColor': tint(BRAND, 0.83),
+            'secondaryBorderColor': tint(BRAND, 0.55),
+            'tertiaryColor': soft,
+            'tertiaryBorderColor': line,
+            'lineColor': tint(BRAND, 0.25),
+            'textColor': ink,
+            'edgeLabelBackground': '#ffffff',
+            'clusterBkg': soft,
+            'clusterBorder': line,
+            'noteBkgColor': tint(BRAND, 0.93),
+            'noteBorderColor': tint(BRAND, 0.55),
+            'noteTextColor': ink,
+            'actorBkg': tint(BRAND, 0.93),
+            'actorBorder': tint(BRAND, 0.55),
+            'actorTextColor': ink,
+            'signalColor': tint(BRAND, 0.35),
+            'signalTextColor': ink,
+        },
+        # Full size, never shrunk to the column: a wide diagram scrolls instead.
+        'flowchart': {'curve': 'basis', 'padding': 18, 'nodeSpacing': 44,
+                      'rankSpacing': 52, 'htmlLabels': True, 'useMaxWidth': False},
+        'sequence': {'useMaxWidth': False},
+        'state': {'useMaxWidth': False},
+        'themeCSS': (
+            '.node rect,.node polygon,.node circle,.node path{stroke-width:1.5px;'
+            'filter:drop-shadow(0 1px 2px rgba(16,24,40,.08))}'
+            '.node rect{rx:10px;ry:10px}'
+            '.nodeLabel{font-weight:500}'
+            '.edgePath .path,.flowchart-link{stroke-width:1.6px}'
+            '.edgeLabel{font-size:13px;color:#5d6472}'
+            '.cluster rect{rx:12px;ry:12px}'),
+    }
+    return ('<script type="module">import mermaid from "' + MERMAID_URL + '";'
+            'mermaid.initialize(' + json.dumps(config) + ');</script>\n'
+            '<style>pre.mermaid{background:none;padding:4px 0;margin:16px 0 22px;text-align:center;overflow-x:auto}'
+            '</style>\n')
+
+
 def feature_head():
-    return ''.join(FEATURE_HEAD[f] for f in sorted(features))
+    return ''.join(mermaid_head() if f == 'mermaid' else FEATURE_HEAD[f]
+                   for f in sorted(features))
 
 
 def footnote_section():

@@ -147,6 +147,12 @@ flowchart LR
 Use one only where a screenshot cannot show the idea, such as how statuses
 follow each other. A page with a diagram loads Mermaid from the web.
 
+- It is drawn in the product's colour (`theme: brand:` in `product.yml`): soft
+  tinted boxes with rounded corners, curved arrows, the guides' font.
+- It is shown at full size, never shrunk. Prefer `flowchart TD` (top to
+  bottom), which fits the column; a wide `flowchart LR` scrolls sideways.
+- Keep box labels short, like a step: `Invitation sent`, not a sentence.
+
 ## Maths
 
 Between `$$` signs: inside a sentence (`$$t \le 5$$`), or as a block, with
