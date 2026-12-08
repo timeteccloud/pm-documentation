@@ -19,13 +19,13 @@ front matter (see markdown.md)
 ---
 
 Overview: one or two sentences. What the page is for.
-> **Important:** You need:   (only if every task needs more than the permission)
+> **Important:** Prerequisites:   (only if every task needs more than the permission)
 
 ## Add users                       <- a group of related tasks (h2)
 
 ### Add a user                     <- one task (h3)
 One sentence: when and why.
-> **Important:** You need:      (only what this task adds)
+> **Important:** Prerequisites:      (only what this task adds)
 > - …
 1. Numbered steps, one action each.
 #### Troubleshooting               <- optional; problems the reader often hits
@@ -60,7 +60,7 @@ and not the others (adding a door, unlocking doors, preparing a lockdown).
 Keep it one page when its tasks are one job done together (find an event,
 export it). Length alone is not a reason.
 
-- The guide becomes a short overview page: its opening, its `You need:` box
+- The guide becomes a short overview page: its opening, its `Prerequisites:` box
   if any, and `## The pages in this guide`, a list linking each sub-page with
   its tasks.
 - Each `##` group becomes a sub-page with `parent: <guide slug>` and the

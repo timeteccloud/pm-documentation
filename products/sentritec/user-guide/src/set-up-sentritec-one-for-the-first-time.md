@@ -11,9 +11,9 @@ A new organisation starts empty, and each step needs the one before it. For exam
 
 By the end, the people in your user groups can open the doors their access levels give them, at the times you set.
 
-> **Important:** You need:
-> - the serial number on each device's label, with each device powered on and connected
-> - the name and email address of everyone who opens your doors
+> **Important:** Prerequisites:
+> - The serial number on each device's label, with each device powered on and connected
+> - The name and email address of everyone who opens your doors
 
 To prepare your lists, download the templates:
 

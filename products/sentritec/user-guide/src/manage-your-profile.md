@@ -43,7 +43,7 @@ The **Account Details** card shows:
 
 Change your password when you think someone else knows it, or when you want a new one.
 
-> **Important:** You need:
+> **Important:** Prerequisites:
 > - You need your current password. If you have forgotten it, sign out and follow [Reset a forgotten password](sign-in-to-sentritec-one.html#reset-a-forgotten-password).
 
 1. At the top right of any page, click your name.

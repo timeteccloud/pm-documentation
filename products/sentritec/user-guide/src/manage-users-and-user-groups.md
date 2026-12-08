@@ -22,7 +22,7 @@ Add a user when a new person needs to get through your doors. In the same dialog
 - make them an admin
 - email their invitation
 
-> **Important:** You need:
+> **Important:** Prerequisites:
 > - To add the person to a user group, the group must already exist. See [Create a user group](#create-a-user-group).
 
 1. In the side menu, click **Users**.
@@ -92,7 +92,7 @@ Import users when you have many people to add at once. Each row of the file beco
 - give them a start and end date
 - email their invitations
 
-> **Important:** You need:
+> **Important:** Prerequisites:
 > - Every user group named in the file must already exist. See [Create a user group](#create-a-user-group).
 > - You need a spreadsheet program that can save a file as CSV.
 
@@ -176,7 +176,7 @@ Import users when you have many people to add at once. Each row of the file beco
 
 A credential is what a person shows at a door: a **Pin**, a **Keycard**, their face (**Face Unlock**) or their phone (**Mobile App**). Give a user a credential from their details page. A person can hold more than one credential, including more than one keycard.
 
-> **Important:** You need:
+> **Important:** Prerequisites:
 > - The person must already be a user. See [Add a user](#add-a-user).
 
 1. In the side menu, click **Users**.
@@ -243,7 +243,7 @@ A credential is what a person shows at a door: a **Pin**, a **Keycard**, their f
 
 Import credentials when many users need a PIN, a keycard or a face photo at the same time, for example after you import the users themselves. Each row of the file names one user and the credentials to give them.
 
-> **Important:** You need:
+> **Important:** Prerequisites:
 > - Every person in the file must already be a user. See [Import users from a CSV file](#import-users-from-a-csv-file).
 > - You need a spreadsheet program that can save a file as CSV.
 
@@ -352,7 +352,7 @@ Find a user when you need to check or change one person's access. The User list 
 
 The invitation email lets a person download the Sentritec Pass app and sign in with their email address. Send it to one person or to several people at once.
 
-> **Important:** You need:
+> **Important:** Prerequisites:
 > - The person must already be in the User list. See [Add a user](#add-a-user).
 
 1. In the side menu, click **Users**.
@@ -404,7 +404,7 @@ The invitation email lets a person download the Sentritec Pass app and sign in w
 
 Edit a user when a person's details change, when they move to another team, or when they must stop opening doors for a while. Every change is made on the person's details page.
 
-> **Important:** You need:
+> **Important:** Prerequisites:
 > - The user must have been added in Sentritec One. A user whose **Source** is SCIM is managed by your identity provider. Change their details there.
 
 1. In the side menu, click **Users**.
@@ -475,7 +475,7 @@ Delete a user when a person leaves your organisation and will not come back. You
 
 > **Warning:** Deleting a user cannot be undone. The person loses access to every door at once, and their record leaves the User list. To stop a person's access for a while instead, turn off their door access: see [Edit a user](#edit-a-user).
 
-> **Important:** You need:
+> **Important:** Prerequisites:
 > - The user must have been added in Sentritec One. A user whose **Source** is SCIM is managed by your identity provider. Remove them there.
 
 1. In the side menu, click **Users**.
@@ -537,7 +537,7 @@ Delete a user when a person leaves your organisation and will not come back. You
 
 A user group is a list of people and the access levels they share. Every member can open the doors that the group's access levels cover.
 
-> **Important:** You need:
+> **Important:** Prerequisites:
 > - You need at least one user, because a group needs at least one member. See [Add a user](#add-a-user).
 
 1. In the side menu, click **Users**.
@@ -563,7 +563,7 @@ A user group is a list of people and the access levels they share. Every member 
 
 Add users to a group when people who already exist in Sentritec One need the doors a group opens. Add several people to several groups at once from the User list, or one person from their details page.
 
-> **Important:** You need:
+> **Important:** Prerequisites:
 > - The people must already be users, and the groups must already exist. See [Add a user](#add-a-user) and [Create a user group](#create-a-user-group).
 
 1. In the side menu, click **Users**.
@@ -607,7 +607,7 @@ Add users to a group when people who already exist in Sentritec One need the doo
 
 Edit a user group when people join or leave a team, or when the team needs different doors. Every change to the access levels applies to every member of the group.
 
-> **Important:** You need:
+> **Important:** Prerequisites:
 > - The group must already exist. See [Create a user group](#create-a-user-group).
 
 1. In the side menu, click **Users**.
@@ -676,7 +676,7 @@ Import a group from SCIM when your organisation already keeps the team in its id
 
 Delete a user group when the team it stands for no longer exists, for example a project that has ended.
 
-> **Important:** You need:
+> **Important:** Prerequisites:
 > - The group's **Source** must be **Manual**. A group whose **Source** is **SCIM** cannot be deleted in Sentritec One. Delete it in your identity provider.
 
 > **Note:** Deleting a group does not delete its members.

@@ -83,7 +83,7 @@ The lock type, sensors and monitoring are set on the door's controller:
 
 A door schedule sets the door's access mode through the week, for example **Unlocked** during office hours. A door exception changes the usual week on set dates. Select them on the door's Schedule tab, and create them on the Schedules page. See [Manage schedules](manage-schedules.html).
 
-> **Important:** You need:
+> **Important:** Prerequisites:
 > - The schedule and the exceptions must already exist, or create a schedule from the dialog with **New schedule**.
 
 1. Click **Doors / Access Levels**, then click the door's name.

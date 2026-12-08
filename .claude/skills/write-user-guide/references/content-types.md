@@ -19,7 +19,7 @@ layouts below; each layout names one.
 | A new side menu page is built | [Guide](#guide) | `src/<slug>.md` | Its section in `product.yml`, the hub entry, Getting started links |
 | A new task on a page that has a guide | [Task](#task) | Under the right `##` group in that page's guide | The `summary:` line, the overview sentence, the shot list |
 | A topic a new admin needs before any one page | [Getting started guide](#getting-started-guide) | The Getting started section | The first-setup guide's order |
-| A task now starts from a file (a CSV template) | [Download card](#download-card) | That task's `You need:` box | `csv_templates:` in `product.yml`, then run the export |
+| A task now starts from a file (a CSV template) | [Download card](#download-card) | That task's `Prerequisites:` box | `csv_templates:` in `product.yml`, then run the export |
 
 ### Something changed
 
@@ -74,7 +74,7 @@ One `###` section: one thing the reader does, named as a verb phrase.
 
 One sentence: when and why the reader does this.
 
-> **Important:** You need:
+> **Important:** Prerequisites:
 > - Only what this task needs beyond the page's permission.
 
 1. Click **Users**.
@@ -107,13 +107,13 @@ need it:
   matter. The build shows it under the summary, worded the same on every page
   (`You need <top admin role>, or a role that includes permission on <module>.`).
 - **What one task needs** (data that must exist, a device that must be online):
-  a `> **Important:** You need:` box at the start of that task.
+  a `> **Important:** Prerequisites:` box at the start of that task.
 - **What every task on the page needs**, beyond the permission: one
-  `> **Important:** You need:` box at the end of the overview, before the first
+  `> **Important:** Prerequisites:` box at the end of the overview, before the first
   `##`. On a guide split into sub-pages, put it in each task that needs it
   instead, since a reader may land on a sub-page.
 
-The wording (`You need:`, who to ask) is in `writing-rules.md`.
+The wording (`Prerequisites:`, who to ask) is in `writing-rules.md`.
 Model: `manage-temporary-keys.md`.
 
 ## Callouts
@@ -131,7 +131,7 @@ Model of a Warning: `manage-devices.md`, "Decommission a device".
 ## Download card
 
 When a task starts from a file the app provides (a CSV template), offer the
-same file in the task's `You need:` box, so the reader can prepare it
+same file in the task's `Prerequisites:` box, so the reader can prepare it
 before opening the product. List the files on their own, one per line, never
 inside a sentence; the build turns the list into cards.
 

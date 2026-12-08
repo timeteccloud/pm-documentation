@@ -22,9 +22,9 @@ Each key has one of four statuses. Sentritec One sets the status from the key's 
 
 Expired and revoked keys stay in the list, so you can see who had access and when.
 
-> **Important:** You need:
-> - at least one access level, because a key uses the doors of existing access levels. See [Create an access level](manage-access-levels.html#create-an-access-level).
-> - doors with **Access Core Pro** or **Face Core** readers. Temporary keys work only on these readers, because they read QR codes and PINs.
+> **Important:** Prerequisites:
+> - At least one access level, because a key uses the doors of existing access levels. See [Create an access level](manage-access-levels.html#create-an-access-level).
+> - Doors with **Access Core Pro** or **Face Core** readers. Temporary keys work only on these readers, because they read QR codes and PINs.
 
 ## Issue keys
 

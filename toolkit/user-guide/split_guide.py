@@ -112,8 +112,8 @@ def main():
                 + relink(intro, slug) + listing)
     src.write_text('\n'.join(overview).rstrip() + '\n', encoding='utf-8')
     print(f'wrote src/{slug}.md (the overview)')
-    if any(l.startswith('> **Important:** You need') for l in intro):
-        print('\nThe overview has a "You need:" box. Move anything only one task needs into')
+    if any(l.startswith('> **Important:** Prerequisites') for l in intro):
+        print('\nThe overview has a "Prerequisites:" box. Move anything only one task needs into')
         print("that task's own box, so a reader who lands on the sub-page sees it.\n")
 
     # Links from the other guides.

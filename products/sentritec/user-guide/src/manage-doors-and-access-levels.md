@@ -15,9 +15,9 @@ This guide covers every task on the Doors / Access Levels page. To open the page
 
 > **Note:** To see how access levels and door schedules decide who gets in, and when, see [How door access works](how-door-access-works.html).
 
-> **Important:** You need:
-> - your sites, buildings and floors, because every door goes on a floor. See [Manage sites, buildings and floors](manage-sites-buildings-and-floors.html).
-> - your controllers added to Sentritec One. A controller appears on the **Controllers** tab once it is added on the Devices page. See [Manage devices](manage-devices.html).
+> **Important:** Prerequisites:
+> - Your sites, buildings and floors, because every door goes on a floor. See [Manage sites, buildings and floors](manage-sites-buildings-and-floors.html).
+> - Your controllers added to Sentritec One. A controller appears on the **Controllers** tab once it is added on the Devices page. See [Manage devices](manage-devices.html).
 
 ## The pages in this guide
 

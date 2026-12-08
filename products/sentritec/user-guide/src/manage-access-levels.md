@@ -12,7 +12,7 @@ permission: Doors / Access Levels
 
 An access level gives its user groups the doors it covers, at the times it allows. Most organisations need three or four, for example All Staff, After Hours, Contractors and Facilities.
 
-> **Important:** You need:
+> **Important:** Prerequisites:
 > - The doors must already be on a floor. See [Add a door](add-doors.html#add-a-door).
 > - To assign user groups now, the groups must already exist. See [Create a user group](manage-users-and-user-groups.html#create-a-user-group).
 

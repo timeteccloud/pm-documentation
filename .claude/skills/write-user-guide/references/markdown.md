@@ -140,7 +140,7 @@ colours follow the product's theme.
 ## Callouts
 
 ```markdown
-> **Important:** You need:
+> **Important:** Prerequisites:
 > - The person must already be a user.
 ```
 

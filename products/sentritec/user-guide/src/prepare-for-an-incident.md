@@ -12,7 +12,7 @@ permission: Doors / Access Levels
 
 A lockdown scenario is decided in advance, so nobody has to decide in an incident. It names the doors and the user groups allowed to activate and release it.
 
-> **Important:** You need:
+> **Important:** Prerequisites:
 > - The doors must already be on a floor, and the user groups must already exist.
 
 1. Click **Doors / Access Levels › Lockdowns**.

@@ -42,8 +42,9 @@ house style.
 
 - The page's permission is one `permission:` line in the front matter; the
   build writes the sentence, so do not write it yourself.
-- Anything else goes in a `> **Important:** You need:` box. Write each item as
-  something the reader needs, and say what to do if they lack it. A bare
+- Anything else goes in a `> **Important:** Prerequisites:` box. Write each item
+  as something the reader needs, starting with a capital letter, and say what
+  to do if they lack it. A bare
   statement reads as a fact, not a requirement.
 - Only requirements go in the box. Facts about the page (its tabs, how to open
   it) go in the overview.
@@ -51,10 +52,10 @@ house style.
 **Use:** `permission: Users` (front matter)
 **Not:** `Your admin role allows **Users**.`
 
-- Say "You need:" once, then list the items. Don't start every bullet with
+- Label the list "Prerequisites:" once. Don't start every bullet with
   "You need".
 
-**Use:** `You need:` · `- the serial number on each device's label`
+**Use:** `Prerequisites:` · `- The serial number on each device's label`
 **Not:** `- You need the serial number … - You need a list of …`
 
 ## UI names

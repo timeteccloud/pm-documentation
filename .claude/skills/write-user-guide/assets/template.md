@@ -15,7 +15,7 @@ One or two sentences: what the page is for.
 
 One sentence: when and why the reader does this.
 
-> **Important:** You need:
+> **Important:** Prerequisites:
 > - What this task needs beyond the page's permission (delete if nothing).
 
 1. Click **Page name**.

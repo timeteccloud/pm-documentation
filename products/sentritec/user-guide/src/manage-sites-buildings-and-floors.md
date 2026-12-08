@@ -98,7 +98,7 @@ Edit a site when its name, address or boundary changes, or to change which unloc
 
 Add a building for each structure at a site. Sentritec One creates the building's floors at the same time.
 
-> **Important:** You need:
+> **Important:** Prerequisites:
 > - The site must already exist. See [Add a site](#add-a-site).
 
 1. Click **Sites**.
@@ -154,7 +154,7 @@ Edit a building when its name, address, geofence or Wi-Fi allow-list changes.
 
 The Wi-Fi allow-list names the networks a phone must be on to unlock the building's doors from the Sentritec Pass app.
 
-> **Important:** You need:
+> **Important:** Prerequisites:
 > - The network must be registered in **Settings › Mobile Restriction › WiFi Networks**, and **WiFi Networks** must be turned on there. Otherwise the Wi-Fi allow-list does not appear.
 
 1. Click **Sites**.
@@ -242,7 +242,7 @@ Edit one floor to rename it, change its tag, or upload, replace or remove its fl
 
 Pin each door where it is on the floor plan, so anyone looking at the plan can find it. A pin keeps its place if you replace the plan.
 
-> **Important:** You need:
+> **Important:** Prerequisites:
 > - The doors must already be on this floor. A door is added, and marked as an emergency exit, on the **Doors / Access Levels** page. See [Manage doors and access levels](manage-doors-and-access-levels.html).
 
 1. Click **Sites**.
@@ -290,7 +290,7 @@ An area is a space people enter and leave through set doors, such as a server ro
 
 Add an area when you need to know who is inside a space, or to stop people passing their badge back to someone else.
 
-> **Important:** You need:
+> **Important:** Prerequisites:
 > - The area's doors must already be on a floor of the site. See [Place doors on a floor plan](#place-doors-on-a-floor-plan).
 
 1. Click **Sites**.

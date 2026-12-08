@@ -12,7 +12,7 @@ permission: Doors / Access Levels
 
 Unlock a door from Sentritec One to let someone in who has no credential with them. The door unlocks for 5 seconds, then returns to its normal schedule.
 
-> **Important:** You need:
+> **Important:** Prerequisites:
 > - The door's reader must be **Online**. For an offline door, the lock icon is greyed out.
 
 1. Click **Doors / Access Levels**.
