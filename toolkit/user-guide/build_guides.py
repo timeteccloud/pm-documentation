@@ -173,8 +173,9 @@ def long_sentences(lines, first_body_line):
         if (n < first_body_line or in_fence or not s
                 or s.startswith(('#', '|', '![', '<!--', '[Screenshot:'))):
             continue
-        s = re.sub(r'^(>\s*)?([-*]|\d+\.)\s+', '', s)          # list or callout marker
-        s = re.sub(r'\[([^\]]*)\]\([^)]*\)', r'', s)        # link: keep its text
+        s = re.sub(r'^>\s*', '', s)                            # callout marker
+        s = re.sub(r'^([-*]|\d+\.)\s+', '', s)                 # list marker
+        s = re.sub(r'\[([^\]]*)\]\([^)]*\)', r'\1', s)        # link: keep its text
         s = re.sub(r'\*\*?|`', '', s)
         for sentence in re.split(r'(?<=[.!?])\s+', s):
             words = sentence.split()
