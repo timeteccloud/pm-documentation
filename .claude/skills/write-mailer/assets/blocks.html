@@ -1,0 +1,338 @@
+<!-- ============================================================
+     EMAIL BLOCKS LIBRARY — Mailer Template
+     Copy-paste these blocks into the content area of base_template.html.
+     Each block is a self-contained <table> snippet with inline styles.
+     Brand tokens: Primary #7C3AED | Ink #111827 | BG #F9F9F9 | Surface #FFFFFF
+     Font stack: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif
+     ============================================================ -->
+
+
+<!-- ======================== 1. HERO BLOCK ========================
+     Full-width colored section with large heading and subtext.
+     Place at the top of your email for maximum impact.
+     Change background-color to match your campaign.
+     ================================================================ -->
+<table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+  <tr>
+    <td align="center" style="padding: 48px 40px; background-color: #7C3AED;">
+      <h1 style="margin: 0 0 12px 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 32px; font-weight: 700; line-height: 40px; color: #FFFFFF;">
+        Hero Heading Goes Here
+      </h1>
+      <p style="margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 16px; line-height: 24px; color: #E9D5FF;">
+        Supporting text that provides context or a short description below the heading.
+      </p>
+    </td>
+  </tr>
+</table>
+
+
+<!-- ======================== 2. BUTTON (BULLETPROOF) ========================
+     Table-wrapped button with VML fallback for Outlook (Windows).
+     Works in all email clients including Word-based Outlook.
+     Change href, button text, and colors as needed.
+     ========================================================================= -->
+<table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+  <tr>
+    <td align="center" style="padding: 24px 0;">
+      <!-- Bulletproof button -->
+      <table role="presentation" cellspacing="0" cellpadding="0" border="0">
+        <tr>
+          <td style="border-radius: 6px; background-color: #7C3AED;">
+            <!--[if mso]>
+            <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml"
+                         xmlns:w="urn:schemas-microsoft-com:office:word"
+                         href="https://example.com"
+                         style="height:44px;v-text-anchor:middle;width:200px;"
+                         arcsize="14%"
+                         strokecolor="#7C3AED"
+                         fillcolor="#7C3AED">
+              <w:anchorlock/>
+              <center style="color:#FFFFFF;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:16px;font-weight:600;">
+                Button Text
+              </center>
+            </v:roundrect>
+            <![endif]-->
+            <!--[if !mso]><!-->
+            <a href="https://example.com" target="_blank" style="display: inline-block; padding: 12px 32px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 600; line-height: 20px; color: #FFFFFF; text-decoration: none; border-radius: 6px; background-color: #7C3AED; -webkit-text-size-adjust: none;">
+              Button Text
+            </a>
+            <!--<![endif]-->
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+
+
+<!-- ======================== 3. DIVIDER ========================
+     Horizontal line separator. Adjust color and spacing as needed.
+     ============================================================= -->
+<table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+  <tr>
+    <td style="padding: 16px 0;">
+      <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+        <tr>
+          <td style="border-top: 1px solid #E5E7EB; font-size: 0; line-height: 0;">&nbsp;</td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+
+
+<!-- ======================== 4. FEATURE LIST ========================
+     Icon + text rows in a 2-column layout.
+     Replace the placeholder icon URLs and text.
+     Duplicate the inner <tr> for additional features.
+     ================================================================== -->
+<table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+  <!-- Feature row 1 -->
+  <tr>
+    <td style="padding: 12px 0;">
+      <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+        <tr>
+          <td valign="top" width="48" style="padding-right: 16px;">
+            <img src="https://placeholder.example.com/icon-feature.png" alt="" width="40" height="40" style="display: block; width: 40px; height: 40px; border: 0;">
+          </td>
+          <td valign="top" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 15px; line-height: 22px; color: #111827;">
+            <strong style="display: block; margin-bottom: 4px; color: #111827;">Feature Title</strong>
+            Brief description of this feature. Keep it to one or two lines for best readability.
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  <!-- Feature row 2 -->
+  <tr>
+    <td style="padding: 12px 0;">
+      <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+        <tr>
+          <td valign="top" width="48" style="padding-right: 16px;">
+            <img src="https://placeholder.example.com/icon-feature.png" alt="" width="40" height="40" style="display: block; width: 40px; height: 40px; border: 0;">
+          </td>
+          <td valign="top" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 15px; line-height: 22px; color: #111827;">
+            <strong style="display: block; margin-bottom: 4px; color: #111827;">Feature Title</strong>
+            Brief description of this feature. Keep it to one or two lines for best readability.
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  <!-- Feature row 3 -->
+  <tr>
+    <td style="padding: 12px 0;">
+      <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+        <tr>
+          <td valign="top" width="48" style="padding-right: 16px;">
+            <img src="https://placeholder.example.com/icon-feature.png" alt="" width="40" height="40" style="display: block; width: 40px; height: 40px; border: 0;">
+          </td>
+          <td valign="top" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 15px; line-height: 22px; color: #111827;">
+            <strong style="display: block; margin-bottom: 4px; color: #111827;">Feature Title</strong>
+            Brief description of this feature. Keep it to one or two lines for best readability.
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+
+
+<!-- ======================== 5. ORDER ITEMS TABLE ========================
+     Product table with name, quantity, and price columns.
+     Add/remove <tr> rows for each line item.
+     Includes a totals row at the bottom.
+     ====================================================================== -->
+<table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="border-collapse: collapse;">
+  <!-- Table header -->
+  <tr>
+    <td style="padding: 10px 12px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #6B7280; border-bottom: 2px solid #E5E7EB;">
+      Product
+    </td>
+    <td align="center" width="60" style="padding: 10px 12px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #6B7280; border-bottom: 2px solid #E5E7EB;">
+      Qty
+    </td>
+    <td align="right" width="100" style="padding: 10px 12px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #6B7280; border-bottom: 2px solid #E5E7EB;">
+      Price
+    </td>
+  </tr>
+  <!-- Item row -->
+  <tr>
+    <td style="padding: 12px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 15px; line-height: 20px; color: #111827; border-bottom: 1px solid #F3F4F6;">
+      Product Name
+    </td>
+    <td align="center" style="padding: 12px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 15px; line-height: 20px; color: #111827; border-bottom: 1px solid #F3F4F6;">
+      1
+    </td>
+    <td align="right" style="padding: 12px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 15px; line-height: 20px; color: #111827; border-bottom: 1px solid #F3F4F6;">
+      $99.00
+    </td>
+  </tr>
+  <!-- Item row -->
+  <tr>
+    <td style="padding: 12px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 15px; line-height: 20px; color: #111827; border-bottom: 1px solid #F3F4F6;">
+      Another Product
+    </td>
+    <td align="center" style="padding: 12px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 15px; line-height: 20px; color: #111827; border-bottom: 1px solid #F3F4F6;">
+      2
+    </td>
+    <td align="right" style="padding: 12px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 15px; line-height: 20px; color: #111827; border-bottom: 1px solid #F3F4F6;">
+      $49.00
+    </td>
+  </tr>
+  <!-- Total row -->
+  <tr>
+    <td colspan="2" align="right" style="padding: 14px 12px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 700; color: #111827; border-top: 2px solid #E5E7EB;">
+      Total
+    </td>
+    <td align="right" style="padding: 14px 12px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 700; color: #111827; border-top: 2px solid #E5E7EB;">
+      $197.00
+    </td>
+  </tr>
+</table>
+
+
+<!-- ======================== 6. TWO-COLUMN ========================
+     Side-by-side content that stacks on mobile.
+     Uses the .stack-column class from base_template.html media queries.
+     ================================================================ -->
+<!--[if mso]>
+<table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%"><tr><td width="50%" valign="top">
+<![endif]-->
+<div style="display: inline-block; width: 100%; max-width: 280px; vertical-align: top;" class="stack-column">
+  <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+    <tr>
+      <td style="padding: 16px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 15px; line-height: 22px; color: #111827;">
+        <strong style="display: block; margin-bottom: 8px;">Left Column Title</strong>
+        Content for the left column goes here. This will stack on mobile viewports.
+      </td>
+    </tr>
+  </table>
+</div>
+<!--[if mso]>
+</td><td width="50%" valign="top">
+<![endif]-->
+<div style="display: inline-block; width: 100%; max-width: 280px; vertical-align: top;" class="stack-column">
+  <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+    <tr>
+      <td style="padding: 16px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 15px; line-height: 22px; color: #111827;">
+        <strong style="display: block; margin-bottom: 8px;">Right Column Title</strong>
+        Content for the right column goes here. This will stack on mobile viewports.
+      </td>
+    </tr>
+  </table>
+</div>
+<!--[if mso]>
+</td></tr></table>
+<![endif]-->
+
+
+<!-- ======================== 7. IMAGE ========================
+     Full-width image block with alt text.
+     Replace src, alt, width/height as needed.
+     Always include meaningful alt text.
+     =========================================================== -->
+<table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+  <tr>
+    <td style="padding: 16px 0;">
+      <img src="https://placeholder.example.com/email-image.png" alt="Descriptive alt text for the image" width="520" style="display: block; width: 100%; max-width: 520px; height: auto; margin: 0 auto; border: 0;" class="fluid">
+    </td>
+  </tr>
+</table>
+
+
+<!-- ======================== 8. FOOTER ========================
+     Company info, address, unsubscribe, and social links.
+     Replace placeholder URLs and text.
+     ============================================================ -->
+<table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+  <tr>
+    <td style="padding: 32px 40px; background-color: #F9F9F9; border-top: 1px solid #E5E7EB;" class="padding-mobile">
+      <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+        <!-- Company name -->
+        <tr>
+          <td align="center" style="padding: 0 0 8px 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; color: #111827;">
+            Product Name
+          </td>
+        </tr>
+        <!-- Address -->
+        <tr>
+          <td align="center" style="padding: 0 0 16px 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 13px; line-height: 20px; color: #6B7280;">
+            123 Company Street, Suite 100<br>
+            City, State 00000, Country
+          </td>
+        </tr>
+        <!-- Social links -->
+        <tr>
+          <td align="center" style="padding: 0 0 16px 0;">
+            <table role="presentation" cellspacing="0" cellpadding="0" border="0">
+              <tr>
+                <td style="padding: 0 8px;">
+                  <a href="{{TWITTER_URL}}" target="_blank"><img src="https://placeholder.example.com/icon-twitter.png" alt="Twitter" width="24" height="24" style="display: block; border: 0;"></a>
+                </td>
+                <td style="padding: 0 8px;">
+                  <a href="{{LINKEDIN_URL}}" target="_blank"><img src="https://placeholder.example.com/icon-linkedin.png" alt="LinkedIn" width="24" height="24" style="display: block; border: 0;"></a>
+                </td>
+                <td style="padding: 0 8px;">
+                  <a href="{{FACEBOOK_URL}}" target="_blank"><img src="https://placeholder.example.com/icon-facebook.png" alt="Facebook" width="24" height="24" style="display: block; border: 0;"></a>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        <!-- Unsubscribe and links -->
+        <tr>
+          <td align="center" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 12px; line-height: 18px; color: #9CA3AF;">
+            You received this email because you are subscribed to Product Name updates.<br>
+            <a href="{{UNSUBSCRIBE_URL}}" style="color: #7C3AED; text-decoration: underline;">Unsubscribe</a>
+            &nbsp;&bull;&nbsp;
+            <a href="{{PREFERENCES_URL}}" style="color: #7C3AED; text-decoration: underline;">Manage Preferences</a>
+            &nbsp;&bull;&nbsp;
+            <a href="{{PRIVACY_URL}}" style="color: #7C3AED; text-decoration: underline;">Privacy Policy</a>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+
+
+<!-- ======================== 9. SPACER ========================
+     Vertical space block. Adjust height value as needed.
+     Common sizes: 8px, 16px, 24px, 32px, 48px
+     ============================================================ -->
+
+<!-- Spacer: 8px -->
+<table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+  <tr>
+    <td style="height: 8px; font-size: 8px; line-height: 8px;">&nbsp;</td>
+  </tr>
+</table>
+
+<!-- Spacer: 16px -->
+<table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+  <tr>
+    <td style="height: 16px; font-size: 16px; line-height: 16px;">&nbsp;</td>
+  </tr>
+</table>
+
+<!-- Spacer: 24px -->
+<table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+  <tr>
+    <td style="height: 24px; font-size: 24px; line-height: 24px;">&nbsp;</td>
+  </tr>
+</table>
+
+<!-- Spacer: 32px -->
+<table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+  <tr>
+    <td style="height: 32px; font-size: 32px; line-height: 32px;">&nbsp;</td>
+  </tr>
+</table>
+
+<!-- Spacer: 48px -->
+<table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+  <tr>
+    <td style="height: 48px; font-size: 48px; line-height: 48px;">&nbsp;</td>
+  </tr>
+</table>
