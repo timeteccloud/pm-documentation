@@ -38,22 +38,24 @@ house style.
   guide says what the reader sees instead (the row in the list, the changed status).
 - If a feature is not built, it is not in the guide. Do not write "coming soon".
 
-## Before you begin
+## What the reader needs
 
-- Write each prerequisite as something the reader needs, and say what to do
-  if they lack it. A bare statement reads as a fact, not a requirement.
-  Who to ask is the product's top admin role, from its house style.
-- Only requirements go here. Facts about the page (its tabs, how to open it)
-  go in the overview.
+- The page's permission is one `permission:` line in the front matter; the
+  build writes the sentence, so do not write it yourself.
+- Anything else goes in a `> **Important:** You need:` box. Write each item as
+  something the reader needs, and say what to do if they lack it. A bare
+  statement reads as a fact, not a requirement.
+- Only requirements go in the box. Facts about the page (its tabs, how to open
+  it) go in the overview.
 
-**Use:** `You need an admin role that includes permission on **Users**. If you are not sure, ask your Full Access Admin.`
+**Use:** `permission: Users` (front matter)
 **Not:** `Your admin role allows **Users**.`
 
-- Two or more prerequisites: say "You need:" once, then list the items. Don't
-  start every bullet with "You need".
+- Say "You need:" once, then list the items. Don't start every bullet with
+  "You need".
 
-**Use:** `You need:` · `- **Full Access Admin**, or a role that includes permission on …` · `- the serial number on each device's label`
-**Not:** `- You need an admin role that … - You need the serial number … - You need a list of …`
+**Use:** `You need:` · `- the serial number on each device's label`
+**Not:** `- You need the serial number … - You need a list of …`
 
 ## UI names
 

@@ -4,6 +4,7 @@ portal: User Admin Portal
 section: Doors and access
 order: 2
 summary: Set how each door behaves through the week, change doors and access levels on selected dates, and keep the holiday calendars those changes can follow.
+permission: Schedules
 ---
 
 The Schedules page sets when your doors are open, when they need a credential and when they stay shut. To open it, click **Schedules** in the side menu. The page has four tabs: **Door Schedules**, **Door Exceptions**, **Access Exceptions** and **Holidays**.
@@ -21,7 +22,7 @@ Without a schedule, a door stays locked. Users unlock it with their credential, 
 
 A door opens for a user only when its schedule and the user's access level both allow it. See [How door access works](how-door-access-works.html).
 
-Apart from [an override](manage-doors-and-access-levels.html#override-a-door-s-schedule), [**Unlock all doors**](manage-doors-and-access-levels.html#unlock-every-door) or [a lockdown](manage-doors-and-access-levels.html#activate-and-release-a-lockdown), one of these sets what a door does on any date:
+Apart from [an override](unlock-doors.html#override-a-door-s-schedule), [**Unlock all doors**](unlock-doors.html#unlock-every-door) or [a lockdown](prepare-for-an-incident.html#activate-and-release-a-lockdown), one of these sets what a door does on any date:
 
 1. A **door exception** for that door on that date. Its time blocks replace the door schedule for the whole day.
 2. Otherwise, the **door schedule** the door is assigned to, for that day of the week.
@@ -38,14 +39,8 @@ An **Unlocked** door opens for anyone, with no credential. A **Locked** door ope
 
 An **access exception** changes when an access level grants access, on selected dates. A **holiday** changes nothing on its own: it gives a door exception or an access exception the dates to run on.
 
-## Before you begin
-
-You need:
-
-- **Full Access Admin**, or a role that includes permission on **Schedules**. If you are not sure, ask your Full Access Admin.
-- doors already added to Sentritec One, to assign a door schedule or a door exception to. See [Manage doors and access levels](manage-doors-and-access-levels.html).
-
-> **Note:** The side menu shows icons only. Point at an icon to see its name.
+> **Important:** You need:
+> - doors already added to Sentritec One, to assign a door schedule or a door exception to. See [Manage doors and access levels](manage-doors-and-access-levels.html).
 
 ## Door schedules
 
@@ -127,7 +122,7 @@ Delete a door schedule when no door needs it any more.
 
 A door exception sets what selected doors do on selected dates, in place of their door schedule. Use one for a public holiday, a renovation or an open day. On every other date the door schedule applies again, so there is nothing to undo afterwards.
 
-> **Important:** Before you begin:
+> **Important:** You need:
 > - To take the dates from a holiday calendar, the calendar must exist. See [Import a holiday calendar](#import-a-holiday-calendar).
 
 1. Click **Schedules › Door Exceptions › New Exception**.
@@ -196,7 +191,7 @@ An access exception changes when access levels let their user groups in, on sele
 
 For example, an access exception on **Finance & Legal Floor** for one date, with one window from 9:00 AM to 5:00 PM, lets Ali Rahman open its doors that day only between those times.
 
-> **Important:** Before you begin:
+> **Important:** You need:
 > - At least one access level must exist. See [Manage doors and access levels](manage-doors-and-access-levels.html).
 
 1. Click **Schedules › Access Exceptions › New Exception**.

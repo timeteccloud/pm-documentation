@@ -44,6 +44,7 @@ RULES_DIR = Path(__file__).resolve().parents[2] / '.claude' / 'skills' / 'write-
 HERE = SRC = None
 SECTIONS = []
 BRAND = ''        # the product's theme colour, #rrggbb
+TOP_ROLE = ''     # the role with every permission (top_admin_role: in product.yml)
 # The banned words come from the shared style guide and the product's house style.
 GATE_FILES = []
 
@@ -57,7 +58,7 @@ def configure(guide_dir):
       user_guide_sections:   the left list's sections, in reading order
       theme: brand:          the product's theme colour (required)
     """
-    global HERE, SRC, SECTIONS, CSS, GATE_FILES, BRAND
+    global HERE, SRC, SECTIONS, CSS, GATE_FILES, BRAND, TOP_ROLE
     HERE = Path(guide_dir).resolve()
     SRC = HERE / 'src'
     GATE_FILES = [RULES_DIR / 'writing-rules.md']
@@ -92,6 +93,7 @@ def configure(guide_dir):
                  + (f' "{brand}" is not one.' if brand else ''))
     CSS = apply_theme(CSS_BASE, theme)
     BRAND = brand
+    TOP_ROLE = product.setting('top_admin_role') or ''
 
 
 # Each tint is the brand colour mixed with white: the share of white.
@@ -521,7 +523,7 @@ def blocks(lines):
             while slug in used_ids:
                 slug, n = f'{base}-{n}', n + 1
             used_ids.add(slug)
-            label = ' class="label"' if level == 4 and text.strip().lower() in LABEL_HEADINGS else ''
+            label = ' class="label"' if level >= 3 and text.strip().lower() in LABEL_HEADINGS else ''
             out.append(f'<h{level}{label} id="{slug}">{inline(text)}</h{level}>')
             i += 1
             continue
@@ -710,14 +712,14 @@ def blocks(lines):
     # heading's id moves to the panel, so links to it still land there.
     merged, k = [], 0
     while k < len(rows):
-        m = re.match(r'<h4 class="label" id="([^"]+)">(Troubleshooting)</h4>$', rows[k], re.I)
+        m = re.match(r'<h([34]) class="label" id="([^"]+)">(Troubleshooting)</h\1>$', rows[k], re.I)
         if m and k + 1 < len(rows) and rows[k + 1].startswith('<details class="trouble">'):
             k += 1
             items = []
             while k < len(rows) and rows[k].startswith('<details class="trouble">'):
                 items.append(rows[k])
                 k += 1
-            merged.append(f'<div class="tpanel" id="{m.group(1)}"><h4 class="tbar">{m.group(2)}</h4>'
+            merged.append(f'<div class="tpanel" id="{m.group(2)}"><h{m.group(1)} class="tbar">{m.group(3)}</h{m.group(1)}>'
                           + ''.join(items) + '</div>')
             continue
         merged.append(rows[k])
@@ -743,6 +745,17 @@ CSS_BASE = '\n' + (Path(__file__).resolve().parent / 'user-guide.css').read_text
 CSS = CSS_BASE
 
 TOC_JS = """
+// The arrow beside a guide in the side menu opens or closes its sub-pages.
+document.addEventListener('click', function(e){
+  var b = e.target.closest('.nav-toggle');
+  if (!b) return;
+  var row = b.closest('.nav-parent'), kids = row.nextElementSibling;
+  var open = kids.hidden;
+  kids.hidden = !open;
+  row.classList.toggle('open', open);
+  b.setAttribute('aria-expanded', String(open));
+});
+
 // A printed or saved page shows every troubleshooting answer, open or not.
 addEventListener('beforeprint', function(){
   document.querySelectorAll('details.trouble').forEach(function(d){d.open=true;});
@@ -814,17 +827,86 @@ def read_meta(path):
 
 
 def nav_html(guides, current):
-    """The left list: every guide, under its section, in SECTIONS order."""
+    """The left list: every guide, under its section, in SECTIONS order. A
+    guide split into sub-pages (theirs say `parent:`) shows them indented
+    under it while the reader is on the guide or one of its sub-pages."""
     out, portal, section = [], None, None
     for g in guides:
+        if g.get('parent'):
+            continue
         if g['portal'] != portal:
             portal, section = g['portal'], None
         if g['section'] != section:
             section = g['section']
             out.append(f'<p class="nav-section">{html.escape(section)}</p>')
-        cls = ' class="on" aria-current="page"' if g['slug'] == current else ''
-        out.append(f'<a href="{g["slug"]}.html"{cls}>{html.escape(g["title"])}</a>')
+        kids = sorted((k for k in guides if k.get('parent') == g['slug']),
+                      key=lambda k: (int(k.get('order', 999)), k['title']))
+        is_open = g['slug'] == current or any(k['slug'] == current for k in kids)
+        attr = ' class="on" aria-current="page"' if g['slug'] == current else ''
+        link = f'<a href="{g["slug"]}.html"{attr}>{html.escape(g["title"])}</a>'
+        if not kids:
+            out.append(link)
+            continue
+        # The name opens the guide; the arrow opens or closes its sub-pages.
+        out.append(f'<div class="nav-parent{" open" if is_open else ""}">{link}'
+                   f'<button type="button" class="nav-toggle" aria-expanded="{str(is_open).lower()}" '
+                   f'aria-label="Show or hide its pages"></button></div>')
+        out.append(f'<div class="nav-kids"{"" if is_open else " hidden"}>')
+        for k in kids:
+            on = ' class="on" aria-current="page"' if k['slug'] == current else ''
+            out.append(f'<a href="{k["slug"]}.html"{on}>{html.escape(k["title"])}</a>')
+        out.append('</div>')
     return ''.join(out)
+
+
+LOCK_ICON = ('<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" '
+             'fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" '
+             'fill="none" stroke="currentColor" stroke-width="1.4"/></svg>')
+
+
+def permission_line(meta):
+    """The permission a page needs, under its summary (`permission:`)."""
+    value = meta.get('permission', '').strip()
+    if not value:
+        return ''
+    if not TOP_ROLE:
+        sys.exit('A guide sets permission:, so product.yml needs top_admin_role: (the role with every permission).')
+    perm = inline(value) if '**' in value else f'<b>{html.escape(value)}</b>'
+    role = html.escape(TOP_ROLE)
+    return (f'<p class="needs">{LOCK_ICON}<span>You need <b>{role}</b>, or a role that includes '
+            f'permission on {perm}. If you are not sure, ask your {role}.</span></p>')
+
+
+def parent_crumb(meta, guides):
+    """A sub-page's crumb links back to the guide it belongs to."""
+    parent = next((g for g in guides if g['slug'] == meta.get('parent')), None)
+    if not parent:
+        return ''
+    return f'<span><a href="{parent["slug"]}.html">{html.escape(parent["title"])}</a></span>'
+
+
+def check_links(built):
+    """Warn about a link to a guide page or a heading that does not exist."""
+    pages = {p.stem: p for p in HERE.glob('*.html')}
+    ids = {}
+    for name, page in pages.items():
+        ids[name] = set(re.findall(r'\bid="([^"]+)"', page.read_text(encoding='utf-8')))
+    problems = []
+    for name in built:
+        text = pages[name].read_text(encoding='utf-8')
+        main = text[text.find('<main'):text.find('</main>')]
+        for href in re.findall(r'<a href="([^"]+)"', main):
+            if re.match(r'[a-z]+:|files/|ui/', href):
+                continue
+            target, _, anchor = href.partition('#')
+            target = target[:-5] if target.endswith('.html') else (target or name)
+            if target not in pages:
+                problems.append(f'{name}.html: link to a missing page: {href}')
+            elif anchor and anchor not in ids[target]:
+                problems.append(f'{name}.html: link to a missing heading: {href}')
+    for p in problems:
+        print(f'    warning: {p}')
+    return problems
 
 
 def build(path, guides):
@@ -899,9 +981,9 @@ try{{if(window.self!==window.top)document.documentElement.classList.add('embedde
 <div class="layout">
 <nav class="side" aria-label="User guides">{nav_html(guides, meta['slug'])}</nav>
 <main>
-<p class="crumbs"><span>User Guide</span><span>{html.escape(meta['portal'])}</span><span>{html.escape(meta['section'])}</span></p>
+<p class="crumbs"><span>User Guide</span><span>{html.escape(meta['portal'])}</span><span>{html.escape(meta['section'])}</span>{parent_crumb(meta, guides)}</p>
 <h1>{inline(meta['title'])}</h1>
-<p class="summary">{inline(meta['summary'])}</p>
+<p class="summary">{inline(meta['summary'])}</p>{permission_line(meta)}
 {content}
 <p class="updated">Last updated {updated}</p>
 </main>
@@ -937,6 +1019,7 @@ def run(guide_dir, args):
                     key=lambda g: (g['portal'], SECTIONS.index(g['section']),
                                    int(g.get('order', 999)), g['title']))
     ok = all([build(f, guides) for f in files])
+    check_links([f.stem for f in files])
     sys.exit(0 if ok else 1)
 
 

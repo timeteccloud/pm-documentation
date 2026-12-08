@@ -24,4 +24,4 @@ A credential opens a door only when the door's schedule and the access level bot
 
 - Access levels and doors: [Manage doors and access levels](manage-doors-and-access-levels.html)
 - Door schedules and exceptions: [Manage schedules](manage-schedules.html)
-- A lockdown scenario locks a prepared list of doors in one action: [Create a lockdown scenario](manage-doors-and-access-levels.html#create-a-lockdown-scenario)
+- A lockdown scenario locks a prepared list of doors in one action: [Create a lockdown scenario](prepare-for-an-incident.html#create-a-lockdown-scenario)

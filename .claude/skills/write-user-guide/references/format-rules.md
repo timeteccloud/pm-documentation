@@ -19,15 +19,13 @@ front matter (see markdown.md)
 ---
 
 Overview: one or two sentences. What the page is for.
-
-## Before you begin
-- what every task needs: role or permission
+> **Important:** You need:   (only if every task needs more than the permission)
 
 ## Add users                       <- a group of related tasks (h2)
 
 ### Add a user                     <- one task (h3)
 One sentence: when and why.
-> **Important:** Before you begin:      (only what this task adds)
+> **Important:** You need:      (only what this task adds)
 > - …
 1. Numbered steps, one action each.
 #### Troubleshooting               <- optional; problems the reader often hits
@@ -54,6 +52,23 @@ One sentence: when and why.
 Getting started guides and concept pages (`How … works`, see `content-types.md`)
 are the exceptions to one guide per page. Each part's
 layout is in `content-types.md`.
+
+## A guide split into sub-pages
+
+Split a guide when its task groups are separate jobs: a reader comes for one
+and not the others (adding a door, unlocking doors, preparing a lockdown).
+Keep it one page when its tasks are one job done together (find an event,
+export it). Length alone is not a reason.
+
+- The guide becomes a short overview page: its opening, its `You need:` box
+  if any, and `## The pages in this guide`, a list linking each sub-page with
+  its tasks.
+- Each `##` group becomes a sub-page with `parent: <guide slug>` and the
+  guide's `permission:`; its tasks become `##`, their parts `###`.
+- One level of sub-pages only: section, guide, sub-page.
+- `python toolkit/user-guide/split_guide.py products/<product>/user-guide <slug>`
+  does the split and rewrites every link and the hub entry; read the result,
+  then build. The build warns about any link to a missing page or heading.
 
 ## Where a guide sits
 

@@ -4,21 +4,18 @@ portal: User Admin Portal
 section: Getting started
 order: 3
 summary: "The order to set up a new organisation in: sites, devices, users and user groups, doors and access levels, then door schedules."
+permission: "**Organization**, **Devices**, **Users**, **Doors / Access Levels** and **Schedules**"
 ---
 
 A new organisation starts empty, and each step needs the one before it. For example, a door needs a floor and a device, and an access level needs doors. Follow the steps in order. It is the same order as the side menu.
 
 By the end, the people in your user groups can open the doors their access levels give them, at the times you set.
 
-## Before you begin
+> **Important:** You need:
+> - the serial number on each device's label, with each device powered on and connected
+> - the name and email address of everyone who opens your doors
 
-You need:
-
-- **Full Access Admin**, or a role that includes permission on **Organization**, **Devices**, **Users**, **Doors / Access Levels** and **Schedules**
-- the serial number on each device's label, with each device powered on and connected
-- the name and email address of everyone who opens your doors
-
-#### Templates
+To prepare your lists, download the templates:
 
 - [claim-devices-template.csv](files/claim-devices-template.csv) - Add many devices at once on the **Import CSV** tab of **Add Device**
 - [users_template.csv](files/users_template.csv) - Import many people at once from the **User** tab
@@ -96,7 +93,7 @@ To add an access level, click **Doors / Access Levels › Access Levels › New 
 - The schedule grid starts as **No Access** all day, every day. Mark the times the doors can be opened as **Access Granted**.
 - Under **Assign User Groups**, check the groups you created in step 3.
 
-For the full steps, see [Add a door](manage-doors-and-access-levels.html#add-a-door) and [Create an access level](manage-doors-and-access-levels.html#create-an-access-level) in [Manage doors and access levels](manage-doors-and-access-levels.html).
+For the full steps, see [Add a door](add-doors.html#add-a-door) and [Create an access level](manage-access-levels.html#create-an-access-level) in [Manage doors and access levels](manage-doors-and-access-levels.html).
 
 #### Good to know
 

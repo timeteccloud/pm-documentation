@@ -4,17 +4,12 @@ portal: User Admin Portal
 section: Sites and devices
 order: 1
 summary: Record your organisation's sites, buildings and floors, upload floor plans, pin each door on its plan and track who is inside an area.
+permission: Organization
 ---
 
 Every door in Sentritec One sits on a floor. A site is one location, such as an office, a tower or a campus. Each site has buildings, and each building has floors. A floor can have a floor plan, with a pin where each of its doors is.
 
 This guide covers every task on the Sites page. To open the page, click **Sites** in the side menu. The left of the page is the site list: each site, with its buildings under it and each building's floors under that. The right of the page shows what you select in the site list.
-
-## Before you begin
-
-- You need an admin role that includes permission on **Organization**. If you are not sure, ask your Full Access Admin.
-
-> **Note:** The side menu shows icons only. Point at an icon to see its name.
 
 ## Set up sites and buildings
 
@@ -103,7 +98,7 @@ Edit a site when its name, address or boundary changes, or to change which unloc
 
 Add a building for each structure at a site. Sentritec One creates the building's floors at the same time.
 
-> **Important:** Before you begin:
+> **Important:** You need:
 > - The site must already exist. See [Add a site](#add-a-site).
 
 1. Click **Sites**.
@@ -159,7 +154,7 @@ Edit a building when its name, address, geofence or Wi-Fi allow-list changes.
 
 The Wi-Fi allow-list names the networks a phone must be on to unlock the building's doors from the Sentritec Pass app.
 
-> **Important:** Before you begin:
+> **Important:** You need:
 > - The network must be registered in **Settings › Mobile Restriction › WiFi Networks**, and **WiFi Networks** must be turned on there. Otherwise the Wi-Fi allow-list does not appear.
 
 1. Click **Sites**.
@@ -247,7 +242,7 @@ Edit one floor to rename it, change its tag, or upload, replace or remove its fl
 
 Pin each door where it is on the floor plan, so anyone looking at the plan can find it. A pin keeps its place if you replace the plan.
 
-> **Important:** Before you begin:
+> **Important:** You need:
 > - The doors must already be on this floor. A door is added, and marked as an emergency exit, on the **Doors / Access Levels** page. See [Manage doors and access levels](manage-doors-and-access-levels.html).
 
 1. Click **Sites**.
@@ -295,7 +290,7 @@ An area is a space people enter and leave through set doors, such as a server ro
 
 Add an area when you need to know who is inside a space, or to stop people passing their badge back to someone else.
 
-> **Important:** Before you begin:
+> **Important:** You need:
 > - The area's doors must already be on a floor of the site. See [Place doors on a floor plan](#place-doors-on-a-floor-plan).
 
 1. Click **Sites**.

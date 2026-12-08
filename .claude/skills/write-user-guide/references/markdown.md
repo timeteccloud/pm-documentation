@@ -29,6 +29,8 @@ summary: One sentence: what the reader can do with this module.
 | `section` | Yes | The left list's group. Must be one of `user_guide_sections:` in `product.yml`, or the build stops |
 | `summary` | Yes | The grey line under the title, and the page's search description |
 | `order` | No | The guide's place within its section |
+| `permission` | No | The module a reader's role needs, as the role editor spells it (`Doors / Access Levels`). Shown under the summary as `You need <top admin role>, or a role that includes permission on <module>.` For several, write them in bold in quotes: `"**Users** and **Schedules**"` |
+| `parent` | No | On a sub-page: the slug of the guide it belongs to. It is listed, indented, under that guide in the side menu, and its crumb links back |
 
 A value that holds a colon followed by a space goes in double quotes
 (`summary: "The order to set up: sites, devices …"`); otherwise GitHub cannot
@@ -138,7 +140,7 @@ colours follow the product's theme.
 ## Callouts
 
 ```markdown
-> **Important:** Before you begin:
+> **Important:** You need:
 > - The person must already be a user.
 ```
 

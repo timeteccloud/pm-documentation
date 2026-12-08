@@ -19,7 +19,7 @@ layouts below; each layout names one.
 | A new side menu page is built | [Guide](#guide) | `src/<slug>.md` | Its section in `product.yml`, the hub entry, Getting started links |
 | A new task on a page that has a guide | [Task](#task) | Under the right `##` group in that page's guide | The `summary:` line, the overview sentence, the shot list |
 | A topic a new admin needs before any one page | [Getting started guide](#getting-started-guide) | The Getting started section | The first-setup guide's order |
-| A task now starts from a file (a CSV template) | [Download card](#download-card) | That task's "Before you begin" | `csv_templates:` in `product.yml`, then run the export |
+| A task now starts from a file (a CSV template) | [Download card](#download-card) | That task's `You need:` box | `csv_templates:` in `product.yml`, then run the export |
 
 ### Something changed
 
@@ -27,8 +27,9 @@ layouts below; each layout names one.
 | --- | --- | --- | --- |
 | A task's steps changed: a new field, a new step, a new order | Edit the [task](#task)'s steps | That task | Step numbers in screenshot file names, "see step N" text |
 | A label renamed: a button, menu item, field or tab | Edit every mention | Every guide that names it | Alt text, the shot list's `mark` and `CLICK_TEXT`, screenshots to retake, the SRS (report it; do not edit it). Open question 1 |
+| A guide's task groups have become separate jobs a reader comes for one at a time | Split it into sub-pages | `format-rules.md`, A guide split into sub-pages | Every link to its tasks (the split tool rewrites them), the hub |
 | A page moved in the side menu | Edit the path | The first step of every task on it | `section:`, the hub's `category` |
-| A new prerequisite: a permission, a limit, data that must exist first | [Before you begin](#before-you-begin) | The guide's, or the task's Important callout | Every task it applies to |
+| A new prerequisite: a permission, a limit, data that must exist first | [What the reader needs](#what-the-reader-needs) | The guide's, or the task's Important callout | Every task it applies to |
 | An action now cannot be undone, or removes someone's access | [Warning](#callouts) | Before the step | |
 | The steps now differ by a choice, a role or a portal | [Branching steps](#branching-steps) | Inside the task | |
 | The same task now exists in the mobile app too | [Branching steps](#branching-steps), one path per app | Inside the task | Mobile screenshots |
@@ -73,8 +74,8 @@ One `###` section: one thing the reader does, named as a verb phrase.
 
 One sentence: when and why the reader does this.
 
-> **Important:** Before you begin:
-> - Only what this task needs beyond the guide's "Before you begin".
+> **Important:** You need:
+> - Only what this task needs beyond the page's permission.
 
 1. Click **Users**.
    *The Users page opens.*
@@ -97,12 +98,23 @@ links the page's guide
 A page with no guide yet is named without a link.
 Model: `sign-in-to-sentritec-one.md`.
 
-## Before you begin
+## What the reader needs
 
-What a reader needs before they start: a permission, data that must already
-exist. The guide's own section holds what every task needs; a task's Important
-callout holds only what that task adds. The wording (`You need:`, who to ask)
-is in `writing-rules.md`. Model: `manage-schedules.md`.
+There is no "Before you begin" section. What a reader needs sits where they
+need it:
+
+- **The permission** the page needs: one `permission:` line in the front
+  matter. The build shows it under the summary, worded the same on every page
+  (`You need <top admin role>, or a role that includes permission on <module>.`).
+- **What one task needs** (data that must exist, a device that must be online):
+  a `> **Important:** You need:` box at the start of that task.
+- **What every task on the page needs**, beyond the permission: one
+  `> **Important:** You need:` box at the end of the overview, before the first
+  `##`. On a guide split into sub-pages, put it in each task that needs it
+  instead, since a reader may land on a sub-page.
+
+The wording (`You need:`, who to ask) is in `writing-rules.md`.
+Model: `manage-temporary-keys.md`.
 
 ## Callouts
 
@@ -119,7 +131,7 @@ Model of a Warning: `manage-devices.md`, "Decommission a device".
 ## Download card
 
 When a task starts from a file the app provides (a CSV template), offer the
-same file under the task's "Before you begin", so the reader can prepare it
+same file in the task's `You need:` box, so the reader can prepare it
 before opening the product. List the files on their own, one per line, never
 inside a sentence; the build turns the list into cards.
 
@@ -184,7 +196,7 @@ Model: `manage-users-and-user-groups.md`, "Add a user".
 ## Concept page
 
 A page that explains how things relate, so the guides can stay steps. It has
-no tasks and no "Before you begin": short sections, each one or two sentences
+no tasks and no permission line: short sections, each one or two sentences
 and a figure, then where to set each thing.
 
 - **When:** an explanation of how things relate (who can open what, which

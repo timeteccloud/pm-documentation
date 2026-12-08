@@ -10,9 +10,7 @@ Your profile is the **My Profile** page. It shows your own admin account: your n
 
 You open the page from the menu under your name, at the top right of every page.
 
-## Before you begin
-
-- You need to be signed in to Sentritec One. See [Sign in to Sentritec One](sign-in-to-sentritec-one.html). If you do not have an account, ask your Full Access Admin to add you.
+> **Important:** You need to be signed in to Sentritec One. See [Sign in to Sentritec One](sign-in-to-sentritec-one.html). If you do not have an account, ask your Full Access Admin to add you.
 
 ## Open your profile
 
@@ -45,7 +43,7 @@ The **Account Details** card shows:
 
 Change your password when you think someone else knows it, or when you want a new one.
 
-> **Important:** Before you begin:
+> **Important:** You need:
 > - You need your current password. If you have forgotten it, sign out and follow [Reset a forgotten password](sign-in-to-sentritec-one.html#reset-a-forgotten-password).
 
 1. At the top right of any page, click your name.

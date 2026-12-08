@@ -4,6 +4,7 @@ portal: User Admin Portal
 section: Doors and access
 order: 3
 summary: Give a visitor a QR code and PIN that opens selected doors for a set time, share it with them, and revoke it if the visit ends early.
+permission: Temporary Keys
 ---
 
 A temporary key lets a visitor open doors without being added as a user. The key is a QR code and a PIN. The visitor shows the QR code at the reader, or enters the PIN. The key opens the doors of the access levels you give it, and only between its start and end times.
@@ -21,15 +22,9 @@ Each key has one of four statuses. Sentritec One sets the status from the key's 
 
 Expired and revoked keys stay in the list, so you can see who had access and when.
 
-## Before you begin
-
-You need:
-
-- **Full Access Admin**, or a role that includes permission on **Temporary Keys**. If you are not sure, ask your Full Access Admin.
-- at least one access level, because a key uses the doors of existing access levels. See [Create an access level](manage-doors-and-access-levels.html#create-an-access-level).
-- doors with **Access Core Pro** or **Face Core** readers. Temporary keys work only on these readers, because they read QR codes and PINs.
-
-> **Note:** The side menu shows icons only. Point at an icon to see its name.
+> **Important:** You need:
+> - at least one access level, because a key uses the doors of existing access levels. See [Create an access level](manage-access-levels.html#create-an-access-level).
+> - doors with **Access Core Pro** or **Face Core** readers. Temporary keys work only on these readers, because they read QR codes and PINs.
 
 ## Issue keys
 

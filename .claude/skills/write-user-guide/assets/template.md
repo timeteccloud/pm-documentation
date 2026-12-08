@@ -4,13 +4,10 @@ portal: User Admin Portal
 section: Managing people
 order: 1
 summary: One sentence saying what the reader can do on this page.
+permission: <Module>, as the role editor spells it
 ---
 
 One or two sentences: what the page is for.
-
-## Before you begin
-
-- The role or permission the reader needs.
 
 ## Group of tasks, e.g. Add users
 
@@ -18,8 +15,8 @@ One or two sentences: what the page is for.
 
 One sentence: when and why the reader does this.
 
-> **Important:** Before you begin:
-> - What this task needs beyond the list above (delete if nothing).
+> **Important:** You need:
+> - What this task needs beyond the page's permission (delete if nothing).
 
 1. Click **Page name**.
    *The page opens.*

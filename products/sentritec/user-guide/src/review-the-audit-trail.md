@@ -4,17 +4,12 @@ portal: User Admin Portal
 section: Monitoring and reports
 order: 1
 summary: Find who changed what in Sentritec One and when, and export the record to a spreadsheet.
+permission: "**Audit Trail**, under **Reports**"
 ---
 
 The audit trail is the record of every change made in Sentritec One. For each change, it shows who made it, in which part of the portal, when and from where.
 
 This guide covers every task on the Audit Trail page. To open the page, click **Reports › Audit Trail** in the side menu. The page lists one row per event.
-
-## Before you begin
-
-You need **Full Access Admin**, or a role that includes permission on **Audit Trail**, under **Reports**. If you are not sure, ask your Full Access Admin.
-
-> **Note:** The side menu shows icons only. Point at an icon to see its name.
 
 ## Check the audit trail
 

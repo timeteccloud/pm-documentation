@@ -8,9 +8,7 @@ summary: Learn the side menu, the top bar and the Dashboard, so you know where e
 
 Every page of Sentritec One has the same frame: the side menu on the left, the top bar across the top, and the page itself below the top bar. The Dashboard is the first page you see after you sign in.
 
-## Before you begin
-
-- You need to be signed in to Sentritec One. See [Sign in to Sentritec One](sign-in-to-sentritec-one.html). If you do not have an account, ask your Full Access Admin to add you.
+> **Important:** You need to be signed in to Sentritec One. See [Sign in to Sentritec One](sign-in-to-sentritec-one.html). If you do not have an account, ask your Full Access Admin to add you.
 
 ## The side menu
 
@@ -78,7 +76,7 @@ The top bar stays at the top of every page. From left to right, it shows:
 #### Good to know
 
 - During a lockdown, the whole top bar turns red and shows **Lockdown**, the lockdown's name and its sites, with **Release**. The **Activate lockdown** icon is hidden until the lockdown is released.
-- While all doors are held unlocked, the top bar turns green and shows **All doors unlocked**, the time left and **Revert**. To hold all doors unlocked, see [Unlock every door](manage-doors-and-access-levels.html#unlock-every-door).
+- While all doors are held unlocked, the top bar turns green and shows **All doors unlocked**, the time left and **Revert**. To hold all doors unlocked, see [Unlock every door](unlock-doors.html#unlock-every-door).
 - During a lockdown, or while all doors are held unlocked, the top bar does not show the alarm banner.
 - On a narrow screen, the side menu is hidden. Click the Sentritec icon at the left of the top bar to open it.
 
