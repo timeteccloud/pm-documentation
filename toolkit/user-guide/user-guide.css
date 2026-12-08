@@ -26,7 +26,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.7 'Plus Jakart
 .crumbs span+span::before{content:'›';margin:0 8px;color:#a0a6b0}
 h1{font-size:32px;line-height:1.2;letter-spacing:-.01em;margin:0 0 12px}
 .summary{color:#7b818d;margin:0 0 32px;font-size:17px}
-.needs{display:flex;gap:8px;align-items:flex-start;color:var(--muted);font-size:14px;margin:-18px 0 28px}
+.needs{display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:14px;margin:-14px 0 28px;padding:10px 14px;border:1px solid var(--line);border-radius:8px}
 .needs svg{flex:none;width:15px;height:15px;margin-top:3px}
 .updated{color:var(--muted);font-size:13px;margin:48px 0 0}
 h2{font-size:24px;margin:48px 0 8px;padding-top:32px;border-top:1px solid var(--line);scroll-margin-top:8px}
