@@ -11,7 +11,6 @@ One or two sentences: what the module is for.
 ## Before you begin
 
 - The role or permission the reader needs.
-- How to reach the page from the side menu.
 
 ## Group of tasks, e.g. Add users
 
@@ -22,7 +21,7 @@ One sentence: when and why the reader does this.
 > **Important:** Before you begin:
 > - What this task needs beyond the list above (delete if nothing).
 
-1. In the side menu, click **Page name**.
+1. Click **Page name**.
    *The page opens.*
 2. Click **Button label**.
    *The Dialog title dialog opens.*

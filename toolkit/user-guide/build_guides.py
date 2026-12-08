@@ -236,6 +236,11 @@ def blocks(lines):
             out.append(f'<h{level} id="{slug}">{inline(text)}</h{level}>')
             i += 1
             continue
+        if s.startswith('#'):
+            # Any other line starting with # would never be read as a heading
+            # or a paragraph, and the build would never finish.
+            sys.exit(f'Unsupported heading "{s}": a guide uses ## to #### only '
+                     '(the title is the page\'s only h1).')
 
         m = IMG_RE.match(s)
         if m:

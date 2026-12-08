@@ -1,5 +1,9 @@
 # Branching and troubleshooting
 
+**Job:** the layout for a task whose steps branch, and for its troubleshooting.
+**Read:** when a task has more than one path, or readers often hit the same
+problem.
+
 Use these layouts inside a task (an h3 in a module guide, or an h2 in a Getting
 started guide) when the steps have more than one path, or when readers often
 hit the same problem. Both go under h4 headings, so they stay inside the task
