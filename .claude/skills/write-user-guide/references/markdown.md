@@ -108,12 +108,14 @@ puts the SVG into the page itself, so its text uses the guide's font and its
 colours follow the product's theme.
 
 ```markdown
-![Who can open a door](figures/manage-doors-and-access-levels/who-opens-a-door.svg)
+![Who can open a door](figures/how-door-access-works/who-opens-a-door.svg)
 ```
 
 - Files go in `products/<product>/user-guide/figures/<guide>/`, named for what
   they show.
-- The text in the brackets is the caption: a short title.
+- The text in the brackets is the caption: a short title. Leave the brackets
+  empty (`![](…)`) when the heading just above already names the figure, as on
+  a concept page.
 - The `<svg>` takes `class="cf"`, a `viewBox` about 660 wide, `role="img"` and an
   `aria-label` that says in a sentence what the figure shows.
 - Draw with the shared classes, never fixed colours, so every product's
@@ -130,7 +132,7 @@ colours follow the product's theme.
   | `muted`, `small`, `strong`, `on-brand` | Text: grey, small, bold, white on the brand colour |
 
 - Copy the model's icons rather than drawing new ones:
-  `figures/manage-doors-and-access-levels/` in Sentritec.
+  `figures/how-door-access-works/` in Sentritec.
 - On a phone the figure shrinks to fit, so keep labels short.
 
 ## Callouts

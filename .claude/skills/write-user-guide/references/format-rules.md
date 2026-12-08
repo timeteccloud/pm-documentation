@@ -51,7 +51,8 @@ One sentence: when and why.
 - To add a task to a page that already has a guide, add a section to that
   guide, never a new guide.
 
-Getting started guides are the exception to one guide per page. Each part's
+Getting started guides and concept pages (`How … works`, see `content-types.md`)
+are the exceptions to one guide per page. Each part's
 layout is in `content-types.md`.
 
 ## Where a guide sits

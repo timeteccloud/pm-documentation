@@ -34,7 +34,7 @@ layouts below; each layout names one.
 | The same task now exists in the mobile app too | [Branching steps](#branching-steps), one path per app | Inside the task | Mobile screenshots |
 | A new error message, or a problem readers keep hitting | [Troubleshooting](#troubleshooting) | That task | |
 | A default or a limit the reader should know but does not act on | [Good to know](#good-to-know) | That task | At most five bullets |
-| An explanation of how things relate (who can open what, which setting wins) runs past about three sentences | [Concept figure](#concept-figure) | Where the explanation was, usually the overview | Cut the text to one or two sentences |
+| An explanation of how things relate (who can open what, which setting wins) runs past about three sentences | [Concept page](#concept-page) | First in the section | Replace the explanation in each guide with a one-line link |
 
 ### Something removed
 
@@ -181,23 +181,27 @@ After the task's steps, before Good to know, for a problem readers often hit.
 
 Model: `manage-users-and-user-groups.md`, "Add a user".
 
-## Concept figure
+## Concept page
 
-When the reader must understand how things relate before the tasks make sense
-(a group, an access level and a door; two settings that must both allow
-something), draw it instead of explaining it. A paragraph of "A is a set of
-B that C…" or "both X and Y must…" is the sign.
+A page that explains how things relate, so the guides can stay steps. It has
+no tasks and no "Before you begin": short sections, each one or two sentences
+and a figure, then where to set each thing.
 
-- Keep one or two sentences of text, then the figure. The figure does the
-  explaining; do not repeat it in words.
-- Use real names from the demo data and the product's example person, the
-  same names the guide's steps use.
-- Its caption is a short title, such as `Who can open a door`. The full
-  description goes in the figure's `aria-label`, for screen readers.
-- One idea per figure. Two ideas, two figures.
+- **When:** an explanation of how things relate (who can open what, which
+  setting wins) runs past about three sentences, or more than one guide needs
+  it. A paragraph of "A is a set of B that C…" or "both X and Y must…" is the
+  sign.
+- **Where:** one per section at most, listed first in it (`order: 0`), titled
+  `How <something> works`. Start from `assets/template-concept.md`.
+- **Linked from** every guide that needs it, with one sentence or a Note:
+  `To see how … decide who gets in, see [How door access works](…).` The guides
+  do not repeat the explanation.
+- **Figures:** one idea per figure, real names from the demo data and the
+  product's example person, a short title as the caption, the full
+  description in the figure's `aria-label`. How to draw one: `markdown.md`,
+  Concept figures.
 
-How to draw one: `markdown.md`, Concept figures.
-Model: `manage-doors-and-access-levels.md`, its overview.
+Model: `how-door-access-works.md`.
 
 ## Good to know
 

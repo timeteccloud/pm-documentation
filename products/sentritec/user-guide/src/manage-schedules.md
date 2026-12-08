@@ -19,6 +19,8 @@ Without a schedule, a door stays locked. Users unlock it with their credential, 
 | **Face + PIN** | The user shows their face to the reader, then enters their PIN. |
 | **Face + Card** | The user shows their face to the reader, then taps a keycard. |
 
+A door opens for a user only when its schedule and the user's access level both allow it. See [How door access works](how-door-access-works.html).
+
 Apart from [an override](manage-doors-and-access-levels.html#override-a-door-s-schedule), [**Unlock all doors**](manage-doors-and-access-levels.html#unlock-every-door) or [a lockdown](manage-doors-and-access-levels.html#activate-and-release-a-lockdown), one of these sets what a door does on any date:
 
 1. A **door exception** for that door on that date. Its time blocks replace the door schedule for the whole day.

@@ -538,7 +538,8 @@ def blocks(lines):
             alt, src = m.groups()
             svg = (HERE / src).read_text(encoding='utf-8')
             svg = re.sub(r'<\?xml[^>]*\?>\s*', '', svg).strip()
-            out.append(f'<figure class="concept">{svg}<figcaption>{inline(alt)}</figcaption></figure>')
+            caption = f'<figcaption>{inline(alt)}</figcaption>' if alt.strip() else ''
+            out.append(f'<figure class="concept">{svg}{caption}</figure>')
             i += 1
             continue
         if m:

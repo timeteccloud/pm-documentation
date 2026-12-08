@@ -6,10 +6,6 @@ order: 1
 summary: Add doors on their controllers, decide which user groups can open them and when, unlock doors from Sentritec One and prepare lockdowns for an incident.
 ---
 
-An access level lets its user groups open its doors at set times. A lockdown scenario locks a prepared list of doors in one action.
-
-![Who can open a door](figures/manage-doors-and-access-levels/who-opens-a-door.svg)
-
 This guide covers every task on the Doors / Access Levels page. To open the page, click **Doors / Access Levels** in the side menu. The page is headed **Access Control** and has four tabs:
 
 - **Doors** for every door placed on a floor
@@ -17,11 +13,7 @@ This guide covers every task on the Doors / Access Levels page. To open the page
 - **Access Levels** for who can open which doors, and when
 - **Lockdowns** for the lockdown scenarios
 
-#### How access levels and door schedules work together
-
-A credential opens a door only when the door's schedule and the access level both allow it. A door with no schedule is **Access Controlled** at all times: it stays locked, and a credential unlocks it. See [Manage schedules](manage-schedules.html).
-
-![Both must allow it](figures/manage-doors-and-access-levels/both-must-allow.svg)
+> **Note:** To see how access levels and door schedules decide who gets in, and when, see [How door access works](how-door-access-works.html).
 
 ## Before you begin
 
