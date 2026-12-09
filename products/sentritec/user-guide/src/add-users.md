@@ -20,14 +20,16 @@ Add a user when a new person needs to get through your doors. They can open door
 2. In the **Add User** dialog:
    1. Enter the person's **First Name**, **Last Name** and **Email**, for example `Ali`, `Rahman` and `ali.rahman@example.com`.
    2. (Optional) In **User Groups**, select each group the person belongs to, for example **Finance**.
-   3. (Optional) To give the person access for a set period only, check **Set validity period**, then enter the last day in **End date**.
+   3. (Optional) To give the person access for a set period only, check **Set validity period**, then enter the last day in **End date**. To start on a later day, change **Start date** now: it cannot be changed later.
    4. (Optional) To make the person an admin, check **Assign as admin**, then select their **Role**, for example **Front Desk Admin**.
-   5. (Optional) To email the person their invitation now, check **Send invitation mailer now**.
+   5. (Optional) To email the person their invitation now, check **Send invitation mailer now**. You can also [send it later](look-after-users.html#send-an-invitation).
 
    ![The Add User dialog filled in for Ali Rahman in Finance, with Set validity period checked and the Start date and End date fields marked](ui/manage-users-and-user-groups/add-a-user/08-set-validity-period.webp)
 
 3. Click **Create**.
    *The person appears at the top of the list, with **Status** Pending if you sent the invitation, or Not invited if you did not.*
+
+**Next:** give the person a credential, such as a keycard. See [Give a user a credential](give-users-credentials.html#give-a-user-a-credential).
 
 ### Troubleshooting
 
@@ -41,12 +43,9 @@ Add a user when a new person needs to get through your doors. They can open door
 - **Cause:** Your admin role does not allow **Settings › Admins & Roles**, so the **Assign as admin** box is hidden.
 - **Solution:** Ask your Full Access Admin to make the person an admin.
 
-### Good to know
-
-- **Full Access Admin** is listed in **Role** only when you are a Full Access Admin yourself.
-- **Start date** shows today's date. To start access on a later day, change it before you click **Create**: it cannot be changed after the user is created.
-- A user who is Not invited can be invited later: see [Send an invitation](look-after-users.html#send-an-invitation). Once the person signs in to the Sentritec Pass app, their Status changes from Pending to Active.
-- Making someone an admin emails them about their role, but that email is not the invitation.
+**Full Access Admin is not listed in Role**
+- **Cause:** Only a Full Access Admin can make someone a Full Access Admin.
+- **Solution:** Ask your Full Access Admin to give the person that role.
 
 ## Import users from a CSV file
 
@@ -84,8 +83,8 @@ Import users when you have many people to add at once. Each row of the file beco
 
 5. Click **Next**.
    *Step 2 of 3 — Configure appears.*
-   1. (Optional) To update people who are already users, turn on **Overwrite existing users**.
-   2. Under **Send invitation mailer**, select who receives the invitation email.
+   1. (Optional) To update people who are already users, turn on **Overwrite existing users**. It adds the file's user groups to each person, and never removes a group or changes a credential.
+   2. Under **Send invitation mailer**, select who receives the invitation email. You can [invite the others later](look-after-users.html#send-an-invitation).
 
    ![Step 2 of 3 — Configure, with the Overwrite existing users switch marked](ui/manage-users-and-user-groups/import-users-from-a-csv-file/06-configure-step.webp)
 
@@ -96,6 +95,8 @@ Import users when you have many people to add at once. Each row of the file beco
 
 7. Click **Create**.
    *The **Import complete** dialog shows how many users were imported, updated and not imported.*
+
+**Next:** give the users credentials. See [Import credentials from a CSV file](give-users-credentials.html#import-credentials-from-a-csv-file).
 
 ### Troubleshooting
 
@@ -113,9 +114,3 @@ Import users when you have many people to add at once. Each row of the file beco
   2. Fill in the blank values and save the file.
   3. Import the corrected file, starting again from step 1.
 
-### Good to know
-
-- The import never makes anyone an admin. To make a person an admin, edit their details after the import.
-- A user you do not invite can be invited later: see [Send an invitation](look-after-users.html#send-an-invitation).
-- Overwriting adds the file's user groups to the person's groups, and never removes a group or changes a credential.
-- The import adds no PIN, keycard or face. To give credentials to many users at once, see [Import credentials from a CSV file](give-users-credentials.html#import-credentials-from-a-csv-file).
