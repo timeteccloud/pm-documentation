@@ -13,7 +13,7 @@
 :root{--bg:#fff;--ink:#1d2330;--muted:#5d6472;--line:#e6e8ec;--soft:#f6f7f9;
 --brand:#616794;--brand-soft:#f4f4f8;--brand-line:#dfe1ea;--brand-mid:#e4e5ed;--brand-dot:#c0c2d4;--brand-faint:#a8abc4;--imp:#8a6d00;--imp-soft:#fbf8e6;--imp-line:#efe6b4;--warn:#b42318;--warn-soft:#fdf0ef;--todo:#ed5145}
 *{box-sizing:border-box}
-html{background:var(--bg);scroll-behavior:smooth}
+html{background:var(--bg);scroll-behavior:smooth;scrollbar-gutter:stable both-edges}
 body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.7 'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
 .layout{display:grid;grid-template-columns:296px minmax(0,780px) 248px;gap:56px;justify-content:center;padding:32px 40px 96px}
 .side{position:sticky;top:32px;align-self:start;height:calc(100vh - 64px);overflow-y:auto;font-size:13.5px;padding-right:16px}
@@ -33,7 +33,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.7 'Plus Jakart
 .nav-portal:not(:first-child){margin-top:28px}
 .nav-section{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--ink);margin:18px 0 6px}
 .nav-section:first-child{margin-top:4px}
-.rail{position:sticky;top:32px;align-self:start;min-height:calc(100vh - 64px);max-height:calc(100vh - 64px);overflow-y:auto;overflow-x:hidden;padding-right:8px}
+.rail{position:sticky;top:32px;align-self:start;min-height:calc(100vh - 64px);max-height:calc(100vh - 64px);overflow-y:auto;overflow-x:hidden}
 .crumbs{font-size:13px;color:var(--muted);margin:0 0 14px}
 .crumbs span+span::before{content:'›';margin:0 8px;color:#a0a6b0}
 h1{font-size:32px;line-height:1.2;letter-spacing:-.01em;margin:0 0 12px}
