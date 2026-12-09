@@ -86,7 +86,7 @@ are not shown on the page.
   order, or only the ones the reader needs). A main step's first sentence, its action, is shown in bold;
   anything after it is regular.
 - **A line that is all italics, right after an action, is the step's result**
-  and gets the result style: a smaller sentence in a softer colour, not italic.
+  and gets the result style: a smaller sentence in a softer colour.
   Italics inside a sentence are ordinary italics.
 - A blank line followed by an indented screenshot or paragraph stays in the
   same step; it does not end the list.
@@ -99,8 +99,8 @@ are not shown on the page.
 ```
 
 - On its own line only. A missing file is a build warning.
-- The alt text is for screen readers and is not shown under the shot: say
-  what the shot shows, with the control marked.
+- The alt text is for screen readers: say what the shot shows, with the
+  control marked.
 - Shown at half its pixel width, its real on-screen size (shots are captured
   at 2x), never stretched.
 - `[Screenshot: what it will show]` on its own line is a placeholder for a shot

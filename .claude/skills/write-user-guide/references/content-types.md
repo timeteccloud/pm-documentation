@@ -101,8 +101,7 @@ Model: `sign-in-to-sentritec-one.md`.
 
 ## What the reader needs
 
-What a reader needs before they start goes where they need it, not in a
-section of its own:
+What a reader needs before they start goes where they need it:
 
 - **The permission** the page needs: one `permission:` line in the front
   matter. The build shows it under the summary, worded the same on every page
