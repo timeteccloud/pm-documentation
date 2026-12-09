@@ -35,7 +35,7 @@ layouts below; each layout names one.
 | The same task now exists in the mobile app too | [Branching steps](#branching-steps), one path per app | Inside the task | Mobile screenshots |
 | A new error message, or a problem readers keep hitting | [Troubleshooting](#troubleshooting) | That task | |
 | What the reader must do after the task | A [Next](#next) line | That task | One line |
-| A surprise or a limit the screen does not show | The step it belongs to, or [Troubleshooting](#troubleshooting) if readers hit it | That task | |
+| A surprise or a limit the screen does not show | [A fact the screen does not show](#a-fact-the-screen-does-not-show) | That task | |
 | An explanation of how things relate (who can open what, which setting wins) runs past about three sentences | [Concept page](#concept-page) | First in the section | Replace the explanation in each guide with a one-line link |
 
 ### Something removed
@@ -101,8 +101,7 @@ Model: `sign-in-to-sentritec-one.md`.
 
 ## What the reader needs
 
-There is no "Before you begin" section. What a reader needs sits where they
-need it:
+What a reader needs before they start goes where they need it:
 
 - **The permission** the page needs: one `permission:` line in the front
   matter. The build shows it under the summary, worded the same on every page
@@ -218,15 +217,21 @@ Model: `how-door-access-works.md`.
 
 ## Next
 
-One line after the steps, before Troubleshooting, when the task leaves the
-reader something to do:
+When a task leaves the reader something to do, end the steps with one **Next:**
+line, before Troubleshooting. Leave it out when there is nothing to do next.
 
 ```markdown
-**Next:** give the person a credential, such as a keycard. See [Give a user a credential](give-users-credentials.html#give-a-user-a-credential).
+**Next:** give the person a credential. See [Give a user a credential](…).
 ```
 
-There is no Good to know list. A fact the screen does not show goes where the
-reader needs it: in the step whose control it is about (`turn on **Overwrite
-existing users**. It never removes a group.`), or in Troubleshooting when
-readers hit it. Anything else is left out.
-Model: `add-users.md`.
+Model: `add-users.md`, "Add a user".
+
+## A fact the screen does not show
+
+Put it where the reader needs it:
+
+- About one control: in the step that uses it.
+  **Use:** `Turn on **Overwrite existing users**. It never removes a group.`
+- A problem readers run into: a Troubleshooting entry.
+
+Leave out a fact the screen or the steps already show.
