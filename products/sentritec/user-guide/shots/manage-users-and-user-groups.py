@@ -87,12 +87,7 @@ SHOTS = {
              wait=4000),
     ],
     'add-a-user': [
-        # Step 1: the side menu (collapsed to icons by default), Users marked.
-        dict(file='01-users-in-side-menu.webp',
-             route='/user-admin/users',
-             crop=(0, 0, 420, 320),
-             mark=(18, 208, 70, 260)),
-        # Step 8: the Add User dialog filled in for Ali Rahman, Set
+        # Step 2: the Add User dialog filled in for Ali Rahman, Set
         # validity period checked; the box and dates marked.
         dict(file='08-set-validity-period.webp',
              route='/user-admin/users',

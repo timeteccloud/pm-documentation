@@ -17,8 +17,6 @@ Add a user when a new person needs to get through your doors. They can open door
 
 1. Go to **Users › User**, then click **Add User**.
 
-   ![The side menu, with the Users icon marked](ui/manage-users-and-user-groups/add-a-user/01-users-in-side-menu.webp)
-
 2. In the **Add User** dialog:
    1. Enter the person's **First Name**, **Last Name** and **Email**, for example `Ali`, `Rahman` and `ali.rahman@example.com`.
    2. (Optional) In **User Groups**, select each group the person belongs to, for example **Finance**.
