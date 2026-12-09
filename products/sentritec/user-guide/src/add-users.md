@@ -27,17 +27,7 @@ Add a user when a new person needs to get through your doors. They can open door
    ![The Add User dialog filled in for Ali Rahman in Finance, with Set validity period checked and the Start date and End date fields marked](ui/manage-users-and-user-groups/add-a-user/08-set-validity-period.webp)
 
 3. Click **Create**.
-   *The dialog closes and the message **Ali Rahman added** appears. Ali appears at the top of the list, with **Door Access** Enabled, **App Access** Disabled and **Status** Not invited.*
-
-The message and **Status** depend on the boxes you checked:
-
-| You checked | The message reads | Status |
-| --- | --- | --- |
-| No box | **Ali Rahman added** | Not invited |
-| **Send invitation mailer now** | **Ali Rahman added — invitation sent** | Pending |
-| **Assign as admin** | **Ali Rahman added as Front Desk Admin and notified by email, in the Sentritec Pass app and in Sentritec One** | Not invited |
-
-The admin notice tells the person about their admin role. It is not the Sentritec Pass invitation, so **Status** stays Not invited until you send the invitation.
+   *The person appears at the top of the list, with **Status** Pending if you sent the invitation, or Not invited if you did not.*
 
 ### Troubleshooting
 
@@ -56,8 +46,8 @@ The admin notice tells the person about their admin role. It is not the Sentrite
 - A new user cannot open any door yet. They first need a credential, such as a PIN or a keycard, and membership of a user group that has an access level.
 - **Full Access Admin** is listed in **Role** only when you are a Full Access Admin yourself.
 - **Start date** shows today's date. To start access on a later day, change it before you click **Create**: it cannot be changed after the user is created.
-- A user whose Status is Not invited can be invited later. See [Send an invitation](look-after-users.html#send-an-invitation).
-- Once the person signs in to the Sentritec Pass app, their Status changes from Pending to Active.
+- A user who is Not invited can be invited later: see [Send an invitation](look-after-users.html#send-an-invitation). Once the person signs in to the Sentritec Pass app, their Status changes from Pending to Active.
+- Making someone an admin emails them about their role, but that email is not the invitation.
 
 ## Import users from a CSV file
 
