@@ -582,8 +582,6 @@ def blocks(lines):
             if m2:
                 quote[0] = first[m2.end():]
             inner = blocks(quote)
-            # A list of one needs no bullet: show the item as a sentence.
-            inner = re.sub(r'<ul><li>((?:(?!<li>).)*?)</li></ul>', r'\1', inner)
             out.append(f'<aside class="callout {kind.lower()}" role="note" aria-label="{kind}">'
                        f'{CALLOUT_ICONS[kind]}<div>{inner}</div></aside>')
             i = j
