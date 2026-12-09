@@ -4,6 +4,7 @@
 
 name: Sentritec One
 owner: Aisyah Razali               # settles open questions and confirms documents
+top_admin_role: Full Access Admin  # the role with every permission; guides name it on each page
 
 sources:
   prototype: ../SentriTec          # github.com/timeteccloud/prototype-sentritec (frontend/ inside it).

@@ -13,23 +13,37 @@
 :root{--bg:#fff;--ink:#1d2330;--muted:#5d6472;--line:#e6e8ec;--soft:#f6f7f9;
 --brand:#616794;--brand-soft:#f4f4f8;--brand-line:#dfe1ea;--brand-mid:#e4e5ed;--brand-dot:#c0c2d4;--brand-faint:#a8abc4;--imp:#8a6d00;--imp-soft:#fbf8e6;--imp-line:#efe6b4;--warn:#b42318;--warn-soft:#fdf0ef;--todo:#ed5145}
 *{box-sizing:border-box}
-html{background:var(--bg);scroll-behavior:smooth}
+html{background:var(--bg);scroll-behavior:smooth;scrollbar-gutter:stable both-edges}
 body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.7 'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
-.layout{display:grid;grid-template-columns:248px minmax(0,780px) 248px;gap:56px;justify-content:center;padding:32px 40px 96px}
-.side{position:sticky;top:32px;align-self:start;height:calc(100vh - 64px);overflow-y:auto;font-size:13.5px;padding-right:24px}
+.layout{display:grid;grid-template-columns:296px minmax(0,780px) 248px;gap:48px;justify-content:center;padding:32px 64px 96px}
+.side{position:sticky;top:32px;align-self:start;height:calc(100vh - 64px);overflow-y:auto;font-size:13.5px}
 .side a{display:block;color:#737985;padding:5px 0;line-height:1.4}
 .side a:hover{color:var(--ink);text-decoration:none}
 .side a.on{color:var(--brand);font-weight:500}
+.side .nav-parent{display:flex;align-items:center;gap:6px}
+.side .nav-parent a{flex:1;min-width:0}
+.side .nav-toggle{flex:none;width:24px;height:24px;border:0;border-radius:6px;background:none;cursor:pointer;color:#737985;display:flex;align-items:center;justify-content:center}
+.side .nav-toggle:hover{background:var(--soft);color:var(--ink)}
+.side .nav-toggle::before{content:'';width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+.side .nav-parent.open .nav-toggle::before{transform:rotate(45deg)}
+.side .nav-kids{margin:2px 0 6px 2px;padding-left:12px;border-left:1px solid var(--line)}
+.side .nav-kids a{font-size:13px;padding:4px 0}
+.crumbs a{color:inherit}
 .nav-portal{font-size:14px;color:var(--ink);margin:0 0 18px}
 .nav-portal:not(:first-child){margin-top:28px}
 .nav-section{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--ink);margin:18px 0 6px}
 .nav-section:first-child{margin-top:4px}
-.rail{position:sticky;top:32px;align-self:start;min-height:calc(100vh - 64px);max-height:calc(100vh - 64px);overflow-y:auto;overflow-x:hidden;padding-right:8px}
+.rail{position:sticky;top:32px;align-self:start;min-height:calc(100vh - 64px);max-height:calc(100vh - 64px);overflow-y:auto;overflow-x:hidden}
 .crumbs{font-size:13px;color:var(--muted);margin:0 0 14px}
 .crumbs span+span::before{content:'›';margin:0 8px;color:#a0a6b0}
 h1{font-size:32px;line-height:1.2;letter-spacing:-.01em;margin:0 0 12px}
 .summary{color:#7b818d;margin:0 0 32px;font-size:17px}
-.updated{color:var(--muted);font-size:13px;margin:48px 0 0;padding-top:16px;border-top:1px solid var(--line)}
+.hatnote{color:var(--muted);font-size:14px;margin:-22px 0 30px}
+.hatnote a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--brand-faint)}
+.summary+.hatnote+.needs{margin-top:-16px}
+.needs{display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:14px;margin:-14px 0 28px;padding:10px 14px;border:1px solid var(--line);border-radius:8px}
+.needs svg{flex:none;width:15px;height:15px;margin-top:3px}
+.updated{color:var(--muted);font-size:13px;margin:48px 0 0}
 h2{font-size:24px;margin:48px 0 8px;padding-top:32px;border-top:1px solid var(--line);scroll-margin-top:8px}
 h3{font-size:19px;margin:36px 0 10px;scroll-margin-top:24px}
 h2+h3{margin-top:20px}
@@ -40,17 +54,21 @@ ul{margin:0 0 14px;padding-left:22px}
 ul>li{margin:6px 0}
 ol{margin:0 0 14px;padding:0;list-style:none;counter-reset:step}
 ol[start]{counter-reset:step calc(var(--start) - 1)}
-ol>li{counter-increment:step;position:relative;padding:0 0 0 48px;margin:0;padding-bottom:20px}
-ol>li::before{content:counter(step);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;
-background:var(--brand);color:#fff;font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center}
-ol>li::after{content:'';position:absolute;left:14.5px;top:36px;bottom:4px;border-left:1.5px dotted var(--brand-dot)}
+ol>li{counter-increment:step;position:relative;padding:0 0 0 42px;margin:0;padding-bottom:20px}
+ol>li::before{content:counter(step);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;
+background:var(--brand);color:#fff;font-weight:600;font-size:13px;display:flex;align-items:center;justify-content:center}
+ol>li::after{content:'';position:absolute;left:12.5px;top:32px;bottom:4px;border-left:1.5px dotted var(--brand-dot)}
 ol>li:last-child::after{display:none}
-ol ol{margin:8px 0 4px}
-ol ol>li{padding:0 0 10px 34px}
-ol ol>li::before{width:22px;height:22px;font-size:12px;top:3px;background:var(--brand-soft);color:var(--brand)}
+ol>li>p:first-child>.act{font-weight:600}
+ol ol>li>p:first-child>.act,.trouble ol>li>p:first-child>.act{font-weight:400}
+ol ol{margin:8px 0 4px 12px}
+ol ol>li{padding:0 0 10px 26px}
+ol ol>li::before{content:counter(step,lower-alpha) '.';display:block;width:auto;height:auto;top:0;border-radius:0;background:none;color:var(--ink);font-weight:400;font-size:inherit}
+ol ol ol>li::before{content:counter(step,lower-roman) '.'}
 ol ol>li::after{display:none}
 li>p{margin:0 0 4px}
-p.result{color:var(--muted)}
+p.result{color:var(--muted);font-size:14.5px}
+p.result em{font-style:normal}
 b{font-weight:600}
 .path{color:var(--muted);padding:0 1px}
 a{color:var(--brand);text-decoration:none}
@@ -72,8 +90,8 @@ figcaption{font-size:13px;color:var(--muted);margin-top:8px}
 .files small{color:var(--muted);font-size:13px}
 .files .dl{width:18px;height:18px;flex:none;color:var(--muted)}
 .files a:hover .dl{color:var(--brand)}
-.callout{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--brand-line);background:var(--brand-soft);border-radius:10px;padding:14px 18px;margin:18px 0;color:var(--ink)}
-.callout .ic{width:18px;height:18px;flex:none;margin-top:4px;color:var(--brand)}
+.callout{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--brand-line);background:var(--brand-soft);border-radius:10px;padding:14px 18px;margin:18px 0;color:var(--ink);font-size:13.5px;line-height:1.65}
+.callout .ic{width:17px;height:17px;flex:none;margin-top:3px;color:var(--brand)}
 .callout>div{min-width:0}
 .callout.important{border-color:var(--imp-line);background:var(--imp-soft)}
 .callout.important .ic{color:var(--imp)}
@@ -81,11 +99,12 @@ figcaption{font-size:13px;color:var(--muted);margin-top:8px}
 .callout.warning .ic{color:#d92d20}
 .callout p:last-child{margin:0}
 .callout ul{margin:0;padding-left:18px}
-.table{border:1px solid var(--line);border-radius:10px;overflow-x:auto;margin:8px 0 16px}
+.callout li:last-child{margin-bottom:0}
+.table{overflow-x:auto;margin:8px 0 16px;border:1px solid var(--line);border-radius:8px}
 table{border-collapse:collapse;width:100%;font-size:14px}
-th,td{border-bottom:1px solid var(--line);padding:10px 14px;text-align:left;vertical-align:top}
-th{background:var(--soft);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-tbody tr:last-child td{border-bottom:0}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}
+tr>:first-child{border-left:0}tr>:last-child{border-right:0}thead th{border-top:0}tbody tr:last-child td{border-bottom:0}
+th{background:#f3f4f6;color:var(--muted);font-weight:400}
 .toc{font-size:13.5px}
 .rail,.side{scrollbar-width:thin;scrollbar-color:transparent transparent}
 .rail:hover,.side:hover{scrollbar-color:#cfd3da transparent}
@@ -125,24 +144,48 @@ background:var(--brand);color:#fff;cursor:pointer}
 .comment button:disabled{background:var(--brand-soft);color:var(--brand-faint);cursor:default}
 .embedded .side{display:none}
 .embedded .layout{grid-template-columns:minmax(0,780px) 248px}
-h4.label{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:28px 0 10px}
-.trouble{border:1px solid var(--line);border-radius:10px;margin:0 0 12px;overflow:hidden}
-.trouble .problem{margin:0;padding:11px 18px;background:var(--soft);border-bottom:1px solid var(--line);font-style:italic;line-height:1.5}
-.trouble .problem b{font-weight:400}
-.trouble .problem span::before{content:'\201C'}
-.trouble .problem span::after{content:'\201D'}
-.trouble dl.pair{padding:14px 18px 12px}
+h3.label,h4.label{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:28px 0 10px}
+figure.concept{margin:16px 0 24px}
+figure.concept svg{display:block;width:100%;height:auto;max-width:680px;margin:0 auto}
+.cf text{font-family:inherit;font-size:13px;fill:var(--ink)}
+.cf .muted{fill:var(--muted)}.cf .small{font-size:11.5px}.cf .strong{font-weight:600}.cf .on-brand{fill:#fff;font-weight:600}
+.cf .group{fill:none;stroke:#c3c7cf;stroke-width:1.5;stroke-dasharray:5 4}
+.cf .box{fill:var(--brand-soft);stroke:var(--brand-line);stroke-width:1.5}
+.cf .person{fill:none;stroke:var(--ink);stroke-width:1.6}.cf .person.on{fill:var(--brand);stroke:var(--brand)}
+.cf .door{fill:#fff;stroke:var(--ink);stroke-width:1.8}.cf .knob{fill:var(--ink)}
+.cf .arrow{fill:none;stroke:var(--brand-faint);stroke-width:1.8}.cf .head{fill:var(--brand-faint)}
+.cf .neutral{fill:#f3f4f6;stroke:#e2e4e8}.cf .granted{fill:#e3f5ec;stroke:#7fd1a8}.cf .opens{fill:var(--brand);stroke:var(--brand)}
+.cf .tick{stroke:#d5d8de;stroke-width:1}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:8px 0 16px}
+.cards .card{display:block;border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:var(--ink);text-decoration:none;transition:border-color .15s,background .15s}
+.cards .card:hover{border-color:var(--brand-line);background:var(--brand-soft);text-decoration:none}
+.cards .card b{display:block;color:var(--brand);font-weight:600;margin:0 0 4px}
+.cards .card span{display:block;color:var(--muted);font-size:14px;line-height:1.55}
+@media (max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}}
+.tpanel{margin:40px 0 16px;padding-top:20px;border-top:1px dashed #d5d8de}
+.tpanel .tbar{margin:0 0 4px;font-size:17px;font-weight:600;color:var(--ink)}
+details.trouble{border-bottom:1px solid var(--line)}
+details.trouble summary{cursor:pointer;padding:12px 0;font-weight:500;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
+details.trouble summary::-webkit-details-marker{display:none}
+details.trouble summary::after{content:'+';flex:none;font-size:22px;font-weight:300;line-height:1;color:var(--muted)}
+details.trouble[open] summary::after{content:'\2212'}
+details.trouble summary:hover{color:var(--brand)}
+details.trouble[open] summary{color:var(--brand);font-weight:600}
+details.trouble[open] summary b{font-weight:600}
+details.trouble[open] summary::after{color:var(--brand)}
+details.trouble summary b{font-weight:500}
+details.trouble dl.pair{padding:0 0 14px;font-size:14.5px}
 dl.pair{display:grid;grid-template-columns:86px minmax(0,1fr);gap:6px 14px;margin:0}
 dl.pair dt{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:3px}
 dl.pair dd{margin:0}
 dl.pair dd>p{margin:0 0 6px}
 dl.pair ul{margin:0 0 6px}
-dl.pair ol>li{padding:0 0 8px 34px}
-dl.pair ol>li::before{width:22px;height:22px;font-size:12px;top:3px;background:var(--brand-soft);color:var(--brand)}
+dl.pair ol>li{padding:0 0 6px 20px}
+dl.pair ol>li::before{content:counter(step) '.';display:block;width:auto;height:auto;top:0;border-radius:0;background:none;color:var(--muted);font-weight:400;font-size:inherit}
 dl.pair ol>li::after{display:none}
 dl.pair dd:last-child>:last-child,dl.pair dd:last-child ol>li:last-child{margin-bottom:0;padding-bottom:0}
 @media (max-width:600px){dl.pair{grid-template-columns:minmax(0,1fr);gap:2px}dl.pair dd{margin-bottom:8px}}
-@media (max-width:1200px){.layout{grid-template-columns:220px minmax(0,1fr)}.rail{position:static;grid-column:2;min-height:0;max-height:none;padding:0;border:0}.toc{display:none}.feedback{margin-top:8px}}
+@media (max-width:1200px){.layout{grid-template-columns:260px minmax(0,1fr)}.rail{position:static;grid-column:2;min-height:0;max-height:none;padding:0;border:0}.toc{display:none}.feedback{margin-top:8px}}
 @media (max-width:1200px){.embedded .layout{grid-template-columns:minmax(0,1fr)}.embedded .rail{grid-column:1}}
 @media (max-width:820px){.layout{grid-template-columns:minmax(0,1fr)}.side{display:none}.rail{grid-column:1}}
 @media (max-width:600px){.layout{padding:24px 16px 64px}h1{font-size:26px}}
@@ -155,18 +198,34 @@ try{if(window.self!==window.top)document.documentElement.classList.add('embedded
 </head>
 <body>
 <div class="layout">
-<nav class="side" aria-label="User guides"><p class="nav-section">Getting started</p><a href="sign-in-to-sentritec-one.html" class="on" aria-current="page">Sign in to Sentritec One</a><a href="find-your-way-around.html">Find your way around</a><a href="set-up-sentritec-one-for-the-first-time.html">Set up Sentritec One for the first time</a><a href="manage-your-profile.html">Manage your profile</a><p class="nav-section">Managing people</p><a href="manage-users-and-user-groups.html">Manage users and user groups</a><p class="nav-section">Sites and devices</p><a href="manage-sites-buildings-and-floors.html">Manage sites, buildings and floors</a><a href="manage-devices.html">Manage devices</a><p class="nav-section">Doors and access</p><a href="manage-doors-and-access-levels.html">Manage doors and access levels</a><a href="manage-schedules.html">Manage schedules</a><a href="manage-temporary-keys.html">Manage temporary keys</a></nav>
+<nav class="side" aria-label="User guides"><p class="nav-section">Getting started</p><a href="sign-in-to-sentritec-one.html" class="on" aria-current="page">Sign in to Sentritec One</a><a href="find-your-way-around.html">Find your way around</a><a href="set-up-sentritec-one-for-the-first-time.html">Set up Sentritec One for the first time</a><a href="manage-your-profile.html">Manage your profile</a><p class="nav-section">Managing people</p><div class="nav-parent"><a href="manage-users-and-user-groups.html">Manage users and user groups</a><button type="button" class="nav-toggle" aria-expanded="false" aria-label="Show or hide its pages"></button></div><div class="nav-kids" hidden><a href="add-users.html">Add users</a><a href="give-users-credentials.html">Give users credentials</a><a href="look-after-users.html">Look after users</a><a href="manage-user-groups.html">Manage user groups</a></div><p class="nav-section">Sites and devices</p><div class="nav-parent"><a href="manage-sites-buildings-and-floors.html">Manage sites, buildings and floors</a><button type="button" class="nav-toggle" aria-expanded="false" aria-label="Show or hide its pages"></button></div><div class="nav-kids" hidden><a href="set-up-sites-and-buildings.html">Set up sites and buildings</a><a href="set-up-floors-and-floor-plans.html">Set up floors and floor plans</a><a href="track-who-is-inside-an-area.html">Track who is inside an area</a><a href="delete-sites-buildings-and-floors.html">Delete sites, buildings and floors</a></div><div class="nav-parent"><a href="manage-devices.html">Manage devices</a><button type="button" class="nav-toggle" aria-expanded="false" aria-label="Show or hide its pages"></button></div><div class="nav-kids" hidden><a href="add-devices.html">Add devices</a><a href="check-devices.html">Check devices</a><a href="look-after-devices.html">Look after devices</a></div><p class="nav-section">Doors and access</p><a href="how-door-access-works.html">How door access works</a><div class="nav-parent"><a href="manage-doors-and-access-levels.html">Manage doors and access levels</a><button type="button" class="nav-toggle" aria-expanded="false" aria-label="Show or hide its pages"></button></div><div class="nav-kids" hidden><a href="add-doors.html">Add doors</a><a href="look-after-doors.html">Look after doors</a><a href="unlock-doors.html">Unlock doors</a><a href="manage-access-levels.html">Manage access levels</a><a href="manage-controllers.html">Manage controllers</a><a href="prepare-for-an-incident.html">Prepare for an incident</a></div><div class="nav-parent"><a href="manage-schedules.html">Manage schedules</a><button type="button" class="nav-toggle" aria-expanded="false" aria-label="Show or hide its pages"></button></div><div class="nav-kids" hidden><a href="manage-door-schedules.html">Manage door schedules</a><a href="manage-door-exceptions.html">Manage door exceptions</a><a href="manage-access-exceptions.html">Manage access exceptions</a><a href="manage-holidays.html">Manage holidays</a></div><a href="manage-temporary-keys.html">Manage temporary keys</a><p class="nav-section">Monitoring and reports</p><a href="review-the-audit-trail.html">Review the audit trail</a></nav>
 <main>
 <p class="crumbs"><span>User Guide</span><span>User Admin Portal</span><span>Getting started</span></p>
 <h1>Sign in to Sentritec One</h1>
-<p class="summary">Sign in to Sentritec One with an email link, your password, or your Google or Microsoft account, reset a forgotten password and sign out.</p>
-<p>There are three ways to sign in to Sentritec One:</p><ul><li><p><a href="#sign-in-with-an-email-link">With a link sent to your work email</a></p></li><li><p><a href="#sign-in-with-your-password">With your password</a></p></li><li><p><a href="#sign-in-with-google-or-microsoft">With your Google or Microsoft account</a></p></li></ul><p>Each way starts on the <b>Get started</b> page. Once you are signed in, the <b>Dashboard</b> opens.</p><h2 id="before-you-begin">Before you begin</h2><ul><li><p>You need a Sentritec One admin account. If you do not have one, ask your Full Access Admin to add you.</p></li><li><p>To sign in with a link or reset your password, you need access to your work email inbox.</p></li></ul><h2 id="sign-in-with-an-email-link">Sign in with an email link</h2><p>Use this way when you do not want to type a password. Sentritec One emails you a link that signs you in.</p><ol><li><p>Open Sentritec One in your web browser.</p><p class="result"><em>The <b>Get started</b> page opens.</em></p></li><li><p>In <b>Email Address</b>, enter your work email.</p><figure><img src="ui/sign-in-to-sentritec-one/02-get-started.webp" width="440" height="500" alt="The Get started page, with the Email Address field marked and the Google and Microsoft buttons below it"><figcaption>The Get started page, with the Email Address field marked and the Google and Microsoft buttons below it</figcaption></figure></li><li><p>Click <b>Continue</b>.</p><p class="result"><em>The <b>How would you like to sign in?</b> page opens, with <b>Continuing as</b> and your email.</em></p><figure><img src="ui/sign-in-to-sentritec-one/03-how-would-you-like-to-sign-in.webp" width="440" height="500" alt="The How would you like to sign in? page, with Send me a link marked"><figcaption>The How would you like to sign in? page, with Send me a link marked</figcaption></figure></li><li><p>Click <b>Send me a link</b>.</p><p class="result"><em>The <b>Check your inbox</b> page opens, with the email address the link went to.</em></p><figure><img src="ui/sign-in-to-sentritec-one/04-check-your-inbox.webp" width="440" height="440" alt="The Check your inbox page, with the email address the link went to and the Resend button"><figcaption>The Check your inbox page, with the email address the link went to and the Resend button</figcaption></figure></li><li><p>In your inbox, open the email <b>Sign in to SentriTec</b>.</p></li><li><p>In the email, click <b>Sign in to SentriTec</b>.</p><p class="result"><em>The browser tab where you started signing in shows <b>Signing you in...</b>, then the <b>Dashboard</b> opens.</em></p></li></ol><h4 class="label" id="troubleshooting">Troubleshooting</h4><div class="trouble"><p class="problem"><span><b>Continue stays greyed out</b></span></p><dl class="pair"><dt>Cause</dt><dd><p>What you entered in <b>Email Address</b> is not a full email address.</p></dd><dt>Solution</dt><dd><p>Enter your whole email, with the @ and the part after it.</p></dd></dl></div><div class="trouble"><p class="problem"><span><b>The email has not arrived</b></span></p><dl class="pair"><dt>Cause</dt><dd><p>The email is still on its way, or it went to your spam folder.</p></dd><dt>Solution</dt><dd><ol><li><p>Check your spam folder.</p></li><li><p><b>Resend link</b> becomes available after a short countdown. Then click it.</p></li></ol></dd></dl></div><h4 class="label" id="good-to-know">Good to know</h4><ul><li><p>The link in the email stops working after 15 minutes.</p></li><li><p>To use your password instead, click <b>Log in another way</b> on the <b>Check your inbox</b> page.</p></li><li><p>To sign in with another email, click <b>Use a different email</b> on the <b>How would you like to sign in?</b> page.</p></li></ul><h2 id="sign-in-with-your-password">Sign in with your password</h2><ol><li><p>Open Sentritec One in your web browser.</p><p class="result"><em>The <b>Get started</b> page opens.</em></p></li><li><p>In <b>Email Address</b>, enter your work email.</p></li><li><p>Click <b>Continue</b>.</p><p class="result"><em>The <b>How would you like to sign in?</b> page opens.</em></p></li><li><p>Click <b>Password</b>.</p><p class="result"><em>The <b>Enter your password</b> page opens, with <b>Signing in as</b> and your email.</em></p><figure><img src="ui/sign-in-to-sentritec-one/04-enter-your-password.webp" width="440" height="500" alt="The Enter your password page, with the Password field, Sign In and Forgot Password?"><figcaption>The Enter your password page, with the Password field, Sign In and Forgot Password?</figcaption></figure></li><li><p>In <b>Password</b>, enter your password.</p><p>To see what you typed, click the eye icon at the right end of the field.</p></li><li><p>Click <b>Sign In</b>.</p><p class="result"><em>The <b>Dashboard</b> opens.</em></p></li></ol><h4 class="label" id="good-to-know-2">Good to know</h4><ul><li><p>If you have forgotten your password, see <a href="#reset-a-forgotten-password">Reset a forgotten password</a>.</p></li><li><p>To get a sign-in link instead, click <b>Log in another way</b>, then <b>Send me a link</b>.</p></li></ul><h2 id="sign-in-with-google-or-microsoft">Sign in with Google or Microsoft</h2><ol><li><p>Open Sentritec One in your web browser.</p><p class="result"><em>The <b>Get started</b> page opens.</em></p></li><li><p>Under <b>or sign in with</b>, click <b>Google</b> or <b>Microsoft</b>.</p><p class="result"><em>The <b>Signing you in...</b> page appears, then the <b>Dashboard</b> opens.</em></p><figure><img src="ui/sign-in-to-sentritec-one/02-google-and-microsoft.webp" width="440" height="500" alt="The Get started page, with the Google and Microsoft buttons marked"><figcaption>The Get started page, with the Google and Microsoft buttons marked</figcaption></figure></li></ol><h2 id="reset-a-forgotten-password">Reset a forgotten password</h2><p>Reset your password when you cannot remember it. Sentritec One emails you a link to reset it.</p><ol><li><p>Open Sentritec One in your web browser.</p><p class="result"><em>The <b>Get started</b> page opens.</em></p></li><li><p>In <b>Email Address</b>, enter your work email.</p></li><li><p>Click <b>Continue</b>.</p><p class="result"><em>The <b>How would you like to sign in?</b> page opens.</em></p></li><li><p>Click <b>Password</b>.</p><p class="result"><em>The <b>Enter your password</b> page opens.</em></p></li><li><p>Under <b>Sign In</b>, click <b>Forgot Password?</b>.</p><p class="result"><em>The <b>Reset your password</b> page opens. <b>Email Address</b> holds the email you entered.</em></p><figure><img src="ui/sign-in-to-sentritec-one/05-forgot-password-link.webp" width="440" height="500" alt="The Enter your password page, with Forgot Password? marked under Sign In"><figcaption>The Enter your password page, with Forgot Password? marked under Sign In</figcaption></figure></li><li><p>Click <b>Send reset link</b>.</p><p class="result"><em>The <b>Check your inbox</b> page opens, with <b>We sent a password reset link to</b> and your email. Open that email and follow its link to reset your password.</em></p><figure><img src="ui/sign-in-to-sentritec-one/06-reset-your-password.webp" width="440" height="500" alt="The Reset your password page, with your email in Email Address and Send reset link marked"><figcaption>The Reset your password page, with your email in Email Address and Send reset link marked</figcaption></figure></li></ol><h4 class="label" id="troubleshooting-2">Troubleshooting</h4><div class="trouble"><p class="problem"><span><b>Send reset link stays greyed out</b></span></p><dl class="pair"><dt>Cause</dt><dd><p><b>Email Address</b> is empty or is not a full email address.</p></dd><dt>Solution</dt><dd><p>Enter your whole work email, with the @ and the part after it.</p></dd></dl></div><div class="trouble"><p class="problem"><span><b>The reset email has not arrived</b></span></p><dl class="pair"><dt>Cause</dt><dd><p>The email is still on its way, or it went to your spam folder.</p></dd><dt>Solution</dt><dd><p>Check your spam folder, or try again in a minute.</p></dd></dl></div><h2 id="sign-out">Sign out</h2><p>Sign out when you finish, especially on a shared computer.</p><ol><li><p>At the top right of any page, click your name.</p><p class="result"><em>A menu opens with <b>My Profile</b>, your email and <b>Logout</b>.</em></p></li><li><p>Click <b>Logout</b>.</p><p class="result"><em>The <b>Get started</b> page opens. You are signed out.</em></p><figure><img src="ui/sign-in-to-sentritec-one/02-logout-menu.webp" width="832" height="200" alt="The menu under your name, with Logout marked"><figcaption>The menu under your name, with Logout marked</figcaption></figure></li></ol>
-<p class="updated">Last updated 27 November 2026</p>
+<p class="summary">Learn how to sign in to Sentritec One with an email link, your password, or your Google or Microsoft account, reset a forgotten password and sign out.</p>
+<p>There are three ways to sign in to Sentritec One:</p><ul><li><p><a href="#sign-in-with-an-email-link">With a link sent to your work email</a></p></li><li><p><a href="#sign-in-with-your-password">With your password</a></p></li><li><p><a href="#sign-in-with-google-or-microsoft">With your Google or Microsoft account</a></p></li></ul><p>Each way starts on the <b>Get started</b> page. Once you are signed in, the <b>Dashboard</b> opens.</p><aside class="callout important" role="note" aria-label="Important"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M10 5.5v5.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><circle cx="10" cy="14" r="1.1" fill="#fff"/></svg><div><p>Prerequisites:</p><ul><li><p>You must have a Sentritec One admin account. If you do not have one, ask your Full Access Admin to add you.</p></li><li><p>To sign in with a link or reset your password, you must be able to open your work email inbox.</p></li></ul></div></aside><h2 id="sign-in-with-an-email-link">Sign in with an email link</h2><p>Use this way when you do not want to type a password. Sentritec One emails you a link that signs you in. The link stops working after 15 minutes.</p><ol><li><p><span class="act">Open Sentritec One in your web browser.</span></p><p class="result"><em>The <b>Get started</b> page opens.</em></p></li><li><p><span class="act">In <b>Email Address</b>, enter your work email.</span></p><figure><img src="ui/sign-in-to-sentritec-one/02-get-started.webp" width="440" height="500" alt="The Get started page, with the Email Address field marked and the Google and Microsoft buttons below it"></figure></li><li><p><span class="act">Click <b>Continue</b>.</span></p><p class="result"><em>The <b>How would you like to sign in?</b> page opens.</em></p></li><li><p><span class="act">Click <b>Send me a link</b>.</span></p><p class="result"><em>The <b>Check your inbox</b> page opens.</em></p></li><li><p><span class="act">In your inbox, open the email <b>Sign in to SentriTec</b>.</span></p></li><li><p><span class="act">In the email, click <b>Sign in to SentriTec</b>.</span></p><p class="result"><em>The <b>Dashboard</b> opens in the browser tab where you started signing in.</em></p></li></ol><div class="tpanel" id="troubleshooting"><h4 class="tbar">Troubleshooting</h4><details class="trouble"><summary><b>Continue stays greyed out</b></summary><dl class="pair"><dt>Cause</dt><dd><p>What you entered in <b>Email Address</b> is not a full email address.</p></dd><dt>Solution</dt><dd><p>Enter your whole email, with the @ and the part after it.</p></dd></dl></details><details class="trouble"><summary><b>The email has not arrived</b></summary><dl class="pair"><dt>Cause</dt><dd><p>The email is still on its way, or it went to your spam folder.</p></dd><dt>Solution</dt><dd><ol><li><p><span class="act">Check your spam folder.</span></p></li><li><p><span class="act">When <b>Resend link</b> becomes available after a short countdown, click it.</span></p></li></ol></dd></dl></details><details class="trouble"><summary><b>The link in the email does not sign me in</b></summary><dl class="pair"><dt>Cause</dt><dd><p>The link stops working after 15 minutes.</p></dd><dt>Solution</dt><dd><p>Sign in again from step 1 to get a new link.</p></dd></dl></details></div><h2 id="sign-in-with-your-password">Sign in with your password</h2><p>Use this way when you have a Sentritec One password.</p><ol><li><p><span class="act">Open Sentritec One in your web browser.</span></p><p class="result"><em>The <b>Get started</b> page opens.</em></p></li><li><p><span class="act">In <b>Email Address</b>, enter your work email.</span></p></li><li><p><span class="act">Click <b>Continue</b>.</span></p><p class="result"><em>The <b>How would you like to sign in?</b> page opens.</em></p></li><li><p><span class="act">Click <b>Password</b>.</span></p><p class="result"><em>The <b>Enter your password</b> page opens.</em></p></li><li><p><span class="act">In <b>Password</b>, enter your password.</span> To see what you typed, click the eye icon at the right end of the field.</p></li><li><p><span class="act">Click <b>Sign In</b>.</span></p><p class="result"><em>The <b>Dashboard</b> opens.</em></p></li></ol><div class="tpanel" id="troubleshooting-2"><h4 class="tbar">Troubleshooting</h4><details class="trouble"><summary><b>I have forgotten my password</b></summary><dl class="pair"><dt>Cause</dt><dd><p>You need a new password to sign in this way.</p></dd><dt>Solution</dt><dd><p>Reset your password. See <a href="#reset-a-forgotten-password">Reset a forgotten password</a>. You can also <a href="#sign-in-with-an-email-link">sign in with an email link</a> instead.</p></dd></dl></details></div><h2 id="sign-in-with-google-or-microsoft">Sign in with Google or Microsoft</h2><p>Use this way when your work email is a Google or Microsoft account.</p><ol><li><p><span class="act">Open Sentritec One in your web browser.</span></p><p class="result"><em>The <b>Get started</b> page opens.</em></p></li><li><p><span class="act">Under <b>or sign in with</b>, click <b>Google</b> or <b>Microsoft</b>.</span></p><p class="result"><em>The <b>Signing you in...</b> page appears, then the <b>Dashboard</b> opens.</em></p></li></ol><h2 id="reset-a-forgotten-password">Reset a forgotten password</h2><p>Reset your password when you cannot remember it. Sentritec One emails you a link to reset it.</p><ol><li><p><span class="act">Open Sentritec One in your web browser.</span></p><p class="result"><em>The <b>Get started</b> page opens.</em></p></li><li><p><span class="act">In <b>Email Address</b>, enter your work email.</span></p></li><li><p><span class="act">Click <b>Continue</b>.</span></p><p class="result"><em>The <b>How would you like to sign in?</b> page opens.</em></p></li><li><p><span class="act">Click <b>Password</b>.</span></p><p class="result"><em>The <b>Enter your password</b> page opens.</em></p></li><li><p><span class="act">Under <b>Sign In</b>, click <b>Forgot Password?</b>.</span></p><p class="result"><em>The <b>Reset your password</b> page opens, with your email in <b>Email Address</b>.</em></p></li><li><p><span class="act">Click <b>Send reset link</b>.</span></p><p class="result"><em>The <b>Check your inbox</b> page opens.</em></p></li><li><p><span class="act">Open the email and follow its link to reset your password.</span></p></li></ol><div class="tpanel" id="troubleshooting-3"><h4 class="tbar">Troubleshooting</h4><details class="trouble"><summary><b>Send reset link stays greyed out</b></summary><dl class="pair"><dt>Cause</dt><dd><p><b>Email Address</b> is empty or is not a full email address.</p></dd><dt>Solution</dt><dd><p>Enter your whole work email, with the @ and the part after it.</p></dd></dl></details><details class="trouble"><summary><b>The reset email has not arrived</b></summary><dl class="pair"><dt>Cause</dt><dd><p>The email is still on its way, or it went to your spam folder.</p></dd><dt>Solution</dt><dd><ol><li><p><span class="act">Check your spam folder.</span></p></li><li><p><span class="act">If the email is not there, try again in a minute.</span></p></li></ol></dd></dl></details></div><h2 id="sign-out">Sign out</h2><p>Sign out when you finish, especially on a shared computer.</p><ol><li><p><span class="act">At the top right of any page, click your name, then click <b>Logout</b>.</span></p><p class="result"><em>You are signed out, and the <b>Get started</b> page opens.</em></p></li></ol>
+<p class="updated">Last updated 8 December 2026</p>
 </main>
-<aside class="rail"><nav class="toc" aria-label="On this page"><p><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2 4h1M2 8h1M2 12h1M6 4h8M6 8h8M6 12h8"/></svg>On this page</p><ul><li><a href="#before-you-begin">Before you begin</a></li><li><a href="#sign-in-with-an-email-link">Sign in with an email link</a></li><li><a href="#sign-in-with-your-password">Sign in with your password</a></li><li><a href="#sign-in-with-google-or-microsoft">Sign in with Google or Microsoft</a></li><li><a href="#reset-a-forgotten-password">Reset a forgotten password</a></li><li><a href="#sign-out">Sign out</a></li></ul></nav>
+<aside class="rail"><nav class="toc" aria-label="On this page"><p><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2 4h1M2 8h1M2 12h1M6 4h8M6 8h8M6 12h8"/></svg>On this page</p><ul><li><a href="#sign-in-with-an-email-link">Sign in with an email link</a></li><li><a href="#sign-in-with-your-password">Sign in with your password</a></li><li><a href="#sign-in-with-google-or-microsoft">Sign in with Google or Microsoft</a></li><li><a href="#reset-a-forgotten-password">Reset a forgotten password</a></li><li><a href="#sign-out">Sign out</a></li></ul></nav>
 <section class="feedback" aria-label="Feedback"><p>Was this helpful?</p><div class="faces"><button type="button" data-v="yes" aria-label="Yes" title="Yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".14"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/><path d="M8.5 14.5c1 1.3 2.2 2 3.5 2s2.5-.7 3.5-2"/></svg></button><button type="button" data-v="meh" aria-label="Somewhat" title="Somewhat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".14"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/><path d="M9 15h6"/></svg></button><button type="button" data-v="no" aria-label="No" title="No"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".14"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/><path d="M8.5 16.5c1-1.3 2.2-2 3.5-2s2.5.7 3.5 2"/></svg></button></div><form class="comment"><textarea aria-label="Anything you'd like to add?" placeholder="Anything you'd like to add?"></textarea><button type="submit" disabled>Submit</button></form><p class="thanks">Thanks for your feedback.</p></section></aside>
 </div>
 <script>
+// The arrow beside a guide in the side menu opens or closes its sub-pages.
+document.addEventListener('click', function(e){
+  var b = e.target.closest('.nav-toggle');
+  if (!b) return;
+  var row = b.closest('.nav-parent'), kids = row.nextElementSibling;
+  var open = kids.hidden;
+  kids.hidden = !open;
+  row.classList.toggle('open', open);
+  b.setAttribute('aria-expanded', String(open));
+});
+
+// A printed or saved page shows every troubleshooting answer, open or not.
+addEventListener('beforeprint', function(){
+  document.querySelectorAll('details.trouble').forEach(function(d){d.open=true;});
+});
+
 (function(){
   var links=[].slice.call(document.querySelectorAll('.toc a'));
   if(!links.length||!('IntersectionObserver' in window))return;

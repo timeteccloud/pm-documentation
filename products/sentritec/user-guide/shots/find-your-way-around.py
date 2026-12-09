@@ -33,11 +33,6 @@ SHOTS = {
              route='/user-admin/users',
              steps=['true'],
              crop=(88, 6, 1732, 78)),
-        # The menu under the admin's name: My Profile, email, Logout.
-        dict(file='02-profile-menu.webp',
-             route='/user-admin/dashboard',
-             steps=[CLICK_TEXT('Mei Ling Wong', 'p')],
-             crop=(900, 0, 1732, 200)),
         # The Dashboard, whole page.
         dict(file='03-dashboard.webp',
              route='/user-admin/dashboard',

@@ -19,23 +19,12 @@ SHOTS = {
              crop_el='.MuiDialog-paper', wait=3000),
     ],
     'share-a-temporary-key': [
-        # Step 2: the list, View temporary key on Andrew Lim's row marked.
+        # Step 1: the list, View temporary key on Andrew Lim's row marked.
         dict(file='02-view-temporary-key-icon.webp',
              route='/user-admin/temporary-keys',
              steps=['true'],
              crop=(88, 90, 1732, 520),
              mark=(1559, 182, 1593, 216),
-             wait=3000),
-    ],
-    'find-a-temporary-key': [
-        # Step 2: Andrew typed in the box under Name; the box marked.
-        dict(file='02-filter-by-name.webp',
-             route='/user-admin/temporary-keys',
-             steps=["(()=>{const i=document.querySelectorAll('thead input')[1];"
-                    "Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(i,'Andrew');"
-                    "i.dispatchEvent(new Event('input',{bubbles:true}));return true})()"],
-             crop=(88, 90, 1732, 400),
-             mark=(120, 122, 408, 158),
              wait=3000),
     ],
     'revoke-temporary-keys': [
@@ -48,7 +37,7 @@ SHOTS = {
              wait=3000),
     ],
     'change-the-temporary-keys-settings': [
-        # Step 2: the Temporary Keys settings panel as it opens.
+        # Step 1: the Temporary Keys settings panel as it opens.
         dict(file='02-settings-panel.webp',
              route='/user-admin/temporary-keys',
              steps=[CLICK('button[aria-label="Temporary Keys settings"]')],

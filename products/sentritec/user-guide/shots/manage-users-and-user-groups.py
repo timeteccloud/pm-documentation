@@ -34,15 +34,6 @@ SHOTS = {
              crop=(88, 200, 1732, 720),
              mark=(1484, 19, 1520, 55),
              wait=4000),
-        # Option C: Adam Yusof's Mobile App section, Send invitation marked.
-        # (Ali Rahman lives only in the Users page's memory, so his details
-        # page cannot open.)
-        dict(file='03-details-send-invitation.webp',
-             route='/user-admin/users/u18',
-             steps=['true'],
-             crop=(88, 80, 1732, 810),
-             mark=(1494, 548, 1612, 584),
-             wait=4000),
     ],
     'edit-a-user': [
         # Option A: Adam Yusof's User Details card, the Edit icon marked.
@@ -87,12 +78,7 @@ SHOTS = {
              wait=4000),
     ],
     'add-a-user': [
-        # Step 1: the side menu (collapsed to icons by default), Users marked.
-        dict(file='01-users-in-side-menu.webp',
-             route='/user-admin/users',
-             crop=(0, 0, 420, 320),
-             mark=(18, 208, 70, 260)),
-        # Step 8: the Add User dialog filled in for Ali Rahman, Set
+        # Step 2: the Add User dialog filled in for Ali Rahman, Set
         # validity period checked; the box and dates marked.
         dict(file='08-set-validity-period.webp',
              route='/user-admin/users',
@@ -207,13 +193,6 @@ SHOTS = {
              wait=4000),
     ],
     'import-credentials-from-a-csv-file': [
-        # Step 2: the Import menu open, Import credentials (CSV) marked.
-        dict(file='02-import-credentials-menu-item.webp',
-             route='/user-admin/users',
-             steps=[CLICK_TEXT('Import', 'button')],
-             crop=(1150, 120, 1732, 330),
-             mark=(212, 135, 452, 191),
-             wait=4000),
         # Step 6: Step 2 of 3 - Review, one row that cannot be imported.
         dict(file='06-review-step.webp',
              route='/user-admin/users',
@@ -231,13 +210,6 @@ SHOTS = {
              steps=["(()=>true)()"],
              crop=(88, 80, 1732, 810),
              mark=(318, 78, 446, 122),
-             wait=4000),
-        # Option A: the Set Pin dialog with a generated Pin.
-        dict(file='03-set-pin-dialog.webp',
-             route='/user-admin/users/u1',
-             steps=[CLICK('button[aria-label="Set Pin"]'),
-                    CLICK('button[aria-label="Generate random Pin"]')],
-             crop_el='.MuiDialog-paper',
              wait=4000),
         # Option B: the Add new keycard dialog with a scanned UID.
         dict(file='03-add-new-keycard-dialog.webp',

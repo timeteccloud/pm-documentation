@@ -291,6 +291,9 @@
       align-items: center;
     }
 
+    /* A guide's sub-pages, indented under it. */
+    .template-link.sub-doc { padding-left: 34px; font-size: 12.5px; }
+
     .doc-row .template-link {
       flex: 1;
       width: auto;
@@ -958,6 +961,8 @@
     //   - file:        relative path from this index.html
     //   - label:       human name shown in the sidebar
     //   - category:    grouping header in the sidebar (optional)
+    //   - parent:      the file of the document this is a sub-page of; it is
+    //                  listed, indented, under that document (optional)
     //   - description: small caption under the file name (optional)
     //   - example:    Optional companion file with placeholders already
     //                 substituted. By convention name it `<base>.example.html`
@@ -1339,6 +1344,10 @@
         list.appendChild(heading);
 
         items.forEach((t) => {
+          // A sub-page (an entry with `parent`) is listed under its parent
+          // document, not on its own, except among search results.
+          if (t.parent && !q) return;
+          const kids = (!q && !t.parent) ? filtered.filter((c) => c.parent === t.file) : [];
           const btn = document.createElement('button');
           btn.className = 'template-link';
           btn.dataset.idx = t._idx;
@@ -1355,7 +1364,7 @@
               + '</svg></span>' : '');
           btn.addEventListener('click', () => select(t._idx));
 
-          if (!t.sections) {
+          if (!t.sections && !kids.length) {
             list.appendChild(btn);
           } else {
             // Row = document button + collapse chevron for its FR list.
@@ -1407,6 +1416,25 @@
             fb.addEventListener('click', () => jumpToSection(t._idx, sec.id));
             list.appendChild(fb);
           });
+
+          // Sub-pages of a document, shown when it is expanded.
+          if (kids.length && expandedDocs.has(t._idx)) {
+            kids.forEach((k) => {
+              const kb = document.createElement('button');
+              kb.className = 'template-link sub-doc';
+              kb.dataset.idx = k._idx;
+              kb.title = k.fullName || k.label;
+              if (k._idx === activeIndex) kb.classList.add('active');
+              kb.innerHTML = '<span class="doc-label">' + highlightMatch(k.label, q) + '</span>'
+                + (k.draft ? '<span class="draft-badge" title="In Progress">'
+                  + '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="butt">'
+                  + '<circle cx="12" cy="12" r="8.5" pathLength="32" stroke-width="2" stroke-dasharray="3 1" stroke-dashoffset="1.5"></circle>'
+                  + '<circle cx="12" cy="12" r="8.5" pathLength="32" stroke-width="3.6" stroke-dasharray="3 1 3 1 3 21" stroke-dashoffset="1.5"></circle>'
+                  + '</svg></span>' : '');
+              kb.addEventListener('click', () => select(k._idx));
+              list.appendChild(kb);
+            });
+          }
         });
       });
     }
@@ -1528,6 +1556,11 @@
 
       // Rebuild the list so the document's FR rows appear under it.
       expandedDocs.add(idx);
+      // A sub-page opens its parent's list too.
+      if (tpl.parent) {
+        const parentIdx = TEMPLATES.findIndex((t) => t.file === tpl.parent);
+        if (parentIdx >= 0) expandedDocs.add(parentIdx);
+      }
       renderSidebar(searchInput.value);
     }
 

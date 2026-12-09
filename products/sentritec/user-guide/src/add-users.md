@@ -1,0 +1,119 @@
+---
+title: Add users
+portal: User Admin Portal
+section: Managing people
+parent: manage-users-and-user-groups
+order: 1
+summary: Add people one at a time, or many at once from a CSV file.
+permission: Users
+---
+
+## Add a user
+
+Add a user when a new person needs to get through your doors. They can open doors once they have a credential, such as a keycard, and a user group with an access level.
+
+> **Important:** Prerequisites:
+> - To add the person to a user group, the group must already exist. See [Create a user group](manage-user-groups.html#create-a-user-group).
+
+1. Go to **Users › User**, then click **Add User**.
+
+2. In the **Add User** dialog:
+   1. Enter the person's **First Name**, **Last Name** and **Email**, for example `Ali`, `Rahman` and `ali.rahman@example.com`.
+   2. (Optional) In **User Groups**, select each group the person belongs to, for example **Finance**.
+   3. (Optional) To give the person access for a set period only, check **Set validity period**, then enter the last day in **End date**. To start on a later day, change **Start date** now: it cannot be changed later.
+   4. (Optional) To make the person an admin, check **Assign as admin**, then select their **Role**, for example **Front Desk Admin**.
+   5. (Optional) To email the person their invitation now, check **Send invitation mailer now**. You can also [send it later](look-after-users.html#send-an-invitation).
+
+   ![The Add User dialog filled in for Ali Rahman in Finance, with Set validity period checked and the Start date and End date fields marked](ui/manage-users-and-user-groups/add-a-user/08-set-validity-period.webp)
+
+3. Click **Create**.
+   *The person appears at the top of the list, with **Status** Pending if you sent the invitation, or Not invited if you did not.*
+
+**Next:** give the person a credential, such as a keycard. See [Give a user a credential](give-users-credentials.html#give-a-user-a-credential).
+
+### Troubleshooting
+
+**I click Create and the dialog stays open**
+- **Cause:** A field outlined in red is empty or not valid. For example, the email address is not valid, or **End date** is before **Start date**.
+- **Solution:**
+  1. Correct each field outlined in red.
+  2. Click **Create** again.
+
+**I can't see Assign as admin**
+- **Cause:** Your admin role does not allow **Settings › Admins & Roles**, so the **Assign as admin** box is hidden.
+- **Solution:** Ask your Full Access Admin to make the person an admin.
+
+**Full Access Admin is not listed in Role**
+- **Cause:** Only a Full Access Admin can make someone a Full Access Admin.
+- **Solution:** Ask your Full Access Admin to give the person that role.
+
+## Import users from a CSV file
+
+Import users when you have many people to add at once. Each row of the file becomes one user. By default, each new user gets an invitation email; existing users are left as they are.
+
+> **Important:** Prerequisites:
+> - Every user group named in the file must already exist. See [Create a user group](manage-user-groups.html#create-a-user-group).
+> - Your spreadsheet program must be able to save a file as CSV.
+
+- [users_template.csv](files/users_template.csv) - The same file as **Download template** in the dialog
+
+1. Go to **Users › User**, then click **Import › Import users (CSV)**.
+   *The Import Users dialog opens at Step 1 of 3 — Upload.*
+
+   ![The Import menu open, with Import users (CSV) marked](ui/manage-users-and-user-groups/import-users-from-a-csv-file/02-import-users-menu-item.webp)
+
+2. Click **Download template**.
+   *The file users_template.csv downloads, with the column names and three example rows.*
+3. In the template, replace the example rows with one row per person, then save the file as CSV. The columns are:
+
+   | Column | What to enter | Example |
+   | --- | --- | --- |
+   | `first_name` | The person's first name. Required. | `Ali` |
+   | `last_name` | The person's last name. Required. | `Rahman` |
+   | `email` | The person's email address. Required. | `ali.rahman@example.com` |
+   | `external_id` | The person's ID in your HR system or identity provider. | `EMP-2001` |
+   | `groups` | User group names, separated by a semicolon. | `All Employees;Finance` |
+   | `start_date` | The first day of access, written DD-MM-YYYY. | `01-12-2026` |
+   | `end_date` | The last day of access, written DD-MM-YYYY. | `31-05-2027` |
+
+4. Drag the file onto **Drop CSV file here**, or click **Browse files** and select the file.
+   *The file's name and size appear in place of the drop area, and **Next** becomes available.*
+
+> **Warning:** With **Overwrite existing users** turned on, a row's `start_date` and `end_date` replace the dates of the user it matches. An earlier `end_date` shortens that person's access.
+
+5. Click **Next**.
+   *Step 2 of 3 — Configure appears.*
+   1. (Optional) To update people who are already users, turn on **Overwrite existing users**. It adds the file's user groups to each person, and never removes a group or changes a credential.
+   2. Under **Send invitation mailer**, select who receives the invitation email. You can [invite the others later](look-after-users.html#send-an-invitation).
+
+   ![Step 2 of 3 — Configure, with the Overwrite existing users switch marked](ui/manage-users-and-user-groups/import-users-from-a-csv-file/06-configure-step.webp)
+
+6. Click **Next**.
+   *Step 3 of 3 — Review appears. It lists any rows that cannot be imported, each with its **Reason**.*
+
+   ![Step 3 of 3 — Review, with two rows that will not be imported and their reasons](ui/manage-users-and-user-groups/import-users-from-a-csv-file/07-review-step.webp)
+
+7. Click **Create**.
+   *The **Import complete** dialog shows how many users were imported, updated and not imported.*
+
+**Next:** give the users credentials. See [Import credentials from a CSV file](give-users-credentials.html#import-credentials-from-a-csv-file).
+
+### Troubleshooting
+
+**Next stays greyed out after I add the file**
+- **Cause:** The file cannot be used. A red message under the drop area gives the reason:
+  - **Missing required columns**
+  - **No data rows found in file.**
+  - **Could not read the file. Make sure it is a valid CSV.**
+- **Solution:**
+  1. Correct the file: keep the column names from the template, add at least one row and save the file as CSV.
+  2. Click the delete icon beside the file name, then add the corrected file.
+
+**Some rows were not imported**
+- **Cause:** Each of those rows has a problem, named in **Reason**: for example **Unknown group: Finanse** or **Duplicate email in file**. With **Overwrite existing users** off, a row for an existing user shows **Email already exists**.
+- **Solution:**
+  1. In the **Import complete** dialog, click **Download CSV**.
+     *The file users_import_errors.csv downloads. It holds only the rows that were not imported. The values to fix are blank, and the `_errors` column gives each reason.*
+  2. Fill in the blank values and save the file.
+  3. Import the corrected file, starting again from step 1.
+

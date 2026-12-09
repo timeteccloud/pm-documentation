@@ -38,22 +38,53 @@ house style.
   guide says what the reader sees instead (the row in the list, the changed status).
 - If a feature is not built, it is not in the guide. Do not write "coming soon".
 
-## Before you begin
+## What the reader needs
 
-- Write each prerequisite as something the reader needs, and say what to do
-  if they lack it. A bare statement reads as a fact, not a requirement.
-  Who to ask is the product's top admin role, from its house style.
-- Only requirements go here. Facts about the page (its tabs, how to open it)
-  go in the overview.
+- The page's permission is one `permission:` line in the front matter; the
+  build writes the sentence, so do not write it yourself.
+- Anything else goes in a `> **Important:** Prerequisites:` box. Each item is a
+  whole sentence saying what must be true, then why or where to do it.
 
-**Use:** `You need an admin role that includes permission on **Users**. If you are not sure, ask your Full Access Admin.`
+**Use:** `- Your sites, buildings and floors must exist. Every door goes on a floor. See [Manage sites, buildings and floors](…).`
+**Not:** `- Your sites, buildings and floors, because every door goes on a floor.` A bare
+  statement reads as a fact, not a requirement.
+- A pointer to another page starts with the reader's question, in their own
+  words, then names the page:
+  **Use:** `Not sure who can open a door, or when? See [How door access works](…).`
+  **Not:** `[How door access works](…) explains how access levels and door schedules decide who gets in.`
+  The reader does not know the terms yet; the page they are pointed to explains them.
+- A page that readers often mistake for another gets a `hatnote:` in its front
+  matter: one pointer, in one sentence, shown under the summary. Only where the
+  mix-up is real, and never more than one per page.
+  **Use:** `hatnote: Looking to change when people can get in on selected dates? See [Manage access exceptions](…).`
+- Only requirements go in the box. Facts about the page (its tabs, how to open
+  it) go in the overview.
+
+**Use:** `permission: Users` (front matter)
 **Not:** `Your admin role allows **Users**.`
 
-- Two or more prerequisites: say "You need:" once, then list the items. Don't
-  start every bullet with "You need".
+- Label the list "Prerequisites:" once. Don't start every bullet with
+  "You need".
 
-**Use:** `You need:` · `- **Full Access Admin**, or a role that includes permission on …` · `- the serial number on each device's label`
-**Not:** `- You need an admin role that … - You need the serial number … - You need a list of …`
+**Use:** `Prerequisites:` · `- Each device must be powered on, with its serial number to hand.`
+**Not:** `- You need the serial number … - You need a list of …`
+
+## A task's opening
+
+The sentences under a task's heading, before the steps.
+
+- First, when the reader does this task.
+- Then what happens as a result, if the steps do not show it: what changes,
+  what stays, what is sent and to whom, and how to undo it if it can be undone.
+  One or two sentences; every fact comes from the code.
+- An action that cannot be undone is said once, in its **Warning:** callout
+  (see `content-types.md`), not again in the opening.
+- A task the reader can do more than one way lists the ways (see "Choices").
+  That is not a list of the steps.
+- Never list what the steps contain. The reader sees them a few lines down.
+
+**Use:** `Add a user when a new person needs to get through your doors. They can open doors once they are in a user group that has access. No invitation email goes out unless you check **Send invitation mailer now**.`
+**Not:** `Add a user when a new person needs to get through your doors. In the same dialog you can also: put the person in their user groups, limit their access…`
 
 ## UI names
 
@@ -84,6 +115,7 @@ One verb per kind of control:
 | Control | Verb |
 | --- | --- |
 | Button, link, icon, menu item, tab | **Click** |
+| A page, from the side menu (its path) | **Go to** |
 | Option in a list or dropdown, a row | **Select** |
 | Checkbox | **Check** / **Uncheck** |
 | Switch | **Turn on** / **Turn off** |
@@ -95,7 +127,13 @@ One verb per kind of control:
 
 ## Results
 
-- A result is in italics, on its own line after the action.
+- A result goes on its own line after the action, written `*…*`.
+- Write a result only when it tells the reader something the click does not:
+  a dialog or page whose title differs from what they clicked, a default they
+  will see, a message, or a change in the list.
+  **Use:** `Click **New Exception**.` then `*The New Door Exception dialog opens.*`
+  **Not:** `Click **Users**.` then `*The Users page opens.*` The page has the
+  name they just clicked, and the screenshot shows it.
 - Name what opens, appears or changes: "*The Edit role dialog opens.*"
 - A status is written with what it means for the reader:
   "*Ali's status changes to Inactive. He can no longer open doors.*"
@@ -147,6 +185,11 @@ future tense result :: \bwill (appear|open|show|be)\b :: present tense: appears 
 ## Updating these rules
 
 When a product's owner corrects a guide's wording, the correction is a lesson.
+
+Before writing it down, search every file in `references/`, `assets/` and the
+product's house style for the topic. Change the rule that is already there
+rather than adding a second one, and fix any example or template line the
+change contradicts.
 
 1. **It holds for any product** → add it here, as an example under the rule it
    belongs to. A new rule only when no existing rule covers it; at most three

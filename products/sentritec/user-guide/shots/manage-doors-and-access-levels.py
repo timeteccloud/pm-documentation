@@ -7,7 +7,7 @@ SHOTS = {
     # are the 1732px kind. Doors use Finance & Legal Entry (door5) and its
     # controller (ctrl-finance). ---
     'add-a-door': [
-        # Step 2: the Controllers tab, Add Entity on the first row marked.
+        # Step 1: the Controllers tab, Add Entity on the first row marked.
         dict(file='02-add-entity-icon.webp',
              route='/user-admin/access?tab=controllers',
              steps=['true'],
@@ -15,13 +15,13 @@ SHOTS = {
              mark=(911, 149, 949, 187)),
     ],
     'edit-a-door': [
-        # Step 3: the Door Details card, Edit door marked.
+        # Step 2: the Door Details card, Edit door marked.
         dict(file='03-edit-door-icon.webp',
              route='/user-admin/doors/door5',
              steps=['true'],
              crop=(88, 90, 1732, 560),
              mark=(1555, 85, 1589, 119)),
-        # Step 4: the Edit door dialog for Finance & Legal Entry.
+        # Step 3: the Edit door dialog for Finance & Legal Entry.
         dict(file='04-edit-door-dialog.webp',
              route='/user-admin/doors/door5',
              steps=[CLICK('button[aria-label="Edit door"]')],
@@ -55,19 +55,11 @@ SHOTS = {
              mark=(1585, 85, 1619, 119)),
     ],
     'override-a-doors-schedule': [
-        # Steps 3-4: the Override Door Schedule dialog.
+        # Step 2: the Override Door Schedule dialog.
         dict(file='02-override-door-schedule.webp',
              route='/user-admin/doors/door5',
              steps=[CLICK_TEXT('Override', 'button')],
              crop_el='.MuiDialog-paper', wait=4000),
-    ],
-    'change-an-access-levels-doors-or-user-groups': [
-        # Option A step 3: Edit door, the Assign Access Level card.
-        dict(file='03-assign-access-level.webp',
-             route='/user-admin/doors/door5',
-             steps=[CLICK('button[aria-label="Edit door"]')],
-             crop_el='.MuiDialog-paper', mark=(795, 57, 1179, 583),
-             viewport=(1750, 1200), wait=4000),
     ],
     'add-an-aux-input-or-output': [
         # Option A step 2: Add AUX Input at Settings, a name entered.
@@ -77,14 +69,6 @@ SHOTS = {
                     CLICK_TEXT('AUX input', '.MuiDialog-paper p,.MuiDialog-paper span,.MuiDialog-paper div'),
                     DOORS_FILL('Name', 'Lobby panic button')],
              crop_el='.MuiDialog-paper', viewport=(1750, 1200), wait=4000),
-    ],
-    'activate-and-release-a-lockdown': [
-        # Step 2: the panel beside the list, Activate marked.
-        dict(file='02-activate-button.webp',
-             route='/user-admin/access?tab=lockdowns',
-             steps=['true'],
-             crop=(88, 136, 1732, 700),
-             mark=(1502, 89, 1615, 133)),
     ],
     'set-a-doors-schedule-and-exceptions': [
         # Step 3: the Schedule tab, Edit schedule marked.
@@ -103,7 +87,7 @@ SHOTS = {
              mark=(1596, 12, 1632, 48)),
     ],
     'unlock-one-door': [
-        # Step 3: the panel beside the door list, Remote unlock marked.
+        # Step 2: the panel beside the door list, Remote unlock marked.
         dict(file='03-remote-unlock-icon.webp',
              route='/user-admin/access',
              steps=['true'],
@@ -111,7 +95,7 @@ SHOTS = {
              mark=(1567, 93, 1611, 137)),
     ],
     'unlock-every-door': [
-        # Step 2: the Doors tab toolbar, Unlock all doors marked.
+        # Step 1: the Doors tab toolbar, Unlock all doors marked.
         dict(file='02-unlock-all-doors-icon.webp',
              route='/user-admin/access',
              steps=['true'],
@@ -119,7 +103,7 @@ SHOTS = {
              mark=(857, 86, 901, 130)),
     ],
     'create-an-access-level': [
-        # Step 6: New Access Level, Mon-Fri 9 AM-6 PM dragged, one door
+        # Step 2: New Access Level, Mon-Fri 9 AM-6 PM dragged, one door
         # checked through the door search.
         dict(file='06-new-access-level.webp',
              route='/user-admin/access?tab=levels',
@@ -136,7 +120,7 @@ SHOTS = {
              crop_el='.MuiDialog-paper', viewport=(1750, 1300), wait=4000),
     ],
     'change-a-controllers-settings': [
-        # Step 3: the controller page header, Controller settings marked.
+        # Step 2: the controller page header, Controller settings marked.
         dict(file='03-controller-settings-icon.webp',
              route='/user-admin/access/controllers/ctrl-finance',
              steps=['true'],
@@ -144,7 +128,7 @@ SHOTS = {
              mark=(1596, 12, 1632, 48)),
     ],
     'create-a-lockdown-scenario': [
-        # Step 4: Create Lockdown Scenario with a name and a message.
+        # Step 2: Create Lockdown Scenario with a name and a message.
         dict(file='04-create-lockdown-scenario.webp',
              route='/user-admin/access?tab=lockdowns',
              steps=[CLICK_TEXT('New Lockdown', 'button'),

@@ -19,7 +19,7 @@ layouts below; each layout names one.
 | A new side menu page is built | [Guide](#guide) | `src/<slug>.md` | Its section in `product.yml`, the hub entry, Getting started links |
 | A new task on a page that has a guide | [Task](#task) | Under the right `##` group in that page's guide | The `summary:` line, the overview sentence, the shot list |
 | A topic a new admin needs before any one page | [Getting started guide](#getting-started-guide) | The Getting started section | The first-setup guide's order |
-| A task now starts from a file (a CSV template) | [Download card](#download-card) | That task's "Before you begin" | `csv_templates:` in `product.yml`, then run the export |
+| A task now starts from a file (a CSV template) | [Download card](#download-card) | That task's `Prerequisites:` box | `csv_templates:` in `product.yml`, then run the export |
 
 ### Something changed
 
@@ -27,13 +27,16 @@ layouts below; each layout names one.
 | --- | --- | --- | --- |
 | A task's steps changed: a new field, a new step, a new order | Edit the [task](#task)'s steps | That task | Step numbers in screenshot file names, "see step N" text |
 | A label renamed: a button, menu item, field or tab | Edit every mention | Every guide that names it | Alt text, the shot list's `mark` and `CLICK_TEXT`, screenshots to retake, the SRS (report it; do not edit it). Open question 1 |
+| A guide's task groups have become separate jobs a reader comes for one at a time | Split it into sub-pages | `format-rules.md`, A guide split into sub-pages | Every link to its tasks (the split tool rewrites them), the hub |
 | A page moved in the side menu | Edit the path | The first step of every task on it | `section:`, the hub's `category` |
-| A new prerequisite: a permission, a limit, data that must exist first | [Before you begin](#before-you-begin) | The guide's, or the task's Important callout | Every task it applies to |
+| A new prerequisite: a permission, a limit, data that must exist first | [What the reader needs](#what-the-reader-needs) | The guide's, or the task's Important callout | Every task it applies to |
 | An action now cannot be undone, or removes someone's access | [Warning](#callouts) | Before the step | |
 | The steps now differ by a choice, a role or a portal | [Branching steps](#branching-steps) | Inside the task | |
 | The same task now exists in the mobile app too | [Branching steps](#branching-steps), one path per app | Inside the task | Mobile screenshots |
 | A new error message, or a problem readers keep hitting | [Troubleshooting](#troubleshooting) | That task | |
-| A default or a limit the reader should know but does not act on | [Good to know](#good-to-know) | That task | At most five bullets |
+| What the reader must do after the task | A [Next](#next) line | That task | One line |
+| A surprise or a limit the screen does not show | The step it belongs to, or [Troubleshooting](#troubleshooting) if readers hit it | That task | |
+| An explanation of how things relate (who can open what, which setting wins) runs past about three sentences | [Concept page](#concept-page) | First in the section | Replace the explanation in each guide with a one-line link |
 
 ### Something removed
 
@@ -51,8 +54,8 @@ layouts below; each layout names one.
 
 ### Open questions for the owner
 
-1. **A renamed control:** also keep the old name findable, as a Good to know
-   line ("**Add User** was called **New User** before <month year>")? Until the
+1. **A renamed control:** also keep the old name findable, in the step
+   that uses it ("**Add User** was called **New User** before <month year>")? Until the
    owner decides, change the name and add nothing.
 2. **What's new:** a list of guide changes for readers? Until the owner
    decides, there is none.
@@ -70,19 +73,19 @@ One `###` section: one thing the reader does, named as a verb phrase.
 ```markdown
 ### Add a user
 
-One sentence: when and why the reader does this.
+When the reader does this, then what happens as a result (what changes,
+what stays, what is sent, how to undo it).
 
-> **Important:** Before you begin:
-> - Only what this task needs beyond the guide's "Before you begin".
+> **Important:** Prerequisites:
+> - Only what this task needs beyond the page's permission.
 
 1. Click **Users**.
-   *The Users page opens.*
 2. …
 ```
 
 It goes under the `##` group for what the reader is doing (`Add users`, `Look
-after users`). Then, in order and only if needed: Troubleshooting, then Good to
-know. Model: `manage-devices.md`, "Add a device".
+after users`). Then, only if needed: a Next line, then Troubleshooting. Model:
+`add-users.md`, "Add a user".
 
 ## Getting started guide
 
@@ -96,12 +99,23 @@ links the page's guide
 A page with no guide yet is named without a link.
 Model: `sign-in-to-sentritec-one.md`.
 
-## Before you begin
+## What the reader needs
 
-What a reader needs before they start: a permission, data that must already
-exist. The guide's own section holds what every task needs; a task's Important
-callout holds only what that task adds. The wording (`You need:`, who to ask)
-is in `writing-rules.md`. Model: `manage-schedules.md`.
+There is no "Before you begin" section. What a reader needs sits where they
+need it:
+
+- **The permission** the page needs: one `permission:` line in the front
+  matter. The build shows it under the summary, worded the same on every page
+  (`You need <top admin role>, or a role that includes permission on <module>.`).
+- **What one task needs** (data that must exist, a device that must be online):
+  a `> **Important:** Prerequisites:` box at the start of that task.
+- **What every task on the page needs**, beyond the permission: one
+  `> **Important:** Prerequisites:` box at the end of the overview, before the first
+  `##`. On a guide split into sub-pages, put it in each task that needs it
+  instead, since a reader may land on a sub-page.
+
+The wording (`Prerequisites:`, who to ask) is in `writing-rules.md`.
+Model: `manage-temporary-keys.md`.
 
 ## Callouts
 
@@ -118,7 +132,7 @@ Model of a Warning: `manage-devices.md`, "Decommission a device".
 ## Download card
 
 When a task starts from a file the app provides (a CSV template), offer the
-same file under the task's "Before you begin", so the reader can prepare it
+same file in the task's `Prerequisites:` box, so the reader can prepare it
 before opening the product. List the files on their own, one per line, never
 inside a sentence; the build turns the list into cards.
 
@@ -159,7 +173,7 @@ Model: `manage-doors-and-access-levels.md`, "Manage access levels".
 
 ## Troubleshooting
 
-After the task's steps, before Good to know, for a problem readers often hit.
+After the task's steps and its Next line, for a problem readers often hit.
 
 ```markdown
 #### Troubleshooting
@@ -180,8 +194,39 @@ After the task's steps, before Good to know, for a problem readers often hit.
 
 Model: `manage-users-and-user-groups.md`, "Add a user".
 
-## Good to know
+## Concept page
 
-The task's last part: at most five bullets of facts the reader needs but does
-not act on (a default, a limit, where else to change it).
-Model: `manage-devices.md`, "Add a device".
+A page that explains how things relate, so the guides can stay steps. It has
+no tasks and no permission line: short sections, each one or two sentences
+and a figure, then where to set each thing.
+
+- **When:** an explanation of how things relate (who can open what, which
+  setting wins) runs past about three sentences, or more than one guide needs
+  it. A paragraph of "A is a set of B that C…" or "both X and Y must…" is the
+  sign.
+- **Where:** one per section at most, listed first in it (`order: 0`), titled
+  `How <something> works`. Start from `assets/template-concept.md`.
+- **Linked from** every guide that needs it, with one sentence or a Note:
+  `To see how … decide who gets in, see [How door access works](…).` The guides
+  do not repeat the explanation.
+- **Figures:** one idea per figure, real names from the demo data and the
+  product's example person, a short title as the caption, the full
+  description in the figure's `aria-label`. How to draw one: `markdown.md`,
+  Concept figures.
+
+Model: `how-door-access-works.md`.
+
+## Next
+
+One line after the steps, before Troubleshooting, when the task leaves the
+reader something to do:
+
+```markdown
+**Next:** give the person a credential, such as a keycard. See [Give a user a credential](give-users-credentials.html#give-a-user-a-credential).
+```
+
+There is no Good to know list. A fact the screen does not show goes where the
+reader needs it: in the step whose control it is about (`turn on **Overwrite
+existing users**. It never removes a group.`), or in Troubleshooting when
+readers hit it. Anything else is left out.
+Model: `add-users.md`.

@@ -19,19 +19,17 @@ front matter (see markdown.md)
 ---
 
 Overview: one or two sentences. What the page is for.
-
-## Before you begin
-- what every task needs: role or permission
+> **Important:** Prerequisites:   (only if every task needs more than the permission)
 
 ## Add users                       <- a group of related tasks (h2)
 
 ### Add a user                     <- one task (h3)
-One sentence: when and why.
-> **Important:** Before you begin:      (only what this task adds)
+When, then what happens as a result. Not a list of the steps.
+> **Important:** Prerequisites:      (only what this task adds)
 > - …
-1. Numbered steps, one action each.
+1. Numbered steps, one action each; a dialog's fields as sub-steps.
+**Next:** …                        <- optional, one line
 #### Troubleshooting               <- optional; problems the reader often hits
-#### Good to know                  <- optional, at most five bullets
 
 ### Import users from a CSV file
 …
@@ -41,8 +39,8 @@ One sentence: when and why.
   users`, `Manage user groups`), in the order a new admin needs them.
 - **h3** is one task, named as a verb phrase. "On this page" lists h2 and h3,
   so every task is one click away.
-- **h4** (`Troubleshooting`, `Good to know`, `Option A: …`) stays inside the
-  task and out of "On this page". Troubleshooting comes before Good to know.
+- **h4** (`Troubleshooting`, `Option A: …`) stays inside the task and out of
+  "On this page".
 - Start every task from the side menu, even though earlier tasks did too: a
   reader who jumps to a task has not read the ones above it.
 - Link another task on the same page with its heading's anchor:
@@ -51,8 +49,31 @@ One sentence: when and why.
 - To add a task to a page that already has a guide, add a section to that
   guide, never a new guide.
 
-Getting started guides are the exception to one guide per page. Each part's
+Getting started guides and concept pages (`How … works`, see `content-types.md`)
+are the exceptions to one guide per page. Each part's
 layout is in `content-types.md`.
+
+## A guide split into sub-pages
+
+Split a guide when its task groups are separate jobs: a reader comes for one
+and not the others (adding a door, unlocking doors, preparing a lockdown).
+Keep it one page when its tasks are one job done together (find an event,
+export it). Length alone is not a reason.
+
+- The guide becomes a short overview page: its opening and its
+  `Prerequisites:` box, if any. The build adds **Pages in this guide**: a card
+  for each sub-page with its title and summary. Do not list the sub-pages
+  yourself.
+- Each sub-page's `summary:` is one plain sentence saying what the reader does
+  there, not its task names strung together.
+  **Use:** `Let someone in from Sentritec One: unlock one door, override its schedule or unlock every door.`
+  **Not:** `Unlock one door, override a door's schedule and unlock every door.`
+- Each `##` group becomes a sub-page with `parent: <guide slug>` and the
+  guide's `permission:`; its tasks become `##`, their parts `###`.
+- One level of sub-pages only: section, guide, sub-page.
+- `python toolkit/user-guide/split_guide.py products/<product>/user-guide <slug>`
+  does the split and rewrites every link and the hub entry; read the result,
+  then build. The build warns about any link to a missing page or heading.
 
 ## Where a guide sits
 
@@ -65,19 +86,23 @@ layout is in `content-types.md`.
 ## A step
 
 ```markdown
-3. Click **Users › Add User**.
-   *The Add user dialog opens.*
+4. Click **Create**.
+   *The dialog closes and Ali Rahman appears at the top of the list.*
 ```
 
-- One action per step, starting with the verb.
-- The first step of a task is the side menu item or its path:
-  `Click **Devices › Add Device**.` (The path already starts at the side menu,
-  so "In the side menu" is not written.)
-- The result goes on its own line after the action, in italics: what opens,
-  appears or changes.
+- One action per step, starting with the verb. A dialog or form is one step
+  that names it (`In the **Add User** dialog:`), with its fields as sub-steps
+  (a., b., …). Plain fields with nothing to explain share one sub-step:
+  `Enter the person's **First Name**, **Last Name** and **Email**.`
+- The steps then show the shape of the task: get there, fill in, save.
+- The first step of a task goes to the page, by its side menu path, then
+  clicks the button that starts the task:
+  `Go to **Schedules › Door Schedules**, then click **New Schedule**.`
+  (The path already starts at the side menu, so "In the side menu" is not
+  written. "Go to" covers the clicks along the path; "click" is the action.)
+- The result goes on its own line after the action, written `*…*`: what opens,
+  appears or changes. Leave it out when it only repeats the label just clicked
+  (see "Results" in `writing-rules.md`).
 - A field step names the field and what to enter:
   `In **Email**, enter the person's work email.`
-- Required fields are named as required: `**Name** and **Email** are required.`
-  The form marks a missing required field with a red border, so the guide says
-  that, never an error message the screen does not show.
 - Optional steps start with `(Optional)`.

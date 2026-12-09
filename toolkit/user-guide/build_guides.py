@@ -44,6 +44,7 @@ RULES_DIR = Path(__file__).resolve().parents[2] / '.claude' / 'skills' / 'write-
 HERE = SRC = None
 SECTIONS = []
 BRAND = ''        # the product's theme colour, #rrggbb
+TOP_ROLE = ''     # the role with every permission (top_admin_role: in product.yml)
 # The banned words come from the shared style guide and the product's house style.
 GATE_FILES = []
 
@@ -57,7 +58,7 @@ def configure(guide_dir):
       user_guide_sections:   the left list's sections, in reading order
       theme: brand:          the product's theme colour (required)
     """
-    global HERE, SRC, SECTIONS, CSS, GATE_FILES, BRAND
+    global HERE, SRC, SECTIONS, CSS, GATE_FILES, BRAND, TOP_ROLE
     HERE = Path(guide_dir).resolve()
     SRC = HERE / 'src'
     GATE_FILES = [RULES_DIR / 'writing-rules.md']
@@ -92,6 +93,7 @@ def configure(guide_dir):
                  + (f' "{brand}" is not one.' if brand else ''))
     CSS = apply_theme(CSS_BASE, theme)
     BRAND = brand
+    TOP_ROLE = product.setting('top_admin_role') or ''
 
 
 # Each tint is the brand colour mixed with white: the share of white.
@@ -456,6 +458,21 @@ footnotes = {}          # id -> text, from the guide's [^id]: lines
 footnote_order = []     # ids, in the order the text first refers to them
 
 
+def action_first(text):
+    """A step's first sentence is its action: wrap it so the page can bold the
+    action alone, and leave the explanation after it in regular weight."""
+    depth = 0
+    for i, ch in enumerate(text):
+        if ch == '<':
+            depth += 1
+        elif ch == '>':
+            depth -= 1
+        elif (ch == '.' and depth == 0 and text[i + 1:i + 2] == ' '
+              and re.match(r'[A-Z(<]', text[i + 2:i + 3] or '')):
+            return f'<span class="act">{text[:i + 1]}</span>{text[i + 1:]}'
+    return f'<span class="act">{text}</span>'
+
+
 def dedent(lines, n):
     return [l[n:] if l[:n].strip() == '' else l.lstrip() for l in lines]
 
@@ -521,7 +538,7 @@ def blocks(lines):
             while slug in used_ids:
                 slug, n = f'{base}-{n}', n + 1
             used_ids.add(slug)
-            label = ' class="label"' if level == 4 and text.strip().lower() in LABEL_HEADINGS else ''
+            label = ' class="label"' if level >= 3 and text.strip().lower() in LABEL_HEADINGS else ''
             out.append(f'<h{level}{label} id="{slug}">{inline(text)}</h{level}>')
             i += 1
             continue
@@ -532,6 +549,16 @@ def blocks(lines):
                      '(the title is the page\'s only h1).')
 
         m = IMG_RE.match(s)
+        if m and m.group(2).endswith('.svg') and (HERE / m.group(2)).exists():
+            # A concept figure: its SVG goes into the page itself, so its text
+            # uses the guide's font and its colours the product's theme.
+            alt, src = m.groups()
+            svg = (HERE / src).read_text(encoding='utf-8')
+            svg = re.sub(r'<\?xml[^>]*\?>\s*', '', svg).strip()
+            caption = f'<figcaption>{inline(alt)}</figcaption>' if alt.strip() else ''
+            out.append(f'<figure class="concept">{svg}{caption}</figure>')
+            i += 1
+            continue
         if m:
             alt, src = m.groups()
             size = ''
@@ -546,8 +573,9 @@ def blocks(lines):
                     size = f' width="{w // 2}" height="{h // 2}"'
                 except ImportError:
                     pass
-            out.append(f'<figure><img src="{html.escape(src)}"{size} alt="{html.escape(alt)}">'
-                       f'<figcaption>{inline(alt)}</figcaption></figure>')
+            # No caption: the step above already says what the shot shows. The
+            # alt text stays, for screen readers.
+            out.append(f'<figure><img src="{html.escape(src)}"{size} alt="{html.escape(alt)}"></figure>')
             i += 1
             continue
 
@@ -569,8 +597,9 @@ def blocks(lines):
             kind = m2.group(1) if m2 else 'Note'
             if m2:
                 quote[0] = first[m2.end():]
+            inner = blocks(quote)
             out.append(f'<aside class="callout {kind.lower()}" role="note" aria-label="{kind}">'
-                       f'{CALLOUT_ICONS[kind]}<div>{blocks(quote)}</div></aside>')
+                       f'{CALLOUT_ICONS[kind]}<div>{inner}</div></aside>')
             i = j
             continue
 
@@ -639,7 +668,8 @@ def blocks(lines):
                             + blocks(rest))
                     items.append(f'<li class="task">{body}</li>')
                     continue
-                body = f'<p>{inline(first)}</p>' + blocks(rest)
+                text = action_first(inline(first)) if ordered else inline(first)
+                body = f'<p>{text}</p>' + blocks(rest)
                 items.append(f'<li>{body}</li>')
             # A troubleshooting entry's Cause and Solution: two labelled rows.
             pairs = [PAIR_RE.match(f) for f, r in firsts]
@@ -682,19 +712,36 @@ def blocks(lines):
             k += 1
         nxt = LIST_RE.match(lines[k]) if k < len(lines) else None
         if PROBLEM_RE.match(text) and nxt and PAIR_RE.match(nxt.group(3)):
-            # A troubleshooting entry's problem: the card's header strip.
-            out.append(f'<p class="problem"><span>{inline(text)}</span></p>')
+            # A troubleshooting entry's problem: the row the reader clicks.
+            out.append(f'<p class="problem">{inline(text)}</p>')
             i = j
             continue
         out.append(f'<p{cls}>{inline(text)}</p>')
         i = j
-    # A problem and the Cause and Solution after it make one card.
-    merged = []
+    # A problem and the Cause and Solution after it make one row that opens.
+    rows = []
     for part in out:
-        if part.startswith('<dl class="pair">') and merged and merged[-1].startswith('<p class="problem">'):
-            merged[-1] = f'<div class="trouble">{merged[-1]}{part}</div>'
+        if part.startswith('<dl class="pair">') and rows and rows[-1].startswith('<p class="problem">'):
+            problem = rows[-1][len('<p class="problem">'):-len('</p>')]
+            rows[-1] = f'<details class="trouble"><summary>{problem}</summary>{part}</details>'
         else:
-            merged.append(part)
+            rows.append(part)
+    # The Troubleshooting heading and the rows after it make one panel; the
+    # heading's id moves to the panel, so links to it still land there.
+    merged, k = [], 0
+    while k < len(rows):
+        m = re.match(r'<h([34]) class="label" id="([^"]+)">(Troubleshooting)</h\1>$', rows[k], re.I)
+        if m and k + 1 < len(rows) and rows[k + 1].startswith('<details class="trouble">'):
+            k += 1
+            items = []
+            while k < len(rows) and rows[k].startswith('<details class="trouble">'):
+                items.append(rows[k])
+                k += 1
+            merged.append(f'<div class="tpanel" id="{m.group(2)}"><h{m.group(1)} class="tbar">{m.group(3)}</h{m.group(1)}>'
+                          + ''.join(items) + '</div>')
+            continue
+        merged.append(rows[k])
+        k += 1
     return ''.join(merged)
 
 
@@ -716,6 +763,22 @@ CSS_BASE = '\n' + (Path(__file__).resolve().parent / 'user-guide.css').read_text
 CSS = CSS_BASE
 
 TOC_JS = """
+// The arrow beside a guide in the side menu opens or closes its sub-pages.
+document.addEventListener('click', function(e){
+  var b = e.target.closest('.nav-toggle');
+  if (!b) return;
+  var row = b.closest('.nav-parent'), kids = row.nextElementSibling;
+  var open = kids.hidden;
+  kids.hidden = !open;
+  row.classList.toggle('open', open);
+  b.setAttribute('aria-expanded', String(open));
+});
+
+// A printed or saved page shows every troubleshooting answer, open or not.
+addEventListener('beforeprint', function(){
+  document.querySelectorAll('details.trouble').forEach(function(d){d.open=true;});
+});
+
 (function(){
   var links=[].slice.call(document.querySelectorAll('.toc a'));
   if(!links.length||!('IntersectionObserver' in window))return;
@@ -764,7 +827,12 @@ def read_meta(path):
         for l in lines[1:end]:
             if ':' in l:
                 k, v = l.split(':', 1)
-                meta[k.strip()] = v.strip()
+                v = v.strip()
+                # A value holding ": " is quoted so GitHub can read the front
+                # matter; the quotes are not part of the value.
+                if len(v) > 1 and v[0] == v[-1] and v[0] in '"\'':
+                    v = v[1:-1]
+                meta[k.strip()] = v
         body_start = end + 1
     for key in ('title', 'portal', 'section', 'summary'):
         if not meta.get(key):
@@ -777,17 +845,113 @@ def read_meta(path):
 
 
 def nav_html(guides, current):
-    """The left list: every guide, under its section, in SECTIONS order."""
+    """The left list: every guide, under its section, in SECTIONS order. A
+    guide split into sub-pages (theirs say `parent:`) shows them indented
+    under it while the reader is on the guide or one of its sub-pages."""
     out, portal, section = [], None, None
     for g in guides:
+        if g.get('parent'):
+            continue
         if g['portal'] != portal:
             portal, section = g['portal'], None
         if g['section'] != section:
             section = g['section']
             out.append(f'<p class="nav-section">{html.escape(section)}</p>')
-        cls = ' class="on" aria-current="page"' if g['slug'] == current else ''
-        out.append(f'<a href="{g["slug"]}.html"{cls}>{html.escape(g["title"])}</a>')
+        kids = sorted((k for k in guides if k.get('parent') == g['slug']),
+                      key=lambda k: (int(k.get('order', 999)), k['title']))
+        is_open = g['slug'] == current or any(k['slug'] == current for k in kids)
+        attr = ' class="on" aria-current="page"' if g['slug'] == current else ''
+        link = f'<a href="{g["slug"]}.html"{attr}>{html.escape(g["title"])}</a>'
+        if not kids:
+            out.append(link)
+            continue
+        # The name opens the guide; the arrow opens or closes its sub-pages.
+        out.append(f'<div class="nav-parent{" open" if is_open else ""}">{link}'
+                   f'<button type="button" class="nav-toggle" aria-expanded="{str(is_open).lower()}" '
+                   f'aria-label="Show or hide its pages"></button></div>')
+        out.append(f'<div class="nav-kids"{"" if is_open else " hidden"}>')
+        for k in kids:
+            on = ' class="on" aria-current="page"' if k['slug'] == current else ''
+            out.append(f'<a href="{k["slug"]}.html"{on}>{html.escape(k["title"])}</a>')
+        out.append('</div>')
     return ''.join(out)
+
+
+LOCK_ICON = ('<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" '
+             'fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" '
+             'fill="none" stroke="currentColor" stroke-width="1.4"/></svg>')
+
+
+def permission_line(meta):
+    """The permission a page needs, under its summary (`permission:`)."""
+    value = meta.get('permission', '').strip()
+    if not value:
+        return ''
+    if not TOP_ROLE:
+        sys.exit('A guide sets permission:, so product.yml needs top_admin_role: (the role with every permission).')
+    perm = inline(value) if '**' in value else f'<b>{html.escape(value)}</b>'
+    role = html.escape(TOP_ROLE)
+    return (f'<p class="needs">{LOCK_ICON}<span>You need <b>{role}</b>, or a role that includes '
+            f'permission on {perm}.</span></p>')
+
+
+def page_summary(text):
+    """The line under a page's title: "Learn how to add people…". A summary that
+    already starts with "Learn" (a concept page, for example) is left as it is.
+    Cards and the hub show the summary without it."""
+    if text.startswith('Learn '):
+        return text
+    return 'Learn how to ' + text[0].lower() + text[1:]
+
+
+def hatnote(meta):
+    """One line under the summary for a reader who may be on the wrong page
+    (`hatnote:`), such as "Looking to …? See [Page](page.html)." """
+    value = meta.get('hatnote', '').strip()
+    return f'<p class="hatnote">{inline(value)}</p>' if value else ''
+
+
+def parent_crumb(meta, guides):
+    """A sub-page's crumb links back to the guide it belongs to."""
+    parent = next((g for g in guides if g['slug'] == meta.get('parent')), None)
+    if not parent:
+        return ''
+    return f'<span><a href="{parent["slug"]}.html">{html.escape(parent["title"])}</a></span>'
+
+
+def check_links(built):
+    """Warn about a link to a guide page or a heading that does not exist."""
+    pages = {p.stem: p for p in HERE.glob('*.html')}
+    ids = {}
+    for name, page in pages.items():
+        ids[name] = set(re.findall(r'\bid="([^"]+)"', page.read_text(encoding='utf-8')))
+    problems = []
+    for name in built:
+        text = pages[name].read_text(encoding='utf-8')
+        main = text[text.find('<main'):text.find('</main>')]
+        for href in re.findall(r'<a href="([^"]+)"', main):
+            if re.match(r'[a-z]+:|files/|ui/', href):
+                continue
+            target, _, anchor = href.partition('#')
+            target = target[:-5] if target.endswith('.html') else (target or name)
+            if target not in pages:
+                problems.append(f'{name}.html: link to a missing page: {href}')
+            elif anchor and anchor not in ids[target]:
+                problems.append(f'{name}.html: link to a missing heading: {href}')
+    for p in problems:
+        print(f'    warning: {p}')
+    return problems
+
+
+def subpage_cards(meta, guides):
+    """On a guide split into sub-pages: a card for each, with its summary."""
+    kids = sorted((g for g in guides if g.get('parent') == meta['slug']),
+                  key=lambda g: (int(g.get('order', 999)), g['title']))
+    if not kids:
+        return ''
+    cards = ''.join(f'<a class="card" href="{k["slug"]}.html"><b>{html.escape(k["title"])}</b>'
+                    f'<span>{inline(k["summary"])}</span></a>' for k in kids)
+    return f'<h2 id="pages-in-this-guide">Pages in this guide</h2><div class="cards">{cards}</div>'
 
 
 def build(path, guides):
@@ -812,6 +976,7 @@ def build(path, guides):
     footnote_order.clear()
     content = blocks(lines[body_start:])
     content += footnote_section()
+    content += subpage_cards(meta, guides)
     for n, count, start in long_sentences(lines, body_start + 1):
         warnings.append(f'line {n}: a sentence of {count} words (over {MAX_WORDS}): "{start} …"')
     d = last_updated(path)
@@ -862,9 +1027,9 @@ try{{if(window.self!==window.top)document.documentElement.classList.add('embedde
 <div class="layout">
 <nav class="side" aria-label="User guides">{nav_html(guides, meta['slug'])}</nav>
 <main>
-<p class="crumbs"><span>User Guide</span><span>{html.escape(meta['portal'])}</span><span>{html.escape(meta['section'])}</span></p>
+<p class="crumbs"><span>User Guide</span><span>{html.escape(meta['portal'])}</span><span>{html.escape(meta['section'])}</span>{parent_crumb(meta, guides)}</p>
 <h1>{inline(meta['title'])}</h1>
-<p class="summary">{inline(meta['summary'])}</p>
+<p class="summary">{inline(page_summary(meta['summary']))}</p>{hatnote(meta)}{permission_line(meta)}
 {content}
 <p class="updated">Last updated {updated}</p>
 </main>
@@ -900,6 +1065,7 @@ def run(guide_dir, args):
                     key=lambda g: (g['portal'], SECTIONS.index(g['section']),
                                    int(g.get('order', 999)), g['title']))
     ok = all([build(f, guides) for f in files])
+    check_links([f.stem for f in files])
     sys.exit(0 if ok else 1)
 
 

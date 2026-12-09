@@ -7,6 +7,7 @@
 
 name: <Product name>               # required; the hub's title and the guides' header
 owner: <Full name>                 # required; settles open questions and confirms documents
+top_admin_role: <Role name>        # required for user guides: the role with every permission
 
 # Required. The product's repos. The prototype is what the SRS is written from;
 # the live repos are what the user guides describe once the product is built.

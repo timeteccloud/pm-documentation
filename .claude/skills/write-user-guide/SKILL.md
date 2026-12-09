@@ -38,7 +38,7 @@ For several guides at once, or a long first draft, hand the work to the
 2. **One guide per side menu page, one section per task**, so a reader can jump
    straight to the task they need.
 3. **One action per step.** The control's label, letter for letter, in bold;
-   the result after it, in italics.
+   the result on its own line after it. A dialog is one step, its fields sub-steps.
 4. **Write for the reader, not the developer.** Second person, present tense,
    the short common word, no internal terms.
 5. **One name per thing**, spelled as the screen spells it.
@@ -67,8 +67,9 @@ Follow it in this conversation, so the owner can correct the wording as it goes.
 Read the built page as someone who has never seen the product:
 
 - Each step has one action, starts with the verb, and bolds the label exactly as
-  the screen spells it.
-- Each step whose result is not obvious has the result in italics after it.
+  the screen spells it. A dialog's fields are sub-steps under one step.
+- Each step whose result is not obvious has the result on its own line after it; no
+  result only repeats the label just clicked.
 - Every permanent delete or loss of access has a **Warning:** callout.
 - No `it`, `this` or `they` that could point at two things.
 - Every link to another task points at a heading that exists, and every task
@@ -91,4 +92,6 @@ A correction from the owner is a lesson: "Updating these rules" in
 | `references/content-types.md` | What to write for each kind of change, and the layout of each part |
 | `references/screenshots.md` | Which shots, and how to capture and name them |
 | `assets/template.md` | The guide a new page starts from |
+| `assets/template-concept.md` | The concept page (`How … works`) a section's explanation starts from |
+| `assets/template-preview.html` | What `template.md` looks like built. Rebuild it with `python toolkit/user-guide/build_template_preview.py` after changing the template, the builder or the look |
 | `assets/house-style.example.md` | The house style a new product starts from |

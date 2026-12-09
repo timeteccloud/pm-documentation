@@ -27,8 +27,16 @@ summary: One sentence: what the reader can do with this module.
 | `title` | Yes | The page's heading and its name in the left list |
 | `portal` | Yes | The middle crumb above the title |
 | `section` | Yes | The left list's group. Must be one of `user_guide_sections:` in `product.yml`, or the build stops |
-| `summary` | Yes | The grey line under the title, and the page's search description |
+| `summary` | Yes | Starts with a verb: `Add people one at a time, or many at once from a CSV file.` Under the title the build shows it as "Learn how to add people…"; the cards and the hub show it as written. A concept page starts with `Learn` (`Learn who can open which door…`), and the build leaves it as it is |
 | `order` | No | The guide's place within its section |
+| `permission` | No | The module a reader's role needs, as the role editor spells it (`Doors / Access Levels`). Shown under the summary as `You need <top admin role>, or a role that includes permission on <module>.` For several, write them in bold in quotes: `"**Users** and **Schedules**"` |
+| `hatnote` | No | One sentence under the summary for a reader who may be on the wrong page: `Looking to add a door? See [Add a door](add-doors.html#add-a-door).` See "What the reader needs" in `writing-rules.md` |
+| `parent` | No | On a sub-page: the slug of the guide it belongs to. It is listed, indented, under that guide in the side menu, and its crumb links back |
+
+A value that holds a colon followed by a space goes in double quotes
+(`summary: "The order to set up: sites, devices …"`); otherwise GitHub cannot
+read the front matter and shows an error at the top of the file. The quotes
+are not shown on the page.
 
 ## Headings
 
@@ -64,8 +72,7 @@ summary: One sentence: what the reader can do with this module.
 ## Steps and results
 
 ```markdown
-1. Click **Users › Add User**.
-   *The Add user dialog opens.*
+1. Go to **Users › User**, then click **Add User**.
 
    ![The Add user dialog, with Name and Email filled in](ui/manage-users-and-user-groups/add-a-user/02-add-user-dialog.webp)
 
@@ -73,8 +80,14 @@ summary: One sentence: what the reader can do with this module.
 ```
 
 - Numbered and bulleted lists nest by indentation (three spaces under a number).
+  Write every numbered list with numbers (`1.`, `2.`); the page shows a step as
+  a numbered circle, a step inside it as a., b., and one level further as i., ii.
+- Use a numbered list when the order matters, and bullets when it does not (any
+  order, or only the ones the reader needs). A main step's first sentence, its action, is shown in bold;
+  anything after it is regular.
 - **A line that is all italics, right after an action, is the step's result**
-  and gets the result style. Italics inside a sentence are ordinary italics.
+  and gets the result style: a smaller sentence in a softer colour, not italic.
+  Italics inside a sentence are ordinary italics.
 - A blank line followed by an indented screenshot or paragraph stays in the
   same step; it does not end the list.
 - A list keeps its first number (`3.` starts at 3).
@@ -86,8 +99,8 @@ summary: One sentence: what the reader can do with this module.
 ```
 
 - On its own line only. A missing file is a build warning.
-- The alt text is also printed under the shot as its caption, so write it as
-  a caption: what the shot shows, with the control marked.
+- The alt text is for screen readers and is not shown under the shot: say
+  what the shot shows, with the control marked.
 - Shown at half its pixel width, its real on-screen size (shots are captured
   at 2x), never stretched.
 - `[Screenshot: what it will show]` on its own line is a placeholder for a shot
@@ -96,10 +109,44 @@ summary: One sentence: what the reader can do with this module.
 
 How to capture them: `screenshots.md`.
 
+## Concept figures
+
+An `.svg` file placed like a screenshot becomes a concept figure. The builder
+puts the SVG into the page itself, so its text uses the guide's font and its
+colours follow the product's theme.
+
+```markdown
+![Who can open a door](figures/how-door-access-works/who-opens-a-door.svg)
+```
+
+- Files go in `products/<product>/user-guide/figures/<guide>/`, named for what
+  they show.
+- The text in the brackets is the caption: a short title. Leave the brackets
+  empty (`![](…)`) when the heading just above already names the figure, as on
+  a concept page.
+- The `<svg>` takes `class="cf"`, a `viewBox` about 660 wide, `role="img"` and an
+  `aria-label` that says in a sentence what the figure shows.
+- Draw with the shared classes, never fixed colours, so every product's
+  figures take its own colour:
+
+  | Class | For |
+  | --- | --- |
+  | `group` | A dashed box round members, such as a user group |
+  | `box` | A brand-tinted box for the thing in the middle, such as an access level |
+  | `person`, `person on` | A person; `on` fills it in the brand colour for the example person |
+  | `door`, `knob` | A door |
+  | `arrow`, `head` | An arrow and its head (a `<marker>`) |
+  | `neutral`, `granted`, `opens` | Bars: grey, green, brand colour |
+  | `muted`, `small`, `strong`, `on-brand` | Text: grey, small, bold, white on the brand colour |
+
+- Copy the model's icons rather than drawing new ones:
+  `figures/how-door-access-works/` in Sentritec.
+- On a phone the figure shrinks to fit, so keep labels short.
+
 ## Callouts
 
 ```markdown
-> **Important:** Before you begin:
+> **Important:** Prerequisites:
 > - The person must already be a user.
 ```
 
@@ -113,11 +160,11 @@ How to capture them: `screenshots.md`.
 - A callout can hold paragraphs and a list. No callout inside a callout.
 - Which one to use: `content-types.md`.
 
-## Troubleshooting and Good to know
+## Troubleshooting
 
-`#### Troubleshooting` and `#### Good to know` show as small capital labels, not
-headings. Under Troubleshooting, a bold problem line followed by its two
-bullets becomes one card:
+`#### Troubleshooting` (or `###` on a sub-page) and the problems under it show
+as a list, set apart by a dashed line. Each problem is written as a bold line
+followed by its two bullets:
 
 ```markdown
 **I click Create and the dialog stays open**
@@ -126,11 +173,10 @@ bullets becomes one card:
 - **Solution:** Enter the serial number, then click **Create** again.
 ```
 
-In the card, the problem sits in a grey strip in the reader's words: italic,
-in quotation marks the page adds (do not type them). **Cause** and
-**Solution** are small grey labels beside their text (above it on a phone), so
-only UI names stay bold. A Solution can hold numbered steps; they show as small numbers. The
-layout of the entry is in `content-types.md`.
+Each problem is a row with **+** that opens its **Cause** and **Solution**, shown as small grey labels beside their text (above it on a
+phone). A Solution can hold numbered steps. A printed or saved page shows every
+answer. A link to the Troubleshooting heading (`#troubleshooting`) lands on the
+panel. The layout of the entry is in `content-types.md`.
 
 ## Download cards
 
@@ -147,8 +193,8 @@ downloads too, but shows as a plain link.
 
 Pipe tables with a header row and a `| --- |` line. Text formatting works
 inside cells. No merged cells.
-A table is shown in a rounded box with a grey header row; one too wide for a
-phone scrolls inside its box.
+A table is a grid with a light border round every cell and a grey header row.
+One too wide for a phone scrolls sideways on its own; the page does not.
 
 ## Code blocks
 
