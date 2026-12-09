@@ -3,7 +3,7 @@ title: How door access works
 portal: User Admin Portal
 section: Doors and access
 order: 0
-summary: Who can open which door, and when, in two pictures.
+summary: Learn who can open which door, and when, in two pictures.
 ---
 
 Access levels decide who can open a door. A door's schedule and its access level together decide when.

@@ -27,7 +27,7 @@ summary: One sentence: what the reader can do with this module.
 | `title` | Yes | The page's heading and its name in the left list |
 | `portal` | Yes | The middle crumb above the title |
 | `section` | Yes | The left list's group. Must be one of `user_guide_sections:` in `product.yml`, or the build stops |
-| `summary` | Yes | The grey line under the title, and the page's search description |
+| `summary` | Yes | Starts with a verb: `Add people one at a time, or many at once from a CSV file.` Under the title the build shows it as "Learn how to add people…"; the cards and the hub show it as written. A concept page starts with `Learn` (`Learn who can open which door…`), and the build leaves it as it is |
 | `order` | No | The guide's place within its section |
 | `permission` | No | The module a reader's role needs, as the role editor spells it (`Doors / Access Levels`). Shown under the summary as `You need <top admin role>, or a role that includes permission on <module>.` For several, write them in bold in quotes: `"**Users** and **Schedules**"` |
 | `hatnote` | No | One sentence under the summary for a reader who may be on the wrong page: `Looking to add a door? See [Add a door](add-doors.html#add-a-door).` See "What the reader needs" in `writing-rules.md` |

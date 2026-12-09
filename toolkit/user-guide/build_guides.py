@@ -897,6 +897,15 @@ def permission_line(meta):
             f'permission on {perm}.</span></p>')
 
 
+def page_summary(text):
+    """The line under a page's title: "Learn how to add people…". A summary that
+    already starts with "Learn" (a concept page, for example) is left as it is.
+    Cards and the hub show the summary without it."""
+    if text.startswith('Learn '):
+        return text
+    return 'Learn how to ' + text[0].lower() + text[1:]
+
+
 def hatnote(meta):
     """One line under the summary for a reader who may be on the wrong page
     (`hatnote:`), such as "Looking to …? See [Page](page.html)." """
@@ -1024,7 +1033,7 @@ try{{if(window.self!==window.top)document.documentElement.classList.add('embedde
 <main>
 <p class="crumbs"><span>User Guide</span><span>{html.escape(meta['portal'])}</span><span>{html.escape(meta['section'])}</span>{parent_crumb(meta, guides)}</p>
 <h1>{inline(meta['title'])}</h1>
-<p class="summary">{inline(meta['summary'])}</p>{hatnote(meta)}{permission_line(meta)}
+<p class="summary">{inline(page_summary(meta['summary']))}</p>{hatnote(meta)}{permission_line(meta)}
 {content}
 <p class="updated">Last updated {updated}</p>
 </main>
