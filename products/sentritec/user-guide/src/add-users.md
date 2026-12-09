@@ -101,7 +101,10 @@ Import users when you have many people to add at once. Each row of the file beco
 ### Troubleshooting
 
 **Next stays greyed out after I add the file**
-- **Cause:** The file cannot be used. A red message under the drop area gives the reason: **Missing required columns**, **No data rows found in file.** or **Could not read the file. Make sure it is a valid CSV.**
+- **Cause:** The file cannot be used. A red message under the drop area gives the reason:
+  - **Missing required columns**
+  - **No data rows found in file.**
+  - **Could not read the file. Make sure it is a valid CSV.**
 - **Solution:**
   1. Correct the file: keep the column names from the template, add at least one row and save the file as CSV.
   2. Click the delete icon beside the file name, then add the corrected file.

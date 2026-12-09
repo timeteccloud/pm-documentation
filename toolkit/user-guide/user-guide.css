@@ -159,6 +159,9 @@ details.trouble summary::-webkit-details-marker{display:none}
 details.trouble summary::after{content:'+';flex:none;font-size:22px;font-weight:300;line-height:1;color:var(--muted)}
 details.trouble[open] summary::after{content:'\2212'}
 details.trouble summary:hover{color:var(--brand)}
+details.trouble[open] summary{color:var(--brand);font-weight:600}
+details.trouble[open] summary b{font-weight:600}
+details.trouble[open] summary::after{color:var(--brand)}
 details.trouble summary b{font-weight:500}
 details.trouble dl.pair{padding:0 0 14px;font-size:14.5px}
 dl.pair{display:grid;grid-template-columns:86px minmax(0,1fr);gap:6px 14px;margin:0}
