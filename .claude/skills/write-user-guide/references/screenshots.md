@@ -78,7 +78,7 @@ Files go in `user-guide/ui/<guide>/<task>/` (a Getting started guide:
 `ui/<guide>/`), named `NN-what-it-shows.webp`, where NN is the step number.
 
 ```markdown
-![The Add User button, top right of the Users list](ui/manage-users-and-user-groups/add-a-user/03-add-user-button.webp)
+![The Add User dialog filled in for Ali Rahman](ui/manage-users-and-user-groups/add-a-user/02-add-user-dialog.webp)
 ```
 
 The alt text says what the shot shows, for screen readers.

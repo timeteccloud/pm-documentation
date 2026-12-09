@@ -18,7 +18,7 @@ title: Manage users and user groups
 portal: User Admin Portal
 section: Managing people
 order: 1
-summary: One sentence: what the reader can do with this module.
+summary: Add people to Sentritec One and organise them into user groups.
 ---
 ```
 
@@ -73,18 +73,23 @@ are not shown on the page.
 
 ```markdown
 1. Go to **Users › User**, then click **Add User**.
+2. In the **Add User** dialog:
+   1. Enter the person's **First Name**, **Last Name** and **Email**.
+   2. (Optional) In **User Groups**, select each group the person belongs to.
 
-   ![The Add user dialog, with Name and Email filled in](ui/manage-users-and-user-groups/add-a-user/02-add-user-dialog.webp)
+   ![The Add User dialog filled in for Ali Rahman](ui/manage-users-and-user-groups/add-a-user/02-add-user-dialog.webp)
 
-2. In **Name**, enter the person's full name.
+3. Click **Create**.
+   *The person appears at the top of the list.*
 ```
 
 - Numbered and bulleted lists nest by indentation (three spaces under a number).
   Write every numbered list with numbers (`1.`, `2.`); the page shows a step as
   a numbered circle, a step inside it as a., b., and one level further as i., ii.
 - Use a numbered list when the order matters, and bullets when it does not (any
-  order, or only the ones the reader needs). A main step's first sentence, its action, is shown in bold;
-  anything after it is regular.
+  order, or only the ones the reader needs).
+- A main step's first sentence, its action, is shown in bold; anything after
+  it is regular.
 - **A line that is all italics, right after an action, is the step's result**
   and gets the result style: a smaller sentence in a softer colour.
   Italics inside a sentence are ordinary italics.
@@ -173,8 +178,8 @@ followed by its two bullets:
 - **Solution:** Enter the serial number, then click **Create** again.
 ```
 
-Each problem is a row with **+** that opens its **Cause** and **Solution**, shown as small grey labels beside their text (above it on a
-phone). A Solution can hold numbered steps. A printed or saved page shows every
+Each problem is a row with **+** that opens its **Cause** and **Solution**,
+shown as small grey labels beside their text (above it on a phone). A Solution can hold numbered steps. A printed or saved page shows every
 answer. A link to the Troubleshooting heading (`#troubleshooting`) lands on the
 panel. The layout of the entry is in `content-types.md`.
 

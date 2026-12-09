@@ -19,7 +19,7 @@ layouts below; each layout names one.
 | A new side menu page is built | [Guide](#guide) | `src/<slug>.md` | Its section in `product.yml`, the hub entry, Getting started links |
 | A new task on a page that has a guide | [Task](#task) | Under the right `##` group in that page's guide | The `summary:` line, the overview sentence, the shot list |
 | A topic a new admin needs before any one page | [Getting started guide](#getting-started-guide) | The Getting started section | The first-setup guide's order |
-| A task now starts from a file (a CSV template) | [Download card](#download-card) | That task's `Prerequisites:` box | `csv_templates:` in `product.yml`, then run the export |
+| A task now starts from a file (a CSV template) | [Download card](#download-card) | Right after that task's `Prerequisites:` box | `csv_templates:` in `product.yml`, then run the export |
 
 ### Something changed
 
@@ -64,7 +64,7 @@ layouts below; each layout names one.
 
 One per side menu page. Start from `assets/template.md`; the parts and their
 order are in `format-rules.md`.
-Model: `products/sentritec/user-guide/src/manage-devices.md`.
+Model: `products/sentritec/user-guide/src/add-users.md`.
 
 ## Task
 
@@ -79,7 +79,7 @@ what stays, what is sent, how to undo it).
 > **Important:** Prerequisites:
 > - Only what this task needs beyond the page's permission.
 
-1. Click **Users**.
+1. Go to **Users › User**, then click **Add User**.
 2. …
 ```
 
@@ -126,13 +126,13 @@ The bold label is not printed, so the first words must make sense on their own.
 | `> **Important:** …` | Something that blocks the task or changes its result if missed: a prerequisite, a limit, a field that cannot be changed later |
 | `> **Warning:** …` | An action that cannot be undone, or one that removes someone's access. Every permanent delete gets one |
 
-Model of a Warning: `manage-devices.md`, "Decommission a device".
+Model of a Warning: `look-after-devices.md`, "Decommission a device".
 
 ## Download card
 
 When a task starts from a file the app provides (a CSV template), offer the
-same file in the task's `Prerequisites:` box, so the reader can prepare it
-before opening the product. List the files on their own, one per line, never
+same file right after the task's `Prerequisites:` box, so the reader can
+prepare it before opening the product. List the files on their own, one per line, never
 inside a sentence; the build turns the list into cards.
 
 ```markdown
@@ -143,7 +143,7 @@ The copies in `products/<product>/user-guide/files/` are read from the code by
 `python toolkit/user-guide/export_csv_templates.py products/<product>`, never
 retyped. Run it again when a template changes, and add a new template to
 `csv_templates:` in `product.yml`.
-Model: `manage-users-and-user-groups.md`, "Import users from a CSV file".
+Model: `add-users.md`, "Import users from a CSV file".
 
 ## Branching steps
 
@@ -168,7 +168,7 @@ When the steps differ by a choice, a role, a portal or an app.
   otherwise …" sentence.
 - Mark the usual path `(Recommended)` only when the product recommends it.
 
-Model: `manage-doors-and-access-levels.md`, "Manage access levels".
+Model: `manage-access-levels.md`, "Change an access level's doors or user groups".
 
 ## Troubleshooting
 
@@ -187,11 +187,13 @@ After the task's steps and its Next line, for a problem readers often hit.
 
 - Write each problem as a bold line, the way the reader would say it ("I
   can't see the Delete button"), or as the exact error text the screen shows.
-- Give the **Cause** before the **Solution**, in one sentence.
+- Give the **Cause** before the **Solution**, in one sentence. When the screen
+  can show several messages, list them under the Cause, one per line.
+- A Solution with more than one action is numbered steps.
 - Only list causes the product can produce. A cause comes from the code, the
   same as every step.
 
-Model: `manage-users-and-user-groups.md`, "Add a user".
+Model: `add-users.md`, "Add a user".
 
 ## Concept page
 
@@ -206,8 +208,8 @@ and a figure, then where to set each thing.
 - **Where:** one per section at most, listed first in it (`order: 0`), titled
   `How <something> works`. Start from `assets/template-concept.md`.
 - **Linked from** every guide that needs it, with one sentence or a Note:
-  `To see how … decide who gets in, see [How door access works](…).` The guides
-  do not repeat the explanation.
+  `Not sure who can open a door, or when? See [How door access works](…).`
+  The guides do not repeat the explanation.
 - **Figures:** one idea per figure, real names from the demo data and the
   product's example person, a short title as the caption, the full
   description in the figure's `aria-label`. How to draw one: `markdown.md`,
