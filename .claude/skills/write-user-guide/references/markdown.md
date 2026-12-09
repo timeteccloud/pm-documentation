@@ -159,11 +159,11 @@ colours follow the product's theme.
 - A callout can hold paragraphs and a list. No callout inside a callout.
 - Which one to use: `content-types.md`.
 
-## Troubleshooting and Good to know
+## Troubleshooting
 
-`#### Good to know` shows as a small capital label. `#### Troubleshooting` and
-the problems under it show as one panel with a TROUBLESHOOTING bar. Each
-problem is written as a bold line followed by its two bullets:
+`#### Troubleshooting` (or `###` on a sub-page) and the problems under it show
+as a list, set apart by a dashed line. Each problem is written as a bold line
+followed by its two bullets:
 
 ```markdown
 **I click Create and the dialog stays open**
@@ -172,8 +172,7 @@ problem is written as a bold line followed by its two bullets:
 - **Solution:** Enter the serial number, then click **Create** again.
 ```
 
-In the panel, each problem is a row the reader clicks to open its **Cause** and
-**Solution**, shown as small grey labels beside their text (above it on a
+Each problem is a row with **+** that opens its **Cause** and **Solution**, shown as small grey labels beside their text (above it on a
 phone). A Solution can hold numbered steps. A printed or saved page shows every
 answer. A link to the Troubleshooting heading (`#troubleshooting`) lands on the
 panel. The layout of the entry is in `content-types.md`.

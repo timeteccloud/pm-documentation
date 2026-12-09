@@ -28,8 +28,8 @@ When, then what happens as a result. Not a list of the steps.
 > **Important:** Prerequisites:      (only what this task adds)
 > - …
 1. Numbered steps, one action each; a dialog's fields as sub-steps.
+**Next:** …                        <- optional, one line
 #### Troubleshooting               <- optional; problems the reader often hits
-#### Good to know                  <- optional, at most five bullets
 
 ### Import users from a CSV file
 …
@@ -39,8 +39,8 @@ When, then what happens as a result. Not a list of the steps.
   users`, `Manage user groups`), in the order a new admin needs them.
 - **h3** is one task, named as a verb phrase. "On this page" lists h2 and h3,
   so every task is one click away.
-- **h4** (`Troubleshooting`, `Good to know`, `Option A: …`) stays inside the
-  task and out of "On this page". Troubleshooting comes before Good to know.
+- **h4** (`Troubleshooting`, `Option A: …`) stays inside the task and out of
+  "On this page".
 - Start every task from the side menu, even though earlier tasks did too: a
   reader who jumps to a task has not read the ones above it.
 - Link another task on the same page with its heading's anchor:

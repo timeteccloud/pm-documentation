@@ -34,7 +34,8 @@ layouts below; each layout names one.
 | The steps now differ by a choice, a role or a portal | [Branching steps](#branching-steps) | Inside the task | |
 | The same task now exists in the mobile app too | [Branching steps](#branching-steps), one path per app | Inside the task | Mobile screenshots |
 | A new error message, or a problem readers keep hitting | [Troubleshooting](#troubleshooting) | That task | |
-| A surprise, a limit, or what to do next, that the screen does not show | [Good to know](#good-to-know) | That task | At most five bullets |
+| What the reader must do after the task | A [Next](#next) line | That task | One line |
+| A surprise or a limit the screen does not show | The step it belongs to, or [Troubleshooting](#troubleshooting) if readers hit it | That task | |
 | An explanation of how things relate (who can open what, which setting wins) runs past about three sentences | [Concept page](#concept-page) | First in the section | Replace the explanation in each guide with a one-line link |
 
 ### Something removed
@@ -53,8 +54,8 @@ layouts below; each layout names one.
 
 ### Open questions for the owner
 
-1. **A renamed control:** also keep the old name findable, as a Good to know
-   line ("**Add User** was called **New User** before <month year>")? Until the
+1. **A renamed control:** also keep the old name findable, in the step
+   that uses it ("**Add User** was called **New User** before <month year>")? Until the
    owner decides, change the name and add nothing.
 2. **What's new:** a list of guide changes for readers? Until the owner
    decides, there is none.
@@ -83,8 +84,8 @@ what stays, what is sent, how to undo it).
 ```
 
 It goes under the `##` group for what the reader is doing (`Add users`, `Look
-after users`). Then, in order and only if needed: Troubleshooting, then Good to
-know. Model: `manage-devices.md`, "Add a device".
+after users`). Then, only if needed: a Next line, then Troubleshooting. Model:
+`add-users.md`, "Add a user".
 
 ## Getting started guide
 
@@ -172,7 +173,7 @@ Model: `manage-doors-and-access-levels.md`, "Manage access levels".
 
 ## Troubleshooting
 
-After the task's steps, before Good to know, for a problem readers often hit.
+After the task's steps and its Next line, for a problem readers often hit.
 
 ```markdown
 #### Troubleshooting
@@ -215,9 +216,17 @@ and a figure, then where to set each thing.
 
 Model: `how-door-access-works.md`.
 
-## Good to know
+## Next
 
-The task's last part: at most five bullets of facts the screen does not show:
-a surprise (the product does what the reader would not expect), a limit and
-where to go instead, or what to do next. Not what is on screen or in the steps.
-Model: `manage-devices.md`, "Add a device".
+One line after the steps, before Troubleshooting, when the task leaves the
+reader something to do:
+
+```markdown
+**Next:** give the person a credential, such as a keycard. See [Give a user a credential](give-users-credentials.html#give-a-user-a-credential).
+```
+
+There is no Good to know list. A fact the screen does not show goes where the
+reader needs it: in the step whose control it is about (`turn on **Overwrite
+existing users**. It never removes a group.`), or in Troubleshooting when
+readers hit it. Anything else is left out.
+Model: `add-users.md`.

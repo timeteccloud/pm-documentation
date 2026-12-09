@@ -30,15 +30,13 @@ what stays, what is sent, how to undo it). Not a list of the steps.
 3. Click **Save**.
    *What the reader now sees.*
 
+**Next:** what the reader does next, if anything. See [The task](the-guide.html#the-task).
+
 #### Troubleshooting
 
 **The problem, as the reader would say it**
 
 - **Cause:** One sentence.
 - **Solution:** What to do.
-
-#### Good to know
-
-- A fact the reader needs but does not act on.
 
 ### Next task
