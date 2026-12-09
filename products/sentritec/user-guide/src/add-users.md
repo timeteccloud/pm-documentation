@@ -10,12 +10,7 @@ permission: Users
 
 ## Add a user
 
-Add a user when a new person needs to get through your doors. In the same dialog you can also:
-
-- put the person in their user groups
-- limit their access to a set period
-- make them an admin
-- email their invitation
+Add a user when a new person needs to get through your doors. They can open doors once they are in a user group that has access. No invitation email goes out unless you check **Send invitation mailer now**.
 
 > **Important:** Prerequisites:
 > - To add the person to a user group, the group must already exist. See [Create a user group](manage-user-groups.html#create-a-user-group).
@@ -79,11 +74,7 @@ The admin notice tells the person about their admin role. It is not the Sentrite
 
 ## Import users from a CSV file
 
-Import users when you have many people to add at once. Each row of the file becomes one user. In the same import you can also:
-
-- put the users in their user groups
-- give them a start and end date
-- email their invitations
+Import users when you have many people to add at once. Each row of the file becomes one user. By default, each new user gets an invitation email; existing users are left as they are.
 
 > **Important:** Prerequisites:
 > - Every user group named in the file must already exist. See [Create a user group](manage-user-groups.html#create-a-user-group).

@@ -79,7 +79,7 @@ The sentences under a task's heading, before the steps.
   That is not a list of the steps.
 - Never list what the steps contain. The reader sees them a few lines down.
 
-**Use:** `Add a user when a new person needs to get through your doors. They can open doors once they are in a user group that has access. No invitation email goes out unless you choose to send one.`
+**Use:** `Add a user when a new person needs to get through your doors. They can open doors once they are in a user group that has access. No invitation email goes out unless you check **Send invitation mailer now**.`
 **Not:** `Add a user when a new person needs to get through your doors. In the same dialog you can also: put the person in their user groups, limit their access…`
 
 ## UI names

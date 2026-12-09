@@ -144,12 +144,10 @@ Import a group from SCIM when your organisation already keeps the team in its id
 
 ## Delete a user group
 
-Delete a user group when the team it stands for no longer exists, for example a project that has ended.
+Delete a user group when the team it stands for no longer exists, for example a project that has ended. Its members stay in Sentritec One.
 
 > **Important:** Prerequisites:
 > - The group's **Source** must be **Manual**. A group whose **Source** is **SCIM** cannot be deleted in Sentritec One. Delete it in your identity provider.
-
-> **Note:** Deleting a group does not delete its members.
 
 1. In the side menu, click **Users**.
 2. Click the **Group** tab.
