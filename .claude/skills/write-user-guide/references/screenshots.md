@@ -75,4 +75,4 @@ Files go in `user-guide/ui/<guide>/<task>/` (a Getting started guide:
 ![The Add User button, top right of the Users list](ui/manage-users-and-user-groups/add-a-user/03-add-user-button.webp)
 ```
 
-The alt text says what the shot shows; it is also printed as the caption.
+The alt text says what the shot shows, for screen readers; the page shows no caption.

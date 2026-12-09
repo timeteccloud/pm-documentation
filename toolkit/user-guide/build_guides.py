@@ -558,8 +558,9 @@ def blocks(lines):
                     size = f' width="{w // 2}" height="{h // 2}"'
                 except ImportError:
                     pass
-            out.append(f'<figure><img src="{html.escape(src)}"{size} alt="{html.escape(alt)}">'
-                       f'<figcaption>{inline(alt)}</figcaption></figure>')
+            # No caption: the step above already says what the shot shows. The
+            # alt text stays, for screen readers.
+            out.append(f'<figure><img src="{html.escape(src)}"{size} alt="{html.escape(alt)}"></figure>')
             i += 1
             continue
 

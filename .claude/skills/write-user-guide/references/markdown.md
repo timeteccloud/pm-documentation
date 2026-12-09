@@ -98,8 +98,8 @@ are not shown on the page.
 ```
 
 - On its own line only. A missing file is a build warning.
-- The alt text is also printed under the shot as its caption, so write it as
-  a caption: what the shot shows, with the control marked.
+- The alt text is for screen readers and is not shown under the shot: say
+  what the shot shows, with the control marked.
 - Shown at half its pixel width, its real on-screen size (shots are captured
   at 2x), never stretched.
 - `[Screenshot: what it will show]` on its own line is a placeholder for a shot
