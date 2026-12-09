@@ -458,23 +458,6 @@ footnotes = {}          # id -> text, from the guide's [^id]: lines
 footnote_order = []     # ids, in the order the text first refers to them
 
 
-def prerequisite_subtext(inner):
-    """In a Prerequisites box, each item's first sentence is the condition; the
-    rest (why, and where to do it) becomes smaller grey text under it."""
-    def split(m):
-        text = m.group(1)
-        depth = 0
-        for i, ch in enumerate(text):
-            if ch == '<':
-                depth += 1
-            elif ch == '>':
-                depth -= 1
-            elif ch == '.' and depth == 0 and text[i + 1:i + 2] == ' ' and i + 2 < len(text):
-                return (f'<li><p>{text[:i + 1]}<span class="sub">{text[i + 2:]}</span></p>')
-        return m.group(0)
-    return re.sub(r'<li><p>(.*?)</p>', split, inner)
-
-
 def dedent(lines, n):
     return [l[n:] if l[:n].strip() == '' else l.lstrip() for l in lines]
 
@@ -599,8 +582,6 @@ def blocks(lines):
             if m2:
                 quote[0] = first[m2.end():]
             inner = blocks(quote)
-            if quote[0].strip() == 'Prerequisites:':
-                inner = prerequisite_subtext(inner)
             out.append(f'<aside class="callout {kind.lower()}" role="note" aria-label="{kind}">'
                        f'{CALLOUT_ICONS[kind]}<div>{inner}</div></aside>')
             i = j
