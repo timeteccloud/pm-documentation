@@ -71,8 +71,8 @@ figcaption{font-size:13px;color:var(--muted);margin-top:8px}
 .files small{color:var(--muted);font-size:13px}
 .files .dl{width:18px;height:18px;flex:none;color:var(--muted)}
 .files a:hover .dl{color:var(--brand)}
-.callout{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--brand-line);background:var(--brand-soft);border-radius:10px;padding:14px 18px;margin:18px 0;color:var(--ink);font-size:14.5px;line-height:1.65}
-.callout .ic{width:18px;height:18px;flex:none;margin-top:3px;color:var(--brand)}
+.callout{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--brand-line);background:var(--brand-soft);border-radius:10px;padding:14px 18px;margin:18px 0;color:var(--ink);font-size:13.5px;line-height:1.65}
+.callout .ic{width:17px;height:17px;flex:none;margin-top:3px;color:var(--brand)}
 .callout>div{min-width:0}
 .callout.important{border-color:var(--imp-line);background:var(--imp-soft)}
 .callout.important .ic{color:var(--imp)}
@@ -142,7 +142,7 @@ figure.concept svg{display:block;width:100%;height:auto;max-width:680px;margin:0
 .cards .card b{display:block;color:var(--brand);font-weight:600;margin:0 0 4px}
 .cards .card span{display:block;color:var(--muted);font-size:14px;line-height:1.55}
 @media (max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}}
-.callout .sub{display:block;font-size:13px;line-height:1.55;color:var(--muted);margin-top:2px}
+.callout .sub{display:block;font-size:12.5px;line-height:1.55;color:var(--muted);margin-top:2px}
 .tpanel{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:20px 0 16px}
 .tpanel .tbar{margin:0;padding:7px 16px;background:var(--soft);border-bottom:1px solid var(--line);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 details.trouble+details.trouble{border-top:1px solid var(--line)}
