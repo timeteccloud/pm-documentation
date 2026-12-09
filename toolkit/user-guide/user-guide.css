@@ -45,8 +45,9 @@ background:var(--brand);color:#fff;font-weight:600;font-size:14px;display:flex;a
 ol>li::after{content:'';position:absolute;left:14.5px;top:36px;bottom:4px;border-left:1.5px dotted var(--brand-dot)}
 ol>li:last-child::after{display:none}
 ol ol{margin:8px 0 4px}
-ol ol>li{padding:0 0 10px 34px}
-ol ol>li::before{width:22px;height:22px;font-size:12px;top:3px;background:var(--brand-soft);color:var(--brand)}
+ol ol>li{padding:0 0 10px 26px}
+ol ol>li::before{content:counter(step,lower-alpha) '.';display:block;width:auto;height:auto;top:0;border-radius:0;background:none;color:var(--ink);font-weight:600;font-size:inherit}
+ol ol ol>li::before{content:counter(step,lower-roman) '.'}
 ol ol>li::after{display:none}
 li>p{margin:0 0 4px}
 p.result{color:var(--muted)}
