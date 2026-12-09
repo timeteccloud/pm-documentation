@@ -34,7 +34,7 @@ layouts below; each layout names one.
 | The steps now differ by a choice, a role or a portal | [Branching steps](#branching-steps) | Inside the task | |
 | The same task now exists in the mobile app too | [Branching steps](#branching-steps), one path per app | Inside the task | Mobile screenshots |
 | A new error message, or a problem readers keep hitting | [Troubleshooting](#troubleshooting) | That task | |
-| A default or a limit the reader should know but does not act on | [Good to know](#good-to-know) | That task | At most five bullets |
+| A surprise, a limit, or what to do next, that the screen does not show | [Good to know](#good-to-know) | That task | At most five bullets |
 | An explanation of how things relate (who can open what, which setting wins) runs past about three sentences | [Concept page](#concept-page) | First in the section | Replace the explanation in each guide with a one-line link |
 
 ### Something removed
@@ -217,6 +217,7 @@ Model: `how-door-access-works.md`.
 
 ## Good to know
 
-The task's last part: at most five bullets of facts the reader needs but does
-not act on (a default, a limit, where else to change it).
+The task's last part: at most five bullets of facts the screen does not show:
+a surprise (the product does what the reader would not expect), a limit and
+where to go instead, or what to do next. Not what is on screen or in the steps.
 Model: `manage-devices.md`, "Add a device".

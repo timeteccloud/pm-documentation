@@ -115,8 +115,7 @@ Import users when you have many people to add at once. Each row of the file beco
 
 ### Good to know
 
-- Every new user has **Door Access** Enabled. The import never makes anyone an admin. To make a person an admin, edit their details after the import.
+- The import never makes anyone an admin. To make a person an admin, edit their details after the import.
 - A user you do not invite can be invited later: see [Send an invitation](look-after-users.html#send-an-invitation).
-- Overwriting adds the file's user groups to the person's groups. It never removes the person from a group they are already in.
-- Overwriting does not change a user's credentials.
+- Overwriting adds the file's user groups to the person's groups, and never removes a group or changes a credential.
 - The import adds no PIN, keycard or face. To give credentials to many users at once, see [Import credentials from a CSV file](give-users-credentials.html#import-credentials-from-a-csv-file).
