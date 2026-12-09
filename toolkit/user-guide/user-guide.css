@@ -48,6 +48,8 @@ ol>li::before{content:counter(step);position:absolute;left:0;top:0;width:26px;he
 background:var(--brand);color:#fff;font-weight:600;font-size:13px;display:flex;align-items:center;justify-content:center}
 ol>li::after{content:'';position:absolute;left:12.5px;top:32px;bottom:4px;border-left:1.5px dotted var(--brand-dot)}
 ol>li:last-child::after{display:none}
+ol>li>p:first-child{font-weight:600}
+ol ol>li>p:first-child,.trouble ol>li>p:first-child{font-weight:400}
 ol ol{margin:8px 0 4px}
 ol ol>li{padding:0 0 10px 26px}
 ol ol>li::before{content:counter(step,lower-alpha) '.';display:block;width:auto;height:auto;top:0;border-radius:0;background:none;color:var(--ink);font-weight:400;font-size:inherit}

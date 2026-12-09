@@ -83,6 +83,8 @@ are not shown on the page.
 - Numbered and bulleted lists nest by indentation (three spaces under a number).
   Write every numbered list with numbers (`1.`, `2.`); the page shows a step as
   a numbered circle, a step inside it as a., b., and one level further as i., ii.
+- Use a numbered list when the order matters, and bullets when it does not (any
+  order, or only the ones the reader needs). A main step's line is shown in bold.
 - **A line that is all italics, right after an action, is the step's result**
   and gets the result style. Italics inside a sentence are ordinary italics.
 - A blank line followed by an indented screenshot or paragraph stays in the
