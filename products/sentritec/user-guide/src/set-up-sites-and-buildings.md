@@ -12,7 +12,7 @@ permission: Organization
 
 Find a location when you need to check it or change it. Sites opens on the first site in the site list.
 
-1. Click **Sites**.
+1. Go to **Sites**.
    *The Sites page opens, with the first site selected.*
 2. In **Search sites, buildings, floors…**, above the site list, enter part of the name, for example `Level 8`.
    *The site list shows only the locations whose name matches, with the site and building each one is in.*
@@ -39,7 +39,7 @@ Find a location when you need to check it or change it. Sites opens on the first
 
 Add a site for each location your organisation controls. Buildings, floors and doors all go under a site.
 
-1. Click **Sites › Add Site**.
+1. Go to **Sites**, then click **Add Site**.
    *The New Site dialog opens.*
    With no sites yet, click **Add your first site** instead.
 2. In **Site Name**, enter the location's name, for example `Penang Office`.
@@ -75,7 +75,7 @@ Add a site for each location your organisation controls. Buildings, floors and d
 
 Edit a site when its name, address or boundary changes, or to change which unlock methods work there.
 
-1. Click **Sites**.
+1. Go to **Sites**.
 2. In the site list, select the site, for example **KL HQ — Menara TechHub**.
 3. Click the **More actions** icon (the three dots), at the top right beside **Add building**, then click **Edit site**.
    *The Edit Site dialog opens, filled in with the site's details.*
@@ -95,7 +95,7 @@ Add a building for each structure at a site. Sentritec One creates the building'
 > **Important:** Prerequisites:
 > - The site must already exist. See [Add a site](#add-a-site).
 
-1. Click **Sites**.
+1. Go to **Sites**.
 2. In the site list, select the site, for example **KL HQ — Menara TechHub**.
 3. Click **Add building**, at the top right of the site.
    *The Add Building dialog opens. The address, **Latitude** and **Longitude** start with the site's.*
@@ -129,7 +129,7 @@ Add a building for each structure at a site. Sentritec One creates the building'
 
 Edit a building when its name, address, geofence or Wi-Fi allow-list changes.
 
-1. Click **Sites**.
+1. Go to **Sites**.
 2. In the site list, select the building, for example **Tower A**.
 3. Click the **More actions** icon (the three dots), at the top right of the building, then click **Edit building**.
    *The Edit Building dialog opens, filled in with the building's details.*
@@ -149,7 +149,7 @@ The Wi-Fi allow-list names the networks a phone must be on to unlock the buildin
 > **Important:** Prerequisites:
 > - The network must be registered in **Settings › Mobile Restriction › WiFi Networks**, and **WiFi Networks** must be turned on there. Otherwise the Wi-Fi allow-list does not appear.
 
-1. Click **Sites**.
+1. Go to **Sites**.
 2. In the site list, select the building, for example **Tower A**.
    *The building's **Details** panel appears on the right.*
 3. Beside **Wi-Fi allow-list**, click **Add**.

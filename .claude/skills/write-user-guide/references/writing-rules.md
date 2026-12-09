@@ -115,6 +115,7 @@ One verb per kind of control:
 | Control | Verb |
 | --- | --- |
 | Button, link, icon, menu item, tab | **Click** |
+| A page, from the side menu (its path) | **Go to** |
 | Option in a list or dropdown, a row | **Select** |
 | Checkbox | **Check** / **Uncheck** |
 | Switch | **Turn on** / **Turn off** |

@@ -12,7 +12,7 @@ permission: Devices
 
 Rename a device when its name no longer says where it is, for example after the device moves to another door.
 
-1. Click **Devices**.
+1. Go to **Devices**.
 2. On the device's row, click the three dots at the right end of the row.
    *A menu opens.*
 3. Click **Edit**.
@@ -33,7 +33,7 @@ Rename a device when its name no longer says where it is, for example after the 
 
 Sync a device when it has missed changes, for example after it was offline. Syncing sends the latest users and schedules from Sentritec One to the device.
 
-1. Click **Devices**.
+1. Go to **Devices**.
 2. On the device's row, click the three dots at the right end of the row.
    *A menu opens.*
 3. Click **Sync Device**.
@@ -55,7 +55,7 @@ Reboot a device when it stops responding or behaves oddly.
 
 > **Important:** The device is offline for about 30 seconds while it restarts. Anyone who uses its reader during that time is refused.
 
-1. Click **Devices**.
+1. Go to **Devices**.
 2. On the device's row, click the three dots at the right end of the row.
    *A menu opens.*
 
@@ -74,7 +74,7 @@ Decommission a device when it is taken out of service, or moved to another site.
 
 > **Warning:** Decommissioning cannot be undone. The device's doors, readers, AUX inputs and AUX outputs are removed with it, and access through those doors stops straight away. A lockdown scenario, AUX input or AUX output that used them loses that trigger or output. Under **Rules that lose a trigger or an output:**, the dialog lists each one.
 
-1. Click **Devices**.
+1. Go to **Devices**.
 2. On the device's row, click the three dots at the right end of the row.
    *A menu opens.*
 

@@ -15,7 +15,7 @@ Unlock a door from Sentritec One to let someone in who has no credential with th
 > **Important:** Prerequisites:
 > - The door's reader must be **Online**. For an offline door, the lock icon is greyed out.
 
-1. Click **Doors / Access Levels**.
+1. Go to **Doors / Access Levels**.
    *The page opens on the **Doors** tab.*
 2. Click the door's row.
    *The door's details appear in the panel on the right.*
@@ -35,7 +35,7 @@ Unlock a door from Sentritec One to let someone in who has no credential with th
 
 Override a door's schedule to keep the door **Unlocked**, **Locked** or **Access Controlled** for a set time, for example during a delivery.
 
-1. Click **Doors / Access Levels**, then click the door's name.
+1. Go to **Doors / Access Levels**, then click the door's name.
    *The door's page opens on the **Overview** tab.*
 2. Under **Current Schedule**, click **Override**.
    *The Override Door Schedule dialog opens. It shows the door's current schedule.*
@@ -57,7 +57,7 @@ Unlock every door at once, for example to let a crowd through. Every door whose 
 
 > **Warning:** Unlock all opens every online door in your organisation, whatever the search and filters on the Doors tab show.
 
-1. Click **Doors / Access Levels**.
+1. Go to **Doors / Access Levels**.
    *The page opens on the **Doors** tab.*
 2. Click the **Unlock all doors** icon (the open padlock), beside **Search doors…**.
    *The Unlock all doors? dialog opens and gives the number of online doors.*

@@ -12,7 +12,7 @@ permission: Doors / Access Levels
 
 Change a controller's name, timezone or location, turn its tamper alarm on, or find it on the wall.
 
-1. Click **Doors / Access Levels › Controllers**.
+1. Go to **Doors / Access Levels › Controllers**.
    *The list of controllers appears.*
 2. Click the controller's name.
    *The controller's page opens, with the **Ports & Entities**, **Controller Details** and **Readers** cards.*
@@ -40,7 +40,7 @@ Change a controller's name, timezone or location, turn its tamper alarm on, or f
 
 An AUX input is a contact wired to the controller, such as a panic button. An AUX output is a relay the controller switches on, such as a siren.
 
-1. Click **Doors / Access Levels › Controllers**.
+1. Go to **Doors / Access Levels › Controllers**.
 2. On the controller's row, click the **Add Entity** icon (+).
 3. Do one of the following:
 

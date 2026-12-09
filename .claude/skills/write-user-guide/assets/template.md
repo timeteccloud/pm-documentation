@@ -19,16 +19,15 @@ what stays, what is sent, how to undo it). Not a list of the steps.
 > **Important:** Prerequisites:
 > - What this task needs beyond the page's permission (delete if nothing).
 
-1. Click **Page name**.
-2. Click **Button label**.
+1. Go to **Page name › Tab**, then click **Button label**.
    *The Dialog title dialog opens.* (only if its title differs from the button)
 
    ![What the shot shows, with the control marked](ui/task-slug/02-what-it-shows.webp)
 
-3. In the **Dialog title** dialog:
+2. In the **Dialog title** dialog:
    1. Enter the **Field label** and **Field label**.
    2. (Optional) In **Field label**, select an option.
-4. Click **Save**.
+3. Click **Save**.
    *What the reader now sees.*
 
 #### Troubleshooting

@@ -16,7 +16,7 @@ An access level gives its user groups the doors it covers, at the times it allow
 > - The doors must already be on a floor. See [Add a door](add-doors.html#add-a-door).
 > - To assign user groups now, the groups must already exist. See [Create a user group](manage-user-groups.html#create-a-user-group).
 
-1. Click **Doors / Access Levels › Access Levels**.
+1. Go to **Doors / Access Levels › Access Levels**.
    *The list of access levels appears.*
 2. Click **New Level**.
    *The New Access Level dialog opens. Every hour of every day starts as **No Access**.*
@@ -51,7 +51,7 @@ An access level cannot be edited or deleted once it is created. Instead, change 
 1. Do one of the following:
 
    ### Option A: Add a door to an access level, or take it out
-   1. Click **Doors / Access Levels**, then click the door's name.
+   1. Go to **Doors / Access Levels**, then click the door's name.
       *The door's page opens.*
    2. On the **Door Details** card, click the **Edit door** icon (the pencil).
    3. Under **Assign Access Level**, check the level to add the door to it, or uncheck it to take the door out.
@@ -62,7 +62,7 @@ An access level cannot be edited or deleted once it is created. Instead, change 
       *The message **Door "Finance & Legal Entry" updated** appears. The level's count in the **Doors** column changes.*
 
    ### Option B: Give a user group an access level, or take it away
-   1. Click **Users › Group**, then click the **Edit group members** icon (the pencil) on the group's row.
+   1. Go to **Users › Group**, then click the **Edit group members** icon (the pencil) on the group's row.
       *The Edit Group dialog opens.*
    2. Under **Assign Access Levels**, check or uncheck the level.
    3. Click **Save**.

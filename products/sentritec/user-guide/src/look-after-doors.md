@@ -12,7 +12,7 @@ permission: Doors / Access Levels
 
 Find a door to check its status, open its page or unlock it. The Doors tab lists every door that is on a floor, ordered by site, building, floor and name.
 
-1. Click **Doors / Access Levels**.
+1. Go to **Doors / Access Levels**.
    *The page opens on the **Doors** tab. One door is selected, and its details appear in the panel on the right.*
 2. In **Search doors…**, enter part of the door's name, for example `Finance`.
    *The list shows only the doors whose name, site, building, floor or serial number contains what you entered.*
@@ -37,7 +37,7 @@ Each row shows whether the door's reader is **Online** or **Offline**, and wheth
 
 Edit a door when its name, photo, location or access levels change, or to mark it as an emergency exit.
 
-1. Click **Doors / Access Levels**.
+1. Go to **Doors / Access Levels**.
    *The page opens on the **Doors** tab.*
 2. Click the door's name. To find the door, see [Find a door](#find-a-door).
    *The door's page opens on the **Overview** tab.*
@@ -66,7 +66,7 @@ Edit a door when its name, photo, location or access levels change, or to mark i
 
 The lock type, sensors and monitoring are set on the door's controller:
 
-1. Click **Doors / Access Levels › Controllers**, then click the controller's name.
+1. Go to **Doors / Access Levels › Controllers**, then click the controller's name.
    *The controller's page opens. The **Ports & Entities** card lists the doors and AUX entities on it.*
 2. On the **Ports & Entities** card, click the door.
    *The Edit Door dialog opens at **Settings** (Edit In/Out Door for an in/out door), with the same three steps as [Add a door](add-doors.html#add-a-door).*
@@ -84,7 +84,7 @@ A door schedule sets the door's access mode through the week, for example **Unlo
 > **Important:** Prerequisites:
 > - The schedule and the exceptions must already exist. You can also create a schedule from the dialog with **New schedule**.
 
-1. Click **Doors / Access Levels**, then click the door's name.
+1. Go to **Doors / Access Levels**, then click the door's name.
    *The door's page opens on the **Overview** tab.*
 2. Click the **Schedule** tab.
    *The **Door Schedule** and **Door Exception Calendars** cards appear on the left, and **Calendar View** shows the door's week.*
@@ -112,7 +112,7 @@ A door schedule sets the door's access mode through the week, for example **Unlo
 
 Access methods decide how users can unlock the door with the Sentritec Pass app: by Bluetooth near the reader, or remotely from anywhere.
 
-1. Click **Doors / Access Levels**, then click the door's name.
+1. Go to **Doors / Access Levels**, then click the door's name.
    *The door's page opens.*
 2. At the top right of the page, click the **Access methods** icon.
    *The Access methods panel opens on the right.*
@@ -143,7 +143,7 @@ Delete a door when it is removed from the building.
 
 > **Warning:** Deleting a door cannot be undone. Nobody can open the door through Sentritec One any more, and the door is removed from every access level that included it.
 
-1. Click **Doors / Access Levels**, then click the door's name.
+1. Go to **Doors / Access Levels**, then click the door's name.
    *The door's page opens on the **Overview** tab.*
 2. On the **Door Details** card, click the **Delete door** icon (the bin), beside the **Edit door** icon.
    *The Delete door? dialog opens and names the door.*

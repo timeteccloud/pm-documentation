@@ -26,7 +26,7 @@ A site is one location, such as an office, a tower or a campus. Each site has bu
 
 Add them first: every door you add later goes on a floor.
 
-1. Click **Sites › Add Site**.
+1. Go to **Sites**, then click **Add Site**.
 
    ![The Sites page, with the Add Site button at the top right marked](ui/set-up-sentritec-one-for-the-first-time/01-add-site-button.webp)
 
@@ -41,7 +41,7 @@ For the full steps, see [Add a site](set-up-sites-and-buildings.html#add-a-site)
 
 A device is any hardware you connect to Sentritec One, such as a controller or a reader. Adding a device links it to your organisation.
 
-1. Click **Devices › Add Device**.
+1. Go to **Devices**, then click **Add Device**.
 
    ![The Devices page, with the Add Device button at the top right marked](ui/set-up-sentritec-one-for-the-first-time/02-add-device-button.webp)
 
@@ -64,7 +64,7 @@ To open a door, a user needs both:
 - a credential, such as a PIN or a keycard
 - membership of a user group that has an access level
 
-Click **Users**. For the steps, see [Manage users and user groups](manage-users-and-user-groups.html):
+Go to **Users**. For the steps, see [Manage users and user groups](manage-users-and-user-groups.html):
 
 - [Add a user](add-users.html#add-a-user), or [Import users from a CSV file](add-users.html#import-users-from-a-csv-file) for many people at once.
 - [Give a user a credential](give-users-credentials.html#give-a-user-a-credential).
@@ -78,7 +78,7 @@ You add a door on the device it is wired to, and place it on a floor. An access 
 
 To add a door:
 
-1. Click **Doors / Access Levels › Controllers**.
+1. Go to **Doors / Access Levels › Controllers**.
 2. On the device's row, click the **Add Entity** icon (+).
 
    ![The Controllers tab, with the Add Entity icon on the first device marked](ui/set-up-sentritec-one-for-the-first-time/04-add-entity-icon.webp)
@@ -87,7 +87,7 @@ To add a door:
 4. Select **Site** and **Building / floor**.
    *The door appears on the **Doors** tab.*
 
-To add an access level, click **Doors / Access Levels › Access Levels › New Level**. In the **New Access Level** dialog:
+To add an access level, go to **Doors / Access Levels › Access Levels**, then click **New Level**. In the **New Access Level** dialog:
 
 - **Name** and at least one door under **Assign Doors** are required.
 - The schedule grid starts as **No Access** all day, every day. Mark the times the doors can be opened as **Access Granted**.
@@ -106,7 +106,7 @@ A door schedule sets how a door behaves through the week, for example **Unlocked
 
 This step is optional. Without a schedule, a door stays locked. Users unlock it with their credential, during the times their access level allows. This is called **Access Controlled**.
 
-Click **Schedules › Door Schedules › New Schedule**. In the **New Door Schedule** dialog:
+Go to **Schedules › Door Schedules**, then click **New Schedule**. In the **New Door Schedule** dialog:
 
 - Every day starts as **Access Controlled**. To set other times, click a mode above the grid, such as **Unlocked**, then drag across a day from the start time to the end time.
 - To set exact times, click a time block, then change **From** and **To** under **Edit Time Block**.

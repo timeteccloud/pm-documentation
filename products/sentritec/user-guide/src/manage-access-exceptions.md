@@ -18,7 +18,7 @@ For example, an access exception on **Finance & Legal Floor** for one date, with
 > **Important:** Prerequisites:
 > - At least one access level must exist. See [Manage doors and access levels](manage-doors-and-access-levels.html).
 
-1. Click **Schedules › Access Exceptions › New Exception**.
+1. Go to **Schedules › Access Exceptions**, then click **New Exception**.
    *The New Access Exception dialog opens.*
 2. In **Exception name**, enter a name, for example `Gym Refurbishment`.
 3. Under **Date source**, select the dates, the same way as for a door exception: **Custom dates** or **Holiday Calendar**. See [Create a door exception](manage-door-exceptions.html#create-a-door-exception).
@@ -46,7 +46,7 @@ For example, an access exception on **Finance & Legal Floor** for one date, with
 
 ## Edit an access exception
 
-1. Click **Schedules › Access Exceptions**.
+1. Go to **Schedules › Access Exceptions**.
    *The list of access exceptions appears.*
 2. On the exception's row, click the **Edit access exception** icon (the pencil).
    *The Edit Access Exception dialog opens with the exception's name, dates, windows and access levels.*
@@ -61,7 +61,7 @@ For example, an access exception on **Finance & Legal Floor** for one date, with
 
 > **Warning:** Deleting an access exception cannot be undone. On its dates, its access levels grant access in their own hours again.
 
-1. Click **Schedules › Access Exceptions**.
+1. Go to **Schedules › Access Exceptions**.
    *The list of access exceptions appears.*
 2. On the exception's row, click the **Delete access exception** icon (the bin).
    *The Delete "Gym Refurbishment"? dialog opens.*

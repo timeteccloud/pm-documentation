@@ -16,7 +16,7 @@ Create a door schedule to set how one or more doors behave each day of the week,
 > **Important:** Prerequisites:
 > - Your doors must be added to Sentritec One. You assign the schedule to them. See [Add a door](add-doors.html#add-a-door).
 
-1. Click **Schedules › Door Schedules › New Schedule**.
+1. Go to **Schedules › Door Schedules**, then click **New Schedule**.
    *The New Door Schedule dialog opens. Every day shows one **Access Controlled** time block, from 12:00 AM to 11:59 PM.*
 2. In **Schedule Name**, enter a name, for example `Finance Floor Hours`. **Create** stays greyed out until you enter it.
 3. Above the grid, beside **Access Mode**, click the access mode to add, for example **Unlocked**.
@@ -53,7 +53,7 @@ Create a door schedule to set how one or more doors behave each day of the week,
 
 Edit a door schedule to change its hours or the doors that follow it. The change applies to every door assigned to the schedule.
 
-1. Click **Schedules › Door Schedules**.
+1. Go to **Schedules › Door Schedules**.
    *The list of door schedules appears.*
 2. On the schedule's row, click the **Edit schedule** icon (the pencil).
    *The Edit Door Schedule dialog opens with the schedule's name, time blocks and doors.*
@@ -74,7 +74,7 @@ Delete a door schedule when no door needs it any more.
 
 > **Warning:** Deleting a door schedule cannot be undone. Every door that followed it goes back to **Access Controlled** at all times: a door that was **Locked** at night can then be opened with a credential, and a door that was **Unlocked** needs one.
 
-1. Click **Schedules › Door Schedules**.
+1. Go to **Schedules › Door Schedules**.
    *The list of door schedules appears.*
 2. On the schedule's row, click the **Delete schedule** icon (the bin).
    *The Delete "Finance Floor Hours"? dialog opens. If the schedule applies to doors, it says how many, for example **Currently applied to 4 doors.***

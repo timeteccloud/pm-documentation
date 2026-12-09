@@ -17,7 +17,7 @@ This guide covers every task on the Audit Trail page. To open the page, click **
 
 Find an event when you need to know who made a change, or when. The list filters by user, role, module, action and source.
 
-1. Click **Reports › Audit Trail**.
+1. Go to **Reports › Audit Trail**.
    *The Audit Trail page opens. The list shows 15 events to a page.*
 2. Use the box under a column heading. Enter part of a name, or check each value to show.
    *The list shows only the rows that match every filter you set.*
@@ -51,7 +51,7 @@ Find an event when you need to know who made a change, or when. The list filters
 
 Export the audit trail when you need the record outside Sentritec One, for example to keep it or to share it with an auditor.
 
-1. Click **Reports › Audit Trail**.
+1. Go to **Reports › Audit Trail**.
 2. Click **Export to Excel**, at the top right of the page.
    *The file downloads, and a message gives the number of events, for example **Exported 12 events to Excel**.*
 

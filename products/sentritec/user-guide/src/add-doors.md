@@ -17,7 +17,7 @@ Add a door on the controller it is wired to. A **Door** uses the controller's bu
 > - The controller must be added to Sentritec One. A controller appears on the **Controllers** tab once it is added on the Devices page. See [Manage devices](manage-devices.html).
 > - The controller must have a free relay and a free port. A controller with no room has its **Add Entity** icon greyed out. Point at the icon to see the reason, for example **No available relay or input**.
 
-1. Click **Doors / Access Levels › Controllers**.
+1. Go to **Doors / Access Levels › Controllers**.
    *The list of controllers appears. Each row shows the controller's status and the doors and AUX inputs on it.*
 2. On the controller's row, click the **Add Entity** icon (+), at the right end of the row.
    *The Add Entity dialog opens with four types: **Door**, **In/Out door**, **AUX input** and **AUX output**. A type that cannot be added on this controller is greyed out and shows the reason, for example **No free relay.***

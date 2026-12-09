@@ -16,7 +16,7 @@ A door exception sets what selected doors do on selected dates, in place of thei
 > - Your doors must be added to Sentritec One. You assign the exception to them. See [Add a door](add-doors.html#add-a-door).
 > - To take the dates from a holiday calendar, the calendar must exist. See [Import a holiday calendar](manage-holidays.html#import-a-holiday-calendar).
 
-1. Click **Schedules › Door Exceptions › New Exception**.
+1. Go to **Schedules › Door Exceptions**, then click **New Exception**.
    *The New Door Exception dialog opens.*
 2. In **Exception name**, enter a name, for example `Office Renovation`.
 3. Under **Date source**, select where the dates come from:
@@ -47,7 +47,7 @@ A door exception sets what selected doors do on selected dates, in place of thei
 
 ## Edit a door exception
 
-1. Click **Schedules › Door Exceptions**.
+1. Go to **Schedules › Door Exceptions**.
    *The list of door exceptions appears.*
 2. On the exception's row, click the **Edit exception** icon (the pencil).
    *The Edit Door Exception dialog opens with the exception's name, dates, time blocks and doors.*
@@ -64,7 +64,7 @@ To find an exception, enter its name in **Search door exceptions…**, or select
 
 > **Warning:** Deleting a door exception cannot be undone. On its dates, its doors follow their door schedule again.
 
-1. Click **Schedules › Door Exceptions**.
+1. Go to **Schedules › Door Exceptions**.
    *The list of door exceptions appears.*
 2. On the exception's row, click the **Delete exception** icon (the bin).
    *The Delete "Office Renovation"? dialog opens.*

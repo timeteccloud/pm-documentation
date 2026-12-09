@@ -32,7 +32,7 @@ Expired and revoked keys stay in the list, so you can see who had access and whe
 
 Issue a key for each visitor, for example a supplier coming to a meeting. Access ends by itself when the key's end time passes.
 
-1. Click **Temporary Keys › Add Temp Key**.
+1. Go to **Temporary Keys**, then click **Add Temp Key**.
    *The Add Temp Key dialog opens. **Valid From** is one hour from now, and **Valid To** is one day after that.*
 2. In **Guest Name**, enter the visitor's name, for example `Andrew Lim`.
 3. (Optional) In **Purpose**, enter the reason for the visit, for example `Supplier meeting`.
@@ -61,7 +61,7 @@ If **Valid From** is not before **Valid To**, both are outlined in red and the k
 
 Share the key so the visitor has the PIN before they arrive. The same dialog shows the QR code, for a visitor at the front desk.
 
-1. Click **Temporary Keys**.
+1. Go to **Temporary Keys**.
    *The list of keys appears.*
 2. On the key's row, click the **View temporary key** icon (the QR code), at the right end of the row.
    *The Temporary Key dialog opens. It shows the visitor's name and email, the QR code, the PIN, and the key's **Validity**, **Access Level**, **Host** and **Purpose**.*
@@ -84,7 +84,7 @@ Share the key so the visitor has the PIN before they arrive. The same dialog sho
 
 Find a key to check its status or share it again. The list shows 10 keys to a page.
 
-1. Click **Temporary Keys**.
+1. Go to **Temporary Keys**.
    *The list of keys appears.*
 2. In the box under the **Name** column heading, enter part of the visitor's name, for example `Andrew`.
    *The list shows only the keys whose visitor name or purpose contains what you entered.*
@@ -124,7 +124,7 @@ Revoke a key when the visit is cancelled or ends early, or when the QR code or P
 
 > **Warning:** Revoking a key cannot be undone. The visitor's QR code and PIN stop working at every reader straight away. To give the visitor access again, issue a new key.
 
-1. Click **Temporary Keys**.
+1. Go to **Temporary Keys**.
    *The list of keys appears.*
 2. Do one of the following:
 
@@ -153,7 +153,7 @@ A revoked key stays in the list. Its **View temporary key** icon still opens its
 
 The settings decide whether temporary keys are in use in your organisation, who can issue them and which access levels they can give.
 
-1. Click **Temporary Keys**.
+1. Go to **Temporary Keys**.
    *The list of keys appears.*
 2. Click the **Temporary Keys settings** icon (the sliders), beside **Add Temp Key**.
    *The Temporary Keys settings panel opens on the right. A note at the top says that temporary keys only work on **Access Core Pro** and **Face Core** readers.*

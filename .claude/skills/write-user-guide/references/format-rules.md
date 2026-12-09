@@ -95,9 +95,11 @@ export it). Length alone is not a reason.
   (a., b., …). Plain fields with nothing to explain share one sub-step:
   `Enter the person's **First Name**, **Last Name** and **Email**.`
 - The steps then show the shape of the task: get there, fill in, save.
-- The first step of a task is the side menu item or its path:
-  `Click **Devices › Add Device**.` (The path already starts at the side menu,
-  so "In the side menu" is not written.)
+- The first step of a task goes to the page, by its side menu path, then
+  clicks the button that starts the task:
+  `Go to **Schedules › Door Schedules**, then click **New Schedule**.`
+  (The path already starts at the side menu, so "In the side menu" is not
+  written. "Go to" covers the clicks along the path; "click" is the action.)
 - The result goes on its own line after the action, in italics: what opens,
   appears or changes. Leave it out when it only repeats the label just clicked
   (see "Results" in `writing-rules.md`).

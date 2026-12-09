@@ -14,7 +14,7 @@ Delete a location when your organisation no longer uses it, for example a closed
 
 > **Warning:** Deleting a location cannot be undone. Deleting a site also deletes its buildings and their floors. Deleting a building also deletes its floors. Floor plans are deleted with their floors.
 
-1. Click **Sites**.
+1. Go to **Sites**.
 2. In the site list, select the site, building or floor, for example **Training Centre**.
 3. Click the **More actions** icon (the three dots), at the top right, then click **Delete site**, **Delete building** or **Delete floor**.
    *The Delete building? dialog opens. It names what is deleted with the location, for example **2 floors**.*

@@ -15,7 +15,7 @@ A user group is a list of people and the access levels they share. Every member 
 > **Important:** Prerequisites:
 > - At least one user must exist. A group needs at least one member. See [Add a user](add-users.html#add-a-user).
 
-1. Click **Users › Group › New Group**.
+1. Go to **Users › Group**, then click **New Group**.
 2. In **Name**, enter a name for the group, for example `Finance Team`.
 3. Under **Users**, check each person you want in the group.
    To find someone, enter their name or email in **Search by name or email…**. To add every person in the list, check **Select all**.
@@ -36,7 +36,7 @@ Add users to a group when people who already exist in Sentritec One need the doo
 > **Important:** Prerequisites:
 > - The people must already be users, and the groups must already exist. See [Add a user](add-users.html#add-a-user) and [Create a user group](#create-a-user-group).
 
-1. Click **Users › User**.
+1. Go to **Users › User**.
 2. Do one of the following:
 
    ### Option A: Add several users at once
@@ -77,7 +77,7 @@ Edit a user group when people join or leave a team, or when the team needs diffe
 > **Important:** Prerequisites:
 > - The group must already exist. See [Create a user group](#create-a-user-group).
 
-1. Click **Users › Group**.
+1. Go to **Users › Group**.
 2. On the group's row, click the **Edit group members** icon (the pencil).
    *The Edit Group dialog opens. Under the title, it shows how many members the group has.*
    Another way: click the group's name, then click the **Edit group** icon (the pencil) on the **Group Details** card.
@@ -110,7 +110,7 @@ Edit a user group when people join or leave a team, or when the team needs diffe
 
 Import a group from SCIM when your organisation already keeps the team in its identity provider. The group's name and members come from the identity provider; you give the group its access levels in Sentritec One.
 
-1. Click **Users › Group**.
+1. Go to **Users › Group**.
 2. Click the arrow beside **New Group**.
    *A menu opens below the button.*
 3. Click **Import SCIM Group**.
@@ -142,7 +142,7 @@ Delete a user group when the team it stands for no longer exists, for example a 
 > **Important:** Prerequisites:
 > - The group's **Source** must be **Manual**. A group whose **Source** is **SCIM** cannot be deleted in Sentritec One. Delete it in your identity provider.
 
-1. Click **Users › Group**.
+1. Go to **Users › Group**.
 2. On the group's row, click the **More actions** icon (the three dots), for example on **Project Phoenix**.
    *A menu opens.*
 3. Click **Delete group**.

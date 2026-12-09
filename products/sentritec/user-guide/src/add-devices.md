@@ -17,7 +17,7 @@ Add a device when new hardware is installed at one of your sites. You enter the 
 > - the device powered on and connected
 > - the serial number on the device's label
 
-1. Click **Devices › Add Device**.
+1. Go to **Devices**, then click **Add Device**.
    *The Add Device dialog opens on the **Manual Entry** tab.*
 2. In **Serial number**, enter the serial number exactly as the label shows it, for example `SNTC-CR-100310`.
 3. In **Device name**, enter a name that says where the device is, for example `Level 12 Lift Lobby`.
@@ -55,7 +55,7 @@ Import devices when you have many to add at once, for example when an installer 
 
 - [claim-devices-template.csv](files/claim-devices-template.csv) - The same file as **Download CSV template** in the dialog
 
-1. Click **Devices › Add Device**.
+1. Go to **Devices**, then click **Add Device**.
    *The Add Device dialog opens on the **Manual Entry** tab.*
 2. Click **Import CSV**.
 3. Click **Download CSV template**.

@@ -12,7 +12,7 @@ permission: Users
 
 Find a user when you need to check or change one person's access. The User list filters by name, email, role, status and more, and each name opens that person's details page.
 
-1. Click **Users › User**.
+1. Go to **Users › User**.
    *The list of users appears, 10 to a page.*
 2. In the box under the **User** column heading, enter part of the person's name or email, for example `Ali`.
    *The list shows only the users whose name or email contains what you entered.*
@@ -55,7 +55,7 @@ The invitation email lets a person download the Sentritec Pass app and sign in w
 > **Important:** Prerequisites:
 > - The person must already be in the User list. See [Add a user](add-users.html#add-a-user).
 
-1. Click **Users › User**.
+1. Go to **Users › User**.
 2. Do one of the following:
 
    ### Option A: Invite one person from the list
@@ -104,7 +104,7 @@ Edit a user when a person's details change, when they move to another team, or w
 > **Important:** Prerequisites:
 > - The user must have been added in Sentritec One. A user whose **Source** is SCIM is managed by your identity provider. Change their details there.
 
-1. Click **Users › User**.
+1. Go to **Users › User**.
 2. Click the person's name. To find the person, see [Find a user](#find-a-user).
    *The person's details page opens.*
 3. Do one of the following:
@@ -174,7 +174,7 @@ Delete a user when a person leaves your organisation and will not come back. You
 > **Important:** Prerequisites:
 > - The user must have been added in Sentritec One. A user whose **Source** is SCIM is managed by your identity provider. Remove them there.
 
-1. Click **Users › User**.
+1. Go to **Users › User**.
 2. Do one of the following:
 
    ### Option A: Delete one person from the list

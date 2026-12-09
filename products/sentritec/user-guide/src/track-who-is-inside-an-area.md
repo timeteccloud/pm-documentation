@@ -17,7 +17,7 @@ Add an area when you need to know who is inside a space, or to stop people passi
 > **Important:** Prerequisites:
 > - The area's doors must already be on a floor of the site. See [Place doors on a floor plan](set-up-floors-and-floor-plans.html#place-doors-on-a-floor-plan).
 
-1. Click **Sites**.
+1. Go to **Sites**.
 2. In the site list, select the site, for example **KL HQ — Menara TechHub**.
 3. In the **Areas** list, below the map, click **Add area**.
    *The Configure Area panel opens on the right. **Site** shows the selected site.*
@@ -67,7 +67,7 @@ Add an area when you need to know who is inside a space, or to stop people passi
 
 Open an area to see who is inside it and who is in violation, and to correct the count when someone left without badging out.
 
-1. Click **Sites**.
+1. Go to **Sites**.
 2. In the site list, select the site, for example **KL HQ — Menara TechHub**.
 3. In the **Areas** list, select the area, for example **Lobby Area**.
    *The area's page opens on the **People Inside** tab. It lists each person inside, with their user groups, the time they entered and the door.*
@@ -101,7 +101,7 @@ Open an area to see who is inside it and who is in violation, and to correct the
 
 Edit an area when its doors change, or to change how anti-passback works.
 
-1. Click **Sites**.
+1. Go to **Sites**.
 2. In the site list, select the site, then in the **Areas** list select the area, for example **Lobby Area**.
    *The area's page opens.*
 3. Click **Edit**, at the top right.
@@ -120,7 +120,7 @@ Delete an area when you no longer need to track the space. Its doors are not del
 
 > **Warning:** Deleting an area cannot be undone. Its count of who is inside and its violations are deleted with it.
 
-1. Click **Sites**.
+1. Go to **Sites**.
 2. In the site list, select the site, then in the **Areas** list select the area, for example **Lobby Area**.
    *The area's page opens.*
 3. Click **Delete**, at the top right.

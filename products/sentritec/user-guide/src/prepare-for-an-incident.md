@@ -15,7 +15,7 @@ A lockdown scenario is decided in advance, so nobody has to decide in an inciden
 > **Important:** Prerequisites:
 > - The doors must already be on a floor, and the user groups must already exist.
 
-1. Click **Doors / Access Levels › Lockdowns**.
+1. Go to **Doors / Access Levels › Lockdowns**.
    *The list of lockdown scenarios appears.*
 2. Click **New Lockdown**.
    *The Create Lockdown Scenario dialog opens.*
@@ -40,7 +40,7 @@ If **Lockdown Name** is empty, no door is checked, or **Can activate lockdown** 
 
 > **Warning:** Only one lockdown is active at a time. Activating a scenario while another is active releases the other, with no separate dialog.
 
-1. Click **Doors / Access Levels › Lockdowns**, then click the scenario's row.
+1. Go to **Doors / Access Levels › Lockdowns**, then click the scenario's row.
    *The scenario's doors appear in the panel on the right.*
 2. In the panel, click **Activate**.
    *The Activate Lockdown dialog opens and lists each site with its number of doors.*
@@ -58,7 +58,7 @@ To end the lockdown, click **Release** in the panel or in the header, then click
 
 ## Edit, duplicate or delete a lockdown scenario
 
-1. Click **Doors / Access Levels › Lockdowns**, then click the scenario's row.
+1. Go to **Doors / Access Levels › Lockdowns**, then click the scenario's row.
    *The scenario appears in the panel on the right.*
 2. In the panel, click the **More actions** icon (the three dots), beside **Activate**.
    *A menu opens with **Edit**, **Duplicate** and **Delete**.*

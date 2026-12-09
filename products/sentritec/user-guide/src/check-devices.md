@@ -12,7 +12,7 @@ permission: Devices
 
 Find a device when you need to check one device's status or act on it. The list filters by door, status, firmware, site and floor.
 
-1. Click **Devices**.
+1. Go to **Devices**.
    *The Devices page opens. The list shows 10 devices to a page.*
 2. (Optional) To show one kind of device, click a card above the list, for example **Offline**.
    *The card is highlighted, and the list shows only those devices. Click the card again to show every device.*
@@ -59,7 +59,7 @@ Find a device when you need to check one device's status or act on it. The list 
 
 View a device's details to check where it is installed, its firmware and its license.
 
-1. Click **Devices**.
+1. Go to **Devices**.
 2. Click the device's row, for example **Reception Reader**. To find the device, see [Find a device](#find-a-device).
    *The device's details dialog opens, with the device's name and model as its title.*
 
@@ -82,7 +82,7 @@ The dialog shows:
 
 View a device's configuration when you or your installer need its network details or the settings stored on it.
 
-1. Click **Devices**.
+1. Go to **Devices**.
 2. On the device's row, click the three dots at the right end of the row.
    *A menu opens.*
 

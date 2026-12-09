@@ -24,7 +24,7 @@ Use the side menu to go to any page. Each time you open or reload Sentritec One,
 
 2. To show every name at once, click the Sentritec logo at the top of the side menu. When you point at the logo, **Expand menu** appears.
    *The side menu widens. The pages are grouped under **Configuration** and **Access Control**, with **Reports** and **Settings** at the bottom.*
-3. Click **Reports** or **Settings**.
+3. Go to **Reports** or **Settings**.
    *Its pages appear below it.*
    To hide them, click it again.
 4. To show icons only again, click the collapse icon beside the logo.

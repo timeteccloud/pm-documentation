@@ -14,7 +14,7 @@ The **Holidays** tab shows one holiday calendar for one year. Select the calenda
 
 A holiday calendar is a named list of holidays for one place, such as one office. Import one to start from a country's public holidays, then remove the days your organisation does not observe.
 
-1. Click **Schedules › Holidays › Import Calendar**.
+1. Go to **Schedules › Holidays**, then click **Import Calendar**.
    *The New Holiday Calendar dialog opens.*
 2. In **Calendar name**, enter a name for the place, for example `Penang Office`.
 3. Select the **Country** and the **Year**.
@@ -42,7 +42,7 @@ A holiday calendar is a named list of holidays for one place, such as one office
 
 Add a holiday by hand for a day the import does not include, such as a company day off.
 
-1. Click **Schedules › Holidays**.
+1. Go to **Schedules › Holidays**.
    *The holidays of the first calendar appear.*
 2. In the calendar list above the table, select the calendar, for example **HQ Kuala Lumpur**.
 3. Click **Add Holiday**.
@@ -63,7 +63,7 @@ Add a holiday by hand for a day the import does not include, such as a company d
 
 Turn a holiday off when your organisation works on that day this year. The holiday stays in the calendar, but no exception runs on it.
 
-1. Click **Schedules › Holidays**.
+1. Go to **Schedules › Holidays**.
 2. Select the calendar and the year above the table.
 3. On the holiday's row, turn off the switch under **Status**.
    *The holiday becomes Inactive. Door exceptions and access exceptions that follow this calendar no longer run on its date.*
@@ -74,7 +74,7 @@ To turn the holiday back on, turn on the switch.
 
 ## Edit a holiday
 
-1. Click **Schedules › Holidays**.
+1. Go to **Schedules › Holidays**.
 2. Select the calendar and the year above the table.
 3. On the holiday's row, click the **Edit holiday** icon (the pencil).
 
@@ -88,7 +88,7 @@ To turn the holiday back on, turn on the switch.
 
 > **Warning:** Deleting a holiday cannot be undone. Exceptions that follow its calendar no longer run on its date. Exceptions with **Custom dates** on that date stay in place.
 
-1. Click **Schedules › Holidays**.
+1. Go to **Schedules › Holidays**.
 2. Select the calendar and the year above the table.
 3. On the holiday's row, click the **Delete holiday** icon (the bin).
    *The Delete "Company Day"? dialog opens.*

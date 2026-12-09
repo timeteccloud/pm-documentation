@@ -15,7 +15,7 @@ Add a user when a new person needs to get through your doors. They can open door
 > **Important:** Prerequisites:
 > - To add the person to a user group, the group must already exist. See [Create a user group](manage-user-groups.html#create-a-user-group).
 
-1. Click **Users › User › Add User**.
+1. Go to **Users › User**, then click **Add User**.
 
    ![The side menu, with the Users icon marked](ui/manage-users-and-user-groups/add-a-user/01-users-in-side-menu.webp)
 
@@ -71,7 +71,7 @@ Import users when you have many people to add at once. Each row of the file beco
 
 - [users_template.csv](files/users_template.csv) - The same file as **Download template** in the dialog
 
-1. Click **Users › User**.
+1. Go to **Users › User**.
 2. Click **Import › Import users (CSV)**.
    *The Import Users dialog opens at Step 1 of 3 — Upload.*
 

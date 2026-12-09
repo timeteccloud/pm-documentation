@@ -72,8 +72,7 @@ are not shown on the page.
 ## Steps and results
 
 ```markdown
-1. Click **Users › Add User**.
-   *The Add user dialog opens.*
+1. Go to **Users › User**, then click **Add User**.
 
    ![The Add user dialog, with Name and Email filled in](ui/manage-users-and-user-groups/add-a-user/02-add-user-dialog.webp)
 
