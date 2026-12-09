@@ -18,7 +18,6 @@ A user group is a list of people and the access levels they share. Every member 
 1. In the side menu, click **Users**.
    *The Users page opens on the User tab.*
 2. Click the **Group** tab, then click **New Group**.
-   *The New Group dialog opens.*
 3. In **Name**, enter a name for the group, for example `Finance Team`.
 4. Under **Users**, check each person you want in the group.
    To find someone, enter their name or email in **Search by name or email…**. To add every person in the list, check **Select all**.
@@ -42,7 +41,6 @@ Add users to a group when people who already exist in Sentritec One need the doo
 > - The people must already be users, and the groups must already exist. See [Add a user](add-users.html#add-a-user) and [Create a user group](#create-a-user-group).
 
 1. In the side menu, click **Users**.
-   *The Users page opens.*
 2. Click the **User** tab.
 3. Do one of the following:
 
@@ -50,7 +48,6 @@ Add users to a group when people who already exist in Sentritec One need the doo
    1. Check the box at the start of each person's row.
       *A bar appears above the list, showing how many rows are selected.*
    2. In the bar, click the **Assign to group** icon.
-      *The Assign to group dialog opens.*
 
       ![Three users checked, with the Assign to group icon marked in the bar above the list](ui/manage-users-and-user-groups/add-users-to-a-group/03-assign-to-group-icon.webp)
 
@@ -86,7 +83,6 @@ Edit a user group when people join or leave a team, or when the team needs diffe
 > - The group must already exist. See [Create a user group](#create-a-user-group).
 
 1. In the side menu, click **Users**.
-   *The Users page opens.*
 2. Click the **Group** tab.
 3. On the group's row, click the **Edit group members** icon (the pencil).
    *The Edit Group dialog opens. Under the title, it shows how many members the group has.*
@@ -121,7 +117,6 @@ Edit a user group when people join or leave a team, or when the team needs diffe
 Import a group from SCIM when your organisation already keeps the team in its identity provider. The group's name and members come from the identity provider; you give the group its access levels in Sentritec One.
 
 1. In the side menu, click **Users**.
-   *The Users page opens.*
 2. Click the **Group** tab.
 3. Click the arrow beside **New Group**.
    *A menu opens below the button.*
@@ -157,7 +152,6 @@ Delete a user group when the team it stands for no longer exists, for example a 
 > **Note:** Deleting a group does not delete its members.
 
 1. In the side menu, click **Users**.
-   *The Users page opens.*
 2. Click the **Group** tab.
 3. On the group's row, click the **More actions** icon (the three dots), for example on **Project Phoenix**.
    *A menu opens.*

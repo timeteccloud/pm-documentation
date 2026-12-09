@@ -95,7 +95,8 @@ export it). Length alone is not a reason.
   `Click **Devices › Add Device**.` (The path already starts at the side menu,
   so "In the side menu" is not written.)
 - The result goes on its own line after the action, in italics: what opens,
-  appears or changes.
+  appears or changes. Leave it out when it only repeats the label just clicked
+  (see "Results" in `writing-rules.md`).
 - A field step names the field and what to enter:
   `In **Email**, enter the person's work email.`
 - Required fields are named as required: `**Name** and **Email** are required.`

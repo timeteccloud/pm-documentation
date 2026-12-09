@@ -106,6 +106,12 @@ One verb per kind of control:
 ## Results
 
 - A result is in italics, on its own line after the action.
+- Write a result only when it tells the reader something the click does not:
+  a dialog or page whose title differs from what they clicked, a default they
+  will see, a message, or a change in the list.
+  **Use:** `Click **New Exception**.` then `*The New Door Exception dialog opens.*`
+  **Not:** `Click **Users**.` then `*The Users page opens.*` The page has the
+  name they just clicked, and the screenshot shows it.
 - Name what opens, appears or changes: "*The Edit role dialog opens.*"
 - A status is written with what it means for the reader:
   "*Ali's status changes to Inactive. He can no longer open doors.*"

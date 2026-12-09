@@ -16,7 +16,6 @@ A credential is what a person shows at a door: a **Pin**, a **Keycard**, their f
 > - The person must already be a user. See [Add a user](add-users.html#add-a-user).
 
 1. In the side menu, click **Users**.
-   *The Users page opens.*
 2. On the **User** tab, click the person's name.
    *The person's details page opens on the **Credentials** tab. The tab shows the number of credentials the person holds, for example **Credentials (0)**.*
 
@@ -26,7 +25,6 @@ A credential is what a person shows at a door: a **Pin**, a **Keycard**, their f
 
    ### Option A: Set a PIN
    1. On the **Pin** row, click the **Set Pin** icon (+).
-      *The Set Pin dialog opens.*
    2. Enter 4 to 6 digits. To have Sentritec One make up a 6-digit PIN, click the **Generate random Pin** icon instead.
 
       ![The Set Pin dialog with a 6-digit PIN and the Generate random Pin icon beside it](ui/manage-users-and-user-groups/give-a-user-a-credential/03-set-pin-dialog.webp)
@@ -86,7 +84,6 @@ Import credentials when many users need a PIN, a keycard or a face photo at the 
 - [credentials_template.csv](files/credentials_template.csv) - The same file as **Download template** in the dialog
 
 1. In the side menu, click **Users**.
-   *The Users page opens.*
 2. On the **User** tab, click **Import › Import credentials (CSV)**.
    *The Import Credentials dialog opens at Step 1 of 3 — Upload.*
 

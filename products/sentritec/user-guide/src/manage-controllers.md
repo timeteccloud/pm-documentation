@@ -42,7 +42,6 @@ An AUX input is a contact wired to the controller, such as a panic button. An AU
 
 1. Click **Doors / Access Levels › Controllers**.
 2. On the controller's row, click the **Add Entity** icon (+).
-   *The Add Entity dialog opens.*
 3. Do one of the following:
 
    ### Option A: Add an AUX input

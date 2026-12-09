@@ -46,7 +46,6 @@ Add a holiday by hand for a day the import does not include, such as a company d
    *The holidays of the first calendar appear.*
 2. In the calendar list above the table, select the calendar, for example **HQ Kuala Lumpur**.
 3. Click **Add Holiday**.
-   *The Add Holiday dialog opens.*
 4. (Optional) In **Calendars**, select each calendar the holiday belongs to. The calendar on screen is already selected. **Calendars** appears only when you have more than one calendar.
 5. In **Name**, enter the holiday's name, for example `Company Day`.
 
@@ -80,7 +79,6 @@ To turn the holiday back on, turn on the switch.
 1. Click **Schedules › Holidays**.
 2. Select the calendar and the year above the table.
 3. On the holiday's row, click the **Edit holiday** icon (the pencil).
-   *The Edit Holiday dialog opens.*
 
    ![The Holidays tab, with the Edit holiday icon on the New Year's Day row marked](ui/manage-schedules/edit-a-holiday/03-edit-holiday-icon.webp)
 

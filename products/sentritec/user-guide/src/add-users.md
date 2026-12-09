@@ -21,14 +21,12 @@ Add a user when a new person needs to get through your doors. In the same dialog
 > - To add the person to a user group, the group must already exist. See [Create a user group](manage-user-groups.html#create-a-user-group).
 
 1. In the side menu, click **Users**.
-   *The Users page opens.*
 
    ![The side menu, with the Users icon marked](ui/manage-users-and-user-groups/add-a-user/01-users-in-side-menu.webp)
 
 2. Click the **User** tab.
    *The list of users appears.*
 3. Click **Add User**, at the top right of the list.
-   *The Add User dialog opens.*
 4. In **First Name**, enter the person's first name, for example `Ali`.
 5. In **Last Name**, enter the person's last name, for example `Rahman`.
 6. In **Email**, enter the person's email address, for example `ali.rahman@example.com`.
@@ -94,7 +92,6 @@ Import users when you have many people to add at once. Each row of the file beco
 - [users_template.csv](files/users_template.csv) - The same file as **Download template** in the dialog
 
 1. In the side menu, click **Users**.
-   *The Users page opens.*
 2. On the **User** tab, click **Import › Import users (CSV)**.
    *The Import Users dialog opens at Step 1 of 3 — Upload.*
 

@@ -20,7 +20,6 @@ You open the page from the menu under your name, at the top right of every page.
    ![The menu under your name, with My Profile marked](ui/manage-your-profile/01-my-profile-menu.webp)
 
 2. Click **My Profile**.
-   *The **My Profile** page opens.*
 
    ![The My Profile page: your name and role on the left, Account Details and Security on the right](ui/manage-your-profile/02-my-profile-page.webp)
 
@@ -49,7 +48,6 @@ Change your password when you think someone else knows it, or when you want a ne
 1. At the top right of any page, click your name.
    *A menu opens.*
 2. Click **My Profile**.
-   *The **My Profile** page opens.*
 3. Under **Security**, in **Current Password**, enter the password you use now.
 4. In **New Password**, enter your new password.
 5. In **Confirm New Password**, enter the new password again.

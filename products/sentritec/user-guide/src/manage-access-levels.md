@@ -54,7 +54,6 @@ An access level cannot be edited or deleted once it is created. Instead, change 
    1. Click **Doors / Access Levels**, then click the door's name.
       *The door's page opens.*
    2. On the **Door Details** card, click the **Edit door** icon (the pencil).
-      *The Edit door dialog opens.*
    3. Under **Assign Access Level**, check the level to add the door to it, or uncheck it to take the door out.
 
       ![The Edit door dialog for Finance & Legal Entry, with the Assign Access Level card marked](ui/manage-doors-and-access-levels/change-an-access-levels-doors-or-user-groups/03-assign-access-level.webp)

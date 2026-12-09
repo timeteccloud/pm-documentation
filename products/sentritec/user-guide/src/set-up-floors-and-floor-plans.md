@@ -13,7 +13,6 @@ permission: Organization
 Manage a building's floors to rename them, add or delete a floor, put them in order, or upload many floor plans at once. Nothing is saved until you click **Save**.
 
 1. Click **Sites**.
-   *The Sites page opens.*
 2. In the site list, select the building, for example **Tower A**.
 3. Click the **More actions** icon (the three dots), at the top right of the building, then click **Manage floors**.
    *The Manage floors dialog opens. Each floor is a card with its tag, its name and its floor plan, from the top floor down.*
@@ -49,11 +48,9 @@ Manage a building's floors to rename them, add or delete a floor, put them in or
 Edit one floor to rename it, change its tag, or upload, replace or remove its floor plan.
 
 1. Click **Sites**.
-   *The Sites page opens.*
 2. In the site list, select the building, then the floor, for example **Tower A** then **Level 8 — HR & People Ops**.
    *The floor plan appears on the right.*
 3. Click the **More actions** icon (the three dots), at the top right of the floor, then click **Edit floor**.
-   *The Edit floor dialog opens.*
 
    ![The Edit floor dialog for Level 8 — HR & People Ops, with its tag and floor plan](ui/manage-sites-buildings-and-floors/edit-a-floor/03-edit-floor-dialog.webp)
 
@@ -72,7 +69,6 @@ Pin each door where it is on the floor plan, so anyone looking at the plan can f
 > - The doors must already be on this floor. A door is added, and marked as an emergency exit, on the **Doors / Access Levels** page. See [Manage doors and access levels](manage-doors-and-access-levels.html).
 
 1. Click **Sites**.
-   *The Sites page opens.*
 2. In the site list, select the building, then the floor, for example **Tower A** then **Level 8 — HR & People Ops**.
    *The floor plan appears, with **Manage doors** at its top left.*
 3. Click **Manage doors**.

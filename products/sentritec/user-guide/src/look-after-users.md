@@ -13,7 +13,6 @@ permission: Users
 Find a user when you need to check or change one person's access. The User list filters by name, email, role, status and more, and each name opens that person's details page.
 
 1. In the side menu, click **Users**.
-   *The Users page opens.*
 2. Click the **User** tab.
    *The list of users appears, 10 to a page.*
 3. In the box under the **User** column heading, enter part of the person's name or email, for example `Ali`.
@@ -58,7 +57,6 @@ The invitation email lets a person download the Sentritec Pass app and sign in w
 > - The person must already be in the User list. See [Add a user](add-users.html#add-a-user).
 
 1. In the side menu, click **Users**.
-   *The Users page opens.*
 2. Click the **User** tab.
    *The list of users appears.*
 3. Do one of the following:
@@ -110,7 +108,6 @@ Edit a user when a person's details change, when they move to another team, or w
 > - The user must have been added in Sentritec One. A user whose **Source** is SCIM is managed by your identity provider. Change their details there.
 
 1. In the side menu, click **Users**.
-   *The Users page opens.*
 2. On the **User** tab, click the person's name. To find the person, see [Find a user](#find-a-user).
    *The person's details page opens.*
 3. Do one of the following:
@@ -181,7 +178,6 @@ Delete a user when a person leaves your organisation and will not come back. You
 > - The user must have been added in Sentritec One. A user whose **Source** is SCIM is managed by your identity provider. Remove them there.
 
 1. In the side menu, click **Users**.
-   *The Users page opens.*
 2. Click the **User** tab.
    *The list of users appears.*
 3. Do one of the following:

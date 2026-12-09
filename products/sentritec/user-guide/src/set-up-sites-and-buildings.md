@@ -76,7 +76,6 @@ Add a site for each location your organisation controls. Buildings, floors and d
 Edit a site when its name, address or boundary changes, or to change which unlock methods work there.
 
 1. Click **Sites**.
-   *The Sites page opens.*
 2. In the site list, select the site, for example **KL HQ — Menara TechHub**.
 3. Click the **More actions** icon (the three dots), at the top right beside **Add building**, then click **Edit site**.
    *The Edit Site dialog opens, filled in with the site's details.*
@@ -97,7 +96,6 @@ Add a building for each structure at a site. Sentritec One creates the building'
 > - The site must already exist. See [Add a site](#add-a-site).
 
 1. Click **Sites**.
-   *The Sites page opens.*
 2. In the site list, select the site, for example **KL HQ — Menara TechHub**.
 3. Click **Add building**, at the top right of the site.
    *The Add Building dialog opens. The address, **Latitude** and **Longitude** start with the site's.*
@@ -132,7 +130,6 @@ Add a building for each structure at a site. Sentritec One creates the building'
 Edit a building when its name, address, geofence or Wi-Fi allow-list changes.
 
 1. Click **Sites**.
-   *The Sites page opens.*
 2. In the site list, select the building, for example **Tower A**.
 3. Click the **More actions** icon (the three dots), at the top right of the building, then click **Edit building**.
    *The Edit Building dialog opens, filled in with the building's details.*
@@ -153,7 +150,6 @@ The Wi-Fi allow-list names the networks a phone must be on to unlock the buildin
 > - The network must be registered in **Settings › Mobile Restriction › WiFi Networks**, and **WiFi Networks** must be turned on there. Otherwise the Wi-Fi allow-list does not appear.
 
 1. Click **Sites**.
-   *The Sites page opens.*
 2. In the site list, select the building, for example **Tower A**.
    *The building's **Details** panel appears on the right.*
 3. Beside **Wi-Fi allow-list**, click **Add**.

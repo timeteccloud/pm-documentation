@@ -68,7 +68,8 @@ Read the built page as someone who has never seen the product:
 
 - Each step has one action, starts with the verb, and bolds the label exactly as
   the screen spells it.
-- Each step whose result is not obvious has the result in italics after it.
+- Each step whose result is not obvious has the result in italics after it; no
+  result only repeats the label just clicked.
 - Every permanent delete or loss of access has a **Warning:** callout.
 - No `it`, `this` or `they` that could point at two things.
 - Every link to another task points at a heading that exists, and every task
