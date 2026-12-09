@@ -10,7 +10,7 @@ permission: Users
 
 ## Add a user
 
-Add a user when a new person needs to get through your doors. They can open doors once they are in a user group that has access. No invitation email goes out unless you check **Send invitation mailer now**.
+Add a user when a new person needs to get through your doors. They can open doors once they have a credential, such as a keycard, and a user group with an access level.
 
 > **Important:** Prerequisites:
 > - To add the person to a user group, the group must already exist. See [Create a user group](manage-user-groups.html#create-a-user-group).
@@ -32,7 +32,7 @@ Add a user when a new person needs to get through your doors. They can open door
 ### Troubleshooting
 
 **I click Create and the dialog stays open**
-- **Cause:** A field outlined in red is empty or not valid: a required field is empty, the email address is not valid, **End date** is empty or before **Start date**, or **Role** is empty.
+- **Cause:** A field outlined in red is empty or not valid. For example, the email address is not valid, or **End date** is before **Start date**.
 - **Solution:**
   1. Correct each field outlined in red.
   2. Click **Create** again.
@@ -43,7 +43,6 @@ Add a user when a new person needs to get through your doors. They can open door
 
 ### Good to know
 
-- A new user cannot open any door yet. They first need a credential, such as a PIN or a keycard, and membership of a user group that has an access level.
 - **Full Access Admin** is listed in **Role** only when you are a Full Access Admin yourself.
 - **Start date** shows today's date. To start access on a later day, change it before you click **Create**: it cannot be changed after the user is created.
 - A user who is Not invited can be invited later: see [Send an invitation](look-after-users.html#send-an-invitation). Once the person signs in to the Sentritec Pass app, their Status changes from Pending to Active.
@@ -59,16 +58,14 @@ Import users when you have many people to add at once. Each row of the file beco
 
 - [users_template.csv](files/users_template.csv) - The same file as **Download template** in the dialog
 
-1. Go to **Users › User**.
-2. Click **Import › Import users (CSV)**.
+1. Go to **Users › User**, then click **Import › Import users (CSV)**.
    *The Import Users dialog opens at Step 1 of 3 — Upload.*
 
    ![The Import menu open, with Import users (CSV) marked](ui/manage-users-and-user-groups/import-users-from-a-csv-file/02-import-users-menu-item.webp)
 
-3. Click **Download template**.
-   *The file users_template.csv downloads. It holds the column names and three example rows.*
-4. In the template, replace the example rows with one row per person, then save the file as CSV.
-   `first_name`, `last_name` and `email` are required in every row. The columns are:
+2. Click **Download template**.
+   *The file users_template.csv downloads, with the column names and three example rows.*
+3. In the template, replace the example rows with one row per person, then save the file as CSV. The columns are:
 
    | Column | What to enter | Example |
    | --- | --- | --- |
@@ -80,31 +77,25 @@ Import users when you have many people to add at once. Each row of the file beco
    | `start_date` | The first day of access, written DD-MM-YYYY. | `01-12-2026` |
    | `end_date` | The last day of access, written DD-MM-YYYY. | `31-05-2027` |
 
-5. Drag the file onto **Drop CSV file here**, or click **Browse files** and select the file.
+4. Drag the file onto **Drop CSV file here**, or click **Browse files** and select the file.
    *The file's name and size appear in place of the drop area, and **Next** becomes available.*
-6. Click **Next**.
-   *Step 2 of 3 — Configure appears.*
-   1. (Optional) To update people who are already users, turn on **Overwrite existing users**. It is off by default. New users are created either way.
-   2. Under **Send invitation mailer**, select who receives the invitation email. **Send to new users only** is selected by default.
 
-   | Option | Who receives the invitation |
-   | --- | --- |
-   | **Send to all users in the CSV** | Every person in the file, new or existing |
-   | **Send to new users only** | Only the people the import creates |
-   | **Don't send invitations** | Nobody. You can invite each person later from the User list. |
+> **Warning:** With **Overwrite existing users** turned on, a row's `start_date` and `end_date` replace the dates of the user it matches. An earlier `end_date` shortens that person's access.
+
+5. Click **Next**.
+   *Step 2 of 3 — Configure appears.*
+   1. (Optional) To update people who are already users, turn on **Overwrite existing users**.
+   2. Under **Send invitation mailer**, select who receives the invitation email.
 
    ![Step 2 of 3 — Configure, with the Overwrite existing users switch marked](ui/manage-users-and-user-groups/import-users-from-a-csv-file/06-configure-step.webp)
 
-7. Click **Next**.
-   *Step 3 of 3 — Review appears. If every row can be imported, a green banner counts the users to import. If some rows cannot be imported, a yellow banner counts them, and the table lists each of those rows with its **Reason**.*
-   When some rows cannot be imported, click **Show all rows** to see every row. A row that updates an existing user shows **Update** in its **Status** column.
+6. Click **Next**.
+   *Step 3 of 3 — Review appears. It lists any rows that cannot be imported, each with its **Reason**.*
 
    ![Step 3 of 3 — Review, with two rows that will not be imported and their reasons](ui/manage-users-and-user-groups/import-users-from-a-csv-file/07-review-step.webp)
 
-8. Click **Create**.
-   *The dialog closes and an Importing message appears for a few seconds. Then the **Import complete** dialog shows how many users were imported, updated and not imported, and whether the invitation emails were sent. The new users appear in the User list.*
-
-> **Warning:** With **Overwrite existing users** turned on, a row's `start_date` and `end_date` replace the dates of the user it matches. An earlier `end_date` shortens that person's access.
+7. Click **Create**.
+   *The **Import complete** dialog shows how many users were imported, updated and not imported.*
 
 ### Troubleshooting
 
@@ -115,17 +106,17 @@ Import users when you have many people to add at once. Each row of the file beco
   2. Click the delete icon beside the file name, then add the corrected file.
 
 **Some rows were not imported**
-- **Cause:** Each of those rows has a problem the Review step names in **Reason**, for example **Unknown group: Finanse**, **Duplicate email in file** or **start_date must be DD-MM-YYYY**. A row for a person who is already a user shows **Email already exists** when **Overwrite existing users** is off.
+- **Cause:** Each of those rows has a problem, named in **Reason**: for example **Unknown group: Finanse** or **Duplicate email in file**. With **Overwrite existing users** off, a row for an existing user shows **Email already exists**.
 - **Solution:**
   1. In the **Import complete** dialog, click **Download CSV**.
      *The file users_import_errors.csv downloads. It holds only the rows that were not imported. The values to fix are blank, and the `_errors` column gives each reason.*
   2. Fill in the blank values and save the file.
-  3. Import the corrected file, starting again from step 2.
+  3. Import the corrected file, starting again from step 1.
 
 ### Good to know
 
 - Every new user has **Door Access** Enabled. The import never makes anyone an admin. To make a person an admin, edit their details after the import.
-- A user who receives the invitation has the Status Pending. A user who does not has the Status Not invited, and can be invited later from their row in the list.
+- A user you do not invite can be invited later: see [Send an invitation](look-after-users.html#send-an-invitation).
 - Overwriting adds the file's user groups to the person's groups. It never removes the person from a group they are already in.
 - Overwriting does not change a user's credentials.
 - The import adds no PIN, keycard or face. To give credentials to many users at once, see [Import credentials from a CSV file](give-users-credentials.html#import-credentials-from-a-csv-file).
