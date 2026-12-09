@@ -25,9 +25,6 @@ A credential is what a person shows at a door: a **Pin**, a **Keycard**, their f
    ### Option A: Set a PIN
    1. On the **Pin** row, click the **Set Pin** icon (+).
    2. Enter 4 to 6 digits. To have Sentritec One make up a 6-digit PIN, click the **Generate random Pin** icon instead.
-
-      ![The Set Pin dialog with a 6-digit PIN and the Generate random Pin icon beside it](ui/manage-users-and-user-groups/give-a-user-a-credential/03-set-pin-dialog.webp)
-
    3. Click **Save**.
       *The PIN's digits appear on the **Pin** row.*
 
@@ -73,9 +70,6 @@ Import credentials when many users need a PIN, a keycard or a face photo at once
 
 1. Go to **Users › User**, then click **Import › Import credentials (CSV)**.
    *The Import Credentials dialog opens at Step 1 of 3 — Upload.*
-
-   ![The Import menu open, with Import credentials (CSV) marked](ui/manage-users-and-user-groups/import-credentials-from-a-csv-file/02-import-credentials-menu-item.webp)
-
 2. Click **Download template**.
    *The file credentials_template.csv downloads, with the column names and example rows.*
 3. In the template, replace the example rows with one row per user, then save the file as CSV.

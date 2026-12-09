@@ -202,13 +202,6 @@ SHOTS = {
              wait=4000),
     ],
     'import-credentials-from-a-csv-file': [
-        # Step 2: the Import menu open, Import credentials (CSV) marked.
-        dict(file='02-import-credentials-menu-item.webp',
-             route='/user-admin/users',
-             steps=[CLICK_TEXT('Import', 'button')],
-             crop=(1150, 120, 1732, 330),
-             mark=(212, 135, 452, 191),
-             wait=4000),
         # Step 6: Step 2 of 3 - Review, one row that cannot be imported.
         dict(file='06-review-step.webp',
              route='/user-admin/users',
@@ -226,13 +219,6 @@ SHOTS = {
              steps=["(()=>true)()"],
              crop=(88, 80, 1732, 810),
              mark=(318, 78, 446, 122),
-             wait=4000),
-        # Option A: the Set Pin dialog with a generated Pin.
-        dict(file='03-set-pin-dialog.webp',
-             route='/user-admin/users/u1',
-             steps=[CLICK('button[aria-label="Set Pin"]'),
-                    CLICK('button[aria-label="Generate random Pin"]')],
-             crop_el='.MuiDialog-paper',
              wait=4000),
         # Option B: the Add new keycard dialog with a scanned UID.
         dict(file='03-add-new-keycard-dialog.webp',

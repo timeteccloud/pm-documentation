@@ -6,24 +6,30 @@ shot.
 
 ## Which shots
 
-**Every task has at least one screenshot.** Readers want to see the screen they
-are looking for. Each task (each h3 in a page guide, each section in a Getting
-started guide) shows:
+Add a shot only when the reader cannot do the step from the words alone. Every
+shot must be recaptured when the screen changes, so a shot that does not help
+is upkeep for nothing. A task can have none.
 
-- the main dialog or page the task works in, once, and
-- the control the reader must find, marked with the red box, when it is small
-  or hidden (an icon, a row menu, a control inside a menu).
+Worth a shot:
 
-Leave out, because they add upkeep without helping:
+- **The task's main dialog or form, once**, filled in with the example data,
+  so the reader can compare it field by field.
+- **A control the words cannot point to**, marked with the red box: an icon
+  with no label, something that appears only on hover, a control in a row's
+  menu.
+- **A result the reader must read or check**, not just notice, such as a
+  review step listing the rows that will not be imported.
 
-- confirmation dialogs (the step already quotes their title and button)
-- a second shot of the same dialog or page in the same task
-- results the step already describes, unless the result is a screen
-  the reader has not seen yet
+Not worth a shot:
 
-Every screenshot must be recaptured when the screen changes, so keep to what
-the reader needs. Delete a shot's `SHOTS` entry and its file when the guide
-stops using it.
+- getting to the page: the side menu, tabs, page titles ("Find your way
+  around" covers them once)
+- a button or menu item with a text label: the step names it
+- a small dialog with one or two obvious fields the step already describes
+- confirmation dialogs and messages: the step quotes them
+- a second shot of the same dialog or page, or one shot per sub-step
+
+Delete a shot's `SHOTS` entry and its file when the guide stops using it.
 
 ## Where they come from
 
