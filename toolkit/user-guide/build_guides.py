@@ -902,7 +902,7 @@ def hatnote(meta):
     (`hatnote:`), such as "Looking to …? See [Page](page.html)." """
     value = meta.get('hatnote', '').strip()
     if value.endswith(').'):
-        value = value[:-1]          # the link ends with an arrow, not a full stop
+        value = value[:-1]          # the link ends with an icon, not a full stop
     return f'<p class="hatnote">{inline(value)}</p>' if value else ''
 
 
