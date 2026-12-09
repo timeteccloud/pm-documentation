@@ -53,6 +53,10 @@ house style.
   **Use:** `Not sure who can open a door, or when? See [How door access works](…).`
   **Not:** `[How door access works](…) explains how access levels and door schedules decide who gets in.`
   The reader does not know the terms yet; the page they are pointed to explains them.
+- A page that readers often mistake for another gets a `hatnote:` in its front
+  matter: one pointer, in one sentence, shown under the summary. Only where the
+  mix-up is real, and never more than one per page.
+  **Use:** `hatnote: Looking to change when people can get in on selected dates? See [Manage access exceptions](…).`
 - Only requirements go in the box. Facts about the page (its tabs, how to open
   it) go in the overview.
 

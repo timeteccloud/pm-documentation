@@ -30,6 +30,7 @@ summary: One sentence: what the reader can do with this module.
 | `summary` | Yes | The grey line under the title, and the page's search description |
 | `order` | No | The guide's place within its section |
 | `permission` | No | The module a reader's role needs, as the role editor spells it (`Doors / Access Levels`). Shown under the summary as `You need <top admin role>, or a role that includes permission on <module>.` For several, write them in bold in quotes: `"**Users** and **Schedules**"` |
+| `hatnote` | No | One sentence under the summary for a reader who may be on the wrong page: `Looking to add a door? See [Add a door](add-doors.html#add-a-door).` See "What the reader needs" in `writing-rules.md` |
 | `parent` | No | On a sub-page: the slug of the guide it belongs to. It is listed, indented, under that guide in the side menu, and its crumb links back |
 
 A value that holds a colon followed by a space goes in double quotes

@@ -6,6 +6,7 @@ parent: manage-devices
 order: 1
 summary: Link a controller or reader to your organisation, or many at once from a CSV file.
 permission: Devices
+hatnote: Looking to add a door? See [Add a door](add-doors.html#add-a-door).
 ---
 
 ## Add a device

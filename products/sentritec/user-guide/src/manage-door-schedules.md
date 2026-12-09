@@ -6,6 +6,7 @@ parent: manage-schedules
 order: 1
 summary: Set how doors behave on each day of the week.
 permission: Schedules
+hatnote: Looking to change when people can get in on selected dates? See [Manage access exceptions](manage-access-exceptions.html).
 ---
 
 ## Create a door schedule

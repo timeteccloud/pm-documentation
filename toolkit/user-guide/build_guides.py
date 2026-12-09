@@ -897,6 +897,13 @@ def permission_line(meta):
             f'permission on {perm}.</span></p>')
 
 
+def hatnote(meta):
+    """One line under the summary for a reader who may be on the wrong page
+    (`hatnote:`), such as "Looking to …? See [Page](page.html)." """
+    value = meta.get('hatnote', '').strip()
+    return f'<p class="hatnote">{inline(value)}</p>' if value else ''
+
+
 def parent_crumb(meta, guides):
     """A sub-page's crumb links back to the guide it belongs to."""
     parent = next((g for g in guides if g['slug'] == meta.get('parent')), None)
@@ -1015,7 +1022,7 @@ try{{if(window.self!==window.top)document.documentElement.classList.add('embedde
 <main>
 <p class="crumbs"><span>User Guide</span><span>{html.escape(meta['portal'])}</span><span>{html.escape(meta['section'])}</span>{parent_crumb(meta, guides)}</p>
 <h1>{inline(meta['title'])}</h1>
-<p class="summary">{inline(meta['summary'])}</p>{permission_line(meta)}
+<p class="summary">{inline(meta['summary'])}</p>{hatnote(meta)}{permission_line(meta)}
 {content}
 <p class="updated">Last updated {updated}</p>
 </main>

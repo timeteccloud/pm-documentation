@@ -6,6 +6,7 @@ parent: manage-schedules
 order: 3
 summary: Change when an access level grants access on selected dates.
 permission: Schedules
+hatnote: Looking to change what a door does, such as keeping it unlocked? See [Manage door schedules](manage-door-schedules.html).
 ---
 
 ## Create an access exception
