@@ -65,6 +65,23 @@ house style.
 **Use:** `Prerequisites:` · `- Each device must be powered on, with its serial number to hand.`
 **Not:** `- You need the serial number … - You need a list of …`
 
+## A task's opening
+
+The sentences under a task's heading, before the steps.
+
+- First, when the reader does this task.
+- Then what happens as a result, if the steps do not show it: what changes,
+  what stays, what is sent and to whom, and how to undo it if it can be undone.
+  One or two sentences; every fact comes from the code.
+- An action that cannot be undone is said once, in its **Warning:** callout
+  (see `content-types.md`), not again in the opening.
+- A task the reader can do more than one way lists the ways (see "Choices").
+  That is not a list of the steps.
+- Never list what the steps contain. The reader sees them a few lines down.
+
+**Use:** `Add a user when a new person needs to get through your doors. They can open doors once they are in a user group that has access. No invitation email goes out unless you choose to send one.`
+**Not:** `Add a user when a new person needs to get through your doors. In the same dialog you can also: put the person in their user groups, limit their access…`
+
 ## UI names
 
 - Bold every UI label, letter for letter as the screen spells it: **Add User**,
@@ -163,6 +180,11 @@ future tense result :: \bwill (appear|open|show|be)\b :: present tense: appears 
 ## Updating these rules
 
 When a product's owner corrects a guide's wording, the correction is a lesson.
+
+Before writing it down, search every file in `references/`, `assets/` and the
+product's house style for the topic. Change the rule that is already there
+rather than adding a second one, and fix any example or template line the
+change contradicts.
 
 1. **It holds for any product** → add it here, as an example under the rule it
    belongs to. A new rule only when no existing rule covers it; at most three

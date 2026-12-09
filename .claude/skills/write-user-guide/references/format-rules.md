@@ -24,7 +24,7 @@ Overview: one or two sentences. What the page is for.
 ## Add users                       <- a group of related tasks (h2)
 
 ### Add a user                     <- one task (h3)
-One sentence: when and why.
+When, then what happens as a result. Not a list of the steps.
 > **Important:** Prerequisites:      (only what this task adds)
 > - …
 1. Numbered steps, one action each.

@@ -72,13 +72,13 @@ One `###` section: one thing the reader does, named as a verb phrase.
 ```markdown
 ### Add a user
 
-One sentence: when and why the reader does this.
+When the reader does this, then what happens as a result (what changes,
+what stays, what is sent, how to undo it).
 
 > **Important:** Prerequisites:
 > - Only what this task needs beyond the page's permission.
 
 1. Click **Users**.
-   *The Users page opens.*
 2. …
 ```
 

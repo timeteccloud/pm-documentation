@@ -13,15 +13,15 @@ One or two sentences: what the page is for.
 
 ### Task, e.g. Add a user
 
-One sentence: when and why the reader does this.
+When the reader does this, then what happens as a result (what changes,
+what stays, what is sent, how to undo it). Not a list of the steps.
 
 > **Important:** Prerequisites:
 > - What this task needs beyond the page's permission (delete if nothing).
 
 1. Click **Page name**.
-   *The page opens.*
 2. Click **Button label**.
-   *The Dialog title dialog opens.*
+   *The Dialog title dialog opens.* (only if its title differs from the button)
 
    ![What the shot shows, with the control marked](ui/task-slug/02-what-it-shows.webp)
 
