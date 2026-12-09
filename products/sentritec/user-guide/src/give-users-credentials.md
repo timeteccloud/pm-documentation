@@ -15,8 +15,8 @@ A credential is what a person shows at a door: a **Pin**, a **Keycard**, their f
 > **Important:** Prerequisites:
 > - The person must already be a user. See [Add a user](add-users.html#add-a-user).
 
-1. In the side menu, click **Users**.
-2. On the **User** tab, click the person's name.
+1. Click **Users › User**.
+2. Click the person's name.
    *The person's details page opens on the **Credentials** tab. The tab shows the number of credentials the person holds, for example **Credentials (0)**.*
 
    ![Sarah Chen's details page, with the Credentials tab marked and the Pin, Keycard, Face Unlock and Mobile App rows below it](ui/manage-users-and-user-groups/give-a-user-a-credential/02-credentials-tab.webp)
@@ -83,8 +83,8 @@ Import credentials when many users need a PIN, a keycard or a face photo at the 
 
 - [credentials_template.csv](files/credentials_template.csv) - The same file as **Download template** in the dialog
 
-1. In the side menu, click **Users**.
-2. On the **User** tab, click **Import › Import credentials (CSV)**.
+1. Click **Users › User**.
+2. Click **Import › Import credentials (CSV)**.
    *The Import Credentials dialog opens at Step 1 of 3 — Upload.*
 
    ![The Import menu open, with Import credentials (CSV) marked](ui/manage-users-and-user-groups/import-credentials-from-a-csv-file/02-import-credentials-menu-item.webp)

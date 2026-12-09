@@ -15,12 +15,11 @@ Add a user when a new person needs to get through your doors. They can open door
 > **Important:** Prerequisites:
 > - To add the person to a user group, the group must already exist. See [Create a user group](manage-user-groups.html#create-a-user-group).
 
-1. In the side menu, click **Users**, then click the **User** tab.
+1. Click **Users › User › Add User**.
 
    ![The side menu, with the Users icon marked](ui/manage-users-and-user-groups/add-a-user/01-users-in-side-menu.webp)
 
-2. Click **Add User**, at the top right of the list.
-3. In the **Add User** dialog:
+2. In the **Add User** dialog:
    1. Enter the person's **First Name**, **Last Name** and **Email**, for example `Ali`, `Rahman` and `ali.rahman@example.com`.
    2. (Optional) In **User Groups**, select each group the person belongs to, for example **Finance**.
    3. (Optional) To give the person access for a set period only, check **Set validity period**, then enter the last day in **End date**.
@@ -29,7 +28,7 @@ Add a user when a new person needs to get through your doors. They can open door
 
    ![The Add User dialog filled in for Ali Rahman in Finance, with Set validity period checked and the Start date and End date fields marked](ui/manage-users-and-user-groups/add-a-user/08-set-validity-period.webp)
 
-4. Click **Create**.
+3. Click **Create**.
    *The dialog closes and the message **Ali Rahman added** appears. Ali appears at the top of the list, with **Door Access** Enabled, **App Access** Disabled and **Status** Not invited.*
 
 The message and **Status** depend on the boxes you checked:
@@ -72,8 +71,8 @@ Import users when you have many people to add at once. Each row of the file beco
 
 - [users_template.csv](files/users_template.csv) - The same file as **Download template** in the dialog
 
-1. In the side menu, click **Users**.
-2. On the **User** tab, click **Import › Import users (CSV)**.
+1. Click **Users › User**.
+2. Click **Import › Import users (CSV)**.
    *The Import Users dialog opens at Step 1 of 3 — Upload.*
 
    ![The Import menu open, with Import users (CSV) marked](ui/manage-users-and-user-groups/import-users-from-a-csv-file/02-import-users-menu-item.webp)

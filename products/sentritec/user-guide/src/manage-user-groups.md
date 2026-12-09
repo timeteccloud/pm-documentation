@@ -15,18 +15,16 @@ A user group is a list of people and the access levels they share. Every member 
 > **Important:** Prerequisites:
 > - At least one user must exist. A group needs at least one member. See [Add a user](add-users.html#add-a-user).
 
-1. In the side menu, click **Users**.
-   *The Users page opens on the User tab.*
-2. Click the **Group** tab, then click **New Group**.
-3. In **Name**, enter a name for the group, for example `Finance Team`.
-4. Under **Users**, check each person you want in the group.
+1. Click **Users › Group › New Group**.
+2. In **Name**, enter a name for the group, for example `Finance Team`.
+3. Under **Users**, check each person you want in the group.
    To find someone, enter their name or email in **Search by name or email…**. To add every person in the list, check **Select all**.
-5. Under **Assign Access Levels**, check each access level the group needs.
+4. Under **Assign Access Levels**, check each access level the group needs.
    Click the arrow beside an access level to see its doors.
 
    ![The New Group dialog: Name and Users on the left, Assign Access Levels on the right](ui/manage-users-and-user-groups/create-a-user-group/03-new-group-dialog.webp)
 
-6. Click **Create**.
+5. Click **Create**.
    *The group appears at the top of the Group list, and the message **Group "Finance Team" created** appears.*
 
 > **Note:** You can leave **Assign Access Levels** empty and add access levels later. Until then, the group opens no doors.
@@ -38,9 +36,8 @@ Add users to a group when people who already exist in Sentritec One need the doo
 > **Important:** Prerequisites:
 > - The people must already be users, and the groups must already exist. See [Add a user](add-users.html#add-a-user) and [Create a user group](#create-a-user-group).
 
-1. In the side menu, click **Users**.
-2. Click the **User** tab.
-3. Do one of the following:
+1. Click **Users › User**.
+2. Do one of the following:
 
    ### Option A: Add several users at once
    1. Check the box at the start of each person's row.
@@ -80,26 +77,25 @@ Edit a user group when people join or leave a team, or when the team needs diffe
 > **Important:** Prerequisites:
 > - The group must already exist. See [Create a user group](#create-a-user-group).
 
-1. In the side menu, click **Users**.
-2. Click the **Group** tab.
-3. On the group's row, click the **Edit group members** icon (the pencil).
+1. Click **Users › Group**.
+2. On the group's row, click the **Edit group members** icon (the pencil).
    *The Edit Group dialog opens. Under the title, it shows how many members the group has.*
    Another way: click the group's name, then click the **Edit group** icon (the pencil) on the **Group Details** card.
 
    ![The Group list, with the Edit group members icon marked on the IT row](ui/manage-users-and-user-groups/edit-a-user-group/03-edit-group-icon.webp)
 
-4. (Optional) In **Group name**, enter the new name.
-5. (Optional) To add people, check each one under **Available**, then click the right arrow between the two lists.
+3. (Optional) In **Group name**, enter the new name.
+4. (Optional) To add people, check each one under **Available**, then click the right arrow between the two lists.
    *The people move to **Members**. Under the title, the number of members goes up, followed by the number added but not saved yet, for example **(+1 pending)**.*
 
    ![The Edit Group dialog for IT, with Sarah Chen checked under Available and the right arrow marked](ui/manage-users-and-user-groups/edit-a-user-group/05-edit-group-dialog.webp)
 
-6. (Optional) To remove people, check each one under **Members**, then click the left arrow between the two lists.
+5. (Optional) To remove people, check each one under **Members**, then click the left arrow between the two lists.
    *The people move back to **Available**.*
    To find someone in either list, enter their name or email in **Search name or email...** above the list.
-7. (Optional) Under **Assign Access Levels**, check each access level the group needs, and uncheck each one it no longer needs.
+6. (Optional) Under **Assign Access Levels**, check each access level the group needs, and uncheck each one it no longer needs.
    Click the arrow beside an access level to see its doors.
-8. Click **Save**.
+7. Click **Save**.
    *The dialog closes and a message names the group and what changed, for example **IT: 1 added, access updated**.*
 
 > **Note:** **Save** is greyed out until you change something.
@@ -114,23 +110,22 @@ Edit a user group when people join or leave a team, or when the team needs diffe
 
 Import a group from SCIM when your organisation already keeps the team in its identity provider. The group's name and members come from the identity provider; you give the group its access levels in Sentritec One.
 
-1. In the side menu, click **Users**.
-2. Click the **Group** tab.
-3. Click the arrow beside **New Group**.
+1. Click **Users › Group**.
+2. Click the arrow beside **New Group**.
    *A menu opens below the button.*
-4. Click **Import SCIM Group**.
+3. Click **Import SCIM Group**.
    *The Import SCIM group dialog opens. Under **Discovered SCIM groups**, it lists the groups in your identity provider that are not yet imported, with each group's number of members.*
 
    ![The menu under the New Group arrow, with Import SCIM Group marked](ui/manage-users-and-user-groups/import-groups-from-scim/04-import-scim-group-menu.webp)
 
-5. Under **Discovered SCIM groups**, check each group to import, for example **Customer Success**.
+4. Under **Discovered SCIM groups**, check each group to import, for example **Customer Success**.
    To find a group, enter its name in **Search by name…**. To import every group in the list, check **Select all**. **Create** is greyed out until you check at least one group.
-6. (Optional) Under **Assign Access Levels**, check each access level the groups need, for example **Lobby & Reception**.
+5. (Optional) Under **Assign Access Levels**, check each access level the groups need, for example **Lobby & Reception**.
    Click the arrow beside an access level to see its doors. To make a new access level without leaving the dialog, click **Add** beside **Assign Access Levels**.
 
    ![The Import SCIM group dialog, with Customer Success checked under Discovered SCIM groups and Lobby & Reception checked under Assign Access Levels](ui/manage-users-and-user-groups/import-groups-from-scim/06-import-scim-group-dialog.webp)
 
-7. Click **Create**.
+6. Click **Create**.
    *The dialog closes and the message **Imported "Customer Success" from SCIM** appears. The group appears at the top of the Group list, with **Source** SCIM.*
    When you import more than one group, the message gives the number, for example **Imported 2 SCIM groups**.
 
@@ -147,16 +142,15 @@ Delete a user group when the team it stands for no longer exists, for example a 
 > **Important:** Prerequisites:
 > - The group's **Source** must be **Manual**. A group whose **Source** is **SCIM** cannot be deleted in Sentritec One. Delete it in your identity provider.
 
-1. In the side menu, click **Users**.
-2. Click the **Group** tab.
-3. On the group's row, click the **More actions** icon (the three dots), for example on **Project Phoenix**.
+1. Click **Users › Group**.
+2. On the group's row, click the **More actions** icon (the three dots), for example on **Project Phoenix**.
    *A menu opens.*
-4. Click **Delete group**.
+3. Click **Delete group**.
    *The Delete 1 group? dialog opens.*
 
    ![The Project Phoenix row menu, with Delete group marked](ui/manage-users-and-user-groups/delete-a-user-group/04-delete-group-menu.webp)
 
-5. Click **Delete**.
+4. Click **Delete**.
    *The dialog closes and the message **1 group deleted** appears. The group is no longer in the Group list.*
 
 ### Delete several groups at once

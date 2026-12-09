@@ -156,7 +156,8 @@ colours follow the product's theme.
 | `> **Warning:** …` | Red, triangle |
 
 - The bold label is not printed. A `>` line with no label is a Note.
-- A callout can hold paragraphs and a list. No callout inside a callout.
+- A callout can hold paragraphs and a list. No callout inside a callout. A list
+  of one item is shown as a sentence, without a bullet.
 - Which one to use: `content-types.md`.
 
 ## Troubleshooting and Good to know
