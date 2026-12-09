@@ -127,7 +127,7 @@ One verb per kind of control:
 
 ## Results
 
-- A result is in italics, on its own line after the action.
+- A result goes on its own line after the action, written `*…*`.
 - Write a result only when it tells the reader something the click does not:
   a dialog or page whose title differs from what they clicked, a default they
   will see, a message, or a change in the list.

@@ -38,7 +38,7 @@ For several guides at once, or a long first draft, hand the work to the
 2. **One guide per side menu page, one section per task**, so a reader can jump
    straight to the task they need.
 3. **One action per step.** The control's label, letter for letter, in bold;
-   the result after it, in italics. A dialog is one step, its fields sub-steps.
+   the result on its own line after it. A dialog is one step, its fields sub-steps.
 4. **Write for the reader, not the developer.** Second person, present tense,
    the short common word, no internal terms.
 5. **One name per thing**, spelled as the screen spells it.
@@ -68,7 +68,7 @@ Read the built page as someone who has never seen the product:
 
 - Each step has one action, starts with the verb, and bolds the label exactly as
   the screen spells it. A dialog's fields are sub-steps under one step.
-- Each step whose result is not obvious has the result in italics after it; no
+- Each step whose result is not obvious has the result on its own line after it; no
   result only repeats the label just clicked.
 - Every permanent delete or loss of access has a **Warning:** callout.
 - No `it`, `this` or `they` that could point at two things.

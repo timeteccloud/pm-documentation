@@ -100,7 +100,7 @@ export it). Length alone is not a reason.
   `Go to **Schedules › Door Schedules**, then click **New Schedule**.`
   (The path already starts at the side menu, so "In the side menu" is not
   written. "Go to" covers the clicks along the path; "click" is the action.)
-- The result goes on its own line after the action, in italics: what opens,
+- The result goes on its own line after the action, written `*…*`: what opens,
   appears or changes. Leave it out when it only repeats the label just clicked
   (see "Results" in `writing-rules.md`).
 - A field step names the field and what to enter:

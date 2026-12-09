@@ -85,7 +85,8 @@ are not shown on the page.
 - Use a numbered list when the order matters, and bullets when it does not (any
   order, or only the ones the reader needs). A main step's line is shown in bold.
 - **A line that is all italics, right after an action, is the step's result**
-  and gets the result style. Italics inside a sentence are ordinary italics.
+  and gets the result style: a smaller sentence in a softer colour, not italic.
+  Italics inside a sentence are ordinary italics.
 - A blank line followed by an indented screenshot or paragraph stays in the
   same step; it does not end the list.
 - A list keeps its first number (`3.` starts at 3).

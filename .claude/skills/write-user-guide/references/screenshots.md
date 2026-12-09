@@ -18,7 +18,7 @@ Leave out, because they add upkeep without helping:
 
 - confirmation dialogs (the step already quotes their title and button)
 - a second shot of the same dialog or page in the same task
-- results the step already describes in italics, unless the result is a screen
+- results the step already describes, unless the result is a screen
   the reader has not seen yet
 
 Every screenshot must be recaptured when the screen changes, so keep to what
