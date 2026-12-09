@@ -21,12 +21,12 @@ what stays, what is sent, how to undo it). Not a list of the steps.
 
 1. Go to **Page name › Tab**, then click **Button label**.
    *The Dialog title dialog opens.* (only if its title differs from the button)
-
-   ![What the shot shows, with the control marked](ui/task-slug/02-what-it-shows.webp)
-
 2. In the **Dialog title** dialog:
    1. Enter the **Field label** and **Field label**.
    2. (Optional) In **Field label**, select an option.
+
+   ![The dialog filled in with the example data](ui/the-guide/the-task/02-dialog.webp)
+
 3. Click **Save**.
    *What the reader now sees.*
 

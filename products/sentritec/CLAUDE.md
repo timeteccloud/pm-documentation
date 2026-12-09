@@ -205,7 +205,8 @@ out of a new entry and the build gives it its module's next number.
 
 ## User guides
 
-`products/sentritec/user-guide/` holds user guides (one guide per module, one section per task), shown in the
+`products/sentritec/user-guide/` holds user guides (one guide per side menu page, one section per task; a page
+with separate jobs is split into sub-pages), shown in the
 hub's **User Guide** folder. Agent: `guide-writer`.
 
 - Rules: `.claude/skills/write-user-guide/` (shared) and `products/sentritec/house-style/user-guide.md`

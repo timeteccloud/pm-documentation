@@ -5,11 +5,12 @@ Split a long guide into an overview page and one sub-page per task group.
     python toolkit/user-guide/split_guide.py products/<product>/user-guide <slug>
 
 Each `## ` task group of src/<slug>.md becomes src/<group-slug>.md, a sub-page
-with `parent: <slug>`: the group's tasks,
-each heading one level up (a task becomes `##`), and the guide's `permission:`.
-src/<slug>.md becomes the overview: the guide's opening; the build adds a
-card for each sub-page. Give each sub-page a one-sentence summary after. Links are rewritten wherever they point: inside the guide, and in
-every other guide that links to one of its tasks. The sub-pages are added to
+with `parent: <slug>`: the group's tasks, each heading one level up (a task
+becomes `##`), and the guide's `permission:`. src/<slug>.md becomes the
+overview: the guide's opening; the build adds a card for each sub-page. Give
+each sub-page a one-sentence summary afterwards. Links are rewritten wherever
+they point: inside the guide, and in every other guide that links to one of
+its tasks. The sub-pages are added to
 the product's docs hub under the guide. The text itself is moved, never
 rewritten; read the result, then build.
 """

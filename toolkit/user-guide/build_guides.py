@@ -449,7 +449,7 @@ TASK_RE = re.compile(r'^\[( |x|X)\]\s+(.*)$')
 PAIR_RE = re.compile(r'^\*\*(Cause|Solution):\*\*\s*(.*)$')
 PROBLEM_RE = re.compile(r'^\*\*([^*]+)\*\*$')
 # Task parts shown as small labels rather than headings.
-LABEL_HEADINGS = {'troubleshooting', 'good to know'}
+LABEL_HEADINGS = {'troubleshooting'}
 warnings = []
 used_ids = set()
 # What the page being built uses, so its <head> loads only what it needs.
