@@ -10,7 +10,7 @@ the products that follow.
 pm-documentation/
 ├── CLAUDE.md                this file
 ├── .claude/
-│   ├── agents/              shared agents (srs-writer, guide-writer, …)
+│   ├── agents/              shared agents (doc-writer, doc-proofreader, …)
 │   └── skills/<skill>/      how to write each kind of document: SKILL.md, the
 │                            writing rules (references/) and the templates a
 │                            document starts from (assets/)

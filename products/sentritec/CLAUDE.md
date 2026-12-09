@@ -207,7 +207,7 @@ out of a new entry and the build gives it its module's next number.
 
 `products/sentritec/user-guide/` holds user guides (one guide per side menu page, one section per task; a page
 with separate jobs is split into sub-pages), shown in the
-hub's **User Guide** folder. Agent: `guide-writer`.
+hub's **User Guide** folder. Agents: `doc-writer`, `doc-proofreader`.
 
 - Rules: `.claude/skills/write-user-guide/` (shared) and `products/sentritec/house-style/user-guide.md`
   (Sentritec's values) — read them before any guide edit, even one word.

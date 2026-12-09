@@ -17,7 +17,7 @@ Each product's README says which documents it has and how to update them.
 | --- | --- |
 | `products/<product>/` | Everything for one product: its documents, its docs hub (`index.html`) and its settings (`product.yml`). |
 | `toolkit/` | Tools every product shares: the user guide builder and look, the screenshot engine, the notification list builder. See [toolkit/](toolkit/README.md). |
-| `.claude/` | The Claude agents and skills that write and check the documents (`srs-writer`, `guide-writer`, `srs-proofreader`, `logic-checker`, `srs-sync`). |
+| `.claude/` | The Claude agents and skills that write and check the documents (`doc-writer`, `doc-proofreader`, `logic-checker`, `srs-sync`). |
 | `.github/workflows/` | One deploy workflow per product's docs site. |
 
 `CLAUDE.md` holds the repo-wide rules, and each product's folder has its own `CLAUDE.md`

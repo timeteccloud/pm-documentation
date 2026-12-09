@@ -1,6 +1,6 @@
 ---
 name: logic-checker
-description: Checks whether a product flow or business rule holds up in every situation — walks each actor, event and timing, runs the standard traps, and returns the gaps with proposed fixes. Read-only. Use when planning a module (Flow C) before the data model, when a business rule is added or changed, or when asked to check the logic of a design. Not for wording or sources (use srs-proofreader).
+description: Checks whether a product flow or business rule holds up in every situation — walks each actor, event and timing, runs the standard traps, and returns the gaps with proposed fixes. Read-only. Use when planning a module (Flow C) before the data model, when a business rule is added or changed, or when asked to check the logic of a design. Not for wording or sources (use doc-proofreader).
 tools: Read, Grep, Glob, Bash
 ---
 
@@ -29,4 +29,4 @@ Then read the method's inputs. Report locations as generator line numbers.
 
 ## Output
 
-The Shape section of `logic-check.md`. Wording and sources go to srs-proofreader. You cannot write the log; end with one line: `Save this report to products/<product>/srs/logic-checks/<module>.md.`
+The Shape section of `logic-check.md`. Wording and sources go to doc-proofreader. You cannot write the log; end with one line: `Save this report to products/<product>/srs/logic-checks/<module>.md.`
