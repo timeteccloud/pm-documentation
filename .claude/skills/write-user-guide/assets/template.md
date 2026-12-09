@@ -25,7 +25,9 @@ what stays, what is sent, how to undo it). Not a list of the steps.
 
    ![What the shot shows, with the control marked](ui/task-slug/02-what-it-shows.webp)
 
-3. In **Field label**, enter what to type.
+3. In the **Dialog title** dialog:
+   1. Enter the **Field label** and **Field label**.
+   2. (Optional) In **Field label**, select an option.
 4. Click **Save**.
    *What the reader now sees.*
 

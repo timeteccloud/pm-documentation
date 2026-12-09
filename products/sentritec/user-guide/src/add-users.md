@@ -15,32 +15,22 @@ Add a user when a new person needs to get through your doors. They can open door
 > **Important:** Prerequisites:
 > - To add the person to a user group, the group must already exist. See [Create a user group](manage-user-groups.html#create-a-user-group).
 
-1. In the side menu, click **Users**.
+1. In the side menu, click **Users**, then click the **User** tab.
 
    ![The side menu, with the Users icon marked](ui/manage-users-and-user-groups/add-a-user/01-users-in-side-menu.webp)
 
-2. Click the **User** tab.
-   *The list of users appears.*
-3. Click **Add User**, at the top right of the list.
-4. In **First Name**, enter the person's first name, for example `Ali`.
-5. In **Last Name**, enter the person's last name, for example `Rahman`.
-6. In **Email**, enter the person's email address, for example `ali.rahman@example.com`.
-7. (Optional) In **User Groups**, select each group the person belongs to, for example **Finance**.
-   *Each group you select appears in the field. You can select more than one.*
-8. (Optional) To give the person access for a set period only, check **Set validity period**.
-   *The **Start date** and **End date** fields appear. **Start date** shows today's date.*
-   1. In **End date**, enter the last day the person has access.
-   2. (Optional) To start access on a later day, enter that day in **Start date**. **Start date** cannot be changed after the user is created.
+2. Click **Add User**, at the top right of the list.
+3. In the **Add User** dialog:
+   1. Enter the person's **First Name**, **Last Name** and **Email**, for example `Ali`, `Rahman` and `ali.rahman@example.com`.
+   2. (Optional) In **User Groups**, select each group the person belongs to, for example **Finance**.
+   3. (Optional) To give the person access for a set period only, check **Set validity period**, then enter the last day in **End date**.
+   4. (Optional) To make the person an admin, check **Assign as admin**, then select their **Role**, for example **Front Desk Admin**.
+   5. (Optional) To email the person their invitation now, check **Send invitation mailer now**.
 
    ![The Add User dialog filled in for Ali Rahman in Finance, with Set validity period checked and the Start date and End date fields marked](ui/manage-users-and-user-groups/add-a-user/08-set-validity-period.webp)
 
-9. (Optional) To let the person sign in to Sentritec One as an admin, check **Assign as admin**.
-   *The **Role** field appears.*
-   1. In **Role**, select the admin role the person holds, for example **Front Desk Admin**.
-10. (Optional) To email the person their invitation now, check **Send invitation mailer now**.
-    The box is unchecked by default. Leave it unchecked to send the invitation later.
-11. Click **Create**.
-    *The dialog closes and the message **Ali Rahman added** appears. Ali appears at the top of the list, with **Door Access** Enabled, **App Access** Disabled and **Status** Not invited.*
+4. Click **Create**.
+   *The dialog closes and the message **Ali Rahman added** appears. Ali appears at the top of the list, with **Door Access** Enabled, **App Access** Disabled and **Status** Not invited.*
 
 The message and **Status** depend on the boxes you checked:
 
@@ -68,6 +58,7 @@ The admin notice tells the person about their admin role. It is not the Sentrite
 
 - A new user cannot open any door yet. They first need a credential, such as a PIN or a keycard, and membership of a user group that has an access level.
 - **Full Access Admin** is listed in **Role** only when you are a Full Access Admin yourself.
+- **Start date** shows today's date. To start access on a later day, change it before you click **Create**: it cannot be changed after the user is created.
 - A user whose Status is Not invited can be invited later. See [Send an invitation](look-after-users.html#send-an-invitation).
 - Once the person signs in to the Sentritec Pass app, their Status changes from Pending to Active.
 

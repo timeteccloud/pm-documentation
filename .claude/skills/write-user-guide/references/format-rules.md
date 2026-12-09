@@ -27,7 +27,7 @@ Overview: one or two sentences. What the page is for.
 When, then what happens as a result. Not a list of the steps.
 > **Important:** Prerequisites:      (only what this task adds)
 > - …
-1. Numbered steps, one action each.
+1. Numbered steps, one action each; a dialog's fields as sub-steps.
 #### Troubleshooting               <- optional; problems the reader often hits
 #### Good to know                  <- optional, at most five bullets
 
@@ -90,7 +90,11 @@ export it). Length alone is not a reason.
    *The dialog closes and Ali Rahman appears at the top of the list.*
 ```
 
-- One action per step, starting with the verb.
+- One action per step, starting with the verb. A dialog or form is one step
+  that names it (`In the **Add User** dialog:`), with its fields as sub-steps
+  (a., b., …). Plain fields with nothing to explain share one sub-step:
+  `Enter the person's **First Name**, **Last Name** and **Email**.`
+- The steps then show the shape of the task: get there, fill in, save.
 - The first step of a task is the side menu item or its path:
   `Click **Devices › Add Device**.` (The path already starts at the side menu,
   so "In the side menu" is not written.)
