@@ -29,8 +29,6 @@ A user group is a list of people and the access levels they share. Every member 
 6. Click **Create**.
    *The group appears at the top of the Group list, and the message **Group "Finance Team" created** appears.*
 
-> **Note:** **Name** and **Users** are required. If one is missing, it is outlined in red and the group is not created.
-
 > **Note:** You can leave **Assign Access Levels** empty and add access levels later. Until then, the group opens no doors.
 
 ## Add users to a group
@@ -104,7 +102,7 @@ Edit a user group when people join or leave a team, or when the team needs diffe
 8. Click **Save**.
    *The dialog closes and a message names the group and what changed, for example **IT: 1 added, access updated**.*
 
-> **Note:** **Save** is greyed out until you change something. **Group name** is required; if it is empty when you click **Save**, it is outlined in red and nothing is saved.
+> **Note:** **Save** is greyed out until you change something.
 
 > **Warning:** A person you remove from the group can no longer open the doors the group gave them, unless another of their groups also opens those doors.
 

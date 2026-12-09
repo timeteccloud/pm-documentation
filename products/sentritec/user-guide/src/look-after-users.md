@@ -118,7 +118,7 @@ Edit a user when a person's details change, when they move to another team, or w
 
       ![Adam Yusof's User Details card, with the Edit icon marked](ui/manage-users-and-user-groups/edit-a-user/03-edit-icon.webp)
 
-   2. Change **First Name**, **Last Name** or **Email** as needed. All three are required. A required field left empty is outlined in red when you click **Save**.
+   2. Change **First Name**, **Last Name** or **Email** as needed.
 
       ![The Edit User dialog for Adam Yusof, filled in with his name, email and user groups](ui/manage-users-and-user-groups/edit-a-user/03-edit-user-dialog.webp)
 

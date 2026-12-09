@@ -24,8 +24,8 @@ Add an area when you need to know who is inside a space, or to stop people passi
 
    ![The Configure Area panel for KL HQ — Menara TechHub](ui/manage-sites-buildings-and-floors/add-an-area/03-configure-area-panel.webp)
 
-4. In **Name**, enter the area's name, for example `Server Room`. **Name** is required and must not be used by another area of the site.
-5. Click **Entrance Doors**, then check each door or reader people enter through. **Entrance Doors** is required.
+4. In **Name**, enter the area's name, for example `Server Room`. No other area of the site can have the same name.
+5. Click **Entrance Doors**, then check each door or reader people enter through.
    *Each door appears in the field.* For a door with an entry and an exit reader, checking **Entry reader (IN)** also adds **Exit reader (OUT)** to **Exit Doors**.
 6. (Optional) Click **Exit Doors**, then check each door or reader people leave through.
 7. Under **Mode**, click how anti-passback works. **Off** is selected by default.

@@ -26,8 +26,8 @@ A lockdown scenario is decided in advance, so nobody has to decide in an inciden
 
 5. Under **Assign Doors**, check each door to lock. To find a door, enter its name, site, building or floor in **Search by site, building, floor, or door**, or click the **Filter doors** icon.
 6. Click **Permissions**, then select the user groups in each field:
-   - **Can activate lockdown** (required)
-   - **Can deactivate lockdown** (required)
+   - **Can activate lockdown**
+   - **Can deactivate lockdown**
    - **Can unlock doors** (optional)
 
    To give a field the same groups as **Can activate lockdown**, click the copy icon beside it.

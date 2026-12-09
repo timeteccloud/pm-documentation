@@ -84,7 +84,7 @@ To add a door:
    ![The Controllers tab, with the Add Entity icon on the first device marked](ui/set-up-sentritec-one-for-the-first-time/04-add-entity-icon.webp)
 
 3. In the **Add Entity** dialog, select **Door**, or **In/Out door** for a door with an entry reader and an exit reader.
-4. Select **Site** and **Building / floor**. Both are required.
+4. Select **Site** and **Building / floor**.
    *The door appears on the **Doors** tab.*
 
 To add an access level, click **Doors / Access Levels › Access Levels › New Level**. In the **New Access Level** dialog:
@@ -108,7 +108,6 @@ This step is optional. Without a schedule, a door stays locked. Users unlock it 
 
 Click **Schedules › Door Schedules › New Schedule**. In the **New Door Schedule** dialog:
 
-- **Schedule Name** is required.
 - Every day starts as **Access Controlled**. To set other times, click a mode above the grid, such as **Unlocked**, then drag across a day from the start time to the end time.
 - To set exact times, click a time block, then change **From** and **To** under **Edit Time Block**.
 - Under **Assign Doors**, select the doors that follow the schedule.

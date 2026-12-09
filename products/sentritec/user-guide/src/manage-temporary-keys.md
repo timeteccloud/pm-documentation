@@ -49,7 +49,7 @@ Issue a key for each visitor, for example a supplier coming to a meeting. Access
 
 Sentritec One does not email the visitor. To give the visitor the key, see [Share a temporary key](#share-a-temporary-key).
 
-**Guest Name**, **Valid From**, **Valid To** and at least one access level are required. If **Guest Name** is empty, it is outlined in red. If no level is checked, the **Assign Access Level** panel is outlined in red. If **Valid From** is not before **Valid To**, both are outlined in red. In each case the key is not created.
+If **Valid From** is not before **Valid To**, both are outlined in red and the key is not created.
 
 #### Good to know
 

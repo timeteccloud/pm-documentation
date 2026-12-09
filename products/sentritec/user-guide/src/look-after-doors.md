@@ -55,8 +55,6 @@ Edit a door when its name, photo, location or access levels change, or to mark i
    - **Emergency exit**: check it to show the door in green on the floor plan
    - **Assign Access Level**: check each access level that includes the door, and uncheck each one that no longer does. To find a level, enter its name in **Search by name…**.
 
-   **Name**, **Site** and **Building / Floor** are required. A required field left empty is outlined in red when you click **Save**.
-
    ![The Edit door dialog for Finance & Legal Entry](ui/manage-doors-and-access-levels/edit-a-door/04-edit-door-dialog.webp)
 
 5. Click **Save**.

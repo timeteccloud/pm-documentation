@@ -29,7 +29,6 @@ Add a door on the controller it is wired to. A **Door** uses the controller's bu
 4. In **Door name**, enter the door's name, for example `Finance Office`.
 5. For an In/Out door only: under **Controller ports**, in **Exit reader**, select the port the exit reader is wired to. A port already in use is greyed out.
 6. In **Site**, select the site, then in **Building / floor**, select the floor the door is on.
-   **Door name**, **Site** and **Building / floor** are required. A required field left empty is outlined in red when you click **Next**.
    If the controller already has a door or AUX input, **Site** is filled in and cannot be changed: every entity on a controller is in the same site.
 7. (Optional) To show a photo of the door, click the door thumbnail and select an image.
 8. Click **Next**.

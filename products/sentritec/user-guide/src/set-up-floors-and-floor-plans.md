@@ -55,7 +55,7 @@ Edit one floor to rename it, change its tag, or upload, replace or remove its fl
    ![The Edit floor dialog for Level 8 — HR & People Ops, with its tag and floor plan](ui/manage-sites-buildings-and-floors/edit-a-floor/03-edit-floor-dialog.webp)
 
 4. Change the fields you need:
-   - **Floor name**: required.
+   - **Floor name**
    - **Tag**: up to 4 characters, for example `L8`.
    - **Floor plan**: with no plan, click the area and select a PNG, JPG or WEBP image. With a plan, point at it, then click **Replace** or **Remove**.
 5. Click **Save**. **Save** is greyed out until you change something, and while **Floor name** is empty.

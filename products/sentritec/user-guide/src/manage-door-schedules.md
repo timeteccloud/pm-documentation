@@ -18,7 +18,7 @@ Create a door schedule to set how one or more doors behave each day of the week,
 
 1. Click **Schedules › Door Schedules › New Schedule**.
    *The New Door Schedule dialog opens. Every day shows one **Access Controlled** time block, from 12:00 AM to 11:59 PM.*
-2. In **Schedule Name**, enter a name, for example `Finance Floor Hours`. **Schedule Name** is required, and **Create** stays greyed out until you enter it.
+2. In **Schedule Name**, enter a name, for example `Finance Floor Hours`. **Create** stays greyed out until you enter it.
 3. Above the grid, beside **Access Mode**, click the access mode to add, for example **Unlocked**.
 4. In the grid, drag along a day from the start time to the end time, for example on **Mon** from 8 AM to 5 PM.
    *A time block in that access mode appears, and the **Edit Time Block** panel on the right shows its day and times.*

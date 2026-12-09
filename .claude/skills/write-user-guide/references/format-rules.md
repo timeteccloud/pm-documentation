@@ -86,8 +86,8 @@ export it). Length alone is not a reason.
 ## A step
 
 ```markdown
-3. Click **Users › Add User**.
-   *The Add user dialog opens.*
+4. Click **Create**.
+   *The dialog closes and Ali Rahman appears at the top of the list.*
 ```
 
 - One action per step, starting with the verb.
@@ -99,7 +99,4 @@ export it). Length alone is not a reason.
   (see "Results" in `writing-rules.md`).
 - A field step names the field and what to enter:
   `In **Email**, enter the person's work email.`
-- Required fields are named as required: `**Name** and **Email** are required.`
-  The form marks a missing required field with a red border, so the guide says
-  that, never an error message the screen does not show.
 - Optional steps start with `(Optional)`.

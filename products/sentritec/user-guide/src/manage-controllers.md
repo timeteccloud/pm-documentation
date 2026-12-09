@@ -74,8 +74,6 @@ An AUX input is a contact wired to the controller, such as a panic button. An AU
    6. Click **Add AUX Output**.
       *The message **AUX output "Lobby siren" added** appears.*
 
-Every field marked * is required. A required field left empty is outlined in red when you click **Next** or the last button.
-
 ### Good to know
 
 - To change or remove an AUX entity, open the controller's page and click the entity on the **Ports & Entities** card. To remove it, click **Remove**, type the entity's name and click **Remove**. Its relay or input becomes free.

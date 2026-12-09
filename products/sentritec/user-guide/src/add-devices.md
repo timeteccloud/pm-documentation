@@ -29,8 +29,6 @@ Add a device when new hardware is installed at one of your sites. You enter the 
 5. Click **Create**.
    *The dialog closes and the message **Device "SNTC-CR-100310" claimed** appears. The device is added to the list and counted under **Unassigned** until you add a door that uses it, on the **Doors / Access Levels** page.*
 
-**Serial number**, **Device name** and **Timezone** are required. A required field left empty is outlined in red when you click **Create**.
-
 ### Troubleshooting
 
 **I click Create and the dialog stays open**

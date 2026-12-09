@@ -16,7 +16,7 @@ A holiday calendar is a named list of holidays for one place, such as one office
 
 1. Click **Schedules › Holidays › Import Calendar**.
    *The New Holiday Calendar dialog opens.*
-2. In **Calendar name**, enter a name for the place, for example `Penang Office`. **Calendar name** is required.
+2. In **Calendar name**, enter a name for the place, for example `Penang Office`.
 3. Select the **Country** and the **Year**.
 4. (Optional) In **State / Region**, select a state to add its state holidays. **National only** is selected by default.
    *Under **Holidays**, one row appears for each holiday. A holiday that lasts two days has two rows.*
@@ -56,8 +56,6 @@ Add a holiday by hand for a day the import does not include, such as a company d
 8. Leave **Active · Apply on Holiday Exception** on, so that exceptions that follow the calendar run on this date.
 9. Click **Create**.
    *The dialog closes and the message **Holiday "Company Day" added** appears. With two or more calendars selected, the message reads **Holiday "Company Day" added to 2 calendars**.*
-
-**Name** and **Date** are required. A required field left empty is outlined in red when you click **Create**.
 
 > **Note:** Each calendar you select gets its own copy of the holiday. Editing one copy later does not change the others.
 

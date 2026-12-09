@@ -42,7 +42,7 @@ Add a site for each location your organisation controls. Buildings, floors and d
 1. Click **Sites › Add Site**.
    *The New Site dialog opens.*
    With no sites yet, click **Add your first site** instead.
-2. In **Site Name**, enter the location's name, for example `Penang Office`. **Site Name** is required.
+2. In **Site Name**, enter the location's name, for example `Penang Office`.
 3. (Optional) To fill in the address and map pin, enter at least three characters in **Search address**, then select the matching address.
    *The address fields, **Latitude** and **Longitude** are filled in, and a map with the site's pin appears.*
    Or enter the address, **Latitude** and **Longitude** yourself. **Latitude** and **Longitude** go together: enter both or neither.
@@ -99,7 +99,7 @@ Add a building for each structure at a site. Sentritec One creates the building'
 2. In the site list, select the site, for example **KL HQ — Menara TechHub**.
 3. Click **Add building**, at the top right of the site.
    *The Add Building dialog opens. The address, **Latitude** and **Longitude** start with the site's.*
-4. In **Building Name**, enter the building's name, for example `Tower C`. **Building Name** is required.
+4. In **Building Name**, enter the building's name, for example `Tower C`.
 5. (Optional) Change the address. Enter at least three characters in **Search address** and select the address, or change the fields yourself.
 6. (Optional) To place the building, drag its pin on the map. The map also shows the site's boundary and its other buildings.
 7. (Optional) In **Geofence radius**, enter how far from the pin, in meters, a person can be to unlock the building's doors from the Sentritec Pass app. Leave it empty to use your organisation's default.

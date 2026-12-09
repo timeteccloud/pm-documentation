@@ -25,19 +25,18 @@ Add a user when a new person needs to get through your doors. They can open door
 4. In **First Name**, enter the person's first name, for example `Ali`.
 5. In **Last Name**, enter the person's last name, for example `Rahman`.
 6. In **Email**, enter the person's email address, for example `ali.rahman@example.com`.
-   **First Name**, **Last Name** and **Email** are required. A required field left empty is outlined in red when you click **Create**.
 7. (Optional) In **User Groups**, select each group the person belongs to, for example **Finance**.
    *Each group you select appears in the field. You can select more than one.*
 8. (Optional) To give the person access for a set period only, check **Set validity period**.
    *The **Start date** and **End date** fields appear. **Start date** shows today's date.*
-   1. In **End date**, enter the last day the person has access. **End date** is required once the box is checked.
+   1. In **End date**, enter the last day the person has access.
    2. (Optional) To start access on a later day, enter that day in **Start date**. **Start date** cannot be changed after the user is created.
 
    ![The Add User dialog filled in for Ali Rahman in Finance, with Set validity period checked and the Start date and End date fields marked](ui/manage-users-and-user-groups/add-a-user/08-set-validity-period.webp)
 
 9. (Optional) To let the person sign in to Sentritec One as an admin, check **Assign as admin**.
    *The **Role** field appears.*
-   1. In **Role**, select the admin role the person holds, for example **Front Desk Admin**. **Role** is required once the box is checked.
+   1. In **Role**, select the admin role the person holds, for example **Front Desk Admin**.
 10. (Optional) To email the person their invitation now, check **Send invitation mailer now**.
     The box is unchecked by default. Leave it unchecked to send the invitation later.
 11. Click **Create**.
