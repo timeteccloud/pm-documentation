@@ -45,7 +45,6 @@ When, then what happens as a result. Not a list of the steps.
   reader who jumps to a task has not read the ones above it.
 - Link another task on the same page with its heading's anchor:
   `[Find a user](#find-a-user)`.
-- No "What's next": the next task is already on the page.
 - To add a task to a page that already has a guide, add a section to that
   guide, never a new guide.
 
@@ -86,8 +85,8 @@ export it). Length alone is not a reason.
 ## A step
 
 ```markdown
-4. Click **Create**.
-   *The dialog closes and Ali Rahman appears at the top of the list.*
+3. Click **Create**.
+   *The person appears at the top of the list, with **Status** Not invited.*
 ```
 
 - One action per step, starting with the verb. A dialog or form is one step

@@ -83,17 +83,18 @@ The sentences under a task's heading, before the steps.
   That is not a list of the steps.
 - Never list what the steps contain. The reader sees them a few lines down.
 
-**Use:** `Add a user when a new person needs to get through your doors. They can open doors once they are in a user group that has access. No invitation email goes out unless you check **Send invitation mailer now**.`
+**Use:** `Add a user when a new person needs to get through your doors. They can open doors once they have a credential, such as a keycard, and a user group with an access level.`
 **Not:** `Add a user when a new person needs to get through your doors. In the same dialog you can also: put the person in their user groups, limit their access…`
 
 ## UI names
 
 - Bold every UI label, letter for letter as the screen spells it: **Add User**,
   not **Add user** or **"Add User"**.
-- Paths use `›`, from the side menu through tabs to the button:
-  **Settings › Admins & Roles**, **Schedules › Door Schedules › New Schedule**.
-  One path replaces "In the side menu, click X. On the Y tab, click Z." The
-  first item is always a side menu item, so "in the side menu" is not needed.
+- A path uses `›`, from the side menu item through its tabs to the page:
+  **Settings › Admins & Roles**, **Schedules › Door Schedules**. The button
+  that starts the task is clicked after it:
+  **Use:** `Go to **Schedules › Door Schedules**, then click **New Schedule**.`
+  **Not:** `In the side menu, click **Schedules**. Click the **Door Schedules** tab.`
 - Call the menu on the left the **side menu**. Never "sidebar", "left menu" or "nav".
 - Call a pop-up window a **dialog**. Never "modal" or "pop-up".
 - Product and app names exactly as the product's house style spells them.
