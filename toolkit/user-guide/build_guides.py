@@ -901,6 +901,8 @@ def hatnote(meta):
     """One line under the summary for a reader who may be on the wrong page
     (`hatnote:`), such as "Looking to …? See [Page](page.html)." """
     value = meta.get('hatnote', '').strip()
+    if value.endswith(').'):
+        value = value[:-1]          # the link ends with an arrow, not a full stop
     return f'<p class="hatnote">{inline(value)}</p>' if value else ''
 
 
