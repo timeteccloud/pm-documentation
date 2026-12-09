@@ -25,7 +25,7 @@ layouts below; each layout names one.
 
 | The change | Content type | Where | Then check |
 | --- | --- | --- | --- |
-| A task's steps changed: a new field, a new step, a new order | Edit the [task](#task)'s steps | That task | Step numbers in screenshot file names, "see step N" text |
+| A task's steps changed: a new field, a new step, a new order | Edit the [task](#task)'s steps | That task | "see step N" text |
 | A label renamed: a button, menu item, field or tab | Edit every mention | Every guide that names it | Alt text, the shot list's `mark` and `CLICK_TEXT`, screenshots to retake, the SRS (report it; do not edit it). Open question 1 |
 | A guide's task groups have become separate jobs a reader comes for one at a time | Split it into sub-pages | `format-rules.md`, A guide split into sub-pages | Every link to its tasks (the split tool rewrites them), the hub |
 | A page moved in the side menu | Edit the path | The first step of every task on it | `section:`, the hub's `category` |

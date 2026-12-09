@@ -75,7 +75,9 @@ guide has no tasks: its list has one key, named after the guide.
 ## Files and names
 
 Files go in `user-guide/ui/<guide>/<task>/` (a Getting started guide:
-`ui/<guide>/`), named `NN-what-it-shows.webp`, where NN is the step number.
+`ui/<guide>/`), named `NN-what-it-shows.webp`. NN puts the task's shots in
+order: the step a shot was first taken for. A name stays the same when the steps
+change later.
 
 ```markdown
 ![The Add User dialog filled in for Ali Rahman](ui/manage-users-and-user-groups/add-a-user/02-add-user-dialog.webp)
