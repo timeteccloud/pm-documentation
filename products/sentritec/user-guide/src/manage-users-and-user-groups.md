@@ -8,4 +8,4 @@ permission: Users
 ---
 Everyone who opens your doors is a user. Users get door access through user groups. Each group has access levels, and its members can open the doors those access levels cover.
 
-This guide covers every task on the Users page, in the order you usually need them. To open the page, click **Users** in the side menu. The page has two tabs: **User** for people and **Group** for user groups.
+Everything here happens on the **Users** page, in the side menu. It has two tabs: **User** for people and **Group** for user groups.

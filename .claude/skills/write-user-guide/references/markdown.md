@@ -83,7 +83,8 @@ are not shown on the page.
   Write every numbered list with numbers (`1.`, `2.`); the page shows a step as
   a numbered circle, a step inside it as a., b., and one level further as i., ii.
 - Use a numbered list when the order matters, and bullets when it does not (any
-  order, or only the ones the reader needs). A main step's line is shown in bold.
+  order, or only the ones the reader needs). A main step's first sentence, its action, is shown in bold;
+  anything after it is regular.
 - **A line that is all italics, right after an action, is the step's result**
   and gets the result style: a smaller sentence in a softer colour, not italic.
   Italics inside a sentence are ordinary italics.

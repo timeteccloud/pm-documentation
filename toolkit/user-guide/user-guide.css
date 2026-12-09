@@ -28,7 +28,6 @@ h1{font-size:32px;line-height:1.2;letter-spacing:-.01em;margin:0 0 12px}
 .summary{color:#7b818d;margin:0 0 32px;font-size:17px}
 .hatnote{color:var(--muted);font-size:14px;margin:-22px 0 30px}
 .hatnote a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--brand-faint)}
-.hatnote a::after{content:'';display:inline-block;width:12px;height:12px;margin-left:4px;vertical-align:-1px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z'/%3E%3C/svg%3E") no-repeat center/contain;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z'/%3E%3C/svg%3E") no-repeat center/contain}
 .summary+.hatnote+.needs{margin-top:-16px}
 .needs{display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:14px;margin:-14px 0 28px;padding:10px 14px;border:1px solid var(--line);border-radius:8px}
 .needs svg{flex:none;width:15px;height:15px;margin-top:3px}
@@ -48,8 +47,8 @@ ol>li::before{content:counter(step);position:absolute;left:0;top:0;width:26px;he
 background:var(--brand);color:#fff;font-weight:600;font-size:13px;display:flex;align-items:center;justify-content:center}
 ol>li::after{content:'';position:absolute;left:12.5px;top:32px;bottom:4px;border-left:1.5px dotted var(--brand-dot)}
 ol>li:last-child::after{display:none}
-ol>li>p:first-child{font-weight:600}
-ol ol>li>p:first-child,.trouble ol>li>p:first-child{font-weight:400}
+ol>li>p:first-child>.act{font-weight:600}
+ol ol>li>p:first-child>.act,.trouble ol>li>p:first-child>.act{font-weight:400}
 ol ol{margin:8px 0 4px 12px}
 ol ol>li{padding:0 0 10px 26px}
 ol ol>li::before{content:counter(step,lower-alpha) '.';display:block;width:auto;height:auto;top:0;border-radius:0;background:none;color:var(--ink);font-weight:400;font-size:inherit}

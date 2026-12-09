@@ -6,13 +6,13 @@ order: 2
 summary: Learn the side menu, the top bar and the Dashboard, so you know where each part of Sentritec One lives.
 ---
 
-Every page of Sentritec One has the same frame: the side menu on the left, the top bar across the top, and the page itself below the top bar. The Dashboard is the first page you see after you sign in.
+Every page of Sentritec One has the same frame. The side menu is on the left, the top bar across the top, and the page itself below the top bar. The Dashboard is the first page you see after you sign in.
 
 > **Important:** You need to be signed in to Sentritec One. See [Sign in to Sentritec One](sign-in-to-sentritec-one.html). If you do not have an account, ask your Full Access Admin to add you.
 
 ## The side menu
 
-Use the side menu to go to any page. Each time you open or reload Sentritec One, the side menu shows icons only.
+Use the side menu to go to any page. Each time you open or reload Sentritec One, the side menu shows icons only. On a narrow screen, the side menu is hidden: click the Sentritec icon at the left of the top bar to open it.
 
 ![The side menu showing icons only, with the logo at the top marked](ui/find-your-way-around/01-side-menu-collapsed.webp)
 
@@ -61,24 +61,19 @@ The top bar stays at the top of every page. From left to right, it shows:
 ![The top bar on the Users page: the breadcrumb, the alarm banner, the organisation name, three icons and the admin's name](ui/find-your-way-around/02-top-bar.webp)
 
 - **Breadcrumb.** The side menu group and the page you are on, for example **Configuration › Users**. Click an earlier part of the breadcrumb to go back to that page. A side menu group, such as **Configuration**, is not a link.
-- **Alarm banner.** While a door is in alarm, the top bar turns light red and shows **Active alarm** with the number of doors, for example **3 doors on alarm**. Click the number to see the doors in alarm on the Dashboard. Click **Dismiss** to hide the banner until you sign out. The alarms stay on the Dashboard.
+- **Alarm banner.** While a door is in alarm, the top bar turns light red and shows **Active alarm**. Beside it is the number of doors, for example **3 doors on alarm**. Click the number to see the doors in alarm on the Dashboard. Click **Dismiss** to hide the banner until you sign out. The alarms stay on the Dashboard.
 - **Organisation name.** The organisation you are managing, for example **FT Sentritec Sdn. Bhd.**
 - **Start roll call** icon (two people). Opens a list of roll call templates. Select a template to start an emergency roll call for its site, or click **All roll calls** to open the **Roll Call** page. A green dot on the icon means an emergency roll call is running; an amber dot means a drill is running.
 - **Activate lockdown** icon (the shield). Opens the **Select Lockdown to Activate** dialog.
 - **Your name and admin role.** Click your name to open a menu with **My Profile**, your email and **Logout**. **My Profile** opens your profile page (see [Manage your profile](manage-your-profile.html#open-your-profile)). **Logout** signs you out.
-
-  ![The menu under the admin's name: My Profile, the admin's email and Logout](ui/find-your-way-around/02-profile-menu.webp)
-
 - **Switch profile** icon. Opens the **Switch Profile** dialog, where you select another organisation or role that you hold.
 
 > **Important:** Selecting a template under **Start roll call** starts an emergency roll call straight away and opens its report. If a roll call is already running on that site, a dialog asks you first.
 
-#### Good to know
+The top bar changes colour, and does not show the alarm banner, while:
 
-- During a lockdown, the whole top bar turns red and shows **Lockdown**, the lockdown's name and its sites, with **Release**. The **Activate lockdown** icon is hidden until the lockdown is released.
-- While all doors are held unlocked, the top bar turns green and shows **All doors unlocked**, the time left and **Revert**. To hold all doors unlocked, see [Unlock every door](unlock-doors.html#unlock-every-door).
-- During a lockdown, or while all doors are held unlocked, the top bar does not show the alarm banner.
-- On a narrow screen, the side menu is hidden. Click the Sentritec icon at the left of the top bar to open it.
+- **A lockdown is on.** The top bar turns red and shows **Lockdown**, the lockdown's name and its sites, with **Release**. The **Activate lockdown** icon is hidden until the lockdown is released.
+- **All doors are held unlocked.** The top bar turns green and shows **All doors unlocked**, the time left and **Revert**. To hold all doors unlocked, see [Unlock every door](unlock-doors.html#unlock-every-door).
 
 ## The Dashboard
 
@@ -87,8 +82,8 @@ The Dashboard gives a picture of your organisation at a glance. To open it, clic
 ![The Dashboard: the site filters at the top, then the Device, Door, Live Events, Occupancy Trends and System Usage cards](ui/find-your-way-around/03-dashboard.webp)
 
 - **Site and building filters.** At the top right, **All sites** and **All buildings** set what every card shows. Select a site first; the building list then shows that site's buildings. While the Dashboard is open, the alarm banner in the top bar counts only the doors in the site or building you selected. The Dashboard starts again at **All sites** each time you open it.
-- **Device.** The total number of devices, their uptime over the last 30 days, how many are online and offline, and how many no door uses yet (**Unassigned devices**). **View All** opens the **Devices** page.
-- **Door.** The total number of doors, a bar that splits them into **Normal**, **Opened** and **Closed**, and today's door activity. **Opened** counts doors standing open, on their schedule or in alarm. **Closed** counts doors shut by a lockdown. **Normal** counts every other door. The red banner (for example **3 doors on alarm**) and the amber banner (for example **1 door held open**) each open a list of those doors. **View All** opens the **Doors / Access Levels** page.
+- **Device.** The total number of devices and their uptime over the last 30 days. It also shows how many are online and offline, and how many no door uses yet (**Unassigned devices**). **View All** opens the **Devices** page.
+- **Door.** The total number of doors, a bar that splits them into **Normal**, **Opened** and **Closed**, and today's door activity. **Opened** counts doors standing open, on their schedule or in alarm. **Closed** counts doors shut by a lockdown. **Normal** counts every other door. The red banner, such as **3 doors on alarm**, opens a list of those doors. So does the amber banner, such as **1 door held open**. **View All** opens the **Doors / Access Levels** page.
 - **Live Events.** The latest six door events, with the result, the time, the door and the person. Click **Denied** or **Granted** to show only that result, or **All** for both. **View All** opens the **Event Log** page.
 - **Occupancy Trends.** A chart of entries, exits and how many people are on site. Click **Today**, **7 days** or **30 days** to change the period.
 - **System Usage.** How many users, user groups, doors, access levels, devices, temporary keys, door schedules and door exceptions you have. Click a number to open its page.

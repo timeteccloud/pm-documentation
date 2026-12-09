@@ -34,15 +34,6 @@ SHOTS = {
              crop=(88, 200, 1732, 720),
              mark=(1484, 19, 1520, 55),
              wait=4000),
-        # Option C: Adam Yusof's Mobile App section, Send invitation marked.
-        # (Ali Rahman lives only in the Users page's memory, so his details
-        # page cannot open.)
-        dict(file='03-details-send-invitation.webp',
-             route='/user-admin/users/u18',
-             steps=['true'],
-             crop=(88, 80, 1732, 810),
-             mark=(1494, 548, 1612, 584),
-             wait=4000),
     ],
     'edit-a-user': [
         # Option A: Adam Yusof's User Details card, the Edit icon marked.

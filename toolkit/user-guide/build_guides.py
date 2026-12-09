@@ -458,6 +458,21 @@ footnotes = {}          # id -> text, from the guide's [^id]: lines
 footnote_order = []     # ids, in the order the text first refers to them
 
 
+def action_first(text):
+    """A step's first sentence is its action: wrap it so the page can bold the
+    action alone, and leave the explanation after it in regular weight."""
+    depth = 0
+    for i, ch in enumerate(text):
+        if ch == '<':
+            depth += 1
+        elif ch == '>':
+            depth -= 1
+        elif (ch == '.' and depth == 0 and text[i + 1:i + 2] == ' '
+              and re.match(r'[A-Z(<]', text[i + 2:i + 3] or '')):
+            return f'<span class="act">{text[:i + 1]}</span>{text[i + 1:]}'
+    return f'<span class="act">{text}</span>'
+
+
 def dedent(lines, n):
     return [l[n:] if l[:n].strip() == '' else l.lstrip() for l in lines]
 
@@ -653,7 +668,8 @@ def blocks(lines):
                             + blocks(rest))
                     items.append(f'<li class="task">{body}</li>')
                     continue
-                body = f'<p>{inline(first)}</p>' + blocks(rest)
+                text = action_first(inline(first)) if ordered else inline(first)
+                body = f'<p>{text}</p>' + blocks(rest)
                 items.append(f'<li>{body}</li>')
             # A troubleshooting entry's Cause and Solution: two labelled rows.
             pairs = [PAIR_RE.match(f) for f, r in firsts]
@@ -892,8 +908,6 @@ def hatnote(meta):
     """One line under the summary for a reader who may be on the wrong page
     (`hatnote:`), such as "Looking to …? See [Page](page.html)." """
     value = meta.get('hatnote', '').strip()
-    if value.endswith(').'):
-        value = value[:-1]          # the link ends with an icon, not a full stop
     return f'<p class="hatnote">{inline(value)}</p>' if value else ''
 
 

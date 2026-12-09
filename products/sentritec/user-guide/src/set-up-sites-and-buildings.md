@@ -13,56 +13,54 @@ permission: Organization
 Find a location when you need to check it or change it. Sites opens on the first site in the site list.
 
 1. Go to **Sites**.
-   *The Sites page opens, with the first site selected.*
 2. In **Search sites, buildings, floors…**, above the site list, enter part of the name, for example `Level 8`.
    *The site list shows only the locations whose name matches, with the site and building each one is in.*
-
-   ![The Sites page with Level 8 in the search box, marked, and the site list showing Level 8 — HR & People Ops under Tower A](ui/manage-sites-buildings-and-floors/find-a-site-building-or-floor/02-search-site-list.webp)
-
-3. In the site list, select the site, building or floor.
+3. In the site list, select the site, building or floor. You can also click a building on its site's map, or a floor's slab in its building's drawing.
    *The right of the page shows its name, its counts and its map, building drawing or floor plan.*
 
-| You select | The right of the page shows |
-| --- | --- |
-| A site | The counts **Buildings**, **Doors**, **Devices**, **Users** and **Areas**, a map with the site's buildings, a **Details** panel with the address and access methods, and the **Areas** list |
-| A building | The counts **Floors**, **Doors**, **Devices** and **Users**, a drawing with one slab per floor, and a **Details** panel with the address, the Wi-Fi allow-list and the geofence radius |
-| A floor | The counts **Doors**, **Devices**, **Users** and **Emergency exits**, and the floor plan with a pin for each door placed on it |
+   | You select | The right of the page shows |
+   | --- | --- |
+   | A site | The counts **Buildings**, **Doors**, **Devices**, **Users** and **Areas**, a map with the site's buildings, a **Details** panel with the address and access methods, and the **Areas** list |
+   | A building | The counts **Floors**, **Doors**, **Devices** and **Users**, a drawing with one slab per floor, and a **Details** panel with the address, the Wi-Fi allow-list and the geofence radius |
+   | A floor | The counts **Doors**, **Devices**, **Users** and **Emergency exits**, and the floor plan with a pin for each door placed on it. Click a pin to see the door's device, **Auto lock delay**, schedules and access levels |
 
-### Good to know
+4. (Optional) To open the **Doors**, **Devices** or **Users** page showing only what is at this location, click that count. A count of 0 cannot be clicked.
 
-- To open a building from its site, click the building on the map. To open a floor from its building, click the floor's slab in the drawing.
-- Click the **Doors**, **Devices** or **Users** count to open that page, showing only what is at this location. A count of 0 cannot be clicked.
-- To hide the **Details** panel, click its close icon (**Hide**). To bring it back, click the **Show details** icon at the top right of the map.
-- A building without floors shows no drawing and no **Details** panel.
+### Troubleshooting
+
+**I can't see the Details panel**
+- **Cause:** The panel was hidden with its close icon (**Hide**), or the building has no floors yet. A building without floors shows no drawing and no **Details** panel.
+- **Solution:** Click the **Show details** icon at the top right of the map. For a building without floors, add its floors. See [Manage the floors of a building](set-up-floors-and-floor-plans.html#manage-the-floors-of-a-building).
 
 ## Add a site
 
 Add a site for each location your organisation controls. Buildings, floors and doors all go under a site.
 
-1. Go to **Sites**, then click **Add Site**.
-   *The New Site dialog opens.*
-   With no sites yet, click **Add your first site** instead.
-2. In **Site Name**, enter the location's name, for example `Penang Office`.
-3. (Optional) To fill in the address and map pin, enter at least three characters in **Search address**, then select the matching address.
-   *The address fields, **Latitude** and **Longitude** are filled in, and a map with the site's pin appears.*
-   Or enter the address, **Latitude** and **Longitude** yourself. **Latitude** and **Longitude** go together: enter both or neither.
-4. (Optional) To move the pin, drag it on the map.
-   *The address fields change to the address at the new place.*
-5. (Optional) To draw the site's boundary, click the map at each corner of the site, at least three times.
-   *A dashed line joins the points.* Drag a point to move it, or right-click it to delete it. To start again, click **Clear boundary**.
-6. (Optional) Under **Access methods**, turn off **Bluetooth Unlock** or **Remote Unlock** to stop people using that method at this site. Both are on by default.
+The site's map pin and boundary only show where the site is. They do not limit where the Sentritec Pass app can unlock a door. A building's geofence does that, while **Geofencing** is turned on in **Settings › Mobile Restriction**.
+
+1. Go to **Sites**, then click **Add Site**. With no sites yet, click **Add your first site** instead.
+2. In the **New Site** dialog:
+   1. In **Site Name**, enter the location's name, for example `Penang Office`.
+   2. (Optional) To fill in the address and map pin, enter at least three characters in **Search address**, then select the matching address. Or enter the address, **Latitude** and **Longitude** yourself: both coordinates or neither.
+   3. (Optional) To move the pin, drag it on the map.
+      *The address fields change to the address at the new place.*
+   4. (Optional) To draw the site's boundary, click the map at each corner of the site, at least three times. Drag a point to move it, or right-click it to delete it. To start again, click **Clear boundary**.
+   5. (Optional) Under **Access methods**, turn off **Bluetooth Unlock** or **Remote Unlock** to stop people using that method at this site.
 
    ![The New Site dialog for Penang Office, with its address, map pin and access methods](ui/manage-sites-buildings-and-floors/add-a-site/03-new-site-dialog.webp)
 
-7. Click **Create**.
-   *The dialog closes and the message **Site "Penang Office" created — add buildings next** appears. The site appears in the site list.*
+3. Click **Create**.
+   *The site appears in the site list.*
 
-> **Note:** The map pin and the boundary only show where the site is. They do not limit where the Sentritec Pass app can unlock a door. A building's geofence does, while **Geofencing** is turned on in **Settings › Mobile Restriction**. See [Add a building](#add-a-building).
+**Next:** add the site's buildings. See [Add a building](#add-a-building).
 
 ### Troubleshooting
 
 **I click Create and the dialog stays open**
-- **Cause:** A field outlined in red is empty or not valid: **Site Name** is empty, only one of **Latitude** and **Longitude** is filled in, or a latitude is outside −90 to 90 or a longitude outside −180 to 180.
+- **Cause:** A field outlined in red is empty or not valid. For example:
+  - **Site Name** is empty.
+  - Only one of **Latitude** and **Longitude** is filled in.
+  - A latitude is outside −90 to 90, or a longitude outside −180 to 180.
 - **Solution:**
   1. Correct each field outlined in red.
   2. Click **Create** again.
@@ -75,98 +73,89 @@ Add a site for each location your organisation controls. Buildings, floors and d
 
 Edit a site when its name, address or boundary changes, or to change which unlock methods work there.
 
-1. Go to **Sites**.
-2. In the site list, select the site, for example **KL HQ — Menara TechHub**.
-3. Click the **More actions** icon (the three dots), at the top right beside **Add building**, then click **Edit site**.
-   *The Edit Site dialog opens, filled in with the site's details.*
+1. Go to **Sites**, then select the site in the site list, for example **KL HQ — Menara TechHub**.
+2. Click the **More actions** icon (the three dots), at the top right beside **Add building**, then click **Edit site**.
 
    ![The site's More actions menu, with Edit site marked](ui/manage-sites-buildings-and-floors/edit-a-site/03-edit-site-menu.webp)
 
-4. Change the fields you need. They are the same as in [Add a site](#add-a-site).
-5. Click **Save**.
-   *The dialog closes and the message **Site "KL HQ — Menara TechHub" updated** appears.*
+> **Warning:** Turning off **Bluetooth Unlock** or **Remote Unlock** stops everyone using that method at every door of the site.
 
-> **Important:** Turning off **Bluetooth Unlock** or **Remote Unlock** stops everyone using that method at every door of the site.
+3. In the **Edit Site** dialog, change the fields you need. They are the same as in [Add a site](#add-a-site).
+4. Click **Save**.
 
 ## Add a building
 
 Add a building for each structure at a site. Sentritec One creates the building's floors at the same time.
 
+The building's geofence and Wi-Fi allow-list limit only the Sentritec Pass app. They apply while **Geofencing** and **WiFi Networks** are turned on in **Settings › Mobile Restriction**. A keycard, PIN or face at the reader is never checked against them.
+
 > **Important:** Prerequisites:
 > - The site must already exist. See [Add a site](#add-a-site).
 
-1. Go to **Sites**.
-2. In the site list, select the site, for example **KL HQ — Menara TechHub**.
-3. Click **Add building**, at the top right of the site.
-   *The Add Building dialog opens. The address, **Latitude** and **Longitude** start with the site's.*
-4. In **Building Name**, enter the building's name, for example `Tower C`.
-5. (Optional) Change the address. Enter at least three characters in **Search address** and select the address, or change the fields yourself.
-6. (Optional) To place the building, drag its pin on the map. The map also shows the site's boundary and its other buildings.
-7. (Optional) In **Geofence radius**, enter how far from the pin, in meters, a person can be to unlock the building's doors from the Sentritec Pass app. Leave it empty to use your organisation's default.
-8. In **Number of floors**, enter how many floors the building has, for example `3`. It starts at 1.
+1. Go to **Sites**, then select the site in the site list, for example **KL HQ — Menara TechHub**.
+2. Click **Add building**, at the top right of the site.
+3. In the **Add Building** dialog:
+   1. In **Building Name**, enter the building's name, for example `Tower C`.
+   2. (Optional) Change the address, which starts as the site's. Enter at least three characters in **Search address** and select the address, or change the fields yourself.
+   3. (Optional) To place the building, drag its pin on the map.
+   4. (Optional) In **Geofence radius**, enter how far from the pin, in meters, a person can unlock the building's doors from the Sentritec Pass app. Leave it empty to use your organisation's default.
+   5. In **Number of floors**, enter how many floors the building has, for example `3`.
+   6. (Optional) Click **Wi-Fi restriction** and check each network a phone must be on to unlock the building's doors from the Sentritec Pass app. These networks make up the building's Wi-Fi allow-list.
 
    ![The Add Building dialog, starting with the KL HQ address and coordinates](ui/manage-sites-buildings-and-floors/add-a-building/04-add-building-dialog.webp)
 
-9. (Optional) Click **Wi-Fi restriction** and check each network a phone must be on to unlock the building's doors from the Sentritec Pass app. The networks you check make up the building's Wi-Fi allow-list.
-10. Click **Create**.
-    *The dialog closes and the message **Building "Tower C" added to KL HQ — Menara TechHub with 3 floors** appears. The building appears under the site in the site list, with floors named Level 1, Level 2 and Level 3.*
+4. Click **Create**.
+   *The building appears under the site in the site list, with floors named Level 1, Level 2 and Level 3.*
+
+**Next:** rename the floors, or upload their floor plans. See [Manage the floors of a building](set-up-floors-and-floor-plans.html#manage-the-floors-of-a-building).
 
 ### Troubleshooting
 
 **I click Create and the dialog stays open**
-- **Cause:** A field outlined in red is empty or not valid: **Building Name** is empty, only one of **Latitude** and **Longitude** is filled in, a coordinate is out of range, or **Geofence radius** is 0 or less.
+- **Cause:** A field outlined in red is empty or not valid. For example:
+  - **Building Name** is empty.
+  - Only one of **Latitude** and **Longitude** is filled in.
+  - A coordinate is out of range.
+  - **Geofence radius** is 0 or less.
 - **Solution:**
   1. Correct each field outlined in red.
   2. Click **Create** again.
 
-### Good to know
-
-- The geofence and the Wi-Fi allow-list limit the Sentritec Pass app only while **Geofencing** and **WiFi Networks** are turned on in **Settings › Mobile Restriction**. A keycard, PIN or face at the reader is never checked against them.
-- A building with no **Latitude** and **Longitude** has no geofence, and the site map does not show it.
-- To rename the floors, see [Manage the floors of a building](set-up-floors-and-floor-plans.html#manage-the-floors-of-a-building).
+**The building is not on the site map**
+- **Cause:** The building has no **Latitude** and **Longitude**. Without them, it also has no geofence.
+- **Solution:** Enter the building's address, or its **Latitude** and **Longitude**. See [Edit a building](#edit-a-building).
 
 ## Edit a building
 
 Edit a building when its name, address, geofence or Wi-Fi allow-list changes.
 
-1. Go to **Sites**.
-2. In the site list, select the building, for example **Tower A**.
-3. Click the **More actions** icon (the three dots), at the top right of the building, then click **Edit building**.
-   *The Edit Building dialog opens, filled in with the building's details.*
+1. Go to **Sites**, then select the building in the site list, for example **Tower A**.
+2. Click the **More actions** icon (the three dots), at the top right of the building, then click **Edit building**.
 
-   ![The Edit Building dialog for Tower A, with its address, geofence radius and Wi-Fi restriction](ui/manage-sites-buildings-and-floors/edit-a-building/03-edit-building-dialog.webp)
+> **Warning:** A smaller **Geofence radius**, or a network you remove from **Wi-Fi restriction**, can stop people unlocking the building's doors from the Sentritec Pass app.
 
-4. Change the fields you need. They are the same as in [Add a building](#add-a-building), without **Number of floors**.
-5. Click **Save**.
-   *The dialog closes and the message **Building "Tower A" updated** appears.*
-
-> **Important:** A smaller **Geofence radius**, or a network you remove from the Wi-Fi allow-list, can stop people unlocking the building's doors from the Sentritec Pass app.
+3. In the **Edit Building** dialog, change the fields you need. They are the same as in [Add a building](#add-a-building), without **Number of floors**. **Wi-Fi restriction** holds the building's Wi-Fi allow-list.
+4. Click **Save**.
 
 ## Add a Wi-Fi network to a building
 
-The Wi-Fi allow-list names the networks a phone must be on to unlock the building's doors from the Sentritec Pass app.
+Add a Wi-Fi network when people unlock a building's doors from the Sentritec Pass app on that network. The building's Wi-Fi allow-list names the networks a phone must be on to do so. With no network in the list, mobile unlocks rely on the geofence alone.
 
 > **Important:** Prerequisites:
 > - The network must be registered in **Settings › Mobile Restriction › WiFi Networks**, and **WiFi Networks** must be turned on there. Otherwise the Wi-Fi allow-list does not appear.
 
-1. Go to **Sites**.
-2. In the site list, select the building, for example **Tower A**.
-   *The building's **Details** panel appears on the right.*
-3. Beside **Wi-Fi allow-list**, click **Add**.
-   *The Add Wi-Fi dialog opens. It lists the registered networks the building does not allow yet.*
+1. Go to **Sites**, then select the building in the site list, for example **Tower A**.
+2. In the building's **Details** panel, beside **Wi-Fi allow-list**, click **Add**.
+3. In the **Add Wi-Fi** dialog, check each network to add. To find one, enter its name in **Search SSID or BSSID**. To check every network in the list, check the box above it.
+4. Click **Create**.
+   *The network appears under **Wi-Fi allow-list**.*
 
-   ![Tower A's Details panel, with Add beside the Wi-Fi allow-list marked](ui/manage-sites-buildings-and-floors/add-a-wi-fi-network-to-a-building/03-wi-fi-allow-list.webp)
+> **Warning:** Removing a network stops people on that network unlocking the building's doors from the Sentritec Pass app. It is removed at once, without a dialog.
 
-4. Check each network to add. To find one, enter its name in **Search SSID or BSSID**. To check every network in the list, check the box above it.
-5. Click **Create**. **Create** is greyed out until you check a network.
-   *The dialog closes and the message **1 network added to Tower A** appears. The network appears under **Wi-Fi allow-list**.*
+To remove a network, click the **x** on its name under **Wi-Fi allow-list**.
 
-To remove a network, click the **x** on its name under **Wi-Fi allow-list**. The network is removed at once, without a dialog, and the message **Wi-Fi network removed** appears.
+### Troubleshooting
 
-> **Important:** Removing a network stops people on that network unlocking the building's doors from the Sentritec Pass app.
-
-### Good to know
-
-- With no network in the list, the section reads **No networks assigned. Mobile unlocks will rely on the geofence alone.**
-- When every registered network is already allowed, the dialog reads **No networks to add**. To add a new network, register it in **Settings › Mobile Restriction › WiFi Networks**.
-- You can also change the Wi-Fi allow-list when you edit the building. In the Edit Building dialog, the field is named **Wi-Fi restriction**. See [Edit a building](#edit-a-building).
+**The Add Wi-Fi dialog reads No networks to add**
+- **Cause:** Every registered network is already in the building's Wi-Fi allow-list.
+- **Solution:** Register the new network in **Settings › Mobile Restriction › WiFi Networks**, then add it to the building.

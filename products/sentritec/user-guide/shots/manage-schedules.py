@@ -6,7 +6,7 @@ SHOTS = {
     # --- manage-schedules. Every shot runs `steps`, so all are the 1732px
     # kind; dialogs are cropped to the dialog. ---
     'create-a-door-schedule': [
-        # Steps 3-6: New Door Schedule, Unlocked dragged Mon-Fri 8 AM-5 PM;
+        # Step 2: New Door Schedule, Unlocked dragged Mon-Fri 8 AM-5 PM;
         # the new block is open in Edit Time Block.
         dict(file='04-new-door-schedule.webp',
              route='/user-admin/schedules',
@@ -17,7 +17,7 @@ SHOTS = {
              crop_el='.MuiDialog-paper', mark=(473, 139, 557, 171), wait=4000),
     ],
     'create-a-door-exception': [
-        # Steps 4-5: New Door Exception, three custom dates, one row each.
+        # Step 2: New Door Exception, three custom dates, one row each.
         dict(file='04-new-door-exception.webp',
              route='/user-admin/schedules?tab=exceptions',
              steps=[CLICK_TEXT('New Exception', 'button'),
@@ -26,7 +26,7 @@ SHOTS = {
              crop_el='.MuiDialog-paper', wait=4000),
     ],
     'create-an-access-exception': [
-        # Steps 4-6: New Access Exception, three dates, a window dragged on
+        # Step 2: New Access Exception, three dates, a window dragged on
         # the first, the first access level checked.
         dict(file='05-new-access-exception.webp',
              route='/user-admin/schedules?tab=access-exceptions',
@@ -39,7 +39,7 @@ SHOTS = {
              crop_el='.MuiDialog-paper', wait=4000),
     ],
     'import-a-holiday-calendar': [
-        # Steps 3-6: New Holiday Calendar for Malaysia, Penang, 2027.
+        # Step 2: New Holiday Calendar for Malaysia, Penang, 2027.
         dict(file='03-new-holiday-calendar.webp',
              route='/user-admin/schedules?tab=holidays',
              steps=[CLICK_TEXT('Import Calendar', 'button'),
@@ -72,14 +72,10 @@ SHOTS = {
              steps=['true'], crop=(88, 90, 1732, 560), mark=(1587, 242, 1619, 274)),
     ],
     'add-a-holiday': [
-        # Steps 4-8: Add Holiday with a name entered.
+        # Step 2: Add Holiday with a name entered.
         dict(file='05-add-holiday-dialog.webp', route='/user-admin/schedules?tab=holidays',
              steps=[CLICK_TEXT('Add Holiday', 'button'), SCHED_FILL('Name', 'Company Day')],
              crop_el='.MuiDialog-paper', wait=4000),
-    ],
-    'turn-a-holiday-off-or-on': [
-        dict(file='03-status-switch.webp', route='/user-admin/schedules?tab=holidays',
-             steps=['true'], crop=(88, 90, 1732, 640), mark=(1144, 304, 1210, 350)),
     ],
     'edit-a-holiday': [
         dict(file='03-edit-holiday-icon.webp', route='/user-admin/schedules?tab=holidays',

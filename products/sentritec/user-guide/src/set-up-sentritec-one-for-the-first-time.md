@@ -27,9 +27,6 @@ A site is one location, such as an office, a tower or a campus. Each site has bu
 Add them first: every door you add later goes on a floor.
 
 1. Go to **Sites**, then click **Add Site**.
-
-   ![The Sites page, with the Add Site button at the top right marked](ui/set-up-sentritec-one-for-the-first-time/01-add-site-button.webp)
-
 2. Fill in the **New Site** dialog and save it.
 3. Select the site, then click **Add building**.
 4. In the **Add Building** dialog, enter **Number of floors**.
@@ -42,9 +39,6 @@ For the full steps, see [Add a site](set-up-sites-and-buildings.html#add-a-site)
 A device is any hardware you connect to Sentritec One, such as a controller or a reader. Adding a device links it to your organisation.
 
 1. Go to **Devices**, then click **Add Device**.
-
-   ![The Devices page, with the Add Device button at the top right marked](ui/set-up-sentritec-one-for-the-first-time/02-add-device-button.webp)
-
 2. In the **Add Device** dialog, do one of the following:
    - On the **Manual Entry** tab, enter one device's serial number.
    - On the **Import CSV** tab, upload a list of devices.
@@ -70,21 +64,18 @@ Go to **Users**. For the steps, see [Manage users and user groups](manage-users-
 - [Give a user a credential](give-users-credentials.html#give-a-user-a-credential).
 - [Create a user group](manage-user-groups.html#create-a-user-group). A group needs at least one member. You can leave its access levels empty and add them in step 4.
 
-![The Users page, with the Add User button marked](ui/set-up-sentritec-one-for-the-first-time/03-add-user-button.webp)
-
 ## Step 4: Add doors and access levels
 
 You add a door on the device it is wired to, and place it on a floor. An access level sets which doors a user group can open, and when.
 
 To add a door:
 
-1. Go to **Doors / Access Levels › Controllers**.
-2. On the device's row, click the **Add Entity** icon (+).
+1. Go to **Doors / Access Levels › Controllers**, then click the **Add Entity** icon (+) on the device's row. The icon is greyed out on a device with no free relay or input.
 
    ![The Controllers tab, with the Add Entity icon on the first device marked](ui/set-up-sentritec-one-for-the-first-time/04-add-entity-icon.webp)
 
-3. In the **Add Entity** dialog, select **Door**, or **In/Out door** for a door with an entry reader and an exit reader.
-4. Select **Site** and **Building / floor**.
+2. In the **Add Entity** dialog, select **Door**, or **In/Out door** for a door with an entry reader and an exit reader.
+3. Select **Site** and **Building / floor**.
    *The door appears on the **Doors** tab.*
 
 To add an access level, go to **Doors / Access Levels › Access Levels**, then click **New Level**. In the **New Access Level** dialog:
@@ -95,11 +86,6 @@ To add an access level, go to **Doors / Access Levels › Access Levels**, then 
 
 For the full steps, see [Add a door](add-doors.html#add-a-door) and [Create an access level](manage-access-levels.html#create-an-access-level) in [Manage doors and access levels](manage-doors-and-access-levels.html).
 
-#### Good to know
-
-- The **Add Entity** icon is greyed out on a device with no free relay or input. Point at the icon to see the reason.
-- You can give the door its access levels in the last step of the **Add Entity** dialog, or later.
-
 ## Step 5: Set door schedules
 
 A door schedule sets how a door behaves through the week, for example **Unlocked** during office hours and **Locked** overnight.
@@ -108,17 +94,12 @@ This step is optional. Without a schedule, a door stays locked. Users unlock it 
 
 Go to **Schedules › Door Schedules**, then click **New Schedule**. In the **New Door Schedule** dialog:
 
-- Every day starts as **Access Controlled**. To set other times, click a mode above the grid, such as **Unlocked**, then drag across a day from the start time to the end time.
+- Every day starts as **Access Controlled**. To set other times, click a mode above the grid, such as **Unlocked**. Then drag across a day from the start time to the end time.
 - To set exact times, click a time block, then change **From** and **To** under **Edit Time Block**.
 - Under **Assign Doors**, select the doors that follow the schedule.
 
-![The Schedules page on the Door Schedules tab, with the New Schedule button marked](ui/set-up-sentritec-one-for-the-first-time/05-new-schedule-button.webp)
-
-For the full steps, see [Create a door schedule](manage-door-schedules.html#create-a-door-schedule) in [Manage schedules](manage-schedules.html).
+For the full steps, see [Create a door schedule](manage-door-schedules.html#create-a-door-schedule) in [Manage schedules](manage-schedules.html). The other tabs, **Door Exceptions**, **Access Exceptions** and **Holidays**, change the usual week on set dates. You can add them later.
 
 > **Note:** A door needs a credential only while its access mode requires one, such as **Access Controlled**. An **Unlocked** door opens for anyone, with no credential. Where a credential is needed, the credential opens the door only while the user's access level is **Access Granted**.
 
-#### Good to know
-
-- **Door Exceptions**, **Access Exceptions** and **Holidays**, the other tabs of the Schedules page, change the usual week on set dates. You can add them later.
-- Once the access levels exist, you can issue keys to visitors on the [Temporary Keys](manage-temporary-keys.html) page.
+**Next:** to let visitors in without adding them as users, issue them temporary keys. See [Issue a temporary key](manage-temporary-keys.html#issue-a-temporary-key).
