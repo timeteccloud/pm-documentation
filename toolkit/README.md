@@ -11,7 +11,7 @@ from are in the skills that use them (`.claude/skills/<skill>/references/` and
 | Tool | What it does | Settings it reads in `product.yml` |
 | --- | --- | --- |
 | `product.py` | Reads a product's `product.yml`. Every other tool uses it. | — |
-| `hub/build_hub.py`, `hub/hub.html` | Builds a product's docs hub (`index.html`) from the one shared hub. The product's own document list (`TEMPLATES`) and section descriptions (`DOC_TYPES`) are kept as they are. | `name`, `hub: name`, `hub: logo`, `theme: brand`, `theme: hub-soft` |
+| `hub/build_hub.py`, `hub/hub.html` | Builds a product's docs hub (`index.html`) from the one shared hub. The product's own document list (`TEMPLATES`) and section descriptions (`DOC_TYPES`) are kept as they are. | `name`, `hub: name`, `hub: logo`, `user_guide_header`, `theme: brand`, `theme: hub-soft` |
 | `user-guide/build_guides.py` | Builds the user guides from Markdown into HTML pages, and stops on a banned word. | `user_guide_sections`, `theme: brand` |
 | `user-guide/build_template_preview.py` | Builds the write-user-guide skill's `assets/template-preview.html` from its template, in the product's colour. | `theme: brand`, `user_guide_sections` |
 | `user-guide/user-guide.css` | The look of every product's user guides, in the product's theme colour. | `theme: brand` |

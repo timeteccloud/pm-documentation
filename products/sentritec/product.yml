@@ -51,7 +51,7 @@ user_guide_sections:
 # checked: live). Remove this line to list every guide.
 user_guide_list: checked
 
-# The top bar on every guide page. logo: a file in this folder. login: the
+# The top bar on every guide page and on the docs hub. logo: a file in this folder. login: the
 # portal's sign-in page. ask: the Otus link; the Ask button shows only once it is set.
 user_guide_header:
   logo: _assets/brand/sentritec.svg   # the Sentritec wordmark
@@ -63,7 +63,7 @@ user_guide_header:
 # Default, main). The lighter tints are worked out from it.
 theme:
   brand: "#616794"
-  hub-soft: "#ECEDF4"              # the docs hub's Welcome drawing tint
+  hub-soft: "#ECEDF4"              # the docs hub's Home drawing tint
 
 # The docs hub (index.html), built from toolkit/hub/hub.html by
 #   python toolkit/hub/build_hub.py products/sentritec

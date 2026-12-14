@@ -49,7 +49,7 @@ user_guide_sections:
 # matter checked: live). Leave it out to list every guide.
 # user_guide_list: checked
 
-# Optional. The top bar on every guide page: logo (a file in the product
+# Optional. The top bar on every guide page and on the docs hub: logo (a file in the product
 # folder), label (text beside the logo, optional),
 # login (the portal's sign-in page), ask (the assistant's link).
 # A button shows only when its link is set.
@@ -62,7 +62,7 @@ user_guide_sections:
 # separate choice); the lighter tints are worked out from it.
 theme:
   brand: "#<hex>"
-  hub-soft: "#<hex>"               # the docs hub's Welcome drawing tint (a pale tint of brand)
+  hub-soft: "#<hex>"               # the docs hub's Home drawing tint (a pale tint of brand)
 
 # The docs hub (index.html), built from toolkit/hub/hub.html by
 #   python toolkit/hub/build_hub.py products/<product>

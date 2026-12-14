@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <!--
-  Mailer template index.
+  A product's docs hub, built from toolkit/hub/hub.html by
+  toolkit/hub/build_hub.py. Edit only the TEMPLATES and DOC_TYPES blocks
+  in a product's index.html; change everything else here.
 
-  Sidebar lists every template; clicking one loads it in the iframe.
-  When you add a new template, append a line to TEMPLATES below
-  (file + label + optional category).
-
-  Categories are just visual groupings in the sidebar. Use whatever
-  groups make sense as the set grows (Auth, Lifecycle, Notifications, ...).
+  Looks like the user guide pages (toolkit/user-guide/user-guide.css):
+  a top bar (logo, search, Log In), then a row of tabs, one per kind of
+  document, then the selected kind's documents on the left and the open
+  document beside them.
 -->
 <html lang="en">
 <head>
@@ -15,486 +15,273 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{HUB_NAME}} | Knowledge Base</title>
   <link rel="icon" type="image/svg+xml" href="{{LOGO}}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
   <style>
+    /* The same colours as the user guides; the brand colours come from the
+       product's product.yml (theme: brand, hub-soft). */
     :root {
-      --bg: #F9F9F9;
-      --sidebar-bg: #FFFFFF;
-      --border: #E5E7EB;
-      --border-strong: #D1D5DB;
-      --text: #111827;
-      --text-secondary: #6B7280;
-      --text-muted: #9CA3AF;
-      --accent: #000000;
-      --accent-hover: #1F2937;
-      --highlight: #F3F4F6;
+      --bg: #fff;
+      --ink: #1d2330;
+      --muted: #5d6472;
+      --link: #737985;
+      --faint: #9aa0ab;
+      --line: #e6e8ec;
+      --line-strong: #d5d8de;
+      --soft: #f6f7f9;
+      --brand: {{BRAND}};
+      --brand-soft: {{BRAND_TINT}};
+      --hub-soft: {{BRAND_SOFT}};
+      --side: 296px;   /* the left list, as wide as the guides' */
+      --g: 32px;       /* the page's side gutter */
     }
 
     * { box-sizing: border-box; }
 
-    /* Thin scrollbars matching the prototype (6px, transparent track,
-       rounded grey thumb). Firefox equivalent via scrollbar-width. */
-    * {
-      scrollbar-width: thin;
-      scrollbar-color: rgba(0, 0, 0, 0.25) transparent;
-    }
+    /* Thin scrollbars (6px, transparent track, rounded grey thumb). */
+    * { scrollbar-width: thin; scrollbar-color: rgba(0, 0, 0, 0.25) transparent; }
     *::-webkit-scrollbar { width: 6px; height: 6px; }
     *::-webkit-scrollbar-track { background: transparent; }
-    *::-webkit-scrollbar-thumb {
-      background: rgba(0, 0, 0, 0.18);
-      border-radius: 3px;
-    }
+    *::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, 0.18); border-radius: 3px; }
     *::-webkit-scrollbar-thumb:hover { background: rgba(0, 0, 0, 0.35); }
+
     html, body {
       margin: 0; padding: 0;
       height: 100%;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
-      color: var(--text);
+      color: var(--ink);
+      font: 14px/1.5 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
     }
+    button, input, select { font-family: inherit; }
 
+    /* The whole page: top bar, tabs, then the list and the document. */
     .layout {
-      display: grid;
-      grid-template-columns: 280px 1fr;
-      gap: 12px;
-      height: 100vh;
-      padding: 12px;
-    }
-
-    /* ------- Sidebar ------- */
-    /* Floating-card treatment matching the prototype's DashboardLayout:
-       12px gutter, 16px radius, divider border, soft shadow. */
-    .sidebar {
-      background: var(--sidebar-bg);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
-      overflow: hidden;
       display: flex;
       flex-direction: column;
-      min-height: 0;
+      height: 100vh;
+      height: 100dvh;
+      min-width: 0;
     }
 
-    .sidebar-header {
-      position: relative;
-      min-height: 66px;
-      box-sizing: border-box;
-      display: flex;
+    /* ------- Top bar (as the guides': logo | search | buttons) ------- */
+    .topbar {
+      flex: none;
+      display: grid;
+      grid-template-columns: var(--side) minmax(0, 1fr) auto;
+      gap: 48px;
       align-items: center;
-      border-bottom: 1px solid var(--border);
-      padding-left: 14px;
+      height: 64px;
+      padding: 0 var(--g);
+      background: var(--soft);
+      border-bottom: 1px solid var(--line);
     }
+    .topbar .brand {
+      display: flex; align-items: center; gap: 10px;
+      color: var(--ink); font-weight: 700; font-size: 17px;
+      text-decoration: none; white-space: nowrap; justify-self: start; min-width: 0;
+    }
+    .topbar .brand svg { height: 30px; width: auto; display: block; }
+    .topbar .brand img { height: 28px; width: 28px; display: block; }
+    .topbar .brand span { overflow: hidden; text-overflow: ellipsis; }
+    .topbar .search {
+      position: relative; width: 100%; max-width: 560px;
+      display: flex; align-items: center; gap: 8px;
+      height: 36px; padding: 0 8px 0 10px;
+      background: var(--bg); border: 1px solid var(--line); border-radius: 10px; color: var(--muted);
+    }
+    .topbar .search:focus-within { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
+    .topbar .search > svg { width: 18px; height: 18px; flex: none; }
+    .topbar .search input {
+      flex: 1; min-width: 0; border: 0; outline: 0; background: none;
+      font: inherit; font-size: 13.5px; color: var(--ink);
+    }
+    .topbar .search input::-webkit-search-cancel-button { display: none; }
+    .topbar .search input::placeholder { color: var(--faint); }
+    .topbar kbd {
+      font: 11px/1 ui-monospace, Consolas, monospace; color: var(--muted);
+      padding: 3px 5px; border: 1px solid var(--line); border-radius: 5px; background: var(--soft);
+    }
+    .topbar .results {
+      position: absolute; top: 42px; left: 0; right: 0; z-index: 30;
+      max-height: 60vh; overflow: auto; padding: 6px;
+      background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
+      box-shadow: 0 12px 32px rgba(16, 24, 40, .12);
+    }
+    .topbar .results[hidden] { display: none; }
+    .topbar .results a { display: block; padding: 8px 10px; border-radius: 7px; color: var(--ink); text-decoration: none; }
+    .topbar .results a.at, .topbar .results a:hover { background: var(--brand-soft); }
+    .topbar .results b { display: block; font-weight: 600; font-size: 14px; }
+    .topbar .results span { display: block; font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topbar .results mark { background: none; color: var(--brand); }
+    .topbar .results p { margin: 0; padding: 10px; font-size: 14px; color: var(--muted); }
+    .topbar .acts { display: flex; gap: 10px; justify-content: flex-end; }
+    .topbar .acts .btn svg { width: 14px; height: 14px; }
 
-    /* Brand icon doubles as the sidebar collapse/expand toggle. */
-    .brand-toggle {
+    /* ------- Tabs: one per kind of document ------- */
+    .tabs {
+      flex: none;
+      display: flex;
+      gap: 28px;
+      height: 46px;
+      padding: 0 var(--g);
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tabs button {
+      position: relative;
+      flex: none;
+      padding: 0;
       border: 0;
       background: none;
-      padding: 7px;
-      border-radius: 8px;
-      cursor: pointer;
-      display: inline-flex;
-      line-height: 0;
-      color: var(--text-secondary);
-      transition: background-color 0.12s, color 0.12s;
-    }
-
-    .brand-toggle:hover {
-      background: var(--highlight);
-      color: var(--text);
-    }
-
-    /* Expanded: the product's icon. Collapsed: panel icon. */
-    .brand-toggle .panel-icon { display: none; }
-    body.sb-collapsed .brand-toggle .brand-icon { display: none; }
-    body.sb-collapsed .brand-toggle .panel-icon { display: block; }
-
-    .sidebar-title {
       font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 0.3px;
-      text-transform: uppercase;
-      color: var(--text);
-      margin: 0;
-      flex: 1;
-      min-width: 0;
-      padding: 14px 8px 14px 3px;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-weight: 500;
+      color: var(--link);
       white-space: nowrap;
-    }
-
-    /* Folder switcher — only the change icon opens the selection. */
-    .folder-switch {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 7px;
-      margin-right: 14px;
-      background: none;
-      border: 0;
-      border-radius: 8px;
-      font-family: inherit;
       cursor: pointer;
-      transition: background-color 0.12s;
+      transition: color .12s;
     }
-
-    .folder-switch:hover {
-      background: var(--highlight);
+    .tabs button:hover { color: var(--ink); }
+    .tabs button.active { color: var(--brand); }
+    .tabs button.active::after {
+      content: ''; position: absolute; left: 0; right: 0; bottom: 0;
+      height: 2px; border-radius: 2px 2px 0 0; background: var(--brand);
     }
+    .tabs button:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; border-radius: 4px; }
 
-    .folder-switch .chevron {
-      flex: none;
-      color: var(--text-secondary);
-      transition: transform 0.15s;
-    }
-
-    .brand-icon {
-      width: 24px;
-      height: 24px;
-      flex: none;
-      display: block;
-    }
-
-    .folder-switch[aria-expanded="true"] .chevron {
-      transform: rotate(180deg);
-    }
-
-    .folder-menu {
-      position: absolute;
-      top: calc(100% - 6px);
-      left: 12px;
-      right: 12px;
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-      padding: 4px;
-      z-index: 5;
-    }
-
-    .folder-menu button {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      padding: 8px 10px;
-      font-size: 13px;
-      font-family: inherit;
-      color: var(--text);
-      background: none;
-      border: 0;
-      border-radius: 6px;
-      text-align: left;
-      cursor: pointer;
-      transition: background-color 0.12s;
-    }
-
-    .folder-menu button:hover {
-      background: var(--highlight);
-    }
-
-    .folder-menu button.active {
-      font-weight: 600;
-    }
-
-    .folder-menu button.active::after {
-      content: '\2713';
-      font-size: 12px;
-      color: var(--text-secondary);
-    }
-
-    .sidebar-subtitle {
-      font-size: 12px;
-      color: var(--text-secondary);
-      margin: 0;
-    }
-
-    .sidebar-search {
-      padding: 10px 16px;
-      position: relative;
-    }
-
-    .sidebar-search .search-icon {
-      position: absolute;
-      left: 27px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-muted);
-      pointer-events: none;
-    }
-
-    .sidebar-search input {
-      width: 100%;
-      box-sizing: border-box;
-      padding: 7px 10px 7px 32px;
-      font-size: 13px;
-      font-family: inherit;
-      color: var(--text);
-      background: var(--highlight);
-      border: 1px solid transparent;
-      border-radius: 6px;
-      outline: none;
-      transition: background-color 0.12s, border-color 0.12s;
-    }
-
-    .sidebar-search input:focus {
-      background: #FFFFFF;
-      border-color: var(--border-strong);
-    }
-
-    .sidebar-search input::placeholder {
-      color: var(--text-muted);
-    }
-
-    .sidebar-list {
+    /* ------- Under the tabs: the list | the document ------- */
+    .hub-body {
       flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: calc(var(--g) + var(--side) + 24px) minmax(0, 1fr);
+    }
+    body.home .hub-body { grid-template-columns: minmax(0, 1fr); }
+    body.home .side, body.home .side-toggle { display: none; }
+
+    /* The left list: the selected kind's documents, as the guides' left list. */
+    .side {
+      min-height: 0;
       overflow-y: auto;
-      padding: 8px 0;
+      display: flex;
+      flex-direction: column;
+      padding: 24px 24px 24px var(--g);
+      border-right: 1px solid var(--line);
+      font-size: 13.5px;
     }
+    .sidebar-list { flex: 1; }
+    .side-toggle { display: none; }
 
-    .sidebar-empty {
-      padding: 24px 20px;
-      font-size: 12px;
-      color: var(--text-muted);
-      text-align: center;
+    .nav-section {
+      font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .07em;
+      color: var(--ink); margin: 18px 0 6px;
     }
+    .nav-section:first-child { margin-top: 4px; }
 
-    .category {
-      padding: 12px 20px 4px 20px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
-
-    .template-link {
-      display: block;
-      padding: 8px 20px;
-      font-size: 13px;
-      color: var(--text);
-      text-decoration: none;
-      border: none;
-      background: none;
-      width: 100%;
-      text-align: left;
-      cursor: pointer;
-      font-family: inherit;
-      transition: background-color 0.12s;
-    }
-
-    .template-link:hover {
-      background: var(--highlight);
-    }
-
-    .doc-row {
+    .template-link, .fr-link {
       display: flex;
       align-items: center;
-    }
-
-    /* A guide's sub-pages, indented under it. */
-    .template-link.sub-doc { padding-left: 34px; font-size: 12.5px; }
-
-    .doc-row .template-link {
-      flex: 1;
-      width: auto;
-      min-width: 0;
-    }
-
-    .sec-toggle {
-      border: 0;
-      background: none;
-      cursor: pointer;
-      color: var(--text-muted);
-      padding: 6px 14px 6px 8px;
-      line-height: 0;
-    }
-
-    .sec-toggle:hover { color: var(--text); }
-    .sec-toggle svg { transition: transform 0.15s; }
-    .sec-toggle.open svg { transform: rotate(180deg); }
-
-    /* Functional-requirement rows under an SRS document. */
-    .fr-link {
-      position: relative;
-      display: flex;
-      align-items: baseline;
       gap: 8px;
       width: 100%;
-      padding: 6px 20px 6px 34px;
-      font-size: 12.5px;
-      color: var(--text-secondary);
-      background: none;
+      padding: 5px 0;
       border: 0;
+      background: none;
+      font: inherit;
+      font-size: 13.5px;
+      line-height: 1.4;
+      color: var(--link);
       text-align: left;
       cursor: pointer;
-      font-family: inherit;
-      transition: background-color 0.12s;
+      transition: color .12s;
     }
+    .template-link:hover, .fr-link:hover { color: var(--ink); }
+    .template-link.active, .fr-link.active { color: var(--brand); font-weight: 500; }
+    .doc-label { min-width: 0; }
 
-    .fr-link:hover {
-      background: var(--highlight);
-      color: var(--text);
+    /* A document with sub-pages or functions: the name opens it, the arrow
+       opens or closes the list under it. */
+    .doc-row { display: flex; align-items: center; gap: 6px; }
+    .doc-row .template-link { flex: 1; min-width: 0; }
+    .sec-toggle {
+      flex: none; width: 24px; height: 24px; padding: 0;
+      border: 0; border-radius: 6px; background: none; cursor: pointer; color: var(--link);
+      display: flex; align-items: center; justify-content: center;
     }
-
-    /* Indent rail — continuous line beside the FR list; the active
-       row's segment takes the selected colour. */
-    .fr-link::before {
-      content: "";
-      position: absolute;
-      left: 22px;
-      top: 0;
-      bottom: 0;
-      width: 2px;
-      background: var(--border);
+    .sec-toggle:hover { background: var(--soft); color: var(--ink); }
+    .sec-toggle::before {
+      content: ''; width: 6px; height: 6px;
+      border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+      transform: rotate(-45deg); transition: transform .15s;
     }
+    .sec-toggle.open::before { transform: rotate(45deg); }
 
-    .fr-link.active::before {
-      background: {{BRAND}};
-    }
-
-    .fr-link.active {
-      font-weight: 600;
-      color: {{BRAND}};
-    }
-
-    /* Group heading inside an FR list (an SRS whose sections carry a
-       `group`, e.g. the Schedules SRS's four tabs). Sits on the same
-       rail as the FRs so the list still reads as one document. */
+    .sub-list { margin: 2px 0 6px 2px; padding-left: 12px; border-left: 1px solid var(--line); }
+    .sub-list .template-link, .sub-list .fr-link { font-size: 13px; padding: 4px 0; }
+    .fr-link { align-items: baseline; }
+    /* Group heading inside an FR list (an SRS whose sections carry a `group`). */
     .fr-group {
-      position: relative;
-      padding: 10px 20px 3px 34px;
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--text-secondary);
-      opacity: 0.75;
+      margin: 10px 0 2px;
+      font-size: 10.5px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase;
+      color: var(--muted);
     }
+    .fr-group:first-child { margin-top: 4px; }
 
-    .fr-group::before {
-      content: "";
-      position: absolute;
-      left: 22px;
-      top: 0;
-      bottom: 0;
-      width: 2px;
-      background: var(--border);
-    }
+    .draft-badge { display: inline-flex; margin-left: auto; padding-left: 8px; color: var(--faint); line-height: 0; flex: none; }
 
-    .fr-group + .fr-link { padding-top: 4px; }
+    .sidebar-empty { padding: 24px 0; font-size: 13px; color: var(--faint); }
 
-    /* Breathing room where an FR list meets the next document. */
-    .fr-link + .doc-row,
-    .fr-link + .template-link {
-      margin-top: 7px;
-    }
-
-    .draft-badge {
-      display: inline-flex;
-      margin-left: auto;
-      padding-left: 8px;
-      color: var(--text-muted);
-      line-height: 0;
-      flex: none;
-    }
-
-    /* Every row lays out as label | draft icon (right-aligned). */
-    .template-link {
-      display: flex;
-      align-items: center;
-    }
-
-    .doc-label {
-      min-width: 0;
-    }
-
-    .template-link.active {
-      background: var(--highlight);
-      font-weight: 600;
-    }
-
-    /* In a doc-row the highlight spans the FULL row (title + chevron). */
-    .doc-row:has(.template-link.active) {
-      background: var(--highlight);
-    }
-
-    .doc-row .template-link.active {
-      background: none;
-    }
-
-    /* Search-match highlighting in the sidebar */
-    .template-link mark {
-      background: rgba(0, 0, 0, 0.08);
-      color: inherit;
-      padding: 0 2px;
-      border-radius: 2px;
-    }
-    .template-link.active mark {
-      background: rgba(0, 0, 0, 0.12);
-    }
-
-    .template-link .file {
-      display: block;
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-top: 2px;
-      font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
-    }
-
-    .sidebar-footer {
-      padding: 12px 20px;
-      border-top: 1px solid var(--border);
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    /* Deprecated mailers — kept out of the list, reachable from a
-       footer button that opens a pop-up. */
-    .deprecated-footer { padding: 10px 12px; }
+    /* Deprecated mailers: kept out of the list, reachable from a button
+       under it that opens a pop-up. */
+    .deprecated-footer { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
     .deprecated-footer[hidden] { display: none; }
     .deprecated-btn {
       width: 100%;
       display: flex; align-items: center; gap: 8px;
-      padding: 8px 10px;
-      font: inherit; font-size: 13px; font-weight: 500;
-      color: var(--text-secondary);
-      background: transparent;
-      border: 1px dashed var(--border-strong);
+      height: 32px; padding: 0 12px;
+      font: inherit; font-size: 13.5px; font-weight: 500;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px dashed var(--line-strong);
       border-radius: 8px;
       cursor: pointer;
       text-align: left;
     }
-    .deprecated-btn:hover { background: var(--highlight); color: var(--text); }
+    .deprecated-btn:hover { background: var(--brand-soft); color: var(--ink); }
     .deprecated-btn .count {
       margin-left: auto;
       font-size: 11px; font-weight: 600;
       padding: 1px 8px; border-radius: 999px;
-      background: #F3F4F6; color: #4B5563; border: 1px solid #E5E7EB;
+      background: var(--soft); color: var(--muted); border: 1px solid var(--line);
     }
     .deprecated-dialog {
       width: min(1100px, calc(100vw - 32px));
       height: min(760px, calc(100vh - 48px));
       padding: 0;
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
       border-radius: 14px;
       box-shadow: 0 18px 48px rgba(0, 0, 0, 0.18);
-      color: var(--text);
+      color: var(--ink);
+      font-family: inherit;
     }
     .deprecated-dialog::backdrop { background: rgba(17, 24, 39, 0.35); }
     .deprecated-head {
       display: flex; align-items: center; gap: 8px;
       padding: 16px 18px 12px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--line);
     }
     .deprecated-head h2 { margin: 0; font-size: 15px; font-weight: 700; }
-    .deprecated-head p { margin: 2px 0 0; font-size: 12px; color: var(--text-secondary); }
+    .deprecated-head p { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
     .deprecated-close {
       margin-left: auto; align-self: flex-start;
       width: 28px; height: 28px;
       border: none; background: transparent; border-radius: 6px;
-      font-size: 18px; line-height: 1; color: var(--text-secondary); cursor: pointer;
+      font-size: 18px; line-height: 1; color: var(--muted); cursor: pointer;
     }
-    .deprecated-close:hover { background: var(--highlight); color: var(--text); }
+    .deprecated-close:hover { background: var(--soft); color: var(--ink); }
     .deprecated-dialog[open] { display: flex; flex-direction: column; }
     .deprecated-body {
       flex: 1; min-height: 0;
@@ -502,318 +289,209 @@
     }
     .deprecated-items {
       list-style: none; margin: 0; padding: 8px;
-      overflow: auto; border-right: 1px solid var(--border);
-    }
-    .deprecated-items button.active { background: var(--highlight); }
-    .deprecated-preview { min-width: 0; display: flex; flex-direction: column; background: var(--bg); }
-    .deprecated-preview-bar {
-      display: flex; align-items: flex-start; gap: 12px;
-      padding: 8px 14px; border-bottom: 1px solid var(--border);
-      font-size: 12.5px; font-weight: 600; background: #fff;
-    }
-    .deprecated-preview-bar .reason {
-      margin-top: 3px; font-size: 12px; font-weight: 400; line-height: 1.5;
-      color: var(--text-secondary);
-    }
-    .deprecated-preview-bar a {
-      margin-left: auto; flex-shrink: 0; font-weight: 500; color: var(--text-secondary);
-      text-decoration: none; border: 1px solid var(--border-strong);
-      border-radius: 6px; padding: 3px 10px;
-    }
-    .deprecated-preview-bar a:hover { background: var(--highlight); color: var(--text); }
-    .deprecated-preview iframe { flex: 1; width: 100%; border: 0; background: var(--bg); }
-    @media (max-width: 720px) {
-      .deprecated-body { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
-      .deprecated-items { border-right: 0; border-bottom: 1px solid var(--border); max-height: 32vh; }
+      overflow: auto; border-right: 1px solid var(--line);
     }
     .deprecated-items button {
       width: 100%; display: block; text-align: left;
       padding: 10px 12px; border: none; border-radius: 8px;
       background: transparent; font: inherit; cursor: pointer; color: inherit;
     }
-    .deprecated-items button:hover { background: var(--highlight); }
+    .deprecated-items button:hover { background: var(--soft); }
+    .deprecated-items button.active { background: var(--brand-soft); }
     .deprecated-items .name { font-size: 13.5px; font-weight: 600; }
-    .deprecated-items .meta { font-size: 12px; color: var(--text-secondary); margin-top: 2px; line-height: 1.45; }
+    .deprecated-items .meta { font-size: 12px; color: var(--muted); margin-top: 2px; line-height: 1.45; }
+    .deprecated-preview { min-width: 0; display: flex; flex-direction: column; background: var(--soft); }
+    .deprecated-preview-bar {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 8px 14px; border-bottom: 1px solid var(--line);
+      font-size: 13px; font-weight: 600; background: var(--bg);
+    }
+    .deprecated-preview-bar .reason {
+      margin-top: 3px; font-size: 12px; font-weight: 400; line-height: 1.5;
+      color: var(--muted);
+    }
+    .deprecated-preview-bar a {
+      margin-left: auto; flex-shrink: 0; font-weight: 500; color: var(--ink);
+      text-decoration: none; border: 1px solid var(--line);
+      border-radius: 8px; padding: 4px 10px;
+    }
+    .deprecated-preview-bar a:hover { background: var(--brand-soft); }
+    .deprecated-preview iframe { flex: 1; width: 100%; border: 0; background: var(--soft); }
+    @media (max-width: 720px) {
+      .deprecated-body { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+      .deprecated-items { border-right: 0; border-bottom: 1px solid var(--line); max-height: 32vh; }
+    }
 
-    /* ------- Main pane ------- */
+    /* ------- The document: toolbar over the preview ------- */
     .main {
       display: flex;
       flex-direction: column;
-      gap: 12px;
       min-width: 0;
+      min-height: 0;
     }
 
-    /* Collapsible sidebar — collapsed, the card disappears and only
-       the toggle icon remains as a small floating button. */
-    .layout { transition: grid-template-columns 0.2s ease; }
-    .sidebar { min-width: 0; }
-    body.sb-collapsed .layout { grid-template-columns: 0 1fr; gap: 0; }
-    body.sb-collapsed .sidebar { background: transparent; border: 0; box-shadow: none; overflow: visible; }
-    body.sb-collapsed .sidebar-header { padding-left: 0; border-bottom: 0; }
-    /* The toggle floats below the toolbar; when the previewed document
-       shows its sticky contents bar (it posts a message up), the
-       toggle slides further down to sit under that bar. */
-    body.sb-collapsed.tocbar-below .brand-toggle { top: 144px; }
-    /* Hidden entirely while the document's image/flow-chart viewer is open. */
-    body.sb-collapsed.lightbox-open .brand-toggle { opacity: 0; visibility: hidden; pointer-events: none; }
-    body.sb-collapsed .brand-toggle {
-      position: fixed;
-      transition: top 0.18s ease, background-color 0.12s, opacity 0.15s, visibility 0.15s;
-      top: 90px;
-      left: 12px;
-      z-index: 20;
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
-      padding: 11px;
-    }
-    body.sb-collapsed .brand-toggle:hover { background: var(--highlight); }
-    body.sb-collapsed .folder-switch,
-    body.sb-collapsed .sidebar-title,
-    body.sb-collapsed .folder-menu,
-    body.sb-collapsed .sidebar-search,
-    body.sb-collapsed .sidebar-list { display: none; }
-
-    /* Same floating-card treatment as the sidebar (prototype TopNav). */
+    /* Shown only while a document is open. */
     .toolbar {
+      flex: none;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 12px;
-      padding: 14px 20px;
-      min-height: 66px;
-      box-sizing: border-box;
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+      gap: 8px 12px;
+      min-height: 56px;
+      padding: 10px 24px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
     }
-
+    body:not(.has-doc) .toolbar { display: none; }
+    .toolbar-head { flex: 1; min-width: 0; }
+    .toolbar-title-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
     .toolbar-title {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .toolbar-title-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
       min-width: 0;
+      font-size: 15px; font-weight: 600; line-height: 1.35; color: var(--ink);
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
+    .toolbar-meta {
+      font-size: 12.5px; line-height: 1.4; color: var(--muted);
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .toolbar-meta[hidden] { display: none; }
 
-    /* Version picker — only shown for documents that declare
-       `versions`. Sits before the title so the reader sees which
-       revision they are reading before its name. */
+    /* Version picker: only for documents that declare `versions`. Sits
+       before the title so the reader sees which revision they are reading. */
     .version-select {
       flex-shrink: 0;
-      height: 24px;
-      padding: 0 22px 0 8px;
+      height: 26px;
+      padding: 0 24px 0 9px;
       font: inherit;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 600;
-      color: var(--text);
-      background: #FFFFFF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%23646566' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 7px center;
-      border: 1px solid var(--border-strong);
-      border-radius: 6px;
+      color: var(--ink);
+      background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%235d6472' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 8px center;
+      border: 1px solid var(--line);
+      border-radius: 7px;
       appearance: none;
       -webkit-appearance: none;
       cursor: pointer;
     }
-    .version-select:hover { background-color: var(--highlight); }
+    .version-select:hover { background-color: var(--brand-soft); }
     .version-select[hidden] { display: none; }
 
-    .toolbar-meta {
-      font-size: 12px;
-      color: var(--text-secondary);
-    }
+    .toolbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
-    .toolbar-actions {
-      display: flex;
-      gap: 8px;
-    }
-
+    /* Buttons, as the guides' top bar buttons. */
     .btn {
-      padding: 6px 12px;
-      font-size: 12px;
-      font-weight: 500;
-      border: 1px solid var(--border-strong);
-      background: #FFFFFF;
-      color: var(--text);
-      border-radius: 6px;
-      cursor: pointer;
-      text-decoration: none;
-      transition: background-color 0.12s;
+      display: inline-flex; align-items: center; gap: 7px;
+      height: 32px; padding: 0 12px;
+      border: 1px solid var(--line); border-radius: 8px;
+      background: var(--bg); color: var(--ink);
+      font: inherit; font-size: 13.5px; font-weight: 500;
+      text-decoration: none; white-space: nowrap; cursor: pointer;
+      transition: background-color .12s;
     }
+    .btn:hover { background: var(--brand-soft); }
+    .btn-icon { width: 32px; padding: 0; justify-content: center; font-size: 15px; }
 
-    .btn:hover {
-      background: var(--highlight);
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #FFFFFF;
-      border-color: var(--accent);
-    }
-
-    .btn-primary:hover {
-      background: var(--accent-hover);
-    }
-
-    /* Segmented two-pill view toggle */
+    /* Template / Example switch (mailers). */
     .segmented {
       display: inline-flex;
-      border: 1px solid var(--border-strong);
-      border-radius: 6px;
+      height: 32px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
       overflow: hidden;
-      background: #FFFFFF;
+      background: var(--bg);
     }
-
     .segmented button {
-      padding: 6px 12px;
-      font-size: 12px;
-      font-weight: 500;
-      font-family: inherit;
-      color: var(--text-secondary);
-      background: #FFFFFF;
+      padding: 0 12px;
       border: 0;
+      background: none;
+      font: inherit; font-size: 13.5px; font-weight: 500;
+      color: var(--muted);
       cursor: pointer;
-      transition: background-color 0.12s, color 0.12s;
+      transition: background-color .12s, color .12s;
     }
-
-    .segmented button + button {
-      border-left: 1px solid var(--border-strong);
-    }
-
-    .segmented button:hover {
-      background: var(--highlight);
-      color: var(--text);
-    }
-
-    .segmented button.active {
-      background: var(--accent);
-      color: #FFFFFF;
-    }
-
-    .btn-icon {
-      width: 32px;
-      padding: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 14px;
-    }
+    .segmented button + button { border-left: 1px solid var(--line); }
+    .segmented button:hover { background: var(--brand-soft); color: var(--ink); }
+    .segmented button.active { background: var(--brand); color: #fff; }
 
     .preview {
       flex: 1;
-      background: var(--bg);
+      min-height: 0;
       overflow: auto;
-      display: flex;
-      justify-content: center;
-      padding: 0;
+      background: var(--bg);
     }
-
     .preview iframe {
+      display: block;
       width: 100%;
       height: 100%;
       border: 0;
       background: var(--bg);
     }
 
+    /* ------- Before a document is opened: Home, or a kind's own screen ------- */
     .empty {
+      --wa-brand: {{BRAND}};
+      --wa-soft: {{BRAND_SOFT}};
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 6px;
       width: 100%;
-      color: var(--text-muted);
-      font-size: 14px;
-      gap: 4px;
-      /* Own background so the illustration's multiply blend has a
-         backdrop inside the animated stacking context. */
+      min-height: 100%;
+      padding: 40px 24px 48px;
+      text-align: center;
+      /* Own background so the illustration's blend has a backdrop. */
       background: var(--bg);
+      color: var(--muted);
     }
-
-    .empty strong {
-      color: var(--text-secondary);
-      font-size: 16px;
-    }
-
-    .empty .empty-img {
-      width: 170px;
-      height: auto;
-      margin-bottom: 4px;
-    }
-
-    /* Re-triggered on every folder switch. */
-    .empty.rise {
-      animation: emptyRise 0.35s cubic-bezier(0.2, 0.7, 0.3, 1) both;
-    }
-
+    /* Re-triggered on every tab switch. */
+    .empty.rise { animation: emptyRise 0.35s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
     @keyframes emptyRise {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
-
-
-
-    /* The documents behind the section's own drawing are dimmed (filter, so it
-       never fights the fade-in animation). */
-    .welcome-art .wa-sheet { transition: filter .35s ease; }
-    .welcome-art .wa-dim { filter: grayscale(1) opacity(.3); }
-
-    /* Tip under the welcome text. */
-    .ws-tip { font-size: 12.5px; color: var(--text-muted); margin-top: 18px; animation: waFadeUp .6s .95s cubic-bezier(.2,.7,.3,1) both; }
-    .ws-tip kbd { font: 600 11px ui-monospace, Consolas, monospace; padding: 1px 6px; border: 1px solid var(--border-strong);
-      border-bottom-width: 2px; border-radius: 5px; background: #fff; color: var(--text-secondary); }
-
-    /* Reader view (opened with "Open in new tab"): looks like a user guide's own
-       page — a plain white page, a simple list of that type's documents on the
-       left (capital headings, plain links, the open one in the theme colour),
-       the document beside it. No cards, search, folder switch or hub toolbar. */
-    body.reader { background: #fff; }
-    body.reader .layout { grid-template-columns: 300px minmax(0, 1fr); gap: 0; padding: 0; }
-    body.reader .sidebar { background: transparent; border: 0; border-radius: 0; box-shadow: none; padding: 34px 8px 24px 24px; }
-    body.reader .sidebar-header, body.reader .sidebar-search, body.reader .deprecated-footer { display: none; }
-    body.reader .category { color: #1d2330; font-size: 11.5px; letter-spacing: .07em; padding: 18px 16px 6px; }
-    body.reader .category:first-child { padding-top: 4px; }
-    body.reader .template-link { color: #6b7280; font-size: 13.5px; padding: 5px 16px; border-radius: 6px; }
-    body.reader .template-link:hover { background: none; color: #1d2330; }
-    body.reader .template-link.active,
-    body.reader .doc-row:has(.template-link.active) { background: none; color: {{BRAND}}; font-weight: 500; }
-    body.reader .doc-row:has(.template-link.active) .template-link { color: {{BRAND}}; font-weight: 500; }
-    body.reader .draft-badge, body.reader .sec-toggle { display: none; }
-    body.reader .fr-link { font-size: 13px; }
-    body.reader .main { gap: 0; }
-    body.reader .preview, body.reader .preview iframe { background: #fff; }
-    /* The toolbar stays only for the controls a document needs (an SRS's
-       version and revision history, a mailer's Template / Example switch). */
-    body.reader .toolbar { min-height: 0; padding: 10px 20px 0; background: transparent; border: 0; box-shadow: none; justify-content: flex-end; }
-    body.reader .toolbar > div:first-child, body.reader #reload-btn, body.reader #open-new-tab { display: none; }
-    body.reader .toolbar:not(:has(#rev-btn:not([hidden]), #view-segmented:not([style*="none"]))) { display: none; }
-
-    /* Welcome sidebar: one row per section, with what it holds. */
-    .section-link { flex-direction: column; align-items: flex-start; gap: 2px; padding-top: 9px; padding-bottom: 9px; }
-    .section-link .section-meta { font-size: 12px; color: var(--text-muted); font-weight: 400; }
-
-    /* Welcome screen (the empty state): an illustration of the hub's three
-       kinds of document, floating, with the product's brand colour. */
-    .empty { --wa-brand: {{BRAND}}; --wa-soft: {{BRAND_SOFT}}; gap: 6px; padding: 24px; text-align: center; }
     .empty strong#empty-title {
-      color: var(--text); font-size: 22px; letter-spacing: -0.01em; margin-top: 6px;
+      color: var(--ink); font-size: 24px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; margin-top: 6px;
       animation: waFadeUp .6s .25s cubic-bezier(.2,.7,.3,1) both;
     }
     .empty #empty-sub {
-      color: var(--text-secondary); font-size: 14.5px; max-width: 440px; line-height: 1.5;
+      color: var(--muted); font-size: 15px; max-width: 460px; line-height: 1.6;
       animation: waFadeUp .6s .35s cubic-bezier(.2,.7,.3,1) both;
     }
-    .welcome-hint {
-      display: inline-flex; align-items: center; gap: 8px; margin-top: 14px;
-      padding: 7px 14px; border-radius: 999px; background: var(--wa-soft);
-      color: var(--wa-brand); font-size: 13px; font-weight: 500;
+    /* Tip under the text. */
+    .ws-tip { font-size: 13px; color: var(--faint); margin-top: 14px; animation: waFadeUp .6s .95s cubic-bezier(.2,.7,.3,1) both; }
+    .ws-tip kbd {
+      font: 600 11px ui-monospace, Consolas, monospace; padding: 1px 6px; border: 1px solid var(--line-strong);
+      border-bottom-width: 2px; border-radius: 5px; background: var(--bg); color: var(--muted);
+    }
+
+    /* Home: one card per kind of document. */
+    .home-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+      width: 100%;
+      max-width: 880px;
+      margin-top: 28px;
+      text-align: left;
       animation: waFadeUp .6s .5s cubic-bezier(.2,.7,.3,1) both;
     }
-    .welcome-hint .wh-arrow { display: inline-block; animation: waNudge 1.6s 1.2s ease-in-out infinite; }
+    .home-cards:empty { display: none; }
+    .home-card {
+      display: flex; flex-direction: column; gap: 4px;
+      padding: 16px 18px;
+      border: 1px solid var(--line); border-radius: 12px;
+      background: var(--bg); color: var(--ink);
+      font: inherit; text-align: left; cursor: pointer;
+      transition: border-color .12s, background-color .12s;
+    }
+    .home-card:hover { border-color: var(--brand); background: var(--brand-soft); }
+    .home-card:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+    .home-card .hc-name { font-size: 14.5px; font-weight: 600; }
+    .home-card .hc-desc { font-size: 13px; color: var(--muted); line-height: 1.45; }
+    .home-card .hc-count { margin-top: 6px; font-size: 12.5px; font-weight: 500; color: var(--brand); }
+
+    /* The illustration of the hub's kinds of document, floating. */
     .welcome-art { width: 300px; max-width: 80%; height: auto; overflow: visible; margin-bottom: 4px; }
     .welcome-art .wa-paper { fill: #fff; stroke: #E3E5EC; stroke-width: 1.5; }
     .welcome-art .wa-raised { filter: drop-shadow(0 10px 18px rgba(55, 60, 90, .16)); }
@@ -824,7 +502,8 @@
     .welcome-art .wa-stroke { fill: none; stroke: var(--wa-brand); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; opacity: .8; }
     .welcome-art .wa-num { fill: #fff; font: 600 10px system-ui, sans-serif; text-anchor: middle; }
     .welcome-art .wa-shadow { fill: rgba(55, 60, 90, .08); animation: waShadow 5s ease-in-out infinite; transform-origin: 160px 196px; }
-    .welcome-art .wa-sheet { animation: waIn .7s cubic-bezier(.2,.7,.3,1) both, waFloat 5s ease-in-out infinite; }
+    .welcome-art .wa-sheet { animation: waIn .7s cubic-bezier(.2,.7,.3,1) both, waFloat 5s ease-in-out infinite; transition: filter .35s ease; }
+    .welcome-art .wa-dim { filter: grayscale(1) opacity(.3); }
     .welcome-art .wa-left  { animation-delay: .05s, .8s; }
     .welcome-art .wa-right { animation-delay: .15s, 1.6s; }
     .welcome-art .wa-front { animation-delay: .25s, 0s; }
@@ -836,122 +515,151 @@
     @keyframes waShadow { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(.9); } }
     @keyframes waTwinkle { 0%, 100% { opacity: 0; transform: scale(.4); } 45% { opacity: .55; transform: scale(1); } }
     @keyframes waFadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-    @keyframes waNudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-5px); } }
     @media (prefers-reduced-motion: reduce) {
       .empty *, .empty { animation: none !important; }
       .welcome-art .wa-spark { opacity: .45; }
     }
 
-    /* Responsive — stack on narrow screens */
-    @media (max-width: 720px) {
-      .layout {
-        grid-template-columns: 1fr;
-        grid-template-rows: auto 1fr;
+    /* Reader view (a notification page's "Open in new tab"): the page
+       without the tabs, and the toolbar only for the controls a document
+       needs (an SRS's version and revision history, a mailer's switch). */
+    body.reader .tabs { display: none; }
+    body.reader .toolbar { min-height: 0; padding: 10px 24px 0; border-bottom: 0; justify-content: flex-end; }
+    body.reader .toolbar-head, body.reader #reload-btn, body.reader #open-new-tab { display: none; }
+    body.reader .toolbar:not(:has(#rev-btn:not([hidden]), #view-segmented:not([style*="none"]))) { display: none; }
+
+    /* ------- Narrower screens ------- */
+    @media (max-width: 1100px) {
+      :root { --side: 248px; }
+    }
+    @media (max-width: 820px) {
+      :root { --g: 16px; }
+      .topbar { grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; }
+      .topbar .brand span, .topbar kbd { display: none; }
+      .tabs { gap: 22px; }
+      /* The left list moves above the document, behind a button. */
+      .hub-body { display: flex; flex-direction: column; }
+      .side-toggle {
+        flex: none;
+        display: flex; align-items: center; gap: 8px; width: 100%;
+        height: 44px; padding: 0 var(--g);
+        border: 0; border-bottom: 1px solid var(--line); background: var(--soft);
+        font-size: 13.5px; font-weight: 600; color: var(--ink); text-align: left; cursor: pointer;
       }
-      .sidebar {
-        max-height: 40vh;
+      .side-toggle::after {
+        content: ''; margin-left: auto; width: 7px; height: 7px;
+        border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+        transform: rotate(45deg); transition: transform .15s;
       }
+      body.side-open .side-toggle::after { transform: rotate(-135deg); }
+      .side { display: none; flex: none; max-height: 55vh; padding: 12px var(--g) 20px; border-right: 0; border-bottom: 1px solid var(--line); }
+      body.side-open .side { display: flex; }
+      body.side-open .main { display: none; }
+      .main { flex: 1; }
+      .toolbar { padding: 10px var(--g); }
+      .empty { padding: 28px var(--g) 40px; }
+      .empty strong#empty-title { font-size: 21px; }
+    }
+    @media (max-width: 520px) {
+      .topbar .acts .btn { padding: 0 10px; }
+      .home-cards { grid-template-columns: minmax(0, 1fr); }
     }
   </style>
 </head>
-<body>
+<body class="home">
 
   <div class="layout">
-    <!-- ===== Sidebar ===== -->
-    <aside class="sidebar">
-      <div class="sidebar-header">
-        <button class="brand-toggle" id="sidebar-toggle" type="button" title="Collapse sidebar" aria-label="Toggle sidebar">
-          <img class="brand-icon" src="{{LOGO}}" alt="">
-          <svg class="panel-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9H9.5V20H5.5A2.5 2.5 0 0 1 3 17.5V9Z" fill="{{BRAND}}" stroke="none"></path><rect x="3" y="4" width="18" height="16" rx="2.5"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9.5" y1="9" x2="9.5" y2="20"></line></svg>
-        </button>
-        <h1 class="sidebar-title" id="folder-title">Welcome</h1>
-        <button class="folder-switch" id="folder-switch" type="button" title="Change folder" aria-haspopup="listbox" aria-expanded="false">
-          <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="7 9 12 4 17 9"></polyline><polyline points="7 15 12 20 17 15"></polyline></svg>
-        </button>
-        <div class="folder-menu" id="folder-menu" role="listbox" hidden>
-          <!-- built from DOC_TYPES -->
+    <!-- ===== Top bar ===== -->
+    <header class="topbar">
+      <a class="brand" id="brand-link" href="./" aria-label="Docs home">{{TOPBAR_BRAND}}</a>
+      <div class="search" id="search" role="search">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13.5 13.5 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <input type="search" id="search-input" placeholder="Search…" aria-label="Search the documents" autocomplete="off" spellcheck="false">
+        <kbd>Ctrl</kbd><kbd>K</kbd>
+        <div class="results" id="search-results" hidden></div>
+      </div>
+      <div class="acts">{{TOPBAR_ACTS}}</div>
+    </header>
+
+    <!-- ===== Tabs: Home, then one per kind of document (built from DOC_TYPES) ===== -->
+    <nav class="tabs" id="doc-tabs" role="tablist" aria-label="Kinds of document"></nav>
+
+    <div class="hub-body">
+      <!-- Phone width only: opens the left list. -->
+      <button class="side-toggle" id="side-toggle" type="button" aria-expanded="false" aria-controls="side">Documents</button>
+
+      <!-- ===== Left list: the selected kind's documents ===== -->
+      <aside class="side" id="side">
+        <nav class="sidebar-list" id="sidebar-list" aria-label="Documents">
+          <!-- populated by JS -->
+        </nav>
+
+        <!-- Deprecated mailers: shown only under the Mailer Templates tab. -->
+        <div class="deprecated-footer" id="deprecated-footer" hidden>
+          <button type="button" class="deprecated-btn" id="deprecated-btn" aria-haspopup="dialog">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"></rect><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"></path><path d="M10 13h4"></path></svg>
+            Deprecated
+            <span class="count" id="deprecated-count">0</span>
+          </button>
         </div>
-      </div>
+      </aside>
 
-      <div class="sidebar-search">
-        <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
-        <input
-          type="search"
-          id="search-input"
-          placeholder="Search"
-          autocomplete="off"
-          spellcheck="false"
-        >
-      </div>
-
-      <nav class="sidebar-list" id="sidebar-list">
-        <!-- populated by JS -->
-      </nav>
-
-      <!-- Deprecated mailers: shown only in the Mailer Templates folder. -->
-      <div class="sidebar-footer deprecated-footer" id="deprecated-footer" hidden>
-        <button type="button" class="deprecated-btn" id="deprecated-btn" aria-haspopup="dialog">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"></rect><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"></path><path d="M10 13h4"></path></svg>
-          Deprecated
-          <span class="count" id="deprecated-count">0</span>
-        </button>
-      </div>
-    </aside>
-
-    <dialog class="deprecated-dialog" id="deprecated-dialog" aria-labelledby="deprecated-title">
-      <div class="deprecated-head">
-        <div>
-          <h2 id="deprecated-title">Deprecated mailers</h2>
-          <p>No longer sent. Kept for reference.</p>
-        </div>
-        <button type="button" class="deprecated-close" id="deprecated-close" aria-label="Close">&times;</button>
-      </div>
-      <div class="deprecated-body">
-        <ul class="deprecated-items" id="deprecated-items"></ul>
-        <div class="deprecated-preview">
-          <div class="deprecated-preview-bar">
-            <div>
-              <div id="deprecated-preview-title"></div>
-              <div class="reason" id="deprecated-preview-reason"></div>
+      <!-- ===== The document ===== -->
+      <main class="main">
+        <div class="toolbar">
+          <div class="toolbar-head">
+            <div class="toolbar-title-row">
+              <select class="version-select" id="version-select" aria-label="Document version" hidden></select>
+              <div class="toolbar-title" id="toolbar-title">Home</div>
             </div>
-            <a id="deprecated-preview-open" href="#" target="_blank" rel="noopener">Open in new tab</a>
+            <div class="toolbar-meta" id="toolbar-meta">{{HUB_NAME}} Knowledge Hub</div>
           </div>
-          <iframe id="deprecated-preview-frame" title="Deprecated mailer preview"></iframe>
+          <div class="toolbar-actions">
+            <div class="segmented" id="view-segmented" role="tablist" aria-label="Preview mode" style="display: none;">
+              <button type="button" id="view-template" class="active" role="tab" aria-selected="true">Template</button>
+              <button type="button" id="view-example" role="tab" aria-selected="false">Example</button>
+            </div>
+            <button class="btn" id="rev-btn" type="button" aria-expanded="false" aria-controls="hubRev" hidden>Revision history <span class="rev-n" id="rev-n"></span></button>
+            <a class="btn" id="open-new-tab" href="#" target="_blank" rel="noopener">Open in new tab</a>
+            <button class="btn btn-icon" id="reload-btn" type="button" title="Reload preview" aria-label="Reload">&#x21bb;</button>
+          </div>
         </div>
-      </div>
-    </dialog>
 
-    <!-- ===== Preview pane ===== -->
-    <main class="main">
-      <div class="toolbar">
-        <div style="flex: 1; min-width: 0;">
-          <div class="toolbar-title-row">
-            <select class="version-select" id="version-select" aria-label="Document version" hidden></select>
-            <div class="toolbar-title" id="toolbar-title">Welcome</div>
+        <div class="preview" id="preview">
+          <div class="empty rise" id="empty-state">
+            <svg class="welcome-art" viewBox="0 0 320 210" role="img" aria-label=""></svg>
+            <strong id="empty-title">Welcome to the {{HUB_NAME}} Knowledge Hub</strong>
+            <span id="empty-sub">All {{PRODUCT_NAME}} documents in one place.</span>
+            <span class="ws-tip">Pick a kind of document above, or press <kbd>/</kbd> to search</span>
+            <div class="home-cards" id="home-cards"></div>
           </div>
-          <div class="toolbar-meta" id="toolbar-meta">{{HUB_NAME}} Knowledge Hub</div>
         </div>
-        <div class="toolbar-actions">
-          <div class="segmented" id="view-segmented" role="tablist" aria-label="Preview mode" style="display: none;">
-            <button type="button" id="view-template" class="active" role="tab" aria-selected="true">Template</button>
-            <button type="button" id="view-example" role="tab" aria-selected="false">Example</button>
-          </div>
-          <button class="btn" id="rev-btn" type="button" aria-expanded="false" aria-controls="hubRev" hidden>Revision history <span class="rev-n" id="rev-n"></span></button>
-          <a class="btn" id="open-new-tab" href="#" target="_blank" rel="noopener">Open in new tab</a>
-          <button class="btn btn-icon" id="reload-btn" type="button" title="Reload preview" aria-label="Reload">&#x21bb;</button>
-        </div>
-      </div>
-
-      <div class="preview" id="preview">
-        <div class="empty rise" id="empty-state">
-          <svg class="welcome-art" viewBox="0 0 320 210" role="img" aria-label=""></svg>
-          <strong id="empty-title">Welcome to the {{HUB_NAME}} Knowledge Hub</strong>
-          <span id="empty-sub">All {{PRODUCT_NAME}} documents in one place.</span>
-          <span class="ws-tip">Pick a document from the sidebar, or press <kbd>/</kbd> to search</span>
-        </div>
-      </div>
-    </main>
+      </main>
+    </div>
   </div>
+
+  <dialog class="deprecated-dialog" id="deprecated-dialog" aria-labelledby="deprecated-title">
+    <div class="deprecated-head">
+      <div>
+        <h2 id="deprecated-title">Deprecated mailers</h2>
+        <p>No longer sent. Kept for reference.</p>
+      </div>
+      <button type="button" class="deprecated-close" id="deprecated-close" aria-label="Close">&times;</button>
+    </div>
+    <div class="deprecated-body">
+      <ul class="deprecated-items" id="deprecated-items"></ul>
+      <div class="deprecated-preview">
+        <div class="deprecated-preview-bar">
+          <div>
+            <div id="deprecated-preview-title"></div>
+            <div class="reason" id="deprecated-preview-reason"></div>
+          </div>
+          <a id="deprecated-preview-open" href="#" target="_blank" rel="noopener">Open in new tab</a>
+        </div>
+        <iframe id="deprecated-preview-frame" title="Deprecated mailer preview"></iframe>
+      </div>
+    </div>
+  </dialog>
 
   <script>
     // =====================================================================
@@ -975,7 +683,6 @@
 
       // --- Others (folder: standalone pages and reference material, not mailers) ---
     ];
-
     // ---------------------------------------------------------------------
     // Render
     // ---------------------------------------------------------------------
@@ -988,26 +695,26 @@
     const searchInput = document.getElementById('search-input');
     const viewTemplateBtn = document.getElementById('view-template');
     const viewExampleBtn = document.getElementById('view-example');
+    const tabsEl = document.getElementById('doc-tabs');
+    const sideToggle = document.getElementById('side-toggle');
 
     let activeIndex = -1;
     let viewMode = 'template'; // 'template' | 'example'
 
-    // ------- Folder switcher (sidebar header dropdown) -------
-    // Header shows the short name; the dropdown carries the longer
-    // "SRS (Software Requirement)" label in its button text.
     // =====================================================================
     // DOC_TYPES — every kind of document in the hub, defined once.
     //
-    // The folder menu, the Welcome sidebar, the screen shown before a
+    // The tabs under the top bar, the Home cards, the screen shown before a
     // document is opened and its illustration are all built from this list.
+    // A kind gets a tab once it has a document that is not deprecated.
     // To add a kind of document: add an entry here (and its documents to
     // TEMPLATES with that `folder`). `art` picks a drawing from ART below; a
     // type with no drawing of its own uses the generic page.
     //
     //   id      the `folder` its TEMPLATES entries use
-    //   name    short name: sidebar header, toolbar, Welcome sidebar
-    //   menu    the folder menu's label (defaults to name)
-    //   desc    one line under its name in the Welcome sidebar
+    //   name    short name: its tab, its Home card, search results
+    //   menu    a longer name, shown when the pointer rests on its tab (optional)
+    //   desc    one line on its Home card
     //   empty   { title, sub, tip } for the screen before a document is opened
     //   art     drawing key in ART
     // =====================================================================
@@ -1065,7 +772,7 @@
       empty: {
         title: 'Welcome to the {{HUB_NAME}} Knowledge Hub',
         sub: 'All {{PRODUCT_NAME}} documents in one place.',
-        tip: 'Pick a document from the sidebar',
+        tip: 'Pick a kind of document above',
       },
     };
 
@@ -1129,7 +836,7 @@
         <circle cx="24" cy="132" r="3" class="wa-spark s4"/>
       </g>`;
 
-    // Welcome: the first three types fanned out, the first in front.
+    // Home: the first three types fanned out, the first in front.
     // A section: its own drawing in front, two other types dimmed behind.
     function buildArt(folder) {
       const own = docType(folder);
@@ -1142,20 +849,54 @@
         + draw(left, 'left', !!own) + draw(right, 'right', !!own) + draw(front, 'front', false)
         + SPARKLES;
     }
-
-    // SRS is the hub's default view; switch folders via the header.
-    // null = the welcome state: the sidebar lists the sections themselves.
+    // null = Home (no kind chosen yet).
     let currentFolder = null;
-    const folderSwitch = document.getElementById('folder-switch');
-    const folderMenu = document.getElementById('folder-menu');
-    const folderTitle = document.getElementById('folder-title');
     const READER = new URLSearchParams(location.search).has('reader');
     if (READER) document.body.classList.add('reader');
-    folderMenu.innerHTML = '<button type="button" data-folder="welcome" class="active" role="option">Welcome</button>'
-      + DOC_TYPES.map((t) => `<button type="button" data-folder="${t.id}" role="option">${t.menu || t.name}</button>`).join('');
 
     function folderOf(t) {
       return t.folder || 'mailers';
+    }
+
+    // The documents of a kind that are listed (deprecated ones are not).
+    const liveIn = (folder) => TEMPLATES.filter((t) => folderOf(t) === folder && !t.deprecated);
+
+    // ------- Tabs: Home, then each kind that has a document -------
+    const TAB_TYPES = DOC_TYPES.filter((t) => liveIn(t.id).length);
+    tabsEl.innerHTML = '<button type="button" role="tab" data-folder="welcome">Home</button>'
+      + TAB_TYPES.map((t) => `<button type="button" role="tab" data-folder="${escapeHtml(t.id)}"`
+        + (t.menu ? ` title="${escapeHtml(t.menu)}"` : '') + `>${escapeHtml(t.name)}</button>`).join('');
+    tabsEl.addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-folder]');
+      if (b) setFolder(b.dataset.folder);
+    });
+
+    function markTab() {
+      const f = currentFolder || 'welcome';
+      tabsEl.querySelectorAll('button[data-folder]').forEach((b) => {
+        const on = b.dataset.folder === f;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', String(on));
+        // Keep the active tab in view when the row scrolls (narrow screens).
+        if (on && (b.offsetLeft < tabsEl.scrollLeft
+            || b.offsetLeft + b.offsetWidth > tabsEl.scrollLeft + tabsEl.clientWidth)) {
+          tabsEl.scrollLeft = b.offsetLeft - 16;
+        }
+      });
+    }
+
+    // ------- Phone width: the left list opens from a button -------
+    function setSideOpen(open) {
+      document.body.classList.toggle('side-open', open);
+      sideToggle.setAttribute('aria-expanded', String(open));
+    }
+    sideToggle.addEventListener('click', () =>
+      setSideOpen(!document.body.classList.contains('side-open')));
+    function updateSideToggle() {
+      const type = docType(currentFolder);
+      if (!type) return;
+      const open = activeIndex >= 0 ? TEMPLATES[activeIndex] : null;
+      sideToggle.textContent = open ? (open.label) : (type.name + ' (' + liveIn(type.id).length + ')');
     }
 
     // The screen shown before a document is opened, drawn from DOC_TYPES.
@@ -1170,8 +911,19 @@
       document.getElementById('empty-sub').textContent = type.empty.sub;
       const tip = el.querySelector('.ws-tip');
       if (tip) tip.innerHTML = escapeHtml(type.empty.tip) + ', or press <kbd>/</kbd> to search';
+      // Home: a card per kind of document.
+      const cards = document.getElementById('home-cards');
+      if (cards) {
+        cards.innerHTML = docType(folder) ? '' : TAB_TYPES.map((t) => {
+          const n = liveIn(t.id).length;
+          return `<button type="button" class="home-card" data-folder="${escapeHtml(t.id)}">`
+            + `<span class="hc-name">${escapeHtml(t.name)}</span>`
+            + (t.desc ? `<span class="hc-desc">${escapeHtml(t.desc)}</span>` : '')
+            + `<span class="hc-count">${n} ${n === 1 ? 'document' : 'documents'}</span></button>`;
+        }).join('');
+      }
       toolbarTitle.textContent = type.name;
-      // Replay the entrance on a section switch. Not during page load: restarting
+      // Replay the entrance on a tab switch. Not during page load: restarting
       // it then leaves the fade-ins stuck before their first frame.
       if (!replay) return;
       el.classList.remove('rise');
@@ -1179,31 +931,31 @@
       el.classList.add('rise');
     }
 
-    // Snapshot of the pristine empty state so a folder switch can
-    // restore it after a document was open.
-    const EMPTY_HTML = preview.innerHTML;
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === '/' && !e.target.closest('input, textarea, select')) {
-        e.preventDefault();
-        searchInput.focus();
-      }
+    // A Home card opens its kind's tab.
+    preview.addEventListener('click', (e) => {
+      const card = e.target.closest('.home-card[data-folder]');
+      if (card) setFolder(card.dataset.folder);
     });
+
+    // Snapshot of the pristine empty state so a tab switch can restore it
+    // after a document was open.
+    const EMPTY_HTML = preview.innerHTML;
 
     function resetPreview() {
       activeIndex = -1;
+      document.body.classList.remove('has-doc');
       preview.innerHTML = EMPTY_HTML;
       updateEmptyState(currentFolder);
       toolbarMeta.textContent = '{{HUB_NAME}} Knowledge Hub';
       openNewTab.setAttribute('href', '#');
       document.getElementById('view-segmented').style.display = 'none';
-      // Drop the deep link too — a refresh after switching folders
+      // Drop the deep link too — a refresh after switching tabs
       // should land on the empty state, not reopen the old document.
       history.replaceState(null, '', location.pathname + location.search);
     }
 
-    // Deprecated mailers pop-up. The footer button shows only in the
-    // Mailer Templates folder, with the number of deprecated mailers.
+    // Deprecated mailers pop-up. The button under the list shows only
+    // under the Mailer Templates tab, with the number of deprecated mailers.
     const deprecatedFooter = document.getElementById('deprecated-footer');
     const deprecatedDialog = document.getElementById('deprecated-dialog');
     const deprecatedItems = document.getElementById('deprecated-items');
@@ -1251,85 +1003,40 @@
     function setFolder(folder) {
       if (folder !== 'welcome' && !FOLDERS[folder]) return;
       currentFolder = folder === 'welcome' ? null : folder;
+      document.body.classList.toggle('home', !currentFolder);
+      setSideOpen(false);
       updateDeprecatedFooter();
-      folderTitle.textContent = currentFolder ? FOLDERS[folder] : 'Welcome';
-      folderMenu.querySelectorAll('button').forEach((b) => {
-        b.classList.toggle('active', b.dataset.folder === folder);
-      });
+      markTab();
       resetPreview();
-      renderSidebar(searchInput.value);
-      updateEmptyState(folder);
+      renderSidebar();
+      updateSideToggle();
     }
 
-    function toggleFolderMenu(open) {
-      const willOpen = open ?? folderMenu.hidden;
-      folderMenu.hidden = !willOpen;
-      folderSwitch.setAttribute('aria-expanded', String(willOpen));
-    }
+    // The draft (In Progress) icon beside a document or function.
+    const DRAFT_BADGE = '<span class="draft-badge" title="In Progress">'
+      + '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="butt">'
+      + '<circle cx="12" cy="12" r="8.5" pathLength="32" stroke-width="2" stroke-dasharray="3 1" stroke-dashoffset="1.5"></circle>'
+      + '<circle cx="12" cy="12" r="8.5" pathLength="32" stroke-width="3.6" stroke-dasharray="3 1 3 1 3 21" stroke-dashoffset="1.5"></circle>'
+      + '</svg></span>';
 
-    folderSwitch.addEventListener('click', () => toggleFolderMenu());
-    folderMenu.querySelectorAll('button').forEach((b) => {
-      b.addEventListener('click', () => {
-        setFolder(b.dataset.folder);
-        toggleFolderMenu(false);
-      });
-    });
-    document.addEventListener('click', (e) => {
-      if (!folderMenu.hidden && !e.target.closest('.sidebar-header')) toggleFolderMenu(false);
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !folderMenu.hidden) toggleFolderMenu(false);
-    });
+    // The left list: the selected kind's documents, under their categories.
+    function renderSidebar() {
+      list.innerHTML = '';
+      if (currentFolder === null) return; // Home has no list
 
-    function renderSidebar(query = '') {
-      const q = query.trim().toLowerCase();
-
-      // Welcome state with no search: list the sections themselves.
-      if (currentFolder === null && !q) {
-        list.innerHTML = '';
-        const heading = document.createElement('div');
-        heading.className = 'category';
-        heading.textContent = 'Browse';
-        list.appendChild(heading);
-        DOC_TYPES.forEach((type) => {
-          const f = type.id;
-          const n = TEMPLATES.filter((t) => folderOf(t) === f && !t.deprecated).length;
-          const btn = document.createElement('button');
-          btn.className = 'template-link section-link';
-          btn.innerHTML = '<span class="doc-label">' + escapeHtml(type.name) + '</span>'
-            + '<span class="section-meta">' + escapeHtml(type.desc || '') + ' &middot; ' + n + '</span>';
-          btn.addEventListener('click', () => setFolder(f));
-          list.appendChild(btn);
-        });
-        return;
-      }
-
-      // Filter to the active folder, then by label / file / category /
-      // description match.
       const filtered = TEMPLATES
         .map((t, i) => ({ ...t, _idx: i }))
-        .filter((t) => currentFolder === null || folderOf(t) === currentFolder)
-        .filter((t) => !t.deprecated)
-        .filter((t) => {
-          if (!q) return true;
-          const haystack = [
-            t.label, t.file, t.category, t.description,
-            ...(t.sections || []).map((s) => s.code + ' ' + s.label + ' ' + (s.full || '')),
-          ].filter(Boolean).join(' ').toLowerCase();
-          return haystack.includes(q);
-        });
-
-      list.innerHTML = '';
+        .filter((t) => folderOf(t) === currentFolder && !t.deprecated);
 
       if (filtered.length === 0) {
         const empty = document.createElement('div');
         empty.className = 'sidebar-empty';
-        empty.textContent = `No templates match "${query}"`;
+        empty.textContent = 'No documents yet';
         list.appendChild(empty);
         return;
       }
 
-      // Group filtered templates by category, preserving original order.
+      // Group by category, keeping the list's order.
       const groups = new Map();
       filtered.forEach((t) => {
         const key = t.category || 'Uncategorized';
@@ -1337,110 +1044,91 @@
         groups.get(key).push(t);
       });
 
+      const docButton = (t, extra) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'template-link' + (extra ? ' ' + extra : '');
+        btn.dataset.idx = t._idx;
+        btn.title = t.fullName || t.label;
+        if (t._idx === activeIndex) {
+          btn.classList.add('active');
+          btn.setAttribute('aria-current', 'page');
+        }
+        btn.innerHTML = '<span class="doc-label">' + escapeHtml(t.label) + '</span>' + (t.draft ? DRAFT_BADGE : '');
+        btn.addEventListener('click', () => select(t._idx));
+        return btn;
+      };
+
       groups.forEach((items, cat) => {
-        const heading = document.createElement('div');
-        heading.className = 'category';
+        const heading = document.createElement('p');
+        heading.className = 'nav-section';
         heading.textContent = cat;
         list.appendChild(heading);
 
         items.forEach((t) => {
-          // A sub-page (an entry with `parent`) is listed under its parent
-          // document, not on its own, except among search results.
-          if (t.parent && !q) return;
-          const kids = (!q && !t.parent) ? filtered.filter((c) => c.parent === t.file) : [];
-          const btn = document.createElement('button');
-          btn.className = 'template-link';
-          btn.dataset.idx = t._idx;
-          btn.title = t.fullName || t.label;
-          if (t._idx === activeIndex) btn.classList.add('active');
-          // Document name only — file paths are developer noise in
-          // every folder (SRS, mailers and others alike). Draft docs
-          // carry an amber badge.
-          btn.innerHTML = '<span class="doc-label">' + highlightMatch(t.label, q) + '</span>'
-            + (t.draft ? '<span class="draft-badge" title="In Progress">'
-              + '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="butt">'
-              + '<circle cx="12" cy="12" r="8.5" pathLength="32" stroke-width="2" stroke-dasharray="3 1" stroke-dashoffset="1.5"></circle>'
-              + '<circle cx="12" cy="12" r="8.5" pathLength="32" stroke-width="3.6" stroke-dasharray="3 1 3 1 3 21" stroke-dashoffset="1.5"></circle>'
-              + '</svg></span>' : '');
-          btn.addEventListener('click', () => select(t._idx));
+          // A sub-page (an entry with `parent`) is listed under its parent.
+          if (t.parent) return;
+          const kids = filtered.filter((c) => c.parent === t.file);
+          const btn = docButton(t);
 
           if (!t.sections && !kids.length) {
             list.appendChild(btn);
-          } else {
-            // Row = document button + collapse chevron for its FR list.
-            const row = document.createElement('div');
-            row.className = 'doc-row';
-            row.appendChild(btn);
-            const open = expandedDocs.has(t._idx);
-            const tg = document.createElement('button');
-            tg.className = 'sec-toggle' + (open ? ' open' : '');
-            tg.title = open ? 'Hide functions' : 'Show functions';
-            tg.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>';
-            tg.addEventListener('click', (e) => {
-              e.stopPropagation();
-              if (expandedDocs.has(t._idx)) expandedDocs.delete(t._idx);
-              else expandedDocs.add(t._idx);
-              renderSidebar(searchInput.value);
-            });
-            row.appendChild(tg);
-            list.appendChild(row);
+            return;
           }
+          // Row = document button + arrow that opens its list.
+          const open = expandedDocs.has(t._idx);
+          const row = document.createElement('div');
+          row.className = 'doc-row';
+          row.appendChild(btn);
+          const tg = document.createElement('button');
+          tg.type = 'button';
+          tg.className = 'sec-toggle' + (open ? ' open' : '');
+          tg.title = open ? 'Hide its list' : 'Show its list';
+          tg.setAttribute('aria-expanded', String(open));
+          tg.setAttribute('aria-label', 'Show or hide its list');
+          tg.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (expandedDocs.has(t._idx)) expandedDocs.delete(t._idx);
+            else expandedDocs.add(t._idx);
+            renderSidebar();
+          });
+          row.appendChild(tg);
+          list.appendChild(row);
+          if (!open) return;
 
-          // Functional requirements under an SRS document — shown when
-          // expanded, and always for search hits so a reader can find
-          // a function without knowing which SRS holds it.
-          // A section may carry a `group`; a heading is drawn each time
-          // the group changes among the rows actually shown.
+          const sub = document.createElement('div');
+          sub.className = 'sub-list';
+
+          // Functional requirements under an SRS document. A section may
+          // carry a `group`; a heading is drawn each time the group changes.
           let lastGroup = null;
           (t.sections || []).forEach((sec) => {
-            const hay = (sec.code + ' ' + sec.label + ' ' + (sec.full || '') + ' ' + (sec.group || '')).toLowerCase();
-            const hit = q && hay.includes(q);
-            if (q ? !hit : !expandedDocs.has(t._idx)) return;
             if (sec.group && sec.group !== lastGroup) {
               const gh = document.createElement('div');
               gh.className = 'fr-group';
               gh.textContent = sec.group;
-              list.appendChild(gh);
+              sub.appendChild(gh);
             }
             lastGroup = sec.group || null;
             const fb = document.createElement('button');
+            fb.type = 'button';
             fb.className = 'fr-link';
             fb.title = sec.code + ' — ' + (sec.full || sec.label);
             if (t._idx === activeIndex && sec.id === activeSection) fb.classList.add('active');
-            fb.innerHTML = highlightMatch(sec.label, q)
-              + (sec.draft ? '<span class="draft-badge" title="In Progress">'
-                + '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="butt">'
-                + '<circle cx="12" cy="12" r="8.5" pathLength="32" stroke-width="2" stroke-dasharray="3 1" stroke-dashoffset="1.5"></circle>'
-                + '<circle cx="12" cy="12" r="8.5" pathLength="32" stroke-width="3.6" stroke-dasharray="3 1 3 1 3 21" stroke-dashoffset="1.5"></circle>'
-                + '</svg></span>' : '');
+            fb.innerHTML = '<span class="doc-label">' + escapeHtml(sec.label) + '</span>' + (sec.draft ? DRAFT_BADGE : '');
             fb.addEventListener('click', () => jumpToSection(t._idx, sec.id));
-            list.appendChild(fb);
+            sub.appendChild(fb);
           });
 
-          // Sub-pages of a document, shown when it is expanded.
-          if (kids.length && expandedDocs.has(t._idx)) {
-            kids.forEach((k) => {
-              const kb = document.createElement('button');
-              kb.className = 'template-link sub-doc';
-              kb.dataset.idx = k._idx;
-              kb.title = k.fullName || k.label;
-              if (k._idx === activeIndex) kb.classList.add('active');
-              kb.innerHTML = '<span class="doc-label">' + highlightMatch(k.label, q) + '</span>'
-                + (k.draft ? '<span class="draft-badge" title="In Progress">'
-                  + '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="butt">'
-                  + '<circle cx="12" cy="12" r="8.5" pathLength="32" stroke-width="2" stroke-dasharray="3 1" stroke-dashoffset="1.5"></circle>'
-                  + '<circle cx="12" cy="12" r="8.5" pathLength="32" stroke-width="3.6" stroke-dasharray="3 1 3 1 3 21" stroke-dashoffset="1.5"></circle>'
-                  + '</svg></span>' : '');
-              kb.addEventListener('click', () => select(k._idx));
-              list.appendChild(kb);
-            });
-          }
+          // Sub-pages of a document.
+          kids.forEach((k) => sub.appendChild(docButton(k, 'sub-doc')));
+          list.appendChild(sub);
         });
       });
     }
 
-    // Which documents show their FR list. The open document is
-    // expanded automatically; the chevron toggles any of them.
+    // Which documents show their list. The open document is
+    // expanded automatically; the arrow toggles any of them.
     const expandedDocs = new Set();
 
     // Open (if needed) and scroll the document to one FR heading.
@@ -1451,15 +1139,16 @@
       if (activeIndex !== idx) {
         pendingAnchor = secId;
         select(idx);
-        renderSidebar(searchInput.value);
+        renderSidebar();
         return;
       }
+      setSideOpen(false);
       const iframe = preview.querySelector('iframe');
       const tpl = TEMPLATES[idx];
       if (iframe && tpl) {
         iframe.src = fileFor(tpl) + '#' + secId;
       }
-      renderSidebar(searchInput.value);
+      renderSidebar();
     }
 
     // Version picker. `activeVersionFile` is the snapshot being read;
@@ -1468,8 +1157,6 @@
     const versionSelect = document.getElementById('version-select');
     let activeVersionFile = null;
 
-    /** The file the preview shows for `tpl`: a chosen snapshot, else
-     *  the Example sibling in Example mode, else the document itself. */
     // "Open in new tab": a notification page opens the reader view of this
     // hub (index.html?reader#<file>), so its list of modules stays on the
     // left. Every other document opens as the file itself: a user guide has
@@ -1480,6 +1167,8 @@
       return location.pathname + '?reader#' + encodeURIComponent(tpl.file);
     }
 
+    /** The file the preview shows for `tpl`: a chosen snapshot, else
+     *  the Example sibling in Example mode, else the document itself. */
     function fileFor(tpl) {
       if (activeVersionFile) return activeVersionFile;
       return (viewMode === 'example' && tpl.example) ? tpl.example : tpl.file;
@@ -1511,31 +1200,25 @@
     function select(idx) {
       const tpl = TEMPLATES[idx];
       if (!tpl) return;
-      // Deep links can point into the other folder — switch to it so the
-      // sidebar shows the selection. Switch first: switching clears the
-      // selection.
+      // Deep links and search can point into another kind — switch its tab
+      // first: switching clears the selection.
       if (folderOf(tpl) !== currentFolder) setFolder(folderOf(tpl));
 
       if (idx !== activeIndex) activeVersionFile = null;
       activeIndex = idx;
+      document.body.classList.add('has-doc');
+      setSideOpen(false);
       // A plain document click clears any highlighted FR.
       if (!pendingAnchor) activeSection = null;
 
-      // Update active state in sidebar.
-      list.querySelectorAll('.template-link').forEach((el) => {
-        el.classList.toggle('active', Number(el.dataset.idx) === idx);
-      });
-
-      // Update toolbar.
       // Toolbar shows the formal document name when one exists.
       toolbarTitle.textContent = tpl.fullName || tpl.label;
-      // Template/Example toggle is a mailer concept — hidden for the
-      // SRS and Others folders.
+      // Template/Example toggle is a mailer concept.
       document.getElementById('view-segmented').style.display =
         folderOf(tpl) === 'mailers' ? '' : 'none';
       toolbarMeta.textContent = tpl.description || tpl.file;
       // An SRS shows its formal name only; the caption line is dropped. The
-      // description stays in the data, so the sidebar search still finds it.
+      // description stays in the data, so the search still finds it.
       toolbarMeta.hidden = folderOf(tpl) === 'srs';
       renderVersionSelect(tpl);
       openNewTab.href = newTabHref(tpl);
@@ -1561,7 +1244,8 @@
         const parentIdx = TEMPLATES.findIndex((t) => t.file === tpl.parent);
         if (parentIdx >= 0) expandedDocs.add(parentIdx);
       }
-      renderSidebar(searchInput.value);
+      renderSidebar();
+      updateSideToggle();
     }
 
     function loadIntoIframe(tpl) {
@@ -1627,15 +1311,12 @@
     }
 
     /** Escapes the string for HTML and wraps every case-insensitive
-     *  match of `query` in <mark> tags. Query may be empty (returns
-     *  the plain escaped string). */
-    function highlightMatch(s, query) {
+     *  match of each word in `words` in <mark> tags. */
+    function highlightMatch(s, words) {
       const escaped = escapeHtml(s);
-      const q = (query || '').trim();
-      if (!q) return escaped;
-      // Escape regex specials in the query, then match case-insensitively.
-      const safe = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      return escaped.replace(new RegExp(`(${safe})`, 'gi'), '<mark>$1</mark>');
+      const safe = (words || []).map((w) => escapeHtml(w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).filter(Boolean);
+      if (!safe.length) return escaped;
+      return escaped.replace(new RegExp(`(${safe.join('|')})`, 'gi'), '<mark>$1</mark>');
     }
 
     function selectFromHash() {
@@ -1645,57 +1326,126 @@
       if (idx >= 0) select(idx);
     }
 
-    reloadBtn.addEventListener('click', reloadPreview);
-    viewTemplateBtn.addEventListener('click', () => setViewMode('template'));
-    viewExampleBtn.addEventListener('click', () => {
-      if (!viewExampleBtn.disabled) setViewMode('example');
-    });
-    window.addEventListener('hashchange', selectFromHash);
-    searchInput.addEventListener('input', (e) => renderSidebar(e.target.value));
+    // ------- Top bar search: every listed document and SRS function -------
+    // Ctrl K or / to start, arrows and Enter to choose, as on the guides.
+    const searchBox = document.getElementById('search');
+    const results = document.getElementById('search-results');
+    let hits = [];
+    let at = 0;
 
-    // ------- Sidebar collapse (state survives reloads) -------
-    const sidebarToggle = document.getElementById('sidebar-toggle');
-    if (localStorage.getItem('docs.sidebarCollapsed') === '1') {
-      document.body.classList.add('sb-collapsed');
-    }
-    sidebarToggle.addEventListener('click', () => {
-      const on = document.body.classList.toggle('sb-collapsed');
-      localStorage.setItem('docs.sidebarCollapsed', on ? '1' : '0');
-      sidebarToggle.title = on ? 'Expand sidebar' : 'Collapse sidebar';
-    });
-
-    // Message names start with "sentritec" for every product: the SRS pages
-    // already send them, so they are kept as they are.
-    // Previewed documents post {sentritecTocbar:true/false} when their
-    // sticky contents bar shows/hides — shift the collapsed toggle
-    // down so it never sits on top of that bar.
-    window.addEventListener('message', (e) => {
-      if (e.data && typeof e.data.sentritecTocbar === 'boolean') {
-        document.body.classList.toggle('tocbar-below', e.data.sentritecTocbar);
-      }
-      if (e.data && typeof e.data.sentritecLightbox === 'boolean') {
-        document.body.classList.toggle('lightbox-open', e.data.sentritecLightbox);
-      }
-      // Scroll-spy: the document reports which FR is in view, and the
-      // sidebar's bold row follows the reader.
-      if (e.data && 'sentritecActiveFr' in e.data) {
-        const fr = e.data.sentritecActiveFr;
-        if (fr !== activeSection) {
-          activeSection = fr;
-          renderSidebar(searchInput.value);
+    function findDocs(text) {
+      const words = text.toLowerCase().split(/\s+/).filter(Boolean);
+      if (!words.length) return { words, out: [] };
+      const all = (parts) => {
+        const s = parts.filter(Boolean).join(' ').toLowerCase();
+        return words.every((w) => s.includes(w));
+      };
+      const out = [];
+      TEMPLATES.forEach((t, i) => {
+        if (t.deprecated) return;
+        const type = docType(folderOf(t));
+        const typeName = type ? type.name : '';
+        const where = [typeName, t.category].filter(Boolean).join(' · ');
+        if (all([t.label, t.fullName, t.description, t.category, t.file, typeName, type && type.menu])) {
+          out.push({ t: t.label, sub: where, idx: i, rank: all([t.label, t.fullName]) ? 0 : 2 });
         }
-      }
-    });
+        (t.sections || []).forEach((sec) => {
+          if (all([sec.code, sec.label, sec.full, sec.group])) {
+            out.push({ t: sec.label, sub: [sec.code, t.label].filter(Boolean).join(' · '), idx: i, sec: sec.id, rank: 1 });
+          }
+        });
+      });
+      return { words, out: out.sort((a, b) => a.rank - b.rank).slice(0, 12) };
+    }
 
-    // Keyboard shortcut: "/" focuses the search box.
+    function showResults() {
+      const found = findDocs(searchInput.value);
+      hits = found.out;
+      at = 0;
+      results.innerHTML = hits.length ? hits.map((h, i) =>
+        `<a href="#${encodeURIComponent(TEMPLATES[h.idx].file)}" data-hit="${i}"${i ? '' : ' class="at"'}>`
+        + `<b>${highlightMatch(h.t, found.words)}</b><span>${escapeHtml(h.sub)}</span></a>`).join('')
+        : (searchInput.value.trim() ? '<p>No matches</p>' : '');
+      results.hidden = !results.innerHTML;
+    }
+
+    function moveHit(d) {
+      const a = results.querySelectorAll('a');
+      if (!a.length) return;
+      a[at].classList.remove('at');
+      at = (at + d + a.length) % a.length;
+      a[at].classList.add('at');
+      a[at].scrollIntoView({ block: 'nearest' });
+    }
+
+    function openHit(h) {
+      results.hidden = true;
+      searchInput.value = '';
+      searchInput.blur();
+      if (h.sec) {
+        jumpToSection(h.idx, h.sec);
+      } else {
+        activeSection = null;
+        select(h.idx);
+      }
+    }
+
+    searchInput.addEventListener('input', showResults);
+    searchInput.addEventListener('focus', showResults);
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); moveHit(1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); moveHit(-1); }
+      else if (e.key === 'Enter' && hits[at]) { e.preventDefault(); openHit(hits[at]); }
+      else if (e.key === 'Escape') { results.hidden = true; searchInput.blur(); }
+    });
+    results.addEventListener('click', (e) => {
+      const a = e.target.closest('a[data-hit]');
+      if (!a) return;
+      e.preventDefault();
+      const h = hits[Number(a.dataset.hit)];
+      if (h) openHit(h);
+    });
+    document.addEventListener('click', (e) => {
+      if (!searchBox.contains(e.target)) results.hidden = true;
+    });
     document.addEventListener('keydown', (e) => {
-      if (e.key === '/' && document.activeElement !== searchInput) {
+      const typing = e.target.closest && e.target.closest('input, textarea, select');
+      if (((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') || (e.key === '/' && !typing)) {
         e.preventDefault();
         searchInput.focus();
         searchInput.select();
       }
     });
 
+    // The logo goes Home (in the reader view it opens the full hub).
+    document.getElementById('brand-link').addEventListener('click', (e) => {
+      if (READER || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+      e.preventDefault();
+      setFolder('welcome');
+    });
+
+    reloadBtn.addEventListener('click', reloadPreview);
+    viewTemplateBtn.addEventListener('click', () => setViewMode('template'));
+    viewExampleBtn.addEventListener('click', () => {
+      if (!viewExampleBtn.disabled) setViewMode('example');
+    });
+    window.addEventListener('hashchange', selectFromHash);
+
+    // Message names start with "sentritec" for every product: the SRS pages
+    // already send them, so they are kept as they are.
+    // Scroll-spy: the document reports which FR is in view, and the
+    // list's highlighted row follows the reader.
+    window.addEventListener('message', (e) => {
+      if (e.data && 'sentritecActiveFr' in e.data) {
+        const fr = e.data.sentritecActiveFr;
+        if (fr !== activeSection) {
+          activeSection = fr;
+          renderSidebar();
+        }
+      }
+    });
+
+    markTab();
     renderSidebar();
     updateEmptyState(null, false);
     if (location.hash) {
@@ -1714,7 +1464,7 @@
     #hubRev[hidden]{display:none}
     #rev-btn[hidden]{display:none}
     #rev-btn{display:inline-flex;align-items:center;gap:6px}
-    #rev-btn[aria-expanded="true"]{background:#F5F4F1}
+    #rev-btn[aria-expanded="true"]{background:var(--brand-soft)}
     .rev-n{display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:#FFF1D6;border:1px solid #F0D49B;
       color:#7A4B00;font-size:11px;font-weight:600;line-height:16px;text-align:center}
     .rev-n:empty{display:none}
