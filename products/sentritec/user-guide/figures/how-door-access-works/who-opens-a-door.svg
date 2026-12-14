@@ -31,5 +31,5 @@
   <text x="586" y="22" text-anchor="middle" class="muted small">Door</text>
   <rect class="door" x="562" y="52" width="48" height="84" rx="4"/>
   <circle class="knob" cx="599" cy="96" r="3"/>
-  <text x="586" y="160" text-anchor="middle" class="strong small">Finance &amp; Legal Entry</text>
+  <text x="578" y="160" text-anchor="middle" class="strong small">Finance &amp; Legal Entrance</text>
 </svg>

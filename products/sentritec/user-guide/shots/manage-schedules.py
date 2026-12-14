@@ -25,19 +25,6 @@ SHOTS = {
                     SCHED_DAY(15), SCHED_DAY(17)],
              crop_el='.MuiDialog-paper', wait=4000),
     ],
-    'create-an-access-exception': [
-        # Step 2: New Access Exception, three dates, a window dragged on
-        # the first, the first access level checked.
-        dict(file='05-new-access-exception.webp',
-             route='/user-admin/schedules?tab=access-exceptions',
-             steps=[CLICK_TEXT('New Exception', 'button'),
-                    SCHED_FILL('Exception name', 'Gym Refurbishment'),
-                    SCHED_DAY(15), SCHED_DAY(17),
-                    *SCHED_DRAG(0, 9, 0, 17),
-                    CLICK_TEXT('Apply to access levels', '.MuiDialog-paper p'),
-                    "(()=>{document.querySelector('.MuiDialog-paper input[type=checkbox]').click();return true})()"],
-             crop_el='.MuiDialog-paper', wait=4000),
-    ],
     'import-a-holiday-calendar': [
         # Step 2: New Holiday Calendar for Malaysia, Penang, 2027.
         dict(file='03-new-holiday-calendar.webp',
@@ -61,14 +48,6 @@ SHOTS = {
     ],
     'delete-a-door-exception': [
         dict(file='02-delete-exception-icon.webp', route='/user-admin/schedules?tab=exceptions',
-             steps=['true'], crop=(88, 90, 1732, 560), mark=(1587, 242, 1619, 274)),
-    ],
-    'edit-an-access-exception': [
-        dict(file='02-edit-access-exception-icon.webp', route='/user-admin/schedules?tab=access-exceptions',
-             steps=['true'], crop=(88, 90, 1732, 560), mark=(1561, 242, 1593, 274)),
-    ],
-    'delete-an-access-exception': [
-        dict(file='02-delete-access-exception-icon.webp', route='/user-admin/schedules?tab=access-exceptions',
              steps=['true'], crop=(88, 90, 1732, 560), mark=(1587, 242, 1619, 274)),
     ],
     'add-a-holiday': [

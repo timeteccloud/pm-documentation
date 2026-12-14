@@ -95,7 +95,7 @@ round, the first-day setup order, their own profile. It has one goal and plain
 
 It never repeats a page's task: it says what the step is for in a sentence and
 links the page's guide
-(`[Manage users and user groups](manage-users-and-user-groups.html#add-a-user)`).
+(`[Users and user groups](manage-users-and-user-groups.html#add-a-user)`).
 A page with no guide yet is named without a link.
 Model: `sign-in-to-sentritec-one.md`.
 
@@ -214,6 +214,11 @@ and a figure, then where to set each thing.
   product's example person, a short title as the caption, the full
   description in the figure's `aria-label`. How to draw one: `markdown.md`,
   Concept figures.
+- A guide with sub-pages also opens with one figure when its parts relate to
+  each other (a site holds buildings, a building holds floors, a door sits on
+  a floor): the reader sees the whole module before choosing a sub-page. It
+  shows how the parts fit, not the steps, and does not repeat a concept page's
+  figure; link to the concept page instead.
 
 Model: `how-door-access-works.md`.
 

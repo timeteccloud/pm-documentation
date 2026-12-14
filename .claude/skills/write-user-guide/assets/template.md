@@ -1,5 +1,5 @@
 ---
-title: Manage <what the page holds>, e.g. Manage users and user groups
+title: <what the page holds>, e.g. Users and user groups
 portal: User Admin Portal
 section: Managing people
 order: 1

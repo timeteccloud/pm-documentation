@@ -4,42 +4,49 @@ portal: User Admin Portal
 section: Managing people
 parent: manage-users-and-user-groups
 order: 3
-summary: Find a user, invite them to Sentritec One, change their details or delete them.
+summary: Find a user, invite them to the Sentritec Pass app, change their details, export the list or delete them.
 permission: Users
 ---
 
 ## Find a user
 
-Find a user when you need to check or change one person's access. Each name in the User list opens that person's details page.
+Find a user when you need to check or change one person's access.
 
 1. Go to **Users › User**.
 2. In the box under the **User** column heading, enter part of the person's name or email, for example `Ali`.
-   *The list shows only the users whose name or email contains what you entered.*
+3. (Optional) To narrow the list further, select a value in the box under another column heading, for example **Not invited** under **Status**.
 
-   ![Ali entered in the box under the User heading, with Ali Rahman the only row left](ui/manage-users-and-user-groups/find-a-user/03-filter-by-name.webp)
-
-3. (Optional) To narrow the list further, click the box under another column heading and check each value to show, for example **Not invited** under **Status**. You can check more than one value in a box.
-   *The list shows only the rows that match every filter you set.*
-
-   | Column | Values you can check |
+   | Column | Values you can select |
    | --- | --- |
-   | **Role** | Admin, Normal User |
+   | **Role** | Access User, Admin |
    | **Source** | SCIM, Manual |
+   | **Validity** | Set, Not set |
    | **Credentials** | Has credential gap, No gaps |
    | **Door Access** | Enabled, Disabled |
    | **App Access** | Enabled, Disabled |
    | **Status** | Not invited, Pending, Active, Inactive |
 
 4. Click the person's name.
-   *The person's details page opens on the **Credentials** tab. The **User Details** card on the left shows their email, role, the date they joined, their user groups and the **Door Access** switch.*
+   *The person's details page opens on the **Credentials** tab. The **User Details** card on the left shows the person's details, groups and active credentials, and the **Door Access** switch.*
 
 ### Troubleshooting
 
-**The list shows No rows match the current filters.**
+**The list shows No users match your search.**
 - **Cause:** A filter from an earlier search is still set, or no user matches every filter.
 - **Solution:**
   1. Click the **Clear filters** icon, at the right end of the row of filter boxes.
   2. Enter the person's name again.
+
+## See which doors a user can open
+
+Check a person's doors when they report that a door will not open for them, or before you change their groups.
+
+1. Go to **Users › User**, then click the person's name. To find the person, see [Find a user](#find-a-user).
+2. Click the **Door Access** tab. The tab shows how many doors the person can open.
+   *Each door is listed with the **User Groups** and **Access Levels** that give it, its **Schedule** and the **Credentials** the person holds.*
+3. (Optional) To see when the person used their doors, click the **Events** tab. Select a period, such as **Past 7 days**, a door, a site, or **Granted** or **Denied** to narrow the list.
+
+A person with access to doors but no credential gets the message **Action needed · Credential gap** on the **Credentials** tab. See [Give a user a credential](give-users-credentials.html#give-a-user-a-credential).
 
 ## Send an invitation
 
@@ -48,7 +55,7 @@ Send an invitation when a person needs the Sentritec Pass app. The email lets th
 The person's **Status** changes to Pending, then to Active once they sign in to the Sentritec Pass app. Send the invitation to one person or to several people at once.
 
 > **Important:** Prerequisites:
-> - The person must already be in the User list. See [Add a user](add-users.html#add-a-user).
+> - The person must already be in the User list, with an email address. See [Add a user](add-users.html#add-a-user).
 
 1. Go to **Users › User**.
 2. Do one of the following:
@@ -57,66 +64,74 @@ The person's **Status** changes to Pending, then to Active once they sign in to 
    1. In the box under the **User** column heading, enter the person's name, for example `Ali`.
    2. On the person's row, click the **Send invitation** icon, at the right end of the row. If the person was invited before, the icon is **Resend invitation**.
       *The Send invitation? dialog shows the email address the invitation goes to.*
-
-      ![Ali Rahman's row, with the Send invitation icon marked](ui/manage-users-and-user-groups/send-an-invitation/03-send-invitation-icon.webp)
-
-   3. Click **Send**, or **Resend** if the person was invited before.
-      *Ali's **Status** changes from Not invited to Pending.*
+   3. Click **Send invitation**.
 
    ### Option B: Invite several people at once
    1. Check the box at the start of each person's row.
       *A bar appears above the list, showing how many rows are selected.*
    2. In the bar, click the **Send invitation** icon.
-
-      ![Ali Rahman, Sarah Chen and Rohan Kumar checked, with the Send invitation icon marked in the bar above the list](ui/manage-users-and-user-groups/send-an-invitation/03-bulk-send-invitation-icon.webp)
-
-   3. Click **Send**.
-      *The message **3 invitations sent** appears. Each person whose Status was Not invited changes to Pending.*
+      *People who already use the Sentritec Pass app are skipped.*
 
    ### Option C: Invite one person from their details page
    1. Click the person's name.
       *The person's details page opens on the **Credentials** tab.*
-   2. In the **Mobile App** section, click **Send invitation**, then click **Send**.
-      *The message **Invitation sent to** appears, followed by the person's email address.*
+   2. Under **Mobile App**, click **Send invitation**, then click **Send invitation** in the dialog.
+
+An admin who has not yet activated their Sentritec One account gets an invitation to activate it instead. On their row, the icon is **Resend admin invitation**.
+
+### Troubleshooting
+
+**The Send invitation icon is greyed out**
+- **Cause:** The person already uses the Sentritec Pass app. Pointing at the icon shows **Already using the app — this account does not need another invitation.**
+- **Solution:** No invitation is needed. If the person has a new phone, they sign in to the Sentritec Pass app with their email address.
+
+**A row has no Send invitation icon**
+- **Cause:** One of these:
+  - The person has no email address.
+  - Your admin role does not include **Send Mobile Invitation**, under **Users**. For a person with no Sentritec Pass account yet, it also needs **Edit** on **Users**.
+  - The row is an admin's invitation to Sentritec One, and your admin role does not include **Edit** on **Admins**, under **Settings**.
+- **Solution:** Add the person's email address, see [Edit a user](#edit-a-user). For a missing permission, ask your Full Access Admin to add it to your role.
 
 ## Edit a user
 
 Edit a user when a person's details change, when they move to another team, or when they must stop opening doors for a while. When you give, change or remove an admin role, the person is notified by email, in the Sentritec Pass app and in Sentritec One.
 
-To change several users at once, check their rows in the User list. Then click the **Assign to group** or **Change door access** icon in the bar above the list. The person's Sentritec Pass app access is set on the **Credentials** tab: see [Option D](give-users-credentials.html#option-d-let-the-person-unlock-with-the-sentritec-pass-app).
+To add several users to a group at once, see [Add users to a group](manage-user-groups.html#add-users-to-a-group). The person's Sentritec Pass app access is set on the **Credentials** tab: see [Option D](give-users-credentials.html#option-d-let-the-person-unlock-with-the-sentritec-pass-app).
 
 > **Important:** Prerequisites:
-> - The user must have been added in Sentritec One. A user whose **Source** is SCIM is managed by your identity provider. Change their details there.
+> - To change details, the user must have been added in Sentritec One. A user whose **Source** is SCIM is managed by your identity provider. Change their details there.
 
-1. Go to **Users › User**, then click the person's name. To find the person, see [Find a user](#find-a-user).
+1. Go to **Users › User**. To find the person, see [Find a user](#find-a-user).
 2. Do one of the following:
 
    ### Option A: Change details, groups or validity
-   1. On the **User Details** card, click the **Edit** icon (the pencil).
-
-      ![Adam Yusof's User Details card, with the Edit icon marked](ui/manage-users-and-user-groups/edit-a-user/03-edit-icon.webp)
+   1. Click the person's name, then click the **Edit** icon (the pencil) on the **User Details** card.
 
    > **Warning:** Unchecking **Assign as admin** for an admin removes their admin role. The person can no longer sign in to Sentritec One.
 
    2. In the **Edit User** dialog:
       1. Change **First Name**, **Last Name** or **Email** as needed.
       2. (Optional) In **User Groups**, select each group to add the person to. To take the person out of a group, click the **x** on the group's name.
-      3. (Optional) To end the person's access on a set day, check **Set validity period**, then enter the last day in **End date**. If the person already has a validity period, the dialog shows **Validity period** instead: change its **End date** to extend or shorten it. **Start date** cannot be changed, and a saved validity period cannot be removed.
+      3. (Optional) To end the person's access on a set day, check **Set validity period**, then enter the last day in **End date**. To change an existing validity period, change **Start date** or **End date**. To remove it, uncheck **Set validity period**.
       4. (Optional) To make the person an admin, check **Assign as admin** and select their role in **Role**. To change an admin's role, select another role.
+      5. (Optional) If the person has no Sentritec Pass app login yet, check **Enable mobile app login**. The person then verifies their email and sets their own password in the app.
+   3. Click **Save**. If you unchecked **Assign as admin** for an admin, click **Remove** in the Remove admin? dialog.
 
-      ![The Edit User dialog for Adam Yusof, filled in with his name, email and user groups](ui/manage-users-and-user-groups/edit-a-user/03-edit-user-dialog.webp)
+   ### Option B: Turn one person's door access off or on
 
-   3. Click **Save**. If you unchecked **Assign as admin** for an admin, click **Remove** in the Remove admin role? dialog.
-      *The message **User details updated** appears. The **User Details** card shows the new details.*
+   > **Warning:** Turning off **Door Access** stops the person at every door straight away, whatever their user groups allow. They are also signed out of the Sentritec Pass app.
 
-   ### Option B: Turn door access off or on
+   1. Click the person's name, then turn off **Door Access** on the **User Details** card.
+   2. Click **Disable** in the Disable door access? dialog.
+      *Under the person's name, Enabled changes to Disabled. None of their credentials open a door.*
 
-   > **Warning:** Turning off **Door Access** stops the person at every door straight away, whatever their user groups allow.
+   To restore door access, turn on **Door Access**. It takes effect at once, and the person does not need a new invitation.
 
-   1. On the **User Details** card, turn off **Door Access**, then click **Disable**.
-      *Under the person's name, Enabled changes to Disabled. The person can no longer unlock any door with any credential.*
-
-   To restore door access, turn on **Door Access**.
+   ### Option C: Turn door access off or on for several people
+   1. Check the box at the start of each person's row.
+      *A bar appears above the list, showing how many rows are selected.*
+   2. In the bar, click the **Change access status** icon, then click **Enable** or **Disable**.
+   3. If you clicked **Disable**, click the button that gives the number of people, for example **Disable 3**.
 
 ### Troubleshooting
 
@@ -124,7 +139,7 @@ To change several users at once, check their rows in the User list. Then click t
 - **Cause:** A field outlined in red is empty or not valid, for example:
   - a name is empty
   - the email address is not valid
-  - **End date** is empty or before **Start date**
+  - **End date** is empty, in the past or before **Start date**
   - **Role** is empty
 - **Solution:**
   1. Correct each field outlined in red.
@@ -134,18 +149,29 @@ To change several users at once, check their rows in the User list. Then click t
 - **Cause:** The user's **Source** is SCIM. The details page shows a **SCIM** badge beside the name, and the user's details come from your identity provider.
 - **Solution:** Change the user's details in your identity provider.
 
-**I can't see Assign as admin**
-- **Cause:** Your admin role does not allow **Settings › Admins & Roles**, or the person is a **Full Access Admin** and you are not one.
+**I can't see Assign as admin, or it is greyed out**
+- **Cause:** One of these:
+  - Your admin role does not allow editing **Admins** in **Settings**.
+  - The person is a **Full Access Admin**, and you are not one.
+  - The person is you.
+
+  Pointing at the greyed-out box shows the reason.
 - **Solution:** Ask your Full Access Admin to give, change or remove the person's admin role.
+
+## Export users to a CSV file
+
+Export users when you need a list of people outside Sentritec One, for example for a report. The file holds only the rows you select.
+
+1. Go to **Users › User**, then check the box at the start of each person's row. To select every row on the page, check the box in the column heading.
+   *A bar appears above the list, showing how many rows are selected.*
+2. In the bar, click the **Export CSV** icon.
+   *The file users.csv downloads, with each person's **Name**, **Email**, **Unit**, **Role**, **Door Access**, **App Access**, **Status** and **Phone**.*
 
 ## Delete users
 
 Delete a user when a person leaves your organisation and will not come back. You can delete one person or several people at once.
 
-> **Important:** Prerequisites:
-> - The user must have been added in Sentritec One. A user whose **Source** is SCIM is managed by your identity provider. Remove them there.
-
-> **Warning:** Deleting a user cannot be undone. The person loses access to every door at once, and their record leaves the User list. To stop a person's access for a while instead, turn off their door access: see [Edit a user](#edit-a-user).
+> **Warning:** Deleting a user cannot be undone. The person loses access to every door at once, and their group memberships and credentials are removed. They are signed out of the Sentritec Pass app and Sentritec One. To stop a person's access for a while instead, turn off their door access: see [Edit a user](#edit-a-user).
 
 1. Go to **Users › User**.
 2. Do one of the following:
@@ -153,41 +179,22 @@ Delete a user when a person leaves your organisation and will not come back. You
    ### Option A: Delete one person from the list
    1. In the box under the **User** column heading, enter the person's name, for example `Ali`.
    2. On the person's row, click the **Delete user** icon (the bin), at the right end of the row.
-
-      ![Ali Rahman's row, with the Delete user icon marked](ui/manage-users-and-user-groups/delete-users/03-delete-user-icon.webp)
-
    3. In the Delete user? dialog, check the person's name, then click **Delete**.
-      *Ali's row leaves the list.*
 
    ### Option B: Delete several people at once
    1. Check the box at the start of each person's row.
       *A bar appears above the list, showing how many rows are selected.*
    2. In the bar, click the **Delete users** icon (the bin).
-
-      ![Ali Rahman, Sarah Chen and Rohan Kumar checked, with the Delete users icon marked in the bar above the list](ui/manage-users-and-user-groups/delete-users/03-bulk-delete-users-icon.webp)
-
-   3. Click **Delete**.
-      *The rows leave the list.*
+   3. Click the button that gives the number of people, for example **Delete 3**.
 
    ### Option C: Delete one person from their details page
    1. Click the person's name.
    2. On the **User Details** card, click the **Delete user** icon (the bin).
-
-      ![Adam Yusof's User Details card, with the Delete user icon marked](ui/manage-users-and-user-groups/delete-users/03-details-delete-user-icon.webp)
-
    3. Click **Delete**.
-      *The User list opens with the message **Ali Rahman deleted**.*
+      *The User list opens.*
 
 ### Troubleshooting
 
-**I can't see the Delete user icon on a row**
-- **Cause:** The user's **Source** is SCIM. Your identity provider manages the user, so the row has no delete icon.
+**I can't see the Delete user icon on the details page**
+- **Cause:** The user's **Source** is SCIM. Your identity provider manages the user.
 - **Solution:** Remove the user in your identity provider.
-
-**The dialog counts fewer users than I checked**
-- **Cause:** Some of the rows you selected are SCIM users. They are left out, and the dialog says how many.
-- **Solution:** Click **Delete** to delete the others. Remove the SCIM users in your identity provider.
-
-**No dialog opens, and the message These users are managed by SCIM and can't be deleted appears**
-- **Cause:** Every row you selected is a SCIM user.
-- **Solution:** Remove the users in your identity provider.

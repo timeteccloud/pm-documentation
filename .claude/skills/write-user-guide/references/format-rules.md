@@ -11,7 +11,13 @@ Markdown is in `markdown.md`.
 A guide covers one side menu page (Users) and has one section for each task on
 it (Add a user), so a reader jumps straight to the task they need. When the
 page holds several kinds of thing, the title names them
-(`Manage sites, buildings and floors`) and each gets its own `##` group.
+(`Sites, buildings and floors`) and each gets its own `##` group.
+
+- A guide about one kind of thing is titled with its name, as the screen
+  spells it; a guide for one job starts with the verb. No title starts with
+  "Manage": in the left list, every page would start the same way.
+  **Use:** `Devices` · `Door schedules` · `Add users` · `Unlock doors`
+  **Not:** `Manage devices` · `Manage door schedules`
 
 ```markdown
 ---
@@ -36,9 +42,14 @@ When, then what happens as a result. Not a list of the steps.
 ```
 
 - **h2** groups tasks by what the reader is doing (`Add users`, `Look after
-  users`, `Manage user groups`), in the order a new admin needs them.
+  users`, `User groups`), in the order a new admin needs them.
 - **h3** is one task, named as a verb phrase. "On this page" lists h2 and h3,
   so every task is one click away.
+- Keep both short enough to read at a glance in "On this page". An h2 is the
+  name of that part of the page, as the screen names it where it can; an h3
+  names one task, not two or three joined by "or".
+  **Use:** `## Access methods` · `### Turn an unlock method on or off`
+  **Not:** `## Set how people unlock from the Sentritec Pass app` · `### Turn Bluetooth Unlock or Remote Unlock on or off`
 - **h4** (`Troubleshooting`, `Option A: …`) stays inside the task and out of
   "On this page".
 - Start every task from the side menu, even though earlier tasks did too: a
@@ -86,7 +97,7 @@ export it). Length alone is not a reason.
 
 ```markdown
 3. Click **Create**.
-   *The person appears at the top of the list, with **Status** Not invited.*
+   *The person's **Status** is Not invited: they have no invitation to the Sentritec Pass app yet.*
 ```
 
 - One action per step, starting with the verb. A dialog or form is one step

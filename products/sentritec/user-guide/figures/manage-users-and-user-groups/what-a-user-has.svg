@@ -1,0 +1,49 @@
+<svg class="cf" viewBox="0 0 660 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ali Rahman holds one or more credentials, such as a Keycard, a Pin, Face Unlock or the Mobile App, and is a member of the Finance user group, which is assigned the Finance &amp; Legal Floor access level.">
+  <defs>
+    <marker id="cf-u1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="head" d="M0 0 10 5 0 10z"/></marker>
+  </defs>
+
+  <!-- Credentials -->
+  <text x="80" y="22" text-anchor="middle" class="muted small">Credentials</text>
+  <rect class="neutral" x="10" y="34" width="140" height="28" rx="6"/>
+  <text x="80" y="53" text-anchor="middle">Keycard</text>
+  <rect class="neutral" x="10" y="70" width="140" height="28" rx="6"/>
+  <text x="80" y="89" text-anchor="middle">Pin</text>
+  <rect class="neutral" x="10" y="106" width="140" height="28" rx="6"/>
+  <text x="80" y="125" text-anchor="middle">Face Unlock</text>
+  <rect class="neutral" x="10" y="142" width="140" height="28" rx="6"/>
+  <text x="80" y="161" text-anchor="middle">Mobile App</text>
+  <text x="80" y="190" text-anchor="middle" class="muted small">one or more</text>
+
+  <!-- holds -->
+  <text x="177" y="92" text-anchor="middle" class="muted small">holds</text>
+  <path class="arrow" d="M200 102H156" marker-end="url(#cf-u1)"/>
+
+  <!-- Ali -->
+  <g transform="translate(226 66) scale(1.4)"><circle class="person on" cx="0" cy="10" r="9"/><path class="person on" d="M-15 44a15 15 0 0 1 30 0z"/></g>
+  <text x="226" y="154" text-anchor="middle" class="strong small">Ali Rahman</text>
+
+  <!-- member of -->
+  <text x="282" y="92" text-anchor="middle" class="muted small">member of</text>
+  <path class="arrow" d="M254 102H312" marker-end="url(#cf-u1)"/>
+
+  <!-- User group -->
+  <text x="391" y="22" text-anchor="middle" class="muted small">User group</text>
+  <rect class="group" x="318" y="34" width="146" height="136" rx="12"/>
+  <text x="391" y="58" text-anchor="middle" class="strong">Finance</text>
+  <g transform="translate(347 80)"><circle class="person on" cx="0" cy="10" r="9"/><path class="person on" d="M-15 44a15 15 0 0 1 30 0z"/></g>
+  <g transform="translate(391 80)"><circle class="person" cx="0" cy="10" r="9"/><path class="person" d="M-15 44a15 15 0 0 1 30 0z"/></g>
+  <g transform="translate(435 80)"><circle class="person" cx="0" cy="10" r="9"/><path class="person" d="M-15 44a15 15 0 0 1 30 0z"/></g>
+
+  <!-- assigned -->
+  <text x="492" y="92" text-anchor="middle" class="muted small">assigned</text>
+  <path class="arrow" d="M470 102H514" marker-end="url(#cf-u1)"/>
+
+  <!-- Access level -->
+  <text x="585" y="22" text-anchor="middle" class="muted small">Access level</text>
+  <rect class="box" x="520" y="34" width="130" height="136" rx="12"/>
+  <text x="585" y="72" text-anchor="middle" class="strong">Finance &amp; Legal</text>
+  <text x="585" y="90" text-anchor="middle" class="strong">Floor</text>
+  <text x="585" y="124" text-anchor="middle" class="muted small">which doors,</text>
+  <text x="585" y="140" text-anchor="middle" class="muted small">and when</text>
+</svg>

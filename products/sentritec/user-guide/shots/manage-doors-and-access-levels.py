@@ -61,15 +61,6 @@ SHOTS = {
              steps=[CLICK_TEXT('Override', 'button')],
              crop_el='.MuiDialog-paper', wait=4000),
     ],
-    'add-an-aux-input-or-output': [
-        # Option A step 2: Add AUX Input at Settings, a name entered.
-        dict(file='03-add-aux-input-dialog.webp',
-             route='/user-admin/access?tab=controllers',
-             steps=["(()=>{document.querySelector('[aria-label=\"Add Entity\"] button').click();return true})()",
-                    CLICK_TEXT('AUX input', '.MuiDialog-paper p,.MuiDialog-paper span,.MuiDialog-paper div'),
-                    DOORS_FILL('Name', 'Lobby panic button')],
-             crop_el='.MuiDialog-paper', viewport=(1750, 1200), wait=4000),
-    ],
     'set-a-doors-schedule-and-exceptions': [
         # Step 3: the Schedule tab, Edit schedule marked.
         dict(file='03-edit-schedule-icon.webp',
@@ -118,14 +109,6 @@ SHOTS = {
                     ".find(x=>x.textContent.trim()==='Finance & Legal Entry');"
                     "p.parentElement.querySelector('input[type=checkbox]').click();return true})()"],
              crop_el='.MuiDialog-paper', viewport=(1750, 1300), wait=4000),
-    ],
-    'change-a-controllers-settings': [
-        # Step 2: the controller page header, Controller settings marked.
-        dict(file='03-controller-settings-icon.webp',
-             route='/user-admin/access/controllers/ctrl-finance',
-             steps=['true'],
-             crop=(88, 84, 1732, 500),
-             mark=(1596, 12, 1632, 48)),
     ],
     'create-a-lockdown-scenario': [
         # Step 2: Create Lockdown Scenario with a name and a message.

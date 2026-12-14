@@ -19,6 +19,9 @@ Worth a shot:
   menu.
 - **A result the reader must read or check**, not just notice, such as a
   review step listing the rows that will not be imported.
+- **Each page before the reader is signed in**, once: activating an account,
+  every way of signing in, and resetting a password. The reader has no side
+  menu yet, so the shot is how they know they are on the right page.
 
 Not worth a shot:
 
@@ -26,7 +29,7 @@ Not worth a shot:
   around" covers them once)
 - a button or menu item with a text label: the step names it
 - a small dialog with one or two obvious fields the step already describes
-- confirmation dialogs and messages: the step quotes them
+- confirmation dialogs and messages: the step says what the reader must do in them
 - a second shot of the same dialog or page, or one shot per sub-step
 
 Delete a shot's `SHOTS` entry and its file when the guide stops using it.
@@ -36,6 +39,13 @@ Delete a shot's `SHOTS` entry and its file when the guide stops using it.
 Screenshots come from the running product, never a mock-up: the test
 environment named under `screenshots: live:` in `product.yml`, or the
 prototype's build while the product has none.
+
+A shot from the live app blurs, on the page and before the capture, every
+value that identifies a real person or opens anything: email addresses, phone
+numbers, IP and MAC addresses, device serial numbers, card numbers, PINs, QR
+codes, keys and tokens, and the name of anyone who is not made-up demo data.
+Leave labels, buttons and made-up demo values sharp. In the guide's text, a
+serial number or other such value is a made-up one in the same format.
 
 Build the prototype once, and again after a UI change. `product.yml` says
 how, under `screenshots: prototype:`:

@@ -26,26 +26,39 @@ house style.
 
 - When the reader can do something more than one way, list the ways, each
   linked to its section. Don't narrate them as a sequence.
+- Name each way in the fewest words that tell it apart, with no word that
+  every item repeats.
 
-**Use:** `There are three ways to sign in: …` followed by a linked list.
+**Use:** `There are three ways to sign in:` followed by a linked list.
 **Not:** `After you enter your email, you sign in with a link or with your password. You can also sign in with Google.`
+
+**Use:** `- [Email link](…)` · `- [Password](…)` · `- [SSO](…)`
+**Not:** `- [With a link sent to your work email](…)` · `- [Your password](…)` · `- [Your organisation's single sign-on](…)`
 
 ## Every step has a source
 
 - Every label, path, field and result comes from the product's code: its live
   app where it has one (see `documents: user-guide:` in `product.yml`), otherwise its prototype.
-- Never write a result the screen does not show. If the code shows no toast, the
-  guide says what the reader sees instead (the row in the list, the changed status).
+- Never write a result the screen does not show.
+  **Use:** `Without **Edit** on **Doors**, the **Edit door** icon does not appear.`
+  **Not:** `Without **Edit** on **Doors**, the **Edit door** icon is greyed out.`
+  Check in the code whether a control the role cannot use is hidden or greyed out.
 - If a feature is not built, it is not in the guide. Do not write "coming soon".
 
 ## What the reader needs
 
+- Write a sentence only if the reader acts on it, decides with it, or would be
+  surprised without it. How the system works behind the screen is none of these.
+  **Use:** `In **Serial number**, enter the serial number exactly as the label shows it.`
+  **Not:** `… exactly as the label shows it. Sentritec One reads the model, such as **Access Core Pro**, from it.`
+  **Use:** `Users can also issue, share and revoke their own keys in the Sentritec Pass app.`
+  **Not:** `This guide covers every task on the Temporary Keys page. To open the page, click **Temporary Keys** in the side menu.`
 - The page's permission is one `permission:` line in the front matter; the
   build writes the sentence, so do not write it yourself.
 - Anything else goes in a `> **Important:** Prerequisites:` box. Each item is a
   whole sentence saying what must be true, then why or where to do it.
 
-**Use:** `- Your sites, buildings and floors must exist. Every door goes on a floor. See [Manage sites, buildings and floors](…).`
+**Use:** `- Your sites, buildings and floors must exist. Every door goes on a floor. See [Sites, buildings and floors](…).`
 **Not:** `- Your sites, buildings and floors, because every door goes on a floor.` A bare
   statement reads as a fact, not a requirement.
 - A pointer to another page starts with the reader's question, in their own
@@ -56,9 +69,9 @@ house style.
 - A page that readers often mistake for another gets a `hatnote:` in its front
   matter: one pointer, in one sentence, shown under the summary. Only where the
   mix-up is real, and never more than one per page.
-  **Use:** `hatnote: Looking to change when people can get in on selected dates? See [Manage access exceptions](…).`
-- Only requirements go in the box. Facts about the page (its tabs, how to open
-  it) go in the overview.
+  **Use:** `hatnote: Looking to change when people can get in on selected dates? See [Door exceptions](…).`
+- Only requirements go in the box. Facts about the page, such as its tabs, go
+  in the overview.
 
 **Use:** `permission: Users` (front matter)
 **Not:** `Your admin role allows **Users**.`
@@ -131,10 +144,17 @@ One verb per kind of control:
 - A result goes on its own line after the action, written `*…*`.
 - Write a result only when it tells the reader something the click does not:
   a dialog or page whose title differs from what they clicked, a default they
-  will see, a message, or a change in the list.
+  will see, or what changes for people and what happens next.
   **Use:** `Click **New Exception**.` then `*The New Door Exception dialog opens.*`
   **Not:** `Click **Users**.` then `*The Users page opens.*` The page has the
   name they just clicked, and the screenshot shows it.
+  **Use:** `In the box under a column heading, enter part of a value.` with no result line.
+  **Not:** `*The list shows only the rows that match every filter you set.*`
+- A message that only says the action worked is not a result: leave it out,
+  and leave out "it appears in the list". Quote a message only when the reader
+  must act on it or wait for it.
+  **Use:** `Click **Create**.` then `*Floors Level 1 to Level 12 are created.*`
+  **Not:** `Click **Create**.` then `*The message **P1V100AB00125 activated and added to your account** appears, and the device appears in the list.*`
 - Name what opens, appears or changes: "*The Edit role dialog opens.*"
 - A status is written with what it means for the reader:
   "*Ali's status changes to Inactive. He can no longer open doors.*"

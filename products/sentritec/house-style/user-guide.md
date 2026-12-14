@@ -52,6 +52,7 @@ Added to the shared table in the style guide:
 | Use | Not |
 | --- | --- |
 | the Sentritec Pass app | the app, the mobile app |
+| SSO | single sign-on |
 
 ## Guide sections
 

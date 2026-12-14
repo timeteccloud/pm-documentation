@@ -46,13 +46,6 @@ SHOTS = {
                     CLICK_TEXT('Manage doors', 'button')],
              crop_el='.MuiDialog-paper', viewport=(1750, 1200), wait=6000),
     ],
-    'add-an-area': [
-        # Step 3: the Configure Area panel for KL HQ.
-        dict(file='03-configure-area-panel.webp',
-             route='/user-admin/sites',
-             steps=[CLICK_TEXT('Add area', 'button')],
-             crop_el='.MuiDrawer-paper', viewport=(1750, 1100), wait=6000),
-    ],
     'edit-a-floor': [
         # Step 2: Edit floor for Level 8 — HR & People Ops.
         dict(file='03-edit-floor-dialog.webp',
@@ -60,13 +53,6 @@ SHOTS = {
              steps=[CLICK_TEXT('Tower A'), CLICK_TEXT('Level 8 — HR & People Ops'),
                     CLICK('button[aria-label="More actions"]'), CLICK_TEXT('Edit floor')],
              crop_el='.MuiDialog-paper', viewport=(1750, 1200), wait=6000),
-    ],
-    'see-who-is-inside-an-area': [
-        # Step 2: the Lobby Area page on People Inside.
-        dict(file='03-area-page.webp',
-             route='/user-admin/sites/s1/areas/area-lobby',
-             steps=['true'],
-             crop=(88, 80, 1732, 700), wait=4000),
     ],
     'delete-a-site-building-or-floor': [
         # Step 2: Training Centre's More actions menu, Delete building marked.

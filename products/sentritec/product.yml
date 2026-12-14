@@ -30,11 +30,12 @@ screenshots:
     app: frontend                  # the folder in the prototype repo that holds the app
     build: npx vite build          # run inside app; used by the SRS
     output: dist                   # the folder the build writes, inside app
-  # User guide screenshots come from a running test environment of the live
-  # app, signed in with a test Full Access Admin. Not set up yet:
-  # live:
-  #   url: https://…                  # the test environment
-  #   account: …                      # a test Full Access Admin (password kept out of git)
+  # User guide screenshots come from the live app, signed in with a
+  # Full Access Admin of a demo organisation.
+  live:
+    url: https://app.sentritec.io/login
+    organisation: Sentritec Demo   # the demo organisation; never capture from a customer's
+                                   # account. Sign in as its Full Access Admin (password kept out of git)
 
 # User guides: the left list's sections, in reading order. A guide's
 # `section:` must be one of these.
@@ -45,6 +46,16 @@ user_guide_sections:
   - Doors and access
   - Monitoring and reports
   - Account and settings
+
+# The left list shows only the guides checked in the live app (front matter
+# checked: live). Remove this line to list every guide.
+user_guide_list: checked
+
+# The top bar on every guide page. logo: a file in this folder. login: the
+# portal's sign-in page. ask: the Otus link; the Ask button shows only once it is set.
+user_guide_header:
+  logo: _assets/brand/sentritec.svg   # the Sentritec wordmark
+  login: https://app.sentritec.io/login
 
 # The product's theme colour, used by the user guides (toolkit/user-guide/).
 # Take it from the product, not a separate choice: for Sentritec it is the

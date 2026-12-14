@@ -45,6 +45,19 @@ user_guide_sections:
   - Getting started
   - <Section>
 
+# Optional. The left list shows only guides checked in the live app (front
+# matter checked: live). Leave it out to list every guide.
+# user_guide_list: checked
+
+# Optional. The top bar on every guide page: logo (a file in the product
+# folder), label (text beside the logo, optional),
+# login (the portal's sign-in page), ask (the assistant's link).
+# A button shows only when its link is set.
+# user_guide_header:
+#   logo: _assets/brand/<product>.svg
+#   login: https://…
+#   ask: https://…
+
 # Required. The product's own primary colour, taken from its prototype (not a
 # separate choice); the lighter tints are worked out from it.
 theme:
