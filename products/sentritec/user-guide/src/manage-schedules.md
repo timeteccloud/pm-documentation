@@ -1,12 +1,12 @@
 ---
-title: Manage schedules
+title: Schedules
 portal: User Admin Portal
 section: Doors and access
 order: 2
-summary: Set how each door behaves through the week, change doors and access levels on selected dates, and keep the holiday calendars those changes can follow.
+summary: Set how each door behaves through the week, change doors on selected dates, and keep the holiday calendars those changes can follow.
 permission: Schedules
 ---
-The Schedules page sets when your doors are open, when they need a credential and when they stay shut. To open it, click **Schedules** in the side menu. The page has four tabs: **Door Schedules**, **Door Exceptions**, **Access Exceptions** and **Holidays**.
+The Schedules page sets when your doors are open, when they need a credential and when they stay shut. To open it, click **Schedules** in the side menu. The page has three tabs: **Door Schedules**, **Door Exceptions** and **Holidays**.
 
 Not sure who can open a door, or when? See [How door access works](how-door-access-works.html).
 
@@ -18,23 +18,21 @@ A door with no schedule is **Access Controlled**: users unlock it with their cre
 | **Unlocked** | The door is open. Anyone walks through, with no credential. |
 | **Locked** | The door stays locked for everyone, even a user whose access level includes the door. |
 | **Card + PIN** | The user taps a keycard, then enters their PIN. |
-| **Face + PIN** | The user shows their face to the reader, then enters their PIN. |
-| **Face + Card** | The user shows their face to the reader, then taps a keycard. |
 
-Apart from [an override](unlock-doors.html#override-a-door-s-schedule), [**Unlock all doors**](unlock-doors.html#unlock-every-door) or [a lockdown](prepare-for-an-incident.html#activate-and-release-a-lockdown), one of these sets what a door does on any date:
+Apart from [a remote unlock](unlock-doors.html#unlock-a-door-from-sentritec-one) or [a lockdown](prepare-for-an-incident.html#activate-and-release-a-lockdown), one of these sets what a door does on any date:
 
-1. A **door exception** for that door on that date. Its time blocks replace the door schedule for the whole day.
-2. Otherwise, the **door schedule** the door is assigned to, for that day of the week.
-3. Otherwise, **Access Controlled** all day.
+1. A **door exception** for that door on that date. Its time blocks replace the door's schedules for the whole day.
+2. Otherwise, the **door schedules** the door follows, for that day of the week. A door can follow several, as long as their time blocks do not overlap.
+3. Otherwise, **Access Controlled**.
 
 A user opens a door with a credential only when both of these allow it at that moment:
 
-- the door is in an access mode that needs a credential: **Access Controlled**, **Card + PIN**, **Face + PIN** or **Face + Card**
+- the door is in an access mode that needs a credential: **Access Controlled** or **Card + PIN**
 - the user's access level is **Access Granted**
 
 For example, Ali Rahman is in the Finance group, which has the **Finance & Legal Floor** access level. The floor's door is **Access Controlled** from 8:00 AM to 8:00 PM, and the access level grants access from 9:00 AM to 6:00 PM. So Ali's keycard opens the door from 9:00 AM to 6:00 PM.
 
-An **access exception** changes when an access level grants access, on selected dates. A **holiday** changes nothing on its own: it gives a door exception or an access exception the dates to run on.
+A **holiday** changes nothing on its own: it gives a door exception the dates to run on.
 
 > **Important:** Prerequisites:
-> - Your doors must be added to Sentritec One. You assign door schedules and door exceptions to them. See [Manage doors and access levels](manage-doors-and-access-levels.html).
+> - Your doors must be added to Sentritec One. You assign door schedules and door exceptions to them. See [Doors and access levels](manage-doors-and-access-levels.html).

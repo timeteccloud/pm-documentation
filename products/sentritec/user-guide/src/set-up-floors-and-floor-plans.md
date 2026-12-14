@@ -6,6 +6,7 @@ parent: manage-sites-buildings-and-floors
 order: 2
 summary: Add the floors of a building and pin each door on its floor plan.
 permission: Organization
+checked: live
 ---
 
 ## Manage the floors of a building
@@ -18,28 +19,31 @@ Manage a building's floors when you rename them, add or delete a floor, put them
 
    | To | Do this |
    | --- | --- |
-   | Rename a floor | Click its name and enter the new one, for example `Level 8 — HR`. |
+   | Rename a floor | Click its name and enter the new one, for example `Level 12 — Finance & Legal`. |
    | Change a floor's tag | Click the box before the name and enter up to 4 characters, for example `L8`. The tag appears on the floor's slab. |
    | Add a floor | Click the **Add floor** icon (+), at the top right of **Floors**. A blank card appears at the top. Enter its tag and name. |
    | Put the floors in order | Drag a card by its **Drag to reorder** handle (the three lines, top left of the card) to its place. |
    | List the floors from the bottom up | Click the **Showing top → bottom** icon, beside **Add floor**. It changes only the view, not the order. |
-   | Upload one floor plan | Click the card's plan area (**Drop or click**) and select a PNG, JPG or WEBP image, or drop the image on it. |
+   | Upload one floor plan | Click the card's plan area (**Drop or click**) and select a PNG, JPG or WEBP image of up to 10 MB, or drop the image on it. |
    | Upload many floor plans | Under **Uploads**, drop the PNG, JPG or WEBP images on **Drop images or click to upload**, or click it and select them. Then drag each image onto its floor's card. |
    | Remove a floor plan | Point at the plan, then click the **Remove plan** icon (x) in its middle. |
    | Delete a floor | Click the **Delete floor** icon (the bin), top right of the card. |
 
-   ![The Manage floors dialog for Tower A: the Uploads area on the left and a card for each floor](ui/manage-sites-buildings-and-floors/manage-the-floors-of-a-building/04-manage-floors-dialog.webp)
+   ![The Manage floors dialog for Tower A, with Level 12 renamed Level 12 — Finance & Legal](ui/manage-sites-buildings-and-floors/manage-the-floors-of-a-building/04-manage-floors-dialog.webp)
 
-> **Warning:** A floor you delete here is deleted when you click **Save**, together with its floor plan. No dialog asks you to confirm and you cannot undo it.
+> **Warning:** A floor you delete here is deleted when you click **Save**, together with its floor plan. No dialog asks you to confirm and you cannot undo it. The floor's doors are not deleted: they become unassigned.
 
-4. Click **Save**. Fill in every tag and name first: an empty one is outlined in red, but **Save** does not stop it.
-   *The site list and the building drawing show the floors in their new order and with their new names.*
+4. Click **Save**.
 
 ### Troubleshooting
 
-**I click Delete floor and the floor stays**
-- **Cause:** The floor has doors, AUX entities or controllers on it. A dialog lists them.
-- **Solution:** Move or remove each listed item, then delete the floor again. See [Delete a site, building or floor](delete-sites-buildings-and-floors.html#delete-a-site-building-or-floor).
+**Save is greyed out**
+- **Cause:** A card is outlined in red, or the bottom of the dialog gives the reason:
+  - **Enter a name for every floor.** A card has no name.
+  - Two cards have the same name. Point at the name to read **Another floor has this name.**
+  - A tag is longer than 4 characters.
+  - **Save fewer floor plans at a time, then add the rest.** One save takes up to 20 plans.
+- **Solution:** Correct each card outlined in red, or save some plans, then open **Manage floors** again for the rest.
 
 ## Edit a floor
 
@@ -59,15 +63,15 @@ Edit one floor when you need to rename it, change its tag, or upload, replace or
 ### Troubleshooting
 
 **Save is greyed out**
-- **Cause:** Nothing has changed yet, or **Floor name** is empty.
-- **Solution:** Enter a **Floor name**, and change at least one field.
+- **Cause:** Nothing has changed yet, or a field is outlined in red. For example, the message under **Floor name** reads **Enter a floor name.** or **A floor with this name already exists in this building.**
+- **Solution:** Correct the field outlined in red, and change at least one field.
 
 ## Place doors on a floor plan
 
 Place doors on a floor plan once the floor's doors are added, so anyone looking at the plan can find each one. A pin keeps its place if you replace the plan.
 
 > **Important:** Prerequisites:
-> - The doors must already be on this floor. A door is added, and marked as an emergency exit, on the **Doors / Access Levels** page. See [Manage doors and access levels](manage-doors-and-access-levels.html).
+> - The doors must already be on this floor. A door is added, and marked as an emergency exit, on the **Doors / Access Levels** page. See [Doors and access levels](manage-doors-and-access-levels.html).
 
 1. Go to **Sites**, then select the building and its floor, for example **Tower A** and **Level 8 — HR & People Ops**.
 2. Click **Manage doors**, at the top left of the floor plan. It is also in the floor's **More actions** menu.
@@ -76,12 +80,10 @@ Place doors on a floor plan once the floor's doors are added, so anyone looking 
 4. Click the plan where the highlighted door is.
    *A pin with the door's number appears there, the door changes to **Placed**, and the next door not placed is highlighted.*
 5. Repeat step 4 for each door.
-   *The box under the list reads **All doors placed.***
 
    ![The Manage doors dialog for Level 8, with two doors placed on the plan](ui/manage-sites-buildings-and-floors/place-doors-on-a-floor-plan/04-manage-doors-dialog.webp)
 
 6. Click **Save**.
-   *The pins appear on the floor plan.*
 
 To change a placement before you click **Save**:
 

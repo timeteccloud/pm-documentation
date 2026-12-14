@@ -1,12 +1,12 @@
 ---
-title: Manage devices
+title: Devices
 portal: User Admin Portal
 section: Sites and devices
 order: 2
-summary: Add devices to your organisation, check their status and details, and rename, sync, reboot or decommission them.
+summary: Add devices to your organisation, check their status and details, and edit, sync, reboot or delete them.
 permission: Devices
 ---
 
 A device is any hardware you connect to Sentritec One, such as a controller or a reader. Adding a device links it to your organisation. You then add its doors on the **Doors / Access Levels** page.
 
-The **Devices** page lists one row per device, with four cards above the list: **Total**, **Online**, **Offline** and **Unassigned**.
+![How a device is used](figures/manage-devices/how-a-device-is-used.svg)

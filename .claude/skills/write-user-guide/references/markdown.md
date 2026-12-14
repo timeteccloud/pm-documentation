@@ -14,7 +14,7 @@ Every guide starts with it. The build stops if a required key is missing.
 
 ```markdown
 ---
-title: Manage users and user groups
+title: Users and user groups
 portal: User Admin Portal
 section: Managing people
 order: 1
@@ -32,6 +32,7 @@ summary: Add people to Sentritec One and organise them into user groups.
 | `permission` | No | The module a reader's role needs, as the role editor spells it (`Doors / Access Levels`). Shown under the summary as `You need <top admin role>, or a role that includes permission on <module>.` For several, write them in bold in quotes: `"**Users** and **Schedules**"` |
 | `hatnote` | No | One sentence under the summary for a reader who may be on the wrong page: `Looking to add a door? See [Add a door](add-doors.html#add-a-door).` See "What the reader needs" in `writing-rules.md` |
 | `parent` | No | On a sub-page: the slug of the guide it belongs to. It is listed, indented, under that guide in the side menu, and its crumb links back |
+| `checked` | No | `live` once the guide has been followed in the live app and its shots taken there. When `product.yml` sets `user_guide_list: checked`, only checked guides are in the left list |
 
 A value that holds a colon followed by a space goes in double quotes
 (`summary: "The order to set up: sites, devices …"`); otherwise GitHub cannot
@@ -60,7 +61,7 @@ are not shown on the page.
 | `*The dialog opens.*` | Italic |
 | `` `SNTC-CR-100310` `` | Code: a value the reader types or sees |
 | `[Find a user](#find-a-user)` | A link to a task on this page |
-| `[Manage devices](manage-devices.html#add-a-device)` | A link to another guide (`.html`, not `.md`) |
+| `[Devices](manage-devices.html#add-a-device)` | A link to another guide (`.html`, not `.md`) |
 | `Devices › Add Device` | `›` is styled as a path separator |
 
 - Raw HTML is shown as text, not rendered.
@@ -80,7 +81,7 @@ are not shown on the page.
    ![The Add User dialog filled in for Ali Rahman](ui/manage-users-and-user-groups/add-a-user/02-add-user-dialog.webp)
 
 3. Click **Create**.
-   *The person appears at the top of the list.*
+   *The person cannot open doors until they have a credential.*
 ```
 
 - Numbered and bulleted lists nest by indentation (three spaces under a number).

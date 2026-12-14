@@ -10,7 +10,7 @@ the products that follow.
 pm-documentation/
 ├── CLAUDE.md                this file
 ├── .claude/
-│   ├── agents/              shared agents (srs-writer, guide-writer, …)
+│   ├── agents/              shared agents (doc-writer, doc-proofreader, …)
 │   └── skills/<skill>/      how to write each kind of document: SKILL.md, the
 │                            writing rules (references/) and the templates a
 │                            document starts from (assets/)
@@ -98,6 +98,11 @@ only two blocks of its own: `TEMPLATES` (its documents) and `DOC_TYPES` (the lin
 describing each kind of document). Change anything else in `hub.html`, then rebuild
 every product's hub. The name, icon and colours come from `product.yml` (`name`,
 `hub:`, `theme:`).
+
+The hub looks like the user guides: the guides' top bar (logo, search, and the Log In
+and Ask buttons from `user_guide_header:`), a row of tabs (Home, then one per kind of
+document in `DOC_TYPES` that has a document), and under it the kind's documents on
+the left with the open document beside them.
 
 **When migrating a product, ask its owner first: use the shared hub style, or keep
 the product's own?** Do not decide for them. Shared is the default. A product that

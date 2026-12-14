@@ -21,12 +21,16 @@ The rest comes from the product's product.yml:
   hub: name            the short name ("<name> Knowledge Hub"); defaults to name
   hub: logo            the hub's icon, a path inside the product's folder
   theme: brand         the theme colour
-  theme: hub-soft      the light tint behind the Welcome drawing; worked out
+  theme: hub-soft      the light tint behind the Home drawing; worked out
                        from the brand colour when not set
+  user_guide_header    the top bar, as on the user guides: logo (the hub's
+                       icon and name when not set), login and ask (a Log In
+                       or Ask button shows only when set)
   hub: style           shared (the default) or own. A product that keeps its own
                        hub style sets `own`: the build then leaves its index.html
                        alone, and changes to the shared hub do not reach it.
 """
+import html
 import re
 import sys
 from pathlib import Path
@@ -59,12 +63,42 @@ def settings(product):
     if 'logo' not in hub:
         sys.exit(f'{product.yml_path}: set the hub icon (hub: logo)')
     return {
+        '{{TOPBAR_BRAND}}': topbar_brand(product, hub.get('name', name), hub['logo']),
+        '{{TOPBAR_ACTS}}': topbar_acts(product),
         '{{PRODUCT_NAME}}': name,
         '{{HUB_NAME}}': hub.get('name', name),
         '{{LOGO}}': hub['logo'],
         '{{BRAND}}': theme['brand'],
         '{{BRAND_SOFT}}': theme.get('hub-soft') or tint(theme['brand'], .88),
+        '{{BRAND_TINT}}': tint(theme['brand'], .93),   # hover and focus, as the guides' brand-soft
     }
+
+
+def topbar_brand(product, hub_name, hub_logo):
+    """The top bar's logo: the guides' logo (user_guide_header: logo) drawn
+    inline as on the guides, else the hub's icon and name."""
+    logo = product.setting('user_guide_header', 'logo')
+    if logo and (product.dir / logo).exists():
+        svg = (product.dir / logo).read_text(encoding='utf-8')
+        svg = re.sub(r'<metadata>.*?</metadata>|<\?xml.*?\?>|<!--.*?-->', '', svg, flags=re.S)
+        # Sized by the stylesheet, so the file's own width and height go.
+        return re.sub(r'<svg[^>]*>', lambda m: re.sub(r'\s(width|height)="[^"]*"', '', m.group(0)),
+                      svg.strip(), count=1)
+    return f'<img src="{html.escape(hub_logo)}" alt=""><span>{html.escape(hub_name)} Knowledge Hub</span>'
+
+
+def topbar_acts(product):
+    """The Ask and Log In buttons, each only when product.yml sets its link."""
+    ask = product.setting('user_guide_header', 'ask')
+    login = product.setting('user_guide_header', 'login')
+    out = ''
+    if ask:
+        out += (f'<a class="btn ask" href="{html.escape(ask)}"><svg viewBox="0 0 20 20" aria-hidden="true"><path '
+                'd="M10 2c.6 3.9 2.1 5.4 6 6-3.9.6-5.4 2.1-6 6-.6-3.9-2.1-5.4-6-6 3.9-.6 5.4-2.1 6-6z" '
+                'fill="currentColor"/></svg>Ask</a>')
+    if login:
+        out += f'<a class="btn login" href="{html.escape(login)}">Log In</a>'
+    return out
 
 
 def tint(hex_colour, white):

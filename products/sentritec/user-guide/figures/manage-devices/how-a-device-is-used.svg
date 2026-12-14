@@ -1,0 +1,38 @@
+<svg class="cf" viewBox="0 0 660 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The reader L12 Finance Entrance, an Access Core Pro, is added by its serial number and is Unassigned until a door uses it; once the Finance &amp; Legal Entrance door on Level 12 uses it, the reader holds the users who can open that door, such as Ali Rahman.">
+  <defs>
+    <marker id="cf-d1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="head" d="M0 0 10 5 0 10z"/></marker>
+  </defs>
+
+  <!-- Device -->
+  <text x="100" y="22" text-anchor="middle" class="muted small">Added by serial number</text>
+  <rect class="box" x="10" y="34" width="180" height="136" rx="12"/>
+  <text x="100" y="62" text-anchor="middle" class="strong">L12 Finance Entrance</text>
+  <text x="100" y="80" text-anchor="middle" class="muted small">Access Core Pro</text>
+  <rect class="neutral" x="50" y="98" width="100" height="26" rx="13"/>
+  <text x="100" y="115" text-anchor="middle">Unassigned</text>
+  <text x="100" y="146" text-anchor="middle" class="muted small">until a door uses it</text>
+
+  <!-- used by -->
+  <text x="226" y="90" text-anchor="middle" class="muted small">used by</text>
+  <path class="arrow" d="M198 100H254" marker-end="url(#cf-d1)"/>
+
+  <!-- Door -->
+  <text x="310" y="22" text-anchor="middle" class="muted small">Door</text>
+  <rect class="door" x="286" y="40" width="48" height="84" rx="4"/>
+  <circle class="knob" cx="323" cy="84" r="3"/>
+  <text x="310" y="146" text-anchor="middle" class="strong small">Finance &amp; Legal Entrance</text>
+  <text x="310" y="164" text-anchor="middle" class="muted small">on Level 12</text>
+
+  <!-- opened by -->
+  <text x="392" y="90" text-anchor="middle" class="muted small">opened by</text>
+  <path class="arrow" d="M352 100H434" marker-end="url(#cf-d1)"/>
+
+  <!-- Users held on the reader -->
+  <text x="545" y="22" text-anchor="middle" class="muted small">Held on the reader</text>
+  <rect class="group" x="440" y="34" width="210" height="136" rx="12"/>
+  <text x="545" y="58" text-anchor="middle" class="strong">Users</text>
+  <g transform="translate(490 72)"><circle class="person on" cx="0" cy="10" r="9"/><path class="person on" d="M-15 44a15 15 0 0 1 30 0z"/></g>
+  <g transform="translate(545 72)"><circle class="person" cx="0" cy="10" r="9"/><path class="person" d="M-15 44a15 15 0 0 1 30 0z"/></g>
+  <g transform="translate(600 72)"><circle class="person" cx="0" cy="10" r="9"/><path class="person" d="M-15 44a15 15 0 0 1 30 0z"/></g>
+  <text x="490" y="142" text-anchor="middle" class="strong small">Ali Rahman</text>
+</svg>

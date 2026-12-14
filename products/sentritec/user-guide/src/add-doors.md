@@ -4,70 +4,49 @@ portal: User Admin Portal
 section: Doors and access
 parent: manage-doors-and-access-levels
 order: 1
-summary: Add a door on the controller it is wired to.
+summary: Add a door on the reader it uses.
 permission: Doors / Access Levels
+checked: live
 ---
 
 ## Add a door
 
-Add a door when a new door is wired to a controller. The door opens for nobody until it is in an access level that a user group is assigned to.
+Add a door when a new door gets a reader. The door opens for nobody until it is in an access level that a user group is assigned to.
 
 > **Important:** Prerequisites:
-> - Your sites, buildings and floors must exist. Every door goes on a floor. See [Manage sites, buildings and floors](manage-sites-buildings-and-floors.html).
-> - The controller must be added to Sentritec One. A controller appears on the **Controllers** tab once it is added on the Devices page. See [Manage devices](manage-devices.html).
-> - The controller must have a free relay and a free port. A controller with no room has its **Add Entity** icon greyed out. Point at the icon to see the reason, for example **No available relay or input**.
+> - Your sites, buildings and floors must exist. Every door goes on a floor. See [Sites, buildings and floors](manage-sites-buildings-and-floors.html).
+> - The reader must be added to Sentritec One, and no other door may use it. See [Add a device](add-devices.html#add-a-device).
 
-1. Go to **Doors / Access Levels › Controllers**, then click the **Add Entity** icon (+) at the right end of the controller's row.
+1. Go to **Doors / Access Levels › Doors**, then click **New Door**.
+2. In the **New Door** dialog:
+   1. Click the door type. **Standard Door** has a single reader and is selected at first. **In / Out Door** has an entry reader and an exit reader, so people badge in on one side and out on the other.
+   2. In **Name**, enter the door's name, for example `Finance & Legal Entrance`.
+   3. (Optional) To show a photo of the door, click the door thumbnail and select an image.
+   4. Select the reader the door uses:
+      - For a **Standard Door**: in **Device/Reader**, select the reader.
+      - For an **In / Out Door**: in **Entry Reader (In)** and **Exit Reader (Out)**, select each reader.
 
-   ![The Controllers tab, with the Add Entity icon on the first controller marked](ui/manage-doors-and-access-levels/add-a-door/02-add-entity-icon.webp)
+      The lists show only readers that no other door uses.
+   5. (Optional) To show the door in green on the floor plan, check **Emergency exit**.
+   6. (Optional) In **Auto-lock delay**, enter how many seconds the door stays unlocked after someone opens it, from 1 to 60. It starts at 5.
+   7. In **Building / Floor**, select the floor the door is on. With more than one site, select the **Site** first. The first site, building and floor are already selected.
+   8. (Optional) Under **Assign Access Level**, check each access level that includes the door, for example **Finance & Legal Floor**. To find a level, enter its name in **Search by name…**.
 
-2. Click **Door** or **In/Out door**. A door uses the controller's built-in reader. An In/Out door also uses an exit reader, so people badge in on one side and out on the other.
-   *The Add Door dialog opens at **Settings**, the first of three steps.*
-3. On the **Settings** step:
-   1. In **Door name**, enter the door's name, for example `Finance Office`.
-   2. For an In/Out door only: under **Controller ports**, in **Exit reader**, select the port the exit reader is wired to.
-   3. In **Site**, select the site, then in **Building / floor**, select the floor the door is on. If the controller already has a door or AUX input, **Site** is filled in and cannot be changed.
-   4. (Optional) To show a photo of the door, click the door thumbnail and select an image.
-4. Click **Next**.
-   *The **Installer setup** step appears.*
-5. Check each setting against the hardware at the door. The defaults suit most doors.
-
-   | Setting | What it does | Default |
-   | --- | --- | --- |
-   | **Unlock Time** | How long the door stays unlocked before it locks again, 1 to 30 seconds | 5 sec |
-   | **Lock Type** | **Fail-safe (NC)** opens when the power is cut, for a magnetic lock. **Fail-secure (NO)** stays locked, for an electric strike. | Fail-safe |
-   | **DPI** | Turn on if a door position sensor is installed | On, if the controller has a free input |
-   | **REX** | Turn on if a request-to-exit button is installed | Off |
-   | **REX Unlocks Door** | Appears when **REX** is on. Pressing the exit button releases the lock. | On |
-   | **Monitor DHO** | Records an event when the door is held open. Needs **DPI**. | Off |
-   | **DHO Threshold** | Appears when **Monitor DHO** is on. How long the door can stay open before the event. | 60 sec |
-   | **Monitor DFO** | Records an event when the door is forced open. Needs **DPI**. | On |
-   | **Remote Unlock (Sentritec Pass)** | Lets users unlock the door from the Sentritec Pass app | On |
-
-6. Click **Next**.
-   *The **Access** step lists the access levels that already cover a door in the same site.*
-7. (Optional) Check each access level that includes the door, for example **Finance & Legal Floor**.
-8. Click **Done**.
-   *The door appears on the **Doors** tab.*
+   ![The New Door dialog filled in for Finance & Legal Entrance, a Standard Door using the L12 Finance Entrance reader on Level 12](ui/manage-doors-and-access-levels/add-a-door/03-new-door-dialog.webp)
+3. Click **Create**.
 
 **Next:** if the door is in no access level yet, add it to one. See [Create an access level](manage-access-levels.html#create-an-access-level).
 
 ### Troubleshooting
 
-**Door or In/Out door is greyed out in the Add Entity dialog**
-- **Cause:** The type cannot be added on this controller. The reason appears in place of its description:
-  - **No free relay.**
-  - **No free port.**
-  - **No free reader port.** (In/Out door only)
-  - **Add a floor in Sites first**
-- **Solution:** Add the door on a controller with room for it. If the reason is **Add a floor in Sites first**, add a floor first. See [Manage sites, buildings and floors](manage-sites-buildings-and-floors.html).
+**The reader list shows No unassigned readers. Claim one in the Device module first.**
+- **Cause:** Every reader in your organisation is already used by a door, or no reader is added yet.
+- **Solution:** Add the reader on the Devices page. See [Add a device](add-devices.html#add-a-device). To move a reader from another door, edit that door first. See [Edit a door](look-after-doors.html#edit-a-door).
 
-**I click Done and a red message appears at the top of the dialog**
-- **Cause:** Sentritec One cannot add the door to the controller. For example, the floor is in another site from the controller's other entities. The message gives the reason.
-- **Solution:**
-  1. Click **Back** to the step the message names, and correct it.
-  2. Click **Done** again.
+**I click Create and a red message appears under Name**
+- **Cause:** **Name** is empty, or another door on the same floor has the same name: **A door with this name already exists on this floor.**
+- **Solution:** Enter a name that no other door on the floor uses, then click **Create** again.
 
-**Building / floor is greyed out**
-- **Cause:** No site is selected yet.
-- **Solution:** Select the **Site** first.
+**Building / Floor shows No floors in this building**
+- **Cause:** The building has no floor yet.
+- **Solution:** Add a floor first. See [Sites, buildings and floors](manage-sites-buildings-and-floors.html).

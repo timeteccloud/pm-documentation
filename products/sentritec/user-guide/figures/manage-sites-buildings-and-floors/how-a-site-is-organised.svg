@@ -1,0 +1,43 @@
+<svg class="cf" viewBox="0 0 660 252" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The KL HQ — Menara TechHub site holds the Tower A building, whose 12 floors include Level 12 — Finance &amp; Legal, Level 8 — HR &amp; People Ops and Level 1 — Lobby &amp; Reception, each with its doors, and the Finance &amp; Legal Entrance door, with its reader L12 Finance Entrance, is pinned on the Level 12 floor plan.">
+  <defs>
+    <marker id="cf-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="head" d="M0 0 10 5 0 10z"/></marker>
+  </defs>
+
+  <!-- Site -->
+  <text x="20" y="22" class="muted small">Site</text>
+  <rect class="group" x="10" y="34" width="372" height="208" rx="12"/>
+  <text x="28" y="58" class="strong">KL HQ — Menara TechHub</text>
+
+  <!-- Building -->
+  <rect class="box" x="26" y="70" width="340" height="160" rx="10"/>
+  <text x="42" y="93" class="strong">Tower A</text>
+  <text x="110" y="93" class="muted small">Building, 12 floors</text>
+
+  <!-- Floors, each with its doors -->
+  <rect class="opens" x="42" y="106" width="308" height="28" rx="6"/>
+  <text x="56" y="125" class="on-brand">Level 12 — Finance &amp; Legal</text>
+  <rect class="door" x="328" y="110" width="12" height="20" rx="2"/><circle class="knob" cx="337" cy="120" r="1.5"/>
+
+  <rect class="neutral" x="42" y="148" width="308" height="28" rx="6"/>
+  <text x="56" y="167">Level 8 — HR &amp; People Ops</text>
+  <rect class="door" x="328" y="152" width="12" height="20" rx="2"/><circle class="knob" cx="337" cy="162" r="1.5"/>
+
+  <rect class="neutral" x="42" y="190" width="308" height="28" rx="6"/>
+  <text x="56" y="209">Level 1 — Lobby &amp; Reception</text>
+  <rect class="door" x="328" y="194" width="12" height="20" rx="2"/><circle class="knob" cx="337" cy="204" r="1.5"/>
+
+  <!-- Level 12 to its floor plan -->
+  <path class="arrow" d="M356 120H404" marker-end="url(#cf-s1)"/>
+
+  <!-- Floor plan of Level 12, with the door's pin -->
+  <text x="530" y="22" text-anchor="middle" class="muted small">Floor plan</text>
+  <rect class="neutral" x="410" y="34" width="240" height="208" rx="12"/>
+  <text x="426" y="58" class="strong">Level 12</text>
+  <path class="tick" d="M410 150H506M554 150H650M590 34V150"/>
+  <circle class="opens" cx="530" cy="104" r="8"/>
+  <path class="opens" d="M523 108 530 120 537 108z"/>
+  <rect class="door" x="518" y="126" width="24" height="40" rx="3"/>
+  <circle class="knob" cx="536" cy="146" r="2"/>
+  <text x="530" y="194" text-anchor="middle" class="strong small">Finance &amp; Legal Entrance</text>
+  <text x="530" y="212" text-anchor="middle" class="muted small">Reader: L12 Finance Entrance</text>
+</svg>

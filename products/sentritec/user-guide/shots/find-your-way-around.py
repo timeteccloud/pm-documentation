@@ -17,7 +17,7 @@ SHOTS = {
         # The side menu expanded, the collapse arrows marked.
         dict(file='01-side-menu-expanded.webp',
              route='/user-admin/dashboard',
-             steps=["(()=>{document.querySelector('img[alt=SentriTec]').click();return true})()"],
+             steps=["(()=>{document.querySelector('img[alt=Sentritec]').click();return true})()"],
              crop=(0, 0, 264, 900),
              mark=(206, 29, 238, 61)),
         # Step 1: pointing at Settings opens the list of its pages; the

@@ -45,6 +45,9 @@ HERE = SRC = None
 SECTIONS = []
 BRAND = ''        # the product's theme colour, #rrggbb
 TOP_ROLE = ''     # the role with every permission (top_admin_role: in product.yml)
+CHECKED_ONLY = False  # list only guides whose front matter has checked: (user_guide_list: checked)
+HEADER = {}           # the top bar: logo, name, login and ask links (user_guide_header: in product.yml)
+SEARCH_JSON = '[]'    # every listed guide's title, summary and headings, for the top bar's search
 # The banned words come from the shared style guide and the product's house style.
 GATE_FILES = []
 
@@ -57,8 +60,14 @@ def configure(guide_dir):
     ones in the skill's writing-rules.md) and product.yml, which gives:
       user_guide_sections:   the left list's sections, in reading order
       theme: brand:          the product's theme colour (required)
+      user_guide_list:       `checked` lists only the guides whose front matter
+                             has `checked:`; leave it out to list every guide
+      user_guide_header:     the top bar: logo (a file in the product folder),
+                             label (text beside it, optional; the product's
+                             name when there is no logo), login and ask
+                             (links; a button shows only when set)
     """
-    global HERE, SRC, SECTIONS, CSS, GATE_FILES, BRAND, TOP_ROLE
+    global HERE, SRC, SECTIONS, CSS, GATE_FILES, BRAND, TOP_ROLE, CHECKED_ONLY, HEADER
     HERE = Path(guide_dir).resolve()
     SRC = HERE / 'src'
     GATE_FILES = [RULES_DIR / 'writing-rules.md']
@@ -94,6 +103,20 @@ def configure(guide_dir):
     CSS = apply_theme(CSS_BASE, theme)
     BRAND = brand
     TOP_ROLE = product.setting('top_admin_role') or ''
+    CHECKED_ONLY = product.setting('user_guide_list') == 'checked'
+    # Text beside the logo only when label: sets it; with no logo, the product's name.
+    HEADER = {'name': product.setting('user_guide_header', 'label') or ''}
+    for key in ('login', 'ask'):
+        HEADER[key] = product.setting('user_guide_header', key) or ''
+    logo = product.setting('user_guide_header', 'logo')
+    if not logo:
+        HEADER['name'] = HEADER['name'] or product.setting('name') or ''
+    if logo:
+        svg = (HERE.parent / logo).read_text(encoding='utf-8')
+        # Sized by the stylesheet, so the file's own width and height go.
+        svg = re.sub(r'<metadata>.*?</metadata>|<\?xml.*?\?>|<!--.*?-->', '', svg, flags=re.S)
+        HEADER['logo'] = re.sub(r'<svg[^>]*>', lambda m: re.sub(r'\s(width|height)="[^"]*"', '', m.group(0)),
+                                svg.strip(), count=1)
 
 
 # Each tint is the brand colour mixed with white: the share of white.
@@ -449,7 +472,7 @@ TASK_RE = re.compile(r'^\[( |x|X)\]\s+(.*)$')
 PAIR_RE = re.compile(r'^\*\*(Cause|Solution):\*\*\s*(.*)$')
 PROBLEM_RE = re.compile(r'^\*\*([^*]+)\*\*$')
 # Task parts shown as small labels rather than headings.
-LABEL_HEADINGS = {'troubleshooting', 'good to know'}
+LABEL_HEADINGS = {'troubleshooting'}
 warnings = []
 used_ids = set()
 # What the page being built uses, so its <head> loads only what it needs.
@@ -762,6 +785,53 @@ def last_updated(path):
 CSS_BASE = '\n' + (Path(__file__).resolve().parent / 'user-guide.css').read_text(encoding='utf-8')
 CSS = CSS_BASE
 
+SEARCH_JS = """
+// The top bar's search: Ctrl K or / to start, arrows and Enter to choose.
+(function(){
+  var box = document.querySelector('.topbar .search'); if(!box) return;
+  var q = box.querySelector('input'), list = box.querySelector('.results'), hits = [], at = 0;
+  function esc(t){ return t.replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function find(text){
+    var words = text.toLowerCase().split(/\\s+/).filter(Boolean), out = [];
+    if(!words.length) return out;
+    GUIDES.forEach(function(g){
+      var all = function(t){ t = t.toLowerCase(); return words.every(function(w){ return t.indexOf(w) >= 0; }); };
+      if(all(g.t + ' ' + g.s)) out.push({t: g.t, sub: g.s, u: g.u, rank: all(g.t) ? 0 : 2});
+      g.h.forEach(function(h){ if(all(h[0])) out.push({t: h[0], sub: g.t, u: g.u + '#' + h[1], rank: 1}); });
+    });
+    return out.sort(function(a, b){ return a.rank - b.rank; }).slice(0, 8);
+  }
+  function show(){
+    hits = find(q.value); at = 0;
+    list.innerHTML = hits.length ? hits.map(function(h, i){
+      return '<a href="' + h.u + '"' + (i ? '' : ' class="at"') + '><b>' + esc(h.t) + '</b><span>' + esc(h.sub) + '</span></a>';
+    }).join('') : (q.value.trim() ? '<p>No matches</p>' : '');
+    list.hidden = !list.innerHTML;
+  }
+  function move(d){
+    var a = list.querySelectorAll('a'); if(!a.length) return;
+    a[at].classList.remove('at'); at = (at + d + a.length) % a.length; a[at].classList.add('at');
+    a[at].scrollIntoView({block: 'nearest'});
+  }
+  q.addEventListener('input', show);
+  q.addEventListener('focus', show);
+  q.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowDown'){ e.preventDefault(); move(1); }
+    else if(e.key === 'ArrowUp'){ e.preventDefault(); move(-1); }
+    else if(e.key === 'Enter' && hits[at]){ e.preventDefault(); location.href = hits[at].u; }
+    else if(e.key === 'Escape'){ list.hidden = true; q.blur(); }
+  });
+  document.addEventListener('keydown', function(e){
+    var typing = /input|textarea/i.test((document.activeElement || {}).tagName || '');
+    if(((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') || (e.key === '/' && !typing)){
+      e.preventDefault(); q.focus(); q.select();
+    }
+  });
+  document.addEventListener('click', function(e){ if(!box.contains(e.target)) list.hidden = true; });
+})();
+"""
+
+
 TOC_JS = """
 // The arrow beside a guide in the side menu opens or closes its sub-pages.
 document.addEventListener('click', function(e){
@@ -844,10 +914,64 @@ def read_meta(path):
     return meta, body_start, lines
 
 
+def listed(guides):
+    """The guides the left list and the search show."""
+    if not CHECKED_ONLY:
+        return guides
+    return [g for g in guides if g.get('checked') or any(
+        k.get('parent') == g['slug'] and k.get('checked') for k in guides)]
+
+
+def search_index(guides):
+    """Each listed guide's title, summary and ## / ### headings with their ids,
+    worked out the same way build() makes them."""
+    out = []
+    for g in listed(guides):
+        heads, used, fence = [], set(), False
+        for line in (SRC / f"{g['slug']}.md").read_text(encoding='utf-8').split('\n'):
+            if line.lstrip().startswith('```'):
+                fence = not fence
+            m = None if fence else re.match(r'^(#{2,4})\s+(.*)$', line.strip())
+            if not m:
+                continue
+            text = re.sub(r'\*|`', '', m.group(2))
+            slug = base = re.sub(r'[^a-z0-9]+', '-', text.lower()).strip('-')
+            n = 2
+            while slug in used:
+                slug, n = f'{base}-{n}', n + 1
+            used.add(slug)
+            if len(m.group(1)) <= 3 and text.lower() not in LABEL_HEADINGS:
+                heads.append([text, slug])
+        out.append({'t': g['title'], 'u': g['slug'] + '.html', 's': g['summary'], 'h': heads})
+    return json.dumps(out, ensure_ascii=False).replace('</', '<\\/')
+
+
+def topbar_html():
+    """Logo and name, search, and the Ask and Log In buttons a product sets."""
+    h = HEADER
+    name = f'<span>{html.escape(h["name"])}</span>' if h['name'] else ''
+    brand = f'<a class="brand" href="../index.html" aria-label="Docs home">{h.get("logo", "")}{name}</a>'
+    search = ('<div class="search" role="search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6" '
+              'fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13.5 13.5 4 4" stroke="currentColor" '
+              'stroke-width="1.8" stroke-linecap="round"/></svg><input type="search" placeholder="Search…" '
+              'aria-label="Search the user guides" autocomplete="off"><kbd>Ctrl</kbd><kbd>K</kbd>'
+              '<div class="results" hidden></div></div>')
+    ask = (f'<a class="btn ask" href="{html.escape(h["ask"])}"><svg viewBox="0 0 20 20" aria-hidden="true"><path '
+           'd="M10 2c.6 3.9 2.1 5.4 6 6-3.9.6-5.4 2.1-6 6-.6-3.9-2.1-5.4-6-6 3.9-.6 5.4-2.1 6-6z" fill="currentColor"/>'
+           '</svg>Ask</a>') if h.get('ask') else ''
+    login = f'<a class="btn login" href="{html.escape(h["login"])}">Log In</a>' if h.get('login') else ''
+    # Three columns, as the page below: the logo over the left list, the
+    # search where the content starts, the buttons over the right rail.
+    return f'<header class="topbar">{brand}{search}<div class="acts">{ask}{login}</div></header>'
+
+
 def nav_html(guides, current):
     """The left list: every guide, under its section, in SECTIONS order. A
     guide split into sub-pages (theirs say `parent:`) shows them indented
-    under it while the reader is on the guide or one of its sub-pages."""
+    under it while the reader is on the guide or one of its sub-pages. With
+    `user_guide_list: checked`, only checked guides are listed, and a parent
+    that has a checked sub-page."""
+    guides = listed(guides)
     out, portal, section = [], None, None
     for g in guides:
         if g.get('parent'):
@@ -1024,6 +1148,7 @@ try{{if(window.self!==window.top)document.documentElement.classList.add('embedde
 </script>
 {feature_head()}</head>
 <body>
+{topbar_html()}
 <div class="layout">
 <nav class="side" aria-label="User guides">{nav_html(guides, meta['slug'])}</nav>
 <main>
@@ -1036,7 +1161,7 @@ try{{if(window.self!==window.top)document.documentElement.classList.add('embedde
 <aside class="rail"><nav class="toc" aria-label="On this page"><p><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2 4h1M2 8h1M2 12h1M6 4h8M6 8h8M6 12h8"/></svg>On this page</p><ul>{toc}</ul></nav>
 <section class="feedback" aria-label="Feedback"><p>Was this helpful?</p><div class="faces"><button type="button" data-v="yes" aria-label="Yes" title="Yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".14"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/><path d="M8.5 14.5c1 1.3 2.2 2 3.5 2s2.5-.7 3.5-2"/></svg></button><button type="button" data-v="meh" aria-label="Somewhat" title="Somewhat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".14"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/><path d="M9 15h6"/></svg></button><button type="button" data-v="no" aria-label="No" title="No"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".14"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/><path d="M8.5 16.5c1-1.3 2.2-2 3.5-2s2.5.7 3.5 2"/></svg></button></div><form class="comment"><textarea aria-label="Anything you'd like to add?" placeholder="Anything you'd like to add?"></textarea><button type="submit" disabled>Submit</button></form><p class="thanks">Thanks for your feedback.</p></section></aside>
 </div>
-<script>{TOC_JS}</script>
+<script>var GUIDES={SEARCH_JSON};{SEARCH_JS}{TOC_JS}</script>
 </body>
 </html>
 """
@@ -1064,8 +1189,12 @@ def run(guide_dir, args):
     guides = sorted((read_meta(f)[0] for f in sorted(SRC.glob('*.md'))),
                     key=lambda g: (g['portal'], SECTIONS.index(g['section']),
                                    int(g.get('order', 999)), g['title']))
-    ok = all([build(f, guides) for f in files])
-    check_links([f.stem for f in files])
+    global SEARCH_JSON
+    SEARCH_JSON = search_index(guides)
+    built = [f for f in files if build(f, guides)]
+    ok = len(built) == len(files)
+    # A page the style check stopped was not written, so it has no links to check.
+    check_links([f.stem for f in built])
     sys.exit(0 if ok else 1)
 
 

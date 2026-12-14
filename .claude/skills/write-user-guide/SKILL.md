@@ -26,8 +26,8 @@ ask. Before anything else, read `products/<product>/product.yml`: `sources:`
 names the product's source repos (read only, cloned next to this repo) and
 `owner:` names the person who settles open questions.
 
-For several guides at once, or a long first draft, hand the work to the
-`guide-writer` agent.
+For several guides at once, a long first draft or an update, hand the work to
+the `doc-writer` agent; for a proofread, to `doc-proofreader`.
 
 ## The five principles
 
@@ -56,7 +56,7 @@ Follow it in this conversation, so the owner can correct the wording as it goes.
 | 1 | **Name the page, its tasks, the portal and the reader's role.** Unclear? Ask the owner before drafting | |
 | 2 | **Read the code.** Check out and pull the branches in `product.yml`; find the route and components (where to look is in the house style). Write down, as the code spells them: the menu path, every control the reader touches, required fields and defaults, each action's result, and who cannot do the task | |
 | 3 | **Check the SRS** in `products/<product>/srs/`, if the module has one, and use its names. Where it and the code disagree, the code wins for the screen; tell the owner, do not fix the SRS | |
-| 4 | **Draft** `products/<product>/user-guide/src/<slug>.md` (slug: the title in kebab case). What to write for the change is in `content-types.md`: a new page starts from `assets/template.md`; a new task is a section in the page's existing guide | `references/content-types.md`, `references/markdown.md` |
+| 4 | **Draft** `products/<product>/user-guide/src/<slug>.md` (slug: the title in kebab case; it stays the same when the title changes later). What to write for the change is in `content-types.md`: a new page starts from `assets/template.md`; a new task is a section in the page's existing guide | `references/content-types.md`, `references/markdown.md` |
 | 5 | **Capture screenshots** from the running product. Never mock a screen up | `references/screenshots.md` |
 | 6 | **Build:** `python products/<product>/user-guide/build_guides.py <slug>`. Fix every style error by rewording, never by changing the gate; clear every warning | |
 | 7 | **Add a new guide to `products/<product>/index.html`**: `folder: 'user-guide'`, `category` = its `section`, `file`, `label`, `description`, `draft: true`, in the same order as the guide list. The owner removes `draft` when confirming it | |
@@ -91,6 +91,7 @@ A correction from the owner is a lesson: "Updating these rules" in
 | `references/markdown.md` | The Markdown the builder reads |
 | `references/content-types.md` | What to write for each kind of change, and the layout of each part |
 | `references/screenshots.md` | Which shots, and how to capture and name them |
+| `references/proofread.md` | How to proofread a written guide, and the shape of the findings |
 | `assets/template.md` | The guide a new page starts from |
 | `assets/template-concept.md` | The concept page (`How … works`) a section's explanation starts from |
 | `assets/template-preview.html` | What `template.md` looks like built. Rebuild it with `python toolkit/user-guide/build_template_preview.py` after changing the template, the builder or the look |
