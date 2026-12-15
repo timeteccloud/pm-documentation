@@ -70,8 +70,6 @@ B = '→'                                   # arrow used in alternate and error 
 KIV = lambda t: t
 
 # ---------------------------------------------------------------- 1 Introduction
-PURPOSE = ('This document specifies the Sites module of Sentritec One: the sites, buildings and floors an '
-           'organisation controls, and the floor plans that show where each door is.')
 SCOPE_INTRO = ('<a href="#fig-1">Figure 1</a> shows how sites, buildings, floors and doors fit together '
                '(<a href="#br-01">BR-01</a>).')
 SCOPE = [

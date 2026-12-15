@@ -44,8 +44,7 @@ from _glossary import glossary
 #   * FR IDs: FR-01, FR-02 … Rule IDs are numbered automatically: BR-01, BR-02 …
 #   * Plain product language. A few technical words are fine (filter, pop-up,
 #     tooltip, scope) — put them in the GLOSSARY.
-#   * 1.1 Purpose starts "This document specifies ..." — what the document covers.
-#     3.1 Purpose starts "To ..." — what the module is for. One sentence each.
+#   * 1.1 Purpose starts "To ..." — why the module exists and for whom. One sentence.
 #   * Anything not yet decided is written as ordinary prose, naming what is
 #     undecided and who decides it. There is no highlight or badge for it.
 #   * Write behaviour, not implementation. No file paths, no URLs, no code names.
@@ -269,8 +268,6 @@ B = '→'
 KIV = lambda t: t
 
 # ---------------------------------------------------------------- 1 Introduction
-PURPOSE = ('This document specifies the Doors / Access Levels module of Sentritec One, where the admin manages and unlocks doors and '
-           'sets which users may open them. The admin also prepares lockdowns, which list the doors to lock during an incident.')
 SCOPE = [
     '<b>Doors:</b> the Doors tab and a door’s own page; adding, editing and deleting a door; unlocking doors from the portal.',
     '<b>Access levels:</b> the Access Levels tab and creating an access level.',

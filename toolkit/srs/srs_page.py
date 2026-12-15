@@ -319,12 +319,15 @@ def shot(file, caption, cls=''):
             f'<img src="{UI_DIR}/{file}" alt="{esc(caption)}" loading="lazy"{size}></a>'
             f'<figcaption><b>Figure {FIG[0]}</b> — {esc(caption)}</figcaption></figure>')
 
-NAV = [('s1', '1', 'Introduction', [('n1-1', '1.1', 'Purpose'), ('n1-2', '1.2', 'Scope')]),
+# 1.3 Related documents only when the generator lists some (RELATED).
+RELATED = globals().get('RELATED') or []
+NAV = [('s1', '1', 'Introduction', [('n1-1', '1.1', 'Purpose'), ('n1-2', '1.2', 'Scope')]
+        + ([('n1-3', '1.3', 'Related documents')] if RELATED else [])),
        ('s2', '2', 'System Overview', [('n2-1', '2.1', 'Product Perspective'), ('n2-2', '2.2', 'User Roles'),
                                        ('n2-3', '2.3', 'Assumptions &amp; Constraints')]),
-       ('s3', '3', 'Module Specification', [('n3-1', '3.1', 'Purpose'), ('n3-2', '3.2', 'Actors'),
-                                            ('frs', '3.3', 'Functional Requirements')]),
-       ('frs', '3.3', 'Functional Requirements',
+       ('s3', '3', 'Module Specification', [('n3-1', '3.1', 'Actors'),
+                                            ('frs', '3.2', 'Functional Requirements')]),
+       ('frs', '3.2', 'Functional Requirements',
         [(f"fr-{i + 1:02d}", FRS[fg['id']]['fid'], esc(FRS[fg['id']]['name'])) for i, fg in enumerate(figures)])]
 
 gloss_dl = ''.join(f'<dt>{esc(k)}</dt><dd>{esc(v)}</dd>' for k, v in GLOSSARY)
@@ -354,10 +357,13 @@ if globals().get('SCOPE_ELSEWHERE'):
 {table(['Item', 'Set in', 'Specified in'], SCOPE_ELSEWHERE)}''')
 else:
     scope_html = scope_list
+related_html = (f'''<h3 id="n1-3"><span class="num">1.3</span>Related documents</h3>
+<ul class="body">{''.join(li(x) for x in RELATED)}</ul>''' if RELATED else '')
 parts.append(f'''<section class="sec" id="s1"><h2><span class="num">1</span>Introduction</h2>
-<h3 id="n1-1"><span class="num">1.1</span>Purpose</h3><p class="body">{PURPOSE}</p>
+<h3 id="n1-1"><span class="num">1.1</span>Purpose</h3><p class="body">{MODULE_PURPOSE}</p>
 <h3 id="n1-2"><span class="num">1.2</span>Scope</h3>
 {scope_html}
+{related_html}
 </section>''')
 
 # 2 System Overview
@@ -381,10 +387,9 @@ concept_figs = ''.join(
     for i, (svg, cap) in enumerate(CONCEPT_FIGURES))
 parts.append(f'''<section class="sec" id="s3"><h2><span class="num">3</span>Module Specification</h2>
 <div class="module"><h3>{esc(MODULE_QUESTION)}</h3>{MODULE_INTRO}{concept_figs}</div>
-<h3 id="n3-1"><span class="num">3.1</span>Purpose</h3><p class="body">{MODULE_PURPOSE}</p>
-<h3 id="n3-2"><span class="num">3.2</span>Actors</h3>
+<h3 id="n3-1"><span class="num">3.1</span>Actors</h3>
 {table(['Role', 'Interaction', 'Where'], ACTORS, merge_first=True)}
-<h3 id="frs"><span class="num">3.3</span>Functional Requirements</h3>
+<h3 id="frs"><span class="num">3.2</span>Functional Requirements</h3>
 </section>''')
 
 # one sheet per functional requirement: table, diagram, screens, data model, rules

@@ -71,8 +71,6 @@ _ul = lambda items: '<ul>' + ''.join(f'<li>{x}</li>' for x in items) + '</ul>'
 NYS = 'Not yet settled. Aisyah Razali settles it.'
 
 # ---------------------------------------------------------------- 1 Introduction
-PURPOSE = ('This document specifies the Roll Call module under Reports in Sentritec One, where an admin starts a roll call from a '
-           'template and tracks who on a site is Safe and who is still Unknown.')
 SCOPE = [
     '<b>Records:</b> the Records tab, which lists every roll call (<a href="#fr-01">FR-01</a>).',
     '<b>Templates:</b> the Templates tab, creating, editing and deleting a template, and a template&rsquo;s '

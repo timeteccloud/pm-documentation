@@ -14,26 +14,26 @@ everything for that requirement. A stakeholder reads sections 1–3 and stops.
 
 ## Sections
 
-**1 Introduction** — 1.1 Purpose, 1.2 Scope.
+**1 Introduction** — 1.1 Purpose, 1.2 Scope, 1.3 Related documents.
 **2 System Overview** — 2.1 Product Perspective, 2.2 User Roles, 2.3 Assumptions &
 Constraints.
-**3 Module Specification** — 3.1 Purpose, 3.2 Actors, then one or two concept
-figures, then 3.3 Functional Requirements.
+**3 Module Specification** — the module box with one or two concept figures,
+then 3.1 Actors and 3.2 Functional Requirements.
 
-- **1.1 Purpose** starts `This document specifies …`; **3.1 Purpose** starts
-  `To …`. One sentence each.
-- 1.1 Purpose names the module as a module. *Failed review:* `specifies the Roll
-  Call page under Reports`. *Passed:* `specifies the Roll Call module under Reports
-  in Sentritec One`.
+- **1.1 Purpose** — why the module exists and for whom, in one sentence that
+  starts `To …`. **Use:** `To let admins decide who can open which doors, and when.`
 - **1.2 Scope** — what is covered, what this document defines outside the module,
   and what is left to another document (name it). Where no document covers it
   yet, say only that it is out of scope. *Failed review:* `the Sentritec Pass
   screen where a person taps "I'm safe" … Which document specifies these two is
   not yet settled. Aisyah Razali settles it.` *Passed:* `Sentritec Pass is out of
   scope for now.`
+- **1.3 Related documents** — the other SRSs and concept pages this one builds
+  on, each linked, with what it takes from them. Left out when there are none.
+  **Use:** `Users & User Groups SRS: who the users and user groups are.`
 - Scope, 2.3 Assumptions & Constraints and the business rules do not repeat
   each other; other places link.
-- **3.3 Functional Requirements** opens with FR-01. No summary paragraph of how
+- **3.2 Functional Requirements** opens with FR-01. No summary paragraph of how
   many FRs there are or what each covers; the table of contents shows that.
 - **One FR per feature or behaviour**, with its own screens, data model and
   business rules.

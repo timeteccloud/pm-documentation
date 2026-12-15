@@ -130,7 +130,7 @@ the module is built, run Flow A over the document.
 | `products/<product>/house-style/srs.md` | The product's values for the rules |
 | `toolkit/srs/` | The code the generator builds with: diagram engine, page shell, style gate, Last Updated, revision history |
 
-Sections 1–3.2 and the glossary have no method of their own: their rules are in
+Sections 1–3.1 and the glossary have no method of their own: their rules are in
 `references/format-rules.md` and `references/writing-rules.md`.
 
 ## Outside this repo

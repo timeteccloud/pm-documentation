@@ -66,7 +66,7 @@ there.
      style);
    - BR and FR links resolve;
    - the house style's persona is the only persona;
-   - no FR summary paragraph under 3.3;
+   - no FR summary paragraph under 3.2;
    - every note for developers is a `<blockquote class="dev-note">`, and every
      note for readers a `<blockquote class="reader-note">`, never plain prose.
      (A revision note is a different thing: it lives in the revision history.)

@@ -73,11 +73,16 @@ B = '→'                                   # arrow used in alternate and error 
 KIV = lambda t: t
 
 # ---------------------------------------------------------------- 1 Introduction
-PURPOSE = ('[ This document specifies ... \u2014 name the module, what a reader sees, and what each part does. One sentence. ]')
+MODULE_PURPOSE = ('[ To ... \u2014 start with "To", say why the module exists and for whom. One sentence. ]')
 SCOPE = [
     '[ What this document specifies: the screens, the parts of each screen, and the result of each action. ]',
     '[ Anything outside the module that this document still defines, e.g. an indicator in the top bar. ]',
     '[ Add a line for anything deliberately left out, if that needs saying. ]',
+]
+# 1.3 Related documents: the SRSs and concept pages this one builds on, each
+# linked, with what it takes from them. Leave the list empty when there are none.
+RELATED = [
+    '<a href="[ page ].html">[ Other SRS ]</a>: [ what this document takes from it ]',
 ]
 # One glossary for every SRS of the product: srs/_glossary.py (a new product
 # starts it from .claude/skills/write-srs/assets/_glossary.example.py). Add a term there, not here.
@@ -124,8 +129,7 @@ MODULE_INTRO = (
 CONCEPT_FIGURES = [
     # ('<svg viewBox="0 0 720 300" ...>...</svg>', 'what the figure shows'),
 ]
-MODULE_PURPOSE = ('[ To ... \u2014 start with "To", say what the module gives whom. One sentence. ]')
-_ul = lambda items: '<ul>' + ''.join(f'<li>{x}</li>' for x in items) + '</ul>'
+_ul =lambda items: '<ul>' + ''.join(f'<li>{x}</li>' for x in items) + '</ul>'
 ACTORS = [
     ('[ Role ]', 'View', '[ What they can see. ]'),
     ('[ Role ]', 'Create / edit', '[ What they can change. ]'),
