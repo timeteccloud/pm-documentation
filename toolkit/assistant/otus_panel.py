@@ -25,10 +25,31 @@ MARK = MARK.replace('viewBox="5.5 8 318 224.5"', 'viewBox="16 42 208 178"', 1)
 SPARKLE = icon('sparkle')
 
 
-def ask_button():
-    """The Ask button beside the top bar's search."""
-    return (f'<button type="button" class="btn ask" id="otus-open" aria-controls="otus" aria-expanded="false">'
-            f'{SPARKLE}Ask</button>')
+def ask_button(markdown=''):
+    """The Ask button beside the top bar's search. Given the page's Markdown
+    source (a path from the page), it also gets a menu for the page: copy it
+    or view it as Markdown, open it in ChatGPT or Claude, export it as PDF."""
+    ask = (f'<button type="button" class="btn ask" id="otus-open" aria-controls="otus" aria-expanded="false">'
+           f'{SPARKLE}Ask</button>')
+    if not markdown:
+        return ask
+    ext = f'<span class="am-ext">{icon("arrow-up-right")}</span>'
+
+    def item(act, ic, name, sub, out=''):
+        return (f'<button type="button" role="menuitem" data-act="{act}">{icon(ic)}'
+                f'<span><b>{name}{out}</b><small>{sub}</small></span></button>')
+    menu = (f'<div class="ask-menu" id="ask-menu" role="menu" data-md="{html.escape(markdown)}" hidden>'
+            + item('copy', 'copy', 'Copy page', 'Copy page as Markdown for LLMs')
+            + item('view', 'file-text', 'View as Markdown', 'View this page as plain text', ext)
+            + '<hr>'
+            + item('chatgpt', 'message-circle', 'Open in ChatGPT', 'Ask ChatGPT about this page', ext)
+            + item('claude', 'asterisk', 'Open in Claude', 'Ask Claude about this page', ext)
+            + '<hr>'
+            + item('pdf', 'file-down', 'Export as PDF', 'Save or print this page')
+            + '</div>')
+    return (f'<div class="ask-split">{ask}<button type="button" class="btn ask-more" id="ask-more" '
+            f'aria-label="More ways to use this page" aria-haspopup="menu" aria-expanded="false" '
+            f'aria-controls="ask-menu">{icon("chevron-down")}</button>{menu}</div>')
 
 
 def suggestions(product):
@@ -95,11 +116,25 @@ body.otus-open{margin-right:420px}
 .otus-send{width:32px;height:32px;border:0;border-radius:50%;background:var(--link,#524aa5);color:#fff;cursor:pointer;display:grid;place-items:center}
 .otus-send svg{width:16px;height:16px}
 .btn.ask[aria-expanded="true"]{background:var(--brand-soft,#f1f1f6)}
+.ask-split{position:relative;display:inline-flex;flex:none}
+.ask-split .btn.ask{border-top-right-radius:0;border-bottom-right-radius:0}
+.ask-split .btn.ask-more{margin-left:-1px;width:32px;height:36px;padding:0;justify-content:center;border-top-left-radius:0;border-bottom-left-radius:0;cursor:pointer}
+.ask-split .btn.ask-more svg{width:15px;height:15px}
+.ask-split .btn.ask-more[aria-expanded="true"]{background:var(--brand-soft,#f1f1f6)}
+.ask-menu{position:absolute;top:42px;right:0;z-index:40;width:300px;padding:6px;background:var(--bg,#fff);border:1px solid var(--line,#e6e8ec);border-radius:12px;box-shadow:0 14px 36px rgba(16,24,40,.14)}
+.ask-menu[hidden]{display:none}
+.ask-menu hr{margin:6px 4px;border:0;border-top:1px solid var(--line,#e6e8ec)}
+.ask-menu button{display:flex;align-items:flex-start;gap:12px;width:100%;padding:9px 10px;border:0;border-radius:8px;background:none;color:var(--ink,#1d2330);font:inherit;text-align:left;cursor:pointer}
+.ask-menu button:hover,.ask-menu button:focus-visible{background:var(--soft,#f6f7f9);outline:none}
+.ask-menu button>svg{flex:none;width:18px;height:18px;margin-top:2px;color:var(--muted,#5d6472)}
+.ask-menu b{display:flex;align-items:center;gap:4px;font-size:14px;font-weight:500}
+.ask-menu small{display:block;margin-top:1px;font-size:12.5px;color:var(--muted,#5d6472)}
+.ask-menu .am-ext svg{width:13px;height:13px;color:var(--muted,#5d6472)}
 @media (max-width:900px){body.otus-open{margin-right:0}.otus{box-shadow:-12px 0 40px rgba(16,24,40,.25)}}
 @media print{.otus{display:none}body.otus-open{margin-right:0}}
 """
 
-JS = """
+JS = r"""
 (function(){
   var panel=document.getElementById('otus'),btn=document.getElementById('otus-open');
   if(!panel||!btn)return;
@@ -110,6 +145,42 @@ JS = """
     if(open)input.focus();
   }
   btn.addEventListener('click',function(){set(panel.hidden);});
+  // The Ask menu: this page as Markdown, in an LLM, or as a PDF.
+  var more=document.getElementById('ask-more'),menu=document.getElementById('ask-menu');
+  if(more&&menu){
+    function show(open){menu.hidden=!open;more.setAttribute('aria-expanded',String(open));}
+    more.addEventListener('click',function(e){e.stopPropagation();show(menu.hidden);});
+    document.addEventListener('click',function(e){if(!menu.hidden&&!menu.contains(e.target))show(false);});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden){show(false);more.focus();}});
+    // The page's Markdown source: its front matter becomes its title, its paths full addresses.
+    function markdown(){
+      return fetch(menu.dataset.md).then(function(r){if(!r.ok)throw r;return r.text();}).then(function(t){
+        t=t.replace(/\r\n/g,'\n');var title='',m=t.match(/^---\n([\s\S]*?)\n---\n/);
+        if(m){var tm=m[1].match(/^title:\s*(.+)$/m);title=tm?tm[1].trim():'';t=t.slice(m[0].length);}
+        t=t.replace(/(\]\()([^)\s]+)/g,function(a,p,u){return p+(/^([a-z]+:|#)/i.test(u)?u:new URL(u,location.href).href);});
+        return (title?'# '+title+'\n\n':'')+t.trim()+'\n';
+      });
+    }
+    function prompt(){return 'Read '+location.href.split('#')[0]+' and answer questions about the content.';}
+    menu.addEventListener('click',function(e){
+      var b=e.target.closest('button[data-act]');if(!b)return;var act=b.dataset.act,small=b.querySelector('small');
+      if(act==='copy'){
+        var was=small.textContent;
+        markdown().then(function(t){return navigator.clipboard.writeText(t);}).then(function(){
+          small.textContent='Copied';setTimeout(function(){small.textContent=was;},1600);
+        }).catch(function(){small.textContent='Could not copy this page';setTimeout(function(){small.textContent=was;},2400);});
+        return;
+      }
+      show(false);
+      if(act==='view'){
+        var w=window.open('','_blank');
+        markdown().then(function(t){w.location=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));}).catch(function(){w.close();});
+      }
+      else if(act==='chatgpt')window.open('https://chatgpt.com/?q='+encodeURIComponent(prompt()),'_blank','noopener');
+      else if(act==='claude')window.open('https://claude.ai/new?q='+encodeURIComponent(prompt()),'_blank','noopener');
+      else if(act==='pdf')window.print();
+    });
+  }
   var start=body.innerHTML,pop=document.getElementById('otus-pop'),hist=document.getElementById('otus-history');
   hist.addEventListener('click',function(){pop.hidden=!pop.hidden;hist.setAttribute('aria-expanded',String(!pop.hidden));});
   document.getElementById('otus-new').addEventListener('click',function(){

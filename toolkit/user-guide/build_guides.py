@@ -1009,7 +1009,7 @@ def tabs_html(product):
     return f'<nav class="tabs" aria-label="Kinds of document"><div>{"".join(items)}</div></nav>'
 
 
-def topbar_html():
+def topbar_html(source=''):
     """Logo and name, search, and the Ask and Log In buttons a product sets."""
     h = HEADER
     name = f'<span>{html.escape(h["name"])}</span>' if h['name'] else ''
@@ -1021,7 +1021,7 @@ def topbar_html():
            if h.get('ask') and h['ask'] != 'otus' else '')
     if h.get('ask') == 'otus':                  # Ask opens the Otus panel, beside the search
         import otus_panel
-        search = f'<div class="find">{search}{otus_panel.ask_button()}</div>'
+        search = f'<div class="find">{search}{otus_panel.ask_button(source)}</div>'
     login = f'<a class="btn login" href="{html.escape(h["login"])}">Log In</a>' if h.get('login') else ''
     # Three columns, as the page below: the logo over the left list, the
     # search where the content starts, the buttons over the right rail.
@@ -1211,7 +1211,7 @@ try{{if(window.self!==window.top)document.documentElement.classList.add('embedde
 </script>
 {feature_head()}</head>
 <body>
-{topbar_html()}
+{topbar_html('src/' + path.name)}
 {TABS}
 <div class="layout">
 <nav class="side" aria-label="User guides">{nav_html(guides, meta['slug'])}</nav>
