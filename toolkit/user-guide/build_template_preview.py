@@ -25,20 +25,8 @@ HERE = Path(__file__).resolve().parent                    # toolkit/user-guide
 REPO = HERE.parents[1]
 SKILL = REPO / '.claude' / 'skills' / 'write-user-guide' / 'assets'
 SLUG = 'template-preview'
-NEUTRAL_PRODUCT = """name: Product name
-owner: Owner
-top_admin_role: Top admin role
-user_guide_sections:
-  - Getting started
-theme:
-  brand: "#4b5563"
-hub:
-  name: Product
-user_guide_header:
-  logo: logo.svg
-"""
-# Where a product's logo goes: a grey box reading "Logo".
-LOGO = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 32" role="img" aria-label="Logo"><rect x="1" y="1" width="118" height="30" rx="6" fill="#f3f4f6" stroke="#9ca3af" stroke-dasharray="4 3"/><text x="60" y="21" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#6b7280">Logo</text></svg>'
+sys.path.insert(0, str(REPO / 'toolkit'))
+import preview_product  # noqa: E402  the neutral product both previews use
 
 
 def placeholder(width=1200, height=640):
@@ -61,10 +49,8 @@ def main():
         demo = work / 'products' / 'product'
         guide = demo / 'user-guide'
         (guide / 'src').mkdir(parents=True)
-        # A neutral product, not a real one: the template's preview has no
-        # product's name, logo or colour.
-        (demo / 'product.yml').write_text(NEUTRAL_PRODUCT, encoding='utf-8')
-        (demo / 'logo.svg').write_text(LOGO, encoding='utf-8')
+        # A neutral product, not a real one (toolkit/preview_product.py).
+        preview_product.make(demo)
         # A template is never checked in the live app; the preview leaves out the
         # Not checked label so the page reads like a finished guide.
         shown = template.replace('\n---\n', '\nchecked: live\n---\n', 1)

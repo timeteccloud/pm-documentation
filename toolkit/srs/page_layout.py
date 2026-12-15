@@ -37,7 +37,7 @@ html{scroll-padding-top:126px}   /* a jump lands below the top bar and tabs */
 .srs-main .crumbs{font-size:13px;color:#5d6472;margin:0 0 14px}
 .srs-main .crumbs span+span{color:var(--link)}
 .srs-main .crumbs span+span::before{content:'\203A';margin:0 8px;color:#a0a6b0}
-.srs-main.srs-scope{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:none;font-size:15px}
+.srs-main.srs-scope{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:none;font-size:15.5px}   /* the guides' body size */
 .srs-scope h1,.srs-scope h2,.srs-scope h3,.srs-scope .sec h4,.srs-scope .gloss-btn,.srs-scope .toc-title,
 .srs-scope table.spec>thead th,.srs-scope table.spec>tbody>tr>th{font-family:'Plus Jakarta Sans',system-ui,sans-serif}
 .srs-main .wrap{max-width:none;margin:0;gap:64px;zoom:1!important}
