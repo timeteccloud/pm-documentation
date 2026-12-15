@@ -53,6 +53,8 @@ html{scroll-padding-top:126px}   /* a jump lands below the top bar and tabs */
 .srs-main .masthead nav.toc,.srs-main .doc-toc{display:none}
 .srs-main section.sec>h2{font-size:24px}
 .srs-main section.flow-sheet{padding-top:8px;border-top:1px solid #e6e8ec}
+/* The document starts closer under its title than one section is to the next. */
+.srs-main .masthead+section.sec{margin-top:-24px}
 /* The first FR follows the 3.3 heading: no divider, and not a whole section's gap away. */
 .srs-main section.sec:has(#frs)+section.flow-sheet{margin-top:-40px;padding-top:0;border-top:0}
 /* The shell's floating extras give way to the layout. */
