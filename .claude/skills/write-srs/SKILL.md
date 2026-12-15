@@ -80,7 +80,7 @@ unless the task names a confirmed one.
 | `references/writing-rules.md` | The writing rules. Read first. |
 | `references/methods/` | How to write each kind of section: what to read, the steps, a model, and when it is done. See "Which method" below. |
 | `assets/template.py` | The generator: the content blocks to fill. Copy it per module. |
-| `assets/template-preview.html` | What the unfilled generator produces. |
+| `assets/template-preview.html` | What the unfilled generator produces. Rebuild it with `python toolkit/srs/build_template_preview.py` after changing the template or anything in `toolkit/srs/` |
 | `assets/_glossary.example.py` | The starter glossary. A new product copies it to `products/<product>/srs/_glossary.py`, the one term list all its SRSs share. |
 | `assets/house-style.example.md` | The starter house style for a new product. |
 | `products/<product>/house-style/srs.md` | The product's values for the rules. |
