@@ -73,6 +73,7 @@ A reader cannot ask what a word points at.
   - **Use:** `the Admins and Roles & Permissions tabs` **Not:** `both tabs`
   - **Use:** `the Admins tab opens` **Not:** `the back button returns here` (the FR covered a list, a tab and a details page)
   - **Use:** `Uploads a floor plan for each floor` and `Marks where each door is on its floor plan, with a pin` **Not:** `Uploads floor plans and places each floor's doors on them` (`them` is the plans or the floors; `places` reads as adding doors)
+- Name the element, not its colour or position. **Use:** `Save` **Not:** `the green button` · `the panel on the right`
 - A dropdown has options; a table is a list. **Not:** `the Role list`, misread beside `the Admins list`
 
 ### 4. One name per thing, one place per fact
@@ -108,6 +109,11 @@ An SRS describes what the product does, in the present tense, in plain words.
 - A rule's title names what it governs. **Use:** `Deleting a role that admins hold` **Not:** `Deleting a held role settles what happens to its admins`
 - A verb says what the actor does and has one reading. **Use:** `tracks who on a site is Safe and who is still Unknown` **Not:** `sees who on a site is Safe` (the admin also marks people Safe) · `accounts for everyone` (also reads as "is responsible for")
 - Behaviour, not implementation: no file paths, routes, code or component names.
+- No exclamation points, no "please", and no filler (`simply`, `just`, `easily`, `obviously`, `of course`). **Use:** `The admin clicks Save.` **Not:** `Please simply click Save!`
+- No time anchors: `currently`, `at present`, `is now available`. A UI label keeps its words, and `new` meaning "did not exist before" is fine. **Use:** `Send invitation mailer now` · `new users` **Not:** `Roll call is now available`
+- "Clicks", not "clicks on".
+- "They" for anyone unnamed. The example person's pronoun is in the house style.
+- No ableist or violent idioms. **Use:** `confirmation check` **Not:** `sanity check`
 
 ### 7. Easy to read
 
