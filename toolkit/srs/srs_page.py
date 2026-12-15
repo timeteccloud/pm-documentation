@@ -250,6 +250,8 @@ figure.shot figcaption b{color:var(--ink-soft)}
 })();
 </script>
 '''
+# In the product's colour (theme: brand: in product.yml; srs_engine.C).
+SHELL_HEAD = srs_engine.recolour(SHELL_HEAD)
 
 _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(srs_engine.__file__))))   # toolkit/
 from lightbox import LIGHTBOX as _LIGHTBOX   # click a picture to see it big, as on every docs page
