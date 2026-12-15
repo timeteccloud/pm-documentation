@@ -11,6 +11,7 @@ shell and diagram engine from toolkit/srs/. So the preview always matches the
 SRSs in the hub. Run it again after a change to the template or to anything
 in toolkit/srs/.
 """
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -30,7 +31,9 @@ def main():
     out = SKILL / 'template-preview.html'
     copy.write_text((SKILL / 'template.py').read_text(encoding='utf-8'), encoding='utf-8')
     try:
-        run = subprocess.run([sys.executable, COPY, str(out), '--inline'], cwd=srs)
+        # The layout lists the template alone, not the product's SRSs.
+        env = dict(os.environ, SRS_TEMPLATE_PREVIEW='1')
+        run = subprocess.run([sys.executable, COPY, str(out), '--inline'], cwd=srs, env=env)
     finally:
         copy.unlink(missing_ok=True)
     if run.returncode:
