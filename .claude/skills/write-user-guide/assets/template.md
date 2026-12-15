@@ -1,42 +1,66 @@
 ---
-title: <what the page holds>, e.g. Users and user groups
-portal: User Admin Portal
-section: Managing people
+title: Items
+portal: Admin portal
+section: Getting started
 order: 1
-summary: One sentence saying what the reader can do on this page.
-permission: <Module>, as the role editor spells it
+summary: Add items to your organisation, find them and keep them up to date.
+permission: Items
 ---
 
-One or two sentences: what the page is for.
+<!-- Copy this file to products/<product>/user-guide/src/<slug>.md and replace every example. -->
+<!-- Front matter: title = what the page holds, as the side menu names it; portal and section from the product's house style and product.yml; summary = one sentence starting with a verb; permission = the module as the role editor spells it. -->
+<!-- Overview: one or two sentences, what the page is for. -->
 
-## Group of tasks, e.g. Add users
+The Items page lists every item in your organisation, with its category and status.
 
-### Task, e.g. Add a user
+<!-- One ## group per thing the reader comes to do; one ### task per job, named as a verb phrase. -->
 
-When the reader does this, then what happens as a result (what changes,
-what stays, what is sent, how to undo it). Not a list of the steps.
+## Add items
+
+### Add an item
+
+<!-- Opening: when the reader does this, then what happens as a result (what changes, what stays, what is sent, how to undo it). Never a list of the steps. -->
+
+Add an item when your organisation starts using something new. The item appears in the list straight away, and nobody is notified.
+
+<!-- Prerequisites: only what this task needs beyond the page's permission. Delete the box if nothing. -->
 
 > **Important:** Prerequisites:
-> - What this task needs beyond the page's permission (delete if nothing).
+> - The item's category must already exist.
 
-1. Go to **Page name › Tab**, then click **Button label**.
-   *The Dialog title dialog opens.* (only if its title differs from the button)
-2. In the **Dialog title** dialog:
-   1. Enter the **Field label** and **Field label**.
-   2. (Optional) In **Field label**, select an option.
+<!-- First step: go to the page by its side menu path, then click the button that starts the task. A dialog is one step, with its fields as sub-steps. A result line only when it tells the reader something the click does not. -->
 
-   ![The dialog filled in with the example data](ui/the-guide/the-task/02-dialog.webp)
+1. Go to **Items › All items**, then click **Add Item**.
+2. In the **Add Item** dialog:
+   1. Enter the item's **Name** and **Code**, for example `Front door key` and `KEY-01`.
+   2. (Optional) In **Category**, select the item's category.
+
+   ![The Add Item dialog filled in with the example data](ui/the-guide/the-task/02-dialog.webp)
 
 3. Click **Save**.
-   *What the reader now sees.*
+   *The item appears at the top of the list.*
 
-**Next:** what the reader does next, if anything. See [The task](the-guide.html#the-task).
+<!-- Next: one line, only when the task leaves the reader something to do. -->
+
+**Next:** check that the item shows in the list. See [Find an item](#find-an-item).
+
+<!-- Troubleshooting: problems readers run into, in their words; the cause comes from the code. -->
 
 #### Troubleshooting
 
-**The problem, as the reader would say it**
+**I click Save and the dialog stays open**
 
-- **Cause:** One sentence.
-- **Solution:** What to do.
+- **Cause:** A field outlined in red is empty or not valid.
+- **Solution:**
+  1. Correct each field outlined in red.
+  2. Click **Save** again.
 
-### Next task
+## Look after items
+
+### Find an item
+
+Find an item when you need to check or change it.
+
+1. Go to **Items › All items**.
+2. In the box above the list, enter part of the item's name or code.
+   *Only the items that match stay in the list.*

@@ -1152,7 +1152,7 @@ def build(path, guides):
         for n, name, word, fix, text in problems:
             print(f'  {n:>4}  {name}: "{word}"  ->  {fix}', file=sys.stderr)
             print(f'        {text}', file=sys.stderr)
-        print('\n  Rules: ' + ', '.join(str(p.relative_to(HERE.parents[2])) for p in GATE_FILES),
+        print('\n  Rules: ' + ', '.join(os.path.relpath(p, HERE.parents[2]) for p in GATE_FILES),
               file=sys.stderr)
         print(f'  A deliberate exception takes a trailing  {ALLOW}\n', file=sys.stderr)
         return False
