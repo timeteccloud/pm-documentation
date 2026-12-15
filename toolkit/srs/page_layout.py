@@ -70,6 +70,13 @@ body.rev-docked .layout{grid-template-columns:256px minmax(0,780px)}
   background:#fff;box-shadow:none;font:inherit;font-size:13px;font-weight:500;color:#1d2330;cursor:pointer;transform:none}
 .crumb-acts .rev-btn:hover{background:#f6f7f9;transform:none}
 .crumb-acts .rev-btn svg{width:15px;height:15px;color:#5d6472}
+/* The copy button at the end of the title. */
+.srs-main .title-cp{display:inline-grid;place-items:center;width:32px;height:32px;margin-left:6px;vertical-align:middle;border:0;border-radius:8px;background:none;color:#8a909c;cursor:pointer;padding:0}
+.srs-main .title-cp:hover{background:#f1f2f5;color:#1d2330}
+.srs-main .title-cp svg{width:17px;height:17px}
+.srs-main .title-cp .ok{display:none}.srs-main .title-cp.done .ok{display:block}.srs-main .title-cp.done .copy-i{display:none}
+.srs-main .title-cp.done{color:var(--link)}
+@media print{.srs-main .title-cp{display:none}}
 /* The left list: an SRS with versions opens and closes them with its arrow, as a guide's sub-pages. */
 @media print{
   @page{size:A4;margin:16mm 14mm}
@@ -83,6 +90,15 @@ body.rev-docked .layout{grid-template-columns:256px minmax(0,780px)}
 
 # The right column marks the section or requirement being read.
 TOC_JS = r'''
+// The copy button after the title copies it.
+document.addEventListener('click', function(e){
+  var b = e.target.closest('.title-cp'); if (!b) return;
+  var t = b.getAttribute('data-copy');
+  function done(){ b.classList.add('done'); b.title = 'Copied'; setTimeout(function(){ b.classList.remove('done'); b.title = 'Copy title'; }, 1500); }
+  function old(){ var a = document.createElement('textarea'); a.value = t; a.style.position = 'fixed'; a.style.opacity = '0';
+    document.body.appendChild(a); a.select(); try { document.execCommand('copy'); done(); } catch (x) {} a.remove(); }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, old); else old();
+});
 // The arrow beside an SRS in the side menu opens or closes its versions.
 document.addEventListener('click', function(e){
   var b = e.target.closest('.nav-toggle');
@@ -221,10 +237,13 @@ def compose(product_dir, me, body, srs_css, fonts, toc_items, rail_extra='', tai
 
     toc = _toc_html(toc_items)
     body = byline(body)
+    body = copy_title(body)
     if shown:
         latest = _versions(product_dir, me)[0]
-        body = (f'<p class="old-ver">You are reading {_html.escape(shown)}, an older version. '
-                f'<a href="{os.path.basename(me)}">Go to the latest ({_html.escape(latest)})</a></p>' + body)
+        note = (f'<p class="old-ver">You are reading {_html.escape(shown)}, an older version. '
+                f'<a href="{os.path.basename(me)}">Go to the latest ({_html.escape(latest)})</a></p>')
+        # Inside the title block, so it sits just above the title, not a section's gap away.
+        body = re.sub(r'(<header class="masthead"[^>]*>)', lambda m: m.group(1) + note, body, count=1)
     hub_name = product.setting('hub', 'name') or ''
     return f'''<!doctype html>
 <html lang="en">
@@ -257,6 +276,23 @@ def compose(product_dir, me, body, srs_css, fonts, toc_items, rail_extra='', tai
 {tail}
 {_bg.OTUS}</body>
 </html>'''
+
+
+# Lucide's copy and check icons (toolkit/lucide.py), as on the notification pages.
+_COPY = ('<svg class="copy-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+         'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" '
+         'x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>'
+         '<svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+         'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>')
+
+
+def copy_title(body):
+    """A copy button at the end of the document's title, which copies the title."""
+    def add(m):
+        text = _html.unescape(re.sub(r'<[^>]+>', '', m.group(2))).strip()
+        return (f'{m.group(1)}{m.group(2)}<button type="button" class="title-cp" data-copy="{_html.escape(text)}" '
+                f'title="Copy title" aria-label="Copy title">{_COPY}</button></h1>')
+    return re.sub(r'(<h1[^>]*>)(.*?)</h1>', add, body, count=1, flags=re.S)
 
 
 def byline(body):
