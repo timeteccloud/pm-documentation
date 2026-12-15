@@ -2,7 +2,7 @@
 """
 Build a page in the user guides' style for every mailer, notification page
 and other page the docs hub lists, so the hub's Mailer Templates,
-Notifications and Others tabs work as its User Guide tab does.
+Notifications, UI/UX Handbook and Others tabs work as its User Guide tab does.
 
     python toolkit/hub/build_pages.py products/sentritec
 
@@ -29,7 +29,8 @@ from build_main_hub import value  # noqa: E402
 
 # The kinds of document that get pages: the hub's folder id -> the folder the
 # pages are written to. The hub's PAGE_OF (hub.html) points at the same folders.
-KINDS = {'mailers': 'mailer-templates', 'notifications': 'notification-pages', 'others': 'other-pages'}
+KINDS = {'mailers': 'mailer-templates', 'notifications': 'notification-pages', 'others': 'other-pages',
+         'handbook': 'handbook-pages'}
 
 # A document's own title block, hidden in its frame: the page above shows the
 # title. Notification pages (crumbs, h1), Empty States (kicker, h1, lede), Links (page-head).
@@ -104,9 +105,16 @@ PAGE_CSS = """
 .mail-frame.plain{border:0;border-radius:0;background:none}
 .mail-frame{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--soft)}
 .mail-frame iframe{display:block;width:100%;height:640px;border:0;overflow:hidden}
+.soon{margin-top:8px;padding:48px 24px;border:1px dashed var(--line);border-radius:12px;text-align:center;color:var(--muted)}
+.soon p{margin:0}
+.soon-tag{display:inline-block;margin:0 0 10px!important;padding:3px 10px;border-radius:999px;background:var(--brand-soft);color:var(--link);font-size:12.5px;font-weight:600}
 /* No right-hand column: the email takes its room. */
 @media (min-width:1201px){.layout>main{grid-column:2 / 4}}
 """
+
+# A page whose document is not written yet.
+SOON = ('<div class="soon"><p class="soon-tag">Coming soon</p><p>This page is being written. '
+        'Check back soon.</p></div>')
 
 PAGE_JS = """
 (function(){
@@ -174,6 +182,8 @@ def build_page(m, items, tabs, product_name, kind, kind_name):
                           's': split_cta(x['description'])[0], 'h': []} for x in items],
                         ensure_ascii=False).replace('</', '<\\/')
     markdown = '../' + txt if is_mail and (bg.HERE.parent / txt).exists() else ''
+    frame = (f'<div class="mail-frame{"" if is_mail else " plain"}"><iframe title="{html.escape(name)}" '
+             f'scrolling="no"></iframe></div>')
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -200,7 +210,7 @@ try{{if(window.self!==window.top)document.documentElement.classList.add('embedde
 <h1>{html.escape(name)}</h1>
 {'' if kind == 'notifications' else f'<p class="summary">{html.escape(summary)}</p>'}
 <div class="mp-bar"{'' if is_mail else ' hidden'}>{views}</div>
-<div class="mail-frame{'' if is_mail else ' plain'}"><iframe title="{html.escape(name)}" scrolling="no"></iframe></div>
+{frame if (root / m['file']).exists() else SOON}
 </main>
 </div>
 <script>var GUIDES={search};var MAIL={mail};{bg.SEARCH_JS}{PAGE_JS}</script>

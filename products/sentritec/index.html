@@ -564,6 +564,7 @@
     .hc-art .wf-ink { fill: var(--brand); }
     .hc-art .wf-line { fill: none; stroke: var(--brand); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
     .hc-art .wf-bar { fill: #eceef2; }
+    .hc-art .wf-aa { fill: var(--brand); font: 700 22px 'Plus Jakarta Sans', system-ui, sans-serif; }
     .hc-art .wf-num { fill: #fff; font: 700 8px 'Plus Jakarta Sans', system-ui, sans-serif; text-anchor: middle; }
     .home-card .hc-body { display: flex; flex-direction: column; gap: 6px; padding: 20px 22px 22px; flex: 1; }
     .home-card .hc-name { font-size: 16.5px; font-weight: 600; letter-spacing: -.005em; }
@@ -1473,6 +1474,64 @@
         description: 'Standalone page shown on a managed device: points to the Sentritec One web portal for configuration, with a local-network access fallback.',
       },
 
+      // --- UI/UX Handbook (folder: how Sentritec One looks and behaves; pages coming soon) ---
+      {
+        folder: 'handbook',
+        category: 'Foundations',
+        file: 'handbook/colour.html',
+        label: 'Colour',
+        description: 'The colours Sentritec One uses and where each one goes.',
+      },
+      {
+        folder: 'handbook',
+        category: 'Foundations',
+        file: 'handbook/typography.html',
+        label: 'Typography',
+        description: 'Fonts, sizes and weights for headings, body text and labels.',
+      },
+      {
+        folder: 'handbook',
+        category: 'Foundations',
+        file: 'handbook/icons.html',
+        label: 'Icons',
+        description: 'The icon set, sizes and when to use an icon with a label.',
+      },
+      {
+        folder: 'handbook',
+        category: 'Components',
+        file: 'handbook/buttons.html',
+        label: 'Buttons',
+        description: 'Button styles, sizes and states, and which to use when.',
+      },
+      {
+        folder: 'handbook',
+        category: 'Components',
+        file: 'handbook/forms.html',
+        label: 'Forms',
+        description: 'Fields, labels, validation messages and the layout of a form.',
+      },
+      {
+        folder: 'handbook',
+        category: 'Components',
+        file: 'handbook/tables.html',
+        label: 'Tables',
+        description: 'Lists of records: columns, filters, sorting and row actions.',
+      },
+      {
+        folder: 'handbook',
+        category: 'Patterns',
+        file: 'handbook/dialogs.html',
+        label: 'Dialogs',
+        description: 'When to use a dialog, and how to title, size and close one.',
+      },
+      {
+        folder: 'handbook',
+        category: 'Patterns',
+        file: 'handbook/feedback.html',
+        label: 'Feedback and messages',
+        description: 'Toasts, banners and inline messages, and what each one is for.',
+      },
+
       // --- Auth (add as you create them) ---
       // { category: 'Auth', file: 'mailers/magic-link.html',     example: 'mailers/magic-link.example.html',     label: 'Magic Link Sign-In' },
       // { category: 'Auth', file: 'mailers/password-reset.html', example: 'mailers/password-reset.example.html', label: 'Password Reset' },
@@ -1552,6 +1611,15 @@
           title: 'Mailer templates',
           sub: 'The emails Sentritec One sends. Each opens as a template, with an example beside it.',
           tip: 'Pick an email from the sidebar',
+        },
+      },
+      {
+        id: 'handbook', name: 'UI/UX Handbook', art: 'kit',
+        desc: 'How Sentritec One looks and behaves',
+        empty: {
+          title: 'UI/UX Handbook',
+          sub: 'The colours, type, components and patterns Sentritec One is built from.',
+          tip: 'Pick a page from the sidebar',
         },
       },
       {
@@ -1682,6 +1750,11 @@
           + '<circle cx="106" cy="68" r="11" class="wf-soft"/>'
           + '<path d="M106 61c-3 0-5 2-5 5v3l-2 2h14l-2-2v-3c0-3-2-5-5-5zM104 73a2 2 0 0 0 4 0" class="wf-line wf-move wf-ring"/>'
           + bar(124, 60, 70, 'wf-ink') + bar(124, 72, 92) + '<circle cx="230" cy="48" r="6" class="wf-ink wf-move wf-pulse"/>',
+        // A design kit: colour swatches, a type sample and a button.
+        kit: '<rect x="84" y="34" width="152" height="112" rx="8" class="wf-box"/>'
+          + [0, 1, 2, 3].map((i) => `<rect x="${100 + i * 30}" y="50" width="22" height="22" rx="5" class="${['wf-ink', 'wf-soft', 'wf-bar', 'wf-box'][i]} wf-move wf-hop d${Math.min(i, 2)}"/>`).join('')
+          + '<text x="100" y="104" class="wf-aa">Aa</text>' + bar(132, 92, 72, 'wf-ink') + bar(132, 104, 52)
+          + '<rect x="100" y="120" width="52" height="14" rx="7" class="wf-ink wf-cta-kit"/><rect x="160" y="120" width="52" height="14" rx="7" class="wf-box"/>',
         // Reference links, the first one open.
         page: [0, 1, 2].map((i) => {
           const y = 34 + i * 40, on = i === 0;
@@ -1701,6 +1774,7 @@
       mailers: pageIn('mailer-templates'),
       notifications: pageIn('notification-pages'),
       others: pageIn('other-pages'),
+      handbook: pageIn('handbook-pages'),
     };
 
     // null = Home (no kind chosen yet).

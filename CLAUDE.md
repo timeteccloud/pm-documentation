@@ -112,8 +112,9 @@ per kind of document in `DOC_TYPES` that has a document), and under it the kind'
 the left with the open document beside them. The User Guide tab opens the guide pages
 themselves: each guide page carries the same top bar and tabs row (built from the hub's
 `DOC_TYPES`), so a guide looks the same opened from the hub or on its own. The Mailer Templates,
-Notifications and Others tabs work the same way: each document has a page in the guides'
-style (`mailer-templates/`, `notification-pages/`, `other-pages/`), built by
+Notifications, UI/UX Handbook and Others tabs work the same way: each document has a page
+in the guides' style (`mailer-templates/`, `notification-pages/`, `handbook-pages/`,
+`other-pages/`; a page whose document is not written yet says Coming soon), built by
 `python toolkit/hub/build_pages.py products/<product>` from the document and its
 `TEMPLATES` entry; run it after either changes, and after the notification list is rebuilt.
 

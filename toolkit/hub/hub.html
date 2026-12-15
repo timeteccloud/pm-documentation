@@ -564,6 +564,7 @@
     .hc-art .wf-ink { fill: var(--brand); }
     .hc-art .wf-line { fill: none; stroke: var(--brand); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
     .hc-art .wf-bar { fill: #eceef2; }
+    .hc-art .wf-aa { fill: var(--brand); font: 700 22px 'Plus Jakarta Sans', system-ui, sans-serif; }
     .hc-art .wf-num { fill: #fff; font: 700 8px 'Plus Jakarta Sans', system-ui, sans-serif; text-anchor: middle; }
     .home-card .hc-body { display: flex; flex-direction: column; gap: 6px; padding: 20px 22px 22px; flex: 1; }
     .home-card .hc-name { font-size: 16.5px; font-weight: 600; letter-spacing: -.005em; }
@@ -973,6 +974,11 @@
           + '<circle cx="106" cy="68" r="11" class="wf-soft"/>'
           + '<path d="M106 61c-3 0-5 2-5 5v3l-2 2h14l-2-2v-3c0-3-2-5-5-5zM104 73a2 2 0 0 0 4 0" class="wf-line wf-move wf-ring"/>'
           + bar(124, 60, 70, 'wf-ink') + bar(124, 72, 92) + '<circle cx="230" cy="48" r="6" class="wf-ink wf-move wf-pulse"/>',
+        // A design kit: colour swatches, a type sample and a button.
+        kit: '<rect x="84" y="34" width="152" height="112" rx="8" class="wf-box"/>'
+          + [0, 1, 2, 3].map((i) => `<rect x="${100 + i * 30}" y="50" width="22" height="22" rx="5" class="${['wf-ink', 'wf-soft', 'wf-bar', 'wf-box'][i]} wf-move wf-hop d${Math.min(i, 2)}"/>`).join('')
+          + '<text x="100" y="104" class="wf-aa">Aa</text>' + bar(132, 92, 72, 'wf-ink') + bar(132, 104, 52)
+          + '<rect x="100" y="120" width="52" height="14" rx="7" class="wf-ink wf-cta-kit"/><rect x="160" y="120" width="52" height="14" rx="7" class="wf-box"/>',
         // Reference links, the first one open.
         page: [0, 1, 2].map((i) => {
           const y = 34 + i * 40, on = i === 0;
@@ -992,6 +998,7 @@
       mailers: pageIn('mailer-templates'),
       notifications: pageIn('notification-pages'),
       others: pageIn('other-pages'),
+      handbook: pageIn('handbook-pages'),
     };
 
     // null = Home (no kind chosen yet).

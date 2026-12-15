@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feedback and messages | UI/UX Handbook | Sentritec</title>
+<link rel="icon" type="image/svg+xml" href="../_assets/brand/sentritec-icon.svg">
+<meta name="description" content="Toasts, banners and inline messages, and what each one is for.">
+<!-- Built by toolkit/hub/build_pages.py from handbook/feedback.html and its TEMPLATES entry. Do not edit by hand. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<style>
+:root{--bg:#fff;--ink:#1d2330;--muted:#5d6472;--line:#e6e8ec;--soft:#f6f7f9;
+--brand:#616794;--link:#524aa5;--brand-soft:#f4f4f8;--brand-line:#dfe1ea;--brand-mid:#e4e5ed;--brand-dot:#c0c2d4;--brand-faint:#a8abc4;--imp:#8a6d00;--imp-soft:#fbf8e6;--imp-line:#efe6b4;--warn:#b42318;--warn-soft:#fdf0ef;--todo:#ed5145}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth;scrollbar-gutter:stable}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.7 'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
+.layout{display:grid;grid-template-columns:256px minmax(0,780px) 248px;gap:64px;justify-content:center;padding:32px 64px 96px}
+.side{position:sticky;top:32px;align-self:start;height:calc(100vh - 64px);overflow-y:auto;font-size:13.5px}
+.side a{display:block;color:#737985;padding:5px 0;line-height:1.4}
+.side a:hover{color:var(--ink);text-decoration:none}
+.side a.on{color:var(--link);font-weight:500}
+.side .nav-parent{display:flex;align-items:center;gap:6px}
+.side .nav-parent a{flex:1;min-width:0}
+.side .nav-toggle{flex:none;width:24px;height:24px;border:0;border-radius:6px;background:none;cursor:pointer;color:#737985;display:flex;align-items:center;justify-content:center}
+.side .nav-toggle:hover{background:var(--soft);color:var(--ink)}
+.side .nav-toggle::before{content:'';width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+.side .nav-parent.open .nav-toggle::before{transform:rotate(45deg)}
+.side .nav-kids{margin:2px 0 6px 2px;padding-left:12px;border-left:1px solid var(--line)}
+.side .nav-kids a{font-size:13px;padding:4px 0}
+.crumbs a{color:inherit}
+.nav-portal{font-size:14px;color:var(--ink);margin:0 0 18px}
+.nav-portal:not(:first-child){margin-top:28px}
+/* A section's name stays at the top of the left list while its guides scroll under it. */
+.nav-section{position:sticky;top:0;z-index:1;background:var(--bg);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--ink);margin:12px 0 0;padding:6px 0}
+.nav-section:first-child{margin-top:0}
+.rail{position:sticky;top:32px;align-self:start;min-height:calc(100vh - 64px);max-height:calc(100vh - 64px);overflow-y:auto;overflow-x:hidden}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 14px}
+.crumbs span+span{color:var(--link)}
+.crumbs span+span::before{content:'›';margin:0 8px;color:#a0a6b0}
+h1{font-size:32px;line-height:1.2;letter-spacing:-.01em;margin:0 0 12px}
+.summary{color:#7b818d;margin:0 0 32px;font-size:17px}
+.hatnote{color:var(--muted);font-size:14px;margin:-22px 0 30px}
+.hatnote a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--brand-faint)}
+.summary+.hatnote+.needs{margin-top:-16px}
+.needs{display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:14px;margin:-14px 0 28px;padding:10px 14px;border:1px solid var(--line);border-radius:8px}
+.needs svg{flex:none;width:15px;height:15px;margin-top:3px}
+.updated{color:var(--muted);font-size:13px;margin:48px 0 0}
+h2{font-size:24px;margin:48px 0 8px;padding-top:32px;border-top:1px solid var(--line);scroll-margin-top:8px}
+h3{font-size:19px;margin:36px 0 10px;scroll-margin-top:24px}
+h2+h3{margin-top:20px}
+li h3,li h4{font-size:15.5px;margin:16px 0 6px}
+h4{font-size:15.5px;margin:22px 0 6px}
+p{margin:0 0 12px}
+ul{margin:0 0 14px;padding-left:22px}
+ul>li{margin:6px 0}
+ol{margin:0 0 14px;padding:0;list-style:none;counter-reset:step}
+ol[start]{counter-reset:step calc(var(--start) - 1)}
+ol>li{counter-increment:step;position:relative;padding:0 0 0 42px;margin:0;padding-bottom:20px}
+ol>li::before{content:counter(step);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;
+background:var(--brand);color:#fff;font-weight:600;font-size:13px;display:flex;align-items:center;justify-content:center}
+ol>li::after{content:'';position:absolute;left:12.5px;top:32px;bottom:4px;border-left:1.5px dotted var(--brand-dot)}
+ol>li:last-child::after{display:none}
+ol>li>p:first-child>.act{font-weight:600}
+ol ol>li>p:first-child>.act,.trouble ol>li>p:first-child>.act{font-weight:400}
+ol ol{margin:8px 0 4px 12px}
+ol ol>li{padding:0 0 10px 26px}
+ol ol>li::before{content:counter(step,lower-alpha) '.';display:block;width:auto;height:auto;top:0;border-radius:0;background:none;color:var(--ink);font-weight:400;font-size:inherit}
+ol ol ol>li::before{content:counter(step,lower-roman) '.'}
+ol ol>li::after{display:none}
+li>p{margin:0 0 4px}
+p.result{color:var(--muted);font-size:14.5px}
+p.result em{font-style:normal}
+b{font-weight:600}
+.path{color:var(--muted);padding:0 1px}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+code{font:13px/1.4 ui-monospace,Consolas,monospace;background:var(--soft);border-radius:4px;padding:1px 5px}
+pre{background:var(--soft);border-radius:8px;padding:12px 14px;overflow-x:auto}
+pre code{background:none;padding:0}
+figure{margin:16px 0 22px}
+figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;box-shadow:0 1px 3px rgba(16,24,40,.06)}
+figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.shot-todo{border:2px dashed var(--todo);color:var(--todo);border-radius:10px;padding:18px;margin:12px 0;text-align:center;font-size:13px}
+.files{list-style:none;margin:12px 0 16px;padding:0;display:grid;gap:8px}
+.files li{margin:0}
+.files a{display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;transition:border-color .15s,background .15s}
+.files a:hover{border-color:var(--brand-line);background:var(--brand-soft);text-decoration:none}
+.files .fi{width:20px;height:20px;flex:none;color:var(--brand)}
+.files span{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.35}
+.files b{font-weight:600;font-size:14px}
+.files small{color:var(--muted);font-size:13px}
+.files .dl{width:18px;height:18px;flex:none;color:var(--muted)}
+.files a:hover .dl{color:var(--brand)}
+.callout{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--brand-line);background:var(--brand-soft);border-radius:10px;padding:14px 18px;margin:18px 0;color:var(--ink);font-size:13.5px;line-height:1.65}
+.callout .ic{width:17px;height:17px;flex:none;margin-top:3px;color:var(--brand)}
+.callout>div{min-width:0}
+.callout.important{border-color:var(--imp-line);background:var(--imp-soft)}
+.callout.important .ic{color:var(--imp)}
+.callout.warning{border-color:#f5c9c4;background:var(--warn-soft)}
+.callout.warning .ic{color:#d92d20}
+.callout p:last-child{margin:0}
+.callout ul{margin:0;padding-left:18px}
+.callout li:last-child{margin-bottom:0}
+.table{overflow-x:auto;margin:8px 0 16px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}
+tr>:first-child{border-left:0}tr>:last-child{border-right:0}thead th{border-top:0}tbody tr:last-child td{border-bottom:0}
+th{background:#f3f4f6;color:var(--muted);font-weight:400}
+.toc{font-size:13.5px}
+.rail,.side{scrollbar-width:thin;scrollbar-color:transparent transparent}
+.rail:hover,.side:hover{scrollbar-color:#cfd3da transparent}
+.rail::-webkit-scrollbar,.side::-webkit-scrollbar{width:4px}
+.rail::-webkit-scrollbar-track,.side::-webkit-scrollbar-track{background:transparent}
+.rail::-webkit-scrollbar-thumb,.side::-webkit-scrollbar-thumb{background:transparent;border-radius:4px}
+.rail:hover::-webkit-scrollbar-thumb,.side:hover::-webkit-scrollbar-thumb{background:#cfd3da}
+.toc p{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:#5d6472;margin:0 0 12px}
+.toc p svg{width:13px;height:13px;flex:none}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc li{margin:0}
+.toc a{display:block;padding:4px 0;line-height:1.35;color:#5d6472}
+.toc ul.sub{margin:2px 0 8px 2px;padding-left:12px;border-left:1px solid var(--line)}
+.toc ul.sub{font-size:13px}
+.toc ul.sub a{color:#737985;padding:4px 0}
+.toc a:hover{color:var(--ink);text-decoration:none}
+.toc a.on{color:var(--link);font-weight:500}
+.feedback{margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
+.feedback p{color:#5d6472;font-size:13.5px;margin:0 0 10px}
+.faces{display:inline-flex;gap:4px;padding:4px 6px;border:1px solid var(--line);border-radius:999px}
+.faces button{width:32px;height:32px;border:0;border-radius:50%;background:none;color:#9aa0aa;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s,color .15s}
+.faces button:hover{background:var(--soft);color:var(--ink)}
+.faces button[data-v="yes"][aria-pressed="true"]{background:#dcf3e4;color:#15803d}
+.faces button[data-v="meh"][aria-pressed="true"]{background:#fdf1cc;color:#b45309}
+.faces button[data-v="no"][aria-pressed="true"]{background:#fde2e0;color:#c4320a}
+.faces svg{width:20px;height:20px}
+.feedback .thanks{display:none;margin:12px 0 0;font-size:13.5px;color:var(--brand)}
+.feedback.done .thanks{display:block}
+.comment{display:none;position:relative;margin:12px 3px 3px}
+.feedback.voted .comment{display:block}
+.comment textarea{display:block;box-sizing:border-box;width:100%;min-height:112px;resize:none;border:1px solid var(--line);border-radius:12px;
+padding:12px 14px 48px;font:inherit;font-size:14px;line-height:1.5;color:var(--ink);background:#fff}
+.comment textarea::placeholder{color:#a0a6b0}
+.comment textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+.comment button:not(:disabled):hover{filter:brightness(.92)}
+.comment button{position:absolute;right:10px;bottom:10px;border:0;border-radius:8px;padding:6px 12px;font:inherit;font-size:13px;font-weight:500;
+background:var(--brand);color:#fff;cursor:pointer}
+.comment button:disabled{background:var(--brand-soft);color:var(--brand-faint);cursor:default}
+.embedded .side{display:none}
+.embedded .layout{grid-template-columns:minmax(0,780px) 248px}
+h3.label,h4.label{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:28px 0 10px}
+figure.concept{margin:16px 0 24px}
+figure.concept svg{display:block;width:100%;height:auto;max-width:680px;margin:0 auto}
+.cf text{font-family:inherit;font-size:13px;fill:var(--ink)}
+.cf .muted{fill:var(--muted)}.cf .small{font-size:11.5px}.cf .strong{font-weight:600}.cf .on-brand{fill:#fff;font-weight:600}
+.cf .group{fill:none;stroke:#c3c7cf;stroke-width:1.5;stroke-dasharray:5 4}
+.cf .box{fill:var(--brand-soft);stroke:var(--brand-line);stroke-width:1.5}
+.cf .person{fill:none;stroke:var(--ink);stroke-width:1.6}.cf .person.on{fill:var(--brand);stroke:var(--brand)}
+.cf .door{fill:#fff;stroke:var(--ink);stroke-width:1.8}.cf .knob{fill:var(--ink)}
+.cf .arrow{fill:none;stroke:var(--brand-faint);stroke-width:1.8}.cf .head{fill:var(--brand-faint)}
+.cf .neutral{fill:#f3f4f6;stroke:#e2e4e8}.cf .granted{fill:#e3f5ec;stroke:#7fd1a8}.cf .opens{fill:var(--brand);stroke:var(--brand)}
+.cf .tick{stroke:#d5d8de;stroke-width:1}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:8px 0 16px}
+.cards .card{display:block;border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:var(--ink);text-decoration:none;transition:border-color .15s,background .15s}
+.cards .card:hover{border-color:var(--brand-line);background:var(--brand-soft);text-decoration:none}
+.cards .card b{display:block;color:var(--link);font-weight:600;margin:0 0 4px}
+.cards .card span{display:block;color:var(--muted);font-size:14px;line-height:1.55}
+@media (max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}}
+.tpanel{margin:40px 0 16px;padding-top:20px;border-top:1px dashed #d5d8de}
+.tpanel .tbar{margin:0 0 4px;font-size:17px;font-weight:600;color:var(--ink)}
+details.trouble{border-bottom:1px solid var(--line)}
+details.trouble summary{cursor:pointer;padding:12px 0;font-weight:500;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
+details.trouble summary::-webkit-details-marker{display:none}
+details.trouble summary::after{content:'+';flex:none;font-size:22px;font-weight:300;line-height:1;color:var(--muted)}
+details.trouble[open] summary::after{content:'\2212'}
+details.trouble summary:hover{color:var(--link)}
+details.trouble[open] summary{color:var(--link);font-weight:600}
+details.trouble[open] summary b{font-weight:600}
+details.trouble[open] summary::after{color:var(--brand)}
+details.trouble summary b{font-weight:500}
+details.trouble dl.pair{padding:0 0 14px;font-size:14.5px}
+dl.pair{display:grid;grid-template-columns:86px minmax(0,1fr);gap:6px 14px;margin:0}
+dl.pair dt{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+dl.pair dd{margin:0}
+dl.pair dd>p{margin:0 0 6px}
+dl.pair ul{margin:0 0 6px}
+dl.pair ol>li{padding:0 0 6px 20px}
+dl.pair ol>li::before{content:counter(step) '.';display:block;width:auto;height:auto;top:0;border-radius:0;background:none;color:var(--muted);font-weight:400;font-size:inherit}
+dl.pair ol>li::after{display:none}
+dl.pair dd:last-child>:last-child,dl.pair dd:last-child ol>li:last-child{margin-bottom:0;padding-bottom:0}
+@media (max-width:600px){dl.pair{grid-template-columns:minmax(0,1fr);gap:2px}dl.pair dd{margin-bottom:8px}}
+@media (max-width:1200px){.layout{grid-template-columns:240px minmax(0,1fr)}.rail{position:static;grid-column:2;min-height:0;max-height:none;padding:0;border:0}.toc{display:none}.feedback{margin-top:8px}}
+@media (max-width:1200px){.embedded .layout{grid-template-columns:minmax(0,1fr)}.embedded .rail{grid-column:1}}
+@media (max-width:820px){.layout{grid-template-columns:minmax(0,1fr)}.side{display:none}.rail{grid-column:1}}
+/* With Otus open, "On this page" and the feedback make room for it. */
+body.otus-open .rail{display:none}
+body.otus-open .layout{grid-template-columns:240px minmax(0,780px)}
+@media (max-width:820px){body.otus-open .layout{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.layout{padding:24px 16px 64px}h1{font-size:26px}}
+.topbar{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:256px minmax(0,780px) 248px;gap:64px;justify-content:center;align-items:center;height:64px;padding:0 64px;background:var(--soft);border-bottom:1px solid var(--line)}
+.topbar .brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:700;font-size:17px;text-decoration:none;white-space:nowrap;justify-self:start}
+.topbar .brand svg{height:30px;width:auto}
+.topbar .brand:hover{text-decoration:none}
+.topbar .search{position:relative;width:100%;max-width:440px;box-sizing:border-box;display:flex;align-items:center;gap:8px;height:36px;padding:0 8px 0 10px;background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--muted)}
+.topbar .search:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+.topbar .search>svg{width:18px;height:18px;flex:none}
+.topbar .search input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:13.5px;color:var(--ink)}
+.topbar .search input::-webkit-search-cancel-button{display:none}
+.topbar kbd{font:11px/1 ui-monospace,Consolas,monospace;color:var(--muted);padding:3px 5px;border:1px solid var(--line);border-radius:5px;background:var(--soft)}
+.topbar .results{position:absolute;top:42px;left:0;right:0;max-height:60vh;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px rgba(16,24,40,.12);padding:6px}
+.topbar .results a{display:block;padding:8px 10px;border-radius:7px;color:var(--ink);text-decoration:none}
+.topbar .results a.at,.topbar .results a:hover{background:var(--brand-soft)}
+.topbar .results b{display:block;font-weight:600;font-size:14px}
+.topbar .results span{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .results p{margin:0;padding:10px;font-size:14px;color:var(--muted)}
+.topbar .acts{display:flex;gap:10px;justify-content:flex-end}
+/* The search, with the Ask button (Otus) beside it. */
+.topbar .find{display:flex;align-items:center;gap:10px;min-width:0}
+.topbar .find .search{flex:1 1 auto}
+.topbar .find .btn.ask{flex:none;height:36px;cursor:pointer;font-family:inherit}
+.topbar .find .btn.ask:focus{outline:none}.topbar .find .btn.ask:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.embedded .otus{display:none}
+.topbar .btn{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:13.5px;font-weight:500;text-decoration:none;white-space:nowrap}
+.topbar .btn:hover{background:var(--brand-soft);text-decoration:none}
+.topbar .btn svg{width:14px;height:14px}
+.embedded .topbar,.embedded .tabs{display:none}
+.topbar~.layout .side,.topbar~.layout .rail{top:96px}
+.topbar~.layout .side{height:calc(100vh - 128px)}
+.topbar~.layout .rail{min-height:calc(100vh - 128px);max-height:calc(100vh - 128px)}
+/* The docs hub's tabs row (toolkit/hub/hub.html), under the top bar, lined up with it. */
+.tabs{position:sticky;top:64px;z-index:19;display:grid;grid-template-columns:256px minmax(0,780px) 248px;gap:64px;justify-content:center;height:46px;padding:0 64px;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs>div{grid-column:1/-1;display:flex;gap:28px;overflow-x:auto;scrollbar-width:none}
+.tabs a{position:relative;flex:none;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;color:#737985;white-space:nowrap;text-decoration:none}
+.tabs a:hover{color:var(--ink);text-decoration:none}
+.tabs a.on{color:var(--link)}
+.tabs a.on::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px 2px 0 0;background:var(--link)}
+.tabs svg{width:14px;height:14px}
+.tabs .sep{flex:none;width:1px;height:18px;align-self:center;margin:0 -8px;background:var(--line)}
+.tabs~.layout .side,.tabs~.layout .rail{top:142px}
+.tabs~.layout .side{height:calc(100vh - 174px)}
+.tabs~.layout .rail{min-height:calc(100vh - 174px);max-height:calc(100vh - 174px)}
+.embedded .topbar~.layout .side,.embedded .topbar~.layout .rail{top:32px}
+.embedded .tabs~.layout .rail{min-height:calc(100vh - 64px);max-height:calc(100vh - 64px)}
+html:has(.topbar){scroll-padding-top:80px}
+html:has(.tabs){scroll-padding-top:126px}
+html.embedded:has(.topbar),html.embedded:has(.tabs){scroll-padding-top:0}
+@media (max-width:1200px){.topbar,.tabs{grid-template-columns:240px minmax(0,1fr) auto}}
+@media (max-width:820px){.topbar{grid-template-columns:auto minmax(0,1fr) auto;gap:10px;padding:0 16px}.topbar .brand span,.topbar kbd{display:none}.topbar .btn{padding:0 12px}.tabs{display:block;padding:0 16px}.tabs>div{height:100%;gap:22px}}
+.side .unchecked{margin-left:6px;padding:1px 6px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--muted);font-size:10.5px;white-space:nowrap;vertical-align:1px}
+/* Export as PDF (the Ask menu) and printing: the guide alone. */
+@media print{.topbar,.tabs,.side,.rail,.otus,.feedback{display:none!important}.layout{display:block;padding:0}main{max-width:none}}
+
+.mp-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px}
+.mp-open{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:13.5px;font-weight:500;text-decoration:none}
+.mp-open:hover{background:var(--brand-soft);text-decoration:none}
+.mp-open svg{width:14px;height:14px}
+.mp-views{display:inline-flex;gap:2px;padding:3px;margin:0;border:1px solid var(--line);border-radius:9px;background:var(--soft)}
+.mp-views button{height:30px;padding:0 14px;border:0;border-radius:6px;background:none;font:inherit;font-size:13.5px;font-weight:500;color:var(--muted);cursor:pointer}
+.mp-views button:hover:not(:disabled){color:var(--ink)}
+.mp-views button.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 2px rgba(16,24,40,.1)}
+.mp-views button:disabled{opacity:.45;cursor:not-allowed}
+.mp-views[hidden],.mp-bar[hidden]{display:none}
+/* A notification or other page sits on the page, not in a box. */
+.mail-frame.plain{border:0;border-radius:0;background:none}
+.mail-frame{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--soft)}
+.mail-frame iframe{display:block;width:100%;height:640px;border:0;overflow:hidden}
+.soon{margin-top:8px;padding:48px 24px;border:1px dashed var(--line);border-radius:12px;text-align:center;color:var(--muted)}
+.soon p{margin:0}
+.soon-tag{display:inline-block;margin:0 0 10px!important;padding:3px 10px;border-radius:999px;background:var(--brand-soft);color:var(--link);font-size:12.5px;font-weight:600}
+/* No right-hand column: the email takes its room. */
+@media (min-width:1201px){.layout>main{grid-column:2 / 4}}
+</style>
+<script>
+try{if(window.self!==window.top)document.documentElement.classList.add('embedded');}catch(e){document.documentElement.classList.add('embedded');}
+</script>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="../index.html" aria-label="Docs home"><svg viewBox="0 0 261 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M63.7 30.1H44.1L45.7 26.1H65.3L63.7 30.1Z" fill="#3D3935"/>
+<path d="M63.7 18.1H44.1L45.7 14.1H65.3L63.7 18.1Z" fill="#3D3935"/>
+<path d="M63.7 42.1H44.1L45.7 38.1H65.3L63.7 42.1Z" fill="#3D3935"/>
+<path d="M215.6 42.1H196.8C196.4 42.1 196 41.8 196 41.3C196 40.8 196 41.2 196 41.1C196.1 39.8 196 24.7 196 14.7C196 14.5 196 14.3 196.2 14.2C196.4 14.1 196.5 14 196.7 14H215.5C215.9 14 216.3 14.3 216.3 14.8C216.3 15.3 216 15.6 215.5 15.6H197.4C197.5 32.7 197.5 38.6 197.4 40.7H215.5C215.9 40.7 216.3 41 216.3 41.5C216.3 42 216 42.3 215.5 42.3L215.6 42.1Z" fill="#3D3935"/>
+<path d="M212.1 28.7999H202.4C202 28.7999 201.6 28.5 201.6 28C201.6 27.5 201.9 27.2 202.4 27.2H212.1C212.5 27.2 212.9 27.5 212.9 28C212.9 28.5 212.6 28.7999 212.1 28.7999Z" fill="#3D3935"/>
+<path d="M96 42.2C95.8 42.2 95.6 42.1 95.4 41.9L75.7 17.1V41.3C75.7 41.7 75.4 42.1 74.9 42.1C74.5 42.1 74.1 41.8 74.1 41.3V15C74.1 14.7 74.3 14.4 74.6 14.3C74.9 14.2 75.2 14.3 75.4 14.5L95.1 39.3V14.7C95.1 14.3 95.4 13.9 95.9 13.9C96.4 13.9 96.7 14.2 96.7 14.7V41.4C96.7 41.7 96.5 42 96.2 42.1H96V42.2Z" fill="#3D3935"/>
+<path d="M187.6 15.8H168.8C168.4 15.8 168 15.5 168 15C168 14.5 168.3 14.2 168.8 14.2H187.6C188 14.2 188.4 14.5 188.4 15C188.4 15.5 188.1 15.8 187.6 15.8Z" fill="#3D3935"/>
+<path d="M178.2 41.8C177.8 41.8 177.4 41.5 177.4 41V20.6C177.4 20.2 177.7 19.8 178.2 19.8C178.7 19.8 179 20.1 179 20.6V41C179 41.4 178.7 41.8 178.2 41.8Z" fill="#3D3935"/>
+<path d="M122.9 15.8H104.1C103.7 15.8 103.3 15.5 103.3 15C103.3 14.5 103.6 14.2 104.1 14.2H122.9C123.3 14.2 123.7 14.5 123.7 15C123.7 15.5 123.4 15.8 122.9 15.8Z" fill="#3D3935"/>
+<path d="M113.5 41.8C113.1 41.8 112.7 41.5 112.7 41V20.6C112.7 20.2 113 19.8 113.5 19.8C114 19.8 114.3 20.1 114.3 20.6V41C114.3 41.4 114 41.8 113.5 41.8Z" fill="#3D3935"/>
+<path d="M160.9 42.1C160.5 42.1 160.1 41.8 160.1 41.3V14.6C160.1 14.2 160.4 13.8 160.9 13.8C161.4 13.8 161.7 14.1 161.7 14.6V41.4001C161.7 41.8001 161.4 42.2001 160.9 42.2001V42.1Z" fill="#3D3935"/>
+<path d="M131.8 42.1C131.4 42.1 131 41.8 131 41.3V20.2C131 19.8 131.3 19.4 131.8 19.4C132.3 19.4 132.6 19.7 132.6 20.2V41.3C132.6 41.7 132.3 42.1 131.8 42.1Z" fill="#3D3935"/>
+<path d="M151.4 42.4C151.2 42.4 151.1 42.4 150.9 42.2L138 31C137.8 30.8 137.7 30.5 137.8 30.2C137.9 29.9 138.2 29.7 138.5 29.7H143.5C147.4 29.7 150.6 26.5 150.6 22.6C150.6 18.7 147.4 15.5 143.5 15.5H131.9C131.5 15.5 131.1 15.2 131.1 14.7C131.1 14.2 131.4 13.9 131.9 13.9H143.5C148.2 13.9 152.1 17.7 152.1 22.5C152.1 27.3 148.3 31.1 143.5 31.1H140.5L151.9 41C152.2 41.3 152.2 41.7 151.9 42.1C151.8 42.3 151.5 42.4 151.3 42.4H151.4Z" fill="#3D3935"/>
+<path d="M236.7 42.2C229 42.2 222.7 35.9 222.7 28.2C222.7 20.5 229 14.2 236.7 14.2C244.4 14.2 243 15.3 245.5 17.3C245.8 17.6 245.9 18 245.6 18.4C245.3 18.7 244.9 18.8 244.5 18.5C242.3 16.7 239.5 15.7 236.7 15.7C229.8 15.7 224.2 21.3 224.2 28.2C224.2 35.1 229.8 40.7 236.7 40.7C243.6 40.7 242.4 39.7 244.6 37.9C244.9 37.6 245.4 37.7 245.7 38C246 38.3 245.9 38.7999 245.6 39.0999C243.1 41.0999 239.9 42.2999 236.7 42.2999V42.2Z" fill="#3D3935"/>
+<path d="M27.4 41.9C23.8 41.9 19.4 39.9999 17.9 36.7999C17.7 36.3999 17.9 35.9999 18.3 35.7999C18.7 35.5999 19.1 35.8 19.3 36.2C20.5 38.9 24.6 40.4 27.6 40.4C30.2 40.4 32.4 39.6 33.7 38.2C34.6 37.2 35.1 35.9999 35 34.5999C35 31.4999 33.6 29.4 27.4 28.2C21.9 27.2 19.2 25.3 18.6 22C18.3 20.2 18.7 18.4 19.9 17C21.4 15.2 23.9 14.2 26.9 14.2C33 14.2 35.3 17.9 35.4 18.1C35.6 18.5 35.4 18.9 35.1 19.1C34.7 19.3 34.3 19.1 34.1 18.8C34.1 18.7 32.1 15.7 26.9 15.7C21.7 15.7 22.2 16.5 21 18C20.1 19.1 19.7 20.5 20 21.8C20.5 24.3 22.8 25.9 27.6 26.8C33.8 28 36.3 30.1999 36.4 34.5999C36.4 36.3999 35.8 38.0999 34.6 39.2999C33 40.8999 30.5 41.9 27.5 41.9C27.5 41.9 27.4 41.9 27.3 41.9H27.4Z" fill="#3D3935"/>
+</svg></a><div class="find"><div class="search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" placeholder="Search…" aria-label="Search the user guides" autocomplete="off"><kbd>Ctrl</kbd><kbd>K</kbd><div class="results" hidden></div></div><div class="ask-split"><button type="button" class="btn ask" id="otus-open" aria-controls="otus" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>Ask</button><button type="button" class="btn ask-more" id="ask-more" aria-label="More ways to use this page" aria-haspopup="menu" aria-expanded="false" aria-controls="ask-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="ask-menu" id="ask-menu" role="menu" data-md="" hidden><button type="button" role="menuitem" data-act="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span><b>Copy page</b><small>Copy page as Markdown for LLMs</small></span></button><button type="button" role="menuitem" data-act="view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span><b>View as Markdown<span class="am-ext"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></b><small>View this page as plain text</small></span></button><hr><button type="button" role="menuitem" data-act="chatgpt"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg><span><b>Open in ChatGPT<span class="am-ext"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></b><small>Ask ChatGPT about this page</small></span></button><button type="button" role="menuitem" data-act="claude"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg><span><b>Open in Claude<span class="am-ext"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></b><small>Ask Claude about this page</small></span></button><hr><button type="button" role="menuitem" data-act="pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg><span><b>Export as PDF</b><small>Save or print this page</small></span></button></div></div></div><div class="acts"><a class="btn login" href="https://app.sentritec.io/login">Log In</a></div></header>
+<nav class="tabs" aria-label="Kinds of document"><div><a class="all" href="../../../hub/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>All products</a><span class="sep" aria-hidden="true"></span><a href="../index.html">Home</a><a href="../index.html#tab=srs">SRS</a><a href="../index.html#tab=user-guide">User Guide</a><a href="../index.html#tab=notifications">Notifications</a><a href="../index.html#tab=mailers">Mailer Templates</a><a class="on" href="#" aria-current="page">UI/UX Handbook</a><a href="../index.html#tab=others">Others</a></div></nav>
+<div class="layout">
+<nav class="side" aria-label="UI/UX Handbook"><p class="nav-section">Foundations</p><a href="colour.html">Colour</a><a href="typography.html">Typography</a><a href="icons.html">Icons</a><p class="nav-section">Components</p><a href="buttons.html">Buttons</a><a href="forms.html">Forms</a><a href="tables.html">Tables</a><p class="nav-section">Patterns</p><a href="dialogs.html">Dialogs</a><a href="feedback.html" class="on" aria-current="page">Feedback and messages</a></nav>
+<main>
+<p class="crumbs"><span>UI/UX Handbook</span><span>Patterns</span></p>
+<h1>Feedback and messages</h1>
+<p class="summary">Toasts, banners and inline messages, and what each one is for.</p>
+<div class="mp-bar" hidden><span hidden class="mp-views"><button type="button" data-mode="template" data-src="../handbook/feedback.html"></button></span></div>
+<div class="soon"><p class="soon-tag">Coming soon</p><p>This page is being written. Check back soon.</p></div>
+</main>
+</div>
+<script>var GUIDES=[{"t": "Colour", "u": "colour.html", "s": "The colours Sentritec One uses and where each one goes.", "h": []}, {"t": "Typography", "u": "typography.html", "s": "Fonts, sizes and weights for headings, body text and labels.", "h": []}, {"t": "Icons", "u": "icons.html", "s": "The icon set, sizes and when to use an icon with a label.", "h": []}, {"t": "Buttons", "u": "buttons.html", "s": "Button styles, sizes and states, and which to use when.", "h": []}, {"t": "Forms", "u": "forms.html", "s": "Fields, labels, validation messages and the layout of a form.", "h": []}, {"t": "Tables", "u": "tables.html", "s": "Lists of records: columns, filters, sorting and row actions.", "h": []}, {"t": "Dialogs", "u": "dialogs.html", "s": "When to use a dialog, and how to title, size and close one.", "h": []}, {"t": "Feedback and messages", "u": "feedback.html", "s": "Toasts, banners and inline messages, and what each one is for.", "h": []}];var MAIL={"template": "", "example": "﻿<!--\n  magic-link.example.html — rendered preview of magic-link.html.\n\n  Scenario: Priya requests a sign-in link from the Sentritec login\n  page. The link arrives in her inbox.\n-->\n<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">\n<html xmlns=\"http://www.w3.org/1999/xhtml\" xmlns:v=\"urn:schemas-microsoft-com:vml\" xmlns:o=\"urn:schemas-microsoft-com:office:office\" lang=\"en\">\n<head><base href=\"../mailers/\">\n  <meta charset=\"utf-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"x-apple-disable-message-reformatting\">\n  <title>Sign in to your account — Sentritec<\/title>\n\n  <!--[if mso]>\n  <noscript>\n    <xml>\n      <o:OfficeDocumentSettings>\n        <o:AllowPNG/>\n        <o:PixelsPerInch>96<\/o:PixelsPerInch>\n      <\/o:OfficeDocumentSettings>\n    <\/xml>\n  <\/noscript>\n  <![endif]-->\n\n  <style>\n    body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }\n    table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }\n    img { -ms-interpolation-mode: bicubic; border: 0; height: auto; line-height: 100%; outline: none; text-decoration: none; }\n    body { margin: 0; padding: 0; width: 100% !important; height: 100% !important; }\n\n    @media only screen and (max-width: 480px) {\n      .email-container { width: 100% !important; max-width: 100% !important; }\n      .fluid { width: 100% !important; max-width: 100% !important; height: auto !important; }\n      .padding-mobile { padding-left: 16px !important; padding-right: 16px !important; }\n    }\n  <\/style>\n<\/head>\n<body style=\"margin: 0; padding: 0; background-color: #F9F9F9; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;\">\n\n  <!-- Preheader -->\n  <div style=\"display: none; font-size: 1px; line-height: 1px; max-height: 0px; max-width: 0px; opacity: 0; overflow: hidden; mso-hide: all;\">\n    Your one-time sign-in link is inside — it expires in 15 minutes.\n    &#847; &#847; &#847; &#847; &#847; &#847; &#847; &#847; &#847; &#847;\n    &#847; &#847; &#847; &#847; &#847; &#847; &#847; &#847; &#847; &#847;\n    &#847; &#847; &#847; &#847; &#847; &#847; &#847; &#847; &#847; &#847;\n  <\/div>\n\n  <!-- ====== UTILITY BAR ====== -->\n  <table role=\"presentation\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" width=\"100%\" style=\"background-color: #F9F9F9;\" class=\"email-bg\">\n    <tr>\n      <td align=\"center\" style=\"padding: 20px 0 0 0;\">\n        <table role=\"presentation\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" width=\"600\" style=\"max-width: 600px; width: 100%;\" class=\"email-container\">\n          <tr>\n            <td align=\"left\" valign=\"middle\" style=\"padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 14px; line-height: 22px; color: #374151;\" class=\"padding-mobile\">\n              <a href=\"https://www.sentritec.io\" target=\"_blank\" style=\"text-decoration: none; vertical-align: middle;\">\n                <img src=\"../_assets/brand/sentritec.svg\" alt=\"Sentritec\" width=\"110\" style=\"display: inline-block; width: 110px; max-width: 110px; height: auto; border: 0; vertical-align: middle;\">\n              <\/a>\n            <\/td>\n            <td align=\"right\" valign=\"middle\" style=\"padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 12px; line-height: 20px;\" class=\"padding-mobile\">\n              <a href=\"#\" target=\"_blank\" style=\"color: #1B75BC; text-decoration: none;\">View Online<\/a>\n            <\/td>\n          <\/tr>\n        <\/table>\n      <\/td>\n    <\/tr>\n  <\/table>\n\n  <!-- Full-width wrapper -->\n  <table role=\"presentation\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" width=\"100%\" style=\"background-color: #F9F9F9;\" class=\"email-bg\">\n    <tr>\n      <td align=\"center\" style=\"padding: 16px 0 40px 0;\">\n\n        <!-- Email container: 600px -->\n        <table role=\"presentation\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" width=\"600\" class=\"email-container\" style=\"max-width: 600px; width: 100%; background-color: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 8px; overflow: hidden;\">\n\n          <!-- Heading -->\n          <tr>\n            <td align=\"center\" style=\"padding: 40px 40px 8px 40px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 22px; font-weight: 700; line-height: 30px; color: #111827;\" class=\"padding-mobile text-primary\">\n              Sign in to your account\n            <\/td>\n          <\/tr>\n\n          <!-- Body -->\n          <tr>\n            <td align=\"left\" style=\"padding: 16px 40px 24px 40px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 16px; line-height: 24px; color: #4B5563;\" class=\"padding-mobile text-secondary\">\n              Hi Priya &mdash; click the button below to sign in to Sentritec.\n            <\/td>\n          <\/tr>\n\n          <!-- CTA -->\n          <tr>\n            <td align=\"center\" style=\"padding: 0 40px 16px 40px;\" class=\"padding-mobile\">\n              <table role=\"presentation\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\">\n                <tr>\n                  <td style=\"border-radius: 24px; background-color: #000000;\">\n                    <!--[if mso]>\n                    <v:roundrect xmlns:v=\"urn:schemas-microsoft-com:vml\"\n                                 xmlns:w=\"urn:schemas-microsoft-com:office:word\"\n                                 href=\"https://app.sentritec.com/auth/magic?token=demo\"\n                                 style=\"height:48px;v-text-anchor:middle;width:240px;\"\n                                 arcsize=\"13%\"\n                                 strokecolor=\"#000000\"\n                                 fillcolor=\"#000000\">\n                      <w:anchorlock/>\n                      <center style=\"color:#FFFFFF;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:16px;font-weight:600;\">\n                        Sign In\n                      <\/center>\n                    <\/v:roundrect>\n                    <![endif]-->\n                    <!--[if !mso]><!-->\n                    <a href=\"https://app.sentritec.com/auth/magic?token=demo\" target=\"_blank\" style=\"display: inline-block; padding: 14px 40px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 600; line-height: 20px; color: #FFFFFF; text-decoration: none; border-radius: 24px; background-color: #000000; -webkit-text-size-adjust: none;\">\n                      Sign In\n                    <\/a>\n                    <!--<![endif]-->\n                  <\/td>\n                <\/tr>\n              <\/table>\n            <\/td>\n          <\/tr>\n\n          <!-- Expiry note -->\n          <tr>\n            <td align=\"center\" style=\"padding: 0 40px 24px 40px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 13px; line-height: 20px; color: #6B7280;\" class=\"padding-mobile text-secondary\">\n              This link expires in <strong style=\"color: #111827;\">15 minutes<\/strong> and can only be used once.\n            <\/td>\n          <\/tr>\n\n          <!-- ====== DIVIDER ====== -->\n          <tr>\n            <td style=\"padding: 0 40px;\" class=\"padding-mobile\">\n              <table role=\"presentation\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" width=\"100%\">\n                <tr>\n                  <td style=\"border-top: 1px solid #E5E7EB; font-size: 1px; line-height: 1px;\">&nbsp;<\/td>\n                <\/tr>\n              <\/table>\n            <\/td>\n          <\/tr>\n\n          <!-- Fallback URL -->\n          <tr>\n            <td style=\"padding: 24px 40px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 13px; line-height: 20px; color: #9CA3AF;\" class=\"padding-mobile text-secondary\">\n              If the button isn't working, copy and paste this link into your browser:<br><br>\n              <a href=\"https://app.sentritec.com/auth/magic?token=demo\" style=\"color: #000000; word-break: break-all; text-decoration: underline;\">https://app.sentritec.com/auth/magic?token=demo<\/a>\n            <\/td>\n          <\/tr>\n\n          <!-- Security note -->\n          <tr>\n            <td style=\"padding: 0 40px 32px 40px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 13px; line-height: 20px; color: #9CA3AF;\" class=\"padding-mobile text-secondary\">\n              If you didn't request this email, you can safely ignore it. The link will expire on its own.\n            <\/td>\n          <\/tr>\n\n        <\/table>\n        <!-- End email container -->\n\n        <!-- Out-of-card copyright -->\n        <table role=\"presentation\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" width=\"600\" style=\"max-width: 600px; width: 100%;\" class=\"email-container\">\n          <tr>\n            <td align=\"center\" style=\"padding: 24px 16px 8px 16px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 13px; line-height: 20px; color: #9CA3AF;\" class=\"text-secondary\">\n              Sentritec &copy; 2026. All Rights Reserved.\n            <\/td>\n          <\/tr>\n        <\/table>\n\n      <\/td>\n    <\/tr>\n  <\/table>\n\n<\/body>\n<\/html>\n"};
+// The top bar's search: Ctrl K or / to start, arrows and Enter to choose.
+(function(){
+  var box = document.querySelector('.topbar .search'); if(!box) return;
+  var q = box.querySelector('input'), list = box.querySelector('.results'), hits = [], at = 0;
+  function esc(t){ return t.replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function find(text){
+    var words = text.toLowerCase().split(/\s+/).filter(Boolean), out = [];
+    if(!words.length) return out;
+    GUIDES.forEach(function(g){
+      var all = function(t){ t = t.toLowerCase(); return words.every(function(w){ return t.indexOf(w) >= 0; }); };
+      if(all(g.t + ' ' + g.s)) out.push({t: g.t, sub: g.s, u: g.u, rank: all(g.t) ? 0 : 2});
+      g.h.forEach(function(h){ if(all(h[0])) out.push({t: h[0], sub: g.t, u: g.u + '#' + h[1], rank: 1}); });
+    });
+    return out.sort(function(a, b){ return a.rank - b.rank; }).slice(0, 8);
+  }
+  function show(){
+    hits = find(q.value); at = 0;
+    list.innerHTML = hits.length ? hits.map(function(h, i){
+      return '<a href="' + h.u + '"' + (i ? '' : ' class="at"') + '><b>' + esc(h.t) + '</b><span>' + esc(h.sub) + '</span></a>';
+    }).join('') : (q.value.trim() ? '<p>No matches</p>' : '');
+    list.hidden = !list.innerHTML;
+  }
+  function move(d){
+    var a = list.querySelectorAll('a'); if(!a.length) return;
+    a[at].classList.remove('at'); at = (at + d + a.length) % a.length; a[at].classList.add('at');
+    a[at].scrollIntoView({block: 'nearest'});
+  }
+  q.addEventListener('input', show);
+  q.addEventListener('focus', show);
+  q.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowDown'){ e.preventDefault(); move(1); }
+    else if(e.key === 'ArrowUp'){ e.preventDefault(); move(-1); }
+    else if(e.key === 'Enter' && hits[at]){ e.preventDefault(); location.href = hits[at].u; }
+    else if(e.key === 'Escape'){ list.hidden = true; q.blur(); }
+  });
+  document.addEventListener('keydown', function(e){
+    var typing = /input|textarea/i.test((document.activeElement || {}).tagName || '');
+    if(((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') || (e.key === '/' && !typing)){
+      e.preventDefault(); q.focus(); q.select();
+    }
+  });
+  document.addEventListener('click', function(e){ if(!box.contains(e.target)) list.hidden = true; });
+})();
+
+(function(){
+  var frame=document.querySelector('.mail-frame iframe'),views=document.querySelector('.mp-views');
+  if(!frame||!views)return;
+  // The email is written into the frame (srcdoc), so the page can measure it even
+  // when opened as a file, and the frame grows to the whole email: no inner scrolling.
+  function fit(){try{var d=frame.contentDocument;frame.style.height=Math.max(d.documentElement.scrollHeight,d.body.scrollHeight)+'px';}catch(e){}}
+  frame.addEventListener('load',function(){
+    fit();setTimeout(fit,300);
+    try{[].forEach.call(frame.contentDocument.images,function(i){i.addEventListener('load',fit);});}catch(e){}
+  });
+  addEventListener('resize',fit);
+  var key='mailer-view';
+  // Only a mailer has a Template / Example switch; for the others it is hidden.
+  function show(mode){
+    var b=views.querySelector('[data-mode="'+mode+'"]');if(!b||b.disabled)mode='template',b=views.querySelector('[data-mode="template"]');
+    views.querySelectorAll('button').forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on));});
+    frame.srcdoc=MAIL[b.dataset.mode];
+    var open=document.querySelector('.mp-open');if(open)open.href=b.dataset.src;
+    try{localStorage.setItem(key,mode);}catch(e){}
+  }
+  views.addEventListener('click',function(e){var b=e.target.closest('button[data-mode]');if(b&&!b.disabled)show(b.dataset.mode);});
+  var saved='template';try{saved=localStorage.getItem(key)||'template';}catch(e){}
+  show(saved);
+})();
+</script>
+<aside class="otus" id="otus" aria-label="Otus, the docs assistant" hidden>
+<div class="otus-head"><span class="otus-av"><svg xmlns="http://www.w3.org/2000/svg" viewBox="16 42 208 178" fill="none" aria-hidden="true">
+    <g transform="translate(12.0000 38.4975) scale(0.294416)">
+      <g class="ai-owl-head" transform="translate(29.3200 0) scale(0.920 1)">
+        <g class="ai-owl-tufts" fill="#363B57"><g class="ai-owl-ear ai-owl-ear-l"><path d="M 193.5,148.4 L 107.7,139.6 C 99.3,114.5 99.3,88.1 106.4,67 C 111.6,51.1 125.7,38.8 137.2,33.5 Q 140.7,32.6 142.4,35.7 L 221.1,96.4 Z"/></g><g class="ai-owl-ear ai-owl-ear-r"><path d="M 538.5,148.4 L 624.3,139.6 C 632.7,114.5 632.7,88.1 625.6,67 C 620.4,51.1 606.3,38.8 594.8,33.5 Q 591.3,32.6 589.6,35.7 L 510.9,96.4 Z"/></g></g>
+      <path class="ai-owl-body" fill="#363B57" d="M 196,94 L 536,94 A 190 168 0 0 1 726,262 L 726,358 A 190 168 0 0 1 536,526 L 345,526 C 300,528 258,562 222,593 C 205,608 193,603 195,584 L 197,527 L 196,526 A 190 168 0 0 1 6,358 L 6,262 A 190 168 0 0 1 196,94 Z"/>
+      <g class="ai-owl-centerfix" transform="translate(2 0)"><path class="ai-owl-face" fill="#fff" d="M 364,237.5 A 156 148 0 0 0 228,162 A 156 148 0 0 0 72,310 A 156 148 0 0 0 228,458 L 500,458 A 156 148 0 0 0 656,310 A 156 148 0 0 0 500,162 A 156 148 0 0 0 364,237.5 Z"/>
+      <path class="ai-owl-beak" fill="#1A1A1A" d="M 332,350 L 396,350 Q 406,350 400,358 L 373,395 Q 364,405 355,395 L 328,358 Q 322,350 332,350 Z"/>
+      <g class="ai-owl-eyes"><g class="ai-owl-eye"><circle cx="208" cy="310" r="72" fill="#616794"/><circle class="ai-owl-pupil" cx="212" cy="314" r="44" fill="#1F2233"/><circle class="ai-owl-glint" cx="190" cy="292" r="16" fill="#fff"/></g><g class="ai-owl-eye"><circle cx="520" cy="310" r="72" fill="#616794"/><circle class="ai-owl-pupil" cx="524" cy="314" r="44" fill="#1F2233"/><circle class="ai-owl-glint" cx="502" cy="292" r="16" fill="#fff"/></g></g>
+      </g>
+    </g>
+  </svg><i class="otus-dot" aria-hidden="true"></i></span>
+<div class="otus-title"><b>Otus <span class="otus-beta">Beta</span></b><small>AI Assistant</small></div>
+<div class="otus-tools">
+<button type="button" class="otus-x" id="otus-history" aria-label="History" title="History" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></button>
+<button type="button" class="otus-x" id="otus-close" aria-label="Close panel" title="Close panel (Esc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/><path d="m8 9 3 3-3 3"/></svg></button>
+<button type="button" class="otus-x" id="otus-new" aria-label="New chat" title="New chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button>
+</div>
+<div class="otus-pop" id="otus-pop" hidden><p>Past chats appear here.</p></div></div>
+<div class="otus-body" id="otus-body">
+<div class="otus-qs"><button type="button" class="otus-q">How do I add a user and give them a keycard?</button><button type="button" class="otus-q">How do I set the hours a door unlocks on its own?</button><button type="button" class="otus-q">How do I give a visitor a temporary key?</button></div>
+</div>
+<form class="otus-ask" id="otus-form"><textarea id="otus-input" rows="2" placeholder="Ask, search, or explain…" aria-label="Ask Otus"></textarea>
+<div class="otus-foot"><span><kbd>Ctrl</kbd><kbd>I</kbd> to open or close</span><button type="submit" class="otus-send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button></div></form>
+</aside>
+<style>
+.otus{position:fixed;top:0;right:0;bottom:0;z-index:60;width:420px;max-width:100vw;display:flex;flex-direction:column;
+background:var(--bg,#fff);border-left:1px solid var(--line,#e6e8ec);font-size:14px;color:var(--ink,#1d2330)}
+.otus[hidden]{display:none}
+body.otus-open{margin-right:420px}
+.otus-head{position:relative;flex:none;display:flex;align-items:center;gap:10px;height:64px;padding:0 14px 0 16px;background:var(--soft,#f6f7f9);border-bottom:1px solid var(--line,#e6e8ec)}
+.otus-av{position:relative;flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#e9eaf1}
+.otus-av svg{display:block;width:28px;height:auto}
+.otus-dot{position:absolute;right:-1px;bottom:0;width:11px;height:11px;border-radius:50%;background:#16a34a;border:2px solid var(--soft,#f6f7f9)}
+.otus-title{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.otus-title b{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600}
+.otus-title small{font-size:12.5px;color:var(--muted,#5d6472)}
+.otus-beta{padding:1px 6px;border:1px solid var(--line-strong,#d5d8de);border-radius:5px;background:var(--bg,#fff);font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink,#1d2330)}
+.otus-tools{display:flex;gap:4px}
+.otus-x{width:34px;height:34px;border:0;border-radius:8px;background:none;color:var(--ink,#1d2330);cursor:pointer;display:grid;place-items:center}
+.otus-x:hover,.otus-x[aria-expanded="true"]{background:#e9eaf1}
+.otus-x svg{width:19px;height:19px}
+.otus-pop{position:absolute;top:58px;right:14px;z-index:2;width:240px;padding:14px 16px;background:var(--bg,#fff);border:1px solid var(--line,#e6e8ec);border-radius:10px;box-shadow:0 12px 32px rgba(16,24,40,.14);font-size:13px;color:var(--muted,#5d6472)}
+.otus-pop[hidden]{display:none}
+.otus-pop p{margin:0}
+.otus-body{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;padding:24px 20px 12px}
+.otus-qs{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:auto}
+.otus-q{max-width:100%;text-align:left;padding:10px 14px;border:0;border-radius:12px;background:var(--brand-soft,#f1f1f6);color:var(--ink,#1d2330);font:inherit;font-size:13.5px;line-height:1.45;cursor:pointer}
+.otus-q:hover{filter:brightness(.97)}
+.otus-msg{max-width:88%;margin:0 0 10px;padding:10px 14px;border-radius:12px;line-height:1.5}
+.otus-msg.me{align-self:flex-end;background:var(--link,#524aa5);color:#fff}
+.otus-msg.it{align-self:flex-start;background:var(--soft,#f6f7f9);color:var(--muted,#5d6472)}
+.otus-ask{flex:none;margin:8px 16px 16px;padding:12px 12px 8px 14px;border:1px solid var(--line,#e6e8ec);border-radius:12px;background:var(--bg,#fff)}
+.otus-ask:focus-within{border-color:var(--brand,#616794);box-shadow:0 0 0 3px var(--brand-soft,#f1f1f6)}
+.otus-ask textarea{display:block;width:100%;box-sizing:border-box;border:0;outline:0;resize:none;background:none;font:inherit;font-size:14px;color:var(--ink,#1d2330)}
+.otus-ask textarea::placeholder{color:#9aa0ab}
+.otus-foot{display:flex;align-items:center;justify-content:space-between;margin-top:6px;font-size:12px;color:#9aa0ab}
+.otus-foot kbd{font:11px/1 ui-monospace,Consolas,monospace;padding:3px 5px;margin-right:3px;border:1px solid var(--line,#e6e8ec);border-radius:5px;background:var(--soft,#f6f7f9);color:var(--muted,#5d6472)}
+.otus-send{width:32px;height:32px;border:0;border-radius:50%;background:var(--link,#524aa5);color:#fff;cursor:pointer;display:grid;place-items:center}
+.otus-send svg{width:16px;height:16px}
+.btn.ask[aria-expanded="true"]{background:var(--brand-soft,#f1f1f6)}
+.ask-split{position:relative;display:inline-flex;flex:none}
+.ask-split .btn.ask{border-top-right-radius:0;border-bottom-right-radius:0}
+.ask-split .btn.ask-more{margin-left:-1px;width:32px;height:36px;padding:0;justify-content:center;border-top-left-radius:0;border-bottom-left-radius:0;cursor:pointer}
+.ask-split .btn.ask-more svg{width:15px;height:15px}
+.ask-split .btn.ask-more[aria-expanded="true"]{background:var(--brand-soft,#f1f1f6)}
+.ask-menu{position:absolute;top:42px;right:0;z-index:40;width:300px;padding:6px;background:var(--bg,#fff);border:1px solid var(--line,#e6e8ec);border-radius:12px;box-shadow:0 14px 36px rgba(16,24,40,.14)}
+.ask-menu[hidden]{display:none}
+.ask-menu hr{margin:6px 4px;border:0;border-top:1px solid var(--line,#e6e8ec)}
+.ask-menu button{display:flex;align-items:flex-start;gap:12px;width:100%;padding:9px 10px;border:0;border-radius:8px;background:none;color:var(--ink,#1d2330);font:inherit;text-align:left;cursor:pointer}
+.ask-menu button:hover,.ask-menu button:focus-visible{background:var(--soft,#f6f7f9);outline:none}
+.ask-menu button>svg{flex:none;width:18px;height:18px;margin-top:2px;color:var(--muted,#5d6472)}
+.ask-menu b{display:flex;align-items:center;gap:4px;font-size:14px;font-weight:500}
+.ask-menu small{display:block;margin-top:1px;font-size:12.5px;color:var(--muted,#5d6472)}
+.ask-menu .am-ext svg{width:13px;height:13px;color:var(--muted,#5d6472)}
+@media (max-width:900px){body.otus-open{margin-right:0}.otus{box-shadow:-12px 0 40px rgba(16,24,40,.25)}}
+@media print{.otus{display:none}body.otus-open{margin-right:0}}
+</style>
+<script>
+(function(){
+  var panel=document.getElementById('otus'),btn=document.getElementById('otus-open');
+  if(!panel||!btn)return;
+  var body=document.getElementById('otus-body'),form=document.getElementById('otus-form'),input=document.getElementById('otus-input');
+  function set(open){
+    panel.hidden=!open;document.body.classList.toggle('otus-open',open);
+    btn.setAttribute('aria-expanded',String(open));
+    if(open)input.focus();
+  }
+  btn.addEventListener('click',function(){set(panel.hidden);});
+  // The Ask menu: this page as Markdown, in an LLM, or as a PDF.
+  var more=document.getElementById('ask-more'),menu=document.getElementById('ask-menu');
+  if(more&&menu){
+    function show(open){menu.hidden=!open;more.setAttribute('aria-expanded',String(open));}
+    more.addEventListener('click',function(e){e.stopPropagation();show(menu.hidden);});
+    document.addEventListener('click',function(e){if(!menu.hidden&&!menu.contains(e.target))show(false);});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden){show(false);more.focus();}});
+    // The document on the page: the one open in the hub's preview, or the one shown
+    // in a page's frame (a mailer, a notification page), else the page itself.
+    function frameDoc(sel){
+      var f=document.querySelector(sel);
+      try{if(f&&f.contentDocument&&f.contentDocument.body)return f.contentDocument;}catch(e){}
+      return null;
+    }
+    // An element as Markdown: headings, paragraphs, lists, tables, links, bold and code.
+    function toMd(el,base){
+      var SKIP=/^(script|style|svg|noscript|template|button|nav|form|iframe|select|input|textarea)$/i;
+      var BLOCK=/^(P|DIV|H[1-6]|UL|OL|TABLE|SECTION|ARTICLE|MAIN|HEADER|FOOTER|ASIDE|PRE|BLOCKQUOTE|DETAILS|SUMMARY|FIGURE|DL|CENTER)$/;
+      var win=el.ownerDocument.defaultView,out=[];
+      function gone(n){try{return n.hidden||win.getComputedStyle(n).display==='none';}catch(e){return false;}}
+      function inl(n){
+        if(n.nodeType===3)return n.nodeValue.replace(/\s+/g,' ');
+        if(n.nodeType!==1||SKIP.test(n.tagName)||gone(n))return '';
+        var t=[].map.call(n.childNodes,inl).join(''),tag=n.tagName.toLowerCase();
+        try{var d=win.getComputedStyle(n).display;if(d&&d!=='inline')t=' '+t+' ';}catch(e){}
+        if(tag==='strong'||tag==='b')return t.trim()?'**'+t.trim()+'** ':'';
+        if(tag==='code')return '`'+t+'`';
+        if(tag==='br')return '\n';
+        if(tag==='img')return n.alt?'['+n.alt+'] ':'';
+        if(tag==='a'&&n.getAttribute('href')&&t.trim()){var h=n.getAttribute('href');try{h=new URL(h,base).href;}catch(e){}return '['+t.trim()+']('+h+')';}
+        return t;
+      }
+      function blk(n){
+        if(n.nodeType!==1||SKIP.test(n.tagName)||gone(n))return;
+        var tag=n.tagName.toLowerCase();
+        if(/^h[1-6]$/.test(tag)){var h=inl(n).trim();if(h)out.push('#'.repeat(+tag[1])+' '+h);return;}
+        if(tag==='ul'||tag==='ol'){[].forEach.call(n.children,function(li,i){if(li.tagName==='LI')out.push((tag==='ol'?(i+1)+'. ':'- ')+inl(li).trim().replace(/\s*\n\s*/g,' '));});return;}
+        if(tag==='table'){
+          var rows=[].map.call(n.querySelectorAll('tr'),function(r){return [].map.call(r.children,function(c){return inl(c).trim().replace(/\|/g,'\\|').replace(/\s*\n\s*/g,' ');});}).filter(function(r){return r.length;});
+          if(rows.length){out.push('| '+rows[0].join(' | ')+' |\n|'+rows[0].map(function(){return ' --- ';}).join('|')+'|'+rows.slice(1).map(function(r){return '\n| '+r.join(' | ')+' |';}).join(''));}
+          return;
+        }
+        if(tag==='pre'){out.push('```\n'+n.textContent.trim()+'\n```');return;}
+        if(tag!=='p'&&[].some.call(n.children,function(c){return BLOCK.test(c.tagName)||c.tagName==='TABLE';})){[].forEach.call(n.children,blk);return;}
+        var t=inl(n).trim();if(t)out.push(t);
+      }
+      blk(el);
+      return out.join('\n\n').replace(/[ \t]+\n/g,'\n').replace(/ {2,}/g,' ').replace(/\n{3,}/g,'\n\n');
+    }
+    function fromPage(){
+      var parts=[],inner=frameDoc('.mail-frame iframe'),preview=frameDoc('.preview iframe'),main=document.querySelector('main')||document.body;
+      if(inner){
+        var h1=main.querySelector('h1'),sum=main.querySelector('.summary');
+        if(h1)parts.push('# '+h1.textContent.trim());if(sum)parts.push(sum.textContent.trim());
+        parts.push(toMd(inner.body,inner.baseURI));
+      }
+      else if(preview)parts.push(toMd(preview.body,preview.baseURI));
+      else parts.push(toMd(main,location.href));
+      return Promise.resolve(parts.filter(Boolean).join('\n\n').trim()+'\n');
+    }
+    // The page's Markdown source: its front matter becomes its title, its paths full addresses.
+    function markdown(){
+      if(!menu.dataset.md)return fromPage();
+      return fetch(menu.dataset.md).then(function(r){if(!r.ok)throw r;return r.text();}).then(function(t){
+        t=t.replace(/\r\n/g,'\n');var title='',m=t.match(/^---\n([\s\S]*?)\n---\n/);
+        if(m){var tm=m[1].match(/^title:\s*(.+)$/m);title=tm?tm[1].trim():'';t=t.slice(m[0].length);}
+        t=t.replace(/(\]\()([^)\s]+)/g,function(a,p,u){return p+(/^([a-z]+:|#)/i.test(u)?u:new URL(u,location.href).href);});
+        return (title?'# '+title+'\n\n':'')+t.trim()+'\n';
+      });
+    }
+    function prompt(){return 'Read '+location.href+' and answer questions about the content.';}
+    menu.addEventListener('click',function(e){
+      var b=e.target.closest('button[data-act]');if(!b)return;var act=b.dataset.act,small=b.querySelector('small');
+      if(act==='copy'){
+        var was=small.textContent;
+        markdown().then(function(t){return navigator.clipboard.writeText(t);}).then(function(){
+          small.textContent='Copied';setTimeout(function(){small.textContent=was;},1600);
+        }).catch(function(){small.textContent='Could not copy this page';setTimeout(function(){small.textContent=was;},2400);});
+        return;
+      }
+      show(false);
+      if(act==='view'){
+        var w=window.open('','_blank');
+        markdown().then(function(t){w.location=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));}).catch(function(){w.close();});
+      }
+      else if(act==='chatgpt')window.open('https://chatgpt.com/?q='+encodeURIComponent(prompt()),'_blank','noopener');
+      else if(act==='claude')window.open('https://claude.ai/new?q='+encodeURIComponent(prompt()),'_blank','noopener');
+      else if(act==='pdf'){
+        // In the hub, the document open in it; elsewhere the page (its print layout).
+        var f=document.querySelector('.preview iframe');
+        try{if(f&&f.contentWindow){f.contentWindow.focus();f.contentWindow.print();return;}}catch(e){}
+        window.print();
+      }
+    });
+  }
+  var start=body.innerHTML,pop=document.getElementById('otus-pop'),hist=document.getElementById('otus-history');
+  hist.addEventListener('click',function(){pop.hidden=!pop.hidden;hist.setAttribute('aria-expanded',String(!pop.hidden));});
+  document.getElementById('otus-new').addEventListener('click',function(){
+    body.innerHTML=start;pop.hidden=true;hist.setAttribute('aria-expanded','false');input.value='';input.focus();
+  });
+  document.getElementById('otus-close').addEventListener('click',function(){set(false);btn.focus();});
+  document.addEventListener('keydown',function(e){
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='i'){e.preventDefault();set(panel.hidden);}
+    else if(e.key==='Escape'&&!panel.hidden){set(false);btn.focus();}
+  });
+  function say(text,who){
+    var p=document.createElement('p');p.className='otus-msg '+who;p.textContent=text;body.appendChild(p);
+    body.scrollTop=body.scrollHeight;
+  }
+  function ask(q){
+    q=q.trim();if(!q)return;
+    var qs=body.querySelector('.otus-qs');
+    if(qs)qs.remove();
+    say(q,'me');
+    // Interface only: not connected to the Otus agent yet.
+    say('Otus is not connected to these docs yet, so I cannot answer this one.','it');
+  }
+  body.addEventListener('click',function(e){var b=e.target.closest('.otus-q');if(b)ask(b.textContent);});
+  form.addEventListener('submit',function(e){e.preventDefault();ask(input.value);input.value='';});
+  input.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();form.requestSubmit();}});
+})();
+</script></body>
+</html>
