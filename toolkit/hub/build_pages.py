@@ -38,6 +38,8 @@ HIDE = ('<style>.wrap>.crumbs,.wrap>.kicker,.wrap>h1,.wrap>h1+.lede,.page-head'
         # It sits on the page: no backdrop of its own, no side or top padding, and
         # no rule above the first section now that its title is gone.
         'html,body{background:transparent!important}'
+        # A page centred in the window (Device Login Fallback) starts at the top instead.
+        'html,body{height:auto!important}body{min-height:0!important;padding-top:0!important;justify-content:flex-start!important}'
         '.wrap{padding-top:0!important;padding-left:0!important;padding-right:0!important;max-width:none!important}'
         '.wrap>.lede+h2{margin-top:0!important;padding-top:0!important;border-top:0!important}</style>')
 
