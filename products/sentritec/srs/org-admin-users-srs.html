@@ -465,6 +465,7 @@ html{scroll-padding-top:126px}   /* a jump lands below the top bar and tabs */
 .srs-main .masthead::before,.srs-main .masthead::after,.srs-main section.sec::before,.srs-main section.sec::after{display:none}
 .srs-main .masthead h1{text-align:left;white-space:normal;font-size:32px!important;line-height:1.2;letter-spacing:-.01em;font-weight:700}
 .srs-main .meta-line{text-align:left;font-style:normal;margin-top:10px;font-size:14px}
+.srs-main .meta-line .conf{font-weight:600;letter-spacing:.02em}
 .srs-main .masthead nav.toc,.srs-main .doc-toc{display:none}
 .srs-main section.sec>h2{font-size:24px}
 .srs-main section.flow-sheet{padding-top:8px;border-top:1px solid #e6e8ec}
@@ -499,7 +500,7 @@ body.rev-docked .layout{grid-template-columns:256px minmax(0,780px)}
 @media print{.srs-main .title-cp{display:none}}
 /* The left list: an SRS with versions opens and closes them with its arrow, as a guide's sub-pages. */
 @media print{
-  @page{size:A4;margin:16mm 14mm}
+  @page{size:A4;margin:16mm 14mm;@top-left{content:"Confidential";font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.08em;color:#6E6B66}}
   .srs-main .crumbs{display:none}
   .srs-main .masthead nav.toc,.srs-main .doc-toc{display:block}
   .srs-main .wrap{gap:0}
@@ -536,7 +537,7 @@ body.rev-docked .layout{grid-template-columns:256px minmax(0,780px)}
 
 <header class="masthead">
   <h1>ST220926-2 - SentriTec One - (Users &amp; User Groups) SRS<button type="button" class="title-cp" data-copy="ST220926-2 - SentriTec One - (Users &amp; User Groups) SRS" title="Copy title" aria-label="Copy title"><svg class="copy-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></h1>
-  <p class="meta-line">Last Updated 03/11/2026, 09:38 AM &middot; Siti Aisyah</p>
+  <p class="meta-line">Last Updated 03/11/2026, 09:38 AM &middot; Siti Aisyah &middot; <span class="conf">Confidential</span></p>
   <nav class="toc" aria-label="Table of Contents"><div class="toc-title">Table of Contents</div><a href="#s1"><span class="k">1</span>Introduction</a><a href="#n1-1" class="sub"><span class="k">1.1</span>Purpose</a><a href="#n1-2" class="sub"><span class="k">1.2</span>Scope</a><a href="#s2"><span class="k">2</span>System Overview</a><a href="#n2-1" class="sub"><span class="k">2.1</span>Product Perspective</a><a href="#n2-2" class="sub"><span class="k">2.2</span>User Roles</a><a href="#n2-3" class="sub"><span class="k">2.3</span>Assumptions &amp; Constraints</a><a href="#s3"><span class="k">3</span>Module Specification</a><a href="#n3-1" class="sub"><span class="k">3.1</span>Purpose</a><a href="#n3-2" class="sub"><span class="k">3.2</span>Actors</a><a href="#frs" class="sub"><span class="k">3.3</span>Functional Requirements</a><a href="#fr-01" class="sub2"><span class="k">FR-01</span>View user list</a><a href="#fr-02" class="sub2"><span class="k">FR-02</span>Add user</a><a href="#fr-03" class="sub2"><span class="k">FR-03</span>Import users</a><a href="#fr-04" class="sub2"><span class="k">FR-04</span>View user details</a><a href="#fr-05" class="sub2"><span class="k">FR-05</span>Manage credentials</a><a href="#fr-06" class="sub2"><span class="k">FR-06</span>Send invitation</a><a href="#fr-07" class="sub2"><span class="k">FR-07</span>Edit users</a><a href="#fr-08" class="sub2"><span class="k">FR-08</span>Create user group</a><a href="#fr-09" class="sub2"><span class="k">FR-09</span>Import SCIM groups</a><a href="#fr-10" class="sub2"><span class="k">FR-10</span>Edit user group</a><a href="#changelog"><span class="k">A</span>Revision history</a></nav></header>
 <section class="sec" id="s1"><h2><span class="num">1</span>Introduction</h2>
 <h3 id="n1-1"><span class="num">1.1</span>Purpose</h3><p class="body">This document specifies the Users module of Sentritec One: the user list and the group list, and what an admin can do on each.</p>

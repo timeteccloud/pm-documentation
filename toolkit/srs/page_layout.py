@@ -45,6 +45,7 @@ html{scroll-padding-top:126px}   /* a jump lands below the top bar and tabs */
 .srs-main .masthead::before,.srs-main .masthead::after,.srs-main section.sec::before,.srs-main section.sec::after{display:none}
 .srs-main .masthead h1{text-align:left;white-space:normal;font-size:32px!important;line-height:1.2;letter-spacing:-.01em;font-weight:700}
 .srs-main .meta-line{text-align:left;font-style:normal;margin-top:10px;font-size:14px}
+.srs-main .meta-line .conf{font-weight:600;letter-spacing:.02em}
 .srs-main .masthead nav.toc,.srs-main .doc-toc{display:none}
 .srs-main section.sec>h2{font-size:24px}
 .srs-main section.flow-sheet{padding-top:8px;border-top:1px solid #e6e8ec}
@@ -79,7 +80,7 @@ body.rev-docked .layout{grid-template-columns:256px minmax(0,780px)}
 @media print{.srs-main .title-cp{display:none}}
 /* The left list: an SRS with versions opens and closes them with its arrow, as a guide's sub-pages. */
 @media print{
-  @page{size:A4;margin:16mm 14mm}
+  @page{size:A4;margin:16mm 14mm;@top-left{content:"Confidential";font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.08em;color:#6E6B66}}
   .srs-main .crumbs{display:none}
   .srs-main .masthead nav.toc,.srs-main .doc-toc{display:block}
   .srs-main .wrap{gap:0}
@@ -296,16 +297,18 @@ def copy_title(body):
 
 
 def byline(body):
-    """The masthead's byline as Last Updated and the author only:
-    'Prepared (by A) d; Last Updated D, T. Sources: …' -> 'Last Updated D, T · A'."""
+    """The masthead's byline as Last Updated, the author and the Confidential mark:
+    'Prepared (by A) d; Last Updated D, T. Sources: …' -> 'Last Updated D, T · A · Confidential'."""
     def short(m):
         text = m.group(1)
         who = re.search(r'Prepared \(by ([^)]+)\)', text)
-        when = re.search(r'Last Updated (\d{2}/\d{2}/\d{4}, \d{1,2}:\d{2} [AP]M)', text)
+        # A draft's date is still last_updated's placeholder here; it is stamped later.
+        when = re.search(r'Last Updated (\d{2}/\d{2}/\d{4}, \d{1,2}:\d{2} [AP]M|@@LAST_UPDATED@@)', text)
         if not when:
             return m.group(0)
         return (f'<p class="meta-line">Last Updated {when.group(1)}'
-                + (f' &middot; {who.group(1)}' if who else '') + '</p>')
+                + (f' &middot; {who.group(1)}' if who else '')
+                + ' &middot; <span class="conf">Confidential</span></p>')
     return re.sub(r'<p class="meta-line">(.*?)</p>', short, body, count=1, flags=re.S)
 
 

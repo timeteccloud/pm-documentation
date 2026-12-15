@@ -368,6 +368,7 @@ html{scroll-padding-top:126px}   /* a jump lands below the top bar and tabs */
 .srs-main .masthead::before,.srs-main .masthead::after,.srs-main section.sec::before,.srs-main section.sec::after{display:none}
 .srs-main .masthead h1{text-align:left;white-space:normal;font-size:32px!important;line-height:1.2;letter-spacing:-.01em;font-weight:700}
 .srs-main .meta-line{text-align:left;font-style:normal;margin-top:10px;font-size:14px}
+.srs-main .meta-line .conf{font-weight:600;letter-spacing:.02em}
 .srs-main .masthead nav.toc,.srs-main .doc-toc{display:none}
 .srs-main section.sec>h2{font-size:24px}
 .srs-main section.flow-sheet{padding-top:8px;border-top:1px solid #e6e8ec}
@@ -402,7 +403,7 @@ body.rev-docked .layout{grid-template-columns:256px minmax(0,780px)}
 @media print{.srs-main .title-cp{display:none}}
 /* The left list: an SRS with versions opens and closes them with its arrow, as a guide's sub-pages. */
 @media print{
-  @page{size:A4;margin:16mm 14mm}
+  @page{size:A4;margin:16mm 14mm;@top-left{content:"Confidential";font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.08em;color:#6E6B66}}
   .srs-main .crumbs{display:none}
   .srs-main .masthead nav.toc,.srs-main .doc-toc{display:block}
   .srs-main .wrap{gap:0}
@@ -439,7 +440,7 @@ body.rev-docked .layout{grid-template-columns:256px minmax(0,780px)}
 
 <header class="masthead">
 <h1>ST011026-4 - SentriTec One - (Access Control Structure) Primer<button type="button" class="title-cp" data-copy="ST011026-4 - SentriTec One - (Access Control Structure) Primer" title="Copy title" aria-label="Copy title"><svg class="copy-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></h1>
-<p class="meta-line">Last Updated 15/12/2026, 01:52 PM &middot; Siti Aisyah</p>
+<p class="meta-line">Last Updated 15/12/2026, 01:52 PM &middot; Siti Aisyah &middot; <span class="conf">Confidential</span></p>
 <p class="lede">How access control works in Sentritec One — who gets access, how doors open, and the schedules behind them. Each module&rsquo;s SRS carries the full detail.</p>
 <nav class="toc" aria-label="Table of Contents"><div class="toc-title">Table of Contents</div><a href="#s1">Access Control Structure</a><a href="#s2">How Users Get Access</a><a href="#s3">When &amp; Where Users Can Unlock Doors</a><a href="#s4">Door States</a><a href="#s5">Schedules</a><a href="#changelog"><span class="k">A</span>Revision history</a></nav>
 </header>
