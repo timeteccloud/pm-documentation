@@ -120,6 +120,18 @@
     .topbar .results mark { background: none; color: var(--link); }
     .topbar .results p { margin: 0; padding: 10px; font-size: 14px; color: var(--muted); }
     .topbar .acts { display: flex; gap: 10px; justify-content: flex-end; }
+    /* The search, with the Ask button (Otus) beside it, as on the guides. */
+    .topbar .find { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .topbar .find .search { flex: 1 1 auto; }
+    .topbar .find .btn.ask {
+      flex: none; display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 12px;
+      border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink);
+      font: inherit; font-size: 13.5px; font-weight: 500; cursor: pointer;
+    }
+    .topbar .find .btn.ask:hover { background: var(--brand-soft); }
+    .topbar .find .btn.ask svg { width: 14px; height: 14px; }
+    .topbar .find .btn.ask:focus { outline: none; }
+    .topbar .find .btn.ask:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
     .topbar .acts .btn svg { width: 14px; height: 14px; }
 
     /* ------- Tabs: one per kind of document ------- */
@@ -592,11 +604,13 @@
     <!-- ===== Top bar ===== -->
     <header class="topbar">
       <a class="brand" id="brand-link" href="./" aria-label="Docs home">{{TOPBAR_BRAND}}</a>
+      <div class="find">
       <div class="search" id="search" role="search">
         <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13.5 13.5 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
         <input type="search" id="search-input" placeholder="Search…" aria-label="Search the documents" autocomplete="off" spellcheck="false">
         <kbd>Ctrl</kbd><kbd>K</kbd>
         <div class="results" id="search-results" hidden></div>
+      </div>{{TOPBAR_ASK}}
       </div>
       <div class="acts">{{TOPBAR_ACTS}}</div>
     </header>
@@ -1562,5 +1576,6 @@
     }).observe(main,{childList:true,subtree:true});
   })();
   </script>
+{{OTUS}}
 </body>
 </html>

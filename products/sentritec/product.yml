@@ -53,10 +53,18 @@ user_guide_sections:
 user_guide_list: mark
 
 # The top bar on every guide page and on the docs hub. logo: a file in this folder. login: the
-# portal's sign-in page. ask: the Otus link; the Ask button shows only once it is set.
+# portal's sign-in page. ask: otus puts an Ask button beside the search that opens the
+# Otus panel (toolkit/assistant/; the interface only, not connected to the agent yet).
 user_guide_header:
   logo: _assets/brand/sentritec.svg   # the Sentritec wordmark
   login: https://app.sentritec.io/login
+  ask: otus
+
+# The questions the Otus panel suggests before the reader types one.
+otus_suggestions:
+  - How do I add a user and give them a keycard?
+  - How do I set the hours a door unlocks on its own?
+  - How do I give a visitor a temporary key?
 
 # The product's theme colour, used by the user guides (toolkit/user-guide/).
 # Take it from the product, not a separate choice: for Sentritec it is the

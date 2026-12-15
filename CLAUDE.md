@@ -19,6 +19,8 @@ pm-documentation/
 ├── toolkit/                 code only
 │   ├── product.py           reads a product's product.yml
 │   ├── product.example.yml  the starter product.yml for a new product
+│   ├── assistant/           Otus: the Ask button and the panel it opens (interface only;
+│   │                        the agent is not in this repo)
 │   ├── hub/                 the product hubs' shell (hub.html, build_hub.py) and the main
 │   │                        hub's (main.html, main.yml, build_main_hub.py)
 │   ├── screenshots/         shared screenshot engine (capture.py)

@@ -120,6 +120,18 @@
     .topbar .results mark { background: none; color: var(--link); }
     .topbar .results p { margin: 0; padding: 10px; font-size: 14px; color: var(--muted); }
     .topbar .acts { display: flex; gap: 10px; justify-content: flex-end; }
+    /* The search, with the Ask button (Otus) beside it, as on the guides. */
+    .topbar .find { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .topbar .find .search { flex: 1 1 auto; }
+    .topbar .find .btn.ask {
+      flex: none; display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 12px;
+      border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink);
+      font: inherit; font-size: 13.5px; font-weight: 500; cursor: pointer;
+    }
+    .topbar .find .btn.ask:hover { background: var(--brand-soft); }
+    .topbar .find .btn.ask svg { width: 14px; height: 14px; }
+    .topbar .find .btn.ask:focus { outline: none; }
+    .topbar .find .btn.ask:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
     .topbar .acts .btn svg { width: 14px; height: 14px; }
 
     /* ------- Tabs: one per kind of document ------- */
@@ -608,11 +620,13 @@
 <path d="M236.7 42.2C229 42.2 222.7 35.9 222.7 28.2C222.7 20.5 229 14.2 236.7 14.2C244.4 14.2 243 15.3 245.5 17.3C245.8 17.6 245.9 18 245.6 18.4C245.3 18.7 244.9 18.8 244.5 18.5C242.3 16.7 239.5 15.7 236.7 15.7C229.8 15.7 224.2 21.3 224.2 28.2C224.2 35.1 229.8 40.7 236.7 40.7C243.6 40.7 242.4 39.7 244.6 37.9C244.9 37.6 245.4 37.7 245.7 38C246 38.3 245.9 38.7999 245.6 39.0999C243.1 41.0999 239.9 42.2999 236.7 42.2999V42.2Z" fill="#3D3935"/>
 <path d="M27.4 41.9C23.8 41.9 19.4 39.9999 17.9 36.7999C17.7 36.3999 17.9 35.9999 18.3 35.7999C18.7 35.5999 19.1 35.8 19.3 36.2C20.5 38.9 24.6 40.4 27.6 40.4C30.2 40.4 32.4 39.6 33.7 38.2C34.6 37.2 35.1 35.9999 35 34.5999C35 31.4999 33.6 29.4 27.4 28.2C21.9 27.2 19.2 25.3 18.6 22C18.3 20.2 18.7 18.4 19.9 17C21.4 15.2 23.9 14.2 26.9 14.2C33 14.2 35.3 17.9 35.4 18.1C35.6 18.5 35.4 18.9 35.1 19.1C34.7 19.3 34.3 19.1 34.1 18.8C34.1 18.7 32.1 15.7 26.9 15.7C21.7 15.7 22.2 16.5 21 18C20.1 19.1 19.7 20.5 20 21.8C20.5 24.3 22.8 25.9 27.6 26.8C33.8 28 36.3 30.1999 36.4 34.5999C36.4 36.3999 35.8 38.0999 34.6 39.2999C33 40.8999 30.5 41.9 27.5 41.9C27.5 41.9 27.4 41.9 27.3 41.9H27.4Z" fill="#3D3935"/>
 </svg></a>
+      <div class="find">
       <div class="search" id="search" role="search">
         <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13.5 13.5 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
         <input type="search" id="search-input" placeholder="Search…" aria-label="Search the documents" autocomplete="off" spellcheck="false">
         <kbd>Ctrl</kbd><kbd>K</kbd>
         <div class="results" id="search-results" hidden></div>
+      </div><button type="button" class="btn ask" id="otus-open" aria-controls="otus" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2c.6 3.9 2.1 5.4 6 6-3.9.6-5.4 2.1-6 6-.6-3.9-2.1-5.4-6-6 3.9-.6 5.4-2.1 6-6z" fill="currentColor"/></svg>Ask</button>
       </div>
       <div class="acts"><a class="btn login" href="https://app.sentritec.io/login">Log In</a></div>
     </header>
@@ -2279,5 +2293,105 @@
     }).observe(main,{childList:true,subtree:true});
   })();
   </script>
+<aside class="otus" id="otus" aria-label="Otus, the docs assistant" hidden>
+<div class="otus-head"><span class="otus-mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="5.5 8 318 224.5" fill="none" aria-hidden="true">
+    <g transform="translate(12.0000 38.4975) scale(0.294416)">
+      <g class="ai-owl-head" transform="translate(29.3200 0) scale(0.920 1)">
+        <g class="ai-owl-tufts" fill="#363B57"><g class="ai-owl-ear ai-owl-ear-l"><path d="M 193.5,148.4 L 107.7,139.6 C 99.3,114.5 99.3,88.1 106.4,67 C 111.6,51.1 125.7,38.8 137.2,33.5 Q 140.7,32.6 142.4,35.7 L 221.1,96.4 Z"/></g><g class="ai-owl-ear ai-owl-ear-r"><path d="M 538.5,148.4 L 624.3,139.6 C 632.7,114.5 632.7,88.1 625.6,67 C 620.4,51.1 606.3,38.8 594.8,33.5 Q 591.3,32.6 589.6,35.7 L 510.9,96.4 Z"/></g></g>
+      <path class="ai-owl-body" fill="#363B57" d="M 196,94 L 536,94 A 190 168 0 0 1 726,262 L 726,358 A 190 168 0 0 1 536,526 L 345,526 C 300,528 258,562 222,593 C 205,608 193,603 195,584 L 197,527 L 196,526 A 190 168 0 0 1 6,358 L 6,262 A 190 168 0 0 1 196,94 Z"/>
+      <g class="ai-owl-centerfix" transform="translate(2 0)"><path class="ai-owl-face" fill="#fff" d="M 364,237.5 A 156 148 0 0 0 228,162 A 156 148 0 0 0 72,310 A 156 148 0 0 0 228,458 L 500,458 A 156 148 0 0 0 656,310 A 156 148 0 0 0 500,162 A 156 148 0 0 0 364,237.5 Z"/>
+      <path class="ai-owl-beak" fill="#1A1A1A" d="M 332,350 L 396,350 Q 406,350 400,358 L 373,395 Q 364,405 355,395 L 328,358 Q 322,350 332,350 Z"/>
+      <g class="ai-owl-eyes"><g class="ai-owl-eye"><circle cx="208" cy="310" r="72" fill="#616794"/><circle class="ai-owl-pupil" cx="212" cy="314" r="44" fill="#1F2233"/><circle class="ai-owl-glint" cx="190" cy="292" r="16" fill="#fff"/></g><g class="ai-owl-eye"><circle cx="520" cy="310" r="72" fill="#616794"/><circle class="ai-owl-pupil" cx="524" cy="314" r="44" fill="#1F2233"/><circle class="ai-owl-glint" cx="502" cy="292" r="16" fill="#fff"/></g></g>
+      </g>
+    </g>
+  </svg></span><b>Otus</b>
+<button type="button" class="otus-x" id="otus-close" aria-label="Close" title="Close (Esc)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+<div class="otus-body" id="otus-body">
+<div class="otus-hello"><span class="otus-big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="5.5 8 318 224.5" fill="none" aria-hidden="true">
+    <g transform="translate(12.0000 38.4975) scale(0.294416)">
+      <g class="ai-owl-head" transform="translate(29.3200 0) scale(0.920 1)">
+        <g class="ai-owl-tufts" fill="#363B57"><g class="ai-owl-ear ai-owl-ear-l"><path d="M 193.5,148.4 L 107.7,139.6 C 99.3,114.5 99.3,88.1 106.4,67 C 111.6,51.1 125.7,38.8 137.2,33.5 Q 140.7,32.6 142.4,35.7 L 221.1,96.4 Z"/></g><g class="ai-owl-ear ai-owl-ear-r"><path d="M 538.5,148.4 L 624.3,139.6 C 632.7,114.5 632.7,88.1 625.6,67 C 620.4,51.1 606.3,38.8 594.8,33.5 Q 591.3,32.6 589.6,35.7 L 510.9,96.4 Z"/></g></g>
+      <path class="ai-owl-body" fill="#363B57" d="M 196,94 L 536,94 A 190 168 0 0 1 726,262 L 726,358 A 190 168 0 0 1 536,526 L 345,526 C 300,528 258,562 222,593 C 205,608 193,603 195,584 L 197,527 L 196,526 A 190 168 0 0 1 6,358 L 6,262 A 190 168 0 0 1 196,94 Z"/>
+      <g class="ai-owl-centerfix" transform="translate(2 0)"><path class="ai-owl-face" fill="#fff" d="M 364,237.5 A 156 148 0 0 0 228,162 A 156 148 0 0 0 72,310 A 156 148 0 0 0 228,458 L 500,458 A 156 148 0 0 0 656,310 A 156 148 0 0 0 500,162 A 156 148 0 0 0 364,237.5 Z"/>
+      <path class="ai-owl-beak" fill="#1A1A1A" d="M 332,350 L 396,350 Q 406,350 400,358 L 373,395 Q 364,405 355,395 L 328,358 Q 322,350 332,350 Z"/>
+      <g class="ai-owl-eyes"><g class="ai-owl-eye"><circle cx="208" cy="310" r="72" fill="#616794"/><circle class="ai-owl-pupil" cx="212" cy="314" r="44" fill="#1F2233"/><circle class="ai-owl-glint" cx="190" cy="292" r="16" fill="#fff"/></g><g class="ai-owl-eye"><circle cx="520" cy="310" r="72" fill="#616794"/><circle class="ai-owl-pupil" cx="524" cy="314" r="44" fill="#1F2233"/><circle class="ai-owl-glint" cx="502" cy="292" r="16" fill="#fff"/></g></g>
+      </g>
+    </g>
+  </svg></span><p class="otus-hi" id="otus-hi">Hello</p><p>I'm Otus. I can help you find your way around these docs.</p></div>
+<div class="otus-qs"><button type="button" class="otus-q">How do I add a user and give them a keycard?</button><button type="button" class="otus-q">How do I set the hours a door unlocks on its own?</button><button type="button" class="otus-q">How do I give a visitor a temporary key?</button></div>
+</div>
+<form class="otus-ask" id="otus-form"><textarea id="otus-input" rows="2" placeholder="Ask, search, or explain…" aria-label="Ask Otus"></textarea>
+<div class="otus-foot"><span><kbd>Ctrl</kbd><kbd>I</kbd> to open or close</span><button type="submit" class="otus-send" aria-label="Send"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4M5 9l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></form>
+</aside>
+<style>
+.otus{position:fixed;top:0;right:0;bottom:0;z-index:60;width:420px;max-width:100vw;display:flex;flex-direction:column;
+background:var(--bg,#fff);border-left:1px solid var(--line,#e6e8ec);box-shadow:-12px 0 32px -18px rgba(16,24,40,.25);font-size:14px;color:var(--ink,#1d2330)}
+.otus[hidden]{display:none}
+body.otus-open{margin-right:420px}
+.otus-head{flex:none;display:flex;align-items:center;gap:10px;height:64px;padding:0 16px 0 20px;border-bottom:1px solid var(--line,#e6e8ec)}
+.otus-head b{flex:1;font-size:15px}
+.otus-mark svg{display:block;width:30px;height:auto}
+.otus-x{width:32px;height:32px;border:0;border-radius:8px;background:none;color:var(--muted,#5d6472);cursor:pointer;display:grid;place-items:center}
+.otus-x:hover{background:var(--soft,#f6f7f9);color:var(--ink,#1d2330)}
+.otus-x svg{width:18px;height:18px}
+.otus-body{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;padding:24px 20px 12px}
+.otus-hello{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;color:var(--muted,#5d6472)}
+.otus-hello p{margin:0}
+.otus-big{display:grid;place-items:center;width:120px;height:120px;border-radius:50%;background:var(--brand-soft,#f1f1f6);margin-bottom:14px}
+.otus-big svg{width:84px;height:auto}
+.otus-hi{font-size:20px;font-weight:600;color:var(--ink,#1d2330)}
+.otus-qs{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:20px}
+.otus-q{max-width:100%;text-align:left;padding:10px 14px;border:0;border-radius:12px;background:var(--brand-soft,#f1f1f6);color:var(--ink,#1d2330);font:inherit;font-size:13.5px;line-height:1.45;cursor:pointer}
+.otus-q:hover{filter:brightness(.97)}
+.otus-msg{max-width:88%;margin:0 0 10px;padding:10px 14px;border-radius:12px;line-height:1.5}
+.otus-msg.me{align-self:flex-end;background:var(--link,#524aa5);color:#fff}
+.otus-msg.it{align-self:flex-start;background:var(--soft,#f6f7f9);color:var(--muted,#5d6472)}
+.otus-ask{flex:none;margin:8px 16px 16px;padding:12px 12px 8px 14px;border:1px solid var(--line,#e6e8ec);border-radius:12px;background:var(--bg,#fff)}
+.otus-ask:focus-within{border-color:var(--brand,#616794);box-shadow:0 0 0 3px var(--brand-soft,#f1f1f6)}
+.otus-ask textarea{display:block;width:100%;box-sizing:border-box;border:0;outline:0;resize:none;background:none;font:inherit;font-size:14px;color:var(--ink,#1d2330)}
+.otus-ask textarea::placeholder{color:#9aa0ab}
+.otus-foot{display:flex;align-items:center;justify-content:space-between;margin-top:6px;font-size:12px;color:#9aa0ab}
+.otus-foot kbd{font:11px/1 ui-monospace,Consolas,monospace;padding:3px 5px;margin-right:3px;border:1px solid var(--line,#e6e8ec);border-radius:5px;background:var(--soft,#f6f7f9);color:var(--muted,#5d6472)}
+.otus-send{width:32px;height:32px;border:0;border-radius:50%;background:var(--link,#524aa5);color:#fff;cursor:pointer;display:grid;place-items:center}
+.otus-send svg{width:16px;height:16px}
+.btn.ask[aria-expanded="true"]{background:var(--brand-soft,#f1f1f6)}
+@media (max-width:900px){body.otus-open{margin-right:0}.otus{box-shadow:-12px 0 40px rgba(16,24,40,.25)}}
+@media print{.otus{display:none}body.otus-open{margin-right:0}}
+</style>
+<script>
+(function(){
+  var panel=document.getElementById('otus'),btn=document.getElementById('otus-open');
+  if(!panel||!btn)return;
+  var body=document.getElementById('otus-body'),form=document.getElementById('otus-form'),input=document.getElementById('otus-input');
+  var h=new Date().getHours();
+  document.getElementById('otus-hi').textContent=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
+  function set(open){
+    panel.hidden=!open;document.body.classList.toggle('otus-open',open);
+    btn.setAttribute('aria-expanded',String(open));
+    if(open)input.focus();
+  }
+  btn.addEventListener('click',function(){set(panel.hidden);});
+  document.getElementById('otus-close').addEventListener('click',function(){set(false);btn.focus();});
+  document.addEventListener('keydown',function(e){
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='i'){e.preventDefault();set(panel.hidden);}
+    else if(e.key==='Escape'&&!panel.hidden){set(false);btn.focus();}
+  });
+  function say(text,who){
+    var p=document.createElement('p');p.className='otus-msg '+who;p.textContent=text;body.appendChild(p);
+    body.scrollTop=body.scrollHeight;
+  }
+  function ask(q){
+    q=q.trim();if(!q)return;
+    var hello=body.querySelector('.otus-hello'),qs=body.querySelector('.otus-qs');
+    if(hello)hello.remove();if(qs)qs.remove();
+    say(q,'me');
+    // Interface only: not connected to the Otus agent yet.
+    say('Otus is not connected to these docs yet, so I cannot answer this one.','it');
+  }
+  body.addEventListener('click',function(e){var b=e.target.closest('.otus-q');if(b)ask(b.textContent);});
+  form.addEventListener('submit',function(e){e.preventDefault();ask(input.value);input.value='';});
+  input.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();form.requestSubmit();}});
+})();
+</script>
 </body>
 </html>

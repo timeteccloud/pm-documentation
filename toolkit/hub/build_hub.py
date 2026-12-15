@@ -43,6 +43,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from product import Product  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'user-guide'))
 from build_guides import link_colour  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'assistant'))
+import otus_panel  # noqa: E402
 
 SHELL = Path(__file__).with_name('hub.html')
 BLOCKS = ('    const TEMPLATES = [', '    const DOC_TYPES = [')
@@ -68,9 +70,12 @@ def settings(product):
         sys.exit(f'{product.yml_path}: set the theme colour (theme: brand)')
     if 'logo' not in hub:
         sys.exit(f'{product.yml_path}: set the hub icon (hub: logo)')
+    otus = product.setting('user_guide_header', 'ask') == 'otus'
     return {
         '{{TOPBAR_BRAND}}': topbar_brand(product, hub.get('name', name), hub['logo']),
         '{{TOPBAR_ACTS}}': topbar_acts(product),
+        '{{TOPBAR_ASK}}': otus_panel.ask_button() if otus else '',
+        '{{OTUS}}': otus_panel.panel(otus_panel.suggestions(product)) if otus else '',
         '{{PRODUCT_NAME}}': name,
         '{{HUB_NAME}}': hub.get('name', name),
         '{{LOGO}}': hub['logo'],
@@ -109,6 +114,7 @@ def topbar_brand(product, hub_name, hub_logo):
 def topbar_acts(product):
     """The Ask and Log In buttons, each only when product.yml sets its link."""
     ask = product.setting('user_guide_header', 'ask')
+    ask = None if ask == 'otus' else ask        # Otus: an Ask button beside the search instead
     login = product.setting('user_guide_header', 'login')
     out = ''
     if ask:

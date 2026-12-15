@@ -47,6 +47,7 @@ BRAND = ''        # the product's theme colour, #rrggbb
 TOP_ROLE = ''     # the role with every permission (top_admin_role: in product.yml)
 ICON = ''         # the browser tab's icon, a <link> tag (hub: icon or logo in product.yml)
 TABS = ''         # the docs hub's tabs row, so a guide looks the same in the hub and on its own
+OTUS = ''         # the Otus panel the Ask button opens (user_guide_header: ask: otus)
 CHECKED_ONLY = False  # list only guides whose front matter has checked: (user_guide_list: checked)
 MARK_UNCHECKED = False  # list every guide, labelling those without checked: (user_guide_list: mark)
 HEADER = {}           # the top bar: logo, name, login and ask links (user_guide_header: in product.yml)
@@ -69,12 +70,14 @@ def configure(guide_dir):
                              folder); hub: logo when not set
       user_guide_list:       `checked` lists only the guides whose front matter
                              has `checked:`; leave it out to list every guide
+      otus_suggestions:      the questions the Otus panel suggests (ask: otus)
       user_guide_header:     the top bar: logo (a file in the product folder),
                              label (text beside it, optional; the product's
                              name when there is no logo), login and ask
-                             (links; a button shows only when set)
+                             (links; a button shows only when set; ask: otus
+                             opens the Otus panel, toolkit/assistant/)
     """
-    global HERE, SRC, SECTIONS, CSS, GATE_FILES, BRAND, TOP_ROLE, ICON, TABS, CHECKED_ONLY, MARK_UNCHECKED, HEADER
+    global HERE, SRC, SECTIONS, CSS, GATE_FILES, BRAND, TOP_ROLE, ICON, TABS, OTUS, CHECKED_ONLY, MARK_UNCHECKED, HEADER
     HERE = Path(guide_dir).resolve()
     SRC = HERE / 'src'
     GATE_FILES = [RULES_DIR / 'writing-rules.md']
@@ -110,6 +113,11 @@ def configure(guide_dir):
     CSS = apply_theme(CSS_BASE, theme)
     icon = product.setting('hub', 'icon') or product.setting('hub', 'logo')
     TABS = tabs_html(product)
+    OTUS = ''
+    if product.setting('user_guide_header', 'ask') == 'otus':
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'assistant'))
+        import otus_panel
+        OTUS = otus_panel.panel(otus_panel.suggestions(product))
     ICON = f'<link rel="icon" type="image/svg+xml" href="../{html.escape(icon)}">\n' if icon else ''
     BRAND = brand
     TOP_ROLE = product.setting('top_admin_role') or ''
@@ -1013,7 +1021,10 @@ def topbar_html():
               '<div class="results" hidden></div></div>')
     ask = (f'<a class="btn ask" href="{html.escape(h["ask"])}"><svg viewBox="0 0 20 20" aria-hidden="true"><path '
            'd="M10 2c.6 3.9 2.1 5.4 6 6-3.9.6-5.4 2.1-6 6-.6-3.9-2.1-5.4-6-6 3.9-.6 5.4-2.1 6-6z" fill="currentColor"/>'
-           '</svg>Ask</a>') if h.get('ask') else ''
+           '</svg>Ask</a>') if h.get('ask') and h['ask'] != 'otus' else ''
+    if h.get('ask') == 'otus':                  # Ask opens the Otus panel, beside the search
+        import otus_panel
+        search = f'<div class="find">{search}{otus_panel.ask_button()}</div>'
     login = f'<a class="btn login" href="{html.escape(h["login"])}">Log In</a>' if h.get('login') else ''
     # Three columns, as the page below: the logo over the left list, the
     # search where the content starts, the buttons over the right rail.
@@ -1218,7 +1229,7 @@ try{{if(window.self!==window.top)document.documentElement.classList.add('embedde
 <section class="feedback" aria-label="Feedback"><p>Was this helpful?</p><div class="faces"><button type="button" data-v="yes" aria-label="Yes" title="Yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".14"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/><path d="M8.5 14.5c1 1.3 2.2 2 3.5 2s2.5-.7 3.5-2"/></svg></button><button type="button" data-v="meh" aria-label="Somewhat" title="Somewhat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".14"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/><path d="M9 15h6"/></svg></button><button type="button" data-v="no" aria-label="No" title="No"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".14"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/><path d="M8.5 16.5c1-1.3 2.2-2 3.5-2s2.5.7 3.5 2"/></svg></button></div><form class="comment"><textarea aria-label="Anything you'd like to add?" placeholder="Anything you'd like to add?"></textarea><button type="submit" disabled>Submit</button></form><p class="thanks">Thanks for your feedback.</p></section></aside>
 </div>
 <script>var GUIDES={SEARCH_JSON};{SEARCH_JS}{TOC_JS}</script>
-</body>
+{OTUS}</body>
 </html>
 """
     out = HERE / (path.stem + '.html')
