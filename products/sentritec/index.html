@@ -170,6 +170,10 @@
     }
     body.home .hub-body { grid-template-columns: minmax(0, 1fr); }
     body.home .side, body.home .side-toggle { display: none; }
+    /* User Guide: the guide page itself, with its own left list and "On this
+       page", as it is in a new tab; only the hub's top bar and tabs stay. */
+    body.guide-view .hub-body { grid-template-columns: minmax(0, 1fr); }
+    body.guide-view .side, body.guide-view .side-toggle, body.guide-view .toolbar { display: none; }
 
     /* The left list: the selected kind's documents, as the guides' left list. */
     .side {
@@ -1596,7 +1600,12 @@
         + (t.menu ? ` title="${escapeHtml(t.menu)}"` : '') + `>${escapeHtml(t.name)}</button>`).join('');
     tabsEl.addEventListener('click', (e) => {
       const b = e.target.closest('button[data-folder]');
-      if (b) setFolder(b.dataset.folder);
+      if (!b) return;
+      setFolder(b.dataset.folder);
+      // The User Guide tab opens on the first guide: the guide page has its own list.
+      if (currentFolder === 'user-guide' && liveIn('user-guide').length) {
+        select(TEMPLATES.indexOf(liveIn('user-guide')[0]));
+      }
     });
 
     function markTab() {
@@ -1732,6 +1741,7 @@
       if (folder !== 'welcome' && !FOLDERS[folder]) return;
       currentFolder = folder === 'welcome' ? null : folder;
       document.body.classList.toggle('home', !currentFolder);
+      document.body.classList.toggle('guide-view', currentFolder === 'user-guide');
       setSideOpen(false);
       updateDeprecatedFooter();
       markTab();
@@ -1991,6 +2001,17 @@
         try {
           const doc = iframe.contentDocument;
           if (!doc || !doc.head) return;
+          // A guide opened from the guide's own list: follow it, so the hash
+          // and a refresh keep the guide the reader is on.
+          if (currentFolder === 'user-guide') {
+            const path = decodeURIComponent(iframe.contentWindow.location.pathname);
+            const idx = TEMPLATES.findIndex((t) => folderOf(t) === 'user-guide' && path.endsWith('/' + t.file));
+            if (idx >= 0 && idx !== activeIndex) {
+              activeIndex = idx;
+              openNewTab.href = newTabHref(TEMPLATES[idx]);
+              history.replaceState(null, '', `#${encodeURIComponent(TEMPLATES[idx].file)}`);
+            }
+          }
           const style = doc.createElement('style');
           style.textContent = `
             * { scrollbar-width: thin; scrollbar-color: rgba(0,0,0,0.25) transparent; }

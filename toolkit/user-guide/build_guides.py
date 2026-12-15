@@ -1168,9 +1168,10 @@ def build(path, guides):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
 <style>{CSS}</style>
 <script>
-// Inside the docs hub the hub's own sidebar lists the guides, so the
-// left list shows only when the guide is opened in its own tab.
-try{{if(window.self!==window.top)document.documentElement.classList.add('embedded');}}catch(e){{document.documentElement.classList.add('embedded');}}
+// Inside the docs hub the hub's top bar and tabs replace the guide's top bar.
+// The hub's User Guide tab (guide-view) shows the guide as in its own tab,
+// with its left list; anywhere else in a frame, the left list is hidden.
+try{{if(window.self!==window.top){{var c=document.documentElement.classList;c.add('embedded');if(window.parent.document.body.classList.contains('guide-view'))c.add('full');}}}}catch(e){{document.documentElement.classList.add('embedded');}}
 </script>
 {feature_head()}</head>
 <body>
