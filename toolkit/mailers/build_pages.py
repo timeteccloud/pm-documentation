@@ -74,30 +74,39 @@ def nav(items, current):
 
 
 PAGE_CSS = """
-.mp-views{display:inline-flex;gap:2px;padding:3px;margin:0 0 16px;border:1px solid var(--line);border-radius:9px;background:var(--soft)}
+.mp-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px}
+.mp-open{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:13.5px;font-weight:500;text-decoration:none}
+.mp-open:hover{background:var(--brand-soft);text-decoration:none}
+.mp-open svg{width:14px;height:14px}
+.mp-views{display:inline-flex;gap:2px;padding:3px;margin:0;border:1px solid var(--line);border-radius:9px;background:var(--soft)}
 .mp-views button{height:30px;padding:0 14px;border:0;border-radius:6px;background:none;font:inherit;font-size:13.5px;font-weight:500;color:var(--muted);cursor:pointer}
 .mp-views button:hover:not(:disabled){color:var(--ink)}
 .mp-views button.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 2px rgba(16,24,40,.1)}
 .mp-views button:disabled{opacity:.45;cursor:not-allowed}
 .mail-frame{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--soft)}
-.mail-frame iframe{display:block;width:100%;height:640px;border:0}
-.details p.head{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
-.details dl{margin:0;font-size:13.5px}
-.details dt{color:var(--muted);margin:0 0 2px}
-.details dd{margin:0 0 14px;color:var(--ink)}
+.mail-frame iframe{display:block;width:100%;height:640px;border:0;overflow:hidden}
+/* No right-hand column: the email takes its room. */
+@media (min-width:1201px){.layout>main{grid-column:2 / 4}}
 """
 
 PAGE_JS = """
 (function(){
   var frame=document.querySelector('.mail-frame iframe'),views=document.querySelector('.mp-views');
   if(!frame||!views)return;
-  function fit(){try{frame.style.height=frame.contentDocument.documentElement.scrollHeight+'px';}catch(e){}}
-  frame.addEventListener('load',function(){fit();setTimeout(fit,400);});
+  // The email is written into the frame (srcdoc), so the page can measure it even
+  // when opened as a file, and the frame grows to the whole email: no inner scrolling.
+  function fit(){try{var d=frame.contentDocument;frame.style.height=Math.max(d.documentElement.scrollHeight,d.body.scrollHeight)+'px';}catch(e){}}
+  frame.addEventListener('load',function(){
+    fit();setTimeout(fit,300);
+    try{[].forEach.call(frame.contentDocument.images,function(i){i.addEventListener('load',fit);});}catch(e){}
+  });
+  addEventListener('resize',fit);
   var key='mailer-view';
   function show(mode){
     var b=views.querySelector('[data-mode="'+mode+'"]');if(!b||b.disabled)mode='template',b=views.querySelector('[data-mode="template"]');
     views.querySelectorAll('button').forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on));});
-    frame.src=b.dataset.src;
+    frame.srcdoc=MAIL[b.dataset.mode];
+    var open=document.querySelector('.mp-open');if(open)open.href=b.dataset.src;
     try{localStorage.setItem(key,mode);}catch(e){}
   }
   views.addEventListener('click',function(e){var b=e.target.closest('button[data-mode]');if(b&&!b.disabled)show(b.dataset.mode);});
@@ -107,25 +116,33 @@ PAGE_JS = """
 """
 
 
+def email(path):
+    """A mailer's HTML for the page's frame, its relative links pointing at mailers/."""
+    if not path.exists():
+        return ''
+    text = path.read_text(encoding='utf-8')
+    base = '<base href="../mailers/">'
+    return re.sub(r'<head[^>]*>', lambda h: h.group(0) + base, text, count=1) if '<head' in text else base + text
+
+
 def build_page(m, items, tabs, product_name):
-    summary, cta = split_cta(m['description'])
+    summary = m['description']
     # "DEPRECATED — no longer sent. …" reads "No longer sent. …" under the Deprecated crumb.
     summary = re.sub(r'^DEPRECATED\s*[—-]+\s*(.)', lambda x: x.group(1).upper(), summary)
     name = re.sub(r'\s*\(Deprecated\)$', '', m['label'])
     src = '../' + m['file']
     example = ('../' + m['example']) if m['example'] else ''
     txt = Path(m['file']).with_suffix('.txt').as_posix()
+    root = bg.HERE.parent
+    mail = json.dumps({'template': email(root / m['file']),
+                       'example': email(root / m['example']) if m['example'] else ''},
+                      ensure_ascii=False).replace('</', '<\\/')
     views = ('<div class="mp-views" role="group" aria-label="Show the mailer as">'
              f'<button type="button" data-mode="template" data-src="{html.escape(src)}">Template</button>'
              f'<button type="button" data-mode="example" data-src="{html.escape(example)}"'
-             + ('' if example else ' disabled title="This mailer has no example"') + '>Example</button></div>')
-    details = [('Category', m['category'])]
-    if cta:
-        details.append(('Button', cta))
-    details.append(('Template', Path(m['file']).name))
-    if m['example']:
-        details.append(('Example', Path(m['example']).name))
-    dl = ''.join(f'<dt>{html.escape(k)}</dt><dd>{html.escape(v)}</dd>' for k, v in details)
+             + ('' if example else ' disabled title="This mailer has no example"') + '>Example</button></div>'
+             f'<a class="mp-open" href="{html.escape(src)}" target="_blank" rel="noopener">'
+             f'{bg.icon("arrow-up-right")}Open in new tab</a>')
     search = json.dumps([{'t': re.sub(r'\s*\(Deprecated\)$', '', x['label']), 'u': x['slug'] + '.html',
                           's': split_cta(x['description'])[0], 'h': []} for x in items],
                         ensure_ascii=False).replace('</', '<\\/')
@@ -155,12 +172,11 @@ try{{if(window.self!==window.top)document.documentElement.classList.add('embedde
 <p class="crumbs"><span>Mailer Templates</span><span>{html.escape('Deprecated' if m['deprecated'] else m['category'])}</span></p>
 <h1>{html.escape(name)}</h1>
 <p class="summary">{html.escape(summary)}</p>
-{views}
-<div class="mail-frame"><iframe title="{html.escape(name)}"></iframe></div>
+<div class="mp-bar">{views}</div>
+<div class="mail-frame"><iframe title="{html.escape(name)}" scrolling="no"></iframe></div>
 </main>
-<aside class="rail"><section class="details" aria-label="Details"><p class="head">Details</p><dl>{dl}</dl></section></aside>
 </div>
-<script>var GUIDES={search};{bg.SEARCH_JS}{PAGE_JS}</script>
+<script>var GUIDES={search};var MAIL={mail};{bg.SEARCH_JS}{PAGE_JS}</script>
 {bg.OTUS}</body>
 </html>
 """

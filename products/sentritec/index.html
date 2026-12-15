@@ -524,23 +524,20 @@
     .home-card:hover { transform: translateY(-4px); border-color: var(--line-strong); box-shadow: 0 22px 44px -22px rgba(16, 24, 40, .45); }
     .home-card:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
     /* The picture: the kind's own drawing on a deep brand-colour backdrop. */
+    /* The picture: a flat drawing in three colours from the product's theme:
+       the brand colour, a light tint of it, and white. */
     .home-card .hc-art {
-      display: block; aspect-ratio: 16 / 9; overflow: hidden;
-      background:
-        radial-gradient(120% 90% at 15% 0%, rgba(255, 255, 255, .20), transparent 55%),
-        linear-gradient(160deg, color-mix(in srgb, var(--brand) 78%, #1b1e2e), color-mix(in srgb, var(--brand) 42%, #0c0e1a));
+      --il-tint: color-mix(in srgb, var(--brand) 24%, #fff);
+      display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--il-tint);
     }
     .home-card .hc-art svg, .home-card .hc-art img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .45s cubic-bezier(.2,.7,.3,1); }
     .home-card:hover .hc-art svg, .home-card:hover .hc-art img { transform: scale(1.04); }
-    .hc-art .wa-paper { fill: #fff; }
-    .hc-art .wa-ink { fill: #3F4560; }
-    .hc-art .wa-line { fill: #E4E6EE; }
-    .hc-art .wa-soft { fill: var(--hub-soft); }
-    .hc-art .wa-brand { fill: var(--brand); }
-    .hc-art .wa-stroke { fill: none; stroke: var(--brand); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
-    .hc-art .wa-num { fill: #fff; font: 600 10px system-ui, sans-serif; text-anchor: middle; }
-    .hc-art .hc-ghost { fill: #fff; opacity: .12; }
-    .hc-art .hc-front { filter: drop-shadow(0 16px 18px rgba(0, 0, 0, .35)); }
+    .hc-art .il-card { fill: #fff; filter: drop-shadow(0 10px 14px color-mix(in srgb, var(--brand) 30%, transparent)); }
+    .hc-art .il-shape { fill: var(--il-tint); stroke: var(--brand); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+    .hc-art .il-line { fill: none; stroke: var(--brand); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+    .hc-art .il-fill { fill: var(--brand); }
+    .hc-art .il-num { fill: #fff; font: 700 11px 'Plus Jakarta Sans', system-ui, sans-serif; text-anchor: middle; }
+    .hc-art .il-burst { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; }
     .home-card .hc-body { display: flex; flex-direction: column; gap: 6px; padding: 20px 22px 22px; flex: 1; }
     .home-card .hc-name { font-size: 16.5px; font-weight: 600; letter-spacing: -.005em; }
     .home-card .hc-desc { font-size: 14px; color: var(--muted); line-height: 1.55; }
@@ -1634,12 +1631,36 @@
     }
     // A Home card's picture: the product's image, else the kind's drawing in front, two faint sheets behind.
     function cardArt(t) {
-      // A card has a picture only when the product sets one (image: in its DOC_TYPES entry).
+      // A product's own picture (image: in its DOC_TYPES entry) wins over the drawing.
       if (t.image) return `<img src="${escapeHtml(t.image)}" alt="" loading="lazy">`;
-      const ghost = (tr) => `<rect width="112" height="150" rx="12" class="hc-ghost" transform="${tr}"/>`;
-      return '<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice">'
-        + ghost('translate(58 30) rotate(-12 56 75) scale(.9)') + ghost('translate(150 30) rotate(12 56 75) scale(.9)')
-        + `<g class="hc-front" transform="translate(110 22) scale(.92)">${ART[t.art] || ART.page}</g></svg>`;
+      const badge = (x, y) => `<circle cx="${x}" cy="${y}" r="10" class="il-fill"/><text x="${x}" y="${y + 4}" class="il-num">1</text>`;
+      const lines = (x, y, ws) => ws.map((w, i) => `<path d="M${x} ${y + i * 12}h${w}" class="il-line"/>`).join('');
+      const doc = '<path d="M140 50h32l12 12v54a4 4 0 0 1-4 4h-40a4 4 0 0 1-4-4V54a4 4 0 0 1 4-4z" class="il-shape"/>'
+        + '<path d="M172 50v12h12" class="il-line"/>';
+      const OBJECT = {
+        // An envelope with a badge: a mailer.
+        mail: '<rect x="122" y="60" width="76" height="52" rx="6" class="il-shape"/>'
+          + '<path d="M124 63l36 26 36-26" class="il-line"/>' + badge(196, 60),
+        // A sheet of numbered steps: a user guide.
+        guide: '<rect x="136" y="48" width="48" height="72" rx="5" class="il-shape"/>'
+          + [64, 82, 100].map((y, i) => `<circle cx="148" cy="${y}" r="6" class="il-fill"/>`
+            + `<text x="148" y="${y + 3.5}" class="il-num" style="font-size:8px">${i + 1}</text>`
+            + `<path d="M159 ${y}h16" class="il-line"/>`).join(''),
+        // A specification: a sheet of lines with a checked box.
+        spec: doc + lines(148, 70, [24, 28, 20]) + '<rect x="148" y="98" width="12" height="12" rx="2" class="il-line"/>'
+          + '<path d="M151 104l2.5 2.5 4.5-5" class="il-line" style="stroke-width:2.4"/><path d="M165 104h11" class="il-line"/>',
+        // A bell with a badge: notifications.
+        bell: '<path d="M160 56c-13 0-21 9-21 22v12l-7 10h56l-7-10V78c0-13-8-22-21-22z" class="il-shape"/>'
+          + '<path d="M153 104a7 7 0 0 0 14 0" class="il-line"/>' + badge(180, 58),
+        // A page with a link: reference pages.
+        page: doc + lines(148, 70, [28, 20])
+          + '<path d="M154 102a6 6 0 0 1 0-8l4-4a6 6 0 0 1 8 8l-2 2M166 94a6 6 0 0 1 0 8l-4 4a6 6 0 0 1-8-8l2-2" class="il-line" style="stroke-width:2.6"/>',
+      };
+      return '<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><g transform="translate(160 96) scale(1.25) translate(-160 -92)">'
+        // The white speech bubble, the object inside it, and a burst at its corner.
+        + '<path d="M106 30h108a10 10 0 0 1 10 10v94a10 10 0 0 1-10 10h-42l-12 14-12-14h-42a10 10 0 0 1-10-10V40a10 10 0 0 1 10-10z" class="il-card"/>'
+        + (OBJECT[t.art] || OBJECT.page)
+        + '<path d="M236 30l6-14M246 40l12-8M250 54l14 0" class="il-burst"/></g></svg>';
     }
 
     // The kinds whose documents are pages of their own, and each one's page:
@@ -1719,7 +1740,7 @@
         cards.innerHTML = docType(folder) ? '' : TAB_TYPES.map((t) => {
           const n = liveIn(t.id).length;
           return `<button type="button" class="home-card" data-folder="${escapeHtml(t.id)}">`
-            + (t.image ? `<span class="hc-art" aria-hidden="true">${cardArt(t)}</span>` : '') + '<span class="hc-body">'
+            + `<span class="hc-art" aria-hidden="true">${cardArt(t)}</span><span class="hc-body">`
             + `<span class="hc-name">${escapeHtml(t.name)}</span>`
             + (t.desc ? `<span class="hc-desc">${escapeHtml(t.desc)}</span>` : '')
             + `<span class="hc-count">${n} ${n === 1 ? 'document' : 'documents'}`
