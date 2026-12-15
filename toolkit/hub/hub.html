@@ -999,6 +999,8 @@
       notifications: pageIn('notification-pages'),
       others: pageIn('other-pages'),
       handbook: pageIn('handbook-pages'),
+      // An SRS built in the page layout says so (page: true); the others open here.
+      srs: (t) => (t.page ? t.file : null),
     };
 
     // null = Home (no kind chosen yet).
@@ -1159,8 +1161,9 @@
       if (folder !== 'welcome' && !FOLDERS[folder]) return;
       // The user guides and the mailers are pages of their own, with this top
       // bar and these tabs: their tab opens the first one.
-      if (PAGE_OF[folder] && !READER && liveIn(folder).length) {
-        location.href = PAGE_OF[folder](liveIn(folder)[0]);
+      const firstPage = PAGE_OF[folder] && !READER && liveIn(folder).length && PAGE_OF[folder](liveIn(folder)[0]);
+      if (firstPage) {
+        location.href = firstPage;
         return;
       }
       currentFolder = folder === 'welcome' ? null : folder;
@@ -1362,8 +1365,9 @@
       const tpl = TEMPLATES[idx];
       if (!tpl) return;
       // A guide or a mailer opens as its own page (see setFolder).
-      if (PAGE_OF[folderOf(tpl)] && !READER) {
-        location.href = PAGE_OF[folderOf(tpl)](tpl) + (pendingAnchor ? '#' + pendingAnchor : '');
+      const ownPage = PAGE_OF[folderOf(tpl)] && !READER && PAGE_OF[folderOf(tpl)](tpl);
+      if (ownPage) {
+        location.href = ownPage + (pendingAnchor ? '#' + pendingAnchor : '');
         return;
       }
       // Deep links and search can point into another kind — switch its tab
@@ -1643,6 +1647,20 @@
     body.ai-docked #hubRev{right:var(--ai-rail,440px)}
     body.ai-docked.rev-docked .layout{width:calc(100vw - var(--ai-rail,440px) - var(--rev-rail))}
     @media (max-width:900px){body.rev-docked .layout,body.ai-docked.rev-docked .layout{width:100vw}body.ai-docked #hubRev{right:0}}
+    /* The same panel as Otus (toolkit/assistant/otus_panel.py): 420px, no shadow,
+       a 64px grey header with a round icon, the title over a line, and the
+       close-panel icon. Set here so an SRS built before this still matches. */
+    :root{--rev-rail:420px}
+    #hubRev{box-shadow:none;border-left:1px solid var(--line);font-family:'Plus Jakarta Sans',system-ui,sans-serif;padding:0 20px 28px}
+    #hubRev .rev-head{height:64px;gap:10px;margin:0 -20px;padding:0 14px 0 16px;background:var(--soft);border-bottom:1px solid var(--line)}
+    #hubRev .rev-ico{width:40px;height:40px;border-radius:50%;background:#e9eaf1;color:var(--ink)}
+    #hubRev .rev-ico svg{width:19px;height:19px}
+    #hubRev .rev-title b{font-size:15px;font-weight:600;color:var(--ink)}
+    #hubRev .rev-title small{font-size:12.5px;color:var(--muted)}
+    #hubRev .rev-x{width:34px;height:34px;color:var(--ink)}
+    #hubRev .rev-x:hover{background:#e9eaf1}
+    #hubRev .rev-x svg{width:19px;height:19px}
+    #hubRev .rev-bar{margin:0 -20px;padding:10px 20px}
   </style>
   <aside id="hubRev" aria-label="Revision history" hidden></aside>
   <script>
@@ -1655,6 +1673,8 @@
       if(!css){css=document.createElement('style');document.head.appendChild(css);}
       css.textContent=data.css||'';
       rail.innerHTML=data.html;
+      // Close with the close-panel icon, as Otus.
+      var x=rail.querySelector('.rev-x');if(x){x.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/><path d="m8 9 3 3-3 3"/></svg>';x.title='Close panel';}
       var sw=rail.querySelector('#revShow');if(sw)sw.checked=data.show!==false;
       rail.hidden=false;document.body.classList.add('rev-docked');btn.setAttribute('aria-expanded','true');
     }

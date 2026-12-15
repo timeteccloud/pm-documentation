@@ -64,6 +64,7 @@ def documents(index_html, kind):
             'category': value(entry, 'category') or 'Other',
             'description': value(entry, 'description') or '',
             'deprecated': bool(re.search(r'\bdeprecated:\s*true', entry)),
+            'page': bool(re.search(r'\bpage:\s*true', entry)),
         })
     return out
 
