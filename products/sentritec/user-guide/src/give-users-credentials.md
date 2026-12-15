@@ -4,7 +4,7 @@ portal: User Admin Portal
 section: Managing people
 parent: manage-users-and-user-groups
 order: 2
-summary: Give users the keycards, PINs and other credentials they open doors with, and change or take them away.
+summary: Give users the keycards, PINs and other credentials they access doors with, and change or take them away.
 permission: Users
 ---
 

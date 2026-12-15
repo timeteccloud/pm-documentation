@@ -11,7 +11,7 @@ checked: live
 
 ## Add a user
 
-Add a user when a new person needs to get through your doors. They can open doors once they have a credential, such as a keycard, and a user group with an access level.
+Add a user when a new person needs to get through your doors. They can access doors once they have a credential, such as a keycard, and a user group with an access level.
 
 > **Important:** Prerequisites:
 > - To add the person to a user group, the group must already exist. See [Create a user group](manage-user-groups.html#create-a-user-group).

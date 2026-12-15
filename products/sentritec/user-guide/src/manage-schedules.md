@@ -9,7 +9,7 @@ checked: live
 ---
 The Schedules page sets when your doors are open, when they need a credential and when they stay shut. To open it, click **Schedules** in the side menu. The page has three tabs: **Door Schedules**, **Door Exceptions** and **Holidays**.
 
-Not sure who can open a door, or when? See [How door access works](how-door-access-works.html).
+Not sure who can access a door, or when? See [How door access works](how-door-access-works.html).
 
 A door with no schedule is **Access Controlled**: users unlock it with their credential, during the times their access level allows. A door schedule changes that through the week, one time block at a time. Each time block has one access mode:
 
@@ -26,12 +26,12 @@ Apart from [a remote unlock](unlock-doors.html#unlock-a-door-from-sentritec-one)
 2. Otherwise, the **door schedules** the door follows, for that day of the week. A door can follow several, as long as their time blocks do not overlap.
 3. Otherwise, **Access Controlled**.
 
-A user opens a door with a credential only when both of these allow it at that moment:
+A user's credential gives access to a door only when both of these allow it at that moment:
 
 - the door is in an access mode that needs a credential: **Access Controlled** or **Card + PIN**
 - the user's access level is **Access Granted**
 
-For example, Ali Rahman is in the Finance group, which has the **Finance & Legal Floor** access level. The floor's door is **Access Controlled** from 8:00 AM to 8:00 PM, and the access level grants access from 9:00 AM to 6:00 PM. So Ali's keycard opens the door from 9:00 AM to 6:00 PM.
+For example, Ali Rahman is in the Finance group, which has the **Finance & Legal Floor** access level. The floor's door, **Finance & Legal Entrance**, is **Access Controlled** during the day. Its **Finance After-Hours** schedule makes it **Card + PIN** from 7:00 PM to midnight on weekdays. The access level grants access from 8:00 AM to 7:00 PM. So Ali's keycard opens the door from 8:00 AM to 7:00 PM on weekdays, and not after.
 
 A **holiday** changes nothing on its own: it gives a door exception the dates to run on.
 

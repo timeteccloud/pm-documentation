@@ -1,4 +1,4 @@
-<svg class="cf" viewBox="0 0 660 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Finance user group, which includes Ali Rahman, is assigned the Finance and Legal Floor access level. The access level covers the Finance and Legal Entry door from Monday to Friday, 9 AM to 6 PM.">
+<svg class="cf" viewBox="0 0 660 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Finance user group, which includes Ali Rahman, is assigned the Finance &amp; Legal Floor access level. The access level covers the Finance &amp; Legal Entrance door from Monday to Friday, 8 AM to 7 PM.">
   <defs>
     <marker id="cf-a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="head" d="M0 0 10 5 0 10z"/></marker>
   </defs>
@@ -21,7 +21,7 @@
   <rect class="box" x="276" y="34" width="188" height="130" rx="12"/>
   <text x="370" y="66" text-anchor="middle" class="strong">Finance &amp; Legal Floor</text>
   <text x="370" y="104" text-anchor="middle">Mon to Fri</text>
-  <text x="370" y="126" text-anchor="middle">9 AM to 6 PM</text>
+  <text x="370" y="126" text-anchor="middle">8 AM to 7 PM</text>
 
   <!-- covers -->
   <text x="492" y="90" text-anchor="middle" class="muted small">covers</text>

@@ -62,7 +62,7 @@ View an access level to see its user groups, its doors by floor and its hours on
 
 ## Change an access level's doors or user groups
 
-Change a level's doors or user groups when who can open which doors changes. There are three ways:
+Change a level's doors or user groups when who can access which doors changes. There are three ways:
 
 - [In the access level](#edit-an-access-level): its name, hours, doors and user groups together.
 - From the door: the levels that cover one door. See [Edit a door](look-after-doors.html#edit-a-door).
@@ -88,7 +88,7 @@ Edit an access level when its name, hours, doors or user groups change.
 
 Delete an access level when no user group needs it any more.
 
-> **Warning:** Deleting an access level cannot be undone. The user groups that had it can no longer open its doors through it.
+> **Warning:** Deleting an access level cannot be undone. The user groups that had it no longer have access to its doors through it.
 
 1. Go to **Doors / Access Levels › Access Levels**.
 2. On the level's row, click the **More actions** icon (the three dots), then click **Delete**.

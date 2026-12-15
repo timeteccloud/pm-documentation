@@ -11,7 +11,7 @@ checked: live
 
 ## Create a user group
 
-Create a user group when several people need to open the same doors. A user group is a list of people and the access levels they share. Every member can open the doors that the group's access levels cover.
+Create a user group when several people need access to the same doors. A user group is a list of people and the access levels they share. Every member can open the doors that the group's access levels cover.
 
 > **Important:** Prerequisites:
 > - Your admin role must include **Edit** on **User Groups**, under **Users**. Otherwise **New Group** does not appear.

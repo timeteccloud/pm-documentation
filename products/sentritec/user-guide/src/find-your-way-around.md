@@ -34,10 +34,10 @@ The side menu holds these pages, in this order:
 | — | **Dashboard** | A summary of your devices, doors, today's door events and occupancy. |
 | **CONFIGURATION** | **Sites** | Your sites, the buildings on each site and the floors in each building. |
 | **CONFIGURATION** | **Devices** | The devices registered to your organisation, and whether each is online. |
-| **CONFIGURATION** | **Users** | The people who open your doors, and the groups they belong to. |
-| **ACCESS CONTROL** | **Doors / Access Levels** | Your doors, the access levels that say who opens which doors and when, and lockdowns. If your admin role cannot view both **Doors** and **Access Levels**, the item is named after the tab it can view, for example **Doors**. |
+| **CONFIGURATION** | **Users** | The people who can access your doors, and the groups they belong to. |
+| **ACCESS CONTROL** | **Doors / Access Levels** | Your doors, the access levels that say who can access which doors and when, and lockdowns. If your admin role cannot view both **Doors** and **Access Levels**, the item is named after the tab it can view, for example **Doors**. |
 | **ACCESS CONTROL** | **Schedules** | When doors lock and unlock: door schedules, door exceptions and holidays. |
-| **ACCESS CONTROL** | **Temporary Keys** | Keys that let a visitor open doors for a set period. |
+| **ACCESS CONTROL** | **Temporary Keys** | Keys that give a visitor access to doors for a set period. |
 | **INTEGRATION** | **Space Management** | Rooms and their reservations. Marked **Beta**. Only on organisations that have this feature. |
 | **INTEGRATION** | **Alert Integration** | Rules that send alerts to the services you connect. Marked **Beta**. Only on organisations that have this feature. |
 | **Reports** | **Audit Trail** | Who changed what in Sentritec One, and when. |

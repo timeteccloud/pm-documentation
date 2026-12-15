@@ -9,11 +9,11 @@ permission: "**Organization**, **Devices**, **Users**, **Doors / Access Levels**
 
 A new organisation starts empty, and each step needs the one before it. For example, a door needs a floor and a device, and an access level needs doors. Follow the steps in order. It is the same order as the side menu.
 
-By the end, the people in your user groups can open the doors their access levels give them, at the times you set.
+By the end, the people in your user groups can access the doors their access levels give them, at the times you set.
 
 > **Important:** Prerequisites:
 > - Each device must be powered on and connected, with the serial number on its label to hand.
-> - You must have the name and email address of everyone who opens your doors.
+> - You must have the name and email address of everyone who needs access to your doors.
 
 ## Step 1: Add your sites, buildings and floors
 
@@ -44,11 +44,11 @@ For the full steps, see [Add a device](add-devices.html#add-a-device) and [Impor
 
 ## Step 3: Add users and user groups
 
-Users are the people who open your doors. They get door access through user groups.
+Users are the people who can access your doors. They get door access through user groups.
 
 Add the users first: a group needs at least one member. Then create the groups, so they are ready when you set up access levels in step 4.
 
-To open a door, a user needs both:
+To access a door, a user needs both:
 
 - a credential, such as a PIN or a keycard
 - membership of a user group that has an access level
