@@ -32,9 +32,12 @@ Create a template for each site before you need it, so a roll call starts with o
    3. In **Count people who badged in**, select how far back to count, for example **In the last 4 hours**. To count from a set time each day, select **Since a time of day**, then enter the time. If the roll call runs before that time, counting starts from that time yesterday.
    4. **Timezone** starts at **Account time zone**. Change it only for a site in another timezone.
 3. Click **Next**.
-4. On **Muster Point Doors**, check each door at the place where people gather, such as the door to your assembly area. A badge at one of these doors marks the person **Safe**, even if the door does not open. To find a door, enter part of its name in **Select doors…**.
+4. On **Muster Point Doors**, check each door at the place where people gather, for example **Main Lobby Entrance**. A badge at one of these doors marks the person **Safe**, even if the door does not open. To find a door, enter part of its name in **Select doors…**.
 5. Click **Next**.
-6. On **Entrance Doors**, check each door people come in through, for example **Main Lobby Entrance**. A door you checked as a Muster Point Door is greyed out here: a door can have only one role.
+6. On **Entrance Doors**, check each door people come in through, for example **Finance & Legal Entrance** and **HR & People Ops Entrance**. A door you checked as a Muster Point Door is greyed out here: a door can have only one role.
+
+   ![The Entrance Doors step for Tower A Fire Drill: Finance & Legal Entrance and HR & People Ops Entrance checked, and Main Lobby Entrance greyed out as the Muster Point Door](ui/roll-call/create-a-template/06-entrance-doors.webp)
+
 7. Click **Next**.
 8. On **Notifications**:
    1. (Optional) Under **Select Who To Notify**, check each admin to notify when the roll call starts, for example **Muhammad Hafiz Ismail**. To find someone, enter part of their name or email in **Add users…**.
@@ -94,6 +97,8 @@ Start a roll call in an emergency or a drill. It starts as soon as you select th
    - In the top bar, click the **Start roll call** icon (two people), then select the template, for example **Tower A Fire Drill**.
    - Go to **Reports › Roll Call**, click **Run**, then select the template.
    - Go to **Reports › Roll Call › Templates**, then click the **Run roll call** icon (the play button) on the template's row.
+
+     ![The Templates tab with Tower A Fire Drill: muster point Main Lobby Entrance, 2 entrance doors, 1 person notified, and the Run roll call icon marked](ui/roll-call/start-a-roll-call/01-templates-list.webp)
 
    A template marked **Running** already has a roll call running. Selecting it opens that roll call instead of starting a second one.
 

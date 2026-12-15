@@ -5,6 +5,7 @@ section: Managing people
 order: 1
 summary: Add people to Sentritec One, give them credentials, keep their details up to date and organise them into user groups.
 permission: Users
+checked: live
 ---
 Everyone who opens your doors is a user.
 

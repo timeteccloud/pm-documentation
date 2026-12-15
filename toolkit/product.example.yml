@@ -45,8 +45,9 @@ user_guide_sections:
   - Getting started
   - <Section>
 
-# Optional. The left list shows only guides checked in the live app (front
-# matter checked: live). Leave it out to list every guide.
+# Optional. The left list: checked lists only guides checked in the live app
+# (front matter checked: live); mark lists every guide and labels the others
+# "Not checked". Leave it out to list every guide with no label.
 # user_guide_list: checked
 
 # Optional. The top bar on every guide page and on the docs hub: logo (a file in the product

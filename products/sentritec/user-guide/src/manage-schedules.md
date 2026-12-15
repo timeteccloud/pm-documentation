@@ -5,6 +5,7 @@ section: Doors and access
 order: 2
 summary: Set how each door behaves through the week, change doors on selected dates, and keep the holiday calendars those changes can follow.
 permission: Schedules
+checked: live
 ---
 The Schedules page sets when your doors are open, when they need a credential and when they stay shut. To open it, click **Schedules** in the side menu. The page has three tabs: **Door Schedules**, **Door Exceptions** and **Holidays**.
 
