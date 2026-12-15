@@ -124,7 +124,7 @@
     .topbar .find { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .topbar .find .search { flex: 1 1 auto; }
     .topbar .find .btn.ask {
-      flex: none; display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 12px;
+      flex: none; display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 14px;
       border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink);
       font: inherit; font-size: 13.5px; font-weight: 500; cursor: pointer;
     }
@@ -133,6 +133,7 @@
     .topbar .find .btn.ask:focus { outline: none; }
     .topbar .find .btn.ask:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
     .topbar .acts .btn svg { width: 14px; height: 14px; }
+    .topbar .btn { height: 36px; padding: 0 14px; }
 
     /* ------- Tabs: one per kind of document ------- */
     .tabs {
@@ -529,8 +530,8 @@
         radial-gradient(120% 90% at 15% 0%, rgba(255, 255, 255, .20), transparent 55%),
         linear-gradient(160deg, color-mix(in srgb, var(--brand) 78%, #1b1e2e), color-mix(in srgb, var(--brand) 42%, #0c0e1a));
     }
-    .home-card .hc-art svg { display: block; width: 100%; height: 100%; transition: transform .45s cubic-bezier(.2,.7,.3,1); }
-    .home-card:hover .hc-art svg { transform: scale(1.05); }
+    .home-card .hc-art svg, .home-card .hc-art img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .45s cubic-bezier(.2,.7,.3,1); }
+    .home-card:hover .hc-art svg, .home-card:hover .hc-art img { transform: scale(1.04); }
     .hc-art .wa-paper { fill: #fff; }
     .hc-art .wa-ink { fill: #3F4560; }
     .hc-art .wa-line { fill: #E4E6EE; }
@@ -1503,6 +1504,7 @@
     // =====================================================================
     const DOC_TYPES = [
       {
+        image: '_assets/hub/user-guide.webp',
         id: 'user-guide', name: 'User Guide', art: 'guide',
         desc: 'Step-by-step help for admins',
         empty: {
@@ -1512,6 +1514,7 @@
         },
       },
       {
+        image: '_assets/hub/srs.webp',
         id: 'srs', name: 'SRS', menu: 'SRS (Software Requirement)', art: 'spec',
         desc: 'Software requirement specifications',
         empty: {
@@ -1521,6 +1524,7 @@
         },
       },
       {
+        image: '_assets/hub/mailers.webp',
         id: 'mailers', name: 'Mailer Templates', art: 'mail',
         desc: 'Emails Sentritec One sends',
         empty: {
@@ -1530,6 +1534,7 @@
         },
       },
       {
+        image: '_assets/hub/notifications.webp',
         id: 'notifications', name: 'Notifications', art: 'bell',
         desc: 'Every notification Sentritec One sends',
         empty: {
@@ -1539,6 +1544,7 @@
         },
       },
       {
+        image: '_assets/hub/others.webp',
         id: 'others', name: 'Others', art: 'page',
         desc: 'Reference pages',
         empty: {
@@ -1632,8 +1638,10 @@
         + draw(left, 'left', !!own) + draw(right, 'right', !!own) + draw(front, 'front', false)
         + SPARKLES;
     }
-    // A Home card's picture: the kind's drawing in front, two faint sheets behind.
+    // A Home card's picture: the product's image, else the kind's drawing in front, two faint sheets behind.
     function cardArt(t) {
+      // A product's own picture (image: in its DOC_TYPES entry) wins over the drawing.
+      if (t.image) return `<img src="${escapeHtml(t.image)}" alt="" loading="lazy">`;
       const ghost = (tr) => `<rect width="112" height="150" rx="12" class="hc-ghost" transform="${tr}"/>`;
       return '<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice">'
         + ghost('translate(58 30) rotate(-12 56 75) scale(.9)') + ghost('translate(150 30) rotate(12 56 75) scale(.9)')

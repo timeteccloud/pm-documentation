@@ -11,7 +11,8 @@ its own, which the build leaves exactly as they are:
 
   TEMPLATES   every document the hub lists. Edited by hand, by the agents and
               by toolkit/notifications/build_list.py.
-  DOC_TYPES   the kinds of document and the line describing each.
+  DOC_TYPES   the kinds of document, the line describing each, and (image:)
+              the picture on its Home card; the kind's drawing when not set.
 
 A new product has no index.html yet: the build writes one with an empty
 document list and the shared descriptions.
