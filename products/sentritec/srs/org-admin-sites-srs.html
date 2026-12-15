@@ -471,8 +471,10 @@ html{scroll-padding-top:126px}   /* a jump lands below the top bar and tabs */
 .srs-main .masthead::before,.srs-main .masthead::after,.srs-main section.sec::before,.srs-main section.sec::after{display:none}
 .srs-main .masthead h1{text-align:left;white-space:normal;font-size:32px!important;line-height:1.2;letter-spacing:-.01em;font-weight:700}
 .srs-main .meta-line{text-align:left;font-style:normal;margin-top:10px;font-size:14px}
-/* Confidential at the end of the document, as a guide's Last updated line; printed, at the top of every page. */
+/* The confidentiality note at the end of the document, as a guide's Last updated line;
+   printed, Confidential at the top of every page and the note at the bottom. */
 .srs-main .srs-foot{color:#6b7280;font-size:13px;margin:48px 0 0}
+.srs-main .srs-foot b{font-weight:600;color:#4b5563}
 @media print{.srs-main .srs-foot{display:none}}
 .srs-main .masthead nav.toc,.srs-main .doc-toc{display:none}
 .srs-main section.sec>h2{font-size:24px}
@@ -510,7 +512,8 @@ body.rev-docked .layout{grid-template-columns:256px minmax(0,780px)}
 @media print{.srs-main .title-cp{display:none}}
 /* The left list: an SRS with versions opens and closes them with its arrow, as a guide's sub-pages. */
 @media print{
-  @page{size:A4;margin:16mm 14mm;@top-left{content:"Confidential";font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.08em;color:#6E6B66}}
+  @page{size:A4;margin:16mm 14mm;@top-left{content:"Confidential";font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.08em;color:#6E6B66}
+    @bottom-left{content:"Confidential. For TimeTec internal use only. Do not share it outside TimeTec.";font-family:"Plus Jakarta Sans",sans-serif;font-size:9px;color:#6E6B66}}
   .srs-main .crumbs{display:none}
   .srs-main .masthead nav.toc,.srs-main .doc-toc{display:block}
   .srs-main .wrap{gap:0}
@@ -764,7 +767,7 @@ var t;addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(function
 })();
 </script>
 <script>document.querySelectorAll(".car").forEach(function(car){var track=car.querySelector(".car-track");var slides=track.children.length;var prev=car.querySelector(".car-prev"),next=car.querySelector(".car-next");var dots=car.querySelectorAll(".car-dots span");var i=0;function go(n){i=Math.max(0,Math.min(slides-1,n));track.style.transform="translateX(-"+(i*100)+"%)";prev.disabled=i===0;next.disabled=i===slides-1;dots.forEach(function(d,k){d.classList.toggle("on",k===i)});}prev.addEventListener("click",function(){go(i-1)});next.addEventListener("click",function(){go(i+1)});dots.forEach(function(d,k){d.addEventListener("click",function(){go(k)})});go(0);});</script></div>
-<p class="srs-foot">Confidential</p>
+<p class="srs-foot"><b>Confidential.</b> For TimeTec internal use only. Do not share it outside TimeTec.</p>
 </main>
 <aside class="rail"><nav class="toc" aria-label="On this page"><p><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2 4h1M2 8h1M2 12h1M6 4h8M6 8h8M6 12h8"/></svg>On this page</p><ul><li><a href="#s1">1 Introduction</a><ul class="sub"><li><a href="#n1-1">1.1 Purpose</a></li><li><a href="#n1-2">1.2 Scope</a></li></ul></li><li><a href="#s2">2 System Overview</a><ul class="sub"><li><a href="#n2-1">2.1 Product Perspective</a></li><li><a href="#n2-2">2.2 User Roles</a></li><li><a href="#n2-3">2.3 Assumptions &amp; Constraints</a></li></ul></li><li><a href="#s3">3 Module Specification</a><ul class="sub"><li><a href="#n3-1">3.1 Purpose</a></li><li><a href="#n3-2">3.2 Actors</a></li><li><a href="#frs">3.3 Functional Requirements</a><ul class="sub"><li><a href="#fr-01">FR-01 View sites</a></li><li><a href="#fr-02">FR-02 Add or edit a site</a></li><li><a href="#fr-03">FR-03 View a building</a></li><li><a href="#fr-04">FR-04 Add or edit a building</a></li><li><a href="#fr-05">FR-05 Add or remove a Wi-Fi network</a></li><li><a href="#fr-06">FR-06 Manage floors</a></li><li><a href="#fr-07">FR-07 View a floor plan</a></li><li><a href="#fr-08">FR-08 Place doors on a floor plan</a></li><li><a href="#fr-09">FR-09 Delete a site, building or floor</a></li></ul></li></ul></li></ul></nav>
 </aside>

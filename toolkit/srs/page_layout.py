@@ -45,8 +45,10 @@ html{scroll-padding-top:126px}   /* a jump lands below the top bar and tabs */
 .srs-main .masthead::before,.srs-main .masthead::after,.srs-main section.sec::before,.srs-main section.sec::after{display:none}
 .srs-main .masthead h1{text-align:left;white-space:normal;font-size:32px!important;line-height:1.2;letter-spacing:-.01em;font-weight:700}
 .srs-main .meta-line{text-align:left;font-style:normal;margin-top:10px;font-size:14px}
-/* Confidential at the end of the document, as a guide's Last updated line; printed, at the top of every page. */
+/* The confidentiality note at the end of the document, as a guide's Last updated line;
+   printed, Confidential at the top of every page and the note at the bottom. */
 .srs-main .srs-foot{color:#6b7280;font-size:13px;margin:48px 0 0}
+.srs-main .srs-foot b{font-weight:600;color:#4b5563}
 @media print{.srs-main .srs-foot{display:none}}
 .srs-main .masthead nav.toc,.srs-main .doc-toc{display:none}
 .srs-main section.sec>h2{font-size:24px}
@@ -84,7 +86,8 @@ body.rev-docked .layout{grid-template-columns:256px minmax(0,780px)}
 @media print{.srs-main .title-cp{display:none}}
 /* The left list: an SRS with versions opens and closes them with its arrow, as a guide's sub-pages. */
 @media print{
-  @page{size:A4;margin:16mm 14mm;@top-left{content:"Confidential";font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.08em;color:#6E6B66}}
+  @page{size:A4;margin:16mm 14mm;@top-left{content:"Confidential";font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.08em;color:#6E6B66}
+    @bottom-left{content:"Confidential. For TimeTec internal use only. Do not share it outside TimeTec.";font-family:"Plus Jakarta Sans",sans-serif;font-size:9px;color:#6E6B66}}
   .srs-main .crumbs{display:none}
   .srs-main .masthead nav.toc,.srs-main .doc-toc{display:block}
   .srs-main .wrap{gap:0}
@@ -273,7 +276,7 @@ def compose(product_dir, me, body, srs_css, fonts, toc_items, rail_extra='', tai
 <main class="srs-main srs-scope">
 <div class="crumbs-row"><p class="crumbs"><span>SRS</span><span>{_html.escape(category)}</span></p>{actions}</div>
 <div class="wrap">{body}</div>
-<p class="srs-foot">Confidential</p>
+<p class="srs-foot"><b>Confidential.</b> For TimeTec internal use only. Do not share it outside TimeTec.</p>
 </main>
 <aside class="rail"><nav class="toc" aria-label="On this page"><p>{TOC_ICON}On this page</p><ul>{toc}</ul></nav>
 {rail_extra}</aside>

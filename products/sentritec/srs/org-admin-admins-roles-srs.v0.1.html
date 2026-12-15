@@ -465,8 +465,10 @@ html{scroll-padding-top:126px}   /* a jump lands below the top bar and tabs */
 .srs-main .masthead::before,.srs-main .masthead::after,.srs-main section.sec::before,.srs-main section.sec::after{display:none}
 .srs-main .masthead h1{text-align:left;white-space:normal;font-size:32px!important;line-height:1.2;letter-spacing:-.01em;font-weight:700}
 .srs-main .meta-line{text-align:left;font-style:normal;margin-top:10px;font-size:14px}
-/* Confidential at the end of the document, as a guide's Last updated line; printed, at the top of every page. */
+/* The confidentiality note at the end of the document, as a guide's Last updated line;
+   printed, Confidential at the top of every page and the note at the bottom. */
 .srs-main .srs-foot{color:#6b7280;font-size:13px;margin:48px 0 0}
+.srs-main .srs-foot b{font-weight:600;color:#4b5563}
 @media print{.srs-main .srs-foot{display:none}}
 .srs-main .masthead nav.toc,.srs-main .doc-toc{display:none}
 .srs-main section.sec>h2{font-size:24px}
@@ -504,7 +506,8 @@ body.rev-docked .layout{grid-template-columns:256px minmax(0,780px)}
 @media print{.srs-main .title-cp{display:none}}
 /* The left list: an SRS with versions opens and closes them with its arrow, as a guide's sub-pages. */
 @media print{
-  @page{size:A4;margin:16mm 14mm;@top-left{content:"Confidential";font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.08em;color:#6E6B66}}
+  @page{size:A4;margin:16mm 14mm;@top-left{content:"Confidential";font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.08em;color:#6E6B66}
+    @bottom-left{content:"Confidential. For TimeTec internal use only. Do not share it outside TimeTec.";font-family:"Plus Jakarta Sans",sans-serif;font-size:9px;color:#6E6B66}}
   .srs-main .crumbs{display:none}
   .srs-main .masthead nav.toc,.srs-main .doc-toc{display:block}
   .srs-main .wrap{gap:0}
@@ -715,7 +718,7 @@ body.rev-docked .layout{grid-template-columns:256px minmax(0,780px)}
 <p class="ui-label">BUSINESS RULES &amp; EDGE CASES</p><div style="overflow-x:auto"><table class="sub br"><thead><tr><th>ID</th><th>Rule</th><th>Behaviour</th></tr></thead><tbody><tr><td><span id="br-22">BR-22</span></td><td>A change to a role applies to its holders at once</td><td>An admin holding the role gets the new permissions on the next page they open. They are not signed out and are not asked to sign in again.</td></tr><tr><td><span id="br-23">BR-23</span></td><td>Deleting a role is confirmed first</td><td>Deleting cannot be undone.</td></tr><tr><td><span id="br-24">BR-24</span></td><td>Deleting a held role settles what happens to its admins</td><td>The confirmation names how many admins hold the role and offers two outcomes. <b>Delete</b> is refused until one is chosen, so an admin is never left without a role.<ul><li><b>Move to another role</b> &mdash; the admins hold the role chosen here as soon as the delete completes, and keep portal access throughout.</li><li><b>Remove their portal access</b> &mdash; the admins can no longer sign in. They remain users in Users, with their door access and credentials.</li></ul></td></tr><tr><td><span id="br-25">BR-25</span></td><td>A new permission is granted to every existing role</td><td>When a permission is added to the portal, every role already saved grants it. Withholding it from a role means opening that role and unchecking it.</td></tr></tbody></table></div>
 </div></section>
 </div>
-<p class="srs-foot">Confidential</p>
+<p class="srs-foot"><b>Confidential.</b> For TimeTec internal use only. Do not share it outside TimeTec.</p>
 </main>
 <aside class="rail"><nav class="toc" aria-label="On this page"><p><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2 4h1M2 8h1M2 12h1M6 4h8M6 8h8M6 12h8"/></svg>On this page</p><ul><li><a href="#s1">1 Introduction</a><ul class="sub"><li><a href="#n1-1">1.1 Purpose</a></li><li><a href="#n1-2">1.2 Scope</a></li></ul></li><li><a href="#s2">2 System Overview</a><ul class="sub"><li><a href="#n2-1">2.1 Product Perspective</a></li><li><a href="#n2-2">2.2 User Roles</a></li><li><a href="#n2-3">2.3 Assumptions &amp; Constraints</a></li></ul></li><li><a href="#s3">3 Module Specification</a><ul class="sub"><li><a href="#n3-1">3.1 Purpose</a></li><li><a href="#n3-2">3.2 Actors</a></li><li><a href="#frs">3.3 Functional Requirements</a><ul class="sub"><li><a href="#fr-01">FR-01 View admin list</a></li><li><a href="#fr-02">FR-02 Add / edit admin</a></li><li><a href="#fr-03">FR-03 Resend invitation / revoke access / delete admin</a></li><li><a href="#fr-04">FR-04 View roles list</a></li><li><a href="#fr-05">FR-05 Create role</a></li><li><a href="#fr-06">FR-06 Assign role</a></li><li><a href="#fr-07">FR-07 Edit / delete role</a></li></ul></li></ul></li></ul></nav>
 </aside>

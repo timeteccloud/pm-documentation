@@ -368,8 +368,10 @@ html{scroll-padding-top:126px}   /* a jump lands below the top bar and tabs */
 .srs-main .masthead::before,.srs-main .masthead::after,.srs-main section.sec::before,.srs-main section.sec::after{display:none}
 .srs-main .masthead h1{text-align:left;white-space:normal;font-size:32px!important;line-height:1.2;letter-spacing:-.01em;font-weight:700}
 .srs-main .meta-line{text-align:left;font-style:normal;margin-top:10px;font-size:14px}
-/* Confidential at the end of the document, as a guide's Last updated line; printed, at the top of every page. */
+/* The confidentiality note at the end of the document, as a guide's Last updated line;
+   printed, Confidential at the top of every page and the note at the bottom. */
 .srs-main .srs-foot{color:#6b7280;font-size:13px;margin:48px 0 0}
+.srs-main .srs-foot b{font-weight:600;color:#4b5563}
 @media print{.srs-main .srs-foot{display:none}}
 .srs-main .masthead nav.toc,.srs-main .doc-toc{display:none}
 .srs-main section.sec>h2{font-size:24px}
@@ -407,7 +409,8 @@ body.rev-docked .layout{grid-template-columns:256px minmax(0,780px)}
 @media print{.srs-main .title-cp{display:none}}
 /* The left list: an SRS with versions opens and closes them with its arrow, as a guide's sub-pages. */
 @media print{
-  @page{size:A4;margin:16mm 14mm;@top-left{content:"Confidential";font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.08em;color:#6E6B66}}
+  @page{size:A4;margin:16mm 14mm;@top-left{content:"Confidential";font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.08em;color:#6E6B66}
+    @bottom-left{content:"Confidential. For TimeTec internal use only. Do not share it outside TimeTec.";font-family:"Plus Jakarta Sans",sans-serif;font-size:9px;color:#6E6B66}}
   .srs-main .crumbs{display:none}
   .srs-main .masthead nav.toc,.srs-main .doc-toc{display:block}
   .srs-main .wrap{gap:0}
@@ -617,7 +620,7 @@ from 09:00 to 18:00, the hours where both schedules allow it.</p>
 </section>
 <section class="sec" id="changelog"><h2><span class="num">A</span>Revision history</h2><p class="body">Every change since this document was confirmed, newest first. In the current version, added or changed words are <mark class="chg chg-key">highlighted</mark>, and removed words are <del class="chg-del chg-key">struck through</del>.</p><p class="rev-ver">v0.1</p><div style="overflow-x:auto"><table class="sub rev"><thead><tr><th>Date</th><th>Changed</th><th>Note</th></tr></thead><tbody><tr id="chg-1"><td>15/12/2026, 01:52 PM</td><td><a href="#s1">Access Control Structure How is access organised? Access is never granted one pe</a></td><td><ul class="rev-points"><li>Section numbers removed</li><li>references to other sections now name the section</li></ul></td></tr><tr><td>15/12/2026, 01:52 PM</td><td><a href="#s2">How Users Get Access How does a person get in? The structure in Access Control S</a></td><td><ul class="rev-points"><li>Section numbers removed</li><li>references to other sections now name the section</li></ul></td></tr><tr><td>15/12/2026, 01:52 PM</td><td><a href="#s3">When &amp; Where Users Can Unlock Doors When and where does a credential work? Where</a></td><td><ul class="rev-points"><li>Section numbers removed</li><li>references to other sections now name the section</li></ul></td></tr><tr><td>15/12/2026, 01:52 PM</td><td><a href="#fig-5">Figure 5</a></td><td><ul class="rev-points"><li>Section numbers removed</li><li>references to other sections now name the section</li></ul></td></tr><tr><td>15/12/2026, 01:52 PM</td><td><a href="#s4">Door States What state is a door in? A door is always in exactly one state, set </a></td><td><ul class="rev-points"><li>Section numbers removed</li><li>references to other sections now name the section</li></ul></td></tr><tr><td>15/12/2026, 01:52 PM</td><td><a href="#s5">Schedules Which schedule does what? Two kinds of schedule are written in the sam</a></td><td><ul class="rev-points"><li>Section numbers removed</li><li>references to other sections now name the section</li></ul></td></tr></tbody></table></div></section>
 </div>
-<p class="srs-foot">Confidential</p>
+<p class="srs-foot"><b>Confidential.</b> For TimeTec internal use only. Do not share it outside TimeTec.</p>
 </main>
 <aside class="rail"><nav class="toc" aria-label="On this page"><p><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2 4h1M2 8h1M2 12h1M6 4h8M6 8h8M6 12h8"/></svg>On this page</p><ul><li><a href="#s1">Access Control Structure</a></li><li><a href="#s2">How Users Get Access</a></li><li><a href="#s3">When &amp; Where Users Can Unlock Doors</a></li><li><a href="#s4">Door States</a></li><li><a href="#s5">Schedules</a></li><li><a href="#changelog">A Revision history</a></li></ul></nav>
 </aside>
