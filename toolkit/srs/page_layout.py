@@ -267,6 +267,7 @@ def compose(product_dir, me, body, srs_css, fonts, toc_items, rail_extra='', tai
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{_html.escape(label)} | SRS | {_html.escape(hub_name)}</title>
+<!-- Built by the SRS generator with toolkit/srs/. Edit the generator, not this page. -->
 {_bg.ICON}{fonts}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
 <style>{srs_vars}
