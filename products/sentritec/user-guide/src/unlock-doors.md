@@ -6,6 +6,7 @@ parent: manage-doors-and-access-levels
 order: 3
 summary: "Let someone in without a credential: unlock a door from Sentritec One or from the Sentritec Pass app."
 permission: Doors / Access Levels
+checked: live
 ---
 
 ## Unlock a door from Sentritec One

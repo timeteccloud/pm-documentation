@@ -6,6 +6,7 @@ parent: manage-doors-and-access-levels
 order: 6
 summary: Create lockdown scenarios, and activate and release a lockdown.
 permission: Doors / Access Levels
+checked: live
 ---
 
 ## Create a lockdown scenario
@@ -28,6 +29,8 @@ Create a lockdown scenario before an incident, so nobody has to decide during on
       - **Can unlock doors** (optional)
 
       To give a field the same groups as **Can activate lockdown**, click the copy icon beside it.
+
+   ![The Create Lockdown Scenario dialog for Finance Floor Lockdown, with its emergency message and Finance & Legal Entrance checked](ui/manage-doors-and-access-levels/create-a-lockdown-scenario/04-create-lockdown-scenario.webp)
 3. Click **Create**. It is greyed out until **Can activate lockdown** and **Can deactivate lockdown** each have a group.
    *The scenario is not active until you activate it.*
 
@@ -63,6 +66,9 @@ Activate a lockdown during an incident, to lock the scenario's doors. Release it
 
 2. In the **Activate Lockdown** dialog, which lists each site with its number of doors, click **Activate**.
    *The page reloads. The header at the top of every page turns red. It shows **Lockdown**, the scenario's name, its number of locked doors, the emergency message and **Release**.*
+
+   ![The red header during Finance Floor Lockdown: Lockdown, the scenario's name, 1 door locked, the emergency message and Release](ui/manage-doors-and-access-levels/activate-and-release-a-lockdown/02-lockdown-header.webp)
+
 3. To end the lockdown, do one of the following:
    - In the header, click **Release**, then click **Release** in the **Release Lockdown** dialog.
    - On the Lockdowns tab, click **Release** in the scenario's panel, then click **Release** in the **Release Lockdown** dialog.
