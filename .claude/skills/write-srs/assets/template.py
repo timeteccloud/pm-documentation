@@ -123,12 +123,36 @@ MODULE_INTRO = (
 # relationship with real demo-data names (the house style's example person,
 # a real group or place), never a screen mock-up. Draw it in
 # products/<product>/srs/_concept_figures.py with the
-# shared helpers so every SRS matches: ink #191919 icons, indigo #8389B5
+# shared helpers so every SRS matches: ink #191919 icons, the product's colour (C["chrome_soft"]) for
 # containers, grey #CFCBC2 arrows, IBM Plex Mono column labels
 # (letter-spacing 2). Captions are plain text (they are escaped): write &,
 # not &amp;. The build warns when the list is empty.
 CONCEPT_FIGURES = [
-    # ('<svg viewBox="0 0 720 300" ...>...</svg>', 'what the figure shows'),
+    # A placeholder: replace it with the module's own figure, drawn with the
+    # helpers in products/<product>/srs/_concept_figures.py.
+    ('<svg viewBox="0 0 720 260" xmlns="http://www.w3.org/2000/svg" role="img" '
+     'aria-label="[ One sentence saying what the figure shows ]" font-family="IBM Plex Sans, sans-serif" '
+     'style="min-width:0">'
+     '<g font-family="IBM Plex Mono, monospace" font-size="12" letter-spacing="2" fill="#6E6B66" text-anchor="middle">'
+     '<text x="90" y="30">[ WHO ]</text><text x="360" y="30">[ WHAT ]</text><text x="610" y="30">[ WHAT IT REACHES ]</text></g>'
+     '<circle cx="90" cy="112" r="11" fill="#191919"/><path d="M73 148 a17 17 0 0 1 34 0 z" fill="#191919"/>'
+     '<text x="90" y="172" text-anchor="middle" font-size="13" font-weight="600" fill="#191919">[ Person ]</text>'
+     '<path d="M130 130 H272" stroke="#CFCBC2" stroke-width="2"/>'
+     '<text x="200" y="120" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" '
+     'letter-spacing="1.5" fill="#6E6B66">[ HAS ]</text>'
+     f'<rect x="272" y="104" width="176" height="52" rx="8" fill="#fff" stroke="{C["chrome_soft"]}" stroke-width="2"/>'
+     '<text x="360" y="127" text-anchor="middle" font-size="13" fill="#191919">[ The thing ]</text>'
+     '<text x="360" y="145" text-anchor="middle" font-size="11" fill="#6E6B66">[ what it is, in a few words ]</text>'
+     '<g stroke="#CFCBC2" stroke-width="2" fill="none"><path d="M448 130 L540 72"/><path d="M448 130 L540 130"/>'
+     '<path d="M448 130 L540 188"/></g>'
+     '<text x="476" y="74" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" '
+     'letter-spacing="1.5" fill="#6E6B66">[ GIVES ]</text>'
+     '<g fill="#fff" stroke="#191919" stroke-width="2"><rect x="540" y="52" width="140" height="40" rx="6"/>'
+     '<rect x="540" y="110" width="140" height="40" rx="6"/><rect x="540" y="168" width="140" height="40" rx="6"/></g>'
+     '<g font-size="12.5" fill="#191919" text-anchor="middle"><text x="610" y="77">[ One ]</text>'
+     '<text x="610" y="135">[ Two ]</text><text x="610" y="193">[ Three ]</text></g>'
+     '<text x="610" y="232" text-anchor="middle" font-size="14" fill="#6E6B66">…</text></svg>',
+     '[ What the figure shows ]'),
 ]
 _ul =lambda items: '<ul>' + ''.join(f'<li>{x}</li>' for x in items) + '</ul>'
 ACTORS = [
