@@ -1,10 +1,9 @@
 # User guide format rules
 
-**Job:** how every guide is put together: its parts, their order, the heading
-levels and a step's shape. **Read:** in full, before any change to a guide.
-Wording is in `writing-rules.md`; what to write for a change, and the layout of
-each part (task, callout, troubleshooting …), is in `content-types.md`; the
-Markdown is in `markdown.md`.
+**Job:** how every guide is put together: its parts and the layout of each,
+their order, the heading levels and a step's shape. **Read:** in full, before any change to a guide.
+Wording is in `writing-rules.md`; what to write for a change is in
+`content-types.md`; the Markdown is in `markdown.md`.
 
 ## One guide per side menu page, one section per task
 
@@ -59,9 +58,8 @@ When, then what happens as a result. Not a list of the steps.
 - To add a task to a page that already has a guide, add a section to that
   guide, never a new guide.
 
-Getting started guides and concept pages (`How … works`, see `content-types.md`)
-are the exceptions to one guide per page. Each part's
-layout is in `content-types.md`.
+Getting started guides and concept pages (`How … works`) are the exceptions to
+one guide per page. The layout of each part is in "The parts of a guide" below.
 
 ## A guide split into sub-pages
 
@@ -115,3 +113,188 @@ export it). Length alone is not a reason.
 - A field step names the field and what to enter:
   `In **Email**, enter the person's work email.`
 - Optional steps start with `(Optional)`.
+
+## The parts of a guide
+
+### Guide
+
+One per side menu page. Start from `assets/template.md`; the parts and their
+order are at the top of this file.
+Model: `products/sentritec/user-guide/src/add-users.md`.
+
+### Task
+
+One `###` section: one thing the reader does, named as a verb phrase.
+
+```markdown
+### Add a user
+
+When the reader does this, then what happens as a result (what changes,
+what stays, what is sent, how to undo it).
+
+> **Important:** Prerequisites:
+> - Only what this task needs beyond the page's permission.
+
+1. Go to **Users › User**, then click **Add User**.
+2. …
+```
+
+It goes under the `##` group for what the reader is doing (`Add users`, `Look
+after users`). Then, only if needed: a Next line, then Troubleshooting. Model:
+`add-users.md`, "Add a user".
+
+### Getting started guide
+
+For a topic a new admin needs before any one page: signing in, finding the way
+round, the first-day setup order, their own profile. It has one goal and plain
+`##` sections instead of tasks, and its screenshots go in `ui/<guide>/`.
+
+It never repeats a page's task: it says what the step is for in a sentence and
+links the page's guide
+(`[Users and user groups](manage-users-and-user-groups.html#add-a-user)`).
+A page with no guide yet is named without a link.
+Model: `sign-in-to-sentritec-one.md`.
+
+### What the reader needs
+
+What a reader needs before they start goes where they need it:
+
+- **The permission** the page needs: one `permission:` line in the front
+  matter. The build shows it under the summary, worded the same on every page
+  (`You need <top admin role>, or a role that includes permission on <module>.`).
+- **What one task needs** (data that must exist, a device that must be online):
+  a `> **Important:** Prerequisites:` box at the start of that task.
+- **What every task on the page needs**, beyond the permission: one
+  `> **Important:** Prerequisites:` box at the end of the overview, before the first
+  `##`. On a guide split into sub-pages, put it in each task that needs it
+  instead, since a reader may land on a sub-page.
+
+The wording (`Prerequisites:`, who to ask) is in `writing-rules.md`.
+Model: `manage-temporary-keys.md`.
+
+### Callouts
+
+The bold label is not printed, so the first words must make sense on their own.
+
+| Callout | Use it for |
+| --- | --- |
+| `> **Note:** …` | A fact that saves the reader time or a mistake, or a pointer to another guide |
+| `> **Important:** …` | Something that blocks the task or changes its result if missed: a prerequisite, a limit, a field that cannot be changed later |
+| `> **Warning:** …` | An action that cannot be undone, or one that removes someone's access. Every permanent delete gets one |
+
+Model of a Warning: `look-after-devices.md`, "Decommission a device".
+
+### Download card
+
+When a task starts from a file the app provides (a CSV template), offer the
+same file right after the task's `Prerequisites:` box, so the reader can
+prepare it before opening the product. List the files on their own, one per line, never
+inside a sentence; the build turns the list into cards.
+
+```markdown
+- [users_template.csv](files/users_template.csv) - Import many people at once
+```
+
+The copies in `products/<product>/user-guide/files/` are read from the code by
+`python toolkit/user-guide/export_csv_templates.py products/<product>`, never
+retyped. Run it again when a template changes, and add a new template to
+`csv_templates:` in `product.yml`.
+Model: `add-users.md`, "Import users from a CSV file".
+
+### Branching steps
+
+When the steps differ by a choice, a role, a portal or an app.
+
+```markdown
+2. Do one of the following:
+
+   #### Option A: Add a door to an access level
+   1. …
+
+   #### Option B: Give a user group an access level
+   1. …
+
+3. Click **Save**.
+```
+
+- Keep the shared steps in the main numbered list; go back to it once the
+  paths meet again.
+- Each path gets a `#### Option A: …` heading, or one named for where it
+  happens (`#### In Sentritec Pass`, `#### In Sentritec One`). Never an "if …
+  otherwise …" sentence.
+- Mark the usual path `(Recommended)` only when the product recommends it.
+
+Model: `manage-access-levels.md`, "Change an access level's doors or user groups".
+
+### Troubleshooting
+
+After the task's steps and its Next line, for a problem readers often hit.
+
+```markdown
+#### Troubleshooting
+
+**The person did not receive the invitation email**
+
+- **Cause:** The email went to their spam folder, or the address has a typo.
+- **Solution:**
+  1. Open the person's profile and check **Email**.
+  2. Click **Resend invitation**.
+```
+
+- Write each problem as a bold line, the way the reader would say it ("I
+  can't see the Delete button"), or as the exact error text the screen shows.
+- Give the **Cause** before the **Solution**, in one sentence. When the screen
+  can show several messages, list them under the Cause, one per line.
+- A Solution with more than one action is numbered steps.
+- Only list causes the product can produce. A cause comes from the code, the
+  same as every step.
+
+Model: `add-users.md`, "Add a user".
+
+### Concept page
+
+A page that explains how things relate, so the guides can stay steps. It has
+no tasks and no permission line: short sections, each one or two sentences
+and a figure, then where to set each thing.
+
+- **When:** an explanation of how things relate (who can open what, which
+  setting wins) runs past about three sentences, or more than one guide needs
+  it. A paragraph of "A is a set of B that C…" or "both X and Y must…" is the
+  sign.
+- **Where:** one per section at most, listed first in it (`order: 0`), titled
+  `How <something> works`. Start from `assets/template-concept.md`.
+- **Linked from** every guide that needs it, with one sentence or a Note:
+  `Not sure who can open a door, or when? See [How door access works](…).`
+  The guides do not repeat the explanation.
+- **Figures:** one idea per figure, real names from the demo data and the
+  product's example person, a short title as the caption, the full
+  description in the figure's `aria-label`. How to draw one: `markdown.md`,
+  Concept figures.
+- A guide with sub-pages also opens with one figure when its parts relate to
+  each other (a site holds buildings, a building holds floors, a door sits on
+  a floor): the reader sees the whole module before choosing a sub-page. It
+  shows how the parts fit, not the steps, and does not repeat a concept page's
+  figure; link to the concept page instead.
+
+Model: `how-door-access-works.md`.
+
+### Next
+
+When a task leaves the reader something to do, end the steps with one **Next:**
+line, before Troubleshooting. Leave it out when there is nothing to do next.
+
+```markdown
+**Next:** give the person a credential. See [Give a user a credential](…).
+```
+
+Model: `add-users.md`, "Add a user".
+
+### A fact the screen does not show
+
+Put it where the reader needs it:
+
+- About one control: in the step that uses it.
+  **Use:** `Turn on **Overwrite existing users**. It never removes a group.`
+- A problem readers run into: a Troubleshooting entry.
+
+Leave out a fact the screen or the steps already show.

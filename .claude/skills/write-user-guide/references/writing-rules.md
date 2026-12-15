@@ -91,7 +91,7 @@ The sentences under a task's heading, before the steps.
   what stays, what is sent and to whom, and how to undo it if it can be undone.
   One or two sentences; every fact comes from the code.
 - An action that cannot be undone is said once, in its **Warning:** callout
-  (see `content-types.md`), not again in the opening.
+  (see `format-rules.md`, Callouts), not again in the opening.
 - A task the reader can do more than one way lists the ways (see "Choices").
   That is not a list of the steps.
 - Never list what the steps contain. The reader sees them a few lines down.
