@@ -13,3 +13,4 @@ __pycache__/
 
 # Built by toolkit/srs/build_skill_zip.py when needed; never committed
 write-srs-skill.zip
+.srs-template-preview/

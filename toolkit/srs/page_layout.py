@@ -196,12 +196,13 @@ def compose(product_dir, me, body, srs_css, fonts, toc_items, rail_extra='', tai
     version_page()); the latest otherwise."""
     _bg.configure(_bg.Path(product_dir) / 'user-guide')
     product = _bg.Product(product_dir)
-    docs = _bp.documents(_bg.Path(product_dir) / 'index.html', 'srs')
     if os.environ.get('SRS_TEMPLATE_PREVIEW'):
         # The skill's template preview (build_template_preview.py): the template
-        # alone, not the product's SRSs.
+        # alone, in a neutral product.
         docs = [{'file': me, 'label': title or 'Template', 'category': 'Template',
                  'description': '', 'page': True}]
+    else:
+        docs = _bp.documents(_bg.Path(product_dir) / 'index.html', 'srs')
 
     def href(d):
         # A page of its own (page: true in TEMPLATES) opens itself; the others open in the hub.
