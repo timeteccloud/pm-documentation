@@ -18,6 +18,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from lucide import icon  # noqa: E402
 
 MARK = (Path(__file__).resolve().parent / 'otus-mark.svg').read_text(encoding='utf-8').strip()
+# Cropped to the owl itself (the file leaves room on the right for its
+# thinking dots), so it sits in the middle of a round avatar.
+MARK = MARK.replace('viewBox="5.5 8 318 224.5"', 'viewBox="16 42 208 178"', 1)
 
 SPARKLE = icon('sparkles')
 
@@ -64,7 +67,7 @@ background:var(--bg,#fff);border-left:1px solid var(--line,#e6e8ec);box-shadow:-
 body.otus-open{margin-right:420px}
 .otus-head{position:relative;flex:none;display:flex;align-items:center;gap:12px;height:76px;padding:0 14px 0 18px;background:var(--soft,#f6f7f9);border-bottom:1px solid var(--line,#e6e8ec)}
 .otus-av{position:relative;flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#e9eaf1}
-.otus-av svg{display:block;width:38px;height:auto;transform:translate(2px,1px)}
+.otus-av svg{display:block;width:32px;height:auto}
 .otus-dot{position:absolute;right:-1px;bottom:1px;width:12px;height:12px;border-radius:50%;background:#16a34a;border:2px solid var(--soft,#f6f7f9)}
 .otus-title{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
 .otus-title b{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600}
@@ -81,7 +84,7 @@ body.otus-open{margin-right:420px}
 .otus-hello{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;color:var(--muted,#5d6472)}
 .otus-hello p{margin:0}
 .otus-big{display:grid;place-items:center;width:120px;height:120px;border-radius:50%;background:var(--brand-soft,#f1f1f6);margin-bottom:14px}
-.otus-big svg{width:84px;height:auto}
+.otus-big svg{width:70px;height:auto}
 .otus-hi{font-size:20px;font-weight:600;color:var(--ink,#1d2330)}
 .otus-qs{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:20px}
 .otus-q{max-width:100%;text-align:left;padding:10px 14px;border:0;border-radius:12px;background:var(--brand-soft,#f1f1f6);color:var(--ink,#1d2330);font:inherit;font-size:13.5px;line-height:1.45;cursor:pointer}
