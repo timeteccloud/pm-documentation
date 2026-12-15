@@ -655,11 +655,11 @@
 </svg></a>
       <div class="find">
       <div class="search" id="search" role="search">
-        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13.5 13.5 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         <input type="search" id="search-input" placeholder="Search…" aria-label="Search the documents" autocomplete="off" spellcheck="false">
         <kbd>Ctrl</kbd><kbd>K</kbd>
         <div class="results" id="search-results" hidden></div>
-      </div><button type="button" class="btn ask" id="otus-open" aria-controls="otus" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2c.6 3.9 2.1 5.4 6 6-3.9.6-5.4 2.1-6 6-.6-3.9-2.1-5.4-6-6 3.9-.6 5.4-2.1 6-6z" fill="currentColor"/></svg>Ask</button>
+      </div><button type="button" class="btn ask" id="otus-open" aria-controls="otus" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg>Ask</button>
       </div>
       <div class="acts"><a class="btn login" href="https://app.sentritec.io/login">Log In</a></div>
     </header>
@@ -1657,8 +1657,7 @@
 
     // ------- Tabs: Home, then each kind that has a document -------
     const TAB_TYPES = DOC_TYPES.filter((t) => liveIn(t.id).length);
-    tabsEl.innerHTML = '<a class="all" href="../../hub/index.html"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 5 7.5 10l5 5"'
-      + ' fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>All products</a>'
+    tabsEl.innerHTML = '<a class="all" href="../../hub/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>All products</a>'
       + '<span class="sep" aria-hidden="true"></span>'
       + '<button type="button" role="tab" data-folder="welcome">Home</button>'
       + TAB_TYPES.map((t) => `<button type="button" role="tab" data-folder="${escapeHtml(t.id)}"`
@@ -1718,8 +1717,7 @@
             + `<span class="hc-name">${escapeHtml(t.name)}</span>`
             + (t.desc ? `<span class="hc-desc">${escapeHtml(t.desc)}</span>` : '')
             + `<span class="hc-count">${n} ${n === 1 ? 'document' : 'documents'}`
-            + '<svg viewBox="0 0 20 20"><path d="M4 10h11M11 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"'
-            + ' stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></button>';
+            + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></span></button>';
         }).join('');
       }
       toolbarTitle.textContent = type.name;
@@ -2353,9 +2351,9 @@
   </svg><i class="otus-dot" aria-hidden="true"></i></span>
 <div class="otus-title"><b>Otus <span class="otus-beta">Beta</span></b><small>AI Assistant</small></div>
 <div class="otus-tools">
-<button type="button" class="otus-x" id="otus-history" aria-label="History" title="History" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 6v4.2l2.6 1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-<button type="button" class="otus-x" id="otus-close" aria-label="Close panel" title="Close panel (Esc)"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12.5 4v12" stroke="currentColor" stroke-width="1.7"/><path d="m7 8.2 1.8 1.8L7 11.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-<button type="button" class="otus-x" id="otus-new" aria-label="New chat" title="New chat"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10a5.5 5.5 0 1 0 1.7-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M4 3.5V7h3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button type="button" class="otus-x" id="otus-history" aria-label="History" title="History" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></button>
+<button type="button" class="otus-x" id="otus-close" aria-label="Close panel" title="Close panel (Esc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/><path d="m8 9 3 3-3 3"/></svg></button>
+<button type="button" class="otus-x" id="otus-new" aria-label="New chat" title="New chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button>
 </div>
 <div class="otus-pop" id="otus-pop" hidden><p>Past chats appear here.</p></div></div>
 <div class="otus-body" id="otus-body">
@@ -2373,7 +2371,7 @@
 <div class="otus-qs"><button type="button" class="otus-q">How do I add a user and give them a keycard?</button><button type="button" class="otus-q">How do I set the hours a door unlocks on its own?</button><button type="button" class="otus-q">How do I give a visitor a temporary key?</button></div>
 </div>
 <form class="otus-ask" id="otus-form"><textarea id="otus-input" rows="2" placeholder="Ask, search, or explain…" aria-label="Ask Otus"></textarea>
-<div class="otus-foot"><span><kbd>Ctrl</kbd><kbd>I</kbd> to open or close</span><button type="submit" class="otus-send" aria-label="Send"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4M5 9l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></form>
+<div class="otus-foot"><span><kbd>Ctrl</kbd><kbd>I</kbd> to open or close</span><button type="submit" class="otus-send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button></div></form>
 </aside>
 <style>
 .otus{position:fixed;top:0;right:0;bottom:0;z-index:60;width:420px;max-width:100vw;display:flex;flex-direction:column;

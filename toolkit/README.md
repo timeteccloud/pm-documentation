@@ -12,6 +12,7 @@ from are in the skills that use them (`.claude/skills/<skill>/references/` and
 | --- | --- | --- |
 | `product.py` | Reads a product's `product.yml`. Every other tool uses it. | — |
 | `hub/build_hub.py`, `hub/hub.html` | Builds a product's docs hub (`index.html`) from the one shared hub. The product's own document list (`TEMPLATES`) and section descriptions (`DOC_TYPES`) are kept as they are. | `name`, `hub: name`, `hub: logo`, `user_guide_header`, `theme: brand`, `theme: hub-soft` |
+| `lucide.py` | The Lucide icons the live app uses (lucide-react), for every icon the guides, the hubs and the Otus panel draw. Add an icon by copying its shapes from lucide.dev. | — |
 | `assistant/otus_panel.py`, `assistant/otus-mark.svg` | Otus, the docs assistant: the Ask button beside the search and the panel it opens on the right, on the hub and every guide. The interface only: it is not connected to the Otus agent yet. | `user_guide_header: ask: otus`, `otus_suggestions` |
 | `hub/build_main_hub.py`, `hub/main.html`, `hub/main.yml` | Builds the main docs hub (`hub/index.html`): a card per product, a filter by category and a search across every product's documents. `main.yml` holds the main hub's address and the products not in this repo yet. | `name`, `hub: name`, `hub: summary`, `hub: category`, `hub: url`, `hub: icon`, `theme: brand` |
 | `user-guide/build_guides.py` | Builds the user guides from Markdown into HTML pages, and stops on a banned word. | `user_guide_sections`, `theme: brand` |

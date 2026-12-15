@@ -11,12 +11,15 @@ A product turns it on with `user_guide_header: ask: otus` in product.yml and
 lists its suggested questions under `otus_suggestions:`.
 """
 import html
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from lucide import icon  # noqa: E402
 
 MARK = (Path(__file__).resolve().parent / 'otus-mark.svg').read_text(encoding='utf-8').strip()
 
-SPARKLE = ('<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2c.6 3.9 2.1 5.4 6 6-3.9.6-5.4 2.1-6 6'
-           '-.6-3.9-2.1-5.4-6-6 3.9-.6 5.4-2.1 6-6z" fill="currentColor"/></svg>')
+SPARKLE = icon('sparkles')
 
 
 def ask_button():
@@ -38,9 +41,9 @@ def panel(questions):
 <div class="otus-head"><span class="otus-av">{MARK}<i class="otus-dot" aria-hidden="true"></i></span>
 <div class="otus-title"><b>Otus <span class="otus-beta">Beta</span></b><small>AI Assistant</small></div>
 <div class="otus-tools">
-<button type="button" class="otus-x" id="otus-history" aria-label="History" title="History" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 6v4.2l2.6 1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-<button type="button" class="otus-x" id="otus-close" aria-label="Close panel" title="Close panel (Esc)"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12.5 4v12" stroke="currentColor" stroke-width="1.7"/><path d="m7 8.2 1.8 1.8L7 11.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-<button type="button" class="otus-x" id="otus-new" aria-label="New chat" title="New chat"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10a5.5 5.5 0 1 0 1.7-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M4 3.5V7h3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button type="button" class="otus-x" id="otus-history" aria-label="History" title="History" aria-expanded="false">{icon('clock')}</button>
+<button type="button" class="otus-x" id="otus-close" aria-label="Close panel" title="Close panel (Esc)">{icon('panel-right-close')}</button>
+<button type="button" class="otus-x" id="otus-new" aria-label="New chat" title="New chat">{icon('rotate-ccw')}</button>
 </div>
 <div class="otus-pop" id="otus-pop" hidden><p>Past chats appear here.</p></div></div>
 <div class="otus-body" id="otus-body">
@@ -48,7 +51,7 @@ def panel(questions):
 <div class="otus-qs">{chips}</div>
 </div>
 <form class="otus-ask" id="otus-form"><textarea id="otus-input" rows="2" placeholder="Ask, search, or explain…" aria-label="Ask Otus"></textarea>
-<div class="otus-foot"><span><kbd>Ctrl</kbd><kbd>I</kbd> to open or close</span><button type="submit" class="otus-send" aria-label="Send"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4M5 9l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></form>
+<div class="otus-foot"><span><kbd>Ctrl</kbd><kbd>I</kbd> to open or close</span><button type="submit" class="otus-send" aria-label="Send">{icon('arrow-up')}</button></div></form>
 </aside>
 <style>{CSS}</style>
 <script>{JS}</script>'''

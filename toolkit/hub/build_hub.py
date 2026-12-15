@@ -44,6 +44,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from product import Product  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'user-guide'))
 from build_guides import link_colour  # noqa: E402
+from lucide import icon  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'assistant'))
 import otus_panel  # noqa: E402
 
@@ -119,9 +120,7 @@ def topbar_acts(product):
     login = product.setting('user_guide_header', 'login')
     out = ''
     if ask:
-        out += (f'<a class="btn ask" href="{html.escape(ask)}"><svg viewBox="0 0 20 20" aria-hidden="true"><path '
-                'd="M10 2c.6 3.9 2.1 5.4 6 6-3.9.6-5.4 2.1-6 6-.6-3.9-2.1-5.4-6-6 3.9-.6 5.4-2.1 6-6z" '
-                'fill="currentColor"/></svg>Ask</a>')
+        out += f'<a class="btn ask" href="{html.escape(ask)}">{icon("sparkles")}Ask</a>'
     if login:
         out += f'<a class="btn login" href="{html.escape(login)}">Log In</a>'
     return out

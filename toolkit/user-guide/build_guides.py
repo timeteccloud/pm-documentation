@@ -37,6 +37,7 @@ ALLOW = '<!-- guide-style: ok -->'
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from product import Product  # noqa: E402  the shared product.yml reader
+from lucide import icon  # noqa: E402  the Lucide icons the live app uses
 
 RULES_DIR = Path(__file__).resolve().parents[2] / '.claude' / 'skills' / 'write-user-guide' / 'references'
 
@@ -997,8 +998,7 @@ def tabs_html(product):
     main = build_hub.main_hub_url(product)
     if not re.match(r'[a-z]+:|/', main):
         main = '../' + main                     # a path from user-guide/, one folder deeper
-    back = ('<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 5 7.5 10l5 5" fill="none" '
-            'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+    back = icon('chevron-left')
     items = [f'<a class="all" href="{html.escape(main)}">{back}All products</a><span class="sep" aria-hidden="true"></span>',
              '<a href="../index.html">Home</a>']
     for name, _, kind in counts:
@@ -1014,14 +1014,11 @@ def topbar_html():
     h = HEADER
     name = f'<span>{html.escape(h["name"])}</span>' if h['name'] else ''
     brand = f'<a class="brand" href="../index.html" aria-label="Docs home">{h.get("logo", "")}{name}</a>'
-    search = ('<div class="search" role="search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6" '
-              'fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13.5 13.5 4 4" stroke="currentColor" '
-              'stroke-width="1.8" stroke-linecap="round"/></svg><input type="search" placeholder="Search…" '
+    search = (f'<div class="search" role="search">{icon("search")}<input type="search" placeholder="Search…" '
               'aria-label="Search the user guides" autocomplete="off"><kbd>Ctrl</kbd><kbd>K</kbd>'
               '<div class="results" hidden></div></div>')
-    ask = (f'<a class="btn ask" href="{html.escape(h["ask"])}"><svg viewBox="0 0 20 20" aria-hidden="true"><path '
-           'd="M10 2c.6 3.9 2.1 5.4 6 6-3.9.6-5.4 2.1-6 6-.6-3.9-2.1-5.4-6-6 3.9-.6 5.4-2.1 6-6z" fill="currentColor"/>'
-           '</svg>Ask</a>') if h.get('ask') and h['ask'] != 'otus' else ''
+    ask = (f'<a class="btn ask" href="{html.escape(h["ask"])}">{icon("sparkles")}Ask</a>'
+           if h.get('ask') and h['ask'] != 'otus' else '')
     if h.get('ask') == 'otus':                  # Ask opens the Otus panel, beside the search
         import otus_panel
         search = f'<div class="find">{search}{otus_panel.ask_button()}</div>'
