@@ -198,7 +198,7 @@ try{{if(window.self!==window.top)document.documentElement.classList.add('embedde
 <main>
 <p class="crumbs"><span>{html.escape(kind_name)}</span><span>{html.escape('Deprecated' if m['deprecated'] else m['category'])}</span></p>
 <h1>{html.escape(name)}</h1>
-<p class="summary">{html.escape(summary)}</p>
+{'' if kind == 'notifications' else f'<p class="summary">{html.escape(summary)}</p>'}
 <div class="mp-bar"{'' if is_mail else ' hidden'}>{views}</div>
 <div class="mail-frame{'' if is_mail else ' plain'}"><iframe title="{html.escape(name)}" scrolling="no"></iframe></div>
 </main>
