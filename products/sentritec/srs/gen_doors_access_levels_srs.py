@@ -277,9 +277,7 @@ SCOPE = [
 GLOSSARY = glossary()
 
 # ---------------------------------------------------------------- 2 System Overview
-PERSPECTIVE = ('Sentritec One is the web portal organisations use to manage access control. On the Doors / '
-               'Access Levels page, the admin manages the doors, the access levels that determine which users may open them, and the '
-               'lockdown scenarios prepared for an incident.')
+LOCATION = ['User Admin Portal', 'Access Control', 'Doors / Access Levels']   # 2.1 Location: the side menu path
 OVERVIEW_SHOT = None
 from _concept_figures import doors_figures
 CONCEPT_FIGURES = doors_figures()

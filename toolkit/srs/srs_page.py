@@ -138,6 +138,8 @@ table.mini td:first-child{width:44%;font-weight:500;color:var(--ink)}
 table.states td:first-child{width:16%}table.states td:nth-child(2){width:34%}
 .ui-label{margin:32px 0 8px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.14em;color:var(--muted)}
 .ui-label+.entity{margin-top:0}
+.sec p.path{font-weight:500;color:var(--ink)}
+.sec p.path .sep{color:var(--muted);margin:0 8px;font-weight:400}
 .shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:8px}
 figure.shot{margin:0;animation:none;padding:0}
 figure.shot.wide{grid-column:1/-1}
@@ -323,7 +325,7 @@ def shot(file, caption, cls=''):
 RELATED = globals().get('RELATED') or []
 NAV = [('s1', '1', 'Introduction', [('n1-1', '1.1', 'Purpose'), ('n1-2', '1.2', 'Scope')]
         + ([('n1-3', '1.3', 'Related documents')] if RELATED else [])),
-       ('s2', '2', 'System Overview', [('n2-1', '2.1', 'Product Perspective'), ('n2-2', '2.2', 'User Roles'),
+       ('s2', '2', 'System Overview', [('n2-1', '2.1', 'Location'), ('n2-2', '2.2', 'User Roles'),
                                        ('n2-3', '2.3', 'Assumptions &amp; Constraints')]),
        ('s3', '3', 'Module Specification', [('n3-1', '3.1', 'Actors'),
                                             ('frs', '3.2', 'Functional Requirements')]),
@@ -367,8 +369,10 @@ parts.append(f'''<section class="sec" id="s1"><h2><span class="num">1</span>Intr
 </section>''')
 
 # 2 System Overview
+# 2.1 Location: the path from the portal to the page (LOCATION).
+location_html = ('<p class="body path">' + '<span class="sep">›</span>'.join(esc(x) for x in LOCATION) + '</p>')
 parts.append(f'''<section class="sec" id="s2"><h2><span class="num">2</span>System Overview</h2>
-<h3 id="n2-1"><span class="num">2.1</span>Product Perspective</h3><p class="body">{PERSPECTIVE}</p>
+<h3 id="n2-1"><span class="num">2.1</span>Location</h3>{location_html}
 {shot(*OVERVIEW_SHOT) if OVERVIEW_SHOT else ''}
 <h3 id="n2-2"><span class="num">2.2</span>User Roles</h3>
 <p class="hint">Every role that interacts with this module and what it does here.</p>

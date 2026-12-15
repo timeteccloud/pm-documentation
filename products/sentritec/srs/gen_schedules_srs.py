@@ -278,9 +278,7 @@ SCOPE = [
 GLOSSARY = glossary()
 
 # ---------------------------------------------------------------- 2 System Overview
-PERSPECTIVE = ('Sentritec One is the web portal organisations use to manage access control. On the Schedules '
-               'page, the admin sets the weekly schedule of each door, and the exceptions that change a door or an '
-               'access level on chosen dates.')
+LOCATION = ['User Admin Portal', 'Access Control', 'Schedules']   # 2.1 Location: the side menu path
 OVERVIEW_SHOT = None
 from _concept_figures import schedules_figures
 CONCEPT_FIGURES = schedules_figures()

@@ -97,9 +97,7 @@ SCOPE_ELSEWHERE = [
 GLOSSARY = glossary()
 
 # ---------------------------------------------------------------- 2 System Overview
-PERSPECTIVE = ('Sentritec One is the web portal organisations use to manage access control. The Sites module is '
-               'where an admin records the organisation&rsquo;s sites, buildings and floors, and marks where each '
-               'door is on its floor plan.')
+LOCATION = ['User Admin Portal', 'Configuration', 'Sites']   # 2.1 Location: the side menu path
 OVERVIEW_SHOT = None
 ROLES = [
     ('User Admin', '<ul style="margin:0;padding-left:18px"><li>Adds, edits and deletes sites, buildings and floors</li>'

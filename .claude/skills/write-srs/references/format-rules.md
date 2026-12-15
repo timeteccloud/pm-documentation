@@ -15,13 +15,13 @@ everything for that requirement. A stakeholder reads sections 1–3 and stops.
 ## Sections
 
 **1 Introduction** — 1.1 Purpose, 1.2 Scope, 1.3 Related documents.
-**2 System Overview** — 2.1 Product Perspective, 2.2 User Roles, 2.3 Assumptions &
+**2 System Overview** — 2.1 Location, 2.2 User Roles, 2.3 Assumptions &
 Constraints.
 **3 Module Specification** — the module box with one or two concept figures,
 then 3.1 Actors and 3.2 Functional Requirements.
 
 - **1.1 Purpose** — why the module exists and for whom, in one sentence that
-  starts `To …`. **Use:** `To let admins decide who can open which doors, and when.`
+  starts `To …`. **Use:** `To let admins set who can open which doors, and when.`
 - **1.2 Scope** — what is covered, what this document defines outside the module,
   and what is left to another document (name it). Where no document covers it
   yet, say only that it is out of scope. *Failed review:* `the Sentritec Pass
@@ -31,6 +31,10 @@ then 3.1 Actors and 3.2 Functional Requirements.
 - **1.3 Related documents** — the other SRSs and concept pages this one builds
   on, each linked, with what it takes from them. Left out when there are none.
   **Use:** `Users & User Groups SRS: who the users and user groups are.`
+- **2.1 Location** — the module's place in the product, as a path from the
+  portal to the page, each name as the side menu spells it. The product itself
+  is not described: its name is in the title.
+  **Use:** `User Admin Portal › Configuration › Sites`
 - Scope, 2.3 Assumptions & Constraints and the business rules do not repeat
   each other; other places link.
 - **3.2 Functional Requirements** opens with FR-01. No summary paragraph of how

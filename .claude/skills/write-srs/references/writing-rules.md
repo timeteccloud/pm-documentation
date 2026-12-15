@@ -125,7 +125,7 @@ An SRS describes what the product does, in the present tense, in plain words.
 - A rule opens with its main fact, then lists the exceptions as bullets. **Use:** `Every module and permission is enabled when the editor opens. The admin unchecks what the role does not need.` plus one bullet per exception **Not:** BR-08 as one paragraph of four ideas with a `so that` clause
 - Delete what restates a heading, a table beside it or another section. **Use:** `How many permissions the role grants, out of all permissions. For example, 35/71.` **Not:** `The Permission column on the roles list: how many permissions …` in a row whose Field is Permission
 - Where a value never changes, say `always` instead of listing what does not change it. **Use:** `always shows System` **Not:** `shows System. Saving who holds the role does not change it.`
-- Purpose and perspective: two sentences at most. **Use:** `Roll Call lists who is on a site from the doors each person entered and left by.` **Not:** `Roll Call works out from door events who is on a site, so that in an evacuation the admin can see who is accounted for`
+- Purpose: one plain sentence. **Use:** `To list who is on a site from the doors each person entered and left by.` **Not:** `To work out from door events who is on a site, so that in an evacuation the admin can see who is accounted for`
 
 *Worked example — a rewrite that fixed the meaning and lost the reader:*
 

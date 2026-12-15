@@ -83,8 +83,7 @@ SCOPE = [
 GLOSSARY = glossary()
 
 # ---------------------------------------------------------------- 2 System Overview
-PERSPECTIVE = ('Sentritec One is the web portal organisations use to manage access control. Roll Call, under '
-               'Reports, lists who is on a site from the doors each person entered and left by.')
+LOCATION = ['User Admin Portal', 'Reports', 'Roll Call']   # 2.1 Location: the side menu path
 OVERVIEW_SHOT = None
 from _concept_figures import roll_call_figures
 CONCEPT_FIGURES = roll_call_figures()

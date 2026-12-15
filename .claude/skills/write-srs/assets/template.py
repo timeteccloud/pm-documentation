@@ -90,8 +90,9 @@ from _glossary import glossary
 GLOSSARY = glossary()
 
 # ---------------------------------------------------------------- 2 System Overview
-PERSPECTIVE = ('[ One short paragraph: what the product is, where this module belongs in it, and what '
-               'the module is for. Two sentences at most. ]')
+# 2.1 Location: the path from the portal to the module's page, each name as
+# the side menu spells it, e.g. ['User Admin Portal', 'Configuration', 'Sites'].
+LOCATION = ['[ Portal ]', '[ Side menu section ]', '[ Page ]']
 OVERVIEW_SHOT = None          # e.g. ('overview.webp', 'The module at a glance', 'wide') — or None
 ROLES = [
     ('[ Role ]', '[ What this role does in this module, and anything it may not do. ]'),
