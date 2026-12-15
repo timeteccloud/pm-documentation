@@ -310,8 +310,10 @@ def _lift(html, out, me, shown=''):
 
     fonts = ''.join(re.findall(r'<link rel="(?:preconnect|stylesheet)"[^>]*>', head))
     styles = re.findall(r'<style[^>]*>(.*?)</style>', head, re.S)
-    srs_css = styles[0] if styles else ''
-    extra_head_css = ''.join(f'<style>{x}</style>' for x in styles[1:])
+    # The shell's stylesheet is the largest; the revision log's may come before it.
+    main_css = max(styles, key=len) if styles else ''
+    srs_css = main_css
+    extra_head_css = ''.join(f'<style>{x}</style>' for x in styles if x is not main_css)
     g0 = head.find('<div class="gloss-fab">')
     rail_extra = ''
     if g0 >= 0:
