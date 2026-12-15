@@ -38,6 +38,7 @@ ALLOW = '<!-- guide-style: ok -->'
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from product import Product  # noqa: E402  the shared product.yml reader
 from lucide import icon  # noqa: E402  the Lucide icons the live app uses
+from lightbox import LIGHTBOX  # noqa: E402  click a picture to see it big
 
 RULES_DIR = Path(__file__).resolve().parents[2] / '.claude' / 'skills' / 'write-user-guide' / 'references'
 
@@ -1226,7 +1227,7 @@ try{{if(window.self!==window.top)document.documentElement.classList.add('embedde
 <section class="feedback" aria-label="Feedback"><p>Was this helpful?</p><div class="faces"><button type="button" data-v="yes" aria-label="Yes" title="Yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".14"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/><path d="M8.5 14.5c1 1.3 2.2 2 3.5 2s2.5-.7 3.5-2"/></svg></button><button type="button" data-v="meh" aria-label="Somewhat" title="Somewhat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".14"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/><path d="M9 15h6"/></svg></button><button type="button" data-v="no" aria-label="No" title="No"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".14"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/><path d="M8.5 16.5c1-1.3 2.2-2 3.5-2s2.5.7 3.5 2"/></svg></button></div><form class="comment"><textarea aria-label="Anything you'd like to add?" placeholder="Anything you'd like to add?"></textarea><button type="submit" disabled>Submit</button></form><p class="thanks">Thanks for your feedback.</p></section></aside>
 </div>
 <script>var GUIDES={SEARCH_JSON};{SEARCH_JS}{TOC_JS}</script>
-{OTUS}</body>
+{LIGHTBOX}{OTUS}</body>
 </html>
 """
     out = HERE / (path.stem + '.html')

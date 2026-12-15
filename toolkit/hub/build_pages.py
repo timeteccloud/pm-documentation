@@ -215,7 +215,7 @@ try{{if(window.self!==window.top)document.documentElement.classList.add('embedde
 </main>
 </div>
 <script>var GUIDES={search};var MAIL={mail};{bg.SEARCH_JS}{PAGE_JS}</script>
-{bg.OTUS}</body>
+{bg.LIGHTBOX}{bg.OTUS}</body>
 </html>
 """
 

@@ -19,6 +19,7 @@ pm-documentation/
 ├── toolkit/                 code only
 │   ├── product.py           reads a product's product.yml
 │   ├── product.example.yml  the starter product.yml for a new product
+│   ├── lightbox.py          click a picture to see it big, on every page the hub opens
 │   ├── assistant/           Otus: the Ask button and the panel it opens (interface only;
 │   │                        the agent is not in this repo)
 │   ├── hub/                 the product hubs' shell (hub.html, build_hub.py), the pages its

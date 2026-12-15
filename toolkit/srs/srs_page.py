@@ -251,48 +251,9 @@ figure.shot figcaption b{color:var(--ink-soft)}
 </script>
 '''
 
-SHELL_TAIL = r'''
-<div class="lightbox" id="lightbox" hidden><img alt=""></div>
-<style>
-.lightbox{position:fixed;inset:0;z-index:80;background:rgba(20,19,17,.85);display:flex;align-items:center;justify-content:center;padding:28px;cursor:zoom-out}
-.lightbox[hidden]{display:none}
-.lightbox img{max-width:96%;max-height:96%;border-radius:6px;box-shadow:0 12px 48px rgba(0,0,0,.5);background:#fff}
-figure a:has(img){cursor:zoom-in}a.zoom{cursor:zoom-in;display:block}figcaption a{cursor:pointer}
-figure.fig .canvas{cursor:zoom-in}
-.lightbox .lb-svg{width:min(96vw,1500px);height:auto;max-height:94vh;background:#fff;border-radius:6px;box-shadow:0 12px 48px rgba(0,0,0,.5);padding:18px;box-sizing:border-box}.lightbox .lb-nav{position:fixed;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.45);color:#fff;font-size:26px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:81;padding:0}.lightbox .lb-prev{left:22px}.lightbox .lb-next{right:22px}.lightbox .lb-nav:hover:not(:disabled){background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.6)}.lightbox .lb-nav:disabled{opacity:.3;cursor:default}
-@media print{.lightbox{display:none}}
-</style>
-<script>
-(function(){var lb=document.getElementById('lightbox'),im=lb.querySelector('img');
-var gal=null,gi=0;
-var prev=document.createElement('button');prev.type='button';prev.className='lb-nav lb-prev';prev.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>';
-var next=document.createElement('button');next.type='button';next.className='lb-nav lb-next';next.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';
-lb.appendChild(prev);lb.appendChild(next);
-function sync(){var has=!!(gal&&gal.length>1);prev.style.display=has?'':'none';next.style.display=has?'':'none';
-if(has){prev.disabled=gi===0;next.disabled=gi===gal.length-1}}
-function openAt(n){gi=Math.max(0,Math.min(gal.length-1,n));var g=gal[gi];im.src=g.src;im.alt=g.alt||'';sync()}
-function show(){lb.hidden=false;document.body.style.overflow='hidden';try{parent.postMessage({sentritecLightbox:true},'*')}catch(err){}}
-document.addEventListener('click',function(e){
-var a=e.target.closest('figure a, a.zoom');
-if(a){var img=a.querySelector('img');if(!img)return;e.preventDefault();
-var track=a.closest('.car-track');
-if(track){gal=Array.prototype.slice.call(track.querySelectorAll('figure a img'));gi=gal.indexOf(img)}else{gal=null}
-im.src=img.src;im.alt=img.alt||'';im.style.display='';sync();show();return}
-var cv=e.target.closest('figure.fig .canvas');
-if(cv){var svg=cv.querySelector('svg');if(!svg)return;var cl=svg.cloneNode(true);cl.setAttribute('class','lb-svg');im.style.display='none';gal=null;sync();lb.appendChild(cl);show()}
-});
-prev.addEventListener('click',function(e){e.stopPropagation();if(gal)openAt(gi-1)});
-next.addEventListener('click',function(e){e.stopPropagation();if(gal)openAt(gi+1)});
-function close(){lb.hidden=true;im.removeAttribute('src');im.style.display='';gal=null;var cl=lb.querySelector('.lb-svg');if(cl)cl.remove();document.body.style.overflow='';try{parent.postMessage({sentritecLightbox:false},'*')}catch(err){}}
-lb.addEventListener('click',close);
-document.addEventListener('keydown',function(e){
-if(lb.hidden)return;
-if(e.key==='Escape')close();
-if(gal&&e.key==='ArrowRight')openAt(gi+1);
-if(gal&&e.key==='ArrowLeft')openAt(gi-1);
-});
-})();
-</script>
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(srs_engine.__file__))))   # toolkit/
+from lightbox import LIGHTBOX as _LIGHTBOX   # click a picture to see it big, as on every docs page
+SHELL_TAIL = _LIGHTBOX + r'''
 
 <script>
 (function(){var k='srs.scroll:'+location.pathname;
