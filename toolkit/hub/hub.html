@@ -34,7 +34,7 @@
       --link: {{LINK}};
       --brand-soft: {{BRAND_TINT}};
       --hub-soft: {{BRAND_SOFT}};
-      --side: 296px;   /* the left list, as wide as the guides' */
+      --side: 256px;   /* the left list, as wide as the guides' */
       --g: 32px;       /* the page's side gutter */
     }
 
@@ -71,7 +71,7 @@
       display: grid;
       /* The same columns as the guide pages' top bar, so the logo, search
          and buttons do not move between the hub and a guide. */
-      grid-template-columns: 296px minmax(0, 780px) 248px;
+      grid-template-columns: 256px minmax(0, 780px) 248px;
       justify-content: center;
       gap: 64px;
       align-items: center;
@@ -129,6 +129,8 @@
       font: inherit; font-size: 13.5px; font-weight: 500; cursor: pointer;
     }
     .topbar .find .btn.ask:hover { background: var(--brand-soft); }
+    .topbar .find .ask-split .btn.ask { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+    .topbar .find .ask-split .btn.ask-more { display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
     .topbar .find .btn.ask svg { width: 14px; height: 14px; }
     .topbar .find .btn.ask:focus { outline: none; }
     .topbar .find .btn.ask:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
@@ -142,8 +144,8 @@
       gap: 28px;
       height: 46px;
       /* Starts under the logo, as on the guide pages: the top bar's columns
-         (296 + 780 + 248 + gaps + padding = 1580px) are centred. */
-      padding: 0 64px 0 max(64px, calc((100% - 1580px) / 2 + 64px));
+         (256 + 780 + 248 + gaps + padding = 1540px) are centred. */
+      padding: 0 64px 0 max(64px, calc((100% - 1540px) / 2 + 64px));
       background: var(--bg);
       border-bottom: 1px solid var(--line);
       overflow-x: auto;
@@ -532,7 +534,29 @@
       background: color-mix(in srgb, var(--brand) 3%, #fbfbfd); border-bottom: 1px solid var(--line);
     }
     .home-card .hc-art svg, .home-card .hc-art img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .45s cubic-bezier(.2,.7,.3,1); }
-    .home-card:hover .hc-art svg, .home-card:hover .hc-art img { transform: scale(1.04); }
+    .home-card:hover .hc-art img { transform: scale(1.04); }
+    /* A small movement on hover, one per kind: the steps hop in turn, the
+       boxes tick, the letter rises, the bell rings, the links nudge. */
+    .hc-art .wf-move { transform-box: fill-box; transform-origin: center; transition: transform .35s cubic-bezier(.3,1.6,.5,1), opacity .25s; }
+    .home-card:hover .wf-hop { animation: wfHop .5s cubic-bezier(.3,1.6,.5,1) both; }
+    .home-card:hover .wf-hop.d1 { animation-delay: .1s; }
+    .home-card:hover .wf-hop.d2 { animation-delay: .2s; }
+    @keyframes wfHop { 0%, 100% { transform: none; } 45% { transform: translateY(-5px) scale(1.12); } }
+    .hc-art .wf-tick { opacity: 0; }
+    .home-card:hover .wf-tick { opacity: 1; transition-delay: .12s; }
+    .home-card:hover .wf-tick.d2 { transition-delay: .3s; }
+    .hc-art .wf-tickbox { transition: fill .2s; }
+    .home-card:hover .wf-tickbox { fill: var(--brand); transition-delay: .12s; }
+    .home-card:hover .wf-tickbox.d2 { transition-delay: .3s; }
+    .home-card:hover .wf-letter { transform: translateY(-14px); }
+    .home-card:hover .wf-ring { animation: wfRing .7s ease-in-out both; transform-origin: 50% 0; }
+    @keyframes wfRing { 0%, 100% { transform: none; } 20% { transform: rotate(16deg); } 45% { transform: rotate(-12deg); } 70% { transform: rotate(7deg); } }
+    .home-card:hover .wf-pulse { animation: wfPulse .7s ease-out both; }
+    @keyframes wfPulse { 0%, 100% { transform: none; } 50% { transform: scale(1.5); } }
+    .home-card:hover .wf-nudge { transform: translate(3px, -3px); }
+    .home-card:hover .wf-nudge.d1 { transition-delay: .08s; }
+    .home-card:hover .wf-nudge.d2 { transition-delay: .16s; }
+    @media (prefers-reduced-motion: reduce) { .home-card:hover .wf-move { animation: none; transform: none; } }
     .hc-art .wf-box { fill: #fff; stroke: var(--brand); stroke-width: 1.5; }
     .hc-art .wf-soft { fill: var(--wf-tint); }
     .hc-art .wf-ink { fill: var(--brand); }
@@ -588,11 +612,11 @@
 
     /* ------- Narrower screens ------- */
     @media (max-width: 1200px) {
-      .topbar { grid-template-columns: 260px minmax(0, 1fr) auto; }
+      .topbar { grid-template-columns: 240px minmax(0, 1fr) auto; }
       .tabs { padding-left: 64px; }
     }
     @media (max-width: 1100px) {
-      :root { --side: 248px; }
+      :root { --side: 232px; }
     }
     @media (max-width: 820px) {
       :root { --g: 16px; }
@@ -923,7 +947,7 @@
         guide: [0, 1, 2].map((i) => {
           const y = 46 + i * 34, on = i === 1;
           return (on ? '<rect x="88" y="' + (y - 13) + '" width="144" height="26" rx="5" class="wf-soft"/>' : '')
-            + `<circle cx="104" cy="${y}" r="8" class="wf-ink"/><text x="104" y="${y + 3}" class="wf-num">${i + 1}</text>`
+            + `<g class="wf-move wf-hop d${i}"><circle cx="104" cy="${y}" r="8" class="wf-ink"/><text x="104" y="${y + 3}" class="wf-num">${i + 1}</text></g>`
             + bar(120, y - 3, on ? 96 : 76, on ? 'wf-ink' : 'wf-bar');
         }).join(''),
         // A specification with numbered requirements, one ticked.
@@ -931,27 +955,27 @@
           + bar(110, 58, 96) + bar(110, 70, 80)
           + [0, 1, 2].map((i) => {
             const y = 92 + i * 18;
-            return `<rect x="110" y="${y - 5}" width="10" height="10" rx="2" class="${i === 0 ? 'wf-ink' : 'wf-box'}"/>`
-              + (i === 0 ? `<path d="M112.5 ${y}l2 2 3.5-4" class="wf-line" style="stroke:#fff"/>` : '')
+            return `<rect x="110" y="${y - 5}" width="10" height="10" rx="2" class="${i === 0 ? 'wf-ink' : 'wf-box wf-tickbox d' + i}"/>`
+              + `<path d="M112.5 ${y}l2 2 3.5-4" class="wf-line${i ? ' wf-tick d' + i : ''}" style="stroke:#fff"/>`
               + bar(128, y - 3, [70, 56, 64][i]);
           }).join(''),
         // An email with its subject and a button.
         mail: '<rect x="88" y="36" width="144" height="104" rx="6" class="wf-box"/>'
           + '<path d="M88 42l72 46 72-46" class="wf-line" style="opacity:.35"/>'
-          + '<rect x="108" y="62" width="104" height="66" rx="4" fill="#fff" class="wf-box"/>' + bar(120, 74, 56, 'wf-ink')
-          + bar(120, 88, 80) + bar(120, 98, 66) + '<rect x="120" y="110" width="44" height="10" rx="5" class="wf-soft"/>',
+          + '<g class="wf-move wf-letter"><rect x="108" y="62" width="104" height="66" rx="4" fill="#fff" class="wf-box"/>' + bar(120, 74, 56, 'wf-ink')
+          + bar(120, 88, 80) + bar(120, 98, 66) + '<rect x="120" y="110" width="44" height="10" rx="5" class="wf-soft"/></g>',
         // Two notifications, the newest with a badge.
         bell: '<rect x="96" y="96" width="140" height="40" rx="8" fill="#fff" class="wf-box" style="opacity:.45"/>'
           + '<rect x="84" y="46" width="152" height="44" rx="8" class="wf-box"/>'
           + '<circle cx="106" cy="68" r="11" class="wf-soft"/>'
-          + '<path d="M106 61c-3 0-5 2-5 5v3l-2 2h14l-2-2v-3c0-3-2-5-5-5zM104 73a2 2 0 0 0 4 0" class="wf-line"/>'
-          + bar(124, 60, 70, 'wf-ink') + bar(124, 72, 92) + '<circle cx="230" cy="48" r="6" class="wf-ink"/>',
+          + '<path d="M106 61c-3 0-5 2-5 5v3l-2 2h14l-2-2v-3c0-3-2-5-5-5zM104 73a2 2 0 0 0 4 0" class="wf-line wf-move wf-ring"/>'
+          + bar(124, 60, 70, 'wf-ink') + bar(124, 72, 92) + '<circle cx="230" cy="48" r="6" class="wf-ink wf-move wf-pulse"/>',
         // Reference links, the first one open.
         page: [0, 1, 2].map((i) => {
           const y = 34 + i * 40, on = i === 0;
           return `<rect x="84" y="${y}" width="152" height="30" rx="6" class="${on ? 'wf-box' : 'wf-box'}"${on ? '' : ' style="stroke:#e1e3e8"'}/>`
             + `<circle cx="100" cy="${y + 15}" r="5" class="${on ? 'wf-ink' : 'wf-soft'}"/>` + bar(112, y + 12, on ? 72 : 60, on ? 'wf-ink' : 'wf-bar')
-            + `<path d="M218 ${y + 19}l6-8M219 ${y + 11}h5v5" class="wf-line" style="${on ? '' : 'stroke:#c9ccd4'}"/>`;
+            + `<path d="M218 ${y + 19}l6-8M219 ${y + 11}h5v5" class="wf-line wf-move wf-nudge d${i}" style="${on ? '' : 'stroke:#c9ccd4'}"/>`;
         }).join(''),
       };
       return `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid meet">${WIRE[t.art] || WIRE.page}</svg>`;

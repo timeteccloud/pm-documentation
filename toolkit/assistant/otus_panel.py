@@ -26,13 +26,12 @@ SPARKLE = icon('sparkle')
 
 
 def ask_button(markdown=''):
-    """The Ask button beside the top bar's search. Given the page's Markdown
-    source (a path from the page), it also gets a menu for the page: copy it
-    or view it as Markdown, open it in ChatGPT or Claude, export it as PDF."""
+    """The Ask button beside the top bar's search, and its menu for the page:
+    copy it or view it as Markdown, open it in ChatGPT or Claude, export it as
+    PDF. The Markdown is the page's source when it has one (markdown: a path
+    from the page), else it is made from the page (or the document open in it)."""
     ask = (f'<button type="button" class="btn ask" id="otus-open" aria-controls="otus" aria-expanded="false">'
            f'{SPARKLE}Ask</button>')
-    if not markdown:
-        return ask
     ext = f'<span class="am-ext">{icon("arrow-up-right")}</span>'
 
     def item(act, ic, name, sub, out=''):
@@ -153,8 +152,62 @@ JS = r"""
     more.addEventListener('click',function(e){e.stopPropagation();show(menu.hidden);});
     document.addEventListener('click',function(e){if(!menu.hidden&&!menu.contains(e.target))show(false);});
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden){show(false);more.focus();}});
+    // The document on the page: the one open in the hub's preview, or the one shown
+    // in a page's frame (a mailer, a notification page), else the page itself.
+    function frameDoc(sel){
+      var f=document.querySelector(sel);
+      try{if(f&&f.contentDocument&&f.contentDocument.body)return f.contentDocument;}catch(e){}
+      return null;
+    }
+    // An element as Markdown: headings, paragraphs, lists, tables, links, bold and code.
+    function toMd(el,base){
+      var SKIP=/^(script|style|svg|noscript|template|button|nav|form|iframe|select|input|textarea)$/i;
+      var BLOCK=/^(P|DIV|H[1-6]|UL|OL|TABLE|SECTION|ARTICLE|MAIN|HEADER|FOOTER|ASIDE|PRE|BLOCKQUOTE|DETAILS|SUMMARY|FIGURE|DL|CENTER)$/;
+      var win=el.ownerDocument.defaultView,out=[];
+      function gone(n){try{return n.hidden||win.getComputedStyle(n).display==='none';}catch(e){return false;}}
+      function inl(n){
+        if(n.nodeType===3)return n.nodeValue.replace(/\s+/g,' ');
+        if(n.nodeType!==1||SKIP.test(n.tagName)||gone(n))return '';
+        var t=[].map.call(n.childNodes,inl).join(''),tag=n.tagName.toLowerCase();
+        try{var d=win.getComputedStyle(n).display;if(d&&d!=='inline')t=' '+t+' ';}catch(e){}
+        if(tag==='strong'||tag==='b')return t.trim()?'**'+t.trim()+'** ':'';
+        if(tag==='code')return '`'+t+'`';
+        if(tag==='br')return '\n';
+        if(tag==='img')return n.alt?'['+n.alt+'] ':'';
+        if(tag==='a'&&n.getAttribute('href')&&t.trim()){var h=n.getAttribute('href');try{h=new URL(h,base).href;}catch(e){}return '['+t.trim()+']('+h+')';}
+        return t;
+      }
+      function blk(n){
+        if(n.nodeType!==1||SKIP.test(n.tagName)||gone(n))return;
+        var tag=n.tagName.toLowerCase();
+        if(/^h[1-6]$/.test(tag)){var h=inl(n).trim();if(h)out.push('#'.repeat(+tag[1])+' '+h);return;}
+        if(tag==='ul'||tag==='ol'){[].forEach.call(n.children,function(li,i){if(li.tagName==='LI')out.push((tag==='ol'?(i+1)+'. ':'- ')+inl(li).trim().replace(/\s*\n\s*/g,' '));});return;}
+        if(tag==='table'){
+          var rows=[].map.call(n.querySelectorAll('tr'),function(r){return [].map.call(r.children,function(c){return inl(c).trim().replace(/\|/g,'\\|').replace(/\s*\n\s*/g,' ');});}).filter(function(r){return r.length;});
+          if(rows.length){out.push('| '+rows[0].join(' | ')+' |\n|'+rows[0].map(function(){return ' --- ';}).join('|')+'|'+rows.slice(1).map(function(r){return '\n| '+r.join(' | ')+' |';}).join(''));}
+          return;
+        }
+        if(tag==='pre'){out.push('```\n'+n.textContent.trim()+'\n```');return;}
+        if(tag!=='p'&&[].some.call(n.children,function(c){return BLOCK.test(c.tagName)||c.tagName==='TABLE';})){[].forEach.call(n.children,blk);return;}
+        var t=inl(n).trim();if(t)out.push(t);
+      }
+      blk(el);
+      return out.join('\n\n').replace(/[ \t]+\n/g,'\n').replace(/ {2,}/g,' ').replace(/\n{3,}/g,'\n\n');
+    }
+    function fromPage(){
+      var parts=[],inner=frameDoc('.mail-frame iframe'),preview=frameDoc('.preview iframe'),main=document.querySelector('main')||document.body;
+      if(inner){
+        var h1=main.querySelector('h1'),sum=main.querySelector('.summary');
+        if(h1)parts.push('# '+h1.textContent.trim());if(sum)parts.push(sum.textContent.trim());
+        parts.push(toMd(inner.body,inner.baseURI));
+      }
+      else if(preview)parts.push(toMd(preview.body,preview.baseURI));
+      else parts.push(toMd(main,location.href));
+      return Promise.resolve(parts.filter(Boolean).join('\n\n').trim()+'\n');
+    }
     // The page's Markdown source: its front matter becomes its title, its paths full addresses.
     function markdown(){
+      if(!menu.dataset.md)return fromPage();
       return fetch(menu.dataset.md).then(function(r){if(!r.ok)throw r;return r.text();}).then(function(t){
         t=t.replace(/\r\n/g,'\n');var title='',m=t.match(/^---\n([\s\S]*?)\n---\n/);
         if(m){var tm=m[1].match(/^title:\s*(.+)$/m);title=tm?tm[1].trim():'';t=t.slice(m[0].length);}
@@ -162,7 +215,7 @@ JS = r"""
         return (title?'# '+title+'\n\n':'')+t.trim()+'\n';
       });
     }
-    function prompt(){return 'Read '+location.href.split('#')[0]+' and answer questions about the content.';}
+    function prompt(){return 'Read '+location.href+' and answer questions about the content.';}
     menu.addEventListener('click',function(e){
       var b=e.target.closest('button[data-act]');if(!b)return;var act=b.dataset.act,small=b.querySelector('small');
       if(act==='copy'){
@@ -179,7 +232,12 @@ JS = r"""
       }
       else if(act==='chatgpt')window.open('https://chatgpt.com/?q='+encodeURIComponent(prompt()),'_blank','noopener');
       else if(act==='claude')window.open('https://claude.ai/new?q='+encodeURIComponent(prompt()),'_blank','noopener');
-      else if(act==='pdf')window.print();
+      else if(act==='pdf'){
+        // In the hub, the document open in it; elsewhere the page (its print layout).
+        var f=document.querySelector('.preview iframe');
+        try{if(f&&f.contentWindow){f.contentWindow.focus();f.contentWindow.print();return;}}catch(e){}
+        window.print();
+      }
     });
   }
   var start=body.innerHTML,pop=document.getElementById('otus-pop'),hist=document.getElementById('otus-history');
