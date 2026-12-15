@@ -491,6 +491,8 @@ body.rev-docked .layout{grid-template-columns:256px minmax(0,780px)}
   background:#fff;box-shadow:none;font:inherit;font-size:13px;font-weight:500;color:#1d2330;cursor:pointer;transform:none}
 .crumb-acts .rev-btn:hover{background:#f6f7f9;transform:none}
 .crumb-acts .rev-btn svg{width:15px;height:15px;color:#5d6472}
+/* The breadcrumb row's buttons sit in the SRS's scope, which would paint its page colour behind them. */
+.srs-main .crumb-acts{background:none}
 /* The copy button at the end of the title. */
 .srs-main .title-cp{display:inline-grid;place-items:center;width:32px;height:32px;margin-left:6px;vertical-align:middle;border:0;border-radius:8px;background:none;color:#8a909c;cursor:pointer;padding:0}
 .srs-main .title-cp:hover{background:#f1f2f5;color:#1d2330}
