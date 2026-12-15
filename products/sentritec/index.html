@@ -548,7 +548,13 @@
     .hc-art .wf-tickbox { transition: fill .2s; }
     .home-card:hover .wf-tickbox { fill: var(--brand); transition-delay: .12s; }
     .home-card:hover .wf-tickbox.d2 { transition-delay: .3s; }
-    .home-card:hover .wf-letter { transform: translateY(-14px); }
+    .home-card:hover .wf-flap { transform: scaleY(-1); }
+    .hc-art .wf-flap { transform-origin: 50% 0; transition-duration: .3s; }
+    .home-card:hover .wf-letter { transform: translateY(-20px); transition-delay: .15s; }
+    .hc-art .wf-cta { transition: fill .25s; }
+    .home-card:hover .wf-cta { fill: var(--brand); transition-delay: .45s; }
+    .hc-art .wf-badge { transform: scale(0); }
+    .home-card:hover .wf-badge { transform: scale(1); transition-delay: .55s; }
     .home-card:hover .wf-ring { animation: wfRing .7s ease-in-out both; transform-origin: 50% 0; }
     @keyframes wfRing { 0%, 100% { transform: none; } 20% { transform: rotate(16deg); } 45% { transform: rotate(-12deg); } 70% { transform: rotate(7deg); } }
     .home-card:hover .wf-pulse { animation: wfPulse .7s ease-out both; }
@@ -1669,10 +1675,12 @@
               + bar(128, y - 3, [70, 56, 64][i]);
           }).join(''),
         // An email with its subject and a button.
+        // An email: on hover the flap opens, the letter rises, its button fills and a badge pops.
         mail: '<rect x="88" y="36" width="144" height="104" rx="6" class="wf-box"/>'
-          + '<path d="M88 42l72 46 72-46" class="wf-line" style="opacity:.35"/>'
+          + '<path d="M90 38l70 46 70-46" class="wf-line wf-move wf-flap" style="opacity:.45"/>'
           + '<g class="wf-move wf-letter"><rect x="108" y="62" width="104" height="66" rx="4" fill="#fff" class="wf-box"/>' + bar(120, 74, 56, 'wf-ink')
-          + bar(120, 88, 80) + bar(120, 98, 66) + '<rect x="120" y="110" width="44" height="10" rx="5" class="wf-soft"/></g>',
+          + bar(120, 88, 80) + bar(120, 98, 66) + '<rect x="120" y="110" width="44" height="10" rx="5" class="wf-soft wf-cta"/></g>'
+          + '<g class="wf-move wf-badge"><circle cx="230" cy="38" r="9" class="wf-ink"/><text x="230" y="41" class="wf-num">1</text></g>',
         // Two notifications, the newest with a badge.
         bell: '<rect x="96" y="96" width="140" height="40" rx="8" fill="#fff" class="wf-box" style="opacity:.45"/>'
           + '<rect x="84" y="46" width="152" height="44" rx="8" class="wf-box"/>'
