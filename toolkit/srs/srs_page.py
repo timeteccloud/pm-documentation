@@ -8,8 +8,9 @@
 import os as _os, sys as _sys
 
 # Edit the document content above, not this.
-SHELL_HEAD = r'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{DOC_TITLE_PLAIN}</title></head><body>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+# The SRS's own look: its fonts, its styles (scoped to the document and the
+# glossary, see PAGE below) and the glossary panel.
+SHELL_HEAD = r'''<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
 :root{--ground:#FFFFFF;--surface:#FFFFFF;--sunk:#F1EFEB;--ink:#191919;--ink-soft:#3E3E3C;--muted:#6E6B66;--rule:#E3E0D9;--rule-strong:#CFCBC2;--surface-sunk:#F1EFEB;--chrome:#454B6B;--chrome-soft:#8389B5;--blocker:#ED5145;--blocker-ink:#A32A20;--conflict:#F28F3B;--conflict-ink:#96540F;--ok:#059669;--ok-ink:#046B4C;--shadow:0 1px 2px rgba(25,25,25,.05),0 8px 24px -16px rgba(25,25,25,.28)}
@@ -72,17 +73,17 @@ code{background:#EDEEF4;color:var(--chrome);padding:0 4px;border-radius:3px}
 .sw.mock{background:#FDF2E6;border-color:#F28F3B;border-style:dashed}.sw.dead{background:#FDEDEB;border-color:#ED5145;border-style:dashed}
 .sw.ghost{background:#fff;border-color:#CFCBC2;border-style:dotted}.sw.alt{background:#FDF2E6;border-color:#F28F3B;border-style:dashed}.sw.stop{background:#FDEDEB;border-color:#ED5145}.sw.email{background:#EEF1F8;border-color:#616794}
 .assume{margin-top:56px;padding:22px 24px;background:var(--surface);border:1px solid var(--rule);border-radius:12px}.assume h2{font-size:17px;margin-bottom:10px}.assume ul{margin:0;padding-left:18px;color:var(--ink-soft);font-size:13.8px;line-height:1.6}.assume li+li{margin-top:4px}
-.toc{margin-top:34px}
-.toc .toc-title{font-family:Archivo,"IBM Plex Sans",sans-serif;font-size:17px;font-weight:700;margin-bottom:12px}
-.toc a{display:flex;align-items:baseline;gap:10px;padding:5px 0;text-decoration:none;color:var(--ink);font-size:14.5px;line-height:1.5;transition:color .15s}
-.toc a::after{content:"";flex:1;margin-left:10px;border-bottom:1.5px dotted var(--rule-strong);transform:translateY(-3px)}
-.toc a:hover{color:var(--chrome);text-shadow:0 0 .6px currentColor,0 0 .6px currentColor}
-.toc a:hover::after{border-bottom-color:var(--chrome-soft)}
-.toc a:focus-visible{outline:2px solid var(--chrome);outline-offset:2px}
-.toc a.sub{padding-left:26px}
-.toc a.sub2{padding-left:52px}
-.toc a.sub2 .k{min-width:52px}
-.toc .k{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--chrome);min-width:32px}
+.doc-toc{margin-top:34px}
+.doc-toc .toc-title{font-family:Archivo,"IBM Plex Sans",sans-serif;font-size:17px;font-weight:700;margin-bottom:12px}
+.doc-toc a{display:flex;align-items:baseline;gap:10px;padding:5px 0;text-decoration:none;color:var(--ink);font-size:14.5px;line-height:1.5;transition:color .15s}
+.doc-toc a::after{content:"";flex:1;margin-left:10px;border-bottom:1.5px dotted var(--rule-strong);transform:translateY(-3px)}
+.doc-toc a:hover{color:var(--chrome);text-shadow:0 0 .6px currentColor,0 0 .6px currentColor}
+.doc-toc a:hover::after{border-bottom-color:var(--chrome-soft)}
+.doc-toc a:focus-visible{outline:2px solid var(--chrome);outline-offset:2px}
+.doc-toc a.sub{padding-left:26px}
+.doc-toc a.sub2{padding-left:52px}
+.doc-toc a.sub2 .k{min-width:52px}
+.doc-toc .k{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--chrome);min-width:32px}
 figure{margin:0;padding-top:56px;animation:rise .5s cubic-bezier(.2,.7,.3,1) both}
 .fig-head{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
 .fig-num{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--chrome-soft);border:1px solid var(--rule-strong);border-radius:4px;padding:2px 7px}
@@ -215,7 +216,7 @@ figure.shot a:hover img{transform:translateY(-2px)}
 figure.shot figcaption{margin-top:7px;font-size:12.8px;color:var(--muted)}
 figure.shot figcaption b{color:var(--ink-soft)}
 @media (max-width:760px){.shots{grid-template-columns:1fr}}
-.toc a .k{letter-spacing:.04em}
+.doc-toc a .k{letter-spacing:.04em}
 </style>
 <div class="gloss-fab">
   <button type="button" class="gloss-btn" id="glossBtn" aria-expanded="false" aria-controls="glossPanel">
@@ -248,140 +249,19 @@ figure.shot figcaption b{color:var(--ink-soft)}
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden){set(false);b.focus();}});
 })();
 </script>
-<div class="wrap">
 '''
 
-SHELL_TAIL = r'''
-</div>
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(srs_engine.__file__))))   # toolkit/
+from lightbox import LIGHTBOX as _LIGHTBOX   # click a picture to see it big, as on every docs page
+SHELL_TAIL = _LIGHTBOX + r'''
 
-<style>
-.toc-bar{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);border:1px solid var(--rule);border-top:0;border-radius:0 0 12px 12px;box-shadow:0 6px 20px rgba(25,25,25,.08);transform:translateY(calc(-100% - 4px));visibility:hidden;transition:transform .18s ease,visibility .18s}
-.toc-bar .in{max-width:794px;margin:0 auto;display:flex;gap:20px;align-items:center;height:40px;padding:0 20px;white-space:nowrap}
-.toc-bar .tb-item{position:relative;display:inline-flex;align-items:center;height:38px}
-.toc-bar .tb-menu{position:absolute;top:calc(100% + 5px);left:-10px;display:none;flex-direction:column;min-width:260px;background:#fff;border:1px solid var(--rule);border-radius:10px;box-shadow:0 14px 30px rgba(0,0,0,.14);padding:6px;z-index:51}
-.toc-bar .tb-item::after{content:"";position:absolute;left:0;right:0;top:100%;height:8px}
-.toc-bar .tb-item:hover .tb-menu{display:flex}
-.toc-bar .tb-menu a{padding:7px 10px;border-radius:5px}
-.toc-bar .tb-menu a:hover{background:var(--surface-sunk)}
-.toc-bar .tb-menu .k{min-width:40px}
-.toc-bar a{text-decoration:none;color:var(--ink-soft);font-size:12.5px;display:inline-flex;gap:6px;align-items:baseline;flex:none}
-.toc-bar a:hover{color:var(--chrome);text-shadow:0 0 .6px currentColor,0 0 .6px currentColor}
-.toc-bar .k{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--chrome)}
-.toc-bar .lbl{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);flex:none}
-body.tocbar-on .toc-bar{transform:translateY(0);visibility:visible}
-.toc-bar .tb-close{order:99;margin-left:auto;border:0;background:none;cursor:pointer;font-size:16px;line-height:1;color:var(--muted);padding:4px 8px;border-radius:6px}
-.toc-bar .tb-close:hover{color:var(--ink);background:var(--surface-sunk)}
-body.tocbar-on .gloss-fab{top:50px}
-.gloss-fab{transition:top .18s ease}
-@media print{.toc-bar{display:none}
-@page{size:A4;margin:16mm 14mm;@top-right{content:"Page " counter(page);font-family:"IBM Plex Mono",monospace;font-size:10px;color:#6E6B66}@top-left{content:"Confidential";font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.08em;color:#6E6B66}}
-body{background:#fff}
-.wrap{margin:0;max-width:none;gap:0}
-.masthead,section.sec{border:0;border-radius:0;box-shadow:none;min-height:0;padding:0 0 24px}
-.masthead::after,section.sec::after,.masthead::before,section.sec::before{display:none}
-section.sec{break-before:page}}
-</style>
-<script>
-(function(){var t=document.querySelector('nav.toc');if(!t)return;function sync(on){document.body.classList.toggle('tocbar-on',on);try{parent.postMessage({sentritecTocbar:on},'*')}catch(err){}}new IntersectionObserver(function(e){var r=e[0];sync(!r.isIntersecting&&r.boundingClientRect.top<0&&!window.__tocbarHidden)},{threshold:0}).observe(t);var c=document.getElementById('tb-close');if(c)c.addEventListener('click',function(){window.__tocbarHidden=true;sync(false)});})();
-</script>
-
-<div class="lightbox" id="lightbox" hidden><img alt=""></div>
-<style>
-.lightbox{position:fixed;inset:0;z-index:80;background:rgba(20,19,17,.85);display:flex;align-items:center;justify-content:center;padding:28px;cursor:zoom-out}
-.lightbox[hidden]{display:none}
-.lightbox img{max-width:96%;max-height:96%;border-radius:6px;box-shadow:0 12px 48px rgba(0,0,0,.5);background:#fff}
-figure a:has(img){cursor:zoom-in}a.zoom{cursor:zoom-in;display:block}figcaption a{cursor:pointer}
-figure.fig .canvas{cursor:zoom-in}
-.lightbox .lb-svg{width:min(96vw,1500px);height:auto;max-height:94vh;background:#fff;border-radius:6px;box-shadow:0 12px 48px rgba(0,0,0,.5);padding:18px;box-sizing:border-box}.lightbox .lb-nav{position:fixed;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.45);color:#fff;font-size:26px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:81;padding:0}.lightbox .lb-prev{left:22px}.lightbox .lb-next{right:22px}.lightbox .lb-nav:hover:not(:disabled){background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.6)}.lightbox .lb-nav:disabled{opacity:.3;cursor:default}
-@media print{.lightbox{display:none}}
-</style>
-<script>
-(function(){var lb=document.getElementById('lightbox'),im=lb.querySelector('img');
-var gal=null,gi=0;
-var prev=document.createElement('button');prev.type='button';prev.className='lb-nav lb-prev';prev.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>';
-var next=document.createElement('button');next.type='button';next.className='lb-nav lb-next';next.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';
-lb.appendChild(prev);lb.appendChild(next);
-function sync(){var has=!!(gal&&gal.length>1);prev.style.display=has?'':'none';next.style.display=has?'':'none';
-if(has){prev.disabled=gi===0;next.disabled=gi===gal.length-1}}
-function openAt(n){gi=Math.max(0,Math.min(gal.length-1,n));var g=gal[gi];im.src=g.src;im.alt=g.alt||'';sync()}
-function show(){lb.hidden=false;document.body.style.overflow='hidden';try{parent.postMessage({sentritecLightbox:true},'*')}catch(err){}}
-document.addEventListener('click',function(e){
-var a=e.target.closest('figure a, a.zoom');
-if(a){var img=a.querySelector('img');if(!img)return;e.preventDefault();
-var track=a.closest('.car-track');
-if(track){gal=Array.prototype.slice.call(track.querySelectorAll('figure a img'));gi=gal.indexOf(img)}else{gal=null}
-im.src=img.src;im.alt=img.alt||'';im.style.display='';sync();show();return}
-var cv=e.target.closest('figure.fig .canvas');
-if(cv){var svg=cv.querySelector('svg');if(!svg)return;var cl=svg.cloneNode(true);cl.setAttribute('class','lb-svg');im.style.display='none';gal=null;sync();lb.appendChild(cl);show()}
-});
-prev.addEventListener('click',function(e){e.stopPropagation();if(gal)openAt(gi-1)});
-next.addEventListener('click',function(e){e.stopPropagation();if(gal)openAt(gi+1)});
-function close(){lb.hidden=true;im.removeAttribute('src');im.style.display='';gal=null;var cl=lb.querySelector('.lb-svg');if(cl)cl.remove();document.body.style.overflow='';try{parent.postMessage({sentritecLightbox:false},'*')}catch(err){}}
-lb.addEventListener('click',close);
-document.addEventListener('keydown',function(e){
-if(lb.hidden)return;
-if(e.key==='Escape')close();
-if(gal&&e.key==='ArrowRight')openAt(gi+1);
-if(gal&&e.key==='ArrowLeft')openAt(gi-1);
-});
-})();
-</script>
-
-<div class="page-badge" id="page-badge" aria-hidden="true">Page 1</div>
-<style>
-.page-badge{position:fixed;right:28px;top:50%;transform:translateY(-50%);background:rgba(25,25,25,.85);color:#fff;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.04em;padding:6px 13px;border-radius:999px;opacity:0;transition:opacity .18s;pointer-events:none;z-index:70}
-.page-badge.on{opacity:1}
-@media print{.page-badge{display:none}}
-</style>
-<script>
-(function(){var sheets=Array.prototype.slice.call(document.querySelectorAll('.masthead,section.sec'));
-if(!sheets.length)return;var badge=document.getElementById('page-badge'),t;
-addEventListener('scroll',function(){var mid=innerHeight/2,idx=-1;
-for(var i=0;i<sheets.length;i++){var r=sheets[i].getBoundingClientRect();if(r.top<=mid&&r.bottom>=mid){idx=i;break}}
-if(idx<0){idx=(sheets[0].getBoundingClientRect().top>mid)?0:sheets.length-1}
-var h=sheets[idx]?sheets[idx].querySelector('h4[id^="fr-"]'):null;var fr=h?h.id:null;if(fr!==window.__lastFr){window.__lastFr=fr;try{parent.postMessage({sentritecActiveFr:fr},'*')}catch(e){}}badge.textContent='Page '+(idx+1);badge.classList.add('on');
-clearTimeout(t);t=setTimeout(function(){badge.classList.remove('on')},900)},{passive:true});
-})();
-</script>
-<script>
-/* Masthead title always sits on one line: shrink it until it fits the sheet. */
-(function(){var h=document.querySelector('.masthead h1');if(!h)return;
-function fit(){h.style.fontSize='';var s=parseFloat(getComputedStyle(h).fontSize);
-while(h.scrollWidth>h.clientWidth&&s>13){s-=0.5;h.style.fontSize=s+'px'}}
-fit();if(document.fonts&&document.fonts.ready){document.fonts.ready.then(fit)}
-addEventListener('resize',fit);})();
-</script>
 <script>
 (function(){var k='srs.scroll:'+location.pathname;
 if(!location.hash)try{var y=parseFloat(localStorage.getItem(k));if(!isNaN(y)&&y>0)requestAnimationFrame(function(){window.scrollTo(0,y)})}catch(e){}
 var t;addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(function(){try{localStorage.setItem(k,window.scrollY)}catch(e){}},150)},{passive:true})
 })();
 </script>
-<div class="zoom-ctl" id="zoom-ctl" aria-label="Zoom">
-  <button type="button" id="zoom-out" title="Zoom out">−</button>
-  <button type="button" id="zoom-val" title="Reset zoom">100%</button>
-  <button type="button" id="zoom-in" title="Zoom in">+</button>
-</div>
-<style>
-.zoom-ctl{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:stretch;background:#fff;border:1px solid var(--rule);border-radius:999px;box-shadow:0 2px 12px rgba(25,25,25,.10);overflow:hidden}
-.zoom-ctl button{border:0;background:none;cursor:pointer;font-family:"IBM Plex Mono",monospace;font-size:14px;color:var(--ink-soft);padding:8px 13px;line-height:1}
-.zoom-ctl button:hover{background:var(--surface-sunk);color:var(--ink)}
-#zoom-val{font-size:11.5px;min-width:54px;text-align:center;border-left:1px solid var(--rule);border-right:1px solid var(--rule)}
-@media print{.zoom-ctl{display:none}.wrap{zoom:1!important}}
-</style>
-<script>
-(function(){var w=document.querySelector('.wrap');if(!w)return;
-var K='srs.zoom',z=parseFloat(localStorage.getItem(K))||1;
-function apply(){z=Math.min(1.6,Math.max(0.6,Math.round(z*10)/10));w.style.zoom=z;
-document.getElementById('zoom-val').textContent=Math.round(z*100)+'%';
-try{localStorage.setItem(K,z)}catch(e){}}
-document.getElementById('zoom-in').addEventListener('click',function(){z+=0.1;apply()});
-document.getElementById('zoom-out').addEventListener('click',function(){z-=0.1;apply()});
-document.getElementById('zoom-val').addEventListener('click',function(){z=1;apply()});
-apply();
-})();
-</script>
-<script>document.querySelectorAll(".car").forEach(function(car){var track=car.querySelector(".car-track");var slides=track.children.length;var prev=car.querySelector(".car-prev"),next=car.querySelector(".car-next");var dots=car.querySelectorAll(".car-dots span");var i=0;function go(n){i=Math.max(0,Math.min(slides-1,n));track.style.transform="translateX(-"+(i*100)+"%)";prev.disabled=i===0;next.disabled=i===slides-1;dots.forEach(function(d,k){d.classList.toggle("on",k===i)});}prev.addEventListener("click",function(){go(i-1)});next.addEventListener("click",function(){go(i+1)});dots.forEach(function(d,k){d.addEventListener("click",function(){go(k)})});go(0);});</script></body></html>'''
+<script>document.querySelectorAll(".car").forEach(function(car){var track=car.querySelector(".car-track");var slides=track.children.length;var prev=car.querySelector(".car-prev"),next=car.querySelector(".car-next");var dots=car.querySelectorAll(".car-dots span");var i=0;function go(n){i=Math.max(0,Math.min(slides-1,n));track.style.transform="translateX(-"+(i*100)+"%)";prev.disabled=i===0;next.disabled=i===slides-1;dots.forEach(function(d,k){d.classList.toggle("on",k===i)});}prev.addEventListener("click",function(){go(i-1)});next.addEventListener("click",function(){go(i+1)});dots.forEach(function(d,k){d.addEventListener("click",function(){go(k)})});go(0);});</script>'''
 
 # ================================================================ PAGE (no edits needed below)
 def li(t):
@@ -454,7 +334,7 @@ NAV = [('s1', '1', 'Introduction', [('n1-1', '1.1', 'Purpose'), ('n1-2', '1.2', 
         [(f"fr-{i + 1:02d}", FRS[fg['id']]['fid'], esc(FRS[fg['id']]['name'])) for i, fg in enumerate(figures)])]
 
 gloss_dl = ''.join(f'<dt>{esc(k)}</dt><dd>{esc(v)}</dd>' for k, v in GLOSSARY)
-parts = [SHELL_HEAD.replace('{GLOSS_DL}', gloss_dl).replace('{DOC_TITLE_PLAIN}', DOC_TITLE_PLAIN)]
+parts = []
 
 toc = ['<div class="toc-title">Table of Contents</div>']
 for a, n, t, kids in NAV[:3]:
@@ -466,7 +346,7 @@ for ka, kn, kt in NAV[3][3]:
 parts.append(f'''<header class="masthead">
   <h1>{DOC_TITLE}</h1>
   <p class="meta-line">{esc(BYLINE)}</p>
-  <nav class="toc" aria-label="Table of Contents">{''.join(toc)}</nav></header>''')
+  <nav class="doc-toc" aria-label="Table of Contents">{''.join(toc)}</nav></header>''')
 
 # 1 Introduction
 # Scope: a plain list, or (with SCOPE_INTRO and SCOPE_ELSEWHERE) an intro, the
@@ -598,14 +478,6 @@ for i, fg in enumerate(figures):
 {rules_html}
 </div></section>''')
 
-# sticky contents bar, then the shell's styles and scripts
-bar = ['<div class="toc-bar" id="toc-bar"><div class="in"><button type="button" class="tb-close" id="tb-close" title="Hide contents bar" aria-label="Hide contents bar">×</button><span class="lbl">Contents</span>']
-for a, n, t, kids in NAV:
-    menu = ''.join(f'<a href="#{ka}"><span class="k">{kn}</span>{kt}</a>' for ka, kn, kt in kids)
-    bar.append(f'<span class="tb-item"><a href="#{a}"><span class="k">{n}</span>{t}</a>'
-               f'<span class="tb-menu">{menu}</span></span>')
-bar.append('</div></div>')
-parts.append(''.join(bar))
 parts.append(SHELL_TAIL)
 
 import os, sys, base64, mimetypes
@@ -613,7 +485,16 @@ args = [a for a in sys.argv[1:] if not a.startswith('-')]
 inline = '--inline' in sys.argv          # embed the screenshots, for a single sendable file
 here = os.path.dirname(os.path.abspath(__file__))
 out = args[0] if args else os.path.join(here, 'srs.html')
-html = '\n'.join(parts)
+
+# The page: the docs' layout around the document (toolkit/srs/page_layout.py).
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(srs_engine.__file__)))   # toolkit/srs
+import re
+import page_layout as _page_layout
+_body = '\n'.join(parts)   # joined as the shell always has, so Last Updated sees no change
+html = _page_layout.compose(_os.path.dirname(here), 'srs/' + os.path.basename(out), _body,
+                            re.search(r'<style>\n(.*?)</style>', SHELL_HEAD, re.S).group(1),
+                            SHELL_HEAD[:SHELL_HEAD.index('<style>')], _page_layout._toc_from(_body),
+                            title=DOC_TITLE_PLAIN)
 if inline:
     base = os.path.dirname(os.path.abspath(out)) or here
     def embed(m):
@@ -622,8 +503,7 @@ if inline:
             print('  ! missing', m.group(1)); return m.group(1)
         kind = mimetypes.guess_type(path)[0] or 'image/webp'
         return 'data:' + kind + ';base64,' + base64.b64encode(open(path, 'rb').read()).decode()
-    import re as _re
-    html = _re.sub(r'(' + _re.escape(UI_DIR) + r'/[^"\']+)', embed, html)
+    html = re.sub(r'(' + re.escape(UI_DIR) + r'/[^"\']+)', embed, html)
 # --- style gate -------------------------------------------------------------
 # The writing rules are mechanical here so a banned word cannot reach the
 # page. Scans the DOCUMENT CONTENT block above and exits without writing

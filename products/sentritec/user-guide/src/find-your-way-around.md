@@ -34,10 +34,10 @@ The side menu holds these pages, in this order:
 | — | **Dashboard** | A summary of your devices, doors, today's door events and occupancy. |
 | **CONFIGURATION** | **Sites** | Your sites, the buildings on each site and the floors in each building. |
 | **CONFIGURATION** | **Devices** | The devices registered to your organisation, and whether each is online. |
-| **CONFIGURATION** | **Users** | The people who open your doors, and the groups they belong to. |
-| **ACCESS CONTROL** | **Doors / Access Levels** | Your doors, the access levels that say who opens which doors and when, and lockdowns. If your admin role cannot view both **Doors** and **Access Levels**, the item is named after the tab it can view, for example **Doors**. |
+| **CONFIGURATION** | **Users** | The people who can access your doors, and the groups they belong to. |
+| **ACCESS CONTROL** | **Doors / Access Levels** | Your doors, the access levels that say who can access which doors and when, and lockdowns. If your admin role cannot view both **Doors** and **Access Levels**, the item is named after the tab it can view, for example **Doors**. |
 | **ACCESS CONTROL** | **Schedules** | When doors lock and unlock: door schedules, door exceptions and holidays. |
-| **ACCESS CONTROL** | **Temporary Keys** | Keys that let a visitor open doors for a set period. |
+| **ACCESS CONTROL** | **Temporary Keys** | Keys that give a visitor access to doors for a set period. |
 | **INTEGRATION** | **Space Management** | Rooms and their reservations. Marked **Beta**. Only on organisations that have this feature. |
 | **INTEGRATION** | **Alert Integration** | Rules that send alerts to the services you connect. Marked **Beta**. Only on organisations that have this feature. |
 | **Reports** | **Audit Trail** | Who changed what in Sentritec One, and when. |
@@ -59,7 +59,7 @@ The top bar stays at the top of every page. From left to right, it shows:
 
 - **Breadcrumb.** The side menu group and the page you are on, for example **Configuration › Users**. Click an earlier part of the breadcrumb to go back to that page. A side menu group, such as **Configuration**, is not a link.
 - **Alarm banner.** While a door is in alarm, the top bar turns light red and shows **Active alarm**. Beside it is the number of doors, for example **3 doors on alarm**. Click the number to open the **Door alarms** dialog on the page you are on. The banner stays until every alarm is cleared. See [Clear a door's alarm](look-after-doors.html#clear-a-door-s-alarm).
-- **Organisation name.** The organisation you are managing, for example **FT Sentritec Sdn. Bhd.** It is hidden on a narrow screen.
+- **Organisation name.** The organisation you are managing, for example **Sentritec Demo** It is hidden on a narrow screen.
 - **Start roll call** icon (two people). Opens the **Start Roll Call** menu, which lists your roll call templates and their sites. Select a template to start a roll call for its site. A template marked **Running** opens the roll call already running instead. Click **All roll calls** to open the **Roll Call** page. A green dot on the icon means a roll call is running. The icon appears only if your admin role can edit **Roll Call**.
 - **Lockdown** icon (the shield). Opens the **Select Lockdown to Activate** dialog. The icon appears only if your admin role can view **Lockdowns** and includes **Activate / Release Lockdown**.
 - **Your name and admin role.** Click your name to open a menu with **My Profile**, your email and **Logout**. **My Profile** opens your profile page (see [Your profile](manage-your-profile.html#open-your-profile)). **Logout** signs you out.

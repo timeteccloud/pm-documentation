@@ -11,7 +11,7 @@ checked: live
 
 ## Create a user group
 
-Create a user group when several people need to open the same doors. A user group is a list of people and the access levels they share. Every member can open the doors that the group's access levels cover.
+Create a user group when several people need access to the same doors. A user group is a list of people and the access levels they share. Every member can open the doors that the group's access levels cover.
 
 > **Important:** Prerequisites:
 > - Your admin role must include **Edit** on **User Groups**, under **Users**. Otherwise **New Group** does not appear.
@@ -42,9 +42,9 @@ Add users to a group when people who already exist in Sentritec One need the doo
    1. Check the box at the start of each person's row.
       *A bar appears above the list, showing how many rows are selected.*
    2. In the bar, click the **Assign to group** icon.
-   3. In the **Assign to group** dialog, check each group to add the people to, for example **IT** and **Executive**. To find a group, enter its name in **Search groups…**.
+   3. In the **Assign to group** dialog, check each group to add the people to, for example **Finance**. To find a group, enter its name in **Search groups…**.
 
-      ![The Assign to group dialog for 3 users, with IT and Executive checked](ui/manage-users-and-user-groups/add-users-to-a-group/03-assign-to-group-dialog.webp)
+      ![The Assign to group dialog for 2 users, with Finance checked](ui/manage-users-and-user-groups/add-users-to-a-group/03-assign-to-group-dialog.webp)
 
    4. Click **Create**.
 
@@ -89,8 +89,8 @@ Add a group from SCIM when your organisation already keeps the team in its ident
 
 1. Go to **Users › Group**, then click the arrow beside **New Group** and click **Add SCIM Group**.
 2. In the **Add SCIM group** dialog:
-   1. Under **Discovered SCIM Groups**, check each group to add, for example **Customer Success**. Each group shows its number of members. To find a group, enter its name in **Search by name...**. To add every group, check **Select all**.
-   2. (Optional) Under **Assign Access Levels**, check each access level the groups need, for example **Lobby & Reception**. Every group you add gets them; to give groups different access levels, edit each group afterwards. To make a new access level, click **Add** beside **Assign Access Levels**.
+   1. Under **Discovered SCIM Groups**, check each group to add, for example **KL HQ Staff**. Each group shows its number of members. To find a group, enter its name in **Search by name...**. To add every group, check **Select all**.
+   2. (Optional) Under **Assign Access Levels**, check each access level the groups need, for example **Finance & Legal Floor**. Every group you add gets them; to give groups different access levels, edit each group afterwards. To make a new access level, click **Add** beside **Assign Access Levels**.
 3. Click **Create**.
 
 ## Delete a user group

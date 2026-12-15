@@ -18,7 +18,11 @@ html,body{margin:0;background:#fff;color:var(--ink);font:14.5px/1.55 'Plus Jakar
 .crumbs{font-size:13px;color:var(--muted);margin:0 0 10px}
 .crumbs span+span::before{content:'›';margin:0 8px;color:#a0a6b0}
 h1{font-size:30px;line-height:1.2;margin:0 0 8px;letter-spacing:-.01em}
-.summary{color:var(--muted);font-size:13px;margin:0 0 22px}
+.summary{color:var(--muted);font-size:13px;margin:0}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px}
+.xl{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font-size:13px;font-weight:500;text-decoration:none;white-space:nowrap}
+.xl:hover{background:var(--brand-soft)}
+.xl svg{width:15px;height:15px;color:var(--muted)}
 .table-wrap{border:1px solid var(--line);border-radius:12px;overflow:auto}
 table{border-collapse:collapse;width:100%;min-width:900px;font-size:13.5px}
 thead th{background:var(--soft);text-align:left;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding:10px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
@@ -32,8 +36,11 @@ td.msg .m{color:var(--muted);margin-top:2px}
 .ch-email{background:#e8f0fb;color:#1d4f91}.ch-push{background:#ede9fe;color:#5b21b6}
 .ch-bell{background:#fef3c7;color:#92400e}.ch-banner{background:#fde2e0;color:#9f2a15}
 .ch-other{background:var(--soft);color:var(--muted)}
-.status{font-size:11.5px;font-weight:600;border-radius:999px;padding:2px 9px;white-space:nowrap}
-.st-built{background:#dcfce7;color:#166534}.st-specified{background:#e0e7ff;color:#3730a3}.st-deprecated{background:#f1f2f4;color:#6b7280;text-decoration:line-through}
+td.copy{width:48px;padding:8px 10px;text-align:right}
+.cp{width:32px;height:32px;border:0;border-radius:8px;background:none;color:var(--muted);cursor:pointer;display:inline-grid;place-items:center}
+.cp:hover{background:var(--brand-soft);color:var(--ink)}
+.cp svg{width:15px;height:15px}
+.cp .ok{display:none}.cp.done .ok{display:block}.cp.done .copy-i{display:none}.cp.done{color:var(--brand)}
 a{color:var(--brand)}
 .none{color:var(--faint)}
 
@@ -44,11 +51,25 @@ a{color:var(--brand)}
 <div class="wrap">
 <p class="crumbs"><span>Notifications</span><span>Sign in</span></p>
 <h1>Sign in</h1>
-<p class="summary">Last updated 3 December 2026</p>
+<div class="bar"><p class="summary">Last updated 3 December 2026</p>
+<a class="xl" href="sign-in.xlsx" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 9v12"/></svg>Export to Excel</a></div>
 <div class="table-wrap"><table>
-<thead><tr><th>ID</th><th>Event</th><th>Recipient</th><th>Channel</th><th>Title and message</th><th>Email template</th><th>Status</th></tr></thead>
-<tbody><tr><td class="id">NT-SI-01</td><td class="event"><b>A person asks for a sign-in link.</b></td><td>The person signing in (admin or Pass user)</td><td><span class="ch ch-email">Email</span></td><td class="msg"><div class="t">Sign in to your account</div><div class="m">Hi &lt;name&gt; — click the button below to sign in to Sentritec. … This link expires in 15 minutes and can only be used once. … If you didn&#x27;t request this email, you can safely ignore it. The link will expire on its own.</div></td><td><a href="../mailers/magic-link.html" target="_blank" rel="noopener">magic-link</a></td><td><span class="status st-built">Built</span></td></tr><tr><td class="id">NT-SI-02</td><td class="event"><b>A person asks for a password reset.</b></td><td>The person who asked, at the email entered</td><td><span class="ch ch-email">Email</span></td><td class="msg"><div class="t">Reset Password</div><div class="m">Dear &lt;name&gt;, A request has been received to change the password for your Sentritec account. … This link expires in 15 minutes and can only be used once. …</div></td><td><a href="../mailers/password-reset.html" target="_blank" rel="noopener">password-reset</a></td><td><span class="status st-built">Built</span></td></tr><tr><td class="id">NT-SI-03</td><td class="event"><b>A Pass user sets a new password in Sentritec Pass.</b></td><td>The Pass user</td><td><span class="ch ch-email">Email</span></td><td class="msg"><div class="t">Verify your new password</div><div class="m">We&#x27;ve received a request to set a new password for your account. One tap to confirm it was you. Your password won&#x27;t be active until you verify. …</div></td><td><a href="../mailers/verify-password.html" target="_blank" rel="noopener">verify-password</a></td><td><span class="status st-deprecated">Deprecated</span></td></tr></tbody>
+<thead><tr><th>ID</th><th>Event</th><th>Recipient</th><th>Channel</th><th>Title and message</th><th>Email template</th><th aria-label="Copy"></th></tr></thead>
+<tbody><tr><td class="id">NT-SI-01</td><td class="event"><b>A person asks for a sign-in link.</b></td><td>The person signing in (admin or Pass user)</td><td><span class="ch ch-email">Email</span></td><td class="msg"><div class="t">Sign in to your account</div><div class="m">Hi &lt;name&gt; — click the button below to sign in to Sentritec. … This link expires in 15 minutes and can only be used once. … If you didn&#x27;t request this email, you can safely ignore it. The link will expire on its own.</div></td><td><a href="../mailers/magic-link.html" target="_blank" rel="noopener">magic-link</a></td><td class="copy"><button type="button" class="cp" data-copy="Sign in to your account
+Hi &lt;name&gt; — click the button below to sign in to Sentritec. … This link expires in 15 minutes and can only be used once. … If you didn&#x27;t request this email, you can safely ignore it. The link will expire on its own." title="Copy title and message" aria-label="Copy the title and message of NT-SI-01"><svg class="copy-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></td></tr><tr><td class="id">NT-SI-02</td><td class="event"><b>A person asks for a password reset.</b></td><td>The person who asked, at the email entered</td><td><span class="ch ch-email">Email</span></td><td class="msg"><div class="t">Reset Password</div><div class="m">Dear &lt;name&gt;, A request has been received to change the password for your Sentritec account. … This link expires in 15 minutes and can only be used once. …</div></td><td><a href="../mailers/password-reset.html" target="_blank" rel="noopener">password-reset</a></td><td class="copy"><button type="button" class="cp" data-copy="Reset Password
+Dear &lt;name&gt;, A request has been received to change the password for your Sentritec account. … This link expires in 15 minutes and can only be used once. …" title="Copy title and message" aria-label="Copy the title and message of NT-SI-02"><svg class="copy-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></td></tr><tr><td class="id">NT-SI-03</td><td class="event"><b>A Pass user sets a new password in Sentritec Pass.</b></td><td>The Pass user</td><td><span class="ch ch-email">Email</span></td><td class="msg"><div class="t">Verify your new password</div><div class="m">We&#x27;ve received a request to set a new password for your account. One tap to confirm it was you. Your password won&#x27;t be active until you verify. …</div></td><td><a href="../mailers/verify-password.html" target="_blank" rel="noopener">verify-password</a></td><td class="copy"><button type="button" class="cp" data-copy="Verify your new password
+We&#x27;ve received a request to set a new password for your account. One tap to confirm it was you. Your password won&#x27;t be active until you verify. …" title="Copy title and message" aria-label="Copy the title and message of NT-SI-03"><svg class="copy-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></td></tr></tbody>
 </table></div>
 </div>
+<script>
+document.addEventListener('click',function(e){
+  var b=e.target.closest('.cp');if(!b)return;
+  var t=b.getAttribute('data-copy');
+  function done(){b.classList.add('done');b.title='Copied';setTimeout(function(){b.classList.remove('done');b.title='Copy title and message';},1500);}
+  function old(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';
+    document.body.appendChild(a);a.select();try{document.execCommand('copy');done();}catch(x){}a.remove();}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,old);else old();
+});
+</script>
 </body>
 </html>

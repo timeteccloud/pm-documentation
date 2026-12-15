@@ -14,7 +14,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{HUB_NAME}} | Knowledge Base</title>
-  <link rel="icon" type="image/svg+xml" href="{{LOGO}}">
+  <link rel="icon" type="image/svg+xml" href="{{ICON}}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
@@ -25,15 +25,16 @@
       --bg: #fff;
       --ink: #1d2330;
       --muted: #5d6472;
-      --link: #737985;
+      --nav: #737985;
       --faint: #9aa0ab;
       --line: #e6e8ec;
       --line-strong: #d5d8de;
       --soft: #f6f7f9;
       --brand: {{BRAND}};
+      --link: {{LINK}};
       --brand-soft: {{BRAND_TINT}};
       --hub-soft: {{BRAND_SOFT}};
-      --side: 296px;   /* the left list, as wide as the guides' */
+      --side: 256px;   /* the left list, as wide as the guides' */
       --g: 32px;       /* the page's side gutter */
     }
 
@@ -68,11 +69,14 @@
     .topbar {
       flex: none;
       display: grid;
-      grid-template-columns: var(--side) minmax(0, 1fr) auto;
-      gap: 48px;
+      /* The same columns as the guide pages' top bar, so the logo, search
+         and buttons do not move between the hub and a guide. */
+      grid-template-columns: 256px minmax(0, 780px) 248px;
+      justify-content: center;
+      gap: 64px;
       align-items: center;
       height: 64px;
-      padding: 0 var(--g);
+      padding: 0 64px;
       background: var(--soft);
       border-bottom: 1px solid var(--line);
     }
@@ -85,7 +89,7 @@
     .topbar .brand img { height: 28px; width: 28px; display: block; }
     .topbar .brand span { overflow: hidden; text-overflow: ellipsis; }
     .topbar .search {
-      position: relative; width: 100%; max-width: 560px;
+      position: relative; width: 100%; max-width: 440px;
       display: flex; align-items: center; gap: 8px;
       height: 36px; padding: 0 8px 0 10px;
       background: var(--bg); border: 1px solid var(--line); border-radius: 10px; color: var(--muted);
@@ -113,10 +117,25 @@
     .topbar .results a.at, .topbar .results a:hover { background: var(--brand-soft); }
     .topbar .results b { display: block; font-weight: 600; font-size: 14px; }
     .topbar .results span { display: block; font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .topbar .results mark { background: none; color: var(--brand); }
+    .topbar .results mark { background: none; color: var(--link); }
     .topbar .results p { margin: 0; padding: 10px; font-size: 14px; color: var(--muted); }
     .topbar .acts { display: flex; gap: 10px; justify-content: flex-end; }
+    /* The search, with the Ask button (Otus) beside it, as on the guides. */
+    .topbar .find { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .topbar .find .search { flex: 1 1 auto; }
+    .topbar .find .btn.ask {
+      flex: none; display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 14px;
+      border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink);
+      font: inherit; font-size: 13.5px; font-weight: 500; cursor: pointer;
+    }
+    .topbar .find .btn.ask:hover { background: var(--brand-soft); }
+    .topbar .find .ask-split .btn.ask { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+    .topbar .find .ask-split .btn.ask-more { display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+    .topbar .find .btn.ask svg { width: 14px; height: 14px; }
+    .topbar .find .btn.ask:focus { outline: none; }
+    .topbar .find .btn.ask:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
     .topbar .acts .btn svg { width: 14px; height: 14px; }
+    .topbar .btn { height: 36px; padding: 0 14px; }
 
     /* ------- Tabs: one per kind of document ------- */
     .tabs {
@@ -124,7 +143,9 @@
       display: flex;
       gap: 28px;
       height: 46px;
-      padding: 0 var(--g);
+      /* Starts under the logo, as on the guide pages: the top bar's columns
+         (256 + 780 + 248 + gaps + padding = 1540px) are centred. */
+      padding: 0 64px 0 max(64px, calc((100% - 1540px) / 2 + 64px));
       background: var(--bg);
       border-bottom: 1px solid var(--line);
       overflow-x: auto;
@@ -140,18 +161,25 @@
       background: none;
       font-size: 14px;
       font-weight: 500;
-      color: var(--link);
+      color: var(--nav);
       white-space: nowrap;
       cursor: pointer;
       transition: color .12s;
     }
     .tabs button:hover { color: var(--ink); }
-    .tabs button.active { color: var(--brand); }
+    .tabs button.active { color: var(--link); }
     .tabs button.active::after {
       content: ''; position: absolute; left: 0; right: 0; bottom: 0;
-      height: 2px; border-radius: 2px 2px 0 0; background: var(--brand);
+      height: 2px; border-radius: 2px 2px 0 0; background: var(--link);
     }
     .tabs button:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; border-radius: 4px; }
+    .tabs a.all {
+      flex: none; display: inline-flex; align-items: center; gap: 6px;
+      font-size: 14px; font-weight: 500; color: var(--nav); text-decoration: none; white-space: nowrap;
+    }
+    .tabs a.all:hover { color: var(--ink); }
+    .tabs a.all svg { width: 14px; height: 14px; }
+    .tabs .sep { flex: none; width: 1px; height: 18px; align-self: center; margin: 0 -8px; background: var(--line); }
 
     /* ------- Under the tabs: the list | the document ------- */
     .hub-body {
@@ -176,11 +204,13 @@
     .sidebar-list { flex: 1; }
     .side-toggle { display: none; }
 
+    /* A category's name stays at the top of the list while its documents scroll under it. */
     .nav-section {
+      position: sticky; top: 0; z-index: 1; background: var(--bg);
       font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .07em;
-      color: var(--ink); margin: 18px 0 6px;
+      color: var(--ink); margin: 12px 0 0; padding: 6px 0;
     }
-    .nav-section:first-child { margin-top: 4px; }
+    .nav-section:first-child { margin-top: 0; }
 
     .template-link, .fr-link {
       display: flex;
@@ -193,13 +223,13 @@
       font: inherit;
       font-size: 13.5px;
       line-height: 1.4;
-      color: var(--link);
+      color: var(--nav);
       text-align: left;
       cursor: pointer;
       transition: color .12s;
     }
     .template-link:hover, .fr-link:hover { color: var(--ink); }
-    .template-link.active, .fr-link.active { color: var(--brand); font-weight: 500; }
+    .template-link.active, .fr-link.active { color: var(--link); font-weight: 500; }
     .doc-label { min-width: 0; }
 
     /* A document with sub-pages or functions: the name opens it, the arrow
@@ -208,7 +238,7 @@
     .doc-row .template-link { flex: 1; min-width: 0; }
     .sec-toggle {
       flex: none; width: 24px; height: 24px; padding: 0;
-      border: 0; border-radius: 6px; background: none; cursor: pointer; color: var(--link);
+      border: 0; border-radius: 6px; background: none; cursor: pointer; color: var(--nav);
       display: flex; align-items: center; justify-content: center;
     }
     .sec-toggle:hover { background: var(--soft); color: var(--ink); }
@@ -465,31 +495,86 @@
       border-bottom-width: 2px; border-radius: 5px; background: var(--bg); color: var(--muted);
     }
 
-    /* Home: one card per kind of document. */
+    /* Home: a heading, then an image card per kind of document. */
+    .empty[data-folder="welcome"] { justify-content: flex-start; padding: 48px 40px 64px; }
+    .empty[data-folder="welcome"] .welcome-art,
+    .empty[data-folder="welcome"] .ws-tip { display: none; }
+    .empty[data-folder="welcome"] strong#empty-title,
+    .empty[data-folder="welcome"] #empty-sub { width: 100%; max-width: 1180px; text-align: left; }
+    .empty[data-folder="welcome"] strong#empty-title { font-size: 28px; margin-top: 0; }
+    .empty[data-folder="welcome"] #empty-sub { font-size: 16px; }
     .home-cards {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 24px;
       width: 100%;
-      max-width: 880px;
-      margin-top: 28px;
+      max-width: 1180px;
+      margin-top: 32px;
       text-align: left;
-      animation: waFadeUp .6s .5s cubic-bezier(.2,.7,.3,1) both;
+      animation: waFadeUp .6s .3s cubic-bezier(.2,.7,.3,1) both;
     }
     .home-cards:empty { display: none; }
     .home-card {
-      display: flex; flex-direction: column; gap: 4px;
-      padding: 16px 18px;
-      border: 1px solid var(--line); border-radius: 12px;
+      display: flex; flex-direction: column;
+      padding: 0; overflow: hidden;
+      border: 1px solid var(--line); border-radius: 14px;
       background: var(--bg); color: var(--ink);
       font: inherit; text-align: left; cursor: pointer;
-      transition: border-color .12s, background-color .12s;
+      box-shadow: 0 1px 2px rgba(16, 24, 40, .05);
+      transition: transform .25s cubic-bezier(.2,.7,.3,1), box-shadow .25s, border-color .25s;
     }
-    .home-card:hover { border-color: var(--brand); background: var(--brand-soft); }
-    .home-card:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
-    .home-card .hc-name { font-size: 14.5px; font-weight: 600; }
-    .home-card .hc-desc { font-size: 13px; color: var(--muted); line-height: 1.45; }
-    .home-card .hc-count { margin-top: 6px; font-size: 12.5px; font-weight: 500; color: var(--brand); }
+    .home-card:hover { transform: translateY(-4px); border-color: var(--line-strong); box-shadow: 0 22px 44px -22px rgba(16, 24, 40, .45); }
+    .home-card:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+    /* The picture: the kind's own drawing on a deep brand-colour backdrop. */
+    /* The picture: a small wireframe of the kind, in the brand colour, a light
+       tint of it and a neutral grey, on a near-white backdrop. */
+    .home-card .hc-art {
+      --wf-tint: color-mix(in srgb, var(--brand) 18%, #fff);
+      display: block; aspect-ratio: 16 / 9; overflow: hidden;
+      background: color-mix(in srgb, var(--brand) 3%, #fbfbfd); border-bottom: 1px solid var(--line);
+    }
+    .home-card .hc-art svg, .home-card .hc-art img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .45s cubic-bezier(.2,.7,.3,1); }
+    .home-card:hover .hc-art img { transform: scale(1.04); }
+    /* A small movement on hover, one per kind: the steps hop in turn, the
+       boxes tick, the letter rises, the bell rings, the links nudge. */
+    .hc-art .wf-move { transform-box: fill-box; transform-origin: center; transition: transform .35s cubic-bezier(.3,1.6,.5,1), opacity .25s; }
+    .home-card:hover .wf-hop { animation: wfHop .5s cubic-bezier(.3,1.6,.5,1) both; }
+    .home-card:hover .wf-hop.d1 { animation-delay: .1s; }
+    .home-card:hover .wf-hop.d2 { animation-delay: .2s; }
+    @keyframes wfHop { 0%, 100% { transform: none; } 45% { transform: translateY(-5px) scale(1.12); } }
+    .hc-art .wf-tick { opacity: 0; }
+    .home-card:hover .wf-tick { opacity: 1; transition-delay: .12s; }
+    .home-card:hover .wf-tick.d2 { transition-delay: .3s; }
+    .hc-art .wf-tickbox { transition: fill .2s; }
+    .home-card:hover .wf-tickbox { fill: var(--brand); transition-delay: .12s; }
+    .home-card:hover .wf-tickbox.d2 { transition-delay: .3s; }
+    .home-card:hover .wf-letter { transform: translateY(-20px); }
+    .hc-art .wf-cta { transition: fill .25s; }
+    .home-card:hover .wf-cta { fill: var(--brand); transition-delay: .3s; }
+    .home-card:hover .wf-ring { animation: wfRing .7s ease-in-out both; transform-origin: 50% 0; }
+    @keyframes wfRing { 0%, 100% { transform: none; } 20% { transform: rotate(16deg); } 45% { transform: rotate(-12deg); } 70% { transform: rotate(7deg); } }
+    .home-card:hover .wf-pulse { animation: wfPulse .7s ease-out both; }
+    @keyframes wfPulse { 0%, 100% { transform: none; } 50% { transform: scale(1.5); } }
+    .home-card:hover .wf-nudge { transform: translate(3px, -3px); }
+    .home-card:hover .wf-nudge.d1 { transition-delay: .08s; }
+    .home-card:hover .wf-nudge.d2 { transition-delay: .16s; }
+    @media (prefers-reduced-motion: reduce) { .home-card:hover .wf-move { animation: none; transform: none; } }
+    .hc-art .wf-box { fill: #fff; stroke: var(--brand); stroke-width: 1.5; }
+    .hc-art .wf-soft { fill: var(--wf-tint); }
+    .hc-art .wf-ink { fill: var(--brand); }
+    .hc-art .wf-line { fill: none; stroke: var(--brand); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .hc-art .wf-bar { fill: #eceef2; }
+    .hc-art .wf-aa { fill: var(--brand); font: 700 22px 'Plus Jakarta Sans', system-ui, sans-serif; }
+    .hc-art .wf-num { fill: #fff; font: 700 8px 'Plus Jakarta Sans', system-ui, sans-serif; text-anchor: middle; }
+    .home-card .hc-body { display: flex; flex-direction: column; gap: 6px; padding: 20px 22px 22px; flex: 1; }
+    .home-card .hc-name { font-size: 16.5px; font-weight: 600; letter-spacing: -.005em; }
+    .home-card .hc-desc { font-size: 14px; color: var(--muted); line-height: 1.55; }
+    .home-card .hc-count {
+      display: inline-flex; align-items: center; gap: 6px;
+      margin-top: auto; padding-top: 12px; font-size: 13px; font-weight: 500; color: var(--link);
+    }
+    .home-card .hc-count svg { width: 14px; height: 14px; transition: transform .25s; }
+    .home-card:hover .hc-count svg { transform: translateX(3px); }
 
     /* The illustration of the hub's kinds of document, floating. */
     .welcome-art { width: 300px; max-width: 80%; height: auto; overflow: visible; margin-bottom: 4px; }
@@ -529,12 +614,17 @@
     body.reader .toolbar:not(:has(#rev-btn:not([hidden]), #view-segmented:not([style*="none"]))) { display: none; }
 
     /* ------- Narrower screens ------- */
+    @media (max-width: 1200px) {
+      .topbar { grid-template-columns: 240px minmax(0, 1fr) auto; }
+      .tabs { padding-left: 64px; }
+    }
     @media (max-width: 1100px) {
-      :root { --side: 248px; }
+      :root { --side: 232px; }
     }
     @media (max-width: 820px) {
       :root { --g: 16px; }
-      .topbar { grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; }
+      .topbar { grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; padding: 0 16px; }
+      .tabs { padding: 0 16px; }
       .topbar .brand span, .topbar kbd { display: none; }
       .tabs { gap: 22px; }
       /* The left list moves above the document, behind a button. */
@@ -572,11 +662,13 @@
     <!-- ===== Top bar ===== -->
     <header class="topbar">
       <a class="brand" id="brand-link" href="./" aria-label="Docs home">{{TOPBAR_BRAND}}</a>
+      <div class="find">
       <div class="search" id="search" role="search">
-        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13.5 13.5 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         <input type="search" id="search-input" placeholder="Search…" aria-label="Search the documents" autocomplete="off" spellcheck="false">
         <kbd>Ctrl</kbd><kbd>K</kbd>
         <div class="results" id="search-results" hidden></div>
+      </div>{{TOPBAR_ASK}}
       </div>
       <div class="acts">{{TOPBAR_ACTS}}</div>
     </header>
@@ -654,7 +746,6 @@
             <div id="deprecated-preview-title"></div>
             <div class="reason" id="deprecated-preview-reason"></div>
           </div>
-          <a id="deprecated-preview-open" href="#" target="_blank" rel="noopener">Open in new tab</a>
         </div>
         <iframe id="deprecated-preview-frame" title="Deprecated mailer preview"></iframe>
       </div>
@@ -849,6 +940,69 @@
         + draw(left, 'left', !!own) + draw(right, 'right', !!own) + draw(front, 'front', false)
         + SPARKLES;
     }
+    // A Home card's picture: the product's image, else the kind's drawing in front, two faint sheets behind.
+    function cardArt(t) {
+      // A product's own picture (image: in its DOC_TYPES entry) wins over the drawing.
+      if (t.image) return `<img src="${escapeHtml(t.image)}" alt="" loading="lazy">`;
+      const bar = (x, y, w, cls = 'wf-bar') => `<rect x="${x}" y="${y}" width="${w}" height="6" rx="3" class="${cls}"/>`;
+      const WIRE = {
+        // Numbered steps, the second one open: a user guide.
+        guide: [0, 1, 2].map((i) => {
+          const y = 46 + i * 34, on = i === 1;
+          return (on ? '<rect x="88" y="' + (y - 13) + '" width="144" height="26" rx="5" class="wf-soft"/>' : '')
+            + `<g class="wf-move wf-hop d${i}"><circle cx="104" cy="${y}" r="8" class="wf-ink"/><text x="104" y="${y + 3}" class="wf-num">${i + 1}</text></g>`
+            + bar(120, y - 3, on ? 96 : 76, on ? 'wf-ink' : 'wf-bar');
+        }).join(''),
+        // A specification with numbered requirements, one ticked.
+        spec: '<rect x="96" y="28" width="128" height="124" rx="6" class="wf-box"/>' + bar(110, 42, 60, 'wf-ink')
+          + bar(110, 58, 96) + bar(110, 70, 80)
+          + [0, 1, 2].map((i) => {
+            const y = 92 + i * 18;
+            return `<rect x="110" y="${y - 5}" width="10" height="10" rx="2" class="${i === 0 ? 'wf-ink' : 'wf-box wf-tickbox d' + i}"/>`
+              + `<path d="M112.5 ${y}l2 2 3.5-4" class="wf-line${i ? ' wf-tick d' + i : ''}" style="stroke:#fff"/>`
+              + bar(128, y - 3, [70, 56, 64][i]);
+          }).join(''),
+        // An email with its subject and a button.
+        // An email in its envelope: on hover the letter rises and its button fills.
+        mail: '<rect x="88" y="36" width="144" height="104" rx="6" class="wf-box"/>'
+          + '<path d="M90 38l70 46 70-46" class="wf-line" style="opacity:.45"/>'
+          + '<g class="wf-move wf-letter"><rect x="108" y="62" width="104" height="66" rx="4" fill="#fff" class="wf-box"/>' + bar(120, 74, 56, 'wf-ink')
+          + bar(120, 88, 80) + bar(120, 98, 66) + '<rect x="120" y="110" width="44" height="10" rx="5" class="wf-soft wf-cta"/></g>',
+        // Two notifications, the newest with a badge.
+        bell: '<rect x="96" y="96" width="140" height="40" rx="8" fill="#fff" class="wf-box" style="opacity:.45"/>'
+          + '<rect x="84" y="46" width="152" height="44" rx="8" class="wf-box"/>'
+          + '<circle cx="106" cy="68" r="11" class="wf-soft"/>'
+          + '<path d="M106 61c-3 0-5 2-5 5v3l-2 2h14l-2-2v-3c0-3-2-5-5-5zM104 73a2 2 0 0 0 4 0" class="wf-line wf-move wf-ring"/>'
+          + bar(124, 60, 70, 'wf-ink') + bar(124, 72, 92) + '<circle cx="230" cy="48" r="6" class="wf-ink wf-move wf-pulse"/>',
+        // A design kit: colour swatches, a type sample and a button.
+        kit: '<rect x="84" y="34" width="152" height="112" rx="8" class="wf-box"/>'
+          + [0, 1, 2, 3].map((i) => `<rect x="${100 + i * 30}" y="50" width="22" height="22" rx="5" class="${['wf-ink', 'wf-soft', 'wf-bar', 'wf-box'][i]} wf-move wf-hop d${Math.min(i, 2)}"/>`).join('')
+          + '<text x="100" y="104" class="wf-aa">Aa</text>' + bar(132, 92, 72, 'wf-ink') + bar(132, 104, 52)
+          + '<rect x="100" y="120" width="52" height="14" rx="7" class="wf-ink wf-cta-kit"/><rect x="160" y="120" width="52" height="14" rx="7" class="wf-box"/>',
+        // Reference links, the first one open.
+        page: [0, 1, 2].map((i) => {
+          const y = 34 + i * 40, on = i === 0;
+          return `<rect x="84" y="${y}" width="152" height="30" rx="6" class="${on ? 'wf-box' : 'wf-box'}"${on ? '' : ' style="stroke:#e1e3e8"'}/>`
+            + `<circle cx="100" cy="${y + 15}" r="5" class="${on ? 'wf-ink' : 'wf-soft'}"/>` + bar(112, y + 12, on ? 72 : 60, on ? 'wf-ink' : 'wf-bar')
+            + `<path d="M218 ${y + 19}l6-8M219 ${y + 11}h5v5" class="wf-line wf-move wf-nudge d${i}" style="${on ? '' : 'stroke:#c9ccd4'}"/>`;
+        }).join(''),
+      };
+      return `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid meet">${WIRE[t.art] || WIRE.page}</svg>`;
+    }
+
+    // The kinds whose documents are pages of their own, and each one's page:
+    // a guide is its file; the others' pages are built by toolkit/hub/build_pages.py.
+    const pageIn = (folder) => (t) => folder + '/' + t.file.split('/').pop();
+    const PAGE_OF = {
+      'user-guide': (t) => t.file,
+      mailers: pageIn('mailer-templates'),
+      notifications: pageIn('notification-pages'),
+      others: pageIn('other-pages'),
+      handbook: pageIn('handbook-pages'),
+      // An SRS built in the page layout says so (page: true); the others open here.
+      srs: (t) => (t.page ? t.file : null),
+    };
+
     // null = Home (no kind chosen yet).
     let currentFolder = null;
     const READER = new URLSearchParams(location.search).has('reader');
@@ -863,7 +1017,9 @@
 
     // ------- Tabs: Home, then each kind that has a document -------
     const TAB_TYPES = DOC_TYPES.filter((t) => liveIn(t.id).length);
-    tabsEl.innerHTML = '<button type="button" role="tab" data-folder="welcome">Home</button>'
+    tabsEl.innerHTML = '<a class="all" href="{{MAIN_HUB}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>All products</a>'
+      + '<span class="sep" aria-hidden="true"></span>'
+      + '<button type="button" role="tab" data-folder="welcome">Home</button>'
       + TAB_TYPES.map((t) => `<button type="button" role="tab" data-folder="${escapeHtml(t.id)}"`
         + (t.menu ? ` title="${escapeHtml(t.menu)}"` : '') + `>${escapeHtml(t.name)}</button>`).join('');
     tabsEl.addEventListener('click', (e) => {
@@ -917,9 +1073,11 @@
         cards.innerHTML = docType(folder) ? '' : TAB_TYPES.map((t) => {
           const n = liveIn(t.id).length;
           return `<button type="button" class="home-card" data-folder="${escapeHtml(t.id)}">`
+            + `<span class="hc-art" aria-hidden="true">${cardArt(t)}</span><span class="hc-body">`
             + `<span class="hc-name">${escapeHtml(t.name)}</span>`
             + (t.desc ? `<span class="hc-desc">${escapeHtml(t.desc)}</span>` : '')
-            + `<span class="hc-count">${n} ${n === 1 ? 'document' : 'documents'}</span></button>`;
+            + `<span class="hc-count">${n} ${n === 1 ? 'document' : 'documents'}`
+            + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></span></button>';
         }).join('');
       }
       toolbarTitle.textContent = type.name;
@@ -990,7 +1148,6 @@
       document.getElementById('deprecated-preview-reason').textContent =
         reason.charAt(0).toUpperCase() + reason.slice(1);
       document.getElementById('deprecated-preview-frame').src = t.file;
-      document.getElementById('deprecated-preview-open').href = t.file;
     }
     deprecatedItems.addEventListener('click', (e) => {
       const b = e.target.closest('button[data-idx]');
@@ -1002,6 +1159,13 @@
 
     function setFolder(folder) {
       if (folder !== 'welcome' && !FOLDERS[folder]) return;
+      // The user guides and the mailers are pages of their own, with this top
+      // bar and these tabs: their tab opens the first one.
+      const firstPage = PAGE_OF[folder] && !READER && liveIn(folder).length && PAGE_OF[folder](liveIn(folder)[0]);
+      if (firstPage) {
+        location.href = firstPage;
+        return;
+      }
       currentFolder = folder === 'welcome' ? null : folder;
       document.body.classList.toggle('home', !currentFolder);
       setSideOpen(false);
@@ -1200,6 +1364,12 @@
     function select(idx) {
       const tpl = TEMPLATES[idx];
       if (!tpl) return;
+      // A guide or a mailer opens as its own page (see setFolder).
+      const ownPage = PAGE_OF[folderOf(tpl)] && !READER && PAGE_OF[folderOf(tpl)](tpl);
+      if (ownPage) {
+        location.href = ownPage + (pendingAnchor ? '#' + pendingAnchor : '');
+        return;
+      }
       // Deep links and search can point into another kind — switch its tab
       // first: switching clears the selection.
       if (folderOf(tpl) !== currentFolder) setFolder(folderOf(tpl));
@@ -1322,6 +1492,8 @@
     function selectFromHash() {
       const file = decodeURIComponent((location.hash || '').replace(/^#/, ''));
       if (!file) return;
+      // #tab=srs: a kind's tab, as the guide pages' tabs link to it.
+      if (file.startsWith('tab=')) { setFolder(file.slice(4)); return; }
       const idx = TEMPLATES.findIndex((t) => t.file === file);
       if (idx >= 0) select(idx);
     }
@@ -1475,6 +1647,20 @@
     body.ai-docked #hubRev{right:var(--ai-rail,440px)}
     body.ai-docked.rev-docked .layout{width:calc(100vw - var(--ai-rail,440px) - var(--rev-rail))}
     @media (max-width:900px){body.rev-docked .layout,body.ai-docked.rev-docked .layout{width:100vw}body.ai-docked #hubRev{right:0}}
+    /* The same panel as Otus (toolkit/assistant/otus_panel.py): 420px, no shadow,
+       a 64px grey header with a round icon, the title over a line, and the
+       close-panel icon. Set here so an SRS built before this still matches. */
+    :root{--rev-rail:420px}
+    #hubRev{box-shadow:none;border-left:1px solid var(--line);font-family:'Plus Jakarta Sans',system-ui,sans-serif;padding:0 20px 28px}
+    #hubRev .rev-head{height:64px;gap:10px;margin:0 -20px;padding:0 14px 0 16px;background:var(--soft);border-bottom:1px solid var(--line)}
+    #hubRev .rev-ico{width:40px;height:40px;border-radius:50%;background:#e9eaf1;color:var(--ink)}
+    #hubRev .rev-ico svg{width:19px;height:19px}
+    #hubRev .rev-title b{font-size:15px;font-weight:600;color:var(--ink)}
+    #hubRev .rev-title small{font-size:12.5px;color:var(--muted)}
+    #hubRev .rev-x{width:34px;height:34px;color:var(--ink)}
+    #hubRev .rev-x:hover{background:#e9eaf1}
+    #hubRev .rev-x svg{width:19px;height:19px}
+    #hubRev .rev-bar{margin:0 -20px;padding:10px 20px}
   </style>
   <aside id="hubRev" aria-label="Revision history" hidden></aside>
   <script>
@@ -1487,6 +1673,8 @@
       if(!css){css=document.createElement('style');document.head.appendChild(css);}
       css.textContent=data.css||'';
       rail.innerHTML=data.html;
+      // Close with the close-panel icon, as Otus.
+      var x=rail.querySelector('.rev-x');if(x){x.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/><path d="m8 9 3 3-3 3"/></svg>';x.title='Close panel';}
       var sw=rail.querySelector('#revShow');if(sw)sw.checked=data.show!==false;
       rail.hidden=false;document.body.classList.add('rev-docked');btn.setAttribute('aria-expanded','true');
     }
@@ -1526,5 +1714,6 @@
     }).observe(main,{childList:true,subtree:true});
   })();
   </script>
+{{OTUS}}
 </body>
 </html>

@@ -1,13 +1,13 @@
 :root{--bg:#fff;--ink:#1d2330;--muted:#5d6472;--line:#e6e8ec;--soft:#f6f7f9;
---brand:#6B4E9E;--brand-soft:#f5f2fa;--brand-line:#e3dcee;--brand-mid:#e7e0f1;--brand-dot:#c8bddb;--brand-faint:#ada0c6;--imp:#8a6d00;--imp-soft:#fbf8e6;--imp-line:#efe6b4;--warn:#b42318;--warn-soft:#fdf0ef;--todo:#ed5145}
+--brand:#6B4E9E;--link:#4f3fb0;--brand-soft:#f5f2fa;--brand-line:#e3dcee;--brand-mid:#e7e0f1;--brand-dot:#c8bddb;--brand-faint:#ada0c6;--imp:#8a6d00;--imp-soft:#fbf8e6;--imp-line:#efe6b4;--warn:#b42318;--warn-soft:#fdf0ef;--todo:#ed5145}
 *{box-sizing:border-box}
 html{background:var(--bg);scroll-behavior:smooth;scrollbar-gutter:stable}
 body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.7 'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
-.layout{display:grid;grid-template-columns:296px minmax(0,780px) 248px;gap:48px;justify-content:center;padding:32px 64px 96px}
+.layout{display:grid;grid-template-columns:256px minmax(0,780px) 248px;gap:64px;justify-content:center;padding:32px 64px 96px}
 .side{position:sticky;top:32px;align-self:start;height:calc(100vh - 64px);overflow-y:auto;font-size:13.5px}
 .side a{display:block;color:#737985;padding:5px 0;line-height:1.4}
 .side a:hover{color:var(--ink);text-decoration:none}
-.side a.on{color:var(--brand);font-weight:500}
+.side a.on{color:var(--link);font-weight:500}
 .side .nav-parent{display:flex;align-items:center;gap:6px}
 .side .nav-parent a{flex:1;min-width:0}
 .side .nav-toggle{flex:none;width:24px;height:24px;border:0;border-radius:6px;background:none;cursor:pointer;color:#737985;display:flex;align-items:center;justify-content:center}
@@ -19,10 +19,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.7 'Plus Jakart
 .crumbs a{color:inherit}
 .nav-portal{font-size:14px;color:var(--ink);margin:0 0 18px}
 .nav-portal:not(:first-child){margin-top:28px}
-.nav-section{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--ink);margin:18px 0 6px}
-.nav-section:first-child{margin-top:4px}
+/* A section's name stays at the top of the left list while its guides scroll under it. */
+.nav-section{position:sticky;top:0;z-index:1;background:var(--bg);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--ink);margin:12px 0 0;padding:6px 0}
+.nav-section:first-child{margin-top:0}
 .rail{position:sticky;top:32px;align-self:start;min-height:calc(100vh - 64px);max-height:calc(100vh - 64px);overflow-y:auto;overflow-x:hidden}
 .crumbs{font-size:13px;color:var(--muted);margin:0 0 14px}
+.crumbs span+span{color:var(--link)}
 .crumbs span+span::before{content:'›';margin:0 8px;color:#a0a6b0}
 h1{font-size:32px;line-height:1.2;letter-spacing:-.01em;margin:0 0 12px}
 .summary{color:#7b818d;margin:0 0 32px;font-size:17px}
@@ -59,7 +61,7 @@ p.result{color:var(--muted);font-size:14.5px}
 p.result em{font-style:normal}
 b{font-weight:600}
 .path{color:var(--muted);padding:0 1px}
-a{color:var(--brand);text-decoration:none}
+a{color:var(--link);text-decoration:none}
 a:hover{text-decoration:underline}
 code{font:13px/1.4 ui-monospace,Consolas,monospace;background:var(--soft);border-radius:4px;padding:1px 5px}
 pre{background:var(--soft);border-radius:8px;padding:12px 14px;overflow-x:auto}
@@ -109,7 +111,7 @@ th{background:#f3f4f6;color:var(--muted);font-weight:400}
 .toc ul.sub{font-size:13px}
 .toc ul.sub a{color:#737985;padding:4px 0}
 .toc a:hover{color:var(--ink);text-decoration:none}
-.toc a.on{color:var(--brand);font-weight:500}
+.toc a.on{color:var(--link);font-weight:500}
 .feedback{margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
 .feedback p{color:#5d6472;font-size:13.5px;margin:0 0 10px}
 .faces{display:inline-flex;gap:4px;padding:4px 6px;border:1px solid var(--line);border-radius:999px}
@@ -148,7 +150,7 @@ figure.concept svg{display:block;width:100%;height:auto;max-width:680px;margin:0
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:8px 0 16px}
 .cards .card{display:block;border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:var(--ink);text-decoration:none;transition:border-color .15s,background .15s}
 .cards .card:hover{border-color:var(--brand-line);background:var(--brand-soft);text-decoration:none}
-.cards .card b{display:block;color:var(--brand);font-weight:600;margin:0 0 4px}
+.cards .card b{display:block;color:var(--link);font-weight:600;margin:0 0 4px}
 .cards .card span{display:block;color:var(--muted);font-size:14px;line-height:1.55}
 @media (max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}}
 .tpanel{margin:40px 0 16px;padding-top:20px;border-top:1px dashed #d5d8de}
@@ -158,8 +160,8 @@ details.trouble summary{cursor:pointer;padding:12px 0;font-weight:500;list-style
 details.trouble summary::-webkit-details-marker{display:none}
 details.trouble summary::after{content:'+';flex:none;font-size:22px;font-weight:300;line-height:1;color:var(--muted)}
 details.trouble[open] summary::after{content:'\2212'}
-details.trouble summary:hover{color:var(--brand)}
-details.trouble[open] summary{color:var(--brand);font-weight:600}
+details.trouble summary:hover{color:var(--link)}
+details.trouble[open] summary{color:var(--link);font-weight:600}
 details.trouble[open] summary b{font-weight:600}
 details.trouble[open] summary::after{color:var(--brand)}
 details.trouble summary b{font-weight:500}
@@ -174,15 +176,19 @@ dl.pair ol>li::before{content:counter(step) '.';display:block;width:auto;height:
 dl.pair ol>li::after{display:none}
 dl.pair dd:last-child>:last-child,dl.pair dd:last-child ol>li:last-child{margin-bottom:0;padding-bottom:0}
 @media (max-width:600px){dl.pair{grid-template-columns:minmax(0,1fr);gap:2px}dl.pair dd{margin-bottom:8px}}
-@media (max-width:1200px){.layout{grid-template-columns:260px minmax(0,1fr)}.rail{position:static;grid-column:2;min-height:0;max-height:none;padding:0;border:0}.toc{display:none}.feedback{margin-top:8px}}
+@media (max-width:1200px){.layout{grid-template-columns:240px minmax(0,1fr)}.rail{position:static;grid-column:2;min-height:0;max-height:none;padding:0;border:0}.toc{display:none}.feedback{margin-top:8px}}
 @media (max-width:1200px){.embedded .layout{grid-template-columns:minmax(0,1fr)}.embedded .rail{grid-column:1}}
 @media (max-width:820px){.layout{grid-template-columns:minmax(0,1fr)}.side{display:none}.rail{grid-column:1}}
+/* With Otus open, "On this page" and the feedback make room for it. */
+body.otus-open .rail{display:none}
+body.otus-open .layout{grid-template-columns:240px minmax(0,780px)}
+@media (max-width:820px){body.otus-open .layout{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:600px){.layout{padding:24px 16px 64px}h1{font-size:26px}}
-.topbar{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:296px minmax(0,780px) 248px;gap:48px;justify-content:center;align-items:center;height:64px;padding:0 64px;background:var(--soft);border-bottom:1px solid var(--line)}
+.topbar{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:256px minmax(0,780px) 248px;gap:64px;justify-content:center;align-items:center;height:64px;padding:0 64px;background:var(--soft);border-bottom:1px solid var(--line)}
 .topbar .brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:700;font-size:17px;text-decoration:none;white-space:nowrap;justify-self:start}
 .topbar .brand svg{height:30px;width:auto}
 .topbar .brand:hover{text-decoration:none}
-.topbar .search{position:relative;width:100%;max-width:560px;box-sizing:border-box;display:flex;align-items:center;gap:8px;height:36px;padding:0 8px 0 10px;background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--muted)}
+.topbar .search{position:relative;width:100%;max-width:440px;box-sizing:border-box;display:flex;align-items:center;gap:8px;height:36px;padding:0 8px 0 10px;background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--muted)}
 .topbar .search:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
 .topbar .search>svg{width:18px;height:18px;flex:none}
 .topbar .search input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:13.5px;color:var(--ink)}
@@ -195,16 +201,38 @@ dl.pair dd:last-child>:last-child,dl.pair dd:last-child ol>li:last-child{margin-
 .topbar .results span{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .topbar .results p{margin:0;padding:10px;font-size:14px;color:var(--muted)}
 .topbar .acts{display:flex;gap:10px;justify-content:flex-end}
-.topbar .btn{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:13.5px;font-weight:500;text-decoration:none;white-space:nowrap}
+/* The search, with the Ask button (Otus) beside it. */
+.topbar .find{display:flex;align-items:center;gap:10px;min-width:0}
+.topbar .find .search{flex:1 1 auto}
+.topbar .find .btn.ask{flex:none;height:36px;cursor:pointer;font-family:inherit}
+.topbar .find .btn.ask:focus{outline:none}.topbar .find .btn.ask:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.embedded .otus{display:none}
+.topbar .btn{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:13.5px;font-weight:500;text-decoration:none;white-space:nowrap}
 .topbar .btn:hover{background:var(--brand-soft);text-decoration:none}
 .topbar .btn svg{width:14px;height:14px}
-.embedded .topbar{display:none}
+.embedded .topbar,.embedded .tabs{display:none}
 .topbar~.layout .side,.topbar~.layout .rail{top:96px}
 .topbar~.layout .side{height:calc(100vh - 128px)}
 .topbar~.layout .rail{min-height:calc(100vh - 128px);max-height:calc(100vh - 128px)}
+/* The docs hub's tabs row (toolkit/hub/hub.html), under the top bar, lined up with it. */
+.tabs{position:sticky;top:64px;z-index:19;display:grid;grid-template-columns:256px minmax(0,780px) 248px;gap:64px;justify-content:center;height:46px;padding:0 64px;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs>div{grid-column:1/-1;display:flex;gap:28px;overflow-x:auto;scrollbar-width:none}
+.tabs a{position:relative;flex:none;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;color:#737985;white-space:nowrap;text-decoration:none}
+.tabs a:hover{color:var(--ink);text-decoration:none}
+.tabs a.on{color:var(--link)}
+.tabs a.on::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px 2px 0 0;background:var(--link)}
+.tabs svg{width:14px;height:14px}
+.tabs .sep{flex:none;width:1px;height:18px;align-self:center;margin:0 -8px;background:var(--line)}
+.tabs~.layout .side,.tabs~.layout .rail{top:142px}
+.tabs~.layout .side{height:calc(100vh - 174px)}
+.tabs~.layout .rail{min-height:calc(100vh - 174px);max-height:calc(100vh - 174px)}
 .embedded .topbar~.layout .side,.embedded .topbar~.layout .rail{top:32px}
+.embedded .tabs~.layout .rail{min-height:calc(100vh - 64px);max-height:calc(100vh - 64px)}
 html:has(.topbar){scroll-padding-top:80px}
-html.embedded:has(.topbar){scroll-padding-top:0}
-@media (max-width:1200px){.topbar{grid-template-columns:260px minmax(0,1fr) auto}}
-@media (max-width:820px){.topbar{grid-template-columns:auto minmax(0,1fr) auto;gap:10px;padding:0 16px}.topbar .brand span,.topbar kbd{display:none}.topbar .btn{padding:0 12px}}
+html:has(.tabs){scroll-padding-top:126px}
+html.embedded:has(.topbar),html.embedded:has(.tabs){scroll-padding-top:0}
+@media (max-width:1200px){.topbar,.tabs{grid-template-columns:240px minmax(0,1fr) auto}}
+@media (max-width:820px){.topbar{grid-template-columns:auto minmax(0,1fr) auto;gap:10px;padding:0 16px}.topbar .brand span,.topbar kbd{display:none}.topbar .btn{padding:0 12px}.tabs{display:block;padding:0 16px}.tabs>div{height:100%;gap:22px}}
 .side .unchecked{margin-left:6px;padding:1px 6px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--muted);font-size:10.5px;white-space:nowrap;vertical-align:1px}
+/* Export as PDF (the Ask menu) and printing: the guide alone. */
+@media print{.topbar,.tabs,.side,.rail,.otus,.feedback{display:none!important}.layout{display:block;padding:0}main{max-width:none}}

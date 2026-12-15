@@ -1,15 +1,265 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ST051026-5 - Sentritec One - (Schedules) SRS</title></head><body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schedules SRS | SRS | Sentritec</title>
+<link rel="icon" type="image/svg+xml" href="../_assets/brand/sentritec-icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<style>
-:root{--ground:#FFFFFF;--surface:#FFFFFF;--sunk:#F1EFEB;--ink:#191919;--ink-soft:#3E3E3C;--muted:#6E6B66;--rule:#E3E0D9;--rule-strong:#CFCBC2;--surface-sunk:#F1EFEB;--chrome:#454B6B;--chrome-soft:#8389B5;--blocker:#ED5145;--blocker-ink:#A32A20;--conflict:#F28F3B;--conflict-ink:#96540F;--ok:#059669;--ok-ink:#046B4C;--shadow:0 1px 2px rgba(25,25,25,.05),0 8px 24px -16px rgba(25,25,25,.28)}
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<style>:root{--ground:#FFFFFF;--surface:#FFFFFF;--sunk:#F1EFEB;--ink:#191919;--ink-soft:#3E3E3C;--muted:#6E6B66;--rule:#E3E0D9;--rule-strong:#CFCBC2;--surface-sunk:#F1EFEB;--chrome:#454B6B;--chrome-soft:#8389B5;--blocker:#ED5145;--blocker-ink:#A32A20;--conflict:#F28F3B;--conflict-ink:#96540F;--ok:#059669;--ok-ink:#046B4C;--shadow:0 1px 2px rgba(25,25,25,.05),0 8px 24px -16px rgba(25,25,25,.28)}
+
+:root{--bg:#fff;--ink:#1d2330;--muted:#5d6472;--line:#e6e8ec;--soft:#f6f7f9;
+--brand:#616794;--link:#524aa5;--brand-soft:#f4f4f8;--brand-line:#dfe1ea;--brand-mid:#e4e5ed;--brand-dot:#c0c2d4;--brand-faint:#a8abc4;--imp:#8a6d00;--imp-soft:#fbf8e6;--imp-line:#efe6b4;--warn:#b42318;--warn-soft:#fdf0ef;--todo:#ed5145}
+html{background:var(--bg);scroll-behavior:smooth;scrollbar-gutter:stable}
+@scope (body) to (.srs-scope) {
+*{box-sizing:border-box}
+
+:scope{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.7 'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
+.layout{display:grid;grid-template-columns:256px minmax(0,780px) 248px;gap:64px;justify-content:center;padding:32px 64px 96px}
+.side{position:sticky;top:32px;align-self:start;height:calc(100vh - 64px);overflow-y:auto;font-size:13.5px}
+.side a{display:block;color:#737985;padding:5px 0;line-height:1.4}
+.side a:hover{color:var(--ink);text-decoration:none}
+.side a.on{color:var(--link);font-weight:500}
+.side .nav-parent{display:flex;align-items:center;gap:6px}
+.side .nav-parent a{flex:1;min-width:0}
+.side .nav-toggle{flex:none;width:24px;height:24px;border:0;border-radius:6px;background:none;cursor:pointer;color:#737985;display:flex;align-items:center;justify-content:center}
+.side .nav-toggle:hover{background:var(--soft);color:var(--ink)}
+.side .nav-toggle::before{content:'';width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+.side .nav-parent.open .nav-toggle::before{transform:rotate(45deg)}
+.side .nav-kids{margin:2px 0 6px 2px;padding-left:12px;border-left:1px solid var(--line)}
+.side .nav-kids a{font-size:13px;padding:4px 0}
+.crumbs a{color:inherit}
+.nav-portal{font-size:14px;color:var(--ink);margin:0 0 18px}
+.nav-portal:not(:first-child){margin-top:28px}
+/* A section's name stays at the top of the left list while its guides scroll under it. */
+.nav-section{position:sticky;top:0;z-index:1;background:var(--bg);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--ink);margin:12px 0 0;padding:6px 0}
+.nav-section:first-child{margin-top:0}
+.rail{position:sticky;top:32px;align-self:start;min-height:calc(100vh - 64px);max-height:calc(100vh - 64px);overflow-y:auto;overflow-x:hidden}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 14px}
+.crumbs span+span{color:var(--link)}
+.crumbs span+span::before{content:'›';margin:0 8px;color:#a0a6b0}
+h1{font-size:32px;line-height:1.2;letter-spacing:-.01em;margin:0 0 12px}
+.summary{color:#7b818d;margin:0 0 32px;font-size:17px}
+.hatnote{color:var(--muted);font-size:14px;margin:-22px 0 30px}
+.hatnote a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--brand-faint)}
+.summary+.hatnote+.needs{margin-top:-16px}
+.needs{display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:14px;margin:-14px 0 28px;padding:10px 14px;border:1px solid var(--line);border-radius:8px}
+.needs svg{flex:none;width:15px;height:15px;margin-top:3px}
+.updated{color:var(--muted);font-size:13px;margin:48px 0 0}
+h2{font-size:24px;margin:48px 0 8px;padding-top:32px;border-top:1px solid var(--line);scroll-margin-top:8px}
+h3{font-size:19px;margin:36px 0 10px;scroll-margin-top:24px}
+h2+h3{margin-top:20px}
+li h3,li h4{font-size:15.5px;margin:16px 0 6px}
+h4{font-size:15.5px;margin:22px 0 6px}
+p{margin:0 0 12px}
+ul{margin:0 0 14px;padding-left:22px}
+ul>li{margin:6px 0}
+ol{margin:0 0 14px;padding:0;list-style:none;counter-reset:step}
+ol[start]{counter-reset:step calc(var(--start) - 1)}
+ol>li{counter-increment:step;position:relative;padding:0 0 0 42px;margin:0;padding-bottom:20px}
+ol>li::before{content:counter(step);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;
+background:var(--brand);color:#fff;font-weight:600;font-size:13px;display:flex;align-items:center;justify-content:center}
+ol>li::after{content:'';position:absolute;left:12.5px;top:32px;bottom:4px;border-left:1.5px dotted var(--brand-dot)}
+ol>li:last-child::after{display:none}
+ol>li>p:first-child>.act{font-weight:600}
+ol ol>li>p:first-child>.act,.trouble ol>li>p:first-child>.act{font-weight:400}
+ol ol{margin:8px 0 4px 12px}
+ol ol>li{padding:0 0 10px 26px}
+ol ol>li::before{content:counter(step,lower-alpha) '.';display:block;width:auto;height:auto;top:0;border-radius:0;background:none;color:var(--ink);font-weight:400;font-size:inherit}
+ol ol ol>li::before{content:counter(step,lower-roman) '.'}
+ol ol>li::after{display:none}
+li>p{margin:0 0 4px}
+p.result{color:var(--muted);font-size:14.5px}
+p.result em{font-style:normal}
+b{font-weight:600}
+.path{color:var(--muted);padding:0 1px}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+code{font:13px/1.4 ui-monospace,Consolas,monospace;background:var(--soft);border-radius:4px;padding:1px 5px}
+pre{background:var(--soft);border-radius:8px;padding:12px 14px;overflow-x:auto}
+pre code{background:none;padding:0}
+figure{margin:16px 0 22px}
+figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;box-shadow:0 1px 3px rgba(16,24,40,.06)}
+figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.shot-todo{border:2px dashed var(--todo);color:var(--todo);border-radius:10px;padding:18px;margin:12px 0;text-align:center;font-size:13px}
+.files{list-style:none;margin:12px 0 16px;padding:0;display:grid;gap:8px}
+.files li{margin:0}
+.files a{display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;transition:border-color .15s,background .15s}
+.files a:hover{border-color:var(--brand-line);background:var(--brand-soft);text-decoration:none}
+.files .fi{width:20px;height:20px;flex:none;color:var(--brand)}
+.files span{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.35}
+.files b{font-weight:600;font-size:14px}
+.files small{color:var(--muted);font-size:13px}
+.files .dl{width:18px;height:18px;flex:none;color:var(--muted)}
+.files a:hover .dl{color:var(--brand)}
+.callout{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--brand-line);background:var(--brand-soft);border-radius:10px;padding:14px 18px;margin:18px 0;color:var(--ink);font-size:13.5px;line-height:1.65}
+.callout .ic{width:17px;height:17px;flex:none;margin-top:3px;color:var(--brand)}
+.callout>div{min-width:0}
+.callout.important{border-color:var(--imp-line);background:var(--imp-soft)}
+.callout.important .ic{color:var(--imp)}
+.callout.warning{border-color:#f5c9c4;background:var(--warn-soft)}
+.callout.warning .ic{color:#d92d20}
+.callout p:last-child{margin:0}
+.callout ul{margin:0;padding-left:18px}
+.callout li:last-child{margin-bottom:0}
+.table{overflow-x:auto;margin:8px 0 16px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}
+tr>:first-child{border-left:0}tr>:last-child{border-right:0}thead th{border-top:0}tbody tr:last-child td{border-bottom:0}
+th{background:#f3f4f6;color:var(--muted);font-weight:400}
+.toc{font-size:13.5px}
+.rail,.side{scrollbar-width:thin;scrollbar-color:transparent transparent}
+.rail:hover,.side:hover{scrollbar-color:#cfd3da transparent}
+.rail::-webkit-scrollbar,.side::-webkit-scrollbar{width:4px}
+.rail::-webkit-scrollbar-track,.side::-webkit-scrollbar-track{background:transparent}
+.rail::-webkit-scrollbar-thumb,.side::-webkit-scrollbar-thumb{background:transparent;border-radius:4px}
+.rail:hover::-webkit-scrollbar-thumb,.side:hover::-webkit-scrollbar-thumb{background:#cfd3da}
+.toc p{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:#5d6472;margin:0 0 12px}
+.toc p svg{width:13px;height:13px;flex:none}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc li{margin:0}
+.toc a{display:block;padding:4px 0;line-height:1.35;color:#5d6472}
+.toc ul.sub{margin:2px 0 8px 2px;padding-left:12px;border-left:1px solid var(--line)}
+.toc ul.sub{font-size:13px}
+.toc ul.sub a{color:#737985;padding:4px 0}
+.toc a:hover{color:var(--ink);text-decoration:none}
+.toc a.on{color:var(--link);font-weight:500}
+.feedback{margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
+.feedback p{color:#5d6472;font-size:13.5px;margin:0 0 10px}
+.faces{display:inline-flex;gap:4px;padding:4px 6px;border:1px solid var(--line);border-radius:999px}
+.faces button{width:32px;height:32px;border:0;border-radius:50%;background:none;color:#9aa0aa;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s,color .15s}
+.faces button:hover{background:var(--soft);color:var(--ink)}
+.faces button[data-v="yes"][aria-pressed="true"]{background:#dcf3e4;color:#15803d}
+.faces button[data-v="meh"][aria-pressed="true"]{background:#fdf1cc;color:#b45309}
+.faces button[data-v="no"][aria-pressed="true"]{background:#fde2e0;color:#c4320a}
+.faces svg{width:20px;height:20px}
+.feedback .thanks{display:none;margin:12px 0 0;font-size:13.5px;color:var(--brand)}
+.feedback.done .thanks{display:block}
+.comment{display:none;position:relative;margin:12px 3px 3px}
+.feedback.voted .comment{display:block}
+.comment textarea{display:block;box-sizing:border-box;width:100%;min-height:112px;resize:none;border:1px solid var(--line);border-radius:12px;
+padding:12px 14px 48px;font:inherit;font-size:14px;line-height:1.5;color:var(--ink);background:#fff}
+.comment textarea::placeholder{color:#a0a6b0}
+.comment textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+.comment button:not(:disabled):hover{filter:brightness(.92)}
+.comment button{position:absolute;right:10px;bottom:10px;border:0;border-radius:8px;padding:6px 12px;font:inherit;font-size:13px;font-weight:500;
+background:var(--brand);color:#fff;cursor:pointer}
+.comment button:disabled{background:var(--brand-soft);color:var(--brand-faint);cursor:default}
+.embedded .side{display:none}
+.embedded .layout{grid-template-columns:minmax(0,780px) 248px}
+h3.label,h4.label{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:28px 0 10px}
+figure.concept{margin:16px 0 24px}
+figure.concept svg{display:block;width:100%;height:auto;max-width:680px;margin:0 auto}
+.cf text{font-family:inherit;font-size:13px;fill:var(--ink)}
+.cf .muted{fill:var(--muted)}.cf .small{font-size:11.5px}.cf .strong{font-weight:600}.cf .on-brand{fill:#fff;font-weight:600}
+.cf .group{fill:none;stroke:#c3c7cf;stroke-width:1.5;stroke-dasharray:5 4}
+.cf .box{fill:var(--brand-soft);stroke:var(--brand-line);stroke-width:1.5}
+.cf .person{fill:none;stroke:var(--ink);stroke-width:1.6}.cf .person.on{fill:var(--brand);stroke:var(--brand)}
+.cf .door{fill:#fff;stroke:var(--ink);stroke-width:1.8}.cf .knob{fill:var(--ink)}
+.cf .arrow{fill:none;stroke:var(--brand-faint);stroke-width:1.8}.cf .head{fill:var(--brand-faint)}
+.cf .neutral{fill:#f3f4f6;stroke:#e2e4e8}.cf .granted{fill:#e3f5ec;stroke:#7fd1a8}.cf .opens{fill:var(--brand);stroke:var(--brand)}
+.cf .tick{stroke:#d5d8de;stroke-width:1}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:8px 0 16px}
+.cards .card{display:block;border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:var(--ink);text-decoration:none;transition:border-color .15s,background .15s}
+.cards .card:hover{border-color:var(--brand-line);background:var(--brand-soft);text-decoration:none}
+.cards .card b{display:block;color:var(--link);font-weight:600;margin:0 0 4px}
+.cards .card span{display:block;color:var(--muted);font-size:14px;line-height:1.55}
+@media (max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}}
+.tpanel{margin:40px 0 16px;padding-top:20px;border-top:1px dashed #d5d8de}
+.tpanel .tbar{margin:0 0 4px;font-size:17px;font-weight:600;color:var(--ink)}
+details.trouble{border-bottom:1px solid var(--line)}
+details.trouble summary{cursor:pointer;padding:12px 0;font-weight:500;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
+details.trouble summary::-webkit-details-marker{display:none}
+details.trouble summary::after{content:'+';flex:none;font-size:22px;font-weight:300;line-height:1;color:var(--muted)}
+details.trouble[open] summary::after{content:'\2212'}
+details.trouble summary:hover{color:var(--link)}
+details.trouble[open] summary{color:var(--link);font-weight:600}
+details.trouble[open] summary b{font-weight:600}
+details.trouble[open] summary::after{color:var(--brand)}
+details.trouble summary b{font-weight:500}
+details.trouble dl.pair{padding:0 0 14px;font-size:14.5px}
+dl.pair{display:grid;grid-template-columns:86px minmax(0,1fr);gap:6px 14px;margin:0}
+dl.pair dt{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+dl.pair dd{margin:0}
+dl.pair dd>p{margin:0 0 6px}
+dl.pair ul{margin:0 0 6px}
+dl.pair ol>li{padding:0 0 6px 20px}
+dl.pair ol>li::before{content:counter(step) '.';display:block;width:auto;height:auto;top:0;border-radius:0;background:none;color:var(--muted);font-weight:400;font-size:inherit}
+dl.pair ol>li::after{display:none}
+dl.pair dd:last-child>:last-child,dl.pair dd:last-child ol>li:last-child{margin-bottom:0;padding-bottom:0}
+@media (max-width:600px){dl.pair{grid-template-columns:minmax(0,1fr);gap:2px}dl.pair dd{margin-bottom:8px}}
+@media (max-width:1200px){.layout{grid-template-columns:240px minmax(0,1fr)}.rail{position:static;grid-column:2;min-height:0;max-height:none;padding:0;border:0}.toc{display:none}.feedback{margin-top:8px}}
+@media (max-width:1200px){.embedded .layout{grid-template-columns:minmax(0,1fr)}.embedded .rail{grid-column:1}}
+@media (max-width:820px){.layout{grid-template-columns:minmax(0,1fr)}.side{display:none}.rail{grid-column:1}}
+/* With Otus open, "On this page" and the feedback make room for it. */
+body.otus-open .rail{display:none}
+body.otus-open .layout{grid-template-columns:240px minmax(0,780px)}
+@media (max-width:820px){body.otus-open .layout{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.layout{padding:24px 16px 64px}h1{font-size:26px}}
+.topbar{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:256px minmax(0,780px) 248px;gap:64px;justify-content:center;align-items:center;height:64px;padding:0 64px;background:var(--soft);border-bottom:1px solid var(--line)}
+.topbar .brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:700;font-size:17px;text-decoration:none;white-space:nowrap;justify-self:start}
+.topbar .brand svg{height:30px;width:auto}
+.topbar .brand:hover{text-decoration:none}
+.topbar .search{position:relative;width:100%;max-width:440px;box-sizing:border-box;display:flex;align-items:center;gap:8px;height:36px;padding:0 8px 0 10px;background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--muted)}
+.topbar .search:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+.topbar .search>svg{width:18px;height:18px;flex:none}
+.topbar .search input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:13.5px;color:var(--ink)}
+.topbar .search input::-webkit-search-cancel-button{display:none}
+.topbar kbd{font:11px/1 ui-monospace,Consolas,monospace;color:var(--muted);padding:3px 5px;border:1px solid var(--line);border-radius:5px;background:var(--soft)}
+.topbar .results{position:absolute;top:42px;left:0;right:0;max-height:60vh;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px rgba(16,24,40,.12);padding:6px}
+.topbar .results a{display:block;padding:8px 10px;border-radius:7px;color:var(--ink);text-decoration:none}
+.topbar .results a.at,.topbar .results a:hover{background:var(--brand-soft)}
+.topbar .results b{display:block;font-weight:600;font-size:14px}
+.topbar .results span{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .results p{margin:0;padding:10px;font-size:14px;color:var(--muted)}
+.topbar .acts{display:flex;gap:10px;justify-content:flex-end}
+/* The search, with the Ask button (Otus) beside it. */
+.topbar .find{display:flex;align-items:center;gap:10px;min-width:0}
+.topbar .find .search{flex:1 1 auto}
+.topbar .find .btn.ask{flex:none;height:36px;cursor:pointer;font-family:inherit}
+.topbar .find .btn.ask:focus{outline:none}.topbar .find .btn.ask:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.embedded .otus{display:none}
+.topbar .btn{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:13.5px;font-weight:500;text-decoration:none;white-space:nowrap}
+.topbar .btn:hover{background:var(--brand-soft);text-decoration:none}
+.topbar .btn svg{width:14px;height:14px}
+.embedded .topbar,.embedded .tabs{display:none}
+.topbar~.layout .side,.topbar~.layout .rail{top:96px}
+.topbar~.layout .side{height:calc(100vh - 128px)}
+.topbar~.layout .rail{min-height:calc(100vh - 128px);max-height:calc(100vh - 128px)}
+/* The docs hub's tabs row (toolkit/hub/hub.html), under the top bar, lined up with it. */
+.tabs{position:sticky;top:64px;z-index:19;display:grid;grid-template-columns:256px minmax(0,780px) 248px;gap:64px;justify-content:center;height:46px;padding:0 64px;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs>div{grid-column:1/-1;display:flex;gap:28px;overflow-x:auto;scrollbar-width:none}
+.tabs a{position:relative;flex:none;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;color:#737985;white-space:nowrap;text-decoration:none}
+.tabs a:hover{color:var(--ink);text-decoration:none}
+.tabs a.on{color:var(--link)}
+.tabs a.on::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px 2px 0 0;background:var(--link)}
+.tabs svg{width:14px;height:14px}
+.tabs .sep{flex:none;width:1px;height:18px;align-self:center;margin:0 -8px;background:var(--line)}
+.tabs~.layout .side,.tabs~.layout .rail{top:142px}
+.tabs~.layout .side{height:calc(100vh - 174px)}
+.tabs~.layout .rail{min-height:calc(100vh - 174px);max-height:calc(100vh - 174px)}
+.embedded .topbar~.layout .side,.embedded .topbar~.layout .rail{top:32px}
+.embedded .tabs~.layout .rail{min-height:calc(100vh - 64px);max-height:calc(100vh - 64px)}
+html:has(.topbar){scroll-padding-top:80px}
+html:has(.tabs){scroll-padding-top:126px}
+html.embedded:has(.topbar),html.embedded:has(.tabs){scroll-padding-top:0}
+@media (max-width:1200px){.topbar,.tabs{grid-template-columns:240px minmax(0,1fr) auto}}
+@media (max-width:820px){.topbar{grid-template-columns:auto minmax(0,1fr) auto;gap:10px;padding:0 16px}.topbar .brand span,.topbar kbd{display:none}.topbar .btn{padding:0 12px}.tabs{display:block;padding:0 16px}.tabs>div{height:100%;gap:22px}}
+.side .unchecked{margin-left:6px;padding:1px 6px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--muted);font-size:10.5px;white-space:nowrap;vertical-align:1px}
+/* Export as PDF (the Ask menu) and printing: the guide alone. */
+@media print{.topbar,.tabs,.side,.rail,.otus,.feedback{display:none!important}.layout{display:block;padding:0}main{max-width:none}}
+}</style>
+<style>@scope (.srs-scope) {:scope{--ground:#FFFFFF;--surface:#FFFFFF;--sunk:#F1EFEB;--ink:#191919;--ink-soft:#3E3E3C;--muted:#6E6B66;--rule:#E3E0D9;--rule-strong:#CFCBC2;--surface-sunk:#F1EFEB;--chrome:#454B6B;--chrome-soft:#8389B5;--blocker:#ED5145;--blocker-ink:#A32A20;--conflict:#F28F3B;--conflict-ink:#96540F;--ok:#059669;--ok-ink:#046B4C;--shadow:0 1px 2px rgba(25,25,25,.05),0 8px 24px -16px rgba(25,25,25,.28)}
 *{box-sizing:border-box}
 *{scrollbar-width:thin;scrollbar-color:rgba(0,0,0,.25) transparent}
 *::-webkit-scrollbar{width:6px;height:6px}
 *::-webkit-scrollbar-track{background:transparent}
 *::-webkit-scrollbar-thumb{background:rgba(0,0,0,.18);border-radius:3px}
 *::-webkit-scrollbar-thumb:hover{background:rgba(0,0,0,.35)}
-body{margin:0;background:#F9F9F9;color:var(--ink);font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+:scope{margin:0;background:#F9F9F9;color:var(--ink);font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
 .wrap{max-width:794px;margin:28px auto 56px;padding:0;display:flex;flex-direction:column;gap:24px}
 h1,h2,h3{font-family:Archivo,"IBM Plex Sans",sans-serif;text-wrap:balance;margin:0}
 h1{font-size:clamp(22px,2.6vw,28px);font-weight:700;letter-spacing:-.022em;line-height:1.05}
@@ -62,17 +312,17 @@ code{background:#EDEEF4;color:var(--chrome);padding:0 4px;border-radius:3px}
 .sw.mock{background:#FDF2E6;border-color:#F28F3B;border-style:dashed}.sw.dead{background:#FDEDEB;border-color:#ED5145;border-style:dashed}
 .sw.ghost{background:#fff;border-color:#CFCBC2;border-style:dotted}.sw.alt{background:#FDF2E6;border-color:#F28F3B;border-style:dashed}.sw.stop{background:#FDEDEB;border-color:#ED5145}.sw.email{background:#EEF1F8;border-color:#616794}
 .assume{margin-top:56px;padding:22px 24px;background:var(--surface);border:1px solid var(--rule);border-radius:12px}.assume h2{font-size:17px;margin-bottom:10px}.assume ul{margin:0;padding-left:18px;color:var(--ink-soft);font-size:13.8px;line-height:1.6}.assume li+li{margin-top:4px}
-.toc{margin-top:34px}
-.toc .toc-title{font-family:Archivo,"IBM Plex Sans",sans-serif;font-size:17px;font-weight:700;margin-bottom:12px}
-.toc a{display:flex;align-items:baseline;gap:10px;padding:5px 0;text-decoration:none;color:var(--ink);font-size:14.5px;line-height:1.5;transition:color .15s}
-.toc a::after{content:"";flex:1;margin-left:10px;border-bottom:1.5px dotted var(--rule-strong);transform:translateY(-3px)}
-.toc a:hover{color:var(--chrome);text-shadow:0 0 .6px currentColor,0 0 .6px currentColor}
-.toc a:hover::after{border-bottom-color:var(--chrome-soft)}
-.toc a:focus-visible{outline:2px solid var(--chrome);outline-offset:2px}
-.toc a.sub{padding-left:26px}
-.toc a.sub2{padding-left:52px}
-.toc a.sub2 .k{min-width:52px}
-.toc .k{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--chrome);min-width:32px}
+.doc-toc{margin-top:34px}
+.doc-toc .toc-title{font-family:Archivo,"IBM Plex Sans",sans-serif;font-size:17px;font-weight:700;margin-bottom:12px}
+.doc-toc a{display:flex;align-items:baseline;gap:10px;padding:5px 0;text-decoration:none;color:var(--ink);font-size:14.5px;line-height:1.5;transition:color .15s}
+.doc-toc a::after{content:"";flex:1;margin-left:10px;border-bottom:1.5px dotted var(--rule-strong);transform:translateY(-3px)}
+.doc-toc a:hover{color:var(--chrome);text-shadow:0 0 .6px currentColor,0 0 .6px currentColor}
+.doc-toc a:hover::after{border-bottom-color:var(--chrome-soft)}
+.doc-toc a:focus-visible{outline:2px solid var(--chrome);outline-offset:2px}
+.doc-toc a.sub{padding-left:26px}
+.doc-toc a.sub2{padding-left:52px}
+.doc-toc a.sub2 .k{min-width:52px}
+.doc-toc .k{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--chrome);min-width:32px}
 figure{margin:0;padding-top:56px;animation:rise .5s cubic-bezier(.2,.7,.3,1) both}
 .fig-head{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
 .fig-num{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--chrome-soft);border:1px solid var(--rule-strong);border-radius:4px;padding:2px 7px}
@@ -205,45 +455,101 @@ figure.shot a:hover img{transform:translateY(-2px)}
 figure.shot figcaption{margin-top:7px;font-size:12.8px;color:var(--muted)}
 figure.shot figcaption b{color:var(--ink-soft)}
 @media (max-width:760px){.shots{grid-template-columns:1fr}}
-.toc a .k{letter-spacing:.04em}
+.doc-toc a .k{letter-spacing:.04em}
+}</style>
+<style>
+html{scroll-padding-top:126px}   /* a jump lands below the top bar and tabs */
+.srs-main{min-width:0}
+.srs-main .crumbs{font-size:13px;color:#5d6472;margin:0 0 14px}
+.srs-main .crumbs span+span{color:var(--link)}
+.srs-main .crumbs span+span::before{content:'\203A';margin:0 8px;color:#a0a6b0}
+.srs-main.srs-scope{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:none;font-size:15px}
+.srs-scope h1,.srs-scope h2,.srs-scope h3,.srs-scope .sec h4,.srs-scope .gloss-btn,.srs-scope .toc-title,
+.srs-scope table.spec>thead th,.srs-scope table.spec>tbody>tr>th{font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+.srs-main .wrap{max-width:none;margin:0;gap:64px;zoom:1!important}
+.srs-main .masthead,.srs-main section.sec{background:none;border:0;border-radius:0;box-shadow:none;min-height:0;padding:0;animation:none}
+.srs-main .masthead::before,.srs-main .masthead::after,.srs-main section.sec::before,.srs-main section.sec::after{display:none}
+.srs-main .masthead h1{text-align:left;white-space:normal;font-size:32px!important;line-height:1.2;letter-spacing:-.01em;font-weight:700}
+.srs-main .meta-line{text-align:left;font-style:normal;margin-top:10px;font-size:14px}
+/* The confidentiality note at the end of the document, as a guide's Last updated line;
+   printed, Confidential at the top of every page and the note at the bottom. */
+.srs-main .srs-foot{color:#6b7280;font-size:13px;margin:48px 0 0;text-align:center}
+.srs-main .srs-foot b{font-weight:600;color:#4b5563}
+@media print{.srs-main .srs-foot{display:none}}
+.srs-main .masthead nav.toc,.srs-main .doc-toc{display:none}
+.srs-main section.sec>h2{font-size:24px}
+.srs-main section.flow-sheet{padding-top:8px;border-top:1px solid #e6e8ec}
+/* The shell's floating extras give way to the layout. */
+.toc-bar,.page-badge,.zoom-ctl{display:none!important}
+/* The right column: the revision history button (the glossary is left off for now). */
+.rail-tools{margin-top:24px}
+.rail-tools .gloss-fab{position:static;align-items:stretch;gap:8px}
+.rail-tools #glossBtn,.rail-tools #glossPanel{display:none!important}
+.rail-tools .rev-btn{width:100%;justify-content:flex-start;border-radius:8px;box-shadow:none;font-size:13.5px;font-weight:500;padding:8px 12px}
+.srs-main .old-ver{margin:0 0 20px;padding:10px 14px;border:1px solid #f0d49b;border-radius:8px;background:#fff8ea;color:#7a4b00;font-size:14px}
+.srs-main .old-ver a{color:inherit;font-weight:600;text-decoration:underline}
+/* Revision history open: the page makes room for it, as for Otus. */
+body.rev-docked{margin-right:420px}
+body.rev-docked .rail{display:none}
+body.rev-docked .layout{grid-template-columns:256px minmax(0,780px)}
+@media (max-width:900px){body.rev-docked{margin-right:0}}
+.srs-main .masthead h1{text-wrap:pretty!important}
+/* The breadcrumb row: Revision history at its right, when the SRS has one. */
+.srs-main .crumbs-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}
+.srs-main .crumbs-row .crumbs{margin:0}
+.crumb-acts .rev-btn{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border:1px solid #e6e8ec;border-radius:8px;
+  background:#fff;box-shadow:none;font:inherit;font-size:13px;font-weight:500;color:#1d2330;cursor:pointer;transform:none}
+.crumb-acts .rev-btn:hover{background:#f6f7f9;transform:none}
+.crumb-acts .rev-btn svg{width:15px;height:15px;color:#5d6472}
+/* The breadcrumb row's buttons sit in the SRS's scope, which would paint its page colour behind them. */
+.srs-main .crumb-acts{background:none}
+/* The copy button at the end of the title. */
+.srs-main .title-cp{display:inline-grid;place-items:center;width:32px;height:32px;margin-left:6px;vertical-align:middle;border:0;border-radius:8px;background:none;color:#8a909c;cursor:pointer;padding:0}
+.srs-main .title-cp:hover{background:#f1f2f5;color:#1d2330}
+.srs-main .title-cp svg{width:17px;height:17px}
+.srs-main .title-cp .ok{display:none}.srs-main .title-cp.done .ok{display:block}.srs-main .title-cp.done .copy-i{display:none}
+.srs-main .title-cp.done{color:var(--link)}
+@media print{.srs-main .title-cp{display:none}}
+/* The left list: an SRS with versions opens and closes them with its arrow, as a guide's sub-pages. */
+@media print{
+  @page{size:A4;margin:16mm 14mm;@top-left{content:"Confidential";font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.08em;color:#6E6B66}
+    @bottom-center{content:"Confidential. For TimeTec internal use only. Do not share it outside TimeTec.";font-family:"Plus Jakarta Sans",sans-serif;font-size:9px;color:#6E6B66}}
+  .srs-main .crumbs{display:none}
+  .srs-main .masthead nav.toc,.srs-main .doc-toc{display:block}
+  .srs-main .wrap{gap:0}
+  .srs-main section.sec{break-before:page;padding:0 0 24px}
+  .srs-main section.flow-sheet{border-top:0}
+}
 </style>
-<div class="gloss-fab">
-  <button type="button" class="gloss-btn" id="glossBtn" aria-expanded="false" aria-controls="glossPanel">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.2H19.7v17H6.5a2.1 2.1 0 0 1 0-4.2H19.7"/><path d="M6.5 3.2a2.1 2.1 0 0 0-2.1 2.1v12.9a2.1 2.1 0 0 0 2.1 2.1"/><path d="M9 8.5h7.5M9 11.9h5"/></svg>
-    <span>Glossary</span>
-  </button>
-  <div class="gloss-panel" id="glossPanel" hidden>
-    <b>Definitions &amp; Acronyms</b>
-    <div class="gloss-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="glossQ" placeholder="Search terms" aria-label="Search definitions and acronyms" autocomplete="off"></div>
-    <dl id="glossList"><dt>Access exception</dt><dd>A set of dates on which its own Access Granted windows replace those of the access levels it applies to.</dd><dt>Access Granted window</dt><dd>A stretch of hours on one row of an access level or access exception grid during which its doors open for a valid credential. Every other hour is No Access.</dd><dt>Access level</dt><dd>A named set of doors and the times its user groups may open them.</dd><dt>Access level schedule</dt><dd>The Access Granted windows an access level repeats every week. Every other time is No Access.</dd><dt>Access mode</dt><dd>The door state a time block sets, selected under Access Mode in a schedule grid.</dd><dt>Admin</dt><dd>A user who operates the portal. Every admin is also a user in Users.</dd><dt>Admin role</dt><dd>A named set of permissions. An admin holds exactly one.</dd><dt>App access</dt><dd>The permission that lets a user unlock doors with the Sentritec Pass app. Separate from door access, which covers every credential.</dd><dt>Auto-lock delay</dt><dd>The number of seconds a door remains unlocked after it is opened, before it locks again.</dd><dt>Building</dt><dd>A structure at a real street address inside a site. A building groups floors, and its address, geofence and Wi-Fi allow-list are entered on it.</dd><dt>Bulk-actions bar</dt><dd>The toolbar shown above the table while rows are selected; each action applies to every selected row.</dd><dt>Card</dt><dd>a panel on the Dashboard covering one subject, such as Device or Door.</dd><dt>CCTV</dt><dd>Security cameras linked to doors. Not implemented yet.</dd><dt>Company directory</dt><dd>The organisation’s identity provider (IdP), such as Microsoft Entra ID or Google Workspace.</dd><dt>Counting window</dt><dd>The stretch of time before a roll call starts in which coming in at an Entrance Door puts a person on the roll call. The template’s Start Time sets where it begins.</dd><dt>Credential</dt><dd>A means of opening a door: a PIN, a keycard, the user’s face, or the Sentritec Pass app, shown on a door as Mobile App.</dd><dt>Credential gap</dt><dd>A user can reach a door through a group but does not hold the credential the door requires.</dd><dt>CSV</dt><dd>A plain-text spreadsheet format, one user per row; used for import.</dd><dt>Custom role</dt><dd>Any admin role created in this module, as opposed to the system role Full Access Admin.</dd><dt>Danger permission</dt><dd>A permission with a real-world consequence, such as opening a door or running a lockdown; marked amber so it is granted deliberately.</dd><dt>Device type</dt><dd>The model of the reader at a door. It determines which credentials the door accepts.</dd><dt>Direct parent</dt><dd>The level immediately above: a door’s floor, a floor’s building, a building’s site.</dd><dt>Door</dt><dd>One entry point on a floor, and the reader that controls it.</dd><dt>Door exception</dt><dd>A set of dates on which its own time blocks set the door state at the doors it applies to, in place of their door schedule.</dd><dt>Door schedule</dt><dd>A week of time blocks that sets the state of the doors it is assigned to.</dd><dt>Door state</dt><dd>The behaviour of a door at a given time, such as Unlocked or Locked. A time block sets it through its access mode.</dd><dt>Door type</dt><dd>Whether a door is controlled by one reader or by two. A Standard Door has one reader; an In / Out Door has an entry reader and an exit reader.</dd><dt>Entrance Door</dt><dd>A door a roll call template names as a way into its site.</dd><dt>Enum</dt><dd>A field with exactly one value from a fixed list. The valid values are named in the Rules column.</dd><dt>Exit Door</dt><dd>A door a roll call template names as a way out. Not the same as an emergency exit on a floor plan.</dd><dt>External ID</dt><dd>A stable identifier from the HRIS or IdP, such as an employee number; import matches on it first.</dd><dt>Feature</dt><dd>One thing inside a module that a role can be granted: a page such as Doors, or something an admin does there such as Remote Unlock.</dd><dt>Filter</dt><dd>A control under a column heading that hides every row not matching it.</dd><dt>Floor</dt><dd>A level inside a building. A floor contains doors.</dd><dt>Free passage</dt><dd>An Unlocked window on a door schedule: anyone may walk through, with no credential.</dd><dt>Full Access Admin</dt><dd>The system role. It has access to everything and cannot be changed or deleted.</dd><dt>Geofence</dt><dd>The circle around a building’s map pin, set by its Geofence radius.</dd><dt>Group membership</dt><dd>The link that places a user in a user group and grants them its door access.</dd><dt>Held open</dt><dd>a door left open longer than its 60-second limit.</dd><dt>Holiday</dt><dd>A named date in a holiday calendar. A holiday changes no door state on its own.</dd><dt>Holiday calendar</dt><dd>A named list of holidays for one place, such as HQ Kuala Lumpur. A door or access exception can use its holidays as the exception’s dates.</dd><dt>Invitation</dt><dd>The email that asks a user to download the Sentritec Pass app and shows the email address they sign in with.</dd><dt>Lockdown scenario</dt><dd>A list of doors prepared before an incident, with the user groups that may activate it, release it and unlock its doors.</dd><dt>Module</dt><dd>One section of the permission catalogue: Organization, Devices, Users, Doors / Access Levels, Schedules, Temporary Keys, Reports, Settings, and Privacy &amp; Personal Info.</dd><dt>Normal user</dt><dd>A user who opens doors but does not operate the portal.</dd><dt>Occupancy</dt><dd>the number of users on site at a point in time.</dd><dt>On alarm</dt><dd>a door forced open or tampered with, and not yet cleared.</dd><dt>Override</dt><dd>A door state set on one door for a selected time, in place of its door schedule.</dd><dt>Permission</dt><dd>One grant on one feature: a View, an Edit, or both. A feature the admin does, such as a remote unlock, has an Edit only.</dd><dt>Personal information</dt><dd>The details a role may see and change about a user: their email, photo, credentials, app settings and door history.</dd><dt>Placed door</dt><dd>A door assigned to a floor. Only placed doors are listed on the Doors tab.</dd><dt>Pop-up</dt><dd>a window that opens over the Dashboard and closes without leaving the page.</dd><dt>Portal access</dt><dd>The right to sign in to Sentritec One and operate it. Separate from door access.</dd><dt>Reader</dt><dd>The device at a door that a user presents a credential to. A reader is registered in Devices and opens no door until it is placed on a floor.</dd><dt>Roll call</dt><dd>A list of the people on a site at one moment, started by an admin from a roll call template, showing who is Safe and who is still Unknown. It is separate from a lockdown.</dd><dt>Roll call template</dt><dd>A saved set of roll call settings for one site: its Entrance Doors, Exit Doors, Start Time and the users notified.</dd><dt>SCIM</dt><dd>The protocol that syncs users and groups from the company directory; records provisioned this way are marked SCIM.</dd><dt>Scope</dt><dd>The part of the organisation the Dashboard is showing: all sites, one site, or one building.</dd><dt>Site</dt><dd>One physical location an organisation controls, such as an office, a tower or a campus. A site is the top level of the structure and groups buildings.</dd><dt>Source</dt><dd>The origin of a record: Manual (created in Sentritec One) or SCIM (synced from the company directory).</dd><dt>Temp key holder</dt><dd>A visitor who opens doors with a temporary key from the Temporary Keys module, rather than as a user.</dd><dt>Time block</dt><dd>A stretch of time on one day of a door schedule or door exception, with one door state, such as Unlocked from 8 AM to 5 PM on Monday.</dd><dt>Tooltip</dt><dd>a small label that appears while pointing at an item.</dd><dt>Unassigned</dt><dd>The state of a provisioned device that is not yet placed on a floor. The Dashboard lists these as Unassigned devices.</dd><dt>Uptime</dt><dd>the share of time devices were online.</dd><dt>User Admin</dt><dd>A customer administrator who manages the organisation in Sentritec One.</dd><dt>User group</dt><dd>A named set of users assigned access levels; every member opens the doors those levels grant.</dd><dt>Validity period</dt><dd>The date range within which a user may open doors.</dd><dt>Wi-Fi allow-list</dt><dd>The networks whose connection counts as on-premises for app unlocks at a building.</dd></dl>
-    <p class="gloss-empty" id="glossEmpty" hidden>No matching term.</p>
-  </div>
-</div>
-<script>
-(function(){
-  var b=document.getElementById('glossBtn'),p=document.getElementById('glossPanel');
-  if(!b||!p)return;
-  function set(open){b.setAttribute('aria-expanded',open?'true':'false');p.hidden=!open;}
-  var q=document.getElementById('glossQ'),empty=document.getElementById('glossEmpty');
-  var dts=[].slice.call(p.querySelectorAll('dt'));
-  q.addEventListener('input',function(){
-    var t=q.value.trim().toLowerCase(),n=0;
-    dts.forEach(function(dt){var dd=dt.nextElementSibling;
-      var hit=!t||(dt.textContent+' '+dd.textContent).toLowerCase().indexOf(t)>-1;
-      dt.hidden=dd.hidden=!hit;if(hit)n++;});
-    empty.hidden=n>0;
-  });
-  b.addEventListener('click',function(e){e.stopPropagation();set(p.hidden);if(!p.hidden)q.focus();});
-  document.addEventListener('click',function(e){if(!p.hidden&&!p.contains(e.target)&&!b.contains(e.target))set(false);});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden){set(false);b.focus();}});
-})();
-</script>
-<div class="wrap">
-
-<header class="masthead">
-  <h1>ST051026-5 - Sentritec One - (Schedules) SRS</h1>
-  <p class="meta-line">Prepared (by Siti Aisyah) 05/10/2026; Last Updated 20/11/2026, 11:46 AM</p>
-  <nav class="toc" aria-label="Table of Contents"><div class="toc-title">Table of Contents</div><a href="#s1"><span class="k">1</span>Introduction</a><a href="#n1-1" class="sub"><span class="k">1.1</span>Purpose</a><a href="#n1-2" class="sub"><span class="k">1.2</span>Scope</a><a href="#s2"><span class="k">2</span>System Overview</a><a href="#n2-1" class="sub"><span class="k">2.1</span>Product Perspective</a><a href="#n2-2" class="sub"><span class="k">2.2</span>User Roles</a><a href="#n2-3" class="sub"><span class="k">2.3</span>Assumptions &amp; Constraints</a><a href="#s3"><span class="k">3</span>Module Specification</a><a href="#n3-1" class="sub"><span class="k">3.1</span>Purpose</a><a href="#n3-2" class="sub"><span class="k">3.2</span>Actors</a><a href="#frs" class="sub"><span class="k">3.3</span>Functional Requirements</a><a href="#fr-01" class="sub2"><span class="k">FR-01</span>View door schedules</a><a href="#fr-02" class="sub2"><span class="k">FR-02</span>Create a door schedule</a><a href="#fr-03" class="sub2"><span class="k">FR-03</span>Edit / delete a door schedule</a><a href="#fr-04" class="sub2"><span class="k">FR-04</span>View door exceptions</a><a href="#fr-05" class="sub2"><span class="k">FR-05</span>Create a door exception</a><a href="#fr-06" class="sub2"><span class="k">FR-06</span>Edit / delete a door exception</a><a href="#fr-07" class="sub2"><span class="k">FR-07</span>View access exceptions</a><a href="#fr-08" class="sub2"><span class="k">FR-08</span>Create an access exception</a><a href="#fr-09" class="sub2"><span class="k">FR-09</span>Edit / delete an access exception</a><a href="#fr-10" class="sub2"><span class="k">FR-10</span>View holidays</a><a href="#fr-11" class="sub2"><span class="k">FR-11</span>Add / edit / delete a holiday</a><a href="#fr-12" class="sub2"><span class="k">FR-12</span>Import a holiday calendar</a></nav></header>
+<script>try{if(window.self!==window.top)document.documentElement.classList.add('embedded');}catch(e){document.documentElement.classList.add('embedded');}</script>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="../index.html" aria-label="Docs home"><svg viewBox="0 0 261 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M63.7 30.1H44.1L45.7 26.1H65.3L63.7 30.1Z" fill="#3D3935"/>
+<path d="M63.7 18.1H44.1L45.7 14.1H65.3L63.7 18.1Z" fill="#3D3935"/>
+<path d="M63.7 42.1H44.1L45.7 38.1H65.3L63.7 42.1Z" fill="#3D3935"/>
+<path d="M215.6 42.1H196.8C196.4 42.1 196 41.8 196 41.3C196 40.8 196 41.2 196 41.1C196.1 39.8 196 24.7 196 14.7C196 14.5 196 14.3 196.2 14.2C196.4 14.1 196.5 14 196.7 14H215.5C215.9 14 216.3 14.3 216.3 14.8C216.3 15.3 216 15.6 215.5 15.6H197.4C197.5 32.7 197.5 38.6 197.4 40.7H215.5C215.9 40.7 216.3 41 216.3 41.5C216.3 42 216 42.3 215.5 42.3L215.6 42.1Z" fill="#3D3935"/>
+<path d="M212.1 28.7999H202.4C202 28.7999 201.6 28.5 201.6 28C201.6 27.5 201.9 27.2 202.4 27.2H212.1C212.5 27.2 212.9 27.5 212.9 28C212.9 28.5 212.6 28.7999 212.1 28.7999Z" fill="#3D3935"/>
+<path d="M96 42.2C95.8 42.2 95.6 42.1 95.4 41.9L75.7 17.1V41.3C75.7 41.7 75.4 42.1 74.9 42.1C74.5 42.1 74.1 41.8 74.1 41.3V15C74.1 14.7 74.3 14.4 74.6 14.3C74.9 14.2 75.2 14.3 75.4 14.5L95.1 39.3V14.7C95.1 14.3 95.4 13.9 95.9 13.9C96.4 13.9 96.7 14.2 96.7 14.7V41.4C96.7 41.7 96.5 42 96.2 42.1H96V42.2Z" fill="#3D3935"/>
+<path d="M187.6 15.8H168.8C168.4 15.8 168 15.5 168 15C168 14.5 168.3 14.2 168.8 14.2H187.6C188 14.2 188.4 14.5 188.4 15C188.4 15.5 188.1 15.8 187.6 15.8Z" fill="#3D3935"/>
+<path d="M178.2 41.8C177.8 41.8 177.4 41.5 177.4 41V20.6C177.4 20.2 177.7 19.8 178.2 19.8C178.7 19.8 179 20.1 179 20.6V41C179 41.4 178.7 41.8 178.2 41.8Z" fill="#3D3935"/>
+<path d="M122.9 15.8H104.1C103.7 15.8 103.3 15.5 103.3 15C103.3 14.5 103.6 14.2 104.1 14.2H122.9C123.3 14.2 123.7 14.5 123.7 15C123.7 15.5 123.4 15.8 122.9 15.8Z" fill="#3D3935"/>
+<path d="M113.5 41.8C113.1 41.8 112.7 41.5 112.7 41V20.6C112.7 20.2 113 19.8 113.5 19.8C114 19.8 114.3 20.1 114.3 20.6V41C114.3 41.4 114 41.8 113.5 41.8Z" fill="#3D3935"/>
+<path d="M160.9 42.1C160.5 42.1 160.1 41.8 160.1 41.3V14.6C160.1 14.2 160.4 13.8 160.9 13.8C161.4 13.8 161.7 14.1 161.7 14.6V41.4001C161.7 41.8001 161.4 42.2001 160.9 42.2001V42.1Z" fill="#3D3935"/>
+<path d="M131.8 42.1C131.4 42.1 131 41.8 131 41.3V20.2C131 19.8 131.3 19.4 131.8 19.4C132.3 19.4 132.6 19.7 132.6 20.2V41.3C132.6 41.7 132.3 42.1 131.8 42.1Z" fill="#3D3935"/>
+<path d="M151.4 42.4C151.2 42.4 151.1 42.4 150.9 42.2L138 31C137.8 30.8 137.7 30.5 137.8 30.2C137.9 29.9 138.2 29.7 138.5 29.7H143.5C147.4 29.7 150.6 26.5 150.6 22.6C150.6 18.7 147.4 15.5 143.5 15.5H131.9C131.5 15.5 131.1 15.2 131.1 14.7C131.1 14.2 131.4 13.9 131.9 13.9H143.5C148.2 13.9 152.1 17.7 152.1 22.5C152.1 27.3 148.3 31.1 143.5 31.1H140.5L151.9 41C152.2 41.3 152.2 41.7 151.9 42.1C151.8 42.3 151.5 42.4 151.3 42.4H151.4Z" fill="#3D3935"/>
+<path d="M236.7 42.2C229 42.2 222.7 35.9 222.7 28.2C222.7 20.5 229 14.2 236.7 14.2C244.4 14.2 243 15.3 245.5 17.3C245.8 17.6 245.9 18 245.6 18.4C245.3 18.7 244.9 18.8 244.5 18.5C242.3 16.7 239.5 15.7 236.7 15.7C229.8 15.7 224.2 21.3 224.2 28.2C224.2 35.1 229.8 40.7 236.7 40.7C243.6 40.7 242.4 39.7 244.6 37.9C244.9 37.6 245.4 37.7 245.7 38C246 38.3 245.9 38.7999 245.6 39.0999C243.1 41.0999 239.9 42.2999 236.7 42.2999V42.2Z" fill="#3D3935"/>
+<path d="M27.4 41.9C23.8 41.9 19.4 39.9999 17.9 36.7999C17.7 36.3999 17.9 35.9999 18.3 35.7999C18.7 35.5999 19.1 35.8 19.3 36.2C20.5 38.9 24.6 40.4 27.6 40.4C30.2 40.4 32.4 39.6 33.7 38.2C34.6 37.2 35.1 35.9999 35 34.5999C35 31.4999 33.6 29.4 27.4 28.2C21.9 27.2 19.2 25.3 18.6 22C18.3 20.2 18.7 18.4 19.9 17C21.4 15.2 23.9 14.2 26.9 14.2C33 14.2 35.3 17.9 35.4 18.1C35.6 18.5 35.4 18.9 35.1 19.1C34.7 19.3 34.3 19.1 34.1 18.8C34.1 18.7 32.1 15.7 26.9 15.7C21.7 15.7 22.2 16.5 21 18C20.1 19.1 19.7 20.5 20 21.8C20.5 24.3 22.8 25.9 27.6 26.8C33.8 28 36.3 30.1999 36.4 34.5999C36.4 36.3999 35.8 38.0999 34.6 39.2999C33 40.8999 30.5 41.9 27.5 41.9C27.5 41.9 27.4 41.9 27.3 41.9H27.4Z" fill="#3D3935"/>
+</svg></a><div class="find"><div class="search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" placeholder="Search…" aria-label="Search the user guides" autocomplete="off"><kbd>Ctrl</kbd><kbd>K</kbd><div class="results" hidden></div></div><div class="ask-split"><button type="button" class="btn ask" id="otus-open" aria-controls="otus" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>Ask</button><button type="button" class="btn ask-more" id="ask-more" aria-label="More ways to use this page" aria-haspopup="menu" aria-expanded="false" aria-controls="ask-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="ask-menu" id="ask-menu" role="menu" data-md="" hidden><button type="button" role="menuitem" data-act="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span><b>Copy page</b><small>Copy page as Markdown for LLMs</small></span></button><button type="button" role="menuitem" data-act="view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span><b>View as Markdown<span class="am-ext"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></b><small>View this page as plain text</small></span></button><hr><button type="button" role="menuitem" data-act="chatgpt"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg><span><b>Open in ChatGPT<span class="am-ext"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></b><small>Ask ChatGPT about this page</small></span></button><button type="button" role="menuitem" data-act="claude"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg><span><b>Open in Claude<span class="am-ext"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></b><small>Ask Claude about this page</small></span></button><hr><button type="button" role="menuitem" data-act="pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg><span><b>Export as PDF</b><small>Save or print this page</small></span></button></div></div></div><div class="acts"><a class="btn login" href="https://app.sentritec.io/login">Log In</a></div></header>
+<nav class="tabs" aria-label="Kinds of document"><div><a class="all" href="../../../hub/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>All products</a><span class="sep" aria-hidden="true"></span><a href="../index.html">Home</a><a class="on" href="#" aria-current="page">SRS</a><a href="../index.html#tab=user-guide">User Guide</a><a href="../index.html#tab=notifications">Notifications</a><a href="../index.html#tab=mailers">Mailer Templates</a><a href="../index.html#tab=handbook">UI/UX Handbook</a><a href="../index.html#tab=others">Others</a></div></nav>
+<div class="layout">
+<nav class="side" aria-label="Software requirement specifications"><p class="nav-section">Concepts</p><a href="access-control-structure.html">Access Control Structure</a><p class="nav-section">User Admin Portal</p><a href="org-admin-dashboard-srs.html">Dashboard SRS</a><a href="org-admin-sites-srs.html">Sites SRS</a><div class="nav-parent"><a href="org-admin-users-srs.html">Users &amp; User Groups SRS</a><button type="button" class="nav-toggle" aria-expanded="false" aria-label="Show or hide its versions"></button></div><div class="nav-kids" hidden><a href="org-admin-users-srs.html">v0.2 (latest)</a><a href="org-admin-users-srs.v0.1.html">v0.1</a></div><div class="nav-parent"><a href="org-admin-admins-roles-srs.html">Admins, Roles &amp; Permissions SRS</a><button type="button" class="nav-toggle" aria-expanded="false" aria-label="Show or hide its versions"></button></div><div class="nav-kids" hidden><a href="org-admin-admins-roles-srs.html">v0.2 (latest)</a><a href="org-admin-admins-roles-srs.v0.1.html">v0.1</a></div><a href="org-admin-doors-access-levels-srs.html">Doors &amp; Access Levels SRS</a><a href="org-admin-schedules-srs.html" class="on" aria-current="page">Schedules SRS</a><a href="org-admin-roll-call-srs.html">Roll Call SRS</a></nav>
+<main class="srs-main srs-scope">
+<div class="crumbs-row"><p class="crumbs"><span>SRS</span><span>User Admin Portal</span></p></div>
+<div class="wrap"><header class="masthead">
+  <h1>ST051026-5 - Sentritec One - (Schedules) SRS<button type="button" class="title-cp" data-copy="ST051026-5 - Sentritec One - (Schedules) SRS" title="Copy title" aria-label="Copy title"><svg class="copy-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></h1>
+  <p class="meta-line">Last Updated 20/11/2026, 11:46 AM &middot; Siti Aisyah</p>
+  <nav class="doc-toc" aria-label="Table of Contents"><div class="toc-title">Table of Contents</div><a href="#s1"><span class="k">1</span>Introduction</a><a href="#n1-1" class="sub"><span class="k">1.1</span>Purpose</a><a href="#n1-2" class="sub"><span class="k">1.2</span>Scope</a><a href="#s2"><span class="k">2</span>System Overview</a><a href="#n2-1" class="sub"><span class="k">2.1</span>Product Perspective</a><a href="#n2-2" class="sub"><span class="k">2.2</span>User Roles</a><a href="#n2-3" class="sub"><span class="k">2.3</span>Assumptions &amp; Constraints</a><a href="#s3"><span class="k">3</span>Module Specification</a><a href="#n3-1" class="sub"><span class="k">3.1</span>Purpose</a><a href="#n3-2" class="sub"><span class="k">3.2</span>Actors</a><a href="#frs" class="sub"><span class="k">3.3</span>Functional Requirements</a><a href="#fr-01" class="sub2"><span class="k">FR-01</span>View door schedules</a><a href="#fr-02" class="sub2"><span class="k">FR-02</span>Create a door schedule</a><a href="#fr-03" class="sub2"><span class="k">FR-03</span>Edit / delete a door schedule</a><a href="#fr-04" class="sub2"><span class="k">FR-04</span>View door exceptions</a><a href="#fr-05" class="sub2"><span class="k">FR-05</span>Create a door exception</a><a href="#fr-06" class="sub2"><span class="k">FR-06</span>Edit / delete a door exception</a><a href="#fr-07" class="sub2"><span class="k">FR-07</span>View access exceptions</a><a href="#fr-08" class="sub2"><span class="k">FR-08</span>Create an access exception</a><a href="#fr-09" class="sub2"><span class="k">FR-09</span>Edit / delete an access exception</a><a href="#fr-10" class="sub2"><span class="k">FR-10</span>View holidays</a><a href="#fr-11" class="sub2"><span class="k">FR-11</span>Add / edit / delete a holiday</a><a href="#fr-12" class="sub2"><span class="k">FR-12</span>Import a holiday calendar</a></nav></header>
 <section class="sec" id="s1"><h2><span class="num">1</span>Introduction</h2>
 <h3 id="n1-1"><span class="num">1.1</span>Purpose</h3><p class="body">This document specifies the Schedules module of Sentritec One, where the admin sets how each door behaves through the week and on chosen dates, such as public holidays.</p>
 <h3 id="n1-2"><span class="num">1.2</span>Scope</h3>
@@ -396,69 +702,43 @@ figure.shot figcaption b{color:var(--ink-soft)}
 
 <p class="ui-label">BUSINESS RULES</p><div style="overflow-x:auto"><table class="sub br"><thead><tr><th>ID</th><th>Rule</th><th>Behaviour</th></tr></thead><tbody><tr><td><span id="br-20">BR-20</span></td><td>Prefilled holidays</td><td><ul><li>National holidays are always listed; a state holiday is listed only when its state is selected.</li><li>A holiday lasting two days is listed as two rows, one per date.</li><li>Repeat is checked for a holiday on the same date every year, such as Christmas Day, and unchecked for one whose date moves, such as Hari Raya Aidilfitri.</li><li>Every row starts with Status on.</li></ul></td></tr><tr><td><span id="br-21">BR-21</span></td><td>Countries and years in the prototype</td><td>In the prototype, Country offers Malaysia, Singapore and Indonesia. State / Region offers Kuala Lumpur, Selangor, Penang and Johor for Malaysia only. Year offers 2027 and 2026, and starts at 2027. The release is to offer any country (see 2.3).</td></tr></tbody></table></div>
 </div></section>
-<div class="toc-bar" id="toc-bar"><div class="in"><button type="button" class="tb-close" id="tb-close" title="Hide contents bar" aria-label="Hide contents bar">×</button><span class="lbl">Contents</span><span class="tb-item"><a href="#s1"><span class="k">1</span>Introduction</a><span class="tb-menu"><a href="#n1-1"><span class="k">1.1</span>Purpose</a><a href="#n1-2"><span class="k">1.2</span>Scope</a></span></span><span class="tb-item"><a href="#s2"><span class="k">2</span>System Overview</a><span class="tb-menu"><a href="#n2-1"><span class="k">2.1</span>Product Perspective</a><a href="#n2-2"><span class="k">2.2</span>User Roles</a><a href="#n2-3"><span class="k">2.3</span>Assumptions &amp; Constraints</a></span></span><span class="tb-item"><a href="#s3"><span class="k">3</span>Module Specification</a><span class="tb-menu"><a href="#n3-1"><span class="k">3.1</span>Purpose</a><a href="#n3-2"><span class="k">3.2</span>Actors</a><a href="#frs"><span class="k">3.3</span>Functional Requirements</a></span></span><span class="tb-item"><a href="#frs"><span class="k">3.3</span>Functional Requirements</a><span class="tb-menu"><a href="#fr-01"><span class="k">FR-01</span>View door schedules</a><a href="#fr-02"><span class="k">FR-02</span>Create a door schedule</a><a href="#fr-03"><span class="k">FR-03</span>Edit / delete a door schedule</a><a href="#fr-04"><span class="k">FR-04</span>View door exceptions</a><a href="#fr-05"><span class="k">FR-05</span>Create a door exception</a><a href="#fr-06"><span class="k">FR-06</span>Edit / delete a door exception</a><a href="#fr-07"><span class="k">FR-07</span>View access exceptions</a><a href="#fr-08"><span class="k">FR-08</span>Create an access exception</a><a href="#fr-09"><span class="k">FR-09</span>Edit / delete an access exception</a><a href="#fr-10"><span class="k">FR-10</span>View holidays</a><a href="#fr-11"><span class="k">FR-11</span>Add / edit / delete a holiday</a><a href="#fr-12"><span class="k">FR-12</span>Import a holiday calendar</a></span></span></div></div>
-
-</div>
-
-<style>
-.toc-bar{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);border:1px solid var(--rule);border-top:0;border-radius:0 0 12px 12px;box-shadow:0 6px 20px rgba(25,25,25,.08);transform:translateY(calc(-100% - 4px));visibility:hidden;transition:transform .18s ease,visibility .18s}
-.toc-bar .in{max-width:794px;margin:0 auto;display:flex;gap:20px;align-items:center;height:40px;padding:0 20px;white-space:nowrap}
-.toc-bar .tb-item{position:relative;display:inline-flex;align-items:center;height:38px}
-.toc-bar .tb-menu{position:absolute;top:calc(100% + 5px);left:-10px;display:none;flex-direction:column;min-width:260px;background:#fff;border:1px solid var(--rule);border-radius:10px;box-shadow:0 14px 30px rgba(0,0,0,.14);padding:6px;z-index:51}
-.toc-bar .tb-item::after{content:"";position:absolute;left:0;right:0;top:100%;height:8px}
-.toc-bar .tb-item:hover .tb-menu{display:flex}
-.toc-bar .tb-menu a{padding:7px 10px;border-radius:5px}
-.toc-bar .tb-menu a:hover{background:var(--surface-sunk)}
-.toc-bar .tb-menu .k{min-width:40px}
-.toc-bar a{text-decoration:none;color:var(--ink-soft);font-size:12.5px;display:inline-flex;gap:6px;align-items:baseline;flex:none}
-.toc-bar a:hover{color:var(--chrome);text-shadow:0 0 .6px currentColor,0 0 .6px currentColor}
-.toc-bar .k{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--chrome)}
-.toc-bar .lbl{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);flex:none}
-body.tocbar-on .toc-bar{transform:translateY(0);visibility:visible}
-.toc-bar .tb-close{order:99;margin-left:auto;border:0;background:none;cursor:pointer;font-size:16px;line-height:1;color:var(--muted);padding:4px 8px;border-radius:6px}
-.toc-bar .tb-close:hover{color:var(--ink);background:var(--surface-sunk)}
-body.tocbar-on .gloss-fab{top:50px}
-.gloss-fab{transition:top .18s ease}
-@media print{.toc-bar{display:none}
-@page{size:A4;margin:16mm 14mm;@top-right{content:"Page " counter(page);font-family:"IBM Plex Mono",monospace;font-size:10px;color:#6E6B66}@top-left{content:"Confidential";font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.08em;color:#6E6B66}}
-body{background:#fff}
-.wrap{margin:0;max-width:none;gap:0}
-.masthead,section.sec{border:0;border-radius:0;box-shadow:none;min-height:0;padding:0 0 24px}
-.masthead::after,section.sec::after,.masthead::before,section.sec::before{display:none}
-section.sec{break-before:page}}
-</style>
-<script>
-(function(){var t=document.querySelector('nav.toc');if(!t)return;function sync(on){document.body.classList.toggle('tocbar-on',on);try{parent.postMessage({sentritecTocbar:on},'*')}catch(err){}}new IntersectionObserver(function(e){var r=e[0];sync(!r.isIntersecting&&r.boundingClientRect.top<0&&!window.__tocbarHidden)},{threshold:0}).observe(t);var c=document.getElementById('tb-close');if(c)c.addEventListener('click',function(){window.__tocbarHidden=true;sync(false)});})();
-</script>
 
 <div class="lightbox" id="lightbox" hidden><img alt=""></div>
 <style>
-.lightbox{position:fixed;inset:0;z-index:80;background:rgba(20,19,17,.85);display:flex;align-items:center;justify-content:center;padding:28px;cursor:zoom-out}
+.lightbox{position:fixed;inset:0;z-index:2000;background:rgba(20,19,17,.85);display:flex;align-items:center;justify-content:center;padding:28px;cursor:zoom-out}
 .lightbox[hidden]{display:none}
 .lightbox img{max-width:96%;max-height:96%;border-radius:6px;box-shadow:0 12px 48px rgba(0,0,0,.5);background:#fff}
-figure a:has(img){cursor:zoom-in}a.zoom{cursor:zoom-in;display:block}figcaption a{cursor:pointer}
-figure.fig .canvas{cursor:zoom-in}
-.lightbox .lb-svg{width:min(96vw,1500px);height:auto;max-height:94vh;background:#fff;border-radius:6px;box-shadow:0 12px 48px rgba(0,0,0,.5);padding:18px;box-sizing:border-box}.lightbox .lb-nav{position:fixed;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.45);color:#fff;font-size:26px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:81;padding:0}.lightbox .lb-prev{left:22px}.lightbox .lb-next{right:22px}.lightbox .lb-nav:hover:not(:disabled){background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.6)}.lightbox .lb-nav:disabled{opacity:.3;cursor:default}
+figure img,figure a:has(img),a.zoom,figure.fig .canvas,figure.concept svg{cursor:zoom-in}
+a.zoom{display:block}figcaption a{cursor:pointer}
+.lightbox .lb-svg{width:min(96vw,1500px);height:auto;max-height:94vh;background:#fff;border-radius:6px;box-shadow:0 12px 48px rgba(0,0,0,.5);padding:18px;box-sizing:border-box}
+.lightbox .lb-nav{position:fixed;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.45);color:#fff;font-size:26px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2001;padding:0}
+.lightbox .lb-prev{left:22px}.lightbox .lb-next{right:22px}
+.lightbox .lb-nav:hover:not(:disabled){background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.6)}
+.lightbox .lb-nav:disabled{opacity:.3;cursor:default}
 @media print{.lightbox{display:none}}
 </style>
 <script>
 (function(){var lb=document.getElementById('lightbox'),im=lb.querySelector('img');
 var gal=null,gi=0;
-var prev=document.createElement('button');prev.type='button';prev.className='lb-nav lb-prev';prev.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>';
-var next=document.createElement('button');next.type='button';next.className='lb-nav lb-next';next.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';
+var prev=document.createElement('button');prev.type='button';prev.className='lb-nav lb-prev';prev.setAttribute('aria-label','Previous picture');prev.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>';
+var next=document.createElement('button');next.type='button';next.className='lb-nav lb-next';next.setAttribute('aria-label','Next picture');next.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';
 lb.appendChild(prev);lb.appendChild(next);
 function sync(){var has=!!(gal&&gal.length>1);prev.style.display=has?'':'none';next.style.display=has?'':'none';
 if(has){prev.disabled=gi===0;next.disabled=gi===gal.length-1}}
 function openAt(n){gi=Math.max(0,Math.min(gal.length-1,n));var g=gal[gi];im.src=g.src;im.alt=g.alt||'';sync()}
 function show(){lb.hidden=false;document.body.style.overflow='hidden';try{parent.postMessage({sentritecLightbox:true},'*')}catch(err){}}
+function showSvg(svg){var cl=svg.cloneNode(true);cl.classList.add('lb-svg');cl.removeAttribute('style');im.style.display='none';gal=null;sync();lb.appendChild(cl);show()}
 document.addEventListener('click',function(e){
-var a=e.target.closest('figure a, a.zoom');
-if(a){var img=a.querySelector('img');if(!img)return;e.preventDefault();
-var track=a.closest('.car-track');
-if(track){gal=Array.prototype.slice.call(track.querySelectorAll('figure a img'));gi=gal.indexOf(img)}else{gal=null}
-im.src=img.src;im.alt=img.alt||'';im.style.display='';sync();show();return}
+if(e.target.closest('.lightbox'))return;
+var img=e.target.closest('figure img, a.zoom img');
+if(img){var a=img.closest('a');if(a)e.preventDefault();
+var track=img.closest('.car-track');
+if(track){gal=Array.prototype.slice.call(track.querySelectorAll('figure img'));gi=gal.indexOf(img)}else{gal=null}
+im.src=img.currentSrc||img.src;im.alt=img.alt||'';im.style.display='';sync();show();return}
 var cv=e.target.closest('figure.fig .canvas');
-if(cv){var svg=cv.querySelector('svg');if(!svg)return;var cl=svg.cloneNode(true);cl.setAttribute('class','lb-svg');im.style.display='none';gal=null;sync();lb.appendChild(cl);show()}
+if(cv){var s=cv.querySelector('svg');if(s)showSvg(s);return}
+var c=e.target.closest('figure.concept svg');
+if(c)showSvg(c);
 });
 prev.addEventListener('click',function(e){e.stopPropagation();if(gal)openAt(gi-1)});
 next.addEventListener('click',function(e){e.stopPropagation();if(gal)openAt(gi+1)});
@@ -473,58 +753,304 @@ if(gal&&e.key==='ArrowLeft')openAt(gi-1);
 })();
 </script>
 
-<div class="page-badge" id="page-badge" aria-hidden="true">Page 1</div>
-<style>
-.page-badge{position:fixed;right:28px;top:50%;transform:translateY(-50%);background:rgba(25,25,25,.85);color:#fff;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.04em;padding:6px 13px;border-radius:999px;opacity:0;transition:opacity .18s;pointer-events:none;z-index:70}
-.page-badge.on{opacity:1}
-@media print{.page-badge{display:none}}
-</style>
-<script>
-(function(){var sheets=Array.prototype.slice.call(document.querySelectorAll('.masthead,section.sec'));
-if(!sheets.length)return;var badge=document.getElementById('page-badge'),t;
-addEventListener('scroll',function(){var mid=innerHeight/2,idx=-1;
-for(var i=0;i<sheets.length;i++){var r=sheets[i].getBoundingClientRect();if(r.top<=mid&&r.bottom>=mid){idx=i;break}}
-if(idx<0){idx=(sheets[0].getBoundingClientRect().top>mid)?0:sheets.length-1}
-var h=sheets[idx]?sheets[idx].querySelector('h4[id^="fr-"]'):null;var fr=h?h.id:null;if(fr!==window.__lastFr){window.__lastFr=fr;try{parent.postMessage({sentritecActiveFr:fr},'*')}catch(e){}}badge.textContent='Page '+(idx+1);badge.classList.add('on');
-clearTimeout(t);t=setTimeout(function(){badge.classList.remove('on')},900)},{passive:true});
-})();
-</script>
-<script>
-/* Masthead title always sits on one line: shrink it until it fits the sheet. */
-(function(){var h=document.querySelector('.masthead h1');if(!h)return;
-function fit(){h.style.fontSize='';var s=parseFloat(getComputedStyle(h).fontSize);
-while(h.scrollWidth>h.clientWidth&&s>13){s-=0.5;h.style.fontSize=s+'px'}}
-fit();if(document.fonts&&document.fonts.ready){document.fonts.ready.then(fit)}
-addEventListener('resize',fit);})();
-</script>
+
 <script>
 (function(){var k='srs.scroll:'+location.pathname;
 if(!location.hash)try{var y=parseFloat(localStorage.getItem(k));if(!isNaN(y)&&y>0)requestAnimationFrame(function(){window.scrollTo(0,y)})}catch(e){}
 var t;addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(function(){try{localStorage.setItem(k,window.scrollY)}catch(e){}},150)},{passive:true})
 })();
 </script>
-<div class="zoom-ctl" id="zoom-ctl" aria-label="Zoom">
-  <button type="button" id="zoom-out" title="Zoom out">−</button>
-  <button type="button" id="zoom-val" title="Reset zoom">100%</button>
-  <button type="button" id="zoom-in" title="Zoom in">+</button>
+<script>document.querySelectorAll(".car").forEach(function(car){var track=car.querySelector(".car-track");var slides=track.children.length;var prev=car.querySelector(".car-prev"),next=car.querySelector(".car-next");var dots=car.querySelectorAll(".car-dots span");var i=0;function go(n){i=Math.max(0,Math.min(slides-1,n));track.style.transform="translateX(-"+(i*100)+"%)";prev.disabled=i===0;next.disabled=i===slides-1;dots.forEach(function(d,k){d.classList.toggle("on",k===i)});}prev.addEventListener("click",function(){go(i-1)});next.addEventListener("click",function(){go(i+1)});dots.forEach(function(d,k){d.addEventListener("click",function(){go(k)})});go(0);});</script></div>
+<p class="srs-foot"><b>Confidential.</b> For TimeTec internal use only. Do not share it outside TimeTec.</p>
+</main>
+<aside class="rail"><nav class="toc" aria-label="On this page"><p><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2 4h1M2 8h1M2 12h1M6 4h8M6 8h8M6 12h8"/></svg>On this page</p><ul><li><a href="#s1">1 Introduction</a><ul class="sub"><li><a href="#n1-1">1.1 Purpose</a></li><li><a href="#n1-2">1.2 Scope</a></li></ul></li><li><a href="#s2">2 System Overview</a><ul class="sub"><li><a href="#n2-1">2.1 Product Perspective</a></li><li><a href="#n2-2">2.2 User Roles</a></li><li><a href="#n2-3">2.3 Assumptions &amp; Constraints</a></li></ul></li><li><a href="#s3">3 Module Specification</a><ul class="sub"><li><a href="#n3-1">3.1 Purpose</a></li><li><a href="#n3-2">3.2 Actors</a></li><li><a href="#frs">3.3 Functional Requirements</a><ul class="sub"><li><a href="#fr-01">FR-01 View door schedules</a></li><li><a href="#fr-02">FR-02 Create a door schedule</a></li><li><a href="#fr-03">FR-03 Edit / delete a door schedule</a></li><li><a href="#fr-04">FR-04 View door exceptions</a></li><li><a href="#fr-05">FR-05 Create a door exception</a></li><li><a href="#fr-06">FR-06 Edit / delete a door exception</a></li><li><a href="#fr-07">FR-07 View access exceptions</a></li><li><a href="#fr-08">FR-08 Create an access exception</a></li><li><a href="#fr-09">FR-09 Edit / delete an access exception</a></li><li><a href="#fr-10">FR-10 View holidays</a></li><li><a href="#fr-11">FR-11 Add / edit / delete a holiday</a></li><li><a href="#fr-12">FR-12 Import a holiday calendar</a></li></ul></li></ul></li></ul></nav>
+</aside>
 </div>
-<style>
-.zoom-ctl{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:stretch;background:#fff;border:1px solid var(--rule);border-radius:999px;box-shadow:0 2px 12px rgba(25,25,25,.10);overflow:hidden}
-.zoom-ctl button{border:0;background:none;cursor:pointer;font-family:"IBM Plex Mono",monospace;font-size:14px;color:var(--ink-soft);padding:8px 13px;line-height:1}
-.zoom-ctl button:hover{background:var(--surface-sunk);color:var(--ink)}
-#zoom-val{font-size:11.5px;min-width:54px;text-align:center;border-left:1px solid var(--rule);border-right:1px solid var(--rule)}
-@media print{.zoom-ctl{display:none}.wrap{zoom:1!important}}
-</style>
-<script>
-(function(){var w=document.querySelector('.wrap');if(!w)return;
-var K='srs.zoom',z=parseFloat(localStorage.getItem(K))||1;
-function apply(){z=Math.min(1.6,Math.max(0.6,Math.round(z*10)/10));w.style.zoom=z;
-document.getElementById('zoom-val').textContent=Math.round(z*100)+'%';
-try{localStorage.setItem(K,z)}catch(e){}}
-document.getElementById('zoom-in').addEventListener('click',function(){z+=0.1;apply()});
-document.getElementById('zoom-out').addEventListener('click',function(){z-=0.1;apply()});
-document.getElementById('zoom-val').addEventListener('click',function(){z=1;apply()});
-apply();
+<script>var GUIDES=[{"t": "Access Control Structure", "u": "access-control-structure.html", "s": "How access control fits together: the chain, credentials, unlock checks, door states and schedules.", "h": []}, {"t": "Dashboard SRS", "u": "org-admin-dashboard-srs.html", "s": "Software Requirement Specification for the organization admin dashboard.", "h": []}, {"t": "Sites SRS", "u": "org-admin-sites-srs.html", "s": "Software Requirement Specification for the Sites module: sites, buildings, floors, floor plans and door placement.", "h": []}, {"t": "Users & User Groups SRS", "u": "org-admin-users-srs.html", "s": "Software Requirement Specification for the Users module: the user list, adding and importing users, credentials, invitations, bulk actions, and user groups.", "h": []}, {"t": "Admins, Roles & Permissions SRS", "u": "org-admin-admins-roles-srs.html", "s": "Software Requirement Specification for portal admins and admin roles: adding admins, writing a role, the permission catalogue, and assigning roles.", "h": []}, {"t": "Doors & Access Levels SRS", "u": "org-admin-doors-access-levels-srs.html", "s": "Software Requirement Specification for the Doors / Access Levels page: doors and remote unlock, access levels, and lockdown scenarios.", "h": []}, {"t": "Schedules SRS", "u": "org-admin-schedules-srs.html", "s": "Software Requirement Specification for the Schedules page: door schedules, the door and access exceptions that change the hours on chosen dates, and the holiday calendars an exception can take its dates from.", "h": []}, {"t": "Roll Call SRS", "u": "org-admin-roll-call-srs.html", "s": "Software Requirement Specification for Reports → Roll Call: roll call templates, starting a roll call, its report of who is Safe or Unknown, Mark Safe, ending and exporting a roll call.", "h": []}];
+// The top bar's search: Ctrl K or / to start, arrows and Enter to choose.
+(function(){
+  var box = document.querySelector('.topbar .search'); if(!box) return;
+  var q = box.querySelector('input'), list = box.querySelector('.results'), hits = [], at = 0;
+  function esc(t){ return t.replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function find(text){
+    var words = text.toLowerCase().split(/\s+/).filter(Boolean), out = [];
+    if(!words.length) return out;
+    GUIDES.forEach(function(g){
+      var all = function(t){ t = t.toLowerCase(); return words.every(function(w){ return t.indexOf(w) >= 0; }); };
+      if(all(g.t + ' ' + g.s)) out.push({t: g.t, sub: g.s, u: g.u, rank: all(g.t) ? 0 : 2});
+      g.h.forEach(function(h){ if(all(h[0])) out.push({t: h[0], sub: g.t, u: g.u + '#' + h[1], rank: 1}); });
+    });
+    return out.sort(function(a, b){ return a.rank - b.rank; }).slice(0, 8);
+  }
+  function show(){
+    hits = find(q.value); at = 0;
+    list.innerHTML = hits.length ? hits.map(function(h, i){
+      return '<a href="' + h.u + '"' + (i ? '' : ' class="at"') + '><b>' + esc(h.t) + '</b><span>' + esc(h.sub) + '</span></a>';
+    }).join('') : (q.value.trim() ? '<p>No matches</p>' : '');
+    list.hidden = !list.innerHTML;
+  }
+  function move(d){
+    var a = list.querySelectorAll('a'); if(!a.length) return;
+    a[at].classList.remove('at'); at = (at + d + a.length) % a.length; a[at].classList.add('at');
+    a[at].scrollIntoView({block: 'nearest'});
+  }
+  q.addEventListener('input', show);
+  q.addEventListener('focus', show);
+  q.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowDown'){ e.preventDefault(); move(1); }
+    else if(e.key === 'ArrowUp'){ e.preventDefault(); move(-1); }
+    else if(e.key === 'Enter' && hits[at]){ e.preventDefault(); location.href = hits[at].u; }
+    else if(e.key === 'Escape'){ list.hidden = true; q.blur(); }
+  });
+  document.addEventListener('keydown', function(e){
+    var typing = /input|textarea/i.test((document.activeElement || {}).tagName || '');
+    if(((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') || (e.key === '/' && !typing)){
+      e.preventDefault(); q.focus(); q.select();
+    }
+  });
+  document.addEventListener('click', function(e){ if(!box.contains(e.target)) list.hidden = true; });
+})();
+
+// The copy button after the title copies it.
+document.addEventListener('click', function(e){
+  var b = e.target.closest('.title-cp'); if (!b) return;
+  var t = b.getAttribute('data-copy');
+  function done(){ b.classList.add('done'); b.title = 'Copied'; setTimeout(function(){ b.classList.remove('done'); b.title = 'Copy title'; }, 1500); }
+  function old(){ var a = document.createElement('textarea'); a.value = t; a.style.position = 'fixed'; a.style.opacity = '0';
+    document.body.appendChild(a); a.select(); try { document.execCommand('copy'); done(); } catch (x) {} a.remove(); }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, old); else old();
+});
+// The arrow beside an SRS in the side menu opens or closes its versions.
+document.addEventListener('click', function(e){
+  var b = e.target.closest('.nav-toggle');
+  if (!b) return;
+  var row = b.closest('.nav-parent'), kids = row.nextElementSibling;
+  var open = kids.hidden;
+  kids.hidden = !open;
+  row.classList.toggle('open', open);
+  b.setAttribute('aria-expanded', String(open));
+});
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.rail .toc a'));
+  if(!links.length||!('IntersectionObserver' in window))return;
+  var byId={};links.forEach(function(a){byId[a.getAttribute('href').slice(1)]=a;});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){var a=byId[e.target.id];if(!a)return;links.forEach(function(x){x.classList.remove('on');});a.classList.add('on');}});},
+    {rootMargin:'0px 0px -70% 0px'});
+  Object.keys(byId).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
 })();
 </script>
-<script>document.querySelectorAll(".car").forEach(function(car){var track=car.querySelector(".car-track");var slides=track.children.length;var prev=car.querySelector(".car-prev"),next=car.querySelector(".car-next");var dots=car.querySelectorAll(".car-dots span");var i=0;function go(n){i=Math.max(0,Math.min(slides-1,n));track.style.transform="translateX(-"+(i*100)+"%)";prev.disabled=i===0;next.disabled=i===slides-1;dots.forEach(function(d,k){d.classList.toggle("on",k===i)});}prev.addEventListener("click",function(){go(i-1)});next.addEventListener("click",function(){go(i+1)});dots.forEach(function(d,k){d.addEventListener("click",function(){go(k)})});go(0);});</script></body></html>
+
+<aside class="otus" id="otus" aria-label="Otus, the docs assistant" hidden>
+<div class="otus-head"><span class="otus-av"><svg xmlns="http://www.w3.org/2000/svg" viewBox="16 42 208 178" fill="none" aria-hidden="true">
+    <g transform="translate(12.0000 38.4975) scale(0.294416)">
+      <g class="ai-owl-head" transform="translate(29.3200 0) scale(0.920 1)">
+        <g class="ai-owl-tufts" fill="#363B57"><g class="ai-owl-ear ai-owl-ear-l"><path d="M 193.5,148.4 L 107.7,139.6 C 99.3,114.5 99.3,88.1 106.4,67 C 111.6,51.1 125.7,38.8 137.2,33.5 Q 140.7,32.6 142.4,35.7 L 221.1,96.4 Z"/></g><g class="ai-owl-ear ai-owl-ear-r"><path d="M 538.5,148.4 L 624.3,139.6 C 632.7,114.5 632.7,88.1 625.6,67 C 620.4,51.1 606.3,38.8 594.8,33.5 Q 591.3,32.6 589.6,35.7 L 510.9,96.4 Z"/></g></g>
+      <path class="ai-owl-body" fill="#363B57" d="M 196,94 L 536,94 A 190 168 0 0 1 726,262 L 726,358 A 190 168 0 0 1 536,526 L 345,526 C 300,528 258,562 222,593 C 205,608 193,603 195,584 L 197,527 L 196,526 A 190 168 0 0 1 6,358 L 6,262 A 190 168 0 0 1 196,94 Z"/>
+      <g class="ai-owl-centerfix" transform="translate(2 0)"><path class="ai-owl-face" fill="#fff" d="M 364,237.5 A 156 148 0 0 0 228,162 A 156 148 0 0 0 72,310 A 156 148 0 0 0 228,458 L 500,458 A 156 148 0 0 0 656,310 A 156 148 0 0 0 500,162 A 156 148 0 0 0 364,237.5 Z"/>
+      <path class="ai-owl-beak" fill="#1A1A1A" d="M 332,350 L 396,350 Q 406,350 400,358 L 373,395 Q 364,405 355,395 L 328,358 Q 322,350 332,350 Z"/>
+      <g class="ai-owl-eyes"><g class="ai-owl-eye"><circle cx="208" cy="310" r="72" fill="#616794"/><circle class="ai-owl-pupil" cx="212" cy="314" r="44" fill="#1F2233"/><circle class="ai-owl-glint" cx="190" cy="292" r="16" fill="#fff"/></g><g class="ai-owl-eye"><circle cx="520" cy="310" r="72" fill="#616794"/><circle class="ai-owl-pupil" cx="524" cy="314" r="44" fill="#1F2233"/><circle class="ai-owl-glint" cx="502" cy="292" r="16" fill="#fff"/></g></g>
+      </g>
+    </g>
+  </svg><i class="otus-dot" aria-hidden="true"></i></span>
+<div class="otus-title"><b>Otus <span class="otus-beta">Beta</span></b><small>AI Assistant</small></div>
+<div class="otus-tools">
+<button type="button" class="otus-x" id="otus-history" aria-label="History" title="History" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></button>
+<button type="button" class="otus-x" id="otus-close" aria-label="Close panel" title="Close panel (Esc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/><path d="m8 9 3 3-3 3"/></svg></button>
+<button type="button" class="otus-x" id="otus-new" aria-label="New chat" title="New chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button>
+</div>
+<div class="otus-pop" id="otus-pop" hidden><p>Past chats appear here.</p></div></div>
+<div class="otus-body" id="otus-body">
+<div class="otus-qs"><button type="button" class="otus-q">How do I add a user and give them a keycard?</button><button type="button" class="otus-q">How do I set the hours a door unlocks on its own?</button><button type="button" class="otus-q">How do I give a visitor a temporary key?</button></div>
+</div>
+<form class="otus-ask" id="otus-form"><textarea id="otus-input" rows="2" placeholder="Ask, search, or explain…" aria-label="Ask Otus"></textarea>
+<div class="otus-foot"><span><kbd>Ctrl</kbd><kbd>I</kbd> to open or close</span><button type="submit" class="otus-send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button></div></form>
+</aside>
+<style>
+.otus{position:fixed;top:0;right:0;bottom:0;z-index:60;width:420px;max-width:100vw;display:flex;flex-direction:column;
+background:var(--bg,#fff);border-left:1px solid var(--line,#e6e8ec);font-size:14px;color:var(--ink,#1d2330)}
+.otus[hidden]{display:none}
+body.otus-open{margin-right:420px}
+.otus-head{position:relative;flex:none;display:flex;align-items:center;gap:10px;height:64px;padding:0 14px 0 16px;background:var(--soft,#f6f7f9);border-bottom:1px solid var(--line,#e6e8ec)}
+.otus-av{position:relative;flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#e9eaf1}
+.otus-av svg{display:block;width:28px;height:auto}
+.otus-dot{position:absolute;right:-1px;bottom:0;width:11px;height:11px;border-radius:50%;background:#16a34a;border:2px solid var(--soft,#f6f7f9)}
+.otus-title{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.otus-title b{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600}
+.otus-title small{font-size:12.5px;color:var(--muted,#5d6472)}
+.otus-beta{padding:1px 6px;border:1px solid var(--line-strong,#d5d8de);border-radius:5px;background:var(--bg,#fff);font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink,#1d2330)}
+.otus-tools{display:flex;gap:4px}
+.otus-x{width:34px;height:34px;border:0;border-radius:8px;background:none;color:var(--ink,#1d2330);cursor:pointer;display:grid;place-items:center}
+.otus-x:hover,.otus-x[aria-expanded="true"]{background:#e9eaf1}
+.otus-x svg{width:19px;height:19px}
+.otus-pop{position:absolute;top:58px;right:14px;z-index:2;width:240px;padding:14px 16px;background:var(--bg,#fff);border:1px solid var(--line,#e6e8ec);border-radius:10px;box-shadow:0 12px 32px rgba(16,24,40,.14);font-size:13px;color:var(--muted,#5d6472)}
+.otus-pop[hidden]{display:none}
+.otus-pop p{margin:0}
+.otus-body{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;padding:24px 20px 12px}
+.otus-qs{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:auto}
+.otus-q{max-width:100%;text-align:left;padding:10px 14px;border:0;border-radius:12px;background:var(--brand-soft,#f1f1f6);color:var(--ink,#1d2330);font:inherit;font-size:13.5px;line-height:1.45;cursor:pointer}
+.otus-q:hover{filter:brightness(.97)}
+.otus-msg{max-width:88%;margin:0 0 10px;padding:10px 14px;border-radius:12px;line-height:1.5}
+.otus-msg.me{align-self:flex-end;background:var(--link,#524aa5);color:#fff}
+.otus-msg.it{align-self:flex-start;background:var(--soft,#f6f7f9);color:var(--muted,#5d6472)}
+.otus-ask{flex:none;margin:8px 16px 16px;padding:12px 12px 8px 14px;border:1px solid var(--line,#e6e8ec);border-radius:12px;background:var(--bg,#fff)}
+.otus-ask:focus-within{border-color:var(--brand,#616794);box-shadow:0 0 0 3px var(--brand-soft,#f1f1f6)}
+.otus-ask textarea{display:block;width:100%;box-sizing:border-box;border:0;outline:0;resize:none;background:none;font:inherit;font-size:14px;color:var(--ink,#1d2330)}
+.otus-ask textarea::placeholder{color:#9aa0ab}
+.otus-foot{display:flex;align-items:center;justify-content:space-between;margin-top:6px;font-size:12px;color:#9aa0ab}
+.otus-foot kbd{font:11px/1 ui-monospace,Consolas,monospace;padding:3px 5px;margin-right:3px;border:1px solid var(--line,#e6e8ec);border-radius:5px;background:var(--soft,#f6f7f9);color:var(--muted,#5d6472)}
+.otus-send{width:32px;height:32px;border:0;border-radius:50%;background:var(--link,#524aa5);color:#fff;cursor:pointer;display:grid;place-items:center}
+.otus-send svg{width:16px;height:16px}
+.btn.ask[aria-expanded="true"]{background:var(--brand-soft,#f1f1f6)}
+.ask-split{position:relative;display:inline-flex;flex:none}
+.ask-split .btn.ask{border-top-right-radius:0;border-bottom-right-radius:0}
+.ask-split .btn.ask-more{margin-left:-1px;width:32px;height:36px;padding:0;justify-content:center;border-top-left-radius:0;border-bottom-left-radius:0;cursor:pointer}
+.ask-split .btn.ask-more svg{width:15px;height:15px}
+.ask-split .btn.ask-more[aria-expanded="true"]{background:var(--brand-soft,#f1f1f6)}
+.ask-menu{position:absolute;top:42px;right:0;z-index:40;width:300px;padding:6px;background:var(--bg,#fff);border:1px solid var(--line,#e6e8ec);border-radius:12px;box-shadow:0 14px 36px rgba(16,24,40,.14)}
+.ask-menu[hidden]{display:none}
+.ask-menu hr{margin:6px 4px;border:0;border-top:1px solid var(--line,#e6e8ec)}
+.ask-menu button{display:flex;align-items:flex-start;gap:12px;width:100%;padding:9px 10px;border:0;border-radius:8px;background:none;color:var(--ink,#1d2330);font:inherit;text-align:left;cursor:pointer}
+.ask-menu button:hover,.ask-menu button:focus-visible{background:var(--soft,#f6f7f9);outline:none}
+.ask-menu button>svg{flex:none;width:18px;height:18px;margin-top:2px;color:var(--muted,#5d6472)}
+.ask-menu b{display:flex;align-items:center;gap:4px;font-size:14px;font-weight:500}
+.ask-menu small{display:block;margin-top:1px;font-size:12.5px;color:var(--muted,#5d6472)}
+.ask-menu .am-ext svg{width:13px;height:13px;color:var(--muted,#5d6472)}
+@media (max-width:900px){body.otus-open{margin-right:0}.otus{box-shadow:-12px 0 40px rgba(16,24,40,.25)}}
+@media print{.otus{display:none}body.otus-open{margin-right:0}}
+</style>
+<script>
+(function(){
+  var panel=document.getElementById('otus'),btn=document.getElementById('otus-open');
+  if(!panel||!btn)return;
+  var body=document.getElementById('otus-body'),form=document.getElementById('otus-form'),input=document.getElementById('otus-input');
+  function set(open){
+    panel.hidden=!open;document.body.classList.toggle('otus-open',open);
+    btn.setAttribute('aria-expanded',String(open));
+    if(open)input.focus();
+  }
+  btn.addEventListener('click',function(){set(panel.hidden);});
+  // The Ask menu: this page as Markdown, in an LLM, or as a PDF.
+  var more=document.getElementById('ask-more'),menu=document.getElementById('ask-menu');
+  if(more&&menu){
+    function show(open){menu.hidden=!open;more.setAttribute('aria-expanded',String(open));}
+    more.addEventListener('click',function(e){e.stopPropagation();show(menu.hidden);});
+    document.addEventListener('click',function(e){if(!menu.hidden&&!menu.contains(e.target))show(false);});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden){show(false);more.focus();}});
+    // The document on the page: the one open in the hub's preview, or the one shown
+    // in a page's frame (a mailer, a notification page), else the page itself.
+    function frameDoc(sel){
+      var f=document.querySelector(sel);
+      try{if(f&&f.contentDocument&&f.contentDocument.body)return f.contentDocument;}catch(e){}
+      return null;
+    }
+    // An element as Markdown: headings, paragraphs, lists, tables, links, bold and code.
+    function toMd(el,base){
+      var SKIP=/^(script|style|svg|noscript|template|button|nav|form|iframe|select|input|textarea)$/i;
+      var BLOCK=/^(P|DIV|H[1-6]|UL|OL|TABLE|SECTION|ARTICLE|MAIN|HEADER|FOOTER|ASIDE|PRE|BLOCKQUOTE|DETAILS|SUMMARY|FIGURE|DL|CENTER)$/;
+      var win=el.ownerDocument.defaultView,out=[];
+      // Hidden things, and an SRS's revision history (its appendix and removed-text marks), stay out.
+      function gone(n){try{return n.hidden||n.id==='changelog'||n.id==='revPanel'||(n.matches&&n.matches('del.chg-del'))||win.getComputedStyle(n).display==='none';}catch(e){return false;}}
+      function inl(n){
+        if(n.nodeType===3)return n.nodeValue.replace(/\s+/g,' ');
+        if(n.nodeType!==1||SKIP.test(n.tagName)||gone(n))return '';
+        var t=[].map.call(n.childNodes,inl).join(''),tag=n.tagName.toLowerCase();
+        try{var d=win.getComputedStyle(n).display;if(d&&d!=='inline')t=' '+t+' ';}catch(e){}
+        if(tag==='strong'||tag==='b')return t.trim()?'**'+t.trim()+'** ':'';
+        if(tag==='code')return '`'+t+'`';
+        if(tag==='br')return '\n';
+        if(tag==='img')return n.alt?'['+n.alt+'] ':'';
+        if(tag==='a'&&n.getAttribute('href')&&t.trim()){var h=n.getAttribute('href');try{h=new URL(h,base).href;}catch(e){}return '['+t.trim()+']('+h+')';}
+        return t;
+      }
+      function blk(n){
+        if(n.nodeType!==1||SKIP.test(n.tagName)||gone(n))return;
+        var tag=n.tagName.toLowerCase();
+        if(/^h[1-6]$/.test(tag)){var h=inl(n).trim();if(h)out.push('#'.repeat(+tag[1])+' '+h);return;}
+        if(tag==='ul'||tag==='ol'){[].forEach.call(n.children,function(li,i){if(li.tagName==='LI')out.push((tag==='ol'?(i+1)+'. ':'- ')+inl(li).trim().replace(/\s*\n\s*/g,' '));});return;}
+        if(tag==='table'){
+          var rows=[].map.call(n.querySelectorAll('tr'),function(r){return [].map.call(r.children,function(c){return inl(c).trim().replace(/\|/g,'\\|').replace(/\s*\n\s*/g,' ');});}).filter(function(r){return r.length;});
+          if(rows.length){out.push('| '+rows[0].join(' | ')+' |\n|'+rows[0].map(function(){return ' --- ';}).join('|')+'|'+rows.slice(1).map(function(r){return '\n| '+r.join(' | ')+' |';}).join(''));}
+          return;
+        }
+        if(tag==='pre'){out.push('```\n'+n.textContent.trim()+'\n```');return;}
+        if(tag!=='p'&&[].some.call(n.children,function(c){return BLOCK.test(c.tagName)||c.tagName==='TABLE';})){[].forEach.call(n.children,blk);return;}
+        var t=inl(n).trim();if(t)out.push(t);
+      }
+      blk(el);
+      return out.join('\n\n').replace(/[ \t]+\n/g,'\n').replace(/ {2,}/g,' ').replace(/\n{3,}/g,'\n\n');
+    }
+    function fromPage(){
+      var parts=[],inner=frameDoc('.mail-frame iframe'),preview=frameDoc('.preview iframe'),main=document.querySelector('main')||document.body;
+      if(inner){
+        var h1=main.querySelector('h1'),sum=main.querySelector('.summary');
+        if(h1)parts.push('# '+h1.textContent.trim());if(sum)parts.push(sum.textContent.trim());
+        parts.push(toMd(inner.body,inner.baseURI));
+      }
+      else if(preview)parts.push(toMd(preview.body,preview.baseURI));
+      else parts.push(toMd(main,location.href));
+      return Promise.resolve(parts.filter(Boolean).join('\n\n').trim()+'\n');
+    }
+    // The page's Markdown source: its front matter becomes its title, its paths full addresses.
+    function markdown(){
+      if(!menu.dataset.md)return fromPage();
+      return fetch(menu.dataset.md).then(function(r){if(!r.ok)throw r;return r.text();}).then(function(t){
+        t=t.replace(/\r\n/g,'\n');var title='',m=t.match(/^---\n([\s\S]*?)\n---\n/);
+        if(m){var tm=m[1].match(/^title:\s*(.+)$/m);title=tm?tm[1].trim():'';t=t.slice(m[0].length);}
+        t=t.replace(/(\]\()([^)\s]+)/g,function(a,p,u){return p+(/^([a-z]+:|#)/i.test(u)?u:new URL(u,location.href).href);});
+        return (title?'# '+title+'\n\n':'')+t.trim()+'\n';
+      });
+    }
+    function prompt(){return 'Read '+location.href+' and answer questions about the content.';}
+    menu.addEventListener('click',function(e){
+      var b=e.target.closest('button[data-act]');if(!b)return;var act=b.dataset.act,small=b.querySelector('small');
+      if(act==='copy'){
+        var was=small.textContent;
+        markdown().then(function(t){return navigator.clipboard.writeText(t);}).then(function(){
+          small.textContent='Copied';setTimeout(function(){small.textContent=was;},1600);
+        }).catch(function(){small.textContent='Could not copy this page';setTimeout(function(){small.textContent=was;},2400);});
+        return;
+      }
+      show(false);
+      if(act==='view'){
+        var w=window.open('','_blank');
+        markdown().then(function(t){w.location=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));}).catch(function(){w.close();});
+      }
+      else if(act==='chatgpt')window.open('https://chatgpt.com/?q='+encodeURIComponent(prompt()),'_blank','noopener');
+      else if(act==='claude')window.open('https://claude.ai/new?q='+encodeURIComponent(prompt()),'_blank','noopener');
+      else if(act==='pdf'){
+        // In the hub, the document open in it; elsewhere the page (its print layout).
+        var f=document.querySelector('.preview iframe');
+        try{if(f&&f.contentWindow){f.contentWindow.focus();f.contentWindow.print();return;}}catch(e){}
+        window.print();
+      }
+    });
+  }
+  var start=body.innerHTML,pop=document.getElementById('otus-pop'),hist=document.getElementById('otus-history');
+  hist.addEventListener('click',function(){pop.hidden=!pop.hidden;hist.setAttribute('aria-expanded',String(!pop.hidden));});
+  document.getElementById('otus-new').addEventListener('click',function(){
+    body.innerHTML=start;pop.hidden=true;hist.setAttribute('aria-expanded','false');input.value='';input.focus();
+  });
+  document.getElementById('otus-close').addEventListener('click',function(){set(false);btn.focus();});
+  document.addEventListener('keydown',function(e){
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='i'){e.preventDefault();set(panel.hidden);}
+    else if(e.key==='Escape'&&!panel.hidden){set(false);btn.focus();}
+  });
+  function say(text,who){
+    var p=document.createElement('p');p.className='otus-msg '+who;p.textContent=text;body.appendChild(p);
+    body.scrollTop=body.scrollHeight;
+  }
+  function ask(q){
+    q=q.trim();if(!q)return;
+    var qs=body.querySelector('.otus-qs');
+    if(qs)qs.remove();
+    say(q,'me');
+    // Interface only: not connected to the Otus agent yet.
+    say('Otus is not connected to these docs yet, so I cannot answer this one.','it');
+  }
+  body.addEventListener('click',function(e){var b=e.target.closest('.otus-q');if(b)ask(b.textContent);});
+  form.addEventListener('submit',function(e){e.preventDefault();ask(input.value);input.value='';});
+  input.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();form.requestSubmit();}});
+})();
+</script></body>
+</html>

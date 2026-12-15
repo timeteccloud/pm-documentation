@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """
-Copy a product's CSV templates from its prototype into user-guide/files/,
+Copy a product's CSV templates from its source code into user-guide/files/,
 so a guide can offer the same file the app's "Download template" button gives.
 
     python toolkit/user-guide/export_csv_templates.py products/sentritec
 
 The list is `csv_templates:` in the product's product.yml. Each entry names
-the file, the source file inside the prototype repo, and the line that opens
+the file, the repo it comes from (`repo:`, a name under `sources:`; the
+prototype when left out), the source file inside it, and the line that opens
 the array of rows. The rows are read straight from the source, never retyped,
 so the guide's copy cannot drift from what the app downloads. Run it again
-after a template changes in the prototype, then rebuild the guides.
+after a template changes in the code, then rebuild the guides.
 """
 import re
 import sys
@@ -44,12 +45,11 @@ def main():
     product = Product(sys.argv[1])
     out = product.dir / 'user-guide' / 'files'
     out.mkdir(exist_ok=True)
-    proto = product.source('prototype')
     items = templates(product)
     if not items:
         sys.exit(f'{product.yml_path} has no csv_templates: list')
     for t in items:
-        src = (proto / t['source']).read_text(encoding='utf-8')
+        src = (product.source(t.get('repo', 'prototype')) / t['source']).read_text(encoding='utf-8')
         start = t['rows']
         if start not in src:
             sys.exit(f'{t["source"]}: "{start}" not found - the template moved; update csv_templates')

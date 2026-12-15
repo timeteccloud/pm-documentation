@@ -43,10 +43,10 @@ Add a holiday by hand for a day the import does not include, such as a company d
 
 1. Go to **Schedules › Holidays**, then click **Add Holiday**.
 2. In the **Add Holiday** dialog:
-   1. In **Calendars**, select each calendar the holiday belongs to, for example **HQ Kuala Lumpur**. The calendar on screen is already selected, and **Calendars** appears only when you have more than one calendar. Each calendar gets its own copy of the holiday, so editing one copy later does not change the others.
-   2. Enter the holiday's **Name** and **Date**, for example `Company Day`.
+   1. In **Calendars**, select each calendar the holiday belongs to, for example **KL HQ**. The calendar on screen is already selected, and **Calendars** appears only when you have more than one calendar. Each calendar gets its own copy of the holiday, so editing one copy later does not change the others.
+   2. Enter the holiday's **Name** and **Date**, for example `Company Family Day`.
 
-      ![The Add Holiday dialog, with Company Day entered in Name](ui/manage-schedules/add-a-holiday/05-add-holiday-dialog.webp)
+      ![The Add Holiday dialog, with Company Family Day on 18/12/2026](ui/manage-schedules/add-a-holiday/05-add-holiday-dialog.webp)
 
    3. (Optional) For a one-off day, turn off **Repeats on this date every year**.
    4. Leave **Active · Apply on Holiday Exception** on, so that door exceptions that follow the calendar run on this date.

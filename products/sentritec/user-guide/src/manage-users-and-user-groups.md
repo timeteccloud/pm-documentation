@@ -7,7 +7,7 @@ summary: Add people to Sentritec One, give them credentials, keep their details 
 permission: Users
 checked: live
 ---
-Everyone who opens your doors is a user.
+Everyone who can access your doors is a user.
 
 ![What a user has](figures/manage-users-and-user-groups/what-a-user-has.svg)
 

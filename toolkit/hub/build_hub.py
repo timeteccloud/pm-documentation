@@ -11,7 +11,8 @@ its own, which the build leaves exactly as they are:
 
   TEMPLATES   every document the hub lists. Edited by hand, by the agents and
               by toolkit/notifications/build_list.py.
-  DOC_TYPES   the kinds of document and the line describing each.
+  DOC_TYPES   the kinds of document, the line describing each, and (image:)
+              the picture on its Home card; no picture when not set.
 
 A new product has no index.html yet: the build writes one with an empty
 document list and the shared descriptions.
@@ -20,12 +21,16 @@ The rest comes from the product's product.yml:
   name                 the product's full name ("All <name> documents in one place")
   hub: name            the short name ("<name> Knowledge Hub"); defaults to name
   hub: logo            the hub's icon, a path inside the product's folder
+  hub: icon            the browser tab's icon; hub: logo when not set
   theme: brand         the theme colour
+  theme: link          links and the open tab or document; worked out from
+                       the brand colour when not set, as on the guides
   theme: hub-soft      the light tint behind the Home drawing; worked out
                        from the brand colour when not set
   user_guide_header    the top bar, as on the user guides: logo (the hub's
                        icon and name when not set), login and ask (a Log In
                        or Ask button shows only when set)
+  (and toolkit/hub/main.yml: where the main hub is, for the All products tab)
   hub: style           shared (the default) or own. A product that keeps its own
                        hub style sets `own`: the build then leaves its index.html
                        alone, and changes to the shared hub do not reach it.
@@ -37,6 +42,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from product import Product  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'user-guide'))
+from build_guides import link_colour  # noqa: E402
+from lucide import icon  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'assistant'))
+import otus_panel  # noqa: E402
 
 SHELL = Path(__file__).with_name('hub.html')
 BLOCKS = ('    const TEMPLATES = [', '    const DOC_TYPES = [')
@@ -62,16 +72,32 @@ def settings(product):
         sys.exit(f'{product.yml_path}: set the theme colour (theme: brand)')
     if 'logo' not in hub:
         sys.exit(f'{product.yml_path}: set the hub icon (hub: logo)')
+    otus = product.setting('user_guide_header', 'ask') == 'otus'
     return {
         '{{TOPBAR_BRAND}}': topbar_brand(product, hub.get('name', name), hub['logo']),
         '{{TOPBAR_ACTS}}': topbar_acts(product),
+        '{{TOPBAR_ASK}}': otus_panel.ask_button() if otus else '',
+        '{{OTUS}}': otus_panel.panel(otus_panel.suggestions(product)) if otus else '',
         '{{PRODUCT_NAME}}': name,
         '{{HUB_NAME}}': hub.get('name', name),
         '{{LOGO}}': hub['logo'],
+        '{{ICON}}': hub.get('icon') or hub['logo'],
+        '{{LINK}}': theme.get('link') or link_colour(theme['brand']),
         '{{BRAND}}': theme['brand'],
         '{{BRAND_SOFT}}': theme.get('hub-soft') or tint(theme['brand'], .88),
         '{{BRAND_TINT}}': tint(theme['brand'], .93),   # hover and focus, as the guides' brand-soft
+        '{{MAIN_HUB}}': html.escape(main_hub_url(product)),
     }
+
+
+def main_hub_url(product):
+    """The "All products" tab: the main hub's url in toolkit/hub/main.yml,
+    else the main hub built in this repo (hub/index.html)."""
+    for line in (SHELL.parent / 'main.yml').read_text(encoding='utf-8').splitlines():
+        m = re.match(r'url:\s*(\S*)', re.sub(r'\s+#.*$', '', line))
+        if m and m.group(1):
+            return m.group(1)
+    return '../../hub/index.html'
 
 
 def topbar_brand(product, hub_name, hub_logo):
@@ -90,12 +116,11 @@ def topbar_brand(product, hub_name, hub_logo):
 def topbar_acts(product):
     """The Ask and Log In buttons, each only when product.yml sets its link."""
     ask = product.setting('user_guide_header', 'ask')
+    ask = None if ask == 'otus' else ask        # Otus: an Ask button beside the search instead
     login = product.setting('user_guide_header', 'login')
     out = ''
     if ask:
-        out += (f'<a class="btn ask" href="{html.escape(ask)}"><svg viewBox="0 0 20 20" aria-hidden="true"><path '
-                'd="M10 2c.6 3.9 2.1 5.4 6 6-3.9.6-5.4 2.1-6 6-.6-3.9-2.1-5.4-6-6 3.9-.6 5.4-2.1 6-6z" '
-                'fill="currentColor"/></svg>Ask</a>')
+        out += f'<a class="btn ask" href="{html.escape(ask)}">{icon("sparkle")}Ask</a>'
     if login:
         out += f'<a class="btn login" href="{html.escape(login)}">Log In</a>'
     return out

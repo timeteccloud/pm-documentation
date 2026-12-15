@@ -53,6 +53,7 @@ Added to the shared table in the style guide:
 | --- | --- |
 | the Sentritec Pass app | the app, the mobile app |
 | SSO | single sign-on |
+| who can access a door, has access to | who can open a door, who opens (for permission; "open" stays for the act: "a keycard that opens the door") |
 
 ## Guide sections
 

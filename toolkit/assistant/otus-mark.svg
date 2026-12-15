@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="5.5 8 318 224.5" fill="none" aria-hidden="true">
+    <g transform="translate(12.0000 38.4975) scale(0.294416)">
+      <g class="ai-owl-head" transform="translate(29.3200 0) scale(0.920 1)">
+        <g class="ai-owl-tufts" fill="#363B57"><g class="ai-owl-ear ai-owl-ear-l"><path d="M 193.5,148.4 L 107.7,139.6 C 99.3,114.5 99.3,88.1 106.4,67 C 111.6,51.1 125.7,38.8 137.2,33.5 Q 140.7,32.6 142.4,35.7 L 221.1,96.4 Z"/></g><g class="ai-owl-ear ai-owl-ear-r"><path d="M 538.5,148.4 L 624.3,139.6 C 632.7,114.5 632.7,88.1 625.6,67 C 620.4,51.1 606.3,38.8 594.8,33.5 Q 591.3,32.6 589.6,35.7 L 510.9,96.4 Z"/></g></g>
+      <path class="ai-owl-body" fill="#363B57" d="M 196,94 L 536,94 A 190 168 0 0 1 726,262 L 726,358 A 190 168 0 0 1 536,526 L 345,526 C 300,528 258,562 222,593 C 205,608 193,603 195,584 L 197,527 L 196,526 A 190 168 0 0 1 6,358 L 6,262 A 190 168 0 0 1 196,94 Z"/>
+      <g class="ai-owl-centerfix" transform="translate(2 0)"><path class="ai-owl-face" fill="#fff" d="M 364,237.5 A 156 148 0 0 0 228,162 A 156 148 0 0 0 72,310 A 156 148 0 0 0 228,458 L 500,458 A 156 148 0 0 0 656,310 A 156 148 0 0 0 500,162 A 156 148 0 0 0 364,237.5 Z"/>
+      <path class="ai-owl-beak" fill="#1A1A1A" d="M 332,350 L 396,350 Q 406,350 400,358 L 373,395 Q 364,405 355,395 L 328,358 Q 322,350 332,350 Z"/>
+      <g class="ai-owl-eyes"><g class="ai-owl-eye"><circle cx="208" cy="310" r="72" fill="#616794"/><circle class="ai-owl-pupil" cx="212" cy="314" r="44" fill="#1F2233"/><circle class="ai-owl-glint" cx="190" cy="292" r="16" fill="#fff"/></g><g class="ai-owl-eye"><circle cx="520" cy="310" r="72" fill="#616794"/><circle class="ai-owl-pupil" cx="524" cy="314" r="44" fill="#1F2233"/><circle class="ai-owl-glint" cx="502" cy="292" r="16" fill="#fff"/></g></g>
+      </g>
+    </g>
+  </svg>

@@ -7,7 +7,8 @@ the notifications that module sends.
 
 Reads products/<product>/notifications/notifications.json and writes one page
 per module beside it (notifications/<module>.html), in the product's theme
-colour (theme: brand in product.yml). It also writes the hub's entries for
+colour (theme: brand in product.yml), and the same list as an Excel file
+(notifications/<module>.xlsx) that the page's Export to Excel button downloads. It also writes the hub's entries for
 these pages (between the "Notifications" and "Others" comments in index.html),
 so the hub's sidebar lists the modules. Never edit the pages or those entries
 by hand: change the JSON and rebuild.
@@ -35,6 +36,7 @@ Each entry:
 """
 import datetime
 import html
+import io
 import json
 import re
 import subprocess
@@ -97,7 +99,11 @@ html,body{margin:0;background:#fff;color:var(--ink);font:14.5px/1.55 'Plus Jakar
 .crumbs{font-size:13px;color:var(--muted);margin:0 0 10px}
 .crumbs span+span::before{content:'›';margin:0 8px;color:#a0a6b0}
 h1{font-size:30px;line-height:1.2;margin:0 0 8px;letter-spacing:-.01em}
-.summary{color:var(--muted);font-size:13px;margin:0 0 22px}
+.summary{color:var(--muted);font-size:13px;margin:0}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px}
+.xl{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font-size:13px;font-weight:500;text-decoration:none;white-space:nowrap}
+.xl:hover{background:var(--brand-soft)}
+.xl svg{width:15px;height:15px;color:var(--muted)}
 .table-wrap{border:1px solid var(--line);border-radius:12px;overflow:auto}
 table{border-collapse:collapse;width:100%;min-width:900px;font-size:13.5px}
 thead th{background:var(--soft);text-align:left;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding:10px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
@@ -111,8 +117,11 @@ td.msg .m{color:var(--muted);margin-top:2px}
 .ch-email{background:#e8f0fb;color:#1d4f91}.ch-push{background:#ede9fe;color:#5b21b6}
 .ch-bell{background:#fef3c7;color:#92400e}.ch-banner{background:#fde2e0;color:#9f2a15}
 .ch-other{background:var(--soft);color:var(--muted)}
-.status{font-size:11.5px;font-weight:600;border-radius:999px;padding:2px 9px;white-space:nowrap}
-.st-built{background:#dcfce7;color:#166534}.st-specified{background:#e0e7ff;color:#3730a3}.st-deprecated{background:#f1f2f4;color:#6b7280;text-decoration:line-through}
+td.copy{width:48px;padding:8px 10px;text-align:right}
+.cp{width:32px;height:32px;border:0;border-radius:8px;background:none;color:var(--muted);cursor:pointer;display:inline-grid;place-items:center}
+.cp:hover{background:var(--brand-soft);color:var(--ink)}
+.cp svg{width:15px;height:15px}
+.cp .ok{display:none}.cp.done .ok{display:block}.cp.done .copy-i{display:none}.cp.done{color:var(--brand)}
 a{color:var(--brand)}
 .none{color:var(--faint)}
 
@@ -124,20 +133,95 @@ def chip(c):
     return f'<span class="ch {channel_class(c)}">{esc(c)}</span>'
 
 
+# Lucide's copy and check icons (toolkit/lucide.py), drawn in the text colour.
+COPY_ICON = ('<svg class="copy-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+             'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" '
+             'x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>'
+             '<svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+             'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>')
+
+# Copy a row's title and message: the button holds the text in data-copy.
+COPY_JS = """
+document.addEventListener('click',function(e){
+  var b=e.target.closest('.cp');if(!b)return;
+  var t=b.getAttribute('data-copy');
+  function done(){b.classList.add('done');b.title='Copied';setTimeout(function(){b.classList.remove('done');b.title='Copy title and message';},1500);}
+  function old(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';
+    document.body.appendChild(a);a.select();try{document.execCommand('copy');done();}catch(x){}a.remove();}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,old);else old();
+});
+"""
+
+
+# Lucide's sheet icon, for Export to Excel.
+XL_ICON = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
+           'stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/>'
+           '<path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 9v12"/></svg>')
+
+EXCEL_COLUMNS = [('ID', 12), ('Event', 34), ('Recipient', 24), ('Channel', 24), ('Title', 34),
+                 ('Message', 60), ('Email template', 24)]
+
+
+def excel_rows(items):
+    """The table's rows for Excel, in the page's order."""
+    return [[n['id'], n.get('event') or '', n.get('recipient') or '', ', '.join(n.get('channels') or []),
+             n.get('title') or '', n.get('message') or '', Path(n['mailer']).stem if n.get('mailer') else '']
+            for n in sorted(items, key=lambda i: i.get('status') == 'Deprecated')]
+
+
+def write_excel(path, module, items, updated):
+    """The module's notifications as an Excel file. Written only when its rows
+    change, so a rebuild does not touch an unchanged file."""
+    from openpyxl import Workbook, load_workbook
+    from openpyxl.styles import Alignment, Font, PatternFill
+    rows = excel_rows(items)
+    header = [c for c, _ in EXCEL_COLUMNS]
+    if path.exists():
+        try:
+            old = [[c if c is not None else '' for c in r]
+                   for r in load_workbook(path, read_only=True).active.iter_rows(values_only=True)]
+            if old == [header] + rows:
+                return
+        except Exception:
+            pass
+    wb = Workbook()
+    ws = wb.active
+    ws.title = module[:31].replace('/', '-')
+    ws.append(header)
+    for r in rows:
+        ws.append(r)
+    for i, (_, width) in enumerate(EXCEL_COLUMNS, start=1):
+        ws.column_dimensions[ws.cell(1, i).column_letter].width = width
+    for cell in ws[1]:
+        cell.font = Font(bold=True)
+        cell.fill = PatternFill('solid', fgColor='F6F7F9')
+    for r in ws.iter_rows(min_row=2):
+        for cell in r:
+            cell.alignment = Alignment(wrap_text=True, vertical='top')
+    ws.freeze_panes = 'A2'
+    when = datetime.datetime.combine(updated, datetime.time())
+    wb.properties.created = wb.properties.modified = when
+    buf = io.BytesIO()
+    wb.save(buf)
+    path.write_bytes(buf.getvalue())
+
+
 def row(n):
     title = f'<div class="t">{esc(n.get("title"))}</div>' if n.get('title') else ''
     msg = f'<div class="m">{esc(n.get("message"))}</div>' if n.get('message') else ''
     mailer = (f'<a href="../{esc(n["mailer"])}" target="_blank" rel="noopener">{esc(Path(n["mailer"]).stem)}</a>'
               if n.get('mailer') else '<span class="none">—</span>')
-    status = n.get('status') or 'Built'
     chans = n.get('channels') or []
+    text = '\n'.join(x for x in (n.get('title'), n.get('message')) if x)
+    copy = (f'<button type="button" class="cp" data-copy="{esc(text)}" title="Copy title and message" '
+            f'aria-label="Copy the title and message of {esc(n["id"])}">{COPY_ICON}</button>' if text else '')
     return (f'<tr><td class="id">{esc(n["id"])}</td>'
             f'<td class="event"><b>{esc(n["event"])}</b></td>'
             f'<td>{esc(n.get("recipient"))}</td>'
             f'<td>{"".join(chip(c) for c in chans) or "<span class=none>—</span>"}</td>'
             f'<td class="msg">{title}{msg or ("" if title else "<span class=none>—</span>")}</td>'
             f'<td>{mailer}</td>'
-            f'<td><span class="status st-{status.lower()}">{esc(status)}</span></td></tr>')
+            f'<td class="copy">{copy}</td></tr>')
 
 
 def page(product_name, module, items, css, updated):
@@ -160,12 +244,14 @@ def page(product_name, module, items, css, updated):
 <div class="wrap">
 <p class="crumbs"><span>Notifications</span><span>{esc(module)}</span></p>
 <h1>{esc(module)}</h1>
-<p class="summary">Last updated {updated.day} {updated:%B %Y}</p>
+<div class="bar"><p class="summary">Last updated {updated.day} {updated:%B %Y}</p>
+<a class="xl" href="{slug(module)}.xlsx" download>{XL_ICON}Export to Excel</a></div>
 <div class="table-wrap"><table>
-<thead><tr><th>ID</th><th>Event</th><th>Recipient</th><th>Channel</th><th>Title and message</th><th>Email template</th><th>Status</th></tr></thead>
+<thead><tr><th>ID</th><th>Event</th><th>Recipient</th><th>Channel</th><th>Title and message</th><th>Email template</th><th aria-label="Copy"></th></tr></thead>
 <tbody>{rows}</tbody>
 </table></div>
 </div>
+<script>{COPY_JS}</script>
 </body>
 </html>
 """
@@ -236,8 +322,10 @@ def build(product_dir):
         out = folder / f'{slug(module)}.html'
         out.write_text(page(name, module, mine, css, updated), encoding='utf-8', newline='\n')
         written.add(out.name)
+        write_excel(folder / f'{slug(module)}.xlsx', module, mine, updated)
+        written.add(f'{slug(module)}.xlsx')
     # Remove pages of modules that are no longer in the JSON.
-    for old in folder.glob('*.html'):
+    for old in [*folder.glob('*.html'), *folder.glob('*.xlsx')]:
         if old.name not in written:
             old.unlink()
             print(f'  removed {old.name} (no longer in notifications.json)')

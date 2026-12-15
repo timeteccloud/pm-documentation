@@ -8,7 +8,7 @@ permission: Temporary Keys
 checked: live
 ---
 
-A temporary key lets a visitor open doors without being added as a user. The key is a QR code and a PIN. The visitor shows the QR code at the reader, or enters the PIN. The key opens the doors of the access levels you give it, and only between its start and end times.
+A temporary key gives a visitor access to doors without being added as a user. The key is a QR code and a PIN. The visitor shows the QR code at the reader, or enters the PIN. The key opens the doors of the access levels you give it, and only between its start and end times.
 
 Users can also issue, share and revoke their own keys in the Sentritec Pass app.
 
@@ -17,14 +17,14 @@ Each key has one of these statuses:
 | Status | What it means |
 | --- | --- |
 | **Upcoming** | The start time has not come yet. The key opens no door until then. |
-| **Active** | The key is between its start and end times. It opens the doors of its access levels. |
+| **Active** | The key is between its start and end times. It gives access to the doors of its access levels. |
 | **Expired** | The end time has passed. The key opens no door. |
 | **Revoked** | Someone stopped the key. It opens no door, even inside its times. |
 
 Expired and revoked keys stay in the list, so you can see who had access and when.
 
 > **Important:** Prerequisites:
-> - At least one access level must exist. A key opens the doors of the access levels you give it. See [Create an access level](manage-access-levels.html#create-an-access-level).
+> - At least one access level must exist. A key gives access to the doors of the access levels you give it. See [Create an access level](manage-access-levels.html#create-an-access-level).
 
 ## Issue keys
 

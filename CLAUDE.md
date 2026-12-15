@@ -15,10 +15,16 @@ pm-documentation/
 │                            writing rules (references/) and the templates a
 │                            document starts from (assets/)
 ├── .github/workflows/       one deploy workflow per product site
+├── hub/                     the main docs hub (index.html, built) and its setup note for dev and IT
 ├── toolkit/                 code only
 │   ├── product.py           reads a product's product.yml
 │   ├── product.example.yml  the starter product.yml for a new product
-│   ├── hub/                 the shared docs hub (hub.html) and build_hub.py
+│   ├── lightbox.py          click a picture to see it big, on every page the hub opens
+│   ├── assistant/           Otus: the Ask button and the panel it opens (interface only;
+│   │                        the agent is not in this repo)
+│   ├── hub/                 the product hubs' shell (hub.html, build_hub.py), the pages its
+│   │                        tabs open (build_pages.py) and the main hub's (main.html,
+│   │                        main.yml, build_main_hub.py)
 │   ├── screenshots/         shared screenshot engine (capture.py)
 │   ├── srs/                 SRS diagram engine, page shell, style gate, skill zip builder
 │   └── user-guide/          shared guide builder, look (user-guide.css) and CSV template copier
@@ -52,7 +58,8 @@ relative to this repo's root (the repos are cloned next to pm-documentation).
   `toolkit/user-guide/`. A product sets its guide sections and its theme
   colour in `product.yml` (`user_guide_sections:`, `theme: brand:`). The theme
   colour is the product's own primary colour, taken from its prototype, not a
-  separate choice; the lighter tints are worked out from it. Its
+  separate choice; the lighter tints are worked out from it, and so is the link
+  colour (links and the current page) unless the owner sets `theme: link:`. Its
   `user-guide/build_guides.py` is a short wrapper around the shared builder.
 - Where a file goes: shared and used as it is → `toolkit/` (code) or a skill's
   `references/` (rules); a blank starting point that is copied and filled in →
@@ -71,11 +78,12 @@ relative to this repo's root (the repos are cloned next to pm-documentation).
 - User guide rules are shared (`.claude/skills/write-user-guide/`); a product adds only
   its `house-style/user-guide.md`, copied from the skill's
   `assets/house-style.example.md`. A new product needs a `product.yml` (copied from
-  `toolkit/product.example.yml`), that house style, and in `user-guide/` its guides (`src/`), a shot list per guide (`shots/`) and
-  Sentritec's two short scripts, `build_guides.py` and `capture_guide_ui.py`,
-  copied unchanged. A shot list can import `CLICK_TEXT` and `CLICK` from the
-  shared engine (`from capture import CLICK_TEXT, CLICK`); `shots/_helpers.py`
-  is only for a product's own extra helpers and is optional.
+  `toolkit/product.example.yml`), that house style, and in `user-guide/` its guides (`src/`)
+  and Sentritec's `build_guides.py`, copied unchanged. While its screenshots come
+  from the prototype, it also keeps a shot list per guide (`shots/`) and the skill's
+  `assets/capture_guide_ui.py`, copied unchanged. A shot list can import `CLICK_TEXT`
+  and `CLICK` from the shared engine (`from capture import CLICK_TEXT, CLICK`);
+  `shots/_helpers.py` is only for a product's own extra helpers and is optional.
 - SRS writing rules and methods are shared (`.claude/skills/write-srs/references/`), and so is the
   page shell (`toolkit/srs/srs_engine.py`, `srs_page.py`). A product adds only its
   `house-style/srs.md` (its persona, reference FR, banned words, document status),
@@ -83,6 +91,12 @@ relative to this repo's root (the repos are cloned next to pm-documentation).
   `.claude/skills/write-srs/assets/_glossary.example.py`) and its generators. The glossary panel, style
   gate, revision history and Last Updated are shared too. Each generator is copied
   from `.claude/skills/write-srs/assets/template.py`.
+- Every SRS page sits in the docs' page layout (`toolkit/srs/page_layout.py`): the
+  guides' top bar and tabs, the SRS list on the left (an SRS with versions lists them under its arrow), the
+  document, and "On this page". A draft gets it from `srs_page.py`; a confirmed
+  SRS's generator ends with `page_layout.wrap(html, out)`, which also writes a page
+  for each older version in `srs/versions/` (`<file>.v0.1.html`). In the hub's
+  `TEMPLATES`, an SRS has `page: true`.
 
 ## Working in this repo
 
@@ -100,9 +114,24 @@ every product's hub. The name, icon and colours come from `product.yml` (`name`,
 `hub:`, `theme:`).
 
 The hub looks like the user guides: the guides' top bar (logo, search, and the Log In
-and Ask buttons from `user_guide_header:`), a row of tabs (Home, then one per kind of
-document in `DOC_TYPES` that has a document), and under it the kind's documents on
-the left with the open document beside them.
+and Ask buttons from `user_guide_header:`), a row of tabs (All products, Home, then one
+per kind of document in `DOC_TYPES` that has a document), and under it the kind's documents on
+the left with the open document beside them. The User Guide tab opens the guide pages
+themselves: each guide page carries the same top bar and tabs row (built from the hub's
+`DOC_TYPES`), so a guide looks the same opened from the hub or on its own. The Mailer Templates,
+Notifications, UI/UX Handbook and Others tabs work the same way: each document has a page
+in the guides' style (`mailer-templates/`, `notification-pages/`, `handbook-pages/`,
+`other-pages/`; a page whose document is not written yet says Coming soon), built by
+`python toolkit/hub/build_pages.py products/<product>` from the document and its
+`TEMPLATES` entry; run it after either changes, and after the notification list is rebuilt.
+
+The **main hub** (`hub/index.html`) has a card per product, a filter by category and a
+search across every product's documents; a card opens the product's hub, and the product
+hub's **All products** tab comes back. Build it with `python toolkit/hub/build_main_hub.py`
+after any product hub changes. Each card comes from the product's `product.yml` (`hub:`
+`name`, `summary`, `category`, `url`); the main hub's own address and the products not in
+this repo yet are in `toolkit/hub/main.yml`. While an address is empty, the links are paths
+inside this repo. How to publish it: `hub/README.md`.
 
 **When migrating a product, ask its owner first: use the shared hub style, or keep
 the product's own?** Do not decide for them. Shared is the default. A product that

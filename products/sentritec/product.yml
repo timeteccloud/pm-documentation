@@ -53,10 +53,18 @@ user_guide_sections:
 user_guide_list: mark
 
 # The top bar on every guide page and on the docs hub. logo: a file in this folder. login: the
-# portal's sign-in page. ask: the Otus link; the Ask button shows only once it is set.
+# portal's sign-in page. ask: otus puts an Ask button beside the search that opens the
+# Otus panel (toolkit/assistant/; the interface only, not connected to the agent yet).
 user_guide_header:
   logo: _assets/brand/sentritec.svg   # the Sentritec wordmark
   login: https://app.sentritec.io/login
+  ask: otus
+
+# The questions the Otus panel suggests before the reader types one.
+otus_suggestions:
+  - How do I add a user and give them a keycard?
+  - How do I set the hours a door unlocks on its own?
+  - How do I give a visitor a temporary key?
 
 # The product's theme colour, used by the user guides (toolkit/user-guide/).
 # Take it from the product, not a separate choice: for Sentritec it is the
@@ -64,6 +72,7 @@ user_guide_header:
 # Default, main). The lighter tints are worked out from it.
 theme:
   brand: "#616794"
+  link: "#524aa5"                  # links and the current page: the brand's purple, brighter (owner's choice)
   hub-soft: "#ECEDF4"              # the docs hub's Home drawing tint
 
 # The docs hub (index.html), built from toolkit/hub/hub.html by
@@ -71,18 +80,17 @@ theme:
 hub:
   style: shared                    # shared (built from toolkit/hub/) or own
   name: Sentritec                  # "Sentritec Knowledge Hub"
+  summary: Access control for offices and buildings: the Sentritec One web portal and the Sentritec Pass app.
+  category: Access control         # the main hub's filter (toolkit/hub/build_main_hub.py)
+  url:                             # where this hub is published; empty until it is set up
   logo: _assets/brand/sentritec-docs-icon.svg
+  icon: _assets/brand/sentritec-icon.svg  # the browser tab, as the live app's (sentritec-web public/)
 
-# CSV templates the guides offer for download. Copied from the prototype by
+# CSV templates the guides offer for download. Copied from the live web repo by
 #   python toolkit/user-guide/export_csv_templates.py products/sentritec
-# source: a file inside the prototype repo; rows: the line that opens the array.
+# repo: a name under sources:; source: a file inside it; rows: the line that opens the array.
 csv_templates:
-  - file: users_template.csv
-    source: frontend/src/features/user-admin/modules/users/dialogs/ImportUsersDialog.tsx
-    rows: const TEMPLATE_CSV = [
   - file: credentials_template.csv
-    source: frontend/src/features/user-admin/modules/doors/dialogs/ImportCredentialsDialog.tsx
-    rows: const TEMPLATE_CSV = [
-  - file: claim-devices-template.csv
-    source: frontend/src/features/user-admin/modules/devices/ClaimDeviceDialog.tsx
-    rows: const csv = [
+    repo: web
+    source: web-portal/admin/utils/users/userCsv.ts
+    rows: export const CRED_TEMPLATE_CSV = [

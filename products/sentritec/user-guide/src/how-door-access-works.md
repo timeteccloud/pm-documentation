@@ -3,20 +3,20 @@ title: How door access works
 portal: User Admin Portal
 section: Doors and access
 order: 0
-summary: Learn who can open which door, and when, in two pictures.
+summary: Learn who can access which door, and when, in two pictures.
 ---
 
-Access levels decide who can open a door. A door's schedule and its access level together decide when.
+Access levels decide who can access a door. A door's schedule and its access level together decide when.
 
-## Who can open a door
+## Who can access a door
 
-An access level lets its user groups open its doors at set times. A user opens a door when one of their user groups is assigned an access level that covers it.
+An access level gives its user groups access to its doors at set times. A user can access a door when one of their user groups is assigned an access level that covers it.
 
 ![](figures/how-door-access-works/who-opens-a-door.svg)
 
 ## When a door opens
 
-A credential opens a door only when the door's schedule and the access level both allow it. A door with no schedule is **Access Controlled** at all times: it stays locked, and a credential unlocks it.
+A credential gives access only when the door's schedule and the access level both allow it. A door with no schedule is **Access Controlled** at all times: it stays locked, and a credential unlocks it.
 
 ![](figures/how-door-access-works/both-must-allow.svg)
 

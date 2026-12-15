@@ -32,7 +32,7 @@ Not worth a shot:
 - confirmation dialogs and messages: the step says what the reader must do in them
 - a second shot of the same dialog or page, or one shot per sub-step
 
-Delete a shot's `SHOTS` entry and its file when the guide stops using it.
+Delete a shot's file, and its `SHOTS` entry if it has one, when the guide stops using it.
 
 ## Where they come from
 
@@ -47,6 +47,9 @@ codes, keys and tokens, and the name of anyone who is not made-up demo data.
 Leave labels, buttons and made-up demo values sharp. In the guide's text, a
 serial number or other such value is a made-up one in the same format.
 
+A live shot is captured in the browser, signed in to that environment, and
+saved under the name below; the shot list is for the prototype's build only.
+
 Build the prototype once, and again after a UI change. `product.yml` says
 how, under `screenshots: prototype:`:
 
@@ -59,7 +62,7 @@ how, under `screenshots: prototype:`:
 Then capture:
 
 ```
-python products/<product>/user-guide/capture_guide_ui.py <guide> [<task>]
+python products/<product>/user-guide/capture_guide_ui.py <guide> [<task>]   (copied from assets/)
 ```
 
 If the build is missing, the capture stops and prints the command to run. A

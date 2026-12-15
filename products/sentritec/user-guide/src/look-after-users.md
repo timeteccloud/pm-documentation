@@ -123,7 +123,7 @@ To add several users to a group at once, see [Add users to a group](manage-user-
 
    1. Click the person's name, then turn off **Door Access** on the **User Details** card.
    2. Click **Disable** in the Disable door access? dialog.
-      *Under the person's name, Enabled changes to Disabled. None of their credentials open a door.*
+      *Under the person's name, Enabled changes to Disabled. None of their credentials gives access to a door.*
 
    To restore door access, turn on **Door Access**. It takes effect at once, and the person does not need a new invitation.
 
