@@ -46,6 +46,7 @@ SECTIONS = []
 BRAND = ''        # the product's theme colour, #rrggbb
 TOP_ROLE = ''     # the role with every permission (top_admin_role: in product.yml)
 ICON = ''         # the browser tab's icon, a <link> tag (hub: icon or logo in product.yml)
+TABS = ''         # the docs hub's tabs row, so a guide looks the same in the hub and on its own
 CHECKED_ONLY = False  # list only guides whose front matter has checked: (user_guide_list: checked)
 MARK_UNCHECKED = False  # list every guide, labelling those without checked: (user_guide_list: mark)
 HEADER = {}           # the top bar: logo, name, login and ask links (user_guide_header: in product.yml)
@@ -73,7 +74,7 @@ def configure(guide_dir):
                              name when there is no logo), login and ask
                              (links; a button shows only when set)
     """
-    global HERE, SRC, SECTIONS, CSS, GATE_FILES, BRAND, TOP_ROLE, ICON, CHECKED_ONLY, MARK_UNCHECKED, HEADER
+    global HERE, SRC, SECTIONS, CSS, GATE_FILES, BRAND, TOP_ROLE, ICON, TABS, CHECKED_ONLY, MARK_UNCHECKED, HEADER
     HERE = Path(guide_dir).resolve()
     SRC = HERE / 'src'
     GATE_FILES = [RULES_DIR / 'writing-rules.md']
@@ -108,6 +109,7 @@ def configure(guide_dir):
                  + (f' "{brand}" is not one.' if brand else ''))
     CSS = apply_theme(CSS_BASE, theme)
     icon = product.setting('hub', 'icon') or product.setting('hub', 'logo')
+    TABS = tabs_html(product)
     ICON = f'<link rel="icon" type="image/svg+xml" href="../{html.escape(icon)}">\n' if icon else ''
     BRAND = brand
     TOP_ROLE = product.setting('top_admin_role') or ''
@@ -972,6 +974,33 @@ def search_index(guides):
     return json.dumps(out, ensure_ascii=False).replace('</', '<\\/')
 
 
+def tabs_html(product):
+    """The docs hub's tabs row (toolkit/hub/hub.html), with User Guide open:
+    All products, Home, then each kind of document the hub lists. Read from
+    the product's index.html, so the row matches the hub's."""
+    hub_dir = Path(__file__).resolve().parents[1] / 'hub'
+    index = HERE.parent / 'index.html'
+    if not index.exists() or not (hub_dir / 'build_main_hub.py').exists():
+        return ''
+    sys.path.insert(0, str(hub_dir))
+    import build_hub
+    import build_main_hub
+    counts, _ = build_main_hub.documents(index)
+    main = build_hub.main_hub_url(product)
+    if not re.match(r'[a-z]+:|/', main):
+        main = '../' + main                     # a path from user-guide/, one folder deeper
+    back = ('<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 5 7.5 10l5 5" fill="none" '
+            'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+    items = [f'<a class="all" href="{html.escape(main)}">{back}All products</a><span class="sep" aria-hidden="true"></span>',
+             '<a href="../index.html">Home</a>']
+    for name, _, kind in counts:
+        if kind == 'user-guide':
+            items.append(f'<a class="on" href="#" aria-current="page">{html.escape(name)}</a>')
+        else:
+            items.append(f'<a href="../index.html#tab={html.escape(kind)}">{html.escape(name)}</a>')
+    return f'<nav class="tabs" aria-label="Kinds of document"><div>{"".join(items)}</div></nav>'
+
+
 def topbar_html():
     """Logo and name, search, and the Ask and Log In buttons a product sets."""
     h = HEADER
@@ -1168,14 +1197,14 @@ def build(path, guides):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
 <style>{CSS}</style>
 <script>
-// Inside the docs hub the hub's top bar and tabs replace the guide's top bar.
-// The hub's User Guide tab (guide-view) shows the guide as in its own tab,
-// with its left list; anywhere else in a frame, the left list is hidden.
-try{{if(window.self!==window.top){{var c=document.documentElement.classList;c.add('embedded');if(window.parent.document.body.classList.contains('guide-view'))c.add('full');}}}}catch(e){{document.documentElement.classList.add('embedded');}}
+// In a frame (a preview), only the guide's content shows: no top bar, tabs
+// or left list. In the docs hub, the User Guide tab opens the page itself.
+try{{if(window.self!==window.top)document.documentElement.classList.add('embedded');}}catch(e){{document.documentElement.classList.add('embedded');}}
 </script>
 {feature_head()}</head>
 <body>
 {topbar_html()}
+{TABS}
 <div class="layout">
 <nav class="side" aria-label="User guides">{nav_html(guides, meta['slug'])}</nav>
 <main>

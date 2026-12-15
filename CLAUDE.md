@@ -106,8 +106,9 @@ every product's hub. The name, icon and colours come from `product.yml` (`name`,
 The hub looks like the user guides: the guides' top bar (logo, search, and the Log In
 and Ask buttons from `user_guide_header:`), a row of tabs (All products, Home, then one
 per kind of document in `DOC_TYPES` that has a document), and under it the kind's documents on
-the left with the open document beside them. The User Guide tab shows the guide page
-itself instead, with its own left list and "On this page", as it is in a new tab.
+the left with the open document beside them. The User Guide tab opens the guide pages
+themselves: each guide page carries the same top bar and tabs row (built from the hub's
+`DOC_TYPES`), so a guide looks the same opened from the hub or on its own.
 
 The **main hub** (`hub/index.html`) has a card per product, a filter by category and a
 search across every product's documents; a card opens the product's hub, and the product

@@ -69,11 +69,14 @@
     .topbar {
       flex: none;
       display: grid;
-      grid-template-columns: var(--side) minmax(0, 1fr) auto;
-      gap: 48px;
+      /* The same columns as the guide pages' top bar, so the logo, search
+         and buttons do not move between the hub and a guide. */
+      grid-template-columns: 296px minmax(0, 780px) 248px;
+      justify-content: center;
+      gap: 64px;
       align-items: center;
       height: 64px;
-      padding: 0 var(--g);
+      padding: 0 64px;
       background: var(--soft);
       border-bottom: 1px solid var(--line);
     }
@@ -125,7 +128,9 @@
       display: flex;
       gap: 28px;
       height: 46px;
-      padding: 0 var(--g);
+      /* Starts under the logo, as on the guide pages: the top bar's columns
+         (296 + 780 + 248 + gaps + padding = 1580px) are centred. */
+      padding: 0 64px 0 max(64px, calc((100% - 1580px) / 2 + 64px));
       background: var(--bg);
       border-bottom: 1px solid var(--line);
       overflow-x: auto;
@@ -170,10 +175,6 @@
     }
     body.home .hub-body { grid-template-columns: minmax(0, 1fr); }
     body.home .side, body.home .side-toggle { display: none; }
-    /* User Guide: the guide page itself, with its own left list and "On this
-       page", as it is in a new tab; only the hub's top bar and tabs stay. */
-    body.guide-view .hub-body { grid-template-columns: minmax(0, 1fr); }
-    body.guide-view .side, body.guide-view .side-toggle, body.guide-view .toolbar { display: none; }
 
     /* The left list: the selected kind's documents, as the guides' left list. */
     .side {
@@ -541,12 +542,17 @@
     body.reader .toolbar:not(:has(#rev-btn:not([hidden]), #view-segmented:not([style*="none"]))) { display: none; }
 
     /* ------- Narrower screens ------- */
+    @media (max-width: 1200px) {
+      .topbar { grid-template-columns: 260px minmax(0, 1fr) auto; }
+      .tabs { padding-left: 64px; }
+    }
     @media (max-width: 1100px) {
       :root { --side: 248px; }
     }
     @media (max-width: 820px) {
       :root { --g: 16px; }
-      .topbar { grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; }
+      .topbar { grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; padding: 0 16px; }
+      .tabs { padding: 0 16px; }
       .topbar .brand span, .topbar kbd { display: none; }
       .tabs { gap: 22px; }
       /* The left list moves above the document, behind a button. */
@@ -1600,12 +1606,7 @@
         + (t.menu ? ` title="${escapeHtml(t.menu)}"` : '') + `>${escapeHtml(t.name)}</button>`).join('');
     tabsEl.addEventListener('click', (e) => {
       const b = e.target.closest('button[data-folder]');
-      if (!b) return;
-      setFolder(b.dataset.folder);
-      // The User Guide tab opens on the first guide: the guide page has its own list.
-      if (currentFolder === 'user-guide' && liveIn('user-guide').length) {
-        select(TEMPLATES.indexOf(liveIn('user-guide')[0]));
-      }
+      if (b) setFolder(b.dataset.folder);
     });
 
     function markTab() {
@@ -1739,9 +1740,14 @@
 
     function setFolder(folder) {
       if (folder !== 'welcome' && !FOLDERS[folder]) return;
+      // The user guides are pages of their own, with this top bar and these
+      // tabs: the User Guide tab opens the first guide.
+      if (folder === 'user-guide' && !READER && liveIn('user-guide').length) {
+        location.href = liveIn('user-guide')[0].file;
+        return;
+      }
       currentFolder = folder === 'welcome' ? null : folder;
       document.body.classList.toggle('home', !currentFolder);
-      document.body.classList.toggle('guide-view', currentFolder === 'user-guide');
       setSideOpen(false);
       updateDeprecatedFooter();
       markTab();
@@ -1938,6 +1944,11 @@
     function select(idx) {
       const tpl = TEMPLATES[idx];
       if (!tpl) return;
+      // A guide opens as its own page (see setFolder).
+      if (folderOf(tpl) === 'user-guide' && !READER) {
+        location.href = tpl.file + (pendingAnchor ? '#' + pendingAnchor : '');
+        return;
+      }
       // Deep links and search can point into another kind — switch its tab
       // first: switching clears the selection.
       if (folderOf(tpl) !== currentFolder) setFolder(folderOf(tpl));
@@ -2001,17 +2012,6 @@
         try {
           const doc = iframe.contentDocument;
           if (!doc || !doc.head) return;
-          // A guide opened from the guide's own list: follow it, so the hash
-          // and a refresh keep the guide the reader is on.
-          if (currentFolder === 'user-guide') {
-            const path = decodeURIComponent(iframe.contentWindow.location.pathname);
-            const idx = TEMPLATES.findIndex((t) => folderOf(t) === 'user-guide' && path.endsWith('/' + t.file));
-            if (idx >= 0 && idx !== activeIndex) {
-              activeIndex = idx;
-              openNewTab.href = newTabHref(TEMPLATES[idx]);
-              history.replaceState(null, '', `#${encodeURIComponent(TEMPLATES[idx].file)}`);
-            }
-          }
           const style = doc.createElement('style');
           style.textContent = `
             * { scrollbar-width: thin; scrollbar-color: rgba(0,0,0,0.25) transparent; }
@@ -2071,6 +2071,8 @@
     function selectFromHash() {
       const file = decodeURIComponent((location.hash || '').replace(/^#/, ''));
       if (!file) return;
+      // #tab=srs: a kind's tab, as the guide pages' tabs link to it.
+      if (file.startsWith('tab=')) { setFolder(file.slice(4)); return; }
       const idx = TEMPLATES.findIndex((t) => t.file === file);
       if (idx >= 0) select(idx);
     }

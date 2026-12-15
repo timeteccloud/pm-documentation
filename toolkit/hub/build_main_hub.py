@@ -68,7 +68,7 @@ def value(entry, key):
 
 
 def documents(index_html):
-    """(kind name, count) per kind of document, and every listed document as
+    """[kind name, count, kind id] per kind of document, and every listed document as
     [label, kind name, file], from a product hub's TEMPLATES and DOC_TYPES."""
     text = index_html.read_text(encoding='utf-8')
     kinds = dict(re.findall(r"id: '([^']+)', name: '([^']+)'", text[text.index('const DOC_TYPES = ['):]))
@@ -80,7 +80,7 @@ def documents(index_html):
         label, file, folder = (value(entry, k) for k in ('label', 'file', 'folder'))
         if label and file:
             docs.append([label, kinds.get(folder or 'mailers', 'Documents'), file])
-    counts = [[name, sum(d[1] == name for d in docs)] for name in kinds.values()]
+    counts = [[name, sum(d[1] == name for d in docs), kid] for kid, name in kinds.items()]
     return [c for c in counts if c[1]], docs
 
 
