@@ -25,6 +25,7 @@ from are in the skills that use them (`.claude/skills/<skill>/references/` and
 | `srs/srs_style.py` | The SRS style gate: stops a generator writing the page while a banned word from the product's `house-style/srs.md` is in it. | — |
 | `srs/build_skill_zip.py` | Packs the `write-srs` skill, a product's house style and this SRS code into a zip for another Claude account. | — |
 | `product.example.yml` | The starter `product.yml` for a new product, every key explained. | — |
+| `mailers/build_pages.py` | Builds a page for every mailer in the user guides' style (`mailer-templates/<name>.html`): the left list of mailers, the mailer's description, a Template / Example switch, the whole email, and its details. The hub's Mailer Templates tab opens these pages. | `name`, `hub`, `theme`, `user_guide_header` (via the guide builder) |
 | `notifications/build_list.py` | Builds one notification page per module from `notifications.json`, and lists the pages in the docs hub. | `name`, `theme: brand` |
 
 ## Run a tool

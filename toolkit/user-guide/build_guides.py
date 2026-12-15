@@ -983,7 +983,7 @@ def search_index(guides):
     return json.dumps(out, ensure_ascii=False).replace('</', '<\\/')
 
 
-def tabs_html(product):
+def tabs_html(product, current='user-guide'):
     """The docs hub's tabs row (toolkit/hub/hub.html), with User Guide open:
     All products, Home, then each kind of document the hub lists. Read from
     the product's index.html, so the row matches the hub's."""
@@ -1002,7 +1002,7 @@ def tabs_html(product):
     items = [f'<a class="all" href="{html.escape(main)}">{back}All products</a><span class="sep" aria-hidden="true"></span>',
              '<a href="../index.html">Home</a>']
     for name, _, kind in counts:
-        if kind == 'user-guide':
+        if kind == current:
             items.append(f'<a class="on" href="#" aria-current="page">{html.escape(name)}</a>')
         else:
             items.append(f'<a href="../index.html#tab={html.escape(kind)}">{html.escape(name)}</a>')
