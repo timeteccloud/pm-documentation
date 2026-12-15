@@ -49,7 +49,7 @@ were statements no one checked, not style.
 | What the system enforces beyond the screen — a credential accepted at a door, which of schedule, exception, override and lockdown takes effect | the agreed product decision; the prototype cannot show it |
 
 - Where the prototype and a decision disagree about the screen, follow the code and report the gap.
-- Where nothing is decided, write `Not yet settled` and name who settles it (the decision owner in the house style). Never a guess that reads as a decision.
+- Where nothing is decided, write `Not yet settled` and say what is undecided. Never a guess that reads as a decision. **Use:** `Not yet settled: whether a deleted site's doors are kept.`
 - Check the screen, not your memory of it. **Not:** a search box the page never renders · a field named for what it is not · a status derived from the wrong column
 - A path is an error path only if the action is stopped. **Use:** `A tag or name is empty in Manage floors → outlined in red. Save still saves the floor.` as an alternate path **Not:** the same, filed as an error path
 - Where two levels hold the same setting, name whose setting a panel shows. **Not:** `a Details panel with its address, access methods and coordinates` (it showed the organisation's methods, not the site's)

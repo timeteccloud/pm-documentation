@@ -101,7 +101,7 @@ CONSTRAINTS = [
     '[ Where it runs: web, app, or both. ]',
     '[ Hard limits: levels, sizes, supported browsers or hardware. ]',
     '[ What is fixed for this release. ]',
-    '[ An assumption still to be confirmed — name what is undecided and who settles it. ]',
+    '[ An assumption still to be confirmed — name what is undecided. ]',
 ]
 
 # ---------------------------------------------------------------- 3 Module Specification
