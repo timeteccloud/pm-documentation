@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from lucide import icon  # noqa: E402
+from lucide import brand, icon  # noqa: E402
 
 MARK = (Path(__file__).resolve().parent / 'otus-mark.svg').read_text(encoding='utf-8').strip()
 # Cropped to the owl itself (the file leaves room on the right for its
@@ -36,14 +36,15 @@ def ask_button(markdown=''):
     ext = f'<span class="am-ext">{icon("arrow-up-right")}</span>'
 
     def item(act, ic, name, sub, out=''):
-        return (f'<button type="button" role="menuitem" data-act="{act}">{icon(ic)}'
+        mark = brand(ic[6:]) if ic.startswith('brand:') else icon(ic)
+        return (f'<button type="button" role="menuitem" data-act="{act}">{mark}'
                 f'<span><b>{name}{out}</b><small>{sub}</small></span></button>')
     menu = (f'<div class="ask-menu" id="ask-menu" role="menu" data-md="{html.escape(markdown)}" hidden>'
             + item('copy', 'copy', 'Copy page', 'Copy page as Markdown for LLMs')
             + item('view', 'file-text', 'View as Markdown', 'View this page as plain text', ext)
             + '<hr>'
-            + item('chatgpt', 'message-circle', 'Open in ChatGPT', 'Ask ChatGPT about this page', ext)
-            + item('claude', 'asterisk', 'Open in Claude', 'Ask Claude about this page', ext)
+            + item('chatgpt', 'brand:openai', 'Open in ChatGPT', 'Ask ChatGPT about this page', ext)
+            + item('claude', 'brand:claude', 'Open in Claude', 'Ask Claude about this page', ext)
             + '<hr>'
             + item('pdf', 'file-down', 'Export as PDF', 'Save or print this page')
             + '</div>')
