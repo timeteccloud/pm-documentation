@@ -72,6 +72,9 @@ theme:
 hub:
   style: shared                    # shared (built from toolkit/hub/) or own
   name: Sentritec                  # "Sentritec Knowledge Hub"
+  summary: Access control for offices and buildings: the Sentritec One web portal and the Sentritec Pass app.
+  category: Access control         # the main hub's filter (toolkit/hub/build_main_hub.py)
+  url:                             # where this hub is published; empty until it is set up
   logo: _assets/brand/sentritec-docs-icon.svg
   icon: _assets/brand/sentritec-icon.svg  # the browser tab, as the live app's (sentritec-web public/)
 

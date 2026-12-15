@@ -1,0 +1,20 @@
+# The main docs hub (hub/index.html), built by
+#   python toolkit/hub/build_main_hub.py
+# Each product in products/ gets a card from its product.yml (hub: name,
+# summary, category, url). This file adds what no product.yml holds.
+
+# Where the main hub is published. Each product hub's "All products" tab
+# links here; while it is empty, the tab links to hub/index.html in this repo.
+url:
+
+# Products whose documents are not in this repo yet. Each gets a greyed-out
+# card until it has a url: (its hub's published address).
+products:
+  iNeighbour:
+    category: Property and community
+    summary:
+    url:
+  iNeighbour v2:
+    category: Property and community
+    summary:
+    url:

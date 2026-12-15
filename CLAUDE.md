@@ -15,10 +15,12 @@ pm-documentation/
 │                            writing rules (references/) and the templates a
 │                            document starts from (assets/)
 ├── .github/workflows/       one deploy workflow per product site
+├── hub/                     the main docs hub (index.html, built) and its setup note for dev and IT
 ├── toolkit/                 code only
 │   ├── product.py           reads a product's product.yml
 │   ├── product.example.yml  the starter product.yml for a new product
-│   ├── hub/                 the shared docs hub (hub.html) and build_hub.py
+│   ├── hub/                 the product hubs' shell (hub.html, build_hub.py) and the main
+│   │                        hub's (main.html, main.yml, build_main_hub.py)
 │   ├── screenshots/         shared screenshot engine (capture.py)
 │   ├── srs/                 SRS diagram engine, page shell, style gate, skill zip builder
 │   └── user-guide/          shared guide builder, look (user-guide.css) and CSV template copier
@@ -98,14 +100,21 @@ Every product's `index.html` is built from one shared hub, `toolkit/hub/hub.html
 `python toolkit/hub/build_hub.py products/<product>`. A product's `index.html` keeps
 only two blocks of its own: `TEMPLATES` (its documents) and `DOC_TYPES` (the line
 describing each kind of document). Change anything else in `hub.html`, then rebuild
-every product's hub. The Products menu is one shared list, `toolkit/hub/products.yml`:
-add a new app's hub and its URL there. The name, icon and colours come from `product.yml` (`name`,
+every product's hub. The name, icon and colours come from `product.yml` (`name`,
 `hub:`, `theme:`).
 
 The hub looks like the user guides: the guides' top bar (logo, search, and the Log In
-and Ask buttons from `user_guide_header:`), a row of tabs (Home, a Products menu linking
-every app's hub, then one per kind of document in `DOC_TYPES` that has a document), and under it the kind's documents on
+and Ask buttons from `user_guide_header:`), a row of tabs (All products, Home, then one
+per kind of document in `DOC_TYPES` that has a document), and under it the kind's documents on
 the left with the open document beside them.
+
+The **main hub** (`hub/index.html`) has a card per product, a filter by category and a
+search across every product's documents; a card opens the product's hub, and the product
+hub's **All products** tab comes back. Build it with `python toolkit/hub/build_main_hub.py`
+after any product hub changes. Each card comes from the product's `product.yml` (`hub:`
+`name`, `summary`, `category`, `url`); the main hub's own address and the products not in
+this repo yet are in `toolkit/hub/main.yml`. While an address is empty, the links are paths
+inside this repo. How to publish it: `hub/README.md`.
 
 **When migrating a product, ask its owner first: use the shared hub style, or keep
 the product's own?** Do not decide for them. Shared is the default. A product that

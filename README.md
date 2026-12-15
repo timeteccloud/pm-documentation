@@ -15,6 +15,7 @@ Each product's README says which documents it has and how to update them.
 
 | Folder | What it holds |
 | --- | --- |
+| `hub/` | The main docs hub, which lists every product's hub, and how dev and IT publish it (`hub/README.md`). |
 | `products/<product>/` | Everything for one product: its documents, its docs hub (`index.html`) and its settings (`product.yml`). |
 | `toolkit/` | Tools every product shares: the user guide builder and look, the screenshot engine, the notification list builder. See [toolkit/](toolkit/README.md). |
 | `.claude/` | The Claude agents and skills that write and check the documents (`doc-writer`, `doc-proofreader`, `logic-checker`, `srs-sync`). |
@@ -66,7 +67,11 @@ PDT/
    `python toolkit/hub/build_hub.py products/<product>`. Its document list starts
    empty; add each document to `TEMPLATES` in the new `index.html`. Never copy
    another product's `index.html`.
-4. Add the product to the Products table above, and a deploy workflow in
+4. Give it a card on the main hub: set `hub: summary`, `hub: category` (and later
+   `hub: url`) in `product.yml`, remove it from `products:` in
+   `toolkit/hub/main.yml` if it was listed there, then run
+   `python toolkit/hub/build_main_hub.py`.
+5. Add the product to the Products table above, and a deploy workflow in
    `.github/workflows/` (copy an existing one). **Give it its own server folder
    secret, for example `INEIGHBOUR_SERVER_TARGET`. Never reuse `SERVER_TARGET`:**
    the deploy deletes whatever is in the target folder, so a shared secret would

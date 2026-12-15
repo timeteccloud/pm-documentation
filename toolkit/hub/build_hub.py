@@ -29,7 +29,7 @@ The rest comes from the product's product.yml:
   user_guide_header    the top bar, as on the user guides: logo (the hub's
                        icon and name when not set), login and ask (a Log In
                        or Ask button shows only when set)
-  (and toolkit/hub/products.yml: the Products menu, the same on every hub)
+  (and toolkit/hub/main.yml: where the main hub is, for the All products tab)
   hub: style           shared (the default) or own. A product that keeps its own
                        hub style sets `own`: the build then leaves its index.html
                        alone, and changes to the shared hub do not reach it.
@@ -79,36 +79,18 @@ def settings(product):
         '{{BRAND}}': theme['brand'],
         '{{BRAND_SOFT}}': theme.get('hub-soft') or tint(theme['brand'], .88),
         '{{BRAND_TINT}}': tint(theme['brand'], .93),   # hover and focus, as the guides' brand-soft
-        '{{PRODUCTS_MENU}}': products_menu(name),
+        '{{MAIN_HUB}}': html.escape(main_hub_url(product)),
     }
 
 
-CHECK = ('<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" '
-         'stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>')
-
-
-def products_menu(current):
-    """The Products menu's items, from toolkit/hub/products.yml: a heading per
-    product, then a link per app's hub. This hub's app is marked; an app with
-    no URL yet is greyed out."""
-    out = []
-    for line in (SHELL.parent / 'products.yml').read_text(encoding='utf-8').splitlines():
-        text = re.sub(r'\s+#.*$', '', line).rstrip()
-        if not text.strip() or text.lstrip().startswith('#'):
-            continue
-        name, _, url = text.strip().partition(':')
-        name, url = name.strip(), url.strip()
-        if not line.startswith(' '):
-            out.append(f'<div class="pm-group">{html.escape(name)}</div>')
-        elif name == current:
-            out.append(f'<a class="pm-item on" href="./" role="menuitem" aria-current="page">'
-                       f'{html.escape(name)}{CHECK}</a>')
-        elif url:
-            out.append(f'<a class="pm-item" href="{html.escape(url)}" role="menuitem">{html.escape(name)}</a>')
-        else:
-            out.append(f'<span class="pm-item off" role="menuitem" aria-disabled="true" '
-                       f'title="Not published yet">{html.escape(name)}</span>')
-    return ''.join(out)
+def main_hub_url(product):
+    """The "All products" tab: the main hub's url in toolkit/hub/main.yml,
+    else the main hub built in this repo (hub/index.html)."""
+    for line in (SHELL.parent / 'main.yml').read_text(encoding='utf-8').splitlines():
+        m = re.match(r'url:\s*(\S*)', re.sub(r'\s+#.*$', '', line))
+        if m and m.group(1):
+            return m.group(1)
+    return '../../hub/index.html'
 
 
 def topbar_brand(product, hub_name, hub_logo):

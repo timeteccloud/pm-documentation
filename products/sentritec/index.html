@@ -153,31 +153,13 @@
       height: 2px; border-radius: 2px 2px 0 0; background: var(--link);
     }
     .tabs button:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; border-radius: 4px; }
-    .tabs .pm-btn { display: inline-flex; align-items: center; gap: 5px; }
-    .tabs .pm-btn svg { width: 14px; height: 14px; transition: transform .15s; }
-    .tabs .pm-btn[aria-expanded="true"] { color: var(--ink); }
-    .tabs .pm-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
-
-    /* The Products menu: fixed, so the tabs row's scrolling does not clip it. */
-    .pm-menu {
-      position: fixed; z-index: 60; min-width: 220px; padding: 6px;
-      background: #fff; border: 1px solid var(--line); border-radius: 10px;
-      box-shadow: 0 10px 30px rgba(15, 23, 42, .12);
+    .tabs a.all {
+      flex: none; display: inline-flex; align-items: center; gap: 6px;
+      font-size: 14px; font-weight: 500; color: var(--nav); text-decoration: none; white-space: nowrap;
     }
-    .pm-menu[hidden] { display: none; }
-    .pm-group {
-      padding: 10px 10px 4px; font-size: 11.5px; font-weight: 600;
-      letter-spacing: .06em; text-transform: uppercase; color: var(--nav);
-    }
-    .pm-group:first-child { padding-top: 6px; }
-    .pm-item {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 7px 10px; border-radius: 6px; font-size: 14px; color: var(--ink); text-decoration: none;
-    }
-    a.pm-item:hover, a.pm-item:focus-visible { background: var(--brand-soft); outline: none; text-decoration: none; }
-    .pm-item.on { color: var(--link); font-weight: 500; }
-    .pm-item.on svg { width: 16px; height: 16px; }
-    .pm-item.off { color: #b4b9c2; cursor: default; }
+    .tabs a.all:hover { color: var(--ink); }
+    .tabs a.all svg { width: 14px; height: 14px; }
+    .tabs .sep { flex: none; width: 1px; height: 18px; align-self: center; margin: 0 -8px; background: var(--line); }
 
     /* ------- Under the tabs: the list | the document ------- */
     .hub-body {
@@ -625,8 +607,6 @@
 
     <!-- ===== Tabs: Home, then one per kind of document (built from DOC_TYPES) ===== -->
     <nav class="tabs" id="doc-tabs" role="tablist" aria-label="Kinds of document"></nav>
-    <!-- The Products menu: every product's hubs, from toolkit/hub/products.yml. -->
-    <div class="pm-menu" id="products-menu" role="menu" aria-label="Products" hidden><div class="pm-group">Sentritec</div><a class="pm-item on" href="./" role="menuitem" aria-current="page">Sentritec One<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span class="pm-item off" role="menuitem" aria-disabled="true" title="Not published yet">Sentritec Pass</span><div class="pm-group">iNeighbour</div><span class="pm-item off" role="menuitem" aria-disabled="true" title="Not published yet">iNeighbour</span><span class="pm-item off" role="menuitem" aria-disabled="true" title="Not published yet">iNeighbour v2</span></div>
 
     <div class="hub-body">
       <!-- Phone width only: opens the left list. -->
@@ -1608,41 +1588,16 @@
 
     // ------- Tabs: Home, then each kind that has a document -------
     const TAB_TYPES = DOC_TYPES.filter((t) => liveIn(t.id).length);
-    const pmMenu = document.getElementById('products-menu');
-    tabsEl.innerHTML = '<button type="button" role="tab" data-folder="welcome">Home</button>'
-      + (pmMenu.children.length ? '<button type="button" class="pm-btn" aria-haspopup="menu" aria-expanded="false"'
-        + ' aria-controls="products-menu">Products<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7.5 5 5 5-5"'
-        + ' fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' : '')
+    tabsEl.innerHTML = '<a class="all" href="../../hub/index.html"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 5 7.5 10l5 5"'
+      + ' fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>All products</a>'
+      + '<span class="sep" aria-hidden="true"></span>'
+      + '<button type="button" role="tab" data-folder="welcome">Home</button>'
       + TAB_TYPES.map((t) => `<button type="button" role="tab" data-folder="${escapeHtml(t.id)}"`
         + (t.menu ? ` title="${escapeHtml(t.menu)}"` : '') + `>${escapeHtml(t.name)}</button>`).join('');
     tabsEl.addEventListener('click', (e) => {
       const b = e.target.closest('button[data-folder]');
       if (b) setFolder(b.dataset.folder);
     });
-
-    // ------- The Products menu: opens under its tab -------
-    const pmBtn = tabsEl.querySelector('.pm-btn');
-    function setProductsMenu(open) {
-      if (!pmBtn) return;
-      if (open) {
-        const r = pmBtn.getBoundingClientRect();
-        pmMenu.style.left = Math.max(8, Math.min(r.left - 10, innerWidth - pmMenu.offsetWidth - 8)) + 'px';
-        pmMenu.style.top = (r.bottom + 4) + 'px';
-      }
-      pmMenu.hidden = !open;
-      pmBtn.setAttribute('aria-expanded', String(open));
-    }
-    if (pmBtn) {
-      pmBtn.addEventListener('click', () => setProductsMenu(pmMenu.hidden));
-      document.addEventListener('click', (e) => {
-        if (!pmMenu.hidden && !pmMenu.contains(e.target) && !pmBtn.contains(e.target)) setProductsMenu(false);
-      });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && !pmMenu.hidden) { setProductsMenu(false); pmBtn.focus(); }
-      });
-      tabsEl.addEventListener('scroll', () => setProductsMenu(false));
-      addEventListener('resize', () => setProductsMenu(false));
-    }
 
     function markTab() {
       const f = currentFolder || 'welcome';
