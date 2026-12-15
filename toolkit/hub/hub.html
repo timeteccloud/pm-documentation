@@ -492,31 +492,63 @@
       border-bottom-width: 2px; border-radius: 5px; background: var(--bg); color: var(--muted);
     }
 
-    /* Home: one card per kind of document. */
+    /* Home: a heading, then an image card per kind of document. */
+    .empty[data-folder="welcome"] { justify-content: flex-start; padding: 48px 40px 64px; }
+    .empty[data-folder="welcome"] .welcome-art,
+    .empty[data-folder="welcome"] .ws-tip { display: none; }
+    .empty[data-folder="welcome"] strong#empty-title,
+    .empty[data-folder="welcome"] #empty-sub { width: 100%; max-width: 1180px; text-align: left; }
+    .empty[data-folder="welcome"] strong#empty-title { font-size: 28px; margin-top: 0; }
+    .empty[data-folder="welcome"] #empty-sub { font-size: 16px; }
     .home-cards {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
       width: 100%;
-      max-width: 880px;
-      margin-top: 28px;
+      max-width: 1180px;
+      margin-top: 32px;
       text-align: left;
-      animation: waFadeUp .6s .5s cubic-bezier(.2,.7,.3,1) both;
+      animation: waFadeUp .6s .3s cubic-bezier(.2,.7,.3,1) both;
     }
     .home-cards:empty { display: none; }
     .home-card {
-      display: flex; flex-direction: column; gap: 4px;
-      padding: 16px 18px;
-      border: 1px solid var(--line); border-radius: 12px;
+      display: flex; flex-direction: column;
+      padding: 0; overflow: hidden;
+      border: 1px solid var(--line); border-radius: 14px;
       background: var(--bg); color: var(--ink);
       font: inherit; text-align: left; cursor: pointer;
-      transition: border-color .12s, background-color .12s;
+      box-shadow: 0 1px 2px rgba(16, 24, 40, .05);
+      transition: transform .25s cubic-bezier(.2,.7,.3,1), box-shadow .25s, border-color .25s;
     }
-    .home-card:hover { border-color: var(--brand); background: var(--brand-soft); }
-    .home-card:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
-    .home-card .hc-name { font-size: 14.5px; font-weight: 600; }
-    .home-card .hc-desc { font-size: 13px; color: var(--muted); line-height: 1.45; }
-    .home-card .hc-count { margin-top: 6px; font-size: 12.5px; font-weight: 500; color: var(--link); }
+    .home-card:hover { transform: translateY(-4px); border-color: var(--line-strong); box-shadow: 0 22px 44px -22px rgba(16, 24, 40, .45); }
+    .home-card:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+    /* The picture: the kind's own drawing on a deep brand-colour backdrop. */
+    .home-card .hc-art {
+      display: block; aspect-ratio: 16 / 9; overflow: hidden;
+      background:
+        radial-gradient(120% 90% at 15% 0%, rgba(255, 255, 255, .20), transparent 55%),
+        linear-gradient(160deg, color-mix(in srgb, var(--brand) 78%, #1b1e2e), color-mix(in srgb, var(--brand) 42%, #0c0e1a));
+    }
+    .home-card .hc-art svg { display: block; width: 100%; height: 100%; transition: transform .45s cubic-bezier(.2,.7,.3,1); }
+    .home-card:hover .hc-art svg { transform: scale(1.05); }
+    .hc-art .wa-paper { fill: #fff; }
+    .hc-art .wa-ink { fill: #3F4560; }
+    .hc-art .wa-line { fill: #E4E6EE; }
+    .hc-art .wa-soft { fill: var(--hub-soft); }
+    .hc-art .wa-brand { fill: var(--brand); }
+    .hc-art .wa-stroke { fill: none; stroke: var(--brand); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+    .hc-art .wa-num { fill: #fff; font: 600 10px system-ui, sans-serif; text-anchor: middle; }
+    .hc-art .hc-ghost { fill: #fff; opacity: .12; }
+    .hc-art .hc-front { filter: drop-shadow(0 16px 18px rgba(0, 0, 0, .35)); }
+    .home-card .hc-body { display: flex; flex-direction: column; gap: 6px; padding: 20px 22px 22px; flex: 1; }
+    .home-card .hc-name { font-size: 16.5px; font-weight: 600; letter-spacing: -.005em; }
+    .home-card .hc-desc { font-size: 14px; color: var(--muted); line-height: 1.55; }
+    .home-card .hc-count {
+      display: inline-flex; align-items: center; gap: 6px;
+      margin-top: auto; padding-top: 12px; font-size: 13px; font-weight: 500; color: var(--link);
+    }
+    .home-card .hc-count svg { width: 14px; height: 14px; transition: transform .25s; }
+    .home-card:hover .hc-count svg { transform: translateX(3px); }
 
     /* The illustration of the hub's kinds of document, floating. */
     .welcome-art { width: 300px; max-width: 80%; height: auto; overflow: visible; margin-bottom: 4px; }
@@ -883,6 +915,14 @@
         + draw(left, 'left', !!own) + draw(right, 'right', !!own) + draw(front, 'front', false)
         + SPARKLES;
     }
+    // A Home card's picture: the kind's drawing in front, two faint sheets behind.
+    function cardArt(t) {
+      const ghost = (tr) => `<rect width="112" height="150" rx="12" class="hc-ghost" transform="${tr}"/>`;
+      return '<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice">'
+        + ghost('translate(58 30) rotate(-12 56 75) scale(.9)') + ghost('translate(150 30) rotate(12 56 75) scale(.9)')
+        + `<g class="hc-front" transform="translate(110 22) scale(.92)">${ART[t.art] || ART.page}</g></svg>`;
+    }
+
     // null = Home (no kind chosen yet).
     let currentFolder = null;
     const READER = new URLSearchParams(location.search).has('reader');
@@ -954,9 +994,12 @@
         cards.innerHTML = docType(folder) ? '' : TAB_TYPES.map((t) => {
           const n = liveIn(t.id).length;
           return `<button type="button" class="home-card" data-folder="${escapeHtml(t.id)}">`
+            + `<span class="hc-art" aria-hidden="true">${cardArt(t)}</span><span class="hc-body">`
             + `<span class="hc-name">${escapeHtml(t.name)}</span>`
             + (t.desc ? `<span class="hc-desc">${escapeHtml(t.desc)}</span>` : '')
-            + `<span class="hc-count">${n} ${n === 1 ? 'document' : 'documents'}</span></button>`;
+            + `<span class="hc-count">${n} ${n === 1 ? 'document' : 'documents'}`
+            + '<svg viewBox="0 0 20 20"><path d="M4 10h11M11 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"'
+            + ' stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></button>';
         }).join('');
       }
       toolbarTitle.textContent = type.name;
