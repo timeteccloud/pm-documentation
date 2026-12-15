@@ -1504,7 +1504,6 @@
     // =====================================================================
     const DOC_TYPES = [
       {
-        image: '_assets/hub/user-guide.webp',
         id: 'user-guide', name: 'User Guide', art: 'guide',
         desc: 'Step-by-step help for admins',
         empty: {
@@ -1514,7 +1513,6 @@
         },
       },
       {
-        image: '_assets/hub/srs.webp',
         id: 'srs', name: 'SRS', menu: 'SRS (Software Requirement)', art: 'spec',
         desc: 'Software requirement specifications',
         empty: {
@@ -1524,7 +1522,6 @@
         },
       },
       {
-        image: '_assets/hub/mailers.webp',
         id: 'mailers', name: 'Mailer Templates', art: 'mail',
         desc: 'Emails Sentritec One sends',
         empty: {
@@ -1534,7 +1531,6 @@
         },
       },
       {
-        image: '_assets/hub/notifications.webp',
         id: 'notifications', name: 'Notifications', art: 'bell',
         desc: 'Every notification Sentritec One sends',
         empty: {
@@ -1544,7 +1540,6 @@
         },
       },
       {
-        image: '_assets/hub/others.webp',
         id: 'others', name: 'Others', art: 'page',
         desc: 'Reference pages',
         empty: {
@@ -1640,7 +1635,7 @@
     }
     // A Home card's picture: the product's image, else the kind's drawing in front, two faint sheets behind.
     function cardArt(t) {
-      // A product's own picture (image: in its DOC_TYPES entry) wins over the drawing.
+      // A card has a picture only when the product sets one (image: in its DOC_TYPES entry).
       if (t.image) return `<img src="${escapeHtml(t.image)}" alt="" loading="lazy">`;
       const ghost = (tr) => `<rect width="112" height="150" rx="12" class="hc-ghost" transform="${tr}"/>`;
       return '<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice">'
@@ -1719,7 +1714,7 @@
         cards.innerHTML = docType(folder) ? '' : TAB_TYPES.map((t) => {
           const n = liveIn(t.id).length;
           return `<button type="button" class="home-card" data-folder="${escapeHtml(t.id)}">`
-            + `<span class="hc-art" aria-hidden="true">${cardArt(t)}</span><span class="hc-body">`
+            + (t.image ? `<span class="hc-art" aria-hidden="true">${cardArt(t)}</span>` : '') + '<span class="hc-body">'
             + `<span class="hc-name">${escapeHtml(t.name)}</span>`
             + (t.desc ? `<span class="hc-desc">${escapeHtml(t.desc)}</span>` : '')
             + `<span class="hc-count">${n} ${n === 1 ? 'document' : 'documents'}`
