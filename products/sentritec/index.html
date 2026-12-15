@@ -2606,7 +2606,8 @@ body.otus-open{margin-right:420px}
       var SKIP=/^(script|style|svg|noscript|template|button|nav|form|iframe|select|input|textarea)$/i;
       var BLOCK=/^(P|DIV|H[1-6]|UL|OL|TABLE|SECTION|ARTICLE|MAIN|HEADER|FOOTER|ASIDE|PRE|BLOCKQUOTE|DETAILS|SUMMARY|FIGURE|DL|CENTER)$/;
       var win=el.ownerDocument.defaultView,out=[];
-      function gone(n){try{return n.hidden||win.getComputedStyle(n).display==='none';}catch(e){return false;}}
+      // Hidden things, and an SRS's revision history (its appendix and removed-text marks), stay out.
+      function gone(n){try{return n.hidden||n.id==='changelog'||n.id==='revPanel'||(n.matches&&n.matches('del.chg-del'))||win.getComputedStyle(n).display==='none';}catch(e){return false;}}
       function inl(n){
         if(n.nodeType===3)return n.nodeValue.replace(/\s+/g,' ');
         if(n.nodeType!==1||SKIP.test(n.tagName)||gone(n))return '';

@@ -432,7 +432,10 @@ _CSS = ('<style id="revCss">mark.chg{background:#FFE9A8;color:inherit;padding:0 
         '@media (max-width:900px){body.rev-docked,body.ai-docked.rev-docked{margin-right:0}'
         'body.rev-docked .toc-bar,body.rev-docked .lightbox{right:0}body.ai-docked #revPanel{right:0}}'
         '@media screen{#changelog,.toc a[href="#changelog"]{display:none}}'
-        '@media print{#revPanel,.rev-btn{display:none!important}body.rev-docked{margin-right:0}}'
+        # A printed or exported SRS has no revision history: no appendix, no panel,
+        # and no change marks even when Show on page is on.
+        '@media print{#revPanel,.rev-btn,#changelog,.toc a[href="#changelog"],del.chg-del{display:none!important}'
+        'mark.chg{background:none!important;padding:0!important}body.rev-docked{margin-right:0}}'
         '.rev-hidden del.chg-del:not(.chg-key){display:none}'
         '.rev-hidden mark.chg:not(.chg-key){background:none;padding:0}'
         '@keyframes revFlash{0%,40%{box-shadow:0 0 0 3px #F0D49B;background-color:#FFF8E8}100%{box-shadow:0 0 0 3px transparent}}'
