@@ -45,6 +45,7 @@ HERE = SRC = None
 SECTIONS = []
 BRAND = ''        # the product's theme colour, #rrggbb
 TOP_ROLE = ''     # the role with every permission (top_admin_role: in product.yml)
+ICON = ''         # the browser tab's icon, a <link> tag (hub: icon or logo in product.yml)
 CHECKED_ONLY = False  # list only guides whose front matter has checked: (user_guide_list: checked)
 MARK_UNCHECKED = False  # list every guide, labelling those without checked: (user_guide_list: mark)
 HEADER = {}           # the top bar: logo, name, login and ask links (user_guide_header: in product.yml)
@@ -61,6 +62,10 @@ def configure(guide_dir):
     ones in the skill's writing-rules.md) and product.yml, which gives:
       user_guide_sections:   the left list's sections, in reading order
       theme: brand:          the product's theme colour (required)
+      theme: link:           links and the current page in the lists; worked
+                             out from brand when not set
+      hub: icon:             the browser tab's icon (a file in the product
+                             folder); hub: logo when not set
       user_guide_list:       `checked` lists only the guides whose front matter
                              has `checked:`; leave it out to list every guide
       user_guide_header:     the top bar: logo (a file in the product folder),
@@ -68,7 +73,7 @@ def configure(guide_dir):
                              name when there is no logo), login and ask
                              (links; a button shows only when set)
     """
-    global HERE, SRC, SECTIONS, CSS, GATE_FILES, BRAND, TOP_ROLE, CHECKED_ONLY, MARK_UNCHECKED, HEADER
+    global HERE, SRC, SECTIONS, CSS, GATE_FILES, BRAND, TOP_ROLE, ICON, CHECKED_ONLY, MARK_UNCHECKED, HEADER
     HERE = Path(guide_dir).resolve()
     SRC = HERE / 'src'
     GATE_FILES = [RULES_DIR / 'writing-rules.md']
@@ -102,6 +107,8 @@ def configure(guide_dir):
                  f'Use the primary colour from the product\'s prototype (six-digit #rrggbb).'
                  + (f' "{brand}" is not one.' if brand else ''))
     CSS = apply_theme(CSS_BASE, theme)
+    icon = product.setting('hub', 'icon') or product.setting('hub', 'logo')
+    ICON = f'<link rel="icon" type="image/svg+xml" href="../{html.escape(icon)}">\n' if icon else ''
     BRAND = brand
     TOP_ROLE = product.setting('top_admin_role') or ''
     CHECKED_ONLY = product.setting('user_guide_list') == 'checked'
@@ -133,6 +140,15 @@ def tint(hex_colour, white):
     return '#' + ''.join(f'{round(c + (255 - c) * white):02x}' for c in rgb)
 
 
+def link_colour(brand):
+    """Links and the current page's entry: the brand's hue, brighter, so they
+    read as links next to near-black text. A product can set theme: link."""
+    import colorsys
+    r, g, b = (int(brand.lstrip('#')[i:i + 2], 16) / 255 for i in (0, 2, 4))
+    h, _, _ = colorsys.rgb_to_hls(r, g, b)
+    return '#' + ''.join(f'{round(c * 255):02x}' for c in colorsys.hls_to_rgb(h, .5, .5))
+
+
 def apply_theme(css, theme):
     """Use the product's theme colour (theme: brand in product.yml).
 
@@ -143,6 +159,7 @@ def apply_theme(css, theme):
     values = {}
     if brand:
         values['brand'] = brand
+        values['link'] = theme.get('link') or link_colour(brand)
         values.update({name: tint(brand, white) for name, white in TINTS.items()})
     values.update({k: v for k, v in theme.items() if k in TINTS})
     for name, value in values.items():
@@ -1142,7 +1159,7 @@ def build(path, guides):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
-<meta name="description" content="{html.escape(meta['summary'])}">
+{ICON}<meta name="description" content="{html.escape(meta['summary'])}">
 <!-- Built by docs/user-guide/build_guides.py from src/{path.name}. Do not edit by hand. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

@@ -14,7 +14,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{HUB_NAME}} | Knowledge Base</title>
-  <link rel="icon" type="image/svg+xml" href="{{LOGO}}">
+  <link rel="icon" type="image/svg+xml" href="{{ICON}}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
@@ -25,12 +25,13 @@
       --bg: #fff;
       --ink: #1d2330;
       --muted: #5d6472;
-      --link: #737985;
+      --nav: #737985;
       --faint: #9aa0ab;
       --line: #e6e8ec;
       --line-strong: #d5d8de;
       --soft: #f6f7f9;
       --brand: {{BRAND}};
+      --link: {{LINK}};
       --brand-soft: {{BRAND_TINT}};
       --hub-soft: {{BRAND_SOFT}};
       --side: 296px;   /* the left list, as wide as the guides' */
@@ -113,7 +114,7 @@
     .topbar .results a.at, .topbar .results a:hover { background: var(--brand-soft); }
     .topbar .results b { display: block; font-weight: 600; font-size: 14px; }
     .topbar .results span { display: block; font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .topbar .results mark { background: none; color: var(--brand); }
+    .topbar .results mark { background: none; color: var(--link); }
     .topbar .results p { margin: 0; padding: 10px; font-size: 14px; color: var(--muted); }
     .topbar .acts { display: flex; gap: 10px; justify-content: flex-end; }
     .topbar .acts .btn svg { width: 14px; height: 14px; }
@@ -140,16 +141,16 @@
       background: none;
       font-size: 14px;
       font-weight: 500;
-      color: var(--link);
+      color: var(--nav);
       white-space: nowrap;
       cursor: pointer;
       transition: color .12s;
     }
     .tabs button:hover { color: var(--ink); }
-    .tabs button.active { color: var(--brand); }
+    .tabs button.active { color: var(--link); }
     .tabs button.active::after {
       content: ''; position: absolute; left: 0; right: 0; bottom: 0;
-      height: 2px; border-radius: 2px 2px 0 0; background: var(--brand);
+      height: 2px; border-radius: 2px 2px 0 0; background: var(--link);
     }
     .tabs button:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; border-radius: 4px; }
 
@@ -193,13 +194,13 @@
       font: inherit;
       font-size: 13.5px;
       line-height: 1.4;
-      color: var(--link);
+      color: var(--nav);
       text-align: left;
       cursor: pointer;
       transition: color .12s;
     }
     .template-link:hover, .fr-link:hover { color: var(--ink); }
-    .template-link.active, .fr-link.active { color: var(--brand); font-weight: 500; }
+    .template-link.active, .fr-link.active { color: var(--link); font-weight: 500; }
     .doc-label { min-width: 0; }
 
     /* A document with sub-pages or functions: the name opens it, the arrow
@@ -208,7 +209,7 @@
     .doc-row .template-link { flex: 1; min-width: 0; }
     .sec-toggle {
       flex: none; width: 24px; height: 24px; padding: 0;
-      border: 0; border-radius: 6px; background: none; cursor: pointer; color: var(--link);
+      border: 0; border-radius: 6px; background: none; cursor: pointer; color: var(--nav);
       display: flex; align-items: center; justify-content: center;
     }
     .sec-toggle:hover { background: var(--soft); color: var(--ink); }
@@ -489,7 +490,7 @@
     .home-card:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
     .home-card .hc-name { font-size: 14.5px; font-weight: 600; }
     .home-card .hc-desc { font-size: 13px; color: var(--muted); line-height: 1.45; }
-    .home-card .hc-count { margin-top: 6px; font-size: 12.5px; font-weight: 500; color: var(--brand); }
+    .home-card .hc-count { margin-top: 6px; font-size: 12.5px; font-weight: 500; color: var(--link); }
 
     /* The illustration of the hub's kinds of document, floating. */
     .welcome-art { width: 300px; max-width: 80%; height: auto; overflow: visible; margin-bottom: 4px; }

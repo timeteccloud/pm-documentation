@@ -20,7 +20,10 @@ The rest comes from the product's product.yml:
   name                 the product's full name ("All <name> documents in one place")
   hub: name            the short name ("<name> Knowledge Hub"); defaults to name
   hub: logo            the hub's icon, a path inside the product's folder
+  hub: icon            the browser tab's icon; hub: logo when not set
   theme: brand         the theme colour
+  theme: link          links and the open tab or document; worked out from
+                       the brand colour when not set, as on the guides
   theme: hub-soft      the light tint behind the Home drawing; worked out
                        from the brand colour when not set
   user_guide_header    the top bar, as on the user guides: logo (the hub's
@@ -37,6 +40,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from product import Product  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'user-guide'))
+from build_guides import link_colour  # noqa: E402
 
 SHELL = Path(__file__).with_name('hub.html')
 BLOCKS = ('    const TEMPLATES = [', '    const DOC_TYPES = [')
@@ -68,6 +73,8 @@ def settings(product):
         '{{PRODUCT_NAME}}': name,
         '{{HUB_NAME}}': hub.get('name', name),
         '{{LOGO}}': hub['logo'],
+        '{{ICON}}': hub.get('icon') or hub['logo'],
+        '{{LINK}}': theme.get('link') or link_colour(theme['brand']),
         '{{BRAND}}': theme['brand'],
         '{{BRAND_SOFT}}': theme.get('hub-soft') or tint(theme['brand'], .88),
         '{{BRAND_TINT}}': tint(theme['brand'], .93),   # hover and focus, as the guides' brand-soft

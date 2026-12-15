@@ -52,7 +52,8 @@ relative to this repo's root (the repos are cloned next to pm-documentation).
   `toolkit/user-guide/`. A product sets its guide sections and its theme
   colour in `product.yml` (`user_guide_sections:`, `theme: brand:`). The theme
   colour is the product's own primary colour, taken from its prototype, not a
-  separate choice; the lighter tints are worked out from it. Its
+  separate choice; the lighter tints are worked out from it, and so is the link
+  colour (links and the current page) unless the owner sets `theme: link:`. Its
   `user-guide/build_guides.py` is a short wrapper around the shared builder.
 - Where a file goes: shared and used as it is → `toolkit/` (code) or a skill's
   `references/` (rules); a blank starting point that is copied and filled in →

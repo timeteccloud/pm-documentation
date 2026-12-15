@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Add doors</title>
+<link rel="icon" type="image/svg+xml" href="../_assets/brand/sentritec-icon.svg">
 <meta name="description" content="Add a door on the reader it uses.">
 <!-- Built by docs/user-guide/build_guides.py from src/add-doors.md. Do not edit by hand. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,7 +12,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
 <style>
 :root{--bg:#fff;--ink:#1d2330;--muted:#5d6472;--line:#e6e8ec;--soft:#f6f7f9;
---brand:#616794;--brand-soft:#f4f4f8;--brand-line:#dfe1ea;--brand-mid:#e4e5ed;--brand-dot:#c0c2d4;--brand-faint:#a8abc4;--imp:#8a6d00;--imp-soft:#fbf8e6;--imp-line:#efe6b4;--warn:#b42318;--warn-soft:#fdf0ef;--todo:#ed5145}
+--brand:#616794;--link:#5949c5;--brand-soft:#f4f4f8;--brand-line:#dfe1ea;--brand-mid:#e4e5ed;--brand-dot:#c0c2d4;--brand-faint:#a8abc4;--imp:#8a6d00;--imp-soft:#fbf8e6;--imp-line:#efe6b4;--warn:#b42318;--warn-soft:#fdf0ef;--todo:#ed5145}
 *{box-sizing:border-box}
 html{background:var(--bg);scroll-behavior:smooth;scrollbar-gutter:stable}
 body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.7 'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
@@ -19,7 +20,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.7 'Plus Jakart
 .side{position:sticky;top:32px;align-self:start;height:calc(100vh - 64px);overflow-y:auto;font-size:13.5px}
 .side a{display:block;color:#737985;padding:5px 0;line-height:1.4}
 .side a:hover{color:var(--ink);text-decoration:none}
-.side a.on{color:var(--brand);font-weight:500}
+.side a.on{color:var(--link);font-weight:500}
 .side .nav-parent{display:flex;align-items:center;gap:6px}
 .side .nav-parent a{flex:1;min-width:0}
 .side .nav-toggle{flex:none;width:24px;height:24px;border:0;border-radius:6px;background:none;cursor:pointer;color:#737985;display:flex;align-items:center;justify-content:center}
@@ -71,7 +72,7 @@ p.result{color:var(--muted);font-size:14.5px}
 p.result em{font-style:normal}
 b{font-weight:600}
 .path{color:var(--muted);padding:0 1px}
-a{color:var(--brand);text-decoration:none}
+a{color:var(--link);text-decoration:none}
 a:hover{text-decoration:underline}
 code{font:13px/1.4 ui-monospace,Consolas,monospace;background:var(--soft);border-radius:4px;padding:1px 5px}
 pre{background:var(--soft);border-radius:8px;padding:12px 14px;overflow-x:auto}
@@ -121,7 +122,7 @@ th{background:#f3f4f6;color:var(--muted);font-weight:400}
 .toc ul.sub{font-size:13px}
 .toc ul.sub a{color:#737985;padding:4px 0}
 .toc a:hover{color:var(--ink);text-decoration:none}
-.toc a.on{color:var(--brand);font-weight:500}
+.toc a.on{color:var(--link);font-weight:500}
 .feedback{margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
 .feedback p{color:#5d6472;font-size:13.5px;margin:0 0 10px}
 .faces{display:inline-flex;gap:4px;padding:4px 6px;border:1px solid var(--line);border-radius:999px}
@@ -160,7 +161,7 @@ figure.concept svg{display:block;width:100%;height:auto;max-width:680px;margin:0
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:8px 0 16px}
 .cards .card{display:block;border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:var(--ink);text-decoration:none;transition:border-color .15s,background .15s}
 .cards .card:hover{border-color:var(--brand-line);background:var(--brand-soft);text-decoration:none}
-.cards .card b{display:block;color:var(--brand);font-weight:600;margin:0 0 4px}
+.cards .card b{display:block;color:var(--link);font-weight:600;margin:0 0 4px}
 .cards .card span{display:block;color:var(--muted);font-size:14px;line-height:1.55}
 @media (max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}}
 .tpanel{margin:40px 0 16px;padding-top:20px;border-top:1px dashed #d5d8de}
@@ -170,8 +171,8 @@ details.trouble summary{cursor:pointer;padding:12px 0;font-weight:500;list-style
 details.trouble summary::-webkit-details-marker{display:none}
 details.trouble summary::after{content:'+';flex:none;font-size:22px;font-weight:300;line-height:1;color:var(--muted)}
 details.trouble[open] summary::after{content:'\2212'}
-details.trouble summary:hover{color:var(--brand)}
-details.trouble[open] summary{color:var(--brand);font-weight:600}
+details.trouble summary:hover{color:var(--link)}
+details.trouble[open] summary{color:var(--link);font-weight:600}
 details.trouble[open] summary b{font-weight:600}
 details.trouble[open] summary::after{color:var(--brand)}
 details.trouble summary b{font-weight:500}
