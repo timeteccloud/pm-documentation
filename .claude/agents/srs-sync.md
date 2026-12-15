@@ -37,7 +37,7 @@ Read `products/<product>/house-style/srs.md` (references, document status) and t
 
    Ignore refactors with no visible effect.
 2. **For each change, search every draft.** Look in the generators, `products/<product>/srs/_concept_figures.py` and `products/<product>/srs/capture_srs_ui.py`. Search for the old wording and the old names, and for the counts and claims the change affects. A renamed label can appear in a claim, a step, a path, a data-model row, a BR or a caption.
-3. **Check the screenshots.** For each shot in `capture_srs_ui.py` whose route or steps reach a changed screen, mark it for recapture. Also mark any shot whose selector names something that was renamed. A stale selector makes the capture fail or catch the wrong state.
+3. **Check the screenshots.** For each shot in `products/<product>/srs/shots/` whose route or steps reach a changed screen, mark it for recapture. Also mark any shot whose selector names something that was renamed. A stale selector makes the capture fail or catch the wrong state.
 4. **Check the figures.** Concept figures use real demo-data names and counts. Flag any that no longer match.
 
 ## Output

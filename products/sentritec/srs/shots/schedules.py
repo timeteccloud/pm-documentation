@@ -1,0 +1,65 @@
+"""The schedules SRS's screenshots. Captured by ../capture_srs_ui.py into ui/schedules/."""
+
+SHOTS = {
+    'schedules': [
+        dict(file='01-door-schedules.webp',
+             route='/user-admin/schedules',
+             crop=(88, 90, 1745, 825)),
+        # FR-02: New Schedule is the only contained button on the tab.
+        dict(file='02-new-schedule.webp',
+             route='/user-admin/schedules',
+             click='button.MuiButton-contained',
+             crop=(266, 45, 1466, 859), wait=5000),
+        # FR-03: the edit icon on Office Hours, the first row.
+        dict(file='03-edit-schedule.webp',
+             route='/user-admin/schedules',
+             click='tbody tr:first-child td:last-child button',
+             crop=(266, 45, 1466, 859), wait=5000),
+        dict(file='03-delete-schedule.webp',
+             route='/user-admin/schedules',
+             click='tbody tr:first-child td:last-child button:last-of-type',
+             crop=(686, 305, 1046, 599), wait=5000),
+        dict(file='04-door-exceptions.webp',
+             route='/user-admin/schedules?tab=exceptions',
+             crop=(88, 90, 1745, 1000)),
+        dict(file='05-edit-exception.webp',
+             route='/user-admin/schedules?tab=exceptions',
+             click='tbody tr:nth-child(2) td:last-child button',
+             crop=(266, 45, 1466, 859), wait=5000),
+        dict(file='05-holiday-source.webp',
+             route='/user-admin/schedules?tab=exceptions',
+             click='button.MuiButton-contained',
+             then_click="[...document.querySelectorAll('div')].find(x=>x.textContent==='Holiday Calendar')",
+             crop=(266, 45, 1466, 859), wait=5000),
+        # FR-07 / FR-08: the Access Exceptions tab, and the edit dialog
+        # on IT Weekend Maintenance (row 2) — its overnight window shows
+        # as two Access Granted windows on each date.
+        dict(file='07-access-exceptions.webp',
+             route='/user-admin/schedules?tab=access-exceptions',
+             crop=(88, 90, 1745, 905)),
+        dict(file='08-edit-access-exception.webp',
+             route='/user-admin/schedules?tab=access-exceptions',
+             click='tbody tr:nth-child(2) td:last-child button',
+             crop=(266, 45, 1466, 859), wait=5000),
+        dict(file='10-holidays.webp',
+             route='/user-admin/schedules?tab=holidays',
+             crop=(88, 90, 1745, 1000)),
+        dict(file='10-year-view.webp',
+             route='/user-admin/schedules?tab=holidays',
+             click='body',
+             then_click="[...document.querySelectorAll('div')].find(x=>x.textContent==='Year')",
+             crop=(88, 90, 1730, 904), wait=5000),
+        dict(file='11-add-holiday.webp',
+             route='/user-admin/schedules?tab=holidays',
+             click='button.MuiButton-contained',
+             crop=(644, 238, 1088, 666), wait=5000),
+        dict(file='12-import-calendar.webp',
+             route='/user-admin/schedules?tab=holidays',
+             click='button.MuiButton-outlined',
+             crop=None, crop_el='.MuiDialog-paper', wait=5000),
+    ],
+    # Roll Call (Reports > Roll Call). The demo clock starts at 19 May 2026,
+    # 12:00 PM; KL HQ Fire Evacuation has run as an Emergency for 12 minutes.
+    # NN is the FR: 01 Records, 02 Templates, 03 template dialog, 04 delete,
+    # 05 preview, 06 start, 07 report, 08 mark, 09 add person, 10 end.
+}

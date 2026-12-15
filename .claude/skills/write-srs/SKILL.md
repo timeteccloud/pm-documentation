@@ -124,6 +124,7 @@ the module is built, run Flow A over the document.
 | `references/methods/logic-check.md` | Checking that the rules hold up in every situation |
 | `assets/template.py` | The generator: the content blocks to fill. Copy it per module |
 | `assets/template-preview.html` | What the unfilled generator produces. Rebuild it with `python toolkit/srs/build_template_preview.py` after changing the template or anything in `toolkit/srs/` |
+| `assets/capture_srs_ui.py` | The capture script. A product copies it unchanged to `products/<product>/srs/`, with one shot list per module in `srs/shots/` |
 | `assets/_glossary.example.py` | The starter glossary. A new product copies it to `products/<product>/srs/_glossary.py`, the one term list all its SRSs share |
 | `assets/house-style.example.md` | The starter house style for a new product |
 | `products/<product>/house-style/srs.md` | The product's values for the rules |

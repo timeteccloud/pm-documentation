@@ -90,7 +90,9 @@ relative to this repo's root (the repos are cloned next to pm-documentation).
   copied from `.claude/skills/write-srs/assets/house-style.example.md`, its glossary terms in `srs/_glossary.py` (started from
   `.claude/skills/write-srs/assets/_glossary.example.py`) and its generators. The glossary panel, style
   gate, revision history and Last Updated are shared too. Each generator is copied
-  from `.claude/skills/write-srs/assets/template.py`.
+  from `.claude/skills/write-srs/assets/template.py`; the capture script,
+  `srs/capture_srs_ui.py`, is the skill's `assets/capture_srs_ui.py` copied
+  unchanged, with one shot list per module in `srs/shots/`.
 - Every SRS page sits in the docs' page layout (`toolkit/srs/page_layout.py`): the
   guides' top bar and tabs, the SRS list on the left (an SRS with versions lists them under its arrow), the
   document, and "On this page". A draft gets it from `srs_page.py`; a confirmed

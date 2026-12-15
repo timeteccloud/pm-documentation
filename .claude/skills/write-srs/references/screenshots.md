@@ -12,9 +12,10 @@ screen as though it exists.
 
 ## Capture
 
-1. Add the shots to `products/<product>/srs/capture_srs_ui.py`. The shot fields
-   (file, route, crop, crop_el, mark, click, steps, wait, viewport) are at the
-   top of the shared engine, `toolkit/screenshots/capture.py`.
+1. Add the shots to the module's shot list, `products/<product>/srs/shots/<module>.py`.
+   The shot fields (file, route, crop, crop_el, mark, click, steps, wait,
+   viewport) are at the top of the shared engine, `toolkit/screenshots/capture.py`;
+   a shot list can import `CLICK_TEXT` and `CLICK` from it.
 2. Build the prototype as `screenshots: prototype:` in `product.yml` says
    (`build:`, run inside `app:`).
 3. Run `python products/<product>/srs/capture_srs_ui.py <module>`. The shots
