@@ -45,7 +45,9 @@ html{scroll-padding-top:126px}   /* a jump lands below the top bar and tabs */
 .srs-main .masthead::before,.srs-main .masthead::after,.srs-main section.sec::before,.srs-main section.sec::after{display:none}
 .srs-main .masthead h1{text-align:left;white-space:normal;font-size:32px!important;line-height:1.2;letter-spacing:-.01em;font-weight:700}
 .srs-main .meta-line{text-align:left;font-style:normal;margin-top:10px;font-size:14px}
-.srs-main .meta-line .conf{font-weight:600;letter-spacing:.02em}
+/* Confidential at the end of the document, as a guide's Last updated line; printed, at the top of every page. */
+.srs-main .srs-foot{color:#6b7280;font-size:13px;margin:48px 0 0}
+@media print{.srs-main .srs-foot{display:none}}
 .srs-main .masthead nav.toc,.srs-main .doc-toc{display:none}
 .srs-main section.sec>h2{font-size:24px}
 .srs-main section.flow-sheet{padding-top:8px;border-top:1px solid #e6e8ec}
@@ -271,6 +273,7 @@ def compose(product_dir, me, body, srs_css, fonts, toc_items, rail_extra='', tai
 <main class="srs-main srs-scope">
 <div class="crumbs-row"><p class="crumbs"><span>SRS</span><span>{_html.escape(category)}</span></p>{actions}</div>
 <div class="wrap">{body}</div>
+<p class="srs-foot">Confidential</p>
 </main>
 <aside class="rail"><nav class="toc" aria-label="On this page"><p>{TOC_ICON}On this page</p><ul>{toc}</ul></nav>
 {rail_extra}</aside>
@@ -299,8 +302,8 @@ def copy_title(body):
 
 
 def byline(body):
-    """The masthead's byline as Last Updated, the author and the Confidential mark:
-    'Prepared (by A) d; Last Updated D, T. Sources: …' -> 'Last Updated D, T · A · Confidential'."""
+    """The masthead's byline as Last Updated and the author only:
+    'Prepared (by A) d; Last Updated D, T. Sources: …' -> 'Last Updated D, T · A'."""
     def short(m):
         text = m.group(1)
         who = re.search(r'Prepared \(by ([^)]+)\)', text)
@@ -309,8 +312,7 @@ def byline(body):
         if not when:
             return m.group(0)
         return (f'<p class="meta-line">Last Updated {when.group(1)}'
-                + (f' &middot; {who.group(1)}' if who else '')
-                + ' &middot; <span class="conf">Confidential</span></p>')
+                + (f' &middot; {who.group(1)}' if who else '') + '</p>')
     return re.sub(r'<p class="meta-line">(.*?)</p>', short, body, count=1, flags=re.S)
 
 
