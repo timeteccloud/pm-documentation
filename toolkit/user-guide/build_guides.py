@@ -1017,7 +1017,7 @@ def topbar_html():
     search = (f'<div class="search" role="search">{icon("search")}<input type="search" placeholder="Search…" '
               'aria-label="Search the user guides" autocomplete="off"><kbd>Ctrl</kbd><kbd>K</kbd>'
               '<div class="results" hidden></div></div>')
-    ask = (f'<a class="btn ask" href="{html.escape(h["ask"])}">{icon("sparkles")}Ask</a>'
+    ask = (f'<a class="btn ask" href="{html.escape(h["ask"])}">{icon("sparkle")}Ask</a>'
            if h.get('ask') and h['ask'] != 'otus' else '')
     if h.get('ask') == 'otus':                  # Ask opens the Otus panel, beside the search
         import otus_panel

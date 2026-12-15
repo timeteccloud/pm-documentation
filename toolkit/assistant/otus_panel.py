@@ -22,7 +22,7 @@ MARK = (Path(__file__).resolve().parent / 'otus-mark.svg').read_text(encoding='u
 # thinking dots), so it sits in the middle of a round avatar.
 MARK = MARK.replace('viewBox="5.5 8 318 224.5"', 'viewBox="16 42 208 178"', 1)
 
-SPARKLE = icon('sparkles')
+SPARKLE = icon('sparkle')
 
 
 def ask_button():
@@ -64,19 +64,19 @@ CSS = """
 background:var(--bg,#fff);border-left:1px solid var(--line,#e6e8ec);font-size:14px;color:var(--ink,#1d2330)}
 .otus[hidden]{display:none}
 body.otus-open{margin-right:420px}
-.otus-head{position:relative;flex:none;display:flex;align-items:center;gap:12px;height:76px;padding:0 14px 0 18px;background:var(--soft,#f6f7f9);border-bottom:1px solid var(--line,#e6e8ec)}
-.otus-av{position:relative;flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#e9eaf1}
-.otus-av svg{display:block;width:32px;height:auto}
-.otus-dot{position:absolute;right:-1px;bottom:1px;width:12px;height:12px;border-radius:50%;background:#16a34a;border:2px solid var(--soft,#f6f7f9)}
+.otus-head{position:relative;flex:none;display:flex;align-items:center;gap:10px;height:64px;padding:0 14px 0 16px;background:var(--soft,#f6f7f9);border-bottom:1px solid var(--line,#e6e8ec)}
+.otus-av{position:relative;flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#e9eaf1}
+.otus-av svg{display:block;width:28px;height:auto}
+.otus-dot{position:absolute;right:-1px;bottom:0;width:11px;height:11px;border-radius:50%;background:#16a34a;border:2px solid var(--soft,#f6f7f9)}
 .otus-title{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
-.otus-title b{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600}
-.otus-title small{font-size:13px;color:var(--muted,#5d6472)}
+.otus-title b{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600}
+.otus-title small{font-size:12.5px;color:var(--muted,#5d6472)}
 .otus-beta{padding:1px 6px;border:1px solid var(--line-strong,#d5d8de);border-radius:5px;background:var(--bg,#fff);font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink,#1d2330)}
 .otus-tools{display:flex;gap:4px}
 .otus-x{width:34px;height:34px;border:0;border-radius:8px;background:none;color:var(--ink,#1d2330);cursor:pointer;display:grid;place-items:center}
 .otus-x:hover,.otus-x[aria-expanded="true"]{background:#e9eaf1}
 .otus-x svg{width:19px;height:19px}
-.otus-pop{position:absolute;top:66px;right:14px;z-index:2;width:240px;padding:14px 16px;background:var(--bg,#fff);border:1px solid var(--line,#e6e8ec);border-radius:10px;box-shadow:0 12px 32px rgba(16,24,40,.14);font-size:13px;color:var(--muted,#5d6472)}
+.otus-pop{position:absolute;top:58px;right:14px;z-index:2;width:240px;padding:14px 16px;background:var(--bg,#fff);border:1px solid var(--line,#e6e8ec);border-radius:10px;box-shadow:0 12px 32px rgba(16,24,40,.14);font-size:13px;color:var(--muted,#5d6472)}
 .otus-pop[hidden]{display:none}
 .otus-pop p{margin:0}
 .otus-body{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;padding:24px 20px 12px}

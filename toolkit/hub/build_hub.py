@@ -120,7 +120,7 @@ def topbar_acts(product):
     login = product.setting('user_guide_header', 'login')
     out = ''
     if ask:
-        out += f'<a class="btn ask" href="{html.escape(ask)}">{icon("sparkles")}Ask</a>'
+        out += f'<a class="btn ask" href="{html.escape(ask)}">{icon("sparkle")}Ask</a>'
     if login:
         out += f'<a class="btn login" href="{html.escape(login)}">Log In</a>'
     return out
