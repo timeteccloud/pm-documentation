@@ -279,9 +279,10 @@ def _toc_from(content):
     if not m:
         return []
     items = []
-    for a in re.finditer(r'<a href="#([^"]+)"(?: class="(sub2?)")?><span class="k">([^<]*)</span>(.*?)</a>', m.group(1)):
+    # A heading's number (<span class="k">) is optional.
+    for a in re.finditer(r'<a href="#([^"]+)"(?: class="(sub2?)")?>(?:<span class="k">([^<]*)</span>)?(.*?)</a>', m.group(1)):
         href, cls, k, t = a.groups()
-        items.append((href, f'{k} {t}'.strip(), {'': 0, None: 0, 'sub': 1, 'sub2': 2}[cls]))
+        items.append((href, f'{k or ""} {t}'.strip(), {'': 0, None: 0, 'sub': 1, 'sub2': 2}[cls]))
     return items
 
 

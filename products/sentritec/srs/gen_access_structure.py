@@ -319,7 +319,7 @@ SECTIONS = [
 building blocks, linked in order:</p>
 <ul class="body" style="margin-top:4px">
 <li><b>Users</b> — everyone who needs to get through a door. Each user holds credentials
-(<a href="#s2">section 2</a>) and may have a validity period.</li>
+(see <a href="#s2">How Users Get Access</a>) and may have a validity period.</li>
 <li><b>User groups</b> — named sets of users. A user can join more than one.</li>
 <li><b>Access levels</b> — named bundles of doors plus a schedule. A group is assigned one
 or more access levels; this is the only way doors are granted.</li>
@@ -354,7 +354,7 @@ them — no door was granted to him directly.</p>
 '''),
 
     ('s2', '2', 'How Users Get Access', 'How does a person get in?', f'''
-<p class="body">The structure in <a href="#s1">section 1</a> decides <i>which</i> doors a user may
+<p class="body">The structure in <a href="#s1">Access Control Structure</a> decides <i>which</i> doors a user may
 open. To actually open one, the user presents a <b>credential</b> they hold: a PIN, a keycard,
 their face, or the Sentritec Pass app (remote or Bluetooth unlock). A user without a credential
 opens nothing, whatever groups they are in.</p>
@@ -411,7 +411,7 @@ door opens only when all three pass:</p>
 <li>The user holds a credential the door&rsquo;s device requires.</li>
 <li>Today falls within the user&rsquo;s validity period, if one is set.</li>
 <li>The schedules allow this moment — the door&rsquo;s own schedule and the access
-level&rsquo;s schedule (<a href="#s5">section 5</a>).</li>
+level&rsquo;s schedule (see <a href="#s5">Schedules</a>).</li>
 </ul>
 <div class="example"><div class="ex-title">Example</div>
 <p class="body">On Tuesday at 10:00 Ali taps his keycard at the Finance Office and the door
@@ -423,7 +423,7 @@ on the same door is refused.</p>
 
     ('s4', '4', 'Door States', 'What state is a door in?', f'''
 <p class="body">A door is always in exactly one state, set by its door schedule
-(<a href="#s5">section 5</a>) through the week:</p>
+(see <a href="#s5">Schedules</a>) through the week:</p>
 <ul class="body" style="margin-top:4px">
 <li><b>Access Controlled</b> — the door is locked; a valid credential unlocks it. This is the default state.</li>
 <li><b>Unlocked</b> — the door is open; anyone can walk through, no credential needed. This is also called free passage.</li>
@@ -448,7 +448,7 @@ Access Controlled in the early morning and evening, and Locked overnight. For Al
 different questions:</p>
 <ul class="body" style="margin-top:4px">
 <li>A <b>door schedule</b> controls how the physical door behaves — the state it is in
-throughout the day (<a href="#s4">section 4</a>).</li>
+throughout the day (see <a href="#s4">Door States</a>).</li>
 <li>An <b>access level schedule</b> controls when users and groups may use their credentials
 to unlock access-controlled doors. Its intervals are <b>Access Granted</b> and <b>No Access</b>.</li>
 </ul>
@@ -613,7 +613,7 @@ import html as _html
 gloss_dl = ''.join(f'<dt>{_html.escape(k)}</dt><dd>{_html.escape(v)}</dd>' for k, v in GLOSSARY)
 parts = [PAGE_HEAD.replace('{GLOSS_DL}', gloss_dl)]
 
-toc = ''.join(f'<a href="#{sid}"><span class="k">{num}</span>{title}</a>'
+toc = ''.join(f'<a href="#{sid}">{title}</a>'
               for sid, num, title, _, _ in SECTIONS)
 parts.append(f'''<header class="masthead">
 <h1>{DOC_TITLE}</h1>
@@ -624,7 +624,7 @@ parts.append(f'''<header class="masthead">
 
 for sid, num, title, question, body in SECTIONS:
     parts.append(f'''<section class="sec" id="{sid}">
-<h2><span class="num">{num}</span>{title}</h2>
+<h2>{title}</h2>
 <h3 class="q">{question}</h3>
 {body}
 </section>''')
@@ -634,7 +634,7 @@ bar = ['<div class="toc-bar" id="toc-bar"><div class="in">'
        '<button type="button" class="tb-close" id="tb-close" title="Hide contents bar" aria-label="Hide contents bar">\u00d7</button>'
        '<span class="lbl">Contents</span>']
 for sid, num, title, _q, _b in SECTIONS:
-    bar.append(f'<a href="#{sid}"><span class="k">{num}</span>{title}</a>')
+    bar.append(f'<a href="#{sid}">{title}</a>')
 bar.append('</div></div>')
 parts.append(''.join(bar))
 parts.append('''<div class="page-badge" id="page-badge" aria-hidden="true">Page 1</div>

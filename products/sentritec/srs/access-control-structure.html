@@ -427,24 +427,24 @@ body.rev-docked .layout{grid-template-columns:256px minmax(0,780px)}
 <div class="layout">
 <nav class="side" aria-label="Software requirement specifications"><p class="nav-section">Concepts</p><a href="access-control-structure.html" class="on" aria-current="page">Access Control Structure</a><p class="nav-section">User Admin Portal</p><a href="org-admin-dashboard-srs.html">Dashboard SRS</a><a href="org-admin-sites-srs.html">Sites SRS</a><div class="nav-parent"><a href="org-admin-users-srs.html">Users &amp; User Groups SRS</a><button type="button" class="nav-toggle" aria-expanded="false" aria-label="Show or hide its versions"></button></div><div class="nav-kids" hidden><a href="org-admin-users-srs.html">v0.2 (latest)</a><a href="org-admin-users-srs.v0.1.html">v0.1</a></div><div class="nav-parent"><a href="org-admin-admins-roles-srs.html">Admins, Roles &amp; Permissions SRS</a><button type="button" class="nav-toggle" aria-expanded="false" aria-label="Show or hide its versions"></button></div><div class="nav-kids" hidden><a href="org-admin-admins-roles-srs.html">v0.2 (latest)</a><a href="org-admin-admins-roles-srs.v0.1.html">v0.1</a></div><a href="org-admin-doors-access-levels-srs.html">Doors &amp; Access Levels SRS</a><a href="org-admin-schedules-srs.html">Schedules SRS</a><a href="org-admin-roll-call-srs.html">Roll Call SRS</a></nav>
 <main class="srs-main srs-scope">
-<div class="crumbs-row"><p class="crumbs"><span>SRS</span><span>Concepts</span></p></div>
+<div class="crumbs-row"><p class="crumbs"><span>SRS</span><span>Concepts</span></p><span class="srs-scope crumb-acts"><button type="button" class="gloss-btn rev-btn" id="revBtn" data-ver="v0.1" data-count="6" aria-expanded="false" aria-controls="revPanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3.5 4v4.5H8"/><path d="M12 7.5V12l3 2"/></svg><span>Revision history</span><span class="rev-count" title="6 change(s) in v0.1">6</span></button></span></div>
 <div class="wrap">
 
 <header class="masthead">
 <h1>ST011026-4 - SentriTec One - (Access Control Structure) Primer</h1>
-<p class="meta-line">Last Updated 20/11/2026, 08:58 AM &middot; Siti Aisyah</p>
+<p class="meta-line">Last Updated 15/12/2026, 01:52 PM &middot; Siti Aisyah</p>
 <p class="lede">How access control works in Sentritec One — who gets access, how doors open, and the schedules behind them. Each module&rsquo;s SRS carries the full detail.</p>
-<nav class="toc" aria-label="Table of Contents"><div class="toc-title">Table of Contents</div><a href="#s1"><span class="k">1</span>Access Control Structure</a><a href="#s2"><span class="k">2</span>How Users Get Access</a><a href="#s3"><span class="k">3</span>When &amp; Where Users Can Unlock Doors</a><a href="#s4"><span class="k">4</span>Door States</a><a href="#s5"><span class="k">5</span>Schedules</a></nav>
+<nav class="toc" aria-label="Table of Contents"><div class="toc-title">Table of Contents</div><a href="#s1">Access Control Structure</a><a href="#s2">How Users Get Access</a><a href="#s3">When &amp; Where Users Can Unlock Doors</a><a href="#s4">Door States</a><a href="#s5">Schedules</a><a href="#changelog"><span class="k">A</span>Revision history</a></nav>
 </header>
 <section class="sec" id="s1">
-<h2><span class="num">1</span>Access Control Structure</h2>
+<h2><del class="chg-del" id="chg-s1">1</del> Access Control Structure</h2>
 <h3 class="q">How is access organised?</h3>
 
 <p class="body">Access is never granted one person to one door. It is always granted through four
 building blocks, linked in order:</p>
 <ul class="body" style="margin-top:4px">
 <li><b>Users</b> — everyone who needs to get through a door. Each user holds credentials
-(<a href="#s2">section 2</a>) and may have a validity period.</li>
+<del class="chg-del">(</del> <mark class="chg">(see </mark><a href="#s2"><del class="chg-del">section 2</del> <mark class="chg">How Users Get Access</mark></a>) and may have a validity period.</li>
 <li><b>User groups</b> — named sets of users. A user can join more than one.</li>
 <li><b>Access levels</b> — named bundles of doors plus a schedule. A group is assigned one
 or more access levels; this is the only way doors are granted.</li>
@@ -479,10 +479,10 @@ them — no door was granted to him directly.</p>
 
 </section>
 <section class="sec" id="s2">
-<h2><span class="num">2</span>How Users Get Access</h2>
+<h2><del class="chg-del" id="chg-s2">2</del> How Users Get Access</h2>
 <h3 class="q">How does a person get in?</h3>
 
-<p class="body">The structure in <a href="#s1">section 1</a> decides <i>which</i> doors a user may
+<p class="body">The structure in <a href="#s1"><del class="chg-del">section 1</del> <mark class="chg">Access Control Structure</mark></a> decides <i>which</i> doors a user may
 open. To actually open one, the user presents a <b>credential</b> they hold: a PIN, a keycard,
 their face, or the Sentritec Pass app (remote or Bluetooth unlock). A user without a credential
 opens nothing, whatever groups they are in.</p>
@@ -520,7 +520,7 @@ grants, but that he cannot open:</p>
 
 </section>
 <section class="sec" id="s3">
-<h2><span class="num">3</span>When &amp; Where Users Can Unlock Doors</h2>
+<h2><del class="chg-del" id="chg-s3">3</del> When &amp; Where Users Can Unlock Doors</h2>
 <h3 class="q">When and where does a credential work?</h3>
 
 <p class="body"><b>Where</b>: a user may open only the doors that their
@@ -542,7 +542,7 @@ door opens only when all three pass:</p>
 <li>The user holds a credential the door&rsquo;s device requires.</li>
 <li>Today falls within the user&rsquo;s validity period, if one is set.</li>
 <li>The schedules allow this moment — the door&rsquo;s own schedule and the access
-level&rsquo;s schedule (<a href="#s5">section 5</a>).</li>
+level&rsquo;s schedule <del class="chg-del" id="chg-fig-5">(</del> <mark class="chg">(see </mark><a href="#s5"><del class="chg-del">section 5</del> <mark class="chg">Schedules</mark></a>).</li>
 </ul>
 <div class="example"><div class="ex-title">Example</div>
 <p class="body">On Tuesday at 10:00 Ali taps his keycard at the Finance Office and the door
@@ -553,11 +553,11 @@ on the same door is refused.</p>
 
 </section>
 <section class="sec" id="s4">
-<h2><span class="num">4</span>Door States</h2>
+<h2><del class="chg-del" id="chg-s4">4</del> Door States</h2>
 <h3 class="q">What state is a door in?</h3>
 
 <p class="body">A door is always in exactly one state, set by its door schedule
-(<a href="#s5">section 5</a>) through the week:</p>
+<del class="chg-del">(</del> <mark class="chg">(see </mark><a href="#s5"><del class="chg-del">section 5</del> <mark class="chg">Schedules</mark></a>) through the week:</p>
 <ul class="body" style="margin-top:4px">
 <li><b>Access Controlled</b> — the door is locked; a valid credential unlocks it. This is the default state.</li>
 <li><b>Unlocked</b> — the door is open; anyone can walk through, no credential needed. This is also called free passage.</li>
@@ -578,14 +578,14 @@ Access Controlled in the early morning and evening, and Locked overnight. For Al
 
 </section>
 <section class="sec" id="s5">
-<h2><span class="num">5</span>Schedules</h2>
+<h2><del class="chg-del" id="chg-s5">5</del> Schedules</h2>
 <h3 class="q">Which schedule does what?</h3>
 
 <p class="body">Two kinds of schedule are written in the same week grid, but they answer
 different questions:</p>
 <ul class="body" style="margin-top:4px">
 <li>A <b>door schedule</b> controls how the physical door behaves — the state it is in
-throughout the day (<a href="#s4">section 4</a>).</li>
+throughout the day <del class="chg-del">(</del> <mark class="chg">(see </mark><a href="#s4"><del class="chg-del">section 4</del> <mark class="chg">Door States</mark></a>).</li>
 <li>An <b>access level schedule</b> controls when users and groups may use their credentials
 to unlock access-controlled doors. Its intervals are <b>Access Granted</b> and <b>No Access</b>.</li>
 </ul>
@@ -603,9 +603,10 @@ from 09:00 to 18:00, the hours where both schedules allow it.</p>
 <figure class="fig" id="fig-8"><div class="canvas"><svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The door schedule sets the door state; the access level schedule sets when the permission works; a credential opens the door only where both allow it" font-family="IBM Plex Sans, sans-serif" style="min-width:0"><text x="40" y="36" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1.5" fill="#6E6B66">DOOR SCHEDULE</text><rect x="40.0" y="46" width="226.7" height="40" fill="#FEE2E2" stroke="#EF4444" stroke-width="1.4"/><text x="153.3" y="70.0" text-anchor="middle" font-size="11.5" fill="#EF4444" font-weight="600">Locked</text><rect x="266.7" y="46" width="340.0" height="40" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.4"/><text x="436.7" y="70.0" text-anchor="middle" font-size="11.5" fill="#9CA3AF" font-weight="600">Access Controlled</text><rect x="606.7" y="46" width="113.3" height="40" fill="#FEE2E2" stroke="#EF4444" stroke-width="1.4"/><text x="663.3" y="70.0" text-anchor="middle" font-size="11.5" fill="#EF4444" font-weight="600">Locked</text><text x="40" y="114" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1.5" fill="#6E6B66">ACCESS LEVEL SCHEDULE</text><rect x="40.0" y="124" width="255.0" height="40" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.4"/><text x="167.5" y="148.0" text-anchor="middle" font-size="11.5" fill="#9CA3AF" font-weight="600">No Access</text><rect x="295.0" y="124" width="255.0" height="40" fill="#D1FAE5" stroke="#10B981" stroke-width="1.4"/><text x="422.5" y="148.0" text-anchor="middle" font-size="11.5" fill="#10B981" font-weight="600">Access Granted</text><rect x="550.0" y="124" width="170.0" height="40" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.4"/><text x="635.0" y="148.0" text-anchor="middle" font-size="11.5" fill="#9CA3AF" font-weight="600">No Access</text><rect x="295.0" y="38" width="255.0" height="134" fill="none" stroke="#DC2626" stroke-width="2.5" rx="6"/><text x="422.5" y="196" text-anchor="middle" font-size="11.5" fill="#DC2626" font-weight="600">Ali’s credential works here — 09:00–18:00, where both schedules allow it</text><text x="40.0" y="226" text-anchor="middle" font-size="10.5" fill="#6E6B66">00:00</text><text x="266.7" y="226" text-anchor="middle" font-size="10.5" fill="#6E6B66">08:00</text><text x="550.0" y="226" text-anchor="middle" font-size="10.5" fill="#6E6B66">18:00</text><text x="606.7" y="226" text-anchor="middle" font-size="10.5" fill="#6E6B66">20:00</text><text x="720.0" y="226" text-anchor="middle" font-size="10.5" fill="#6E6B66">24:00</text></svg></div><figcaption><b>Figure 8</b> — the door schedule and the access level schedule — a credential works only where both allow it</figcaption></figure>
 
 </section>
+<section class="sec" id="changelog"><h2><span class="num">A</span>Revision history</h2><p class="body">Every change since this document was confirmed, newest first. In the current version, added or changed words are <mark class="chg chg-key">highlighted</mark>, and removed words are <del class="chg-del chg-key">struck through</del>.</p><p class="rev-ver">v0.1</p><div style="overflow-x:auto"><table class="sub rev"><thead><tr><th>Date</th><th>Changed</th><th>Note</th></tr></thead><tbody><tr id="chg-1"><td>15/12/2026, 01:52 PM</td><td><a href="#s1">Access Control Structure How is access organised? Access is never granted one pe</a></td><td><ul class="rev-points"><li>Section numbers removed</li><li>references to other sections now name the section</li></ul></td></tr><tr><td>15/12/2026, 01:52 PM</td><td><a href="#s2">How Users Get Access How does a person get in? The structure in Access Control S</a></td><td><ul class="rev-points"><li>Section numbers removed</li><li>references to other sections now name the section</li></ul></td></tr><tr><td>15/12/2026, 01:52 PM</td><td><a href="#s3">When &amp; Where Users Can Unlock Doors When and where does a credential work? Where</a></td><td><ul class="rev-points"><li>Section numbers removed</li><li>references to other sections now name the section</li></ul></td></tr><tr><td>15/12/2026, 01:52 PM</td><td><a href="#fig-5">Figure 5</a></td><td><ul class="rev-points"><li>Section numbers removed</li><li>references to other sections now name the section</li></ul></td></tr><tr><td>15/12/2026, 01:52 PM</td><td><a href="#s4">Door States What state is a door in? A door is always in exactly one state, set </a></td><td><ul class="rev-points"><li>Section numbers removed</li><li>references to other sections now name the section</li></ul></td></tr><tr><td>15/12/2026, 01:52 PM</td><td><a href="#s5">Schedules Which schedule does what? Two kinds of schedule are written in the sam</a></td><td><ul class="rev-points"><li>Section numbers removed</li><li>references to other sections now name the section</li></ul></td></tr></tbody></table></div></section>
 </div>
 </main>
-<aside class="rail"><nav class="toc" aria-label="On this page"><p><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2 4h1M2 8h1M2 12h1M6 4h8M6 8h8M6 12h8"/></svg>On this page</p><ul><li><a href="#s1">1 Access Control Structure</a></li><li><a href="#s2">2 How Users Get Access</a></li><li><a href="#s3">3 When &amp; Where Users Can Unlock Doors</a></li><li><a href="#s4">4 Door States</a></li><li><a href="#s5">5 Schedules</a></li></ul></nav>
+<aside class="rail"><nav class="toc" aria-label="On this page"><p><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2 4h1M2 8h1M2 12h1M6 4h8M6 8h8M6 12h8"/></svg>On this page</p><ul><li><a href="#s1">Access Control Structure</a></li><li><a href="#s2">How Users Get Access</a></li><li><a href="#s3">When &amp; Where Users Can Unlock Doors</a></li><li><a href="#s4">Door States</a></li><li><a href="#s5">Schedules</a></li><li><a href="#changelog">A Revision history</a></li></ul></nav>
 </aside>
 </div>
 <script>var GUIDES=[{"t": "Access Control Structure", "u": "access-control-structure.html", "s": "How access control fits together: the chain, credentials, unlock checks, door states and schedules.", "h": []}, {"t": "Dashboard SRS", "u": "org-admin-dashboard-srs.html", "s": "Software Requirement Specification for the organization admin dashboard.", "h": []}, {"t": "Sites SRS", "u": "org-admin-sites-srs.html", "s": "Software Requirement Specification for the Sites module: sites, buildings, floors, floor plans and door placement.", "h": []}, {"t": "Users & User Groups SRS", "u": "org-admin-users-srs.html", "s": "Software Requirement Specification for the Users module: the user list, adding and importing users, credentials, invitations, bulk actions, and user groups.", "h": []}, {"t": "Admins, Roles & Permissions SRS", "u": "org-admin-admins-roles-srs.html", "s": "Software Requirement Specification for portal admins and admin roles: adding admins, writing a role, the permission catalogue, and assigning roles.", "h": []}, {"t": "Doors & Access Levels SRS", "u": "org-admin-doors-access-levels-srs.html", "s": "Software Requirement Specification for the Doors / Access Levels page: doors and remote unlock, access levels, and lockdown scenarios.", "h": []}, {"t": "Schedules SRS", "u": "org-admin-schedules-srs.html", "s": "Software Requirement Specification for the Schedules page: door schedules, the door and access exceptions that change the hours on chosen dates, and the holiday calendars an exception can take its dates from.", "h": []}, {"t": "Roll Call SRS", "u": "org-admin-roll-call-srs.html", "s": "Software Requirement Specification for Reports → Roll Call: roll call templates, starting a roll call, its report of who is Safe or Unknown, Mark Safe, ending and exporting a roll call.", "h": []}];
@@ -673,7 +674,7 @@ document.addEventListener('click', function(e){
   Object.keys(byId).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
 })();
 </script>
-<div class="srs-scope">
+<style>mark.chg{background:#FFE9A8;color:inherit;padding:0 1px;border-radius:2px}del.chg-del{color:#B42318;text-decoration:line-through;text-decoration-color:#B42318}table.rev td:first-child{width:22%;white-space:nowrap}table.rev td:nth-child(2){width:30%}.rev-ver{margin:18px 0 6px;font-weight:600;color:var(--ink)}a.rev-btn{text-decoration:none}.rev-count{display:inline-block;min-width:18px;margin-left:6px;padding:0 5px;border-radius:9px;background:#FFF1D6;border:1px solid #F0D49B;color:#7A4B00;font-size:11px;line-height:16px;text-align:center}:root{--rev-rail:420px}#revPanel{position:fixed;top:0;right:0;bottom:0;z-index:90;width:min(var(--rev-rail),100vw);max-height:none;margin:0;padding:0 20px 28px;border:0;border-left:1px solid #e6e8ec;border-radius:0;overflow:auto;box-shadow:none;animation:revIn .22s cubic-bezier(.2,.7,.3,1) both}@keyframes revIn{from{transform:translateX(28px);opacity:0}to{transform:none;opacity:1}}.rev-head{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:10px;height:64px;margin:0 -20px;padding:0 14px 0 16px;background:#f6f7f9;border-bottom:1px solid #e6e8ec}.rev-ico{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:#e9eaf1;color:var(--ink)}.rev-ico svg{width:19px;height:19px}.rev-title{flex:1;min-width:0}.rev-title b{display:block;font-size:15px;font-weight:600;color:var(--ink)}.rev-title small{display:block;margin-top:1px;font-size:12.5px;color:var(--muted)}.rev-x{display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:8px;background:none;color:var(--ink);cursor:pointer}.rev-x svg{width:19px;height:19px}.rev-x:hover{background:#e9eaf1}.rev-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 -20px;padding:10px 20px;border-bottom:1px solid var(--rule)}.rev-key{display:flex;gap:14px;margin:0;font-size:12px;color:var(--muted)}.rev-key mark,.rev-key del{margin-right:3px;font-size:12px}.rev-show{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-soft);cursor:pointer}.rev-show input{appearance:none;-webkit-appearance:none;position:relative;width:30px;height:18px;margin:0;border-radius:9px;background:#D5D3CD;cursor:pointer;transition:background .15s}.rev-show input::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform .15s}.rev-show input:checked{background:var(--chrome,#454B6B)}.rev-show input:checked::after{transform:translateX(12px)}.rev-show input:focus-visible{outline:2px solid var(--chrome-soft,#8389B5);outline-offset:2px}.rev-pver{margin:20px 0 10px;font:600 11px/1 "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.rev-group{position:relative;margin:0 0 6px 5px;padding:0 0 4px 18px;border-left:2px solid var(--rule)}.rev-at{position:relative;margin:0 0 6px;font-size:12px;color:var(--muted)}.rev-at::before{content:"";position:absolute;left:-25px;top:3px;width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid var(--chrome-soft,#8389B5)}.rev-item{position:relative;display:block;margin:0 0 8px;padding:10px 30px 10px 12px;border:1px solid var(--rule);border-radius:10px;background:#fff;color:var(--ink);text-decoration:none;transition:border-color .15s,background .15s}.rev-chev{position:absolute;right:9px;top:50%;margin-top:-9px;color:var(--chrome,#454B6B);opacity:0;transform:translateX(-3px);transition:opacity .15s,transform .15s}a.rev-item:hover .rev-chev,a.rev-item:focus-visible .rev-chev{opacity:1;transform:none}a.rev-item:hover{border-color:var(--chrome-soft,#8389B5);background:#FAFAFC}.rev-item b{display:block;font-size:13px;font-weight:600;color:var(--chrome,#454B6B)}.rev-item span{display:block;margin-top:3px;font-size:12.8px;line-height:1.5;color:var(--ink-soft)}.rev-points{margin:0;padding-left:18px}.rev-points li+li{margin-top:2px}body.rev-docked{margin-right:var(--rev-rail)}body.rev-docked .toc-bar,body.rev-docked .lightbox{right:var(--rev-rail)}body.rev-docked .gloss-fab,body.rev-docked .zoom-ctl{right:calc(var(--rev-rail) + 18px)}body.ai-docked #revPanel{right:var(--ai-rail,440px)}body.ai-docked.rev-docked{margin-right:calc(var(--ai-rail,440px) + var(--rev-rail))}body.ai-docked.rev-docked .toc-bar,body.ai-docked.rev-docked .lightbox{right:calc(var(--ai-rail,440px) + var(--rev-rail))}body.ai-docked.rev-docked .gloss-fab,body.ai-docked.rev-docked .zoom-ctl{right:calc(var(--ai-rail,440px) + var(--rev-rail) + 18px)}@media (max-width:900px){body.rev-docked,body.ai-docked.rev-docked{margin-right:0}body.rev-docked .toc-bar,body.rev-docked .lightbox{right:0}body.ai-docked #revPanel{right:0}}@media screen{#changelog,.toc a[href="#changelog"]{display:none}}@media print{#revPanel,.rev-btn{display:none!important}body.rev-docked{margin-right:0}}.rev-hidden del.chg-del:not(.chg-key){display:none}.rev-hidden mark.chg:not(.chg-key){background:none;padding:0}@keyframes revFlash{0%,40%{box-shadow:0 0 0 3px #F0D49B;background-color:#FFF8E8}100%{box-shadow:0 0 0 3px transparent}}.rev-flash{animation:revFlash 2.2s ease-out;border-radius:4px}</style><div class="srs-scope">
 <div class="page-badge" id="page-badge" aria-hidden="true">Page 1</div>
 <div class="lightbox" id="lightbox" hidden></div>
 <script>
@@ -721,7 +722,65 @@ document.getElementById('zoom-val').addEventListener('click',function(){z=1;appl
 apply();
 })();
 </script>
-</div>
+<aside class="gloss-panel rev-panel" id="revPanel" aria-label="Revision history" hidden><div class="rev-head"><span class="rev-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3.5 4v4.5H8"/><path d="M12 7.5V12l3 2"/></svg></span><div class="rev-title"><b>Revision history</b><small>6 changes in v0.1</small></div><button type="button" class="rev-x" id="revX" aria-label="Close revision history" title="Close panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/><path d="m8 9 3 3-3 3"/></svg></button></div><div class="rev-bar"><p class="rev-key"><span><mark class="chg chg-key">Aa</mark> Added or changed</span><span><del class="chg-del chg-key">Aa</del> Removed</span></p><label class="rev-show"><span>Show on page</span><input type="checkbox" role="switch" id="revShow" checked></label></div><p class="rev-pver">v0.1</p><div class="rev-group"><p class="rev-at">15/12/2026, 01:52 PM</p><a class="rev-item" href="#s1"><b>Access Control Structure How is access organised? Access is never granted one pe</b><span><ul class="rev-points"><li>Section numbers removed</li><li>references to other sections now name the section</li></ul></span><svg class="rev-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a><a class="rev-item" href="#s2"><b>How Users Get Access How does a person get in? The structure in Access Control S</b><span><ul class="rev-points"><li>Section numbers removed</li><li>references to other sections now name the section</li></ul></span><svg class="rev-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a><a class="rev-item" href="#s3"><b>When &amp; Where Users Can Unlock Doors When and where does a credential work? Where</b><span><ul class="rev-points"><li>Section numbers removed</li><li>references to other sections now name the section</li></ul></span><svg class="rev-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a><a class="rev-item" href="#fig-5"><b>Figure 5</b><span><ul class="rev-points"><li>Section numbers removed</li><li>references to other sections now name the section</li></ul></span><svg class="rev-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a><a class="rev-item" href="#s4"><b>Door States What state is a door in? A door is always in exactly one state, set </b><span><ul class="rev-points"><li>Section numbers removed</li><li>references to other sections now name the section</li></ul></span><svg class="rev-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a><a class="rev-item" href="#s5"><b>Schedules Which schedule does what? Two kinds of schedule are written in the sam</b><span><ul class="rev-points"><li>Section numbers removed</li><li>references to other sections now name the section</li></ul></span><svg class="rev-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></div></aside><script>
+(function(){
+  var b=document.getElementById('revBtn'),p=document.getElementById('revPanel');
+  if(!b||!p)return;
+  function set(open){b.setAttribute('aria-expanded',open?'true':'false');p.hidden=!open;
+    document.body.classList.toggle('rev-docked',open);}   /* the page makes room, like Otus docked */
+  document.getElementById('revX').addEventListener('click',function(){set(false);b.focus();});
+  /* Show changes: this reader's choice only, remembered per page and version. */
+  var sw=document.getElementById('revShow'),key='srs.revhide:'+location.pathname+':'+(b.getAttribute('data-ver')||'');
+  function show(on){document.documentElement.classList.toggle('rev-hidden',!on);sw.checked=on;}
+  try{show(localStorage.getItem(key)!=='1');}catch(e){show(true);}
+  sw.addEventListener('change',function(){show(sw.checked);try{sw.checked?localStorage.removeItem(key):localStorage.setItem(key,'1');}catch(e){}});
+  /* Inside the docs hub the panel opens at the window's right edge, like Otus:
+     the hub shows it, and sends clicks and the switch back here. */
+  var hub=false;try{hub=window.self!==window.top;}catch(_){hub=true;}
+  var css=document.getElementById('revCss');
+  if(hub){
+    /* The hub header has the button and the panel: hand the history over. */
+    b.style.display='none';
+    parent.postMessage({sentritecRev:'avail',html:p.innerHTML,css:css?css.textContent:'',show:sw.checked,
+                        count:+(b.getAttribute('data-count')||0)},'*');
+  }
+  b.addEventListener('click',function(e){e.stopPropagation();set(p.hidden);});
+  window.addEventListener('message',function(e){
+    var d=e.data;if(!d||e.source!==parent)return;
+    if(d.sentritecRevGo){var t=document.getElementById(d.sentritecRevGo);if(t)go(t);}
+    if(typeof d.sentritecRevShow==='boolean'){show(d.sentritecRevShow);
+      try{d.sentritecRevShow?localStorage.removeItem(key):localStorage.setItem(key,'1');}catch(_){}}
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden){set(false);b.focus();}});
+  /* Go to a changed part. Screenshots above it load lazily and would push it
+     away after the jump, so load them first and settle the position again. */
+  function go(t){
+    /* The first highlighted change in the part, not the part's heading. */
+    var hit=document.getElementById('chg-'+t.id);
+    var box=hit?(hit.closest('tr,li,p,dd,figcaption')||hit):(t.closest('tr,.entity,figure,h2,h3,h4')||t);
+    var bar=document.getElementById('toc-bar'),off=Math.max((bar&&bar.offsetHeight||0)+24,window.innerHeight*0.3);
+    function place(){window.scrollTo(0,box.getBoundingClientRect().top+window.scrollY-off);}
+    var imgs=[].slice.call(document.images).filter(function(i){
+      return i.compareDocumentPosition(box)&Node.DOCUMENT_POSITION_FOLLOWING;});
+    imgs.forEach(function(i){i.loading='eager';});
+    place();
+    var left=imgs.filter(function(i){return !i.complete;});
+    left.forEach(function(i){i.addEventListener('load',place,{once:true});});
+    setTimeout(place,400);setTimeout(place,1200);
+    box.classList.remove('rev-flash');void box.offsetWidth;box.classList.add('rev-flash');
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('#revPanel a[href^="#"],#changelog a[href^="#"]');
+    if(!a)return;
+    var t=document.getElementById(a.getAttribute('href').slice(1));
+    if(!t)return;
+    e.preventDefault();
+    if(window.innerWidth<=900)set(false);   /* the panel overlays narrow screens, so get it out of the way */
+    try{history.replaceState(null,'',a.getAttribute('href'));}catch(_){}
+    go(t);
+  });
+})();
+</script></div>
 <aside class="otus" id="otus" aria-label="Otus, the docs assistant" hidden>
 <div class="otus-head"><span class="otus-av"><svg xmlns="http://www.w3.org/2000/svg" viewBox="16 42 208 178" fill="none" aria-hidden="true">
     <g transform="translate(12.0000 38.4975) scale(0.294416)">
