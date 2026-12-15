@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """
-Capture Sentritec's user guide screenshots.
+Capture a product's user guide screenshots from its prototype's build. Copy
+this file unchanged into products/<product>/user-guide/ while the product has
+no live app; live shots are captured in the browser instead.
 
 Each guide's shot list is in shots/<guide>.py (shared helpers in
 shots/_helpers.py). The engine is shared: toolkit/screenshots/capture.py,
 headless Chrome over a static build of the prototype named in
-products/sentritec/product.yml.
+products/<product>/product.yml.
 
     (build the prototype: screenshots: prototype: in product.yml)
     python capture_guide_ui.py                           # every guide

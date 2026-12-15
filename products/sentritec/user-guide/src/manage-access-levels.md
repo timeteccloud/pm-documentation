@@ -11,7 +11,7 @@ checked: live
 
 ## Create an access level
 
-Create an access level to give user groups a set of doors, at the times it allows. Most organisations need three or four, for example All Staff, After Hours, Contractors and Facilities.
+Create an access level to give user groups a set of doors, at the times it allows. Most organisations need three or four, for example one for each floor and one for the facilities team.
 
 > **Important:** Prerequisites:
 > - The doors must already exist. See [Add a door](add-doors.html#add-a-door).

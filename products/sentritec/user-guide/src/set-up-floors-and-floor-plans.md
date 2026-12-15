@@ -81,7 +81,7 @@ Place doors on a floor plan once the floor's doors are added, so anyone looking 
    *A pin with the door's number appears there, the door changes to **Placed**, and the next door not placed is highlighted.*
 5. Repeat step 4 for each door.
 
-   ![The Manage doors dialog for Level 8, with two doors placed on the plan](ui/manage-sites-buildings-and-floors/place-doors-on-a-floor-plan/04-manage-doors-dialog.webp)
+   ![The Manage doors dialog for Level 8 — HR & People Ops, with HR & People Ops Entrance placed on the plan](ui/manage-sites-buildings-and-floors/place-doors-on-a-floor-plan/04-manage-doors-dialog.webp)
 
 6. Click **Save**.
 

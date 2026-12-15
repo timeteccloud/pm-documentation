@@ -96,3 +96,4 @@ A correction from the owner is a lesson: "Updating these rules" in
 | `assets/template-concept.md` | The concept page (`How … works`) a section's explanation starts from |
 | `assets/template-preview.html` | What `template.md` looks like built. Rebuild it with `python toolkit/user-guide/build_template_preview.py` after changing the template, the builder or the look |
 | `assets/house-style.example.md` | The house style a new product starts from |
+| `assets/capture_guide_ui.py` | Captures a guide's screenshots from the prototype's build, while a product has no live app. Copied into `products/<product>/user-guide/` |

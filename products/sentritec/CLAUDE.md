@@ -213,9 +213,10 @@ hub's **User Guide** folder. Agents: `doc-writer`, `doc-proofreader`.
   (Sentritec's values) — read them before any guide edit, even one word.
 - Source: `products/sentritec/user-guide/src/<slug>.md`. Build: `python products/sentritec/user-guide/build_guides.py <slug>`
   (style gate included). Never edit a built `<slug>.html` by hand.
-- Screenshots: real, from `python products/sentritec/user-guide/capture_guide_ui.py <guide> [<task>]`,
-  into `ui/<guide>/<task>/` (a Getting started guide: `ui/<guide>/`). One shot list per
-  guide in `shots/<guide>.py`. The engine is shared (`toolkit/screenshots/`).
+- Screenshots: from the live portal, signed in to the demo organisation named under
+  `screenshots: live:` in `product.yml`, captured in the browser with every value the
+  screenshot rules list blurred first. Never from the prototype. They go into
+  `ui/<guide>/<task>/` (a Getting started guide: `ui/<guide>/`).
 - CSV templates: `python toolkit/user-guide/export_csv_templates.py products/sentritec`,
   from the list in `product.yml`.
 - Every label and result comes from the real product's code: the web portal

@@ -76,8 +76,10 @@ hub:
 
 # Optional. CSV templates the guides offer for download, copied from the code by
 #   python toolkit/user-guide/export_csv_templates.py products/<product>
-# source: a file inside the prototype repo; rows: the line that opens the array.
+# repo: a name under sources: (the prototype when left out; use a live repo once
+# the product is built); source: a file inside it; rows: the line that opens the array.
 csv_templates:
   - file: <name>_template.csv
-    source: <path inside the prototype repo to the file that holds it>
+    repo: <web>
+    source: <path inside that repo to the file that holds it>
     rows: const TEMPLATE_CSV = [

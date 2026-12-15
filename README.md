@@ -50,9 +50,10 @@ PDT/
    `toolkit/product.example.yml` and fill it in) and a `house-style/user-guide.md`
    for the product's own names (copy
    `.claude/skills/write-user-guide/assets/house-style.example.md`).
-2. For user guides, add `user-guide/src/` for the guides, `user-guide/shots/` for
-   the screenshot lists, and copy an existing product's `build_guides.py` and
-   `capture_guide_ui.py` unchanged.
+2. For user guides, add `user-guide/src/` for the guides and copy Sentritec's
+   `build_guides.py` unchanged. While the screenshots come from the prototype, also
+   add `user-guide/shots/` for the screenshot lists and copy
+   `.claude/skills/write-user-guide/assets/capture_guide_ui.py` unchanged.
 3. **Ask the product's owner whether to use the shared hub style or keep the
    product's own.** Shared: the product gets the same hub as every other product,
    and every later fix to the hub reaches it. Own: the product keeps its existing

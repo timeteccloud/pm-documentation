@@ -34,8 +34,8 @@ python toolkit/user-guide/export_csv_templates.py products/<product>
 python toolkit/notifications/build_list.py products/<product>
 ```
 
-A product's own `user-guide/build_guides.py` and `user-guide/capture_guide_ui.py`
-are short wrappers around these tools, so a product can also run them from its
+A product's own `user-guide/build_guides.py` (and `user-guide/capture_guide_ui.py`,
+while its shots come from the prototype) are short wrappers around these tools, so a product can also run them from its
 own folder.
 
 Each tool explains its options and input format at the top of its file.

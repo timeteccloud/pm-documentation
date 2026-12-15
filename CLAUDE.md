@@ -71,11 +71,12 @@ relative to this repo's root (the repos are cloned next to pm-documentation).
 - User guide rules are shared (`.claude/skills/write-user-guide/`); a product adds only
   its `house-style/user-guide.md`, copied from the skill's
   `assets/house-style.example.md`. A new product needs a `product.yml` (copied from
-  `toolkit/product.example.yml`), that house style, and in `user-guide/` its guides (`src/`), a shot list per guide (`shots/`) and
-  Sentritec's two short scripts, `build_guides.py` and `capture_guide_ui.py`,
-  copied unchanged. A shot list can import `CLICK_TEXT` and `CLICK` from the
-  shared engine (`from capture import CLICK_TEXT, CLICK`); `shots/_helpers.py`
-  is only for a product's own extra helpers and is optional.
+  `toolkit/product.example.yml`), that house style, and in `user-guide/` its guides (`src/`)
+  and Sentritec's `build_guides.py`, copied unchanged. While its screenshots come
+  from the prototype, it also keeps a shot list per guide (`shots/`) and the skill's
+  `assets/capture_guide_ui.py`, copied unchanged. A shot list can import `CLICK_TEXT`
+  and `CLICK` from the shared engine (`from capture import CLICK_TEXT, CLICK`);
+  `shots/_helpers.py` is only for a product's own extra helpers and is optional.
 - SRS writing rules and methods are shared (`.claude/skills/write-srs/references/`), and so is the
   page shell (`toolkit/srs/srs_engine.py`, `srs_page.py`). A product adds only its
   `house-style/srs.md` (its persona, reference FR, banned words, document status),
