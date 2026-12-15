@@ -7,7 +7,8 @@ the notifications that module sends.
 
 Reads products/<product>/notifications/notifications.json and writes one page
 per module beside it (notifications/<module>.html), in the product's theme
-colour (theme: brand in product.yml). It also writes the hub's entries for
+colour (theme: brand in product.yml), and the same list as an Excel file
+(notifications/<module>.xlsx) that the page's Export to Excel button downloads. It also writes the hub's entries for
 these pages (between the "Notifications" and "Others" comments in index.html),
 so the hub's sidebar lists the modules. Never edit the pages or those entries
 by hand: change the JSON and rebuild.
@@ -35,6 +36,7 @@ Each entry:
 """
 import datetime
 import html
+import io
 import json
 import re
 import subprocess
@@ -97,7 +99,11 @@ html,body{margin:0;background:#fff;color:var(--ink);font:14.5px/1.55 'Plus Jakar
 .crumbs{font-size:13px;color:var(--muted);margin:0 0 10px}
 .crumbs span+span::before{content:'›';margin:0 8px;color:#a0a6b0}
 h1{font-size:30px;line-height:1.2;margin:0 0 8px;letter-spacing:-.01em}
-.summary{color:var(--muted);font-size:13px;margin:0 0 22px}
+.summary{color:var(--muted);font-size:13px;margin:0}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px}
+.xl{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font-size:13px;font-weight:500;text-decoration:none;white-space:nowrap}
+.xl:hover{background:var(--brand-soft)}
+.xl svg{width:15px;height:15px;color:var(--muted)}
 .table-wrap{border:1px solid var(--line);border-radius:12px;overflow:auto}
 table{border-collapse:collapse;width:100%;min-width:900px;font-size:13.5px}
 thead th{background:var(--soft);text-align:left;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding:10px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
@@ -147,6 +153,59 @@ document.addEventListener('click',function(e){
 """
 
 
+# Lucide's sheet icon, for Export to Excel.
+XL_ICON = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
+           'stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/>'
+           '<path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 9v12"/></svg>')
+
+EXCEL_COLUMNS = [('ID', 12), ('Event', 34), ('Recipient', 24), ('Channel', 24), ('Title', 34),
+                 ('Message', 60), ('Email template', 24)]
+
+
+def excel_rows(items):
+    """The table's rows for Excel, in the page's order."""
+    return [[n['id'], n.get('event') or '', n.get('recipient') or '', ', '.join(n.get('channels') or []),
+             n.get('title') or '', n.get('message') or '', Path(n['mailer']).stem if n.get('mailer') else '']
+            for n in sorted(items, key=lambda i: i.get('status') == 'Deprecated')]
+
+
+def write_excel(path, module, items, updated):
+    """The module's notifications as an Excel file. Written only when its rows
+    change, so a rebuild does not touch an unchanged file."""
+    from openpyxl import Workbook, load_workbook
+    from openpyxl.styles import Alignment, Font, PatternFill
+    rows = excel_rows(items)
+    header = [c for c, _ in EXCEL_COLUMNS]
+    if path.exists():
+        try:
+            old = [[c if c is not None else '' for c in r]
+                   for r in load_workbook(path, read_only=True).active.iter_rows(values_only=True)]
+            if old == [header] + rows:
+                return
+        except Exception:
+            pass
+    wb = Workbook()
+    ws = wb.active
+    ws.title = module[:31].replace('/', '-')
+    ws.append(header)
+    for r in rows:
+        ws.append(r)
+    for i, (_, width) in enumerate(EXCEL_COLUMNS, start=1):
+        ws.column_dimensions[ws.cell(1, i).column_letter].width = width
+    for cell in ws[1]:
+        cell.font = Font(bold=True)
+        cell.fill = PatternFill('solid', fgColor='F6F7F9')
+    for r in ws.iter_rows(min_row=2):
+        for cell in r:
+            cell.alignment = Alignment(wrap_text=True, vertical='top')
+    ws.freeze_panes = 'A2'
+    when = datetime.datetime.combine(updated, datetime.time())
+    wb.properties.created = wb.properties.modified = when
+    buf = io.BytesIO()
+    wb.save(buf)
+    path.write_bytes(buf.getvalue())
+
+
 def row(n):
     title = f'<div class="t">{esc(n.get("title"))}</div>' if n.get('title') else ''
     msg = f'<div class="m">{esc(n.get("message"))}</div>' if n.get('message') else ''
@@ -185,7 +244,8 @@ def page(product_name, module, items, css, updated):
 <div class="wrap">
 <p class="crumbs"><span>Notifications</span><span>{esc(module)}</span></p>
 <h1>{esc(module)}</h1>
-<p class="summary">Last updated {updated.day} {updated:%B %Y}</p>
+<div class="bar"><p class="summary">Last updated {updated.day} {updated:%B %Y}</p>
+<a class="xl" href="{slug(module)}.xlsx" download>{XL_ICON}Export to Excel</a></div>
 <div class="table-wrap"><table>
 <thead><tr><th>ID</th><th>Event</th><th>Recipient</th><th>Channel</th><th>Title and message</th><th>Email template</th><th aria-label="Copy"></th></tr></thead>
 <tbody>{rows}</tbody>
@@ -262,8 +322,10 @@ def build(product_dir):
         out = folder / f'{slug(module)}.html'
         out.write_text(page(name, module, mine, css, updated), encoding='utf-8', newline='\n')
         written.add(out.name)
+        write_excel(folder / f'{slug(module)}.xlsx', module, mine, updated)
+        written.add(f'{slug(module)}.xlsx')
     # Remove pages of modules that are no longer in the JSON.
-    for old in folder.glob('*.html'):
+    for old in [*folder.glob('*.html'), *folder.glob('*.xlsx')]:
         if old.name not in written:
             old.unlink()
             print(f'  removed {old.name} (no longer in notifications.json)')
