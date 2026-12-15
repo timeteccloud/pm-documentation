@@ -2,12 +2,12 @@
 
 **Covers:** checking a written SRS, or a section of one, against its sources and
 the writing rules, and proposing a rewrite for each problem found.
-Whether the behaviour holds up in every situation is `logic-check.md`.
+Whether the behaviour holds up in every situation is `methods/logic-check.md`.
 
 **Reader and job:** the product's owner reads the findings and decides which to
 apply. A proofread does not edit the document.
 
-The principles in `writing-rules.md` apply throughout; this method does not
+The principles in `writing-rules.md` apply throughout; this file does not
 repeat them.
 
 ## Inputs
@@ -72,7 +72,7 @@ there.
      (A revision note is a different thing: it lives in the revision history.)
 
 Do not flag taste, and do not walk situations to find logic gaps; that is
-`logic-check.md`. Every finding names the principle or rule it breaks. If you
+`methods/logic-check.md`. Every finding names the principle or rule it breaks. If you
 cannot name one, leave the finding out.
 
 ## Shape

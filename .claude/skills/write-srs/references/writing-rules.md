@@ -145,26 +145,9 @@ An SRS describes what the product does, in the present tense, in plain words.
 
 ## Reference: what goes where
 
-Read the part you are writing. FRs, paths, notes, business rules, decision tables
-and the data model are in `methods/` (see the table in the SRS template's `SKILL.md`).
-
-### Sections
-
-- **1.1 Purpose** starts `This document specifies …`; **3.1 Purpose** starts
-  `To …`. One sentence each.
-- 1.1 Purpose names the module as a module. *Failed review:* `specifies the Roll
-  Call page under Reports`. *Passed:* `specifies the Roll Call module under Reports
-  in Sentritec One`.
-- **1.2 Scope** — what is covered, what this document defines outside the module,
-  and what is left to another document (name it). Where no document covers it
-  yet, say only that it is out of scope. *Failed review:* `the Sentritec Pass
-  screen where a person taps "I'm safe" … Which document specifies these two is
-  not yet settled. Aisyah Razali settles it.` *Passed:* `Sentritec Pass is out of
-  scope for now.`
-- **3.3 Functional Requirements** opens with FR-01. No summary paragraph of how
-  many FRs there are or what each covers; the table of contents shows that.
-- **One FR per feature or behaviour**, with its own screens, data model and
-  business rules. A flow diagram only where the flow branches or changes state.
+Read the part you are writing. The sections and the FR block are in
+`format-rules.md`; FRs, paths, notes, business rules, decision tables and the
+data model are in `methods/`.
 
 ### Glossary
 
@@ -173,6 +156,18 @@ and the data model are in `methods/` (see the table in the SRS template's `SKILL
   Every admin is also a user in Users.`
 - Not behaviour, a constraint or a field's values — those are FRs and rules.
 - Every term a new user admin could not work out on their first day gets an entry.
+
+## Revision notes
+
+A confirmed SRS logs every change with a note (how to run it: `generator.md`).
+One note per changed part, in the form `<part>: <what changed>`, for example
+`--note "BR-05: A new user has a Bluetooth code from the system. Bluetooth Unlock remains off until an admin toggles it on."`
+
+- Say what the reader now finds, not how you edited it ("Adds the Bluetooth code
+  field", not "Updated the table").
+- Plain words, one idea per sentence, no banned word: the style gate checks notes
+  too.
+- If the person who asked for the change gives a note's wording, use it as given.
 
 ---
 
