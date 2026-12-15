@@ -26,7 +26,7 @@ import srs_engine
 #   1. Copy this file and rename it, e.g. gen_users_srs.py.
 #   2. Fill in the blocks below, top to bottom. Everything a reader sees is in
 #      this section; nothing below "PAGE" needs editing.
-#   3. Run:  python3 gen_<module>_srs.py out.html
+#   3. Run:  python gen_<module>_srs.py out.html
 #      No libraries needed. Python 3.8+.
 #   4. The output is a page fragment (no <html> wrapper) ready for the Artifact
 #      platform. To open it as a local file, wrap it:

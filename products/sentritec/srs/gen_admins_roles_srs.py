@@ -3,9 +3,9 @@
 requirement, each with its diagram, screens, data model and business rules.
 
 Run:
-    python3 gen_admins_roles_srs.py admins-roles-srs.html            # screenshots read from ui/
-    python3 gen_admins_roles_srs.py admins-roles-srs.html --inline   # one self-contained file
-Built from docs/srs/_template/gen_srs_template.py. Edit this file, never the HTML.
+    python gen_admins_roles_srs.py admins-roles-srs.html            # screenshots read from ui/
+    python gen_admins_roles_srs.py admins-roles-srs.html --inline   # one self-contained file
+Built from .claude/skills/write-srs/assets/template.py. Edit this file, never the HTML.
 """
 import html
 # Shared in-document AI assistant widget (dummy, scripted). Lives in
@@ -235,7 +235,7 @@ SCOPE = [
 SCOPE_NOTE = ('Adding users, groups and credentials, and making a user an admin from Add User or Edit User, are specified separately, in the '
               '<a href="org-admin-users-srs.html" style="color:var(--chrome);font-weight:500;'
               'text-decoration:underline;text-underline-offset:2px">Users &amp; User Groups SRS</a>.')
-# Every SRS shares one glossary — see docs/srs/_glossary.py.
+# Every SRS shares one glossary — see _glossary.py.
 GLOSSARY = glossary()
 
 # ---------------------------------------------------------------- 2 System Overview
@@ -1251,7 +1251,7 @@ if inline:
 # --- style gate -------------------------------------------------------------
 # The writing rules are mechanical here so a banned word cannot reach the
 # page. Scans the DOCUMENT CONTENT block above and exits without writing
-# if anything fails. See docs/srs/_srs_style.py.
+# if anything fails. See _srs_style.py.
 _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '.'))
 import _srs_style
 _src = open(_os.path.abspath(__file__), encoding='utf-8').read().splitlines()

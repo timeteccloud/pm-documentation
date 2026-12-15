@@ -180,9 +180,9 @@ followed by its two bullets:
 ```
 
 Each problem is a row with **+** that opens its **Cause** and **Solution**,
-shown as small grey labels beside their text (above it on a phone). A Solution can hold numbered steps. A printed or saved page shows every
-answer. A link to the Troubleshooting heading (`#troubleshooting`) lands on the
-panel. The layout of the entry is in `content-types.md`.
+shown as small grey labels beside their text (above it on a phone). A Solution
+can hold numbered steps. A printed or saved page shows every answer. A link to
+the Troubleshooting heading (`#troubleshooting`) lands on the list. The layout of the entry is in `content-types.md`.
 
 ## Download cards
 

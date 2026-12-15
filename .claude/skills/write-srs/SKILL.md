@@ -105,8 +105,8 @@ document is confirmed when it is not marked `draft: true` in the product's
 document is confirmed, and its version, on each run:
 
 ```bash
-python3 gen_<module>_srs.py <module>-srs.html --inline --confirmed v0.1 --baseline   # first run after confirming
-python3 gen_<module>_srs.py <module>-srs.html --inline --confirmed v0.1 --note "BR-05: ..."
+python gen_<module>_srs.py <module>-srs.html --inline --confirmed v0.1 --baseline   # first run after confirming
+python gen_<module>_srs.py <module>-srs.html --inline --confirmed v0.1 --note "BR-05: ..."
 ```
 
 - A run that changes the content stops and lists the changed parts until each has a
@@ -269,7 +269,7 @@ on its own:
 cp <skill>/scripts/*.py <skill>/assets/template.py .
 mv template.py gen_<module>_srs.py
 cp -r <skill>/references .                # the gate reads references/house-style.md
-python3 gen_<module>_srs.py <module>-srs.html --inline
+python gen_<module>_srs.py <module>-srs.html --inline
 ```
 
 Another team replaces `references/house-style.md` with its own values. The zip

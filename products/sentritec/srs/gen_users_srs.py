@@ -3,9 +3,9 @@
 requirement, each with its diagram, screens, data model and business rules.
 
 Run:
-    python3 gen_users_srs.py users-srs.html            # screenshots read from ui/
-    python3 gen_users_srs.py users-srs.html --inline   # one self-contained file
-Built from docs/srs/_template/gen_srs_template.py. Edit this file, never the HTML.
+    python gen_users_srs.py users-srs.html            # screenshots read from ui/
+    python gen_users_srs.py users-srs.html --inline   # one self-contained file
+Built from .claude/skills/write-srs/assets/template.py. Edit this file, never the HTML.
 """
 import html
 # Shared in-document AI assistant widget (dummy, scripted). Lives in
@@ -230,7 +230,7 @@ SCOPE = [
     '<b>Credentials:</b> PIN, keycard, face and app credentials &mdash; assigning, replacing and importing them.',
     '<b>Invitations:</b> sending and resending the app invitation, singly or in bulk.',
 ]
-# Every SRS shares one glossary — see docs/srs/_glossary.py.
+# Every SRS shares one glossary — see _glossary.py.
 GLOSSARY = glossary()
 
 # ---------------------------------------------------------------- 2 System Overview
@@ -1319,7 +1319,7 @@ if inline:
 # --- style gate -------------------------------------------------------------
 # The writing rules are mechanical here so a banned word cannot reach the
 # page. Scans the DOCUMENT CONTENT block above and exits without writing
-# if anything fails. See docs/srs/_srs_style.py.
+# if anything fails. See _srs_style.py.
 _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '.'))
 import _srs_style
 _src = open(_os.path.abspath(__file__), encoding='utf-8').read().splitlines()
