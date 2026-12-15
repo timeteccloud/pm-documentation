@@ -5,6 +5,7 @@ section: Doors and access
 order: 1
 summary: Add doors on their readers, decide which user groups can open them and when, unlock doors from Sentritec One and prepare lockdowns for an incident.
 permission: Doors / Access Levels
+checked: live
 ---
 Use the **Doors / Access Levels** page to add doors, decide who can open them and when, and prepare for an incident. The page is headed **Access Control** and has three tabs:
 

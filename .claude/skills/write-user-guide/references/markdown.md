@@ -32,7 +32,7 @@ summary: Add people to Sentritec One and organise them into user groups.
 | `permission` | No | The module a reader's role needs, as the role editor spells it (`Doors / Access Levels`). Shown under the summary as `You need <top admin role>, or a role that includes permission on <module>.` For several, write them in bold in quotes: `"**Users** and **Schedules**"` |
 | `hatnote` | No | One sentence under the summary for a reader who may be on the wrong page: `Looking to add a door? See [Add a door](add-doors.html#add-a-door).` See "What the reader needs" in `writing-rules.md` |
 | `parent` | No | On a sub-page: the slug of the guide it belongs to. It is listed, indented, under that guide in the side menu, and its crumb links back |
-| `checked` | No | `live` once the guide has been followed in the live app and its shots taken there. When `product.yml` sets `user_guide_list: checked`, only checked guides are in the left list |
+| `checked` | No | `live` once the guide has been followed in the live app and its shots taken there. When `product.yml` sets `user_guide_list: checked`, only checked guides are in the left list; with `mark`, every guide is, and the others are labelled **Not checked** |
 
 A value that holds a colon followed by a space goes in double quotes
 (`summary: "The order to set up: sites, devices …"`); otherwise GitHub cannot

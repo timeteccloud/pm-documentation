@@ -5,6 +5,7 @@ section: Sites and devices
 order: 1
 summary: Record your organisation's sites, buildings and floors, upload floor plans and pin each door on its plan.
 permission: Organization
+checked: live
 ---
 Every door in Sentritec One sits on a floor of a building at a site. A site is one location, such as an office, a tower or a campus.
 

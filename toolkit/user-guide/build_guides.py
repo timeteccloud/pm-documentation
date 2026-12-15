@@ -46,6 +46,7 @@ SECTIONS = []
 BRAND = ''        # the product's theme colour, #rrggbb
 TOP_ROLE = ''     # the role with every permission (top_admin_role: in product.yml)
 CHECKED_ONLY = False  # list only guides whose front matter has checked: (user_guide_list: checked)
+MARK_UNCHECKED = False  # list every guide, labelling those without checked: (user_guide_list: mark)
 HEADER = {}           # the top bar: logo, name, login and ask links (user_guide_header: in product.yml)
 SEARCH_JSON = '[]'    # every listed guide's title, summary and headings, for the top bar's search
 # The banned words come from the shared style guide and the product's house style.
@@ -67,7 +68,7 @@ def configure(guide_dir):
                              name when there is no logo), login and ask
                              (links; a button shows only when set)
     """
-    global HERE, SRC, SECTIONS, CSS, GATE_FILES, BRAND, TOP_ROLE, CHECKED_ONLY, HEADER
+    global HERE, SRC, SECTIONS, CSS, GATE_FILES, BRAND, TOP_ROLE, CHECKED_ONLY, MARK_UNCHECKED, HEADER
     HERE = Path(guide_dir).resolve()
     SRC = HERE / 'src'
     GATE_FILES = [RULES_DIR / 'writing-rules.md']
@@ -104,6 +105,7 @@ def configure(guide_dir):
     BRAND = brand
     TOP_ROLE = product.setting('top_admin_role') or ''
     CHECKED_ONLY = product.setting('user_guide_list') == 'checked'
+    MARK_UNCHECKED = product.setting('user_guide_list') == 'mark'
     # Text beside the logo only when label: sets it; with no logo, the product's name.
     HEADER = {'name': product.setting('user_guide_header', 'label') or ''}
     for key in ('login', 'ask'):
@@ -914,6 +916,11 @@ def read_meta(path):
     return meta, body_start, lines
 
 
+def unchecked_tag(g):
+    """With user_guide_list: mark, a guide not yet followed in the live app is labelled."""
+    return '<span class="unchecked">Not checked</span>' if MARK_UNCHECKED and not g.get('checked') else ''
+
+
 def listed(guides):
     """The guides the left list and the search show."""
     if not CHECKED_ONLY:
@@ -985,7 +992,7 @@ def nav_html(guides, current):
                       key=lambda k: (int(k.get('order', 999)), k['title']))
         is_open = g['slug'] == current or any(k['slug'] == current for k in kids)
         attr = ' class="on" aria-current="page"' if g['slug'] == current else ''
-        link = f'<a href="{g["slug"]}.html"{attr}>{html.escape(g["title"])}</a>'
+        link = f'<a href="{g["slug"]}.html"{attr}>{html.escape(g["title"])}{unchecked_tag(g)}</a>'
         if not kids:
             out.append(link)
             continue
@@ -996,7 +1003,7 @@ def nav_html(guides, current):
         out.append(f'<div class="nav-kids"{"" if is_open else " hidden"}>')
         for k in kids:
             on = ' class="on" aria-current="page"' if k['slug'] == current else ''
-            out.append(f'<a href="{k["slug"]}.html"{on}>{html.escape(k["title"])}</a>')
+            out.append(f'<a href="{k["slug"]}.html"{on}>{html.escape(k["title"])}{unchecked_tag(k)}</a>')
         out.append('</div>')
     return ''.join(out)
 
