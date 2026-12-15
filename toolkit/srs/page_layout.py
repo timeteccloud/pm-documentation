@@ -47,7 +47,7 @@ html{scroll-padding-top:126px}   /* a jump lands below the top bar and tabs */
 .srs-main .meta-line{text-align:left;font-style:normal;margin-top:10px;font-size:14px}
 /* The confidentiality note at the end of the document, as a guide's Last updated line;
    printed, Confidential at the top of every page and the note at the bottom. */
-.srs-main .srs-foot{color:#6b7280;font-size:13px;margin:48px 0 0}
+.srs-main .srs-foot{color:#6b7280;font-size:13px;margin:48px 0 0;text-align:center}
 .srs-main .srs-foot b{font-weight:600;color:#4b5563}
 @media print{.srs-main .srs-foot{display:none}}
 .srs-main .masthead nav.toc,.srs-main .doc-toc{display:none}
@@ -87,7 +87,7 @@ body.rev-docked .layout{grid-template-columns:256px minmax(0,780px)}
 /* The left list: an SRS with versions opens and closes them with its arrow, as a guide's sub-pages. */
 @media print{
   @page{size:A4;margin:16mm 14mm;@top-left{content:"Confidential";font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.08em;color:#6E6B66}
-    @bottom-left{content:"Confidential. For TimeTec internal use only. Do not share it outside TimeTec.";font-family:"Plus Jakarta Sans",sans-serif;font-size:9px;color:#6E6B66}}
+    @bottom-center{content:"Confidential. For TimeTec internal use only. Do not share it outside TimeTec.";font-family:"Plus Jakarta Sans",sans-serif;font-size:9px;color:#6E6B66}}
   .srs-main .crumbs{display:none}
   .srs-main .masthead nav.toc,.srs-main .doc-toc{display:block}
   .srs-main .wrap{gap:0}
