@@ -64,7 +64,7 @@ user_guide_header:
 # Default, main). The lighter tints are worked out from it.
 theme:
   brand: "#616794"
-  link: "#5949c5"                  # links and the current page: the brand's purple, brighter (owner's choice)
+  link: "#524aa5"                  # links and the current page: the brand's purple, brighter (owner's choice)
   hub-soft: "#ECEDF4"              # the docs hub's Home drawing tint
 
 # The docs hub (index.html), built from toolkit/hub/hub.html by
