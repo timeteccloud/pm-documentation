@@ -3,8 +3,8 @@ Otus, the docs assistant: the Ask button and the panel it opens, shared by
 the docs hub (toolkit/hub/build_hub.py) and the user guides
 (toolkit/user-guide/build_guides.py).
 
-The panel is the interface only for now: a greeting, suggested questions and
-a question box. It is not connected to the Otus agent yet, so a question gets
+The panel is the interface only for now: suggested questions and a
+question box. It is not connected to the Otus agent yet, so a question gets
 a note saying so. The agent itself (a Mastra server) lives outside this repo.
 
 A product turns it on with `user_guide_header: ask: otus` in product.yml and
@@ -50,7 +50,6 @@ def panel(questions):
 </div>
 <div class="otus-pop" id="otus-pop" hidden><p>Past chats appear here.</p></div></div>
 <div class="otus-body" id="otus-body">
-<div class="otus-hello"><span class="otus-big">{MARK}</span><p class="otus-hi" id="otus-hi">Hello</p><p>I'm Otus. I can help you find your way around these docs.</p></div>
 <div class="otus-qs">{chips}</div>
 </div>
 <form class="otus-ask" id="otus-form"><textarea id="otus-input" rows="2" placeholder="Ask, search, or explain…" aria-label="Ask Otus"></textarea>
@@ -81,12 +80,7 @@ body.otus-open{margin-right:420px}
 .otus-pop[hidden]{display:none}
 .otus-pop p{margin:0}
 .otus-body{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;padding:24px 20px 12px}
-.otus-hello{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;color:var(--muted,#5d6472)}
-.otus-hello p{margin:0}
-.otus-big{display:grid;place-items:center;width:120px;height:120px;border-radius:50%;background:var(--brand-soft,#f1f1f6);margin-bottom:14px}
-.otus-big svg{width:70px;height:auto}
-.otus-hi{font-size:20px;font-weight:600;color:var(--ink,#1d2330)}
-.otus-qs{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:20px}
+.otus-qs{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:auto}
 .otus-q{max-width:100%;text-align:left;padding:10px 14px;border:0;border-radius:12px;background:var(--brand-soft,#f1f1f6);color:var(--ink,#1d2330);font:inherit;font-size:13.5px;line-height:1.45;cursor:pointer}
 .otus-q:hover{filter:brightness(.97)}
 .otus-msg{max-width:88%;margin:0 0 10px;padding:10px 14px;border-radius:12px;line-height:1.5}
@@ -110,8 +104,6 @@ JS = """
   var panel=document.getElementById('otus'),btn=document.getElementById('otus-open');
   if(!panel||!btn)return;
   var body=document.getElementById('otus-body'),form=document.getElementById('otus-form'),input=document.getElementById('otus-input');
-  var h=new Date().getHours();
-  document.getElementById('otus-hi').textContent=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
   function set(open){
     panel.hidden=!open;document.body.classList.toggle('otus-open',open);
     btn.setAttribute('aria-expanded',String(open));
@@ -134,8 +126,8 @@ JS = """
   }
   function ask(q){
     q=q.trim();if(!q)return;
-    var hello=body.querySelector('.otus-hello'),qs=body.querySelector('.otus-qs');
-    if(hello)hello.remove();if(qs)qs.remove();
+    var qs=body.querySelector('.otus-qs');
+    if(qs)qs.remove();
     say(q,'me');
     // Interface only: not connected to the Otus agent yet.
     say('Otus is not connected to these docs yet, so I cannot answer this one.','it');
