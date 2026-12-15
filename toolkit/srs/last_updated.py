@@ -19,6 +19,18 @@ _STAMP = re.compile(r'Last Updated (\d{2}/\d{2}/\d{4}, \d{1,2}:\d{2} [AP]M)')
 _CODE = re.compile(r'<script\b.*?</script>|<style\b.*?</style>', re.S)   # not content
 
 
+def _content(html):
+    """The document itself: the masthead to its last section, without the
+    byline (it holds the date) and with either table-of-contents class, so the
+    page layout around it (toolkit/srs/page_layout.py) is not a content change."""
+    a = html.find('<header class="masthead"')
+    b = html.rfind('</section>')
+    part = html[a:b + len('</section>')] if a >= 0 and b > a else html
+    part = re.sub(r'<p class="meta-line">.*?</p>', '', part, flags=re.S)
+    part = _CODE.sub('', part).replace('class="doc-toc"', 'class="toc"')
+    return re.sub(r'\s+', ' ', re.sub(r'>\s+<', '><', part)).strip()
+
+
 def stamp(html, out):
     """Return html with TOKEN replaced by the Last Updated date and time.
 
@@ -28,7 +40,7 @@ def stamp(html, out):
     if os.path.exists(out):
         old = open(out, encoding='utf-8').read()
         m = _STAMP.search(old)
-        if m and _CODE.sub('', html.replace(TOKEN, m.group(1))) == _CODE.sub('', old):
+        if m and _content(html.replace(TOKEN, m.group(1))) == _content(old):
             return html.replace(TOKEN, m.group(1))   # content unchanged: keep its date
     now = datetime.datetime.now().strftime('%d/%m/%Y, %I:%M %p')
     return html.replace(TOKEN, now)

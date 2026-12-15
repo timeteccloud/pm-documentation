@@ -303,49 +303,6 @@ var t;addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(function
 <script>document.querySelectorAll(".car").forEach(function(car){var track=car.querySelector(".car-track");var slides=track.children.length;var prev=car.querySelector(".car-prev"),next=car.querySelector(".car-next");var dots=car.querySelectorAll(".car-dots span");var i=0;function go(n){i=Math.max(0,Math.min(slides-1,n));track.style.transform="translateX(-"+(i*100)+"%)";prev.disabled=i===0;next.disabled=i===slides-1;dots.forEach(function(d,k){d.classList.toggle("on",k===i)});}prev.addEventListener("click",function(){go(i-1)});next.addEventListener("click",function(){go(i+1)});dots.forEach(function(d,k){d.addEventListener("click",function(){go(k)})});go(0);});</script>'''
 
 # ================================================================ PAGE (no edits needed below)
-# How the document fits the page layout: one reading column, no paper sheets
-# on screen (printing, and Export as PDF, still give A4 pages), the guides'
-# font.
-SRS_IN_PAGE_CSS = r'''
-html{scroll-padding-top:126px}   /* a jump lands below the top bar and tabs */
-.srs-main{min-width:0}
-.srs-main .crumbs{font-size:13px;color:#5d6472;margin:0 0 14px}
-.srs-main .crumbs span+span{color:var(--link)}
-.srs-main .crumbs span+span::before{content:'\203A';margin:0 8px;color:#a0a6b0}
-.srs-main.srs-scope{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:none;font-size:15px}
-.srs-scope h1,.srs-scope h2,.srs-scope h3,.srs-scope .sec h4,.srs-scope .gloss-btn,.srs-scope .doc-toc .toc-title,
-.srs-scope table.spec>thead th,.srs-scope table.spec>tbody>tr>th{font-family:'Plus Jakarta Sans',system-ui,sans-serif}
-.srs-main .wrap{max-width:none;margin:0;gap:64px}
-.srs-main .masthead,.srs-main section.sec{background:none;border:0;border-radius:0;box-shadow:none;min-height:0;padding:0;animation:none}
-.srs-main .masthead::before,.srs-main .masthead::after,.srs-main section.sec::before,.srs-main section.sec::after{display:none}
-.srs-main .masthead h1{text-align:left;white-space:normal;font-size:32px;line-height:1.2;letter-spacing:-.01em;font-weight:700}
-.srs-main .meta-line{text-align:left;font-style:normal;margin-top:10px;font-size:14px}
-.srs-main .doc-toc{display:none}
-.srs-main section.sec>h2{font-size:24px}
-.srs-main section.flow-sheet{padding-top:8px;border-top:1px solid #e6e8ec}
-@media print{
-  @page{size:A4;margin:16mm 14mm}
-  .srs-main .crumbs{display:none}
-  .srs-main .doc-toc{display:block}
-  .srs-main .wrap{gap:0}
-  .srs-main section.sec{break-before:page;padding:0 0 24px}
-  .srs-main section.flow-sheet{border-top:0}
-}
-'''
-
-# The right column marks the section or requirement being read.
-SRS_TOC_JS = r'''
-(function(){
-  var links=[].slice.call(document.querySelectorAll('.rail .toc a'));
-  if(!links.length||!('IntersectionObserver' in window))return;
-  var byId={};links.forEach(function(a){byId[a.getAttribute('href').slice(1)]=a;});
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){
-    if(e.isIntersecting){var a=byId[e.target.id];if(!a)return;links.forEach(function(x){x.classList.remove('on');});a.classList.add('on');}});},
-    {rootMargin:'0px 0px -70% 0px'});
-  Object.keys(byId).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
-})();
-'''
-
 def li(t):
     if t.startswith('[KIV] '):
         return f'<li>{t[6:]}</li>'
@@ -568,94 +525,15 @@ inline = '--inline' in sys.argv          # embed the screenshots, for a single s
 here = os.path.dirname(os.path.abspath(__file__))
 out = args[0] if args else os.path.join(here, 'srs.html')
 
-# ================================================================ PAGE
-# The document sits in the docs' page layout, as a user guide does: the guides'
-# top bar and tabs row, every SRS in the left list, the document in the middle,
-# and its sections and functional requirements in the right column. The guides' styles and the SRS's own are kept apart (@scope), so
-# neither restyles the other's lists, tables or figures.
-import json as _json
+# The page: the docs' layout around the document (toolkit/srs/page_layout.py).
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(srs_engine.__file__)))   # toolkit/srs
 import re
-_toolkit = _os.path.dirname(_os.path.dirname(_os.path.abspath(srs_engine.__file__)))
-for _d in ('user-guide', 'hub'):
-    if _os.path.join(_toolkit, _d) not in _sys.path:
-        _sys.path.insert(0, _os.path.join(_toolkit, _d))
-import build_guides as _bg
-import build_pages as _bp
-_product_dir = _os.path.dirname(here)
-_bg.configure(_bg.Path(_product_dir) / 'user-guide')
-_product = _bg.Product(_product_dir)
-_me = 'srs/' + os.path.basename(out)
-_docs = _bp.documents(_bg.Path(_product_dir) / 'index.html', 'srs')
-
-def _href(d):
-    # A page of its own (page: true in TEMPLATES) opens itself; the others open in the hub.
-    return os.path.basename(d['file']) if d.get('page') else '../index.html#' + d['file'].replace('/', '%2F')
-
-_nav, _cat = [], None
-for d in _docs:
-    if d['category'] != _cat:
-        _cat = d['category']
-        _nav.append(f'<p class="nav-section">{esc(_cat)}</p>')
-    on = ' class="on" aria-current="page"' if d['file'] == _me else ''
-    _nav.append(f'<a href="{_href(d)}"{on}>{esc(d["label"])}</a>')
-_label = next((d['label'] for d in _docs if d['file'] == _me), DOC_TITLE_PLAIN)
-_category = next((d['category'] for d in _docs if d['file'] == _me), '')
-
-_toc = []
-for a, n, t, kids in NAV[:3]:
-    _toc.append(f'<li><a href="#{a}">{n} {t}</a>')
-    if kids:
-        _toc.append('<ul class="sub">' + ''.join(f'<li><a href="#{ka}">{kn} {kt}</a></li>' for ka, kn, kt in kids
-                                                  if ka != 'frs') + '</ul>')
-    _toc.append('</li>')
-_toc.append('<li><a href="#frs">3.3 Functional Requirements</a><ul class="sub">'
-            + ''.join(f'<li><a href="#{ka}">{kn} {kt}</a></li>' for ka, kn, kt in NAV[3][3]) + '</ul></li>')
-
-_search = _json.dumps([{'t': d['label'], 'u': _href(d), 's': d['description'], 'h': []} for d in _docs],
-                      ensure_ascii=False).replace('</', '<\\/')
-
-_srs_css = re.search(r'<style>\n(.*?)</style>', SHELL_HEAD, re.S).group(1)
-_srs_css = _srs_css.replace(':root{', ':scope{', 1).replace('\nbody{', '\n:scope{', 1)
-# The glossary panel (SHELL_HEAD's gloss-fab) is left off the page for now.
-_fonts = SHELL_HEAD[:SHELL_HEAD.index('<style>')]
-_guide_css = _bg.CSS
-_root_end = _guide_css.index('}', _guide_css.index(':root{')) + 1
-_guide_root, _guide_rest = _guide_css[:_root_end], _guide_css[_root_end:]
-# html stays outside the scope; body becomes the scope's root (:scope).
-_html_rule = re.search(r'(?m)^html\{[^}]*\}', _guide_rest)
-if _html_rule:
-    _guide_root += '\n' + _html_rule.group(0)
-    _guide_rest = _guide_rest.replace(_html_rule.group(0), '', 1)
-_guide_rest = re.sub(r'(?m)^body\{', ':scope{', _guide_rest, count=1)
-
-html = f'''<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(_label)} | SRS | {esc(_product.setting('hub', 'name') or '')}</title>
-{_bg.ICON}{_fonts}
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
-<style>{_guide_root}
-@scope (body) to (.srs-scope) {{{_guide_rest}}}</style>
-<style>@scope (.srs-scope) {{{_srs_css}}}</style>
-<style>{SRS_IN_PAGE_CSS}</style>
-<script>try{{if(window.self!==window.top)document.documentElement.classList.add('embedded');}}catch(e){{document.documentElement.classList.add('embedded');}}</script>
-</head>
-<body>
-{_bg.topbar_html('')}
-{_bg.tabs_html(_product, current='srs')}
-<div class="layout">
-<nav class="side" aria-label="Software requirement specifications">{''.join(_nav)}</nav>
-<main class="srs-main srs-scope">
-<p class="crumbs"><span>SRS</span><span>{esc(_category)}</span></p>
-<div class="wrap">{''.join(parts)}</div>
-</main>
-<aside class="rail"><nav class="toc" aria-label="On this page"><p><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2 4h1M2 8h1M2 12h1M6 4h8M6 8h8M6 12h8"/></svg>On this page</p><ul>{''.join(_toc)}</ul></nav></aside>
-</div>
-<script>var GUIDES={_search};{_bg.SEARCH_JS}{SRS_TOC_JS}</script>
-{_bg.OTUS}</body>
-</html>'''
+import page_layout as _page_layout
+_body = '\n'.join(parts)   # joined as the shell always has, so Last Updated sees no change
+html = _page_layout.compose(_os.path.dirname(here), 'srs/' + os.path.basename(out), _body,
+                            re.search(r'<style>\n(.*?)</style>', SHELL_HEAD, re.S).group(1),
+                            SHELL_HEAD[:SHELL_HEAD.index('<style>')], _page_layout._toc_from(_body),
+                            title=DOC_TITLE_PLAIN)
 if inline:
     base = os.path.dirname(os.path.abspath(out)) or here
     def embed(m):
@@ -664,8 +542,7 @@ if inline:
             print('  ! missing', m.group(1)); return m.group(1)
         kind = mimetypes.guess_type(path)[0] or 'image/webp'
         return 'data:' + kind + ';base64,' + base64.b64encode(open(path, 'rb').read()).decode()
-    import re as _re
-    html = _re.sub(r'(' + _re.escape(UI_DIR) + r'/[^"\']+)', embed, html)
+    html = re.sub(r'(' + re.escape(UI_DIR) + r'/[^"\']+)', embed, html)
 # --- style gate -------------------------------------------------------------
 # The writing rules are mechanical here so a banned word cannot reach the
 # page. Scans the DOCUMENT CONTENT block above and exits without writing

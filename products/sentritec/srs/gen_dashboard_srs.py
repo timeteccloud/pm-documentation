@@ -964,5 +964,7 @@ import _last_updated
 import _changelog
 html = _changelog.apply(html, out, _last_updated.TOKEN)   # confirmed SRSs only; see _changelog.py
 html = _last_updated.stamp(html, out)
+import page_layout as _page_layout   # toolkit/srs/: the docs' page layout, around the finished document
+html = _page_layout.wrap(html, out)
 open(out, 'w', encoding='utf-8').write(html)
 print('ok', out, f'({len(html)//1024} KB)')

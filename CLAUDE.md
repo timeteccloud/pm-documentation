@@ -90,6 +90,12 @@ relative to this repo's root (the repos are cloned next to pm-documentation).
   `.claude/skills/write-srs/assets/_glossary.example.py`) and its generators. The glossary panel, style
   gate, revision history and Last Updated are shared too. Each generator is copied
   from `.claude/skills/write-srs/assets/template.py`.
+- Every SRS page sits in the docs' page layout (`toolkit/srs/page_layout.py`): the
+  guides' top bar and tabs, the SRS list on the left with a version picker, the
+  document, and "On this page". A draft gets it from `srs_page.py`; a confirmed
+  SRS's generator ends with `page_layout.wrap(html, out)`, which also writes a page
+  for each older version in `srs/versions/` (`<file>.v0.1.html`). In the hub's
+  `TEMPLATES`, an SRS has `page: true`.
 
 ## Working in this repo
 
