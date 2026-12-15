@@ -524,20 +524,21 @@
     .home-card:hover { transform: translateY(-4px); border-color: var(--line-strong); box-shadow: 0 22px 44px -22px rgba(16, 24, 40, .45); }
     .home-card:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
     /* The picture: the kind's own drawing on a deep brand-colour backdrop. */
-    /* The picture: a flat drawing in three colours from the product's theme:
-       the brand colour, a light tint of it, and white. */
+    /* The picture: a small wireframe of the kind, in the brand colour, a light
+       tint of it and a neutral grey, on a near-white backdrop. */
     .home-card .hc-art {
-      --il-tint: color-mix(in srgb, var(--brand) 24%, #fff);
-      display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--il-tint);
+      --wf-tint: color-mix(in srgb, var(--brand) 18%, #fff);
+      display: block; aspect-ratio: 16 / 9; overflow: hidden;
+      background: color-mix(in srgb, var(--brand) 3%, #fbfbfd); border-bottom: 1px solid var(--line);
     }
     .home-card .hc-art svg, .home-card .hc-art img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .45s cubic-bezier(.2,.7,.3,1); }
     .home-card:hover .hc-art svg, .home-card:hover .hc-art img { transform: scale(1.04); }
-    .hc-art .il-card { fill: #fff; filter: drop-shadow(0 10px 14px color-mix(in srgb, var(--brand) 30%, transparent)); }
-    .hc-art .il-shape { fill: var(--il-tint); stroke: var(--brand); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
-    .hc-art .il-line { fill: none; stroke: var(--brand); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
-    .hc-art .il-fill { fill: var(--brand); }
-    .hc-art .il-num { fill: #fff; font: 700 11px 'Plus Jakarta Sans', system-ui, sans-serif; text-anchor: middle; }
-    .hc-art .il-burst { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; }
+    .hc-art .wf-box { fill: #fff; stroke: var(--brand); stroke-width: 1.5; }
+    .hc-art .wf-soft { fill: var(--wf-tint); }
+    .hc-art .wf-ink { fill: var(--brand); }
+    .hc-art .wf-line { fill: none; stroke: var(--brand); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .hc-art .wf-bar { fill: #eceef2; }
+    .hc-art .wf-num { fill: #fff; font: 700 8px 'Plus Jakarta Sans', system-ui, sans-serif; text-anchor: middle; }
     .home-card .hc-body { display: flex; flex-direction: column; gap: 6px; padding: 20px 22px 22px; flex: 1; }
     .home-card .hc-name { font-size: 16.5px; font-weight: 600; letter-spacing: -.005em; }
     .home-card .hc-desc { font-size: 14px; color: var(--muted); line-height: 1.55; }
@@ -1633,41 +1634,54 @@
     function cardArt(t) {
       // A product's own picture (image: in its DOC_TYPES entry) wins over the drawing.
       if (t.image) return `<img src="${escapeHtml(t.image)}" alt="" loading="lazy">`;
-      const badge = (x, y) => `<circle cx="${x}" cy="${y}" r="10" class="il-fill"/><text x="${x}" y="${y + 4}" class="il-num">1</text>`;
-      const lines = (x, y, ws) => ws.map((w, i) => `<path d="M${x} ${y + i * 12}h${w}" class="il-line"/>`).join('');
-      const doc = '<path d="M140 50h32l12 12v54a4 4 0 0 1-4 4h-40a4 4 0 0 1-4-4V54a4 4 0 0 1 4-4z" class="il-shape"/>'
-        + '<path d="M172 50v12h12" class="il-line"/>';
-      const OBJECT = {
-        // An envelope with a badge: a mailer.
-        mail: '<rect x="122" y="60" width="76" height="52" rx="6" class="il-shape"/>'
-          + '<path d="M124 63l36 26 36-26" class="il-line"/>' + badge(196, 60),
-        // A sheet of numbered steps: a user guide.
-        guide: '<rect x="136" y="48" width="48" height="72" rx="5" class="il-shape"/>'
-          + [64, 82, 100].map((y, i) => `<circle cx="148" cy="${y}" r="6" class="il-fill"/>`
-            + `<text x="148" y="${y + 3.5}" class="il-num" style="font-size:8px">${i + 1}</text>`
-            + `<path d="M159 ${y}h16" class="il-line"/>`).join(''),
-        // A specification: a sheet of lines with a checked box.
-        spec: doc + lines(148, 70, [24, 28, 20]) + '<rect x="148" y="98" width="12" height="12" rx="2" class="il-line"/>'
-          + '<path d="M151 104l2.5 2.5 4.5-5" class="il-line" style="stroke-width:2.4"/><path d="M165 104h11" class="il-line"/>',
-        // A bell with a badge: notifications.
-        bell: '<path d="M160 56c-13 0-21 9-21 22v12l-7 10h56l-7-10V78c0-13-8-22-21-22z" class="il-shape"/>'
-          + '<path d="M153 104a7 7 0 0 0 14 0" class="il-line"/>' + badge(180, 58),
-        // A page with a link: reference pages.
-        page: doc + lines(148, 70, [28, 20])
-          + '<path d="M154 102a6 6 0 0 1 0-8l4-4a6 6 0 0 1 8 8l-2 2M166 94a6 6 0 0 1 0 8l-4 4a6 6 0 0 1-8-8l2-2" class="il-line" style="stroke-width:2.6"/>',
+      const bar = (x, y, w, cls = 'wf-bar') => `<rect x="${x}" y="${y}" width="${w}" height="6" rx="3" class="${cls}"/>`;
+      const WIRE = {
+        // Numbered steps, the second one open: a user guide.
+        guide: [0, 1, 2].map((i) => {
+          const y = 46 + i * 34, on = i === 1;
+          return (on ? '<rect x="88" y="' + (y - 13) + '" width="144" height="26" rx="5" class="wf-soft"/>' : '')
+            + `<circle cx="104" cy="${y}" r="8" class="wf-ink"/><text x="104" y="${y + 3}" class="wf-num">${i + 1}</text>`
+            + bar(120, y - 3, on ? 96 : 76, on ? 'wf-ink' : 'wf-bar');
+        }).join(''),
+        // A specification with numbered requirements, one ticked.
+        spec: '<rect x="96" y="28" width="128" height="124" rx="6" class="wf-box"/>' + bar(110, 42, 60, 'wf-ink')
+          + bar(110, 58, 96) + bar(110, 70, 80)
+          + [0, 1, 2].map((i) => {
+            const y = 92 + i * 18;
+            return `<rect x="110" y="${y - 5}" width="10" height="10" rx="2" class="${i === 0 ? 'wf-ink' : 'wf-box'}"/>`
+              + (i === 0 ? `<path d="M112.5 ${y}l2 2 3.5-4" class="wf-line" style="stroke:#fff"/>` : '')
+              + bar(128, y - 3, [70, 56, 64][i]);
+          }).join(''),
+        // An email with its subject and a button.
+        mail: '<rect x="88" y="36" width="144" height="104" rx="6" class="wf-box"/>'
+          + '<path d="M88 42l72 46 72-46" class="wf-line" style="opacity:.35"/>'
+          + '<rect x="108" y="62" width="104" height="66" rx="4" fill="#fff" class="wf-box"/>' + bar(120, 74, 56, 'wf-ink')
+          + bar(120, 88, 80) + bar(120, 98, 66) + '<rect x="120" y="110" width="44" height="10" rx="5" class="wf-soft"/>',
+        // Two notifications, the newest with a badge.
+        bell: '<rect x="96" y="96" width="140" height="40" rx="8" fill="#fff" class="wf-box" style="opacity:.45"/>'
+          + '<rect x="84" y="46" width="152" height="44" rx="8" class="wf-box"/>'
+          + '<circle cx="106" cy="68" r="11" class="wf-soft"/>'
+          + '<path d="M106 61c-3 0-5 2-5 5v3l-2 2h14l-2-2v-3c0-3-2-5-5-5zM104 73a2 2 0 0 0 4 0" class="wf-line"/>'
+          + bar(124, 60, 70, 'wf-ink') + bar(124, 72, 92) + '<circle cx="230" cy="48" r="6" class="wf-ink"/>',
+        // Reference links, the first one open.
+        page: [0, 1, 2].map((i) => {
+          const y = 34 + i * 40, on = i === 0;
+          return `<rect x="84" y="${y}" width="152" height="30" rx="6" class="${on ? 'wf-box' : 'wf-box'}"${on ? '' : ' style="stroke:#e1e3e8"'}/>`
+            + `<circle cx="100" cy="${y + 15}" r="5" class="${on ? 'wf-ink' : 'wf-soft'}"/>` + bar(112, y + 12, on ? 72 : 60, on ? 'wf-ink' : 'wf-bar')
+            + `<path d="M218 ${y + 19}l6-8M219 ${y + 11}h5v5" class="wf-line" style="${on ? '' : 'stroke:#c9ccd4'}"/>`;
+        }).join(''),
       };
-      return '<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><g transform="translate(160 96) scale(1.25) translate(-160 -92)">'
-        // The white speech bubble, the object inside it, and a burst at its corner.
-        + '<path d="M106 30h108a10 10 0 0 1 10 10v94a10 10 0 0 1-10 10h-42l-12 14-12-14h-42a10 10 0 0 1-10-10V40a10 10 0 0 1 10-10z" class="il-card"/>'
-        + (OBJECT[t.art] || OBJECT.page)
-        + '<path d="M236 30l6-14M246 40l12-8M250 54l14 0" class="il-burst"/></g></svg>';
+      return `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid meet">${WIRE[t.art] || WIRE.page}</svg>`;
     }
 
     // The kinds whose documents are pages of their own, and each one's page:
-    // a guide is its file; a mailer's page is built by toolkit/mailers/build_pages.py.
+    // a guide is its file; the others' pages are built by toolkit/hub/build_pages.py.
+    const pageIn = (folder) => (t) => folder + '/' + t.file.split('/').pop();
     const PAGE_OF = {
       'user-guide': (t) => t.file,
-      mailers: (t) => 'mailer-templates/' + t.file.split('/').pop(),
+      mailers: pageIn('mailer-templates'),
+      notifications: pageIn('notification-pages'),
+      others: pageIn('other-pages'),
     };
 
     // null = Home (no kind chosen yet).

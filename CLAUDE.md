@@ -21,8 +21,9 @@ pm-documentation/
 │   ├── product.example.yml  the starter product.yml for a new product
 │   ├── assistant/           Otus: the Ask button and the panel it opens (interface only;
 │   │                        the agent is not in this repo)
-│   ├── hub/                 the product hubs' shell (hub.html, build_hub.py) and the main
-│   │                        hub's (main.html, main.yml, build_main_hub.py)
+│   ├── hub/                 the product hubs' shell (hub.html, build_hub.py), the pages its
+│   │                        tabs open (build_pages.py) and the main hub's (main.html,
+│   │                        main.yml, build_main_hub.py)
 │   ├── screenshots/         shared screenshot engine (capture.py)
 │   ├── srs/                 SRS diagram engine, page shell, style gate, skill zip builder
 │   └── user-guide/          shared guide builder, look (user-guide.css) and CSV template copier
@@ -110,10 +111,11 @@ and Ask buttons from `user_guide_header:`), a row of tabs (All products, Home, t
 per kind of document in `DOC_TYPES` that has a document), and under it the kind's documents on
 the left with the open document beside them. The User Guide tab opens the guide pages
 themselves: each guide page carries the same top bar and tabs row (built from the hub's
-`DOC_TYPES`), so a guide looks the same opened from the hub or on its own. The Mailer Templates tab
-works the same way: each mailer has a page in the guides' style, in `mailer-templates/`,
-built by `python toolkit/mailers/build_pages.py products/<product>` from the mailer and its
-`TEMPLATES` entry; run it after either changes.
+`DOC_TYPES`), so a guide looks the same opened from the hub or on its own. The Mailer Templates,
+Notifications and Others tabs work the same way: each document has a page in the guides'
+style (`mailer-templates/`, `notification-pages/`, `other-pages/`), built by
+`python toolkit/hub/build_pages.py products/<product>` from the document and its
+`TEMPLATES` entry; run it after either changes, and after the notification list is rebuilt.
 
 The **main hub** (`hub/index.html`) has a card per product, a filter by category and a
 search across every product's documents; a card opens the product's hub, and the product

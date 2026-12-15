@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
 """
-Build a page for every mailer, in the user guides' style, so the docs hub's
-Mailer Templates tab works as its User Guide tab does.
+Build a page in the user guides' style for every mailer, notification page
+and other page the docs hub lists, so the hub's Mailer Templates,
+Notifications and Others tabs work as its User Guide tab does.
 
-    python toolkit/mailers/build_pages.py products/sentritec
+    python toolkit/hub/build_pages.py products/sentritec
 
-Each mailer listed under Mailer Templates in the product's index.html
-(TEMPLATES, no folder:) gets products/<product>/mailer-templates/<name>.html:
-the guides' top bar and tabs row, a left list of every mailer under its
-category (deprecated ones last), the mailer's name and description, a
-Template / Example switch and the whole email, and its details on the right.
-The email itself stays in mailers/ and is shown as it is. Run it again after
-a mailer or its TEMPLATES entry changes.
+Each document in the product's index.html (TEMPLATES) of those kinds gets a
+page in the kind's folder (KINDS below): the guides' top bar and tabs row, a
+left list of the kind's documents under their categories, the document's name
+and description, and the whole document below at its full height. A mailer
+also gets a Template / Example switch and Open in new tab. The document itself
+stays where it is and is shown as it is, less its own title (the page has
+one). Run it again after a document, its TEMPLATES entry or the notification
+list (toolkit/notifications/build_list.py) changes.
 """
 import html
 import json
@@ -25,16 +27,28 @@ sys.path.insert(0, str(TOOLKIT / 'hub'))
 import build_guides as bg  # noqa: E402
 from build_main_hub import value  # noqa: E402
 
-OUT_DIR = 'mailer-templates'
+# The kinds of document that get pages: the hub's folder id -> the folder the
+# pages are written to. The hub's PAGE_OF (hub.html) points at the same folders.
+KINDS = {'mailers': 'mailer-templates', 'notifications': 'notification-pages', 'others': 'other-pages'}
+
+# A document's own title block, hidden in its frame: the page above shows the
+# title. Notification pages (crumbs, h1), Empty States (kicker, h1, lede), Links (page-head).
+HIDE = ('<style>.wrap>.crumbs,.wrap>.kicker,.wrap>h1,.wrap>h1+.lede,.page-head'
+        '{display:none!important}'
+        # It sits on the page: no backdrop of its own, no side or top padding, and
+        # no rule above the first section now that its title is gone.
+        'html,body{background:transparent!important}'
+        '.wrap{padding-top:0!important;padding-left:0!important;padding-right:0!important;max-width:none!important}'
+        '.wrap>.lede+h2{margin-top:0!important;padding-top:0!important;border-top:0!important}</style>')
 
 
-def mailers(index_html):
-    """The mailers in TEMPLATES, in the list's order."""
+def documents(index_html, kind):
+    """The kind's documents in TEMPLATES, in the list's order."""
     text = index_html.read_text(encoding='utf-8').replace('\r\n', '\n')
     block = text[text.index('const TEMPLATES = ['):text.index('const DOC_TYPES = [')]
     out = []
     for entry in re.split(r'\n {6}\{', block)[1:]:
-        if value(entry, 'folder'):
+        if (value(entry, 'folder') or 'mailers') != kind:
             continue
         file = value(entry, 'file')
         if not file:
@@ -83,6 +97,9 @@ PAGE_CSS = """
 .mp-views button:hover:not(:disabled){color:var(--ink)}
 .mp-views button.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 2px rgba(16,24,40,.1)}
 .mp-views button:disabled{opacity:.45;cursor:not-allowed}
+.mp-views[hidden],.mp-bar[hidden]{display:none}
+/* A notification or other page sits on the page, not in a box. */
+.mail-frame.plain{border:0;border-radius:0;background:none}
 .mail-frame{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--soft)}
 .mail-frame iframe{display:block;width:100%;height:640px;border:0;overflow:hidden}
 /* No right-hand column: the email takes its room. */
@@ -102,6 +119,7 @@ PAGE_JS = """
   });
   addEventListener('resize',fit);
   var key='mailer-view';
+  // Only a mailer has a Template / Example switch; for the others it is hidden.
   function show(mode){
     var b=views.querySelector('[data-mode="'+mode+'"]');if(!b||b.disabled)mode='template',b=views.querySelector('[data-mode="template"]');
     views.querySelectorAll('button').forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on));});
@@ -116,16 +134,17 @@ PAGE_JS = """
 """
 
 
-def email(path):
-    """A mailer's HTML for the page's frame, its relative links pointing at mailers/."""
+def embed(path, hide=False):
+    """A document's HTML for the page's frame: its relative links point at its
+    own folder, and (hide) its own title block is hidden."""
     if not path.exists():
         return ''
     text = path.read_text(encoding='utf-8')
-    base = '<base href="../mailers/">'
-    return re.sub(r'<head[^>]*>', lambda h: h.group(0) + base, text, count=1) if '<head' in text else base + text
+    extra = f'<base href="../{path.parent.name}/">' + (HIDE if hide else '')
+    return re.sub(r'<head[^>]*>', lambda h: h.group(0) + extra, text, count=1) if '<head' in text else extra + text
 
 
-def build_page(m, items, tabs, product_name):
+def build_page(m, items, tabs, product_name, kind, kind_name):
     summary = m['description']
     # "DEPRECATED — no longer sent. …" reads "No longer sent. …" under the Deprecated crumb.
     summary = re.sub(r'^DEPRECATED\s*[—-]+\s*(.)', lambda x: x.group(1).upper(), summary)
@@ -134,27 +153,33 @@ def build_page(m, items, tabs, product_name):
     example = ('../' + m['example']) if m['example'] else ''
     txt = Path(m['file']).with_suffix('.txt').as_posix()
     root = bg.HERE.parent
-    mail = json.dumps({'template': email(root / m['file']),
-                       'example': email(root / m['example']) if m['example'] else ''},
+    is_mail = kind == 'mailers'
+    mail = json.dumps({'template': embed(root / m['file'], not is_mail),
+                       'example': embed(root / m['example']) if m['example'] else ''},
                       ensure_ascii=False).replace('</', '<\\/')
-    views = ('<div class="mp-views" role="group" aria-label="Show the mailer as">'
-             f'<button type="button" data-mode="template" data-src="{html.escape(src)}">Template</button>'
-             f'<button type="button" data-mode="example" data-src="{html.escape(example)}"'
-             + ('' if example else ' disabled title="This mailer has no example"') + '>Example</button></div>'
-             f'<a class="mp-open" href="{html.escape(src)}" target="_blank" rel="noopener">'
-             f'{bg.icon("arrow-up-right")}Open in new tab</a>')
+    views = ''
+    if is_mail:
+        views = ('<div class="mp-views" role="group" aria-label="Show the mailer as">'
+                 f'<button type="button" data-mode="template" data-src="{html.escape(src)}">Template</button>'
+                 f'<button type="button" data-mode="example" data-src="{html.escape(example)}"'
+                 + ('' if example else ' disabled title="This mailer has no example"') + '>Example</button></div>')
+    else:
+        views = f'<span hidden class="mp-views"><button type="button" data-mode="template" data-src="{html.escape(src)}"></button></span>'
+    if is_mail:                                  # Open in new tab: mailers only
+        views += (f'<a class="mp-open" href="{html.escape(src)}" target="_blank" rel="noopener">'
+                  f'{bg.icon("arrow-up-right")}Open in new tab</a>')
     search = json.dumps([{'t': re.sub(r'\s*\(Deprecated\)$', '', x['label']), 'u': x['slug'] + '.html',
                           's': split_cta(x['description'])[0], 'h': []} for x in items],
                         ensure_ascii=False).replace('</', '<\\/')
-    markdown = '../' + txt if (bg.HERE.parent / txt).exists() else ''
+    markdown = '../' + txt if is_mail and (bg.HERE.parent / txt).exists() else ''
     return f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{html.escape(name)} | Mailer Templates | {html.escape(product_name)}</title>
+<title>{html.escape(name)} | {html.escape(kind_name)} | {html.escape(product_name)}</title>
 {bg.ICON}<meta name="description" content="{html.escape(summary)}">
-<!-- Built by toolkit/mailers/build_pages.py from {html.escape(m['file'])} and its TEMPLATES entry. Do not edit by hand. -->
+<!-- Built by toolkit/hub/build_pages.py from {html.escape(m['file'])} and its TEMPLATES entry. Do not edit by hand. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
@@ -167,13 +192,13 @@ try{{if(window.self!==window.top)document.documentElement.classList.add('embedde
 {bg.topbar_html(markdown)}
 {tabs}
 <div class="layout">
-<nav class="side" aria-label="Mailer templates">{nav(items, m['slug'])}</nav>
+<nav class="side" aria-label="{html.escape(kind_name)}">{nav(items, m['slug'])}</nav>
 <main>
-<p class="crumbs"><span>Mailer Templates</span><span>{html.escape('Deprecated' if m['deprecated'] else m['category'])}</span></p>
+<p class="crumbs"><span>{html.escape(kind_name)}</span><span>{html.escape('Deprecated' if m['deprecated'] else m['category'])}</span></p>
 <h1>{html.escape(name)}</h1>
 <p class="summary">{html.escape(summary)}</p>
-<div class="mp-bar">{views}</div>
-<div class="mail-frame"><iframe title="{html.escape(name)}" scrolling="no"></iframe></div>
+<div class="mp-bar"{'' if is_mail else ' hidden'}>{views}</div>
+<div class="mail-frame{'' if is_mail else ' plain'}"><iframe title="{html.escape(name)}" scrolling="no"></iframe></div>
 </main>
 </div>
 <script>var GUIDES={search};var MAIL={mail};{bg.SEARCH_JS}{PAGE_JS}</script>
@@ -188,23 +213,28 @@ def main():
     product_dir = Path(sys.argv[1]).resolve()
     bg.configure(product_dir / 'user-guide')
     product = bg.Product(product_dir)
-    items = mailers(product_dir / 'index.html')
-    if not items:
-        sys.exit('No mailers in TEMPLATES')
-    tabs = bg.tabs_html(product, current='mailers')
-    out = product_dir / OUT_DIR
-    out.mkdir(exist_ok=True)
-    keep = set()
-    for m in items:
-        path = out / f"{m['slug']}.html"
-        path.write_text(build_page(m, items, tabs, product.setting('hub', 'name') or product.setting('name') or ''),
-                        encoding='utf-8', newline='\n')
-        keep.add(path.name)
-        print(f'  wrote {path.relative_to(product_dir.parent.parent)}')
-    for old in out.glob('*.html'):
-        if old.name not in keep:
-            old.unlink()
-            print(f'  removed {old.name}')
+    index = product_dir / 'index.html'
+    text = index.read_text(encoding='utf-8')
+    names = dict(re.findall(r"id: '([^']+)', name: '([^']+)'", text[text.index('const DOC_TYPES = ['):]))
+    product_name = product.setting('hub', 'name') or product.setting('name') or ''
+    for kind, folder in KINDS.items():
+        items = documents(index, kind)
+        out = product_dir / folder
+        if not items:
+            continue
+        tabs = bg.tabs_html(product, current=kind)
+        out.mkdir(exist_ok=True)
+        keep = set()
+        for m in items:
+            path = out / f"{m['slug']}.html"
+            path.write_text(build_page(m, items, tabs, product_name, kind, names.get(kind, kind)),
+                            encoding='utf-8', newline='\n')
+            keep.add(path.name)
+        for old in out.glob('*.html'):
+            if old.name not in keep:
+                old.unlink()
+                print(f'  removed {folder}/{old.name}')
+        print(f'  wrote {len(items)} pages in {folder}/')
 
 
 if __name__ == '__main__':
