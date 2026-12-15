@@ -111,8 +111,11 @@ td.msg .m{color:var(--muted);margin-top:2px}
 .ch-email{background:#e8f0fb;color:#1d4f91}.ch-push{background:#ede9fe;color:#5b21b6}
 .ch-bell{background:#fef3c7;color:#92400e}.ch-banner{background:#fde2e0;color:#9f2a15}
 .ch-other{background:var(--soft);color:var(--muted)}
-.status{font-size:11.5px;font-weight:600;border-radius:999px;padding:2px 9px;white-space:nowrap}
-.st-built{background:#dcfce7;color:#166534}.st-specified{background:#e0e7ff;color:#3730a3}.st-deprecated{background:#f1f2f4;color:#6b7280;text-decoration:line-through}
+td.copy{width:48px;padding:8px 10px;text-align:right}
+.cp{width:32px;height:32px;border:0;border-radius:8px;background:none;color:var(--muted);cursor:pointer;display:inline-grid;place-items:center}
+.cp:hover{background:var(--brand-soft);color:var(--ink)}
+.cp svg{width:15px;height:15px}
+.cp .ok{display:none}.cp.done .ok{display:block}.cp.done .copy-i{display:none}.cp.done{color:var(--brand)}
 a{color:var(--brand)}
 .none{color:var(--faint)}
 
@@ -124,20 +127,42 @@ def chip(c):
     return f'<span class="ch {channel_class(c)}">{esc(c)}</span>'
 
 
+# Lucide's copy and check icons (toolkit/lucide.py), drawn in the text colour.
+COPY_ICON = ('<svg class="copy-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+             'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" '
+             'x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>'
+             '<svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+             'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>')
+
+# Copy a row's title and message: the button holds the text in data-copy.
+COPY_JS = """
+document.addEventListener('click',function(e){
+  var b=e.target.closest('.cp');if(!b)return;
+  var t=b.getAttribute('data-copy');
+  function done(){b.classList.add('done');b.title='Copied';setTimeout(function(){b.classList.remove('done');b.title='Copy title and message';},1500);}
+  function old(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';
+    document.body.appendChild(a);a.select();try{document.execCommand('copy');done();}catch(x){}a.remove();}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,old);else old();
+});
+"""
+
+
 def row(n):
     title = f'<div class="t">{esc(n.get("title"))}</div>' if n.get('title') else ''
     msg = f'<div class="m">{esc(n.get("message"))}</div>' if n.get('message') else ''
     mailer = (f'<a href="../{esc(n["mailer"])}" target="_blank" rel="noopener">{esc(Path(n["mailer"]).stem)}</a>'
               if n.get('mailer') else '<span class="none">—</span>')
-    status = n.get('status') or 'Built'
     chans = n.get('channels') or []
+    text = '\n'.join(x for x in (n.get('title'), n.get('message')) if x)
+    copy = (f'<button type="button" class="cp" data-copy="{esc(text)}" title="Copy title and message" '
+            f'aria-label="Copy the title and message of {esc(n["id"])}">{COPY_ICON}</button>' if text else '')
     return (f'<tr><td class="id">{esc(n["id"])}</td>'
             f'<td class="event"><b>{esc(n["event"])}</b></td>'
             f'<td>{esc(n.get("recipient"))}</td>'
             f'<td>{"".join(chip(c) for c in chans) or "<span class=none>—</span>"}</td>'
             f'<td class="msg">{title}{msg or ("" if title else "<span class=none>—</span>")}</td>'
             f'<td>{mailer}</td>'
-            f'<td><span class="status st-{status.lower()}">{esc(status)}</span></td></tr>')
+            f'<td class="copy">{copy}</td></tr>')
 
 
 def page(product_name, module, items, css, updated):
@@ -162,10 +187,11 @@ def page(product_name, module, items, css, updated):
 <h1>{esc(module)}</h1>
 <p class="summary">Last updated {updated.day} {updated:%B %Y}</p>
 <div class="table-wrap"><table>
-<thead><tr><th>ID</th><th>Event</th><th>Recipient</th><th>Channel</th><th>Title and message</th><th>Email template</th><th>Status</th></tr></thead>
+<thead><tr><th>ID</th><th>Event</th><th>Recipient</th><th>Channel</th><th>Title and message</th><th>Email template</th><th aria-label="Copy"></th></tr></thead>
 <tbody>{rows}</tbody>
 </table></div>
 </div>
+<script>{COPY_JS}</script>
 </body>
 </html>
 """
