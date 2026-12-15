@@ -56,7 +56,8 @@ html{scroll-padding-top:126px}   /* a jump lands below the top bar and tabs */
 /* The document starts closer under its title than one section is to the next. */
 .srs-main .masthead+section.sec{margin-top:-24px}
 /* The first FR follows the 3.3 heading: no divider, and not a whole section's gap away. */
-.srs-main section.sec:has(#frs)+section.flow-sheet{margin-top:-40px;padding-top:0;border-top:0}
+.srs-main section.sec:has(#frs)+section.flow-sheet{margin-top:-64px;padding-top:0;border-top:0}
+.srs-main section.sec:has(#frs)+section.flow-sheet>.flow-block>h4:first-child{margin-top:14px}
 /* The shell's floating extras give way to the layout. */
 .toc-bar,.page-badge,.zoom-ctl{display:none!important}
 /* The right column: the revision history button (the glossary is left off for now). */
