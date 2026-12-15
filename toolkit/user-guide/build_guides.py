@@ -118,6 +118,8 @@ def configure(guide_dir):
     for key in ('login', 'ask'):
         HEADER[key] = product.setting('user_guide_header', key) or ''
     logo = product.setting('user_guide_header', 'logo')
+    if logo and not (HERE.parent / logo).exists():
+        logo = None  # e.g. the template preview, built from a copy without the product's files
     if not logo:
         HEADER['name'] = HEADER['name'] or product.setting('name') or ''
     if logo:

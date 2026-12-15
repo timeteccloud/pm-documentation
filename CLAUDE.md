@@ -98,12 +98,13 @@ Every product's `index.html` is built from one shared hub, `toolkit/hub/hub.html
 `python toolkit/hub/build_hub.py products/<product>`. A product's `index.html` keeps
 only two blocks of its own: `TEMPLATES` (its documents) and `DOC_TYPES` (the line
 describing each kind of document). Change anything else in `hub.html`, then rebuild
-every product's hub. The name, icon and colours come from `product.yml` (`name`,
+every product's hub. The Products menu is one shared list, `toolkit/hub/products.yml`:
+add a new app's hub and its URL there. The name, icon and colours come from `product.yml` (`name`,
 `hub:`, `theme:`).
 
 The hub looks like the user guides: the guides' top bar (logo, search, and the Log In
-and Ask buttons from `user_guide_header:`), a row of tabs (Home, then one per kind of
-document in `DOC_TYPES` that has a document), and under it the kind's documents on
+and Ask buttons from `user_guide_header:`), a row of tabs (Home, a Products menu linking
+every app's hub, then one per kind of document in `DOC_TYPES` that has a document), and under it the kind's documents on
 the left with the open document beside them.
 
 **When migrating a product, ask its owner first: use the shared hub style, or keep
