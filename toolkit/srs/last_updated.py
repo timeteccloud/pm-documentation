@@ -27,6 +27,7 @@ def _content(html):
     b = html.rfind('</section>')
     part = html[a:b + len('</section>')] if a >= 0 and b > a else html
     part = re.sub(r'<p class="meta-line">.*?</p>', '', part, flags=re.S)
+    part = re.sub(r'<button type="button" class="title-cp".*?</button>', '', part, flags=re.S)   # the title's copy button
     part = _CODE.sub('', part).replace('class="doc-toc"', 'class="toc"')
     return re.sub(r'\s+', ' ', re.sub(r'>\s+<', '><', part)).strip()
 
