@@ -70,12 +70,7 @@ body.rev-docked .layout{grid-template-columns:256px minmax(0,780px)}
   background:#fff;box-shadow:none;font:inherit;font-size:13px;font-weight:500;color:#1d2330;cursor:pointer;transform:none}
 .crumb-acts .rev-btn:hover{background:#f6f7f9;transform:none}
 .crumb-acts .rev-btn svg{width:15px;height:15px;color:#5d6472}
-/* The left list: an SRS's version picker at the end of its row. */
-.side .nav-ver-row{display:flex;align-items:center;gap:6px}
-.side .nav-ver-row a{flex:1;min-width:0}
-.side .nav-ver{flex:none;height:24px;padding:0 20px 0 8px;border:1px solid var(--line);border-radius:6px;font:inherit;font-size:12px;color:#5d6472;cursor:pointer;
-  appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235d6472' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 5px center/12px}
-.side .nav-ver:hover{border-color:#c9ccd4;color:var(--ink)}
+/* The left list: an SRS with versions opens and closes them with its arrow, as a guide's sub-pages. */
 @media print{
   @page{size:A4;margin:16mm 14mm}
   .srs-main .crumbs{display:none}
@@ -88,6 +83,16 @@ body.rev-docked .layout{grid-template-columns:256px minmax(0,780px)}
 
 # The right column marks the section or requirement being read.
 TOC_JS = r'''
+// The arrow beside an SRS in the side menu opens or closes its versions.
+document.addEventListener('click', function(e){
+  var b = e.target.closest('.nav-toggle');
+  if (!b) return;
+  var row = b.closest('.nav-parent'), kids = row.nextElementSibling;
+  var open = kids.hidden;
+  kids.hidden = !open;
+  row.classList.toggle('open', open);
+  b.setAttribute('aria-expanded', String(open));
+});
 (function(){
   var links=[].slice.call(document.querySelectorAll('.rail .toc a'));
   if(!links.length||!('IntersectionObserver' in window))return;
@@ -180,15 +185,18 @@ def compose(product_dir, me, body, srs_css, fonts, toc_items, rail_extra='', tai
             nav.append(f'<p class="nav-section">{_html.escape(cat)}</p>')
         on = ' class="on" aria-current="page"' if d['file'] == me else ''
         link = f'<a href="{href(d)}"{on}>{_html.escape(d["label"])}</a>'
-        # An SRS with versions gets a version picker at the end of its row.
+        # An SRS with versions: the name opens the latest; the arrow shows every version.
         current, older = _versions(product_dir, d['file'])
         if current:
             mine = d['file'] == me
-            opts = (f'<option value="{href(d)}"{"" if mine and shown else " selected"}>{_html.escape(current)}</option>'
-                    + ''.join(f'<option value="{version_page(d["file"], v)}"{" selected" if mine and shown == v else ""}>'
-                              f'{_html.escape(v)}</option>' for v, f in reversed(older)))
-            link = (f'<div class="nav-ver-row">{link}<select class="nav-ver" aria-label="Version of '
-                    f'{_html.escape(d["label"])}" onchange="location.href=this.value">{opts}</select></div>')
+            vers = [(current + ' (latest)', href(d), mine and not shown)] + [
+                (v, version_page(d['file'], v), mine and shown == v) for v, f in reversed(older)]
+            kids = ''.join(f'<a href="{u}"{' class="on" aria-current="page"' if on_ else ''}>{_html.escape(t)}</a>'
+                           for t, u, on_ in vers)
+            link = (f'<div class="nav-parent{" open" if mine else ""}">{link}'
+                    f'<button type="button" class="nav-toggle" aria-expanded="{str(mine).lower()}" '
+                    f'aria-label="Show or hide its versions"></button></div>'
+                    f'<div class="nav-kids"{"" if mine else " hidden"}>{kids}</div>')
         nav.append(link)
     label = next((d['label'] for d in docs if d['file'] == me), title)
     category = next((d['category'] for d in docs if d['file'] == me), '')
