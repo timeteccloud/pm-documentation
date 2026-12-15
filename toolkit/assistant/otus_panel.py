@@ -35,8 +35,14 @@ def panel(questions):
     """The panel, its look and its script, placed just before </body>."""
     chips = ''.join(f'<button type="button" class="otus-q">{html.escape(q)}</button>' for q in questions)
     return f'''<aside class="otus" id="otus" aria-label="Otus, the docs assistant" hidden>
-<div class="otus-head"><span class="otus-mark">{MARK}</span><b>Otus</b>
-<button type="button" class="otus-x" id="otus-close" aria-label="Close" title="Close (Esc)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+<div class="otus-head"><span class="otus-av">{MARK}<i class="otus-dot" aria-hidden="true"></i></span>
+<div class="otus-title"><b>Otus <span class="otus-beta">Beta</span></b><small>AI Assistant</small></div>
+<div class="otus-tools">
+<button type="button" class="otus-x" id="otus-history" aria-label="History" title="History" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 6v4.2l2.6 1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button type="button" class="otus-x" id="otus-close" aria-label="Close panel" title="Close panel (Esc)"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12.5 4v12" stroke="currentColor" stroke-width="1.7"/><path d="m7 8.2 1.8 1.8L7 11.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button type="button" class="otus-x" id="otus-new" aria-label="New chat" title="New chat"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10a5.5 5.5 0 1 0 1.7-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M4 3.5V7h3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+<div class="otus-pop" id="otus-pop" hidden><p>Past chats appear here.</p></div></div>
 <div class="otus-body" id="otus-body">
 <div class="otus-hello"><span class="otus-big">{MARK}</span><p class="otus-hi" id="otus-hi">Hello</p><p>I'm Otus. I can help you find your way around these docs.</p></div>
 <div class="otus-qs">{chips}</div>
@@ -53,12 +59,21 @@ CSS = """
 background:var(--bg,#fff);border-left:1px solid var(--line,#e6e8ec);box-shadow:-12px 0 32px -18px rgba(16,24,40,.25);font-size:14px;color:var(--ink,#1d2330)}
 .otus[hidden]{display:none}
 body.otus-open{margin-right:420px}
-.otus-head{flex:none;display:flex;align-items:center;gap:10px;height:64px;padding:0 16px 0 20px;border-bottom:1px solid var(--line,#e6e8ec)}
-.otus-head b{flex:1;font-size:15px}
-.otus-mark svg{display:block;width:30px;height:auto}
-.otus-x{width:32px;height:32px;border:0;border-radius:8px;background:none;color:var(--muted,#5d6472);cursor:pointer;display:grid;place-items:center}
-.otus-x:hover{background:var(--soft,#f6f7f9);color:var(--ink,#1d2330)}
-.otus-x svg{width:18px;height:18px}
+.otus-head{position:relative;flex:none;display:flex;align-items:center;gap:12px;height:76px;padding:0 14px 0 18px;background:var(--soft,#f6f7f9);border-bottom:1px solid var(--line,#e6e8ec)}
+.otus-av{position:relative;flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#e9eaf1}
+.otus-av svg{display:block;width:38px;height:auto;transform:translate(2px,1px)}
+.otus-dot{position:absolute;right:-1px;bottom:1px;width:12px;height:12px;border-radius:50%;background:#16a34a;border:2px solid var(--soft,#f6f7f9)}
+.otus-title{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.otus-title b{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600}
+.otus-title small{font-size:13px;color:var(--muted,#5d6472)}
+.otus-beta{padding:1px 6px;border:1px solid var(--line-strong,#d5d8de);border-radius:5px;background:var(--bg,#fff);font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink,#1d2330)}
+.otus-tools{display:flex;gap:4px}
+.otus-x{width:34px;height:34px;border:0;border-radius:8px;background:none;color:var(--ink,#1d2330);cursor:pointer;display:grid;place-items:center}
+.otus-x:hover,.otus-x[aria-expanded="true"]{background:#e9eaf1}
+.otus-x svg{width:19px;height:19px}
+.otus-pop{position:absolute;top:66px;right:14px;z-index:2;width:240px;padding:14px 16px;background:var(--bg,#fff);border:1px solid var(--line,#e6e8ec);border-radius:10px;box-shadow:0 12px 32px rgba(16,24,40,.14);font-size:13px;color:var(--muted,#5d6472)}
+.otus-pop[hidden]{display:none}
+.otus-pop p{margin:0}
 .otus-body{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;padding:24px 20px 12px}
 .otus-hello{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;color:var(--muted,#5d6472)}
 .otus-hello p{margin:0}
@@ -97,6 +112,11 @@ JS = """
     if(open)input.focus();
   }
   btn.addEventListener('click',function(){set(panel.hidden);});
+  var start=body.innerHTML,pop=document.getElementById('otus-pop'),hist=document.getElementById('otus-history');
+  hist.addEventListener('click',function(){pop.hidden=!pop.hidden;hist.setAttribute('aria-expanded',String(!pop.hidden));});
+  document.getElementById('otus-new').addEventListener('click',function(){
+    body.innerHTML=start;pop.hidden=true;hist.setAttribute('aria-expanded','false');input.value='';input.focus();
+  });
   document.getElementById('otus-close').addEventListener('click',function(){set(false);btn.focus();});
   document.addEventListener('keydown',function(e){
     if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='i'){e.preventDefault();set(panel.hidden);}
