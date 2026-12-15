@@ -492,7 +492,7 @@ p{margin:0}
 .masthead::before,section.sec::before{content:"Confidential";position:absolute;top:26px;left:32px;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;color:var(--muted)}
 section.sec{padding:76px 56px 64px;animation:rise .5s cubic-bezier(.2,.7,.3,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-section.sec>h2{font-size:26px}
+section.sec>h2{font-size:26px;padding-bottom:10px;border-bottom:2px solid var(--chrome)}
 .meta-line{margin:14px 0 0;font-size:13px;color:var(--muted);text-align:center;font-style:italic}
 .draft-row{text-align:center}
 .draft-chip{display:inline-block;margin-top:18px;padding:4px 12px;border-radius:999px;background:#FEF3C7;color:#96540F;font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
