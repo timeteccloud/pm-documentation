@@ -110,7 +110,9 @@ and Ask buttons from `user_guide_header:`), a row of tabs (All products, Home, t
 per kind of document in `DOC_TYPES` that has a document), and under it the kind's documents on
 the left with the open document beside them. The User Guide tab opens the guide pages
 themselves: each guide page carries the same top bar and tabs row (built from the hub's
-`DOC_TYPES`), so a guide looks the same opened from the hub or on its own.
+`DOC_TYPES`), so a guide looks the same opened from the hub or on its own. A mailer opens as a page
+in the same style: breadcrumb, title and summary, a Template / Example switch, then the
+whole email.
 
 The **main hub** (`hub/index.html`) has a card per product, a filter by category and a
 search across every product's documents; a card opens the product's hub, and the product

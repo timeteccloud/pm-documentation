@@ -371,6 +371,26 @@
       border-bottom: 1px solid var(--line);
     }
     body:not(.has-doc) .toolbar { display: none; }
+
+    /* A mailer opens as a page, as a user guide does: breadcrumb, title and
+       summary, a Template / Example switch, then the whole email. */
+    body.mailer-view .toolbar { display: none; }
+    .mailer-page { max-width: 780px; margin: 0 auto; padding: 32px 40px 96px; }
+    .mailer-page .crumbs { font-size: 13px; color: var(--muted); margin: 0 0 14px; }
+    .mailer-page .crumbs span + span { color: var(--link); }
+    .mailer-page .crumbs span + span::before { content: '\203A'; margin: 0 8px; color: #a0a6b0; }
+    .mailer-page h1 { font-size: 32px; line-height: 1.2; letter-spacing: -.01em; margin: 0 0 12px; color: var(--ink); }
+    .mailer-page .summary { font-size: 17px; line-height: 1.6; color: #7b818d; margin: 0 0 24px; }
+    .mp-views { display: inline-flex; gap: 2px; padding: 3px; margin: 0 0 16px; border: 1px solid var(--line); border-radius: 9px; background: var(--soft); }
+    .mp-views button {
+      height: 30px; padding: 0 14px; border: 0; border-radius: 6px; background: none;
+      font: inherit; font-size: 13.5px; font-weight: 500; color: var(--muted); cursor: pointer;
+    }
+    .mp-views button:hover:not(:disabled) { color: var(--ink); }
+    .mp-views button.on { background: var(--bg); color: var(--ink); box-shadow: 0 1px 2px rgba(16, 24, 40, .1); }
+    .mp-views button:disabled { opacity: .45; cursor: not-allowed; }
+    .mail-frame { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--soft); }
+    .mail-frame iframe { display: block; width: 100%; height: 640px; border: 0; }
     .toolbar-head { flex: 1; min-width: 0; }
     .toolbar-title-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
     .toolbar-title {
@@ -721,7 +741,6 @@
             <div id="deprecated-preview-title"></div>
             <div class="reason" id="deprecated-preview-reason"></div>
           </div>
-          <a id="deprecated-preview-open" href="#" target="_blank" rel="noopener">Open in new tab</a>
         </div>
         <iframe id="deprecated-preview-frame" title="Deprecated mailer preview"></iframe>
       </div>
@@ -1071,7 +1090,6 @@
       document.getElementById('deprecated-preview-reason').textContent =
         reason.charAt(0).toUpperCase() + reason.slice(1);
       document.getElementById('deprecated-preview-frame').src = t.file;
-      document.getElementById('deprecated-preview-open').href = t.file;
     }
     deprecatedItems.addEventListener('click', (e) => {
       const b = e.target.closest('button[data-idx]');
@@ -1091,6 +1109,7 @@
       }
       currentFolder = folder === 'welcome' ? null : folder;
       document.body.classList.toggle('home', !currentFolder);
+      document.body.classList.toggle('mailer-view', currentFolder === 'mailers' && !READER);
       setSideOpen(false);
       updateDeprecatedFooter();
       markTab();
@@ -1340,7 +1359,35 @@
       updateSideToggle();
     }
 
+    // A mailer as a page (see .mailer-page). The email shows at its full
+    // height, so the page scrolls instead of the frame.
+    function renderMailer(tpl) {
+      const hasExample = Boolean(tpl.example);
+      const mode = hasExample ? viewMode : 'template';
+      preview.innerHTML = '<article class="mailer-page">'
+        + '<p class="crumbs"><span>Mailer Templates</span>'
+        + (tpl.category ? `<span>${escapeHtml(tpl.category)}</span>` : '') + '</p>'
+        + `<h1>${escapeHtml(tpl.label)}</h1>`
+        + (tpl.description ? `<p class="summary">${escapeHtml(tpl.description)}</p>` : '')
+        + '<div class="mp-views" role="group" aria-label="Show the mailer as">'
+        + `<button type="button" data-mode="template" class="${mode === 'template' ? 'on' : ''}" aria-pressed="${mode === 'template'}">Template</button>`
+        + `<button type="button" data-mode="example" class="${mode === 'example' ? 'on' : ''}" aria-pressed="${mode === 'example'}"`
+        + (hasExample ? '' : ' disabled title="This mailer has no example"') + '>Example</button></div>'
+        + `<div class="mail-frame"><iframe title="${escapeHtml(tpl.label)}"></iframe></div></article>`;
+      const frame = preview.querySelector('iframe');
+      const fit = () => {
+        try { frame.style.height = frame.contentDocument.documentElement.scrollHeight + 'px'; } catch (_) { /* cross-origin */ }
+      };
+      frame.addEventListener('load', () => { fit(); setTimeout(fit, 400); });
+      frame.src = fileFor(tpl);
+      preview.querySelector('.mp-views').addEventListener('click', (e) => {
+        const b = e.target.closest('button[data-mode]');
+        if (b && !b.disabled && b.dataset.mode !== viewMode) setViewMode(b.dataset.mode);
+      });
+    }
+
     function loadIntoIframe(tpl) {
+      if (folderOf(tpl) === 'mailers' && !READER) { renderMailer(tpl); return; }
       preview.innerHTML = '';
       const iframe = document.createElement('iframe');
       iframe.title = tpl.label;
