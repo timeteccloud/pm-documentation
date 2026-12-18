@@ -4,6 +4,7 @@ portal: User Admin Portal
 section: Access control
 order: 0
 summary: Learn who can access which door, and when, in two pictures.
+checked: live
 ---
 
 Access levels decide who can access a door. A door's schedule and its access level together decide when.

@@ -4,6 +4,7 @@ portal: User Admin Portal
 section: Getting started
 order: 3
 summary: "Learn the order to set up a new organisation in: sites, devices, users and user groups, doors and access levels, then door schedules."
+checked: live
 permission: "**Organization**, **Devices**, **Users**, **Doors / Access Levels** and **Schedules**"
 ---
 
@@ -59,7 +60,7 @@ Go to **Users**. For the steps, see [Users and user groups](manage-users-and-use
 
 ## Step 4: Add doors and access levels
 
-You add a door on the device it is wired to, and place it on a floor. An access level sets which doors a user group can open, and when.
+You add a door on the device it is wired to, and place it on a floor. An access level sets which doors a user group can access, and when.
 
 To add a door:
 
@@ -74,7 +75,7 @@ To add a door:
 To add an access level, go to **Doors / Access Levels › Access Levels**, then click **New Level**. In the **New Access Level** dialog:
 
 - **Name** and at least one door under **Assign Doors** are required.
-- The schedule grid starts as **No access** all day, every day. Drag across a day to mark the times the doors can be opened as **Access Granted**.
+- The schedule grid starts as **No access** all day, every day. Drag across a day to mark the times the group has access as **Access Granted**.
 - Under **Assign User Groups**, check the groups you created in step 3.
 - Click **Create**.
 

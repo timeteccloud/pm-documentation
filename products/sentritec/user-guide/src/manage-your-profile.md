@@ -4,6 +4,7 @@ portal: User Admin Portal
 section: Getting started
 order: 4
 summary: Check and change your own account details, and set or change the password you sign in with.
+checked: live
 ---
 
 Your profile is the **My Profile** page, where you change your own account details and password.
