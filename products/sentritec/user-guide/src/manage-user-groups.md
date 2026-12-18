@@ -97,7 +97,7 @@ Add a group from SCIM when your organisation already keeps the team in its ident
 
 **The dialog reads No SCIM groups discovered yet.**
 - **Cause:** Your identity provider has not sent any groups to Sentritec One, for example because SCIM is not set up yet.
-- **Solution:** Set up SCIM provisioning, then push the groups from your identity provider. See [Connect your identity provider](authentication.html#connect-your-identity-provider).
+- **Solution:** Set up SCIM provisioning, then push the groups from your identity provider. See [Connect your identity provider](scim-provisioning.html#connect-your-identity-provider).
 
 ## Delete a user group
 
