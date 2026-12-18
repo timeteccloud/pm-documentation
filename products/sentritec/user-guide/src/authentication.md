@@ -7,13 +7,7 @@ summary: Allow people to sign in to Sentritec One with the work account from you
 permission: "**Single Sign-On**, under **Settings**"
 ---
 
-Single sign-on (SSO) allows people to sign in to Sentritec One with the work account they already use. The account comes from your identity provider, such as Microsoft Entra ID, Okta or Google Workspace. You set it up on the **Single Sign-On** tab of **Settings › Authentication**. The page's other tab has its own guide: [SCIM provisioning](scim-provisioning.html).
-
-To change the settings on the tab, click **Edit**. Each change is saved as soon as you make it. Click **Done** when you have finished.
-
-Setting up SSO takes two people: you in Sentritec One, and your IT team in the identity provider. Each page below says what to send your IT team and what to ask them for.
-
-Want to see what people do to sign in with SSO? See [Sign in with SSO](sign-in-to-sentritec-one.html#sign-in-with-sso).
+Single sign-on (SSO) allows people to sign in to Sentritec One with their work account, such as a Microsoft, Okta or Google account. Setting it up takes two people: you, on the **Single Sign-On** tab of **Settings › Authentication**, and your IT team, in the identity provider.
 
 ## What each identity provider supports
 
@@ -38,3 +32,5 @@ What to send your IT team, and what to ask them for, for each way of setting up 
 | [Okta (OIDC)](set-up-sso-with-okta.html) | `https://api.sentritec.io/api/v2/auth/sso/oidc/callback`, on a **Web Application**. `com.timetec.sentritec://auth/callback`, on a separate **Native Application** | The Okta domain, the Web Application's **Client ID** and **Client Secret**, and the Native Application's **Client ID** |
 | [Google Workspace (OIDC)](set-up-sso-with-google-workspace.html) | `https://api.sentritec.io/api/v2/auth/sso/oidc/callback`, on a **Web application** OAuth client | The **Client ID** and **Client Secret** of that OAuth client |
 | [Any provider (SAML 2.0)](set-up-sso-with-saml.html) | **Your Client ID** and **SAML Reply URL (ACS)**, copied from the **Single Sign-On** tab | The metadata XML file |
+
+**Next:** to see what people do to sign in, see [Sign in with SSO](sign-in-to-sentritec-one.html#sign-in-with-sso).
