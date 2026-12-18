@@ -7,14 +7,18 @@ summary: Let people sign in to Sentritec One through your identity provider with
 permission: "**Single Sign-On** and **SCIM Provisioning**, under **Settings**"
 ---
 
-The **Authentication** page has two tabs. **Single Sign-On** lets people sign in with their work account from your identity provider, such as Microsoft Entra ID, Okta or Google Workspace. **SCIM Provisioning** lets your identity provider add, change and remove users in Sentritec One. Each tab appears only if your admin role includes **View** on it.
+The **Authentication** page connects Sentritec One to your identity provider, such as Microsoft Entra ID, Okta or Google Workspace. It has two tabs:
 
-Click **Edit** on a tab to change it, and **Done** when you finish. Each change saves as soon as you make it, except the OIDC fields, which save when you run the login test.
+- **Single Sign-On**: people sign in with their work account.
+- **SCIM Provisioning**: your identity provider adds, changes and removes your users.
+
+To change a tab, click **Edit**. Changes save as you make them. Click **Done** when you finish.
 
 Want to see what people do to sign in with SSO? See [Sign in with SSO](sign-in-to-sentritec-one.html#sign-in-with-sso).
 
 > **Important:** Prerequisites:
 > - You need admin access to your identity provider, to register Sentritec One there and copy its settings.
+> - Your admin role must include **View** on a tab to see it.
 
 ## Single Sign-On
 
@@ -46,6 +50,8 @@ Set up SSO so people sign in to Sentritec One with the work account they already
       - **Okta:** **Okta domain**, **Client ID**, **Client Secret** and **Client ID (Native app — mobile)**
       - **Google Workspace:** **Client ID** and **Client Secret**
    3. Under **Redirect URI**, click **Copy** beside each address, and add it to the allowed redirect URIs in your identity provider. The text under each address says where it goes.
+
+   The OIDC fields are saved when you run the login test, not as you type.
 
 7. Click **Run login test**.
    *A new window opens at your identity provider's sign-in page.*
