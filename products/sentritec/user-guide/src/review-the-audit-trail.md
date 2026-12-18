@@ -7,9 +7,7 @@ summary: Find who changed what in Sentritec One and when, and export the record 
 permission: "**Audit Trail**, under **Reports**"
 ---
 
-The audit trail is the record of changes made in Sentritec One. For each change, it shows when it happened and who made it. It also shows the module, what was done, where it came from and the IP address.
-
-The page opens on the last 7 days, newest first, 50 events to a page.
+The audit trail is the record of changes made in Sentritec One. For each change, it shows who made it and when, the module, what was done, where it came from and the IP address.
 
 ## Check the audit trail
 
@@ -18,6 +16,7 @@ The page opens on the last 7 days, newest first, 50 events to a page.
 Find an event when you need to know who made a change, or when.
 
 1. Go to **Reports › Audit Trail**.
+   *The list shows the last 7 days, newest first, 50 events to a page.*
 2. (Optional) To change the dates, click the date range under **Timestamp**, then do one of the following:
    - Select a quick range, such as **Last 30 days**.
    - Select the first and last day on the calendar, change **Start time** and **End time** if needed, then click **Apply**.

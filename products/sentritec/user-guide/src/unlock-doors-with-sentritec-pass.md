@@ -7,14 +7,12 @@ order: 2
 summary: Open a door from your phone, by tapping its padlock or by bringing your phone to its reader, and keep the doors you use most at the top.
 ---
 
-When you tap the house icon at the bottom of the screen, Sentritec Pass lists the doors you have access to, by floor. Doors that are on no floor are listed under **Other**. Pull the list down to refresh it.
-
 There are two ways to unlock a door with Sentritec Pass:
 
 - [Padlock](#unlock-a-door-from-the-list)
 - [Bluetooth](#unlock-a-door-with-bluetooth)
 
-Your admin decides which ways you can use, and at which doors. Your keycard, PIN or face work at the reader as before.
+Your keycard, PIN or face keep working at the reader as before.
 
 ## Unlock a door from the list
 
@@ -26,6 +24,7 @@ Tap a door's padlock to unlock it from wherever you are, for example to let a vi
 > - Your organisation may allow you to unlock a building's doors only near the building, or only on its Wi-Fi. Then Sentritec Pass must be allowed to use your phone's location, and your phone must be on the building's Wi-Fi.
 
 1. Tap the house icon at the bottom of the screen.
+   *Sentritec Pass lists the doors you have access to, by floor. Doors that are on no floor are listed under **Other**.*
 2. (Optional) In **Search doors…**, enter part of the door's name or floor, for example `Finance`.
 3. On the door's row, tap the padlock. For a door under **Favourites**, tap its card.
    *The door shows **Unlocking…**, and **Still trying…** after 3 seconds. When the door unlocks, the padlock turns green and opens. While it is green, tapping it again does nothing.*

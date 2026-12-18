@@ -14,8 +14,6 @@ A roll call counts who is still on a site, so you can check everyone is safe. Th
 - **Templates**: holds the roll calls you prepare in advance.
 - **Records**: lists every roll call that has run, with any roll call in progress at the top.
 
-A roll call lists the people who badged in at one of its Entrance Readers during its counting period and have not badged out since. Each person is **Unknown** until they badge at a Muster Point Reader, or you mark them **Safe**. Someone who came in without badging at an Entrance Reader, such as with a remote unlock, is not on the roll call.
-
 > **Important:** Prerequisites:
 > - To create, run or end a roll call, or mark people safe, your admin role must include **Edit** on **Roll Call**. With **View** only, you can open and export roll calls.
 
@@ -90,6 +88,8 @@ Delete a template your organisation no longer uses. You cannot delete a template
 3. In the **Delete Tower A Fire Drill?** dialog, click **Delete**.
 
 ## Roll calls
+
+A roll call lists the people who badged in at one of its Entrance Readers during its counting period and have not badged out since. Each person is **Unknown** until they badge at a Muster Point Reader, or you mark them **Safe**. Someone who came in without badging at an Entrance Reader, such as with a remote unlock, is not on the roll call.
 
 ### Start a roll call
 

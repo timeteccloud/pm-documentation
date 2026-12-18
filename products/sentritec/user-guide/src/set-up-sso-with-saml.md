@@ -11,10 +11,6 @@ hatnote: Want SSO in the Sentritec Pass app too? Use OIDC with [Microsoft Entra 
 
 Set up SSO with SAML 2.0 when your identity provider is not Microsoft Entra ID, Okta or Google Workspace, or your IT team prefers SAML. People with a password can still use it until you [require SSO](require-or-remove-sso.html#require-sso).
 
-SAML takes a round trip. You send your IT team two values from Sentritec One, and they send back a metadata XML file. You then upload the file and run a login test.
-
-SAML 2.0 works in Sentritec One only. People sign in to the Sentritec Pass app another way, such as an email link or their password. See [Sign in to Sentritec Pass](sign-in-to-sentritec-pass.html).
-
 > **Important:** Prerequisites:
 > - Your admin role must include **Edit** on **Single Sign-On**, under **Settings**.
 > - Someone in your IT team must be able to add an app to your identity provider.
@@ -56,6 +52,8 @@ Your IT team does these steps. Send them this section, with the two values from 
 5. Click **Done**.
 
 > **Important:** When the signing certificate expires, SSO stops working without warning. Before that date, ask your IT team for a new metadata file, click **Reupload** beside the file, then run the login test again.
+
+> **Note:** SAML 2.0 works in Sentritec One only. People sign in to the Sentritec Pass app another way, such as an email link or their password. See [Sign in to Sentritec Pass](sign-in-to-sentritec-pass.html).
 
 **Next:** to make everyone on your domains sign in with SSO, see [Require SSO](require-or-remove-sso.html#require-sso).
 

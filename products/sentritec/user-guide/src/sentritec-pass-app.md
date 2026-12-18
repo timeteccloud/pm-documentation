@@ -9,9 +9,7 @@ permission: Users
 checked: live
 ---
 
-With the Sentritec Pass app, a person unlocks doors with their phone. You set this up on the **Mobile App** row of their **Credentials** tab.
-
-There are two ways to unlock with the app:
+With the Sentritec Pass app, a person unlocks doors with their phone. There are two ways to unlock with the app:
 
 - **Remote Unlock**: the person unlocks a door from the app, while they are inside the building's geofence.
 - **Bluetooth Unlock**: the person's phone unlocks nearby doors automatically.

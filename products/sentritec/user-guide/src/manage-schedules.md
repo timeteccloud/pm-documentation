@@ -13,7 +13,12 @@ The **Schedules** page sets when your doors are open, when they need a credentia
 - **Door Exceptions**: sets how doors behave on particular dates, such as a public holiday.
 - **Holidays**: holds the dates that door exceptions can follow.
 
-Not sure who can access a door, or when? See [How door access works](how-door-access-works.html).
+> **Note:** Not sure who can access a door, or when? See [How door access works](how-door-access-works.html).
+
+> **Important:** Prerequisites:
+> - Your doors must be added to Sentritec One. You assign door schedules and door exceptions to them. See [Doors](manage-doors-and-access-levels.html).
+
+## Access modes
 
 A door with no schedule is **Access Controlled**: users unlock it with their credential, during the times their access level allows. A door schedule changes that through the week, one time block at a time. Each time block has one access mode:
 
@@ -24,6 +29,8 @@ A door with no schedule is **Access Controlled**: users unlock it with their cre
 | **Locked** | The door stays locked for everyone, even a user whose access level includes the door. |
 | **Card + PIN** | The user taps a keycard, then enters their PIN. |
 | **PIN + Card** | The user enters their PIN, then taps a keycard. |
+
+## Which access mode applies
 
 Apart from [a remote unlock](unlock-doors.html#unlock-a-door-from-sentritec-one) or [a lockdown](prepare-for-an-incident.html#activate-and-release-a-lockdown), one of these sets what a door does on any date:
 
@@ -39,6 +46,3 @@ A user's credential gives access to a door only when both of these allow it at t
 For example, Ali Rahman is in the Finance group, which has the **Finance & Legal Floor** access level. The floor's door, **Finance & Legal Entrance**, is **Access Controlled** during the day. Its **Finance After-Hours** schedule makes it **Card + PIN** from 7:00 PM to midnight on weekdays. The access level grants access from 8:00 AM to 7:00 PM. So Ali's keycard opens the door from 8:00 AM to 7:00 PM on weekdays, and not after.
 
 A **holiday** changes nothing on its own: it gives a door exception the dates to run on.
-
-> **Important:** Prerequisites:
-> - Your doors must be added to Sentritec One. You assign door schedules and door exceptions to them. See [Doors](manage-doors-and-access-levels.html).

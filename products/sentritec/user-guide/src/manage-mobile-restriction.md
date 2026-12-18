@@ -8,7 +8,9 @@ permission: "**Mobile Restriction**, under **Settings**"
 checked: live
 ---
 
-The **Mobile Restriction** page turns **Bluetooth Unlock** and **Remote Unlock** on or off for your organisation. It also limits remote unlocks to a building's geofence or Wi-Fi networks. Each change saves as soon as you make it. Click **Done** to lock the page again.
+The **Mobile Restriction** page turns **Bluetooth Unlock** and **Remote Unlock** on or off for your organisation. It also limits remote unlocks to a building's geofence or Wi-Fi networks.
+
+> **Note:** After you click **Edit**, each change saves as soon as you make it. Click **Done** to lock the page again.
 
 > **Important:** Prerequisites:
 > - To change **Access Methods**, your admin role must also include **Configure Access Methods**, under **Settings**. Otherwise its switches and its checkbox are greyed out.

@@ -11,9 +11,9 @@ Everyone who can access your doors is a user.
 
 ![What a user has](figures/manage-users-and-user-groups/what-a-user-has.svg)
 
-Not sure which doors an access level covers, or when? See [How door access works](how-door-access-works.html).
+> **Note:** Not sure which doors an access level covers, or when? See [How door access works](how-door-access-works.html).
 
-Everything here happens on the **Users** page. It has two tabs:
+The **Users** page has two tabs:
 
 - **User**: lists the people who can access your doors.
 - **Group**: lists the user groups those people belong to.

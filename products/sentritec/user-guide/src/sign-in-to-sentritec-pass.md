@@ -14,7 +14,7 @@ There are four ways to sign in to the Sentritec Pass app:
 - [Passkey](#sign-in-with-a-passkey)
 - [SSO](#sign-in-with-sso)
 
-Each way starts on the **Let's get you in** page. After you enter your email, the **How would you like to sign in ?** page shows only the ways your account can use. Once you are signed in, the doors you can access appear.
+After you enter your email, the **How would you like to sign in ?** page shows only the ways your account can use.
 
 ## Install the app
 
@@ -48,7 +48,7 @@ Use this way when you do not want to type a password. Sentritec Pass emails you 
 3. Tap **Send me a link**.
    *The **Check your inbox** page opens. **Link expires in** counts down the time left.*
 4. On the same phone, open the email **Sentritec Pass — Your sign-in link**, then tap the link in it.
-   *Sentritec Pass opens and signs you in.*
+   *Sentritec Pass opens and signs you in. The doors you can access appear.*
 
 ### Troubleshooting
 
@@ -90,6 +90,7 @@ Use this way once you have set a password. **Password** appears only on accounts
    *The **Enter your password** page opens.*
 4. In **Password**, enter your password. To see what you typed, tap the eye icon at the right end of the field.
 5. Tap **Sign In**.
+   *The doors you can access appear.*
 
 ### Troubleshooting
 
@@ -127,6 +128,7 @@ Use this way to sign in with your face, your fingerprint or your phone's screen 
    *The **How would you like to sign in ?** page opens.*
 3. Tap **Passkey**.
 4. When your phone asks, confirm it is you with your face, fingerprint or screen lock.
+   *The doors you can access appear.*
 
 ### Troubleshooting
 
@@ -149,6 +151,7 @@ Use this way when your organisation has set up SSO. The button names your organi
 3. Tap the button of your organisation's sign-in service.
    *Your organisation's sign-in page opens.*
 4. Sign in on your organisation's sign-in page.
+   *The doors you can access appear.*
 
 > **Note:** If more than one of your organisations uses SSO, there is one button for each, with the organisation's name after it. Tap the one for the organisation you want to open.
 

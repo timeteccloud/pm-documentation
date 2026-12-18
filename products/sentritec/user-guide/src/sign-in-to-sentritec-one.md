@@ -13,7 +13,9 @@ There are three ways to sign in to Sentritec One:
 - [Password](#sign-in-with-password)
 - [SSO](#sign-in-with-sso)
 
-Each way starts on the **Get started** page. After you enter your email, the **How would you like to sign in?** page shows only the ways your account can use. Once you are signed in, the **Dashboard** opens. If you opened a link to another page, such as a report download in a scheduled report email, that page opens instead.
+After you enter your email, the **How would you like to sign in?** page shows only the ways your account can use.
+
+> **Note:** If you came from a link, such as a report download in a scheduled report email, the link's page opens, not the **Dashboard**.
 
 > **Important:** Prerequisites:
 > - You must have a Sentritec One admin account. If you do not have one, ask your Full Access Admin to add you, then [activate it](#activate-your-admin-account).

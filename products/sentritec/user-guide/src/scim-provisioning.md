@@ -7,11 +7,7 @@ summary: Connect your identity provider with SCIM, so it adds, changes and turns
 permission: "**SCIM Provisioning**, under **Settings**"
 ---
 
-SCIM allows your identity provider to add users to Sentritec One, keep their names and emails up to date, and send its groups. It works with Microsoft Entra ID, Okta and other SCIM 2.0 identity providers, whichever SSO protocol you use. Google Workspace does not support SCIM.
-
-When your IT team removes or deactivates a person in the identity provider, Sentritec One keeps the user but turns their account off at once. They are signed out of Sentritec One and the Sentritec Pass app, and can no longer open doors. If the IT team reactivates them, their account is turned back on.
-
-A user whose **Source** is SCIM is managed by your identity provider. Change or remove them there, not in Sentritec One.
+SCIM allows your identity provider to add users to Sentritec One, keep their names and emails up to date, and send its groups. It works with Microsoft Entra ID, Okta and other SCIM 2.0 identity providers, whichever SSO protocol you use, but not with Google Workspace.
 
 ## Connect your identity provider
 
@@ -98,6 +94,12 @@ Check the tab after you connect your identity provider, or when people are missi
 
 - **Cause:** The person's email is not on one of the SCIM email domains.
 - **Solution:** Add the domain, or ask your IT team to remove the person from the Sentritec One app in your identity provider. See [Limit SCIM to your email domains](#limit-scim-to-your-email-domains).
+
+## When someone leaves
+
+A user whose **Source** is SCIM is managed by your identity provider. Change or remove them there, not in Sentritec One.
+
+When your IT team removes or deactivates a person in the identity provider, Sentritec One keeps the user but turns their account off at once. They are signed out of Sentritec One and the Sentritec Pass app, and can no longer open doors. If the IT team reactivates them, their account is turned back on.
 
 ## Delete the SCIM configuration
 

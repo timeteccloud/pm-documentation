@@ -7,11 +7,13 @@ summary: Build a report on door events, users, devices or admin changes, downloa
 permission: "**Reports**, under **Reports**"
 ---
 
-The **Reports** page has three parts:
+The **Reports** page builds reports on door events, users, devices and admin changes, to download or to email to admins on a schedule. It has three parts:
 
 - **Generate Report**: builds a report and shows a preview of its first page.
 - **History**: lists the reports downloaded in the past 7 days.
 - **Scheduled**: lists the reports that run automatically and are emailed to admins.
+
+## Report types
 
 Each report belongs to a module:
 

@@ -10,8 +10,6 @@ permission: "**Single Sign-On**, under **Settings**"
 
 Set up SSO with Microsoft Entra ID so people sign in to Sentritec One and the Sentritec Pass app with their Microsoft work account. People with a password can still use it until you [require SSO](require-or-remove-sso.html#require-sso).
 
-Your IT team registers Sentritec One in Microsoft Entra ID first and sends you three values. You then enter them in Sentritec One and run a login test.
-
 > **Important:** Prerequisites:
 > - Your admin role must include **Edit** on **Single Sign-On**, under **Settings**.
 > - Someone in your IT team must be able to register apps in Microsoft Entra ID, such as a Global Administrator.

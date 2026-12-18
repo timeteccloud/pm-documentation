@@ -10,15 +10,13 @@ permission: "**Single Sign-On**, under **Settings**"
 
 Set up SSO with Google Workspace so people sign in to Sentritec One and the Sentritec Pass app with their Google work account. People with a password can still use it until you [require SSO](require-or-remove-sso.html#require-sso).
 
-Your IT team creates one OAuth client in Google Cloud Console and sends you two values. You then enter them in Sentritec One and run a login test. The Sentritec Pass app uses Sentritec's own Google sign-in, so there is nothing to set up for it.
-
 > **Important:** Prerequisites:
 > - Your admin role must include **Edit** on **Single Sign-On**, under **Settings**.
 > - Someone in your IT team must be able to create OAuth clients in a Google Cloud project that your organisation owns.
 
 ## In Google Workspace
 
-Your IT team does these steps. Send them this section, or follow it yourself if you manage Google Workspace.
+Your IT team does these steps. Send them this section, or follow it yourself if you manage Google Workspace. The Sentritec Pass app uses Sentritec's own Google sign-in, so there is nothing to set up for it.
 
 1. In **Google Cloud Console**, select or create a project that your organisation owns.
 2. Set up the OAuth consent screen as **Internal**, with the scopes `openid`, `email` and `profile`.

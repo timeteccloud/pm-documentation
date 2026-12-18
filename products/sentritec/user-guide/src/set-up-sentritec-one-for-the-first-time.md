@@ -7,9 +7,7 @@ summary: "Learn the order to set up a new organisation in: sites, devices, users
 permission: "**Organization**, **Devices**, **Users**, **Doors / Access Levels** and **Schedules**"
 ---
 
-A new organisation starts empty, and each step needs the one before it. For example, a door needs a floor and a device, and an access level needs doors. Follow the steps in order. It is the same order as the side menu.
-
-By the end, the people in your user groups can access the doors their access levels give them, at the times you set.
+Follow the steps in the order of the side menu: a new organisation starts empty, and each step needs the one before it. By the end, the people in your user groups can access the doors their access levels give them, at the times you set.
 
 > **Important:** Prerequisites:
 > - Each device must be powered on and connected, with the serial number on its label to hand.

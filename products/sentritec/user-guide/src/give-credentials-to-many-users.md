@@ -9,9 +9,7 @@ permission: Users
 checked: live
 ---
 
-When many people need the same kind of credential, give it to them in one go. Each person still gets their own PIN, card or photo.
-
-There are two ways:
+When many people need the same kind of credential, give it to them in one go, each with their own PIN, card or photo. There are two ways:
 
 - [From the user list](#give-credentials-to-several-users-at-once): select the people, then fill in a row for each.
 - [From a CSV file](#import-credentials-from-a-csv-file): fill in a spreadsheet, then import it.

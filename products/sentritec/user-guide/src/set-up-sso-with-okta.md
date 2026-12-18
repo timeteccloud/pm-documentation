@@ -10,8 +10,6 @@ permission: "**Single Sign-On**, under **Settings**"
 
 Set up SSO with Okta so people sign in to Sentritec One and the Sentritec Pass app with their Okta account. People with a password can still use it until you [require SSO](require-or-remove-sso.html#require-sso).
 
-Okta needs two apps for Sentritec One: a **Web Application** for Sentritec One and a **Native Application** for the Sentritec Pass app. Your IT team creates both and sends you four values. You then enter them in Sentritec One and run a login test.
-
 > **Important:** Prerequisites:
 > - Your admin role must include **Edit** on **Single Sign-On**, under **Settings**.
 > - Someone in your IT team must be able to create app integrations in the Okta Admin Console.
@@ -19,6 +17,8 @@ Okta needs two apps for Sentritec One: a **Web Application** for Sentritec One a
 ## In Okta
 
 Your IT team does these steps. Send them this section, or follow it yourself if you manage Okta.
+
+Okta needs two apps for Sentritec One: a **Web Application** for Sentritec One and a **Native Application** for the Sentritec Pass app.
 
 1. In the Okta Admin Console, go to **Applications**, then click **Create App Integration**.
 2. Select **OIDC - OpenID Connect**, then **Web Application**.

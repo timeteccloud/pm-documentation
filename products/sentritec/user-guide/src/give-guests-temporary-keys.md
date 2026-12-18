@@ -7,9 +7,7 @@ order: 3
 summary: Give a guest a QR code and PIN that opens selected doors for a set time, send it to them, and revoke it if the visit ends early.
 ---
 
-A temporary key allows a guest through your organisation's doors without an account of their own. The key is a QR code and a PIN. The guest shows the QR code at the reader, or enters the PIN. The key opens the doors of the access levels you give it, and only between its start and end times.
-
-When you tap the key icon at the bottom of the screen, the **Temporary Key** page lists the keys you gave:
+A temporary key allows a guest through your organisation's doors for a set time, without an account of their own. The key icon at the bottom of the screen opens the **Temporary Key** page, which lists the keys you gave:
 
 - **Active** lists the keys that work now or will work later.
 - **History** lists the keys that have expired or that were revoked.
@@ -56,7 +54,7 @@ Add a key for each guest, for example a friend visiting or a supplier coming to 
 
 ## Share a temporary key
 
-Share the key so your guest has it before they arrive. If your guest is with you, show them the QR code on your screen instead.
+Share the key so your guest has it before they arrive. The key is a QR code and a PIN: the guest shows the QR code at the reader, or enters the PIN. If your guest is with you, show them the QR code on your screen instead.
 
 1. Tap the key icon at the bottom of the screen, then tap the guest's key.
    *The key opens on its **QR Code** tab, with the QR code, the validity and the PIN.*

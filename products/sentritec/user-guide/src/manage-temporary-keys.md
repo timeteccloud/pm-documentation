@@ -8,20 +8,7 @@ permission: Temporary Keys
 checked: live
 ---
 
-A temporary key gives a visitor access to doors without being added as a user. The key is a QR code and a PIN. The visitor shows the QR code at the reader, or enters the PIN. The key opens the doors of the access levels you give it, and only between its start and end times.
-
-Users can also issue, share and revoke their own keys in the Sentritec Pass app. See [Give guests temporary keys](give-guests-temporary-keys.html).
-
-Each key has one of these statuses:
-
-| Status | What it means |
-| --- | --- |
-| **Upcoming** | The start time has not come yet. The key opens no door until then. |
-| **Active** | The key is between its start and end times. It gives access to the doors of its access levels. |
-| **Expired** | The end time has passed. The key opens no door. |
-| **Revoked** | Someone stopped the key. It opens no door, even inside its times. |
-
-Expired and revoked keys stay in the list, so you can see who had access and when.
+A temporary key gives a visitor access to doors for a set time, without being added as a user. Users can also issue, share and revoke their own keys in the Sentritec Pass app (see [Give guests temporary keys](give-guests-temporary-keys.html)).
 
 > **Important:** Prerequisites:
 > - At least one access level must exist. A key gives access to the doors of the access levels you give it. See [Create an access level](manage-access-levels.html#create-an-access-level).
@@ -78,7 +65,7 @@ To issue a key from the Sentritec Pass app, see [Add a temporary key](give-guest
 
 ### Share a temporary key
 
-Share the key so the visitor has it before they arrive. For a visitor at the front desk, show them the QR code instead.
+Share the key so the visitor has it before they arrive. The key is a QR code and a PIN: the visitor shows the QR code at the reader, or enters the PIN. For a visitor at the front desk, show them the QR code instead.
 
 1. Go to **Temporary Keys**, then click the **View temporary key** icon (the QR code) at the right end of the key's row.
    *The Temporary Key dialog opens, with the key's QR code and PIN. To copy the PIN, click the **Copy PIN** icon.*
@@ -93,6 +80,19 @@ Share the key so the visitor has it before they arrive. For a visitor at the fro
 **Share** is greyed out for a key with no email, and for an expired or revoked key. Point at it to see why. If your admin role does not include **Share / Resend Key**, **Share** does not appear.
 
 To share a key from the Sentritec Pass app, see [Share a temporary key](give-guests-temporary-keys.html#share-a-temporary-key).
+
+## Key statuses
+
+Each key has one of these statuses:
+
+| Status | What it means |
+| --- | --- |
+| **Upcoming** | The start time has not come yet. The key opens no door until then. |
+| **Active** | The key is between its start and end times. It gives access to the doors of its access levels. |
+| **Expired** | The end time has passed. The key opens no door. |
+| **Revoked** | Someone stopped the key. It opens no door, even inside its times. |
+
+Expired and revoked keys stay in the list, so you can see who had access and when.
 
 ## Manage keys
 

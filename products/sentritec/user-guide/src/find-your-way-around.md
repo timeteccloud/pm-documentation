@@ -7,7 +7,7 @@ summary: Learn the side menu, the top bar and the Dashboard, so you know where e
 checked: live
 ---
 
-Every page of Sentritec One has the same frame. The side menu is on the left, the top bar across the top, and the page itself below the top bar. The Dashboard is the first page you see after you sign in.
+Every page of Sentritec One has the same frame. The side menu is on the left, the top bar across the top, and the page itself below the top bar.
 
 > **Important:** You need to be signed in to Sentritec One. See [Sign in to Sentritec One](sign-in-to-sentritec-one.html). If you do not have an account, ask your Full Access Admin to add you.
 
@@ -76,7 +76,7 @@ While a lockdown is on, the top bar turns red and does not show the alarm banner
 
 ## The Dashboard
 
-The Dashboard gives a picture of your organisation at a glance. To open it, click **Dashboard** in the side menu. Its title is your organisation's name, with the time the page was last updated under it.
+The Dashboard gives a picture of your organisation at a glance. It is the first page you see after you sign in. To open it, click **Dashboard** in the side menu. Its title is your organisation's name, with the time the page was last updated under it.
 
 - **Site and building filters.** At the top right, **All sites** and **All buildings** set what the cards show. Select a site first; the building list then shows that site's buildings. While the Dashboard is open, the alarm banner in the top bar counts only the doors in the site or building you selected. The Dashboard starts again at **All sites** each time you open it.
 - **Device.** The total number of devices. Beside it, **30-day uptime** reads **Coming soon** until Sentritec One can show it. A bar splits them into **Online** and **Offline**: click a colour to open the **Devices** page showing only those devices. **Unassigned devices** counts the devices no door uses yet; click it to see them. **View All** opens the **Devices** page.
