@@ -12,7 +12,7 @@ The **Authentication** page connects Sentritec One to your identity provider, su
 - **Single Sign-On**: lets people sign in to Sentritec One with their work account.
 - **SCIM Provisioning**: lets your identity provider add, update and remove users in Sentritec One automatically.
 
-To change a tab, click **Edit**. Changes save as you make them. Click **Done** when you finish.
+To change the settings on either tab, click **Edit** on that tab. Each change is saved as soon as you make it. Click **Done** when you have finished.
 
 Want to see what people do to sign in with SSO? See [Sign in with SSO](sign-in-to-sentritec-one.html#sign-in-with-sso).
 
