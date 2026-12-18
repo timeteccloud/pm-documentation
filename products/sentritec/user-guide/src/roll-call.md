@@ -7,7 +7,7 @@ summary: Count who is safe on a site in an emergency or a drill, and prepare the
 permission: "**Roll Call**, under **Reports**"
 ---
 
-The **Roll Call** page has two tabs. **Templates** holds the roll calls you prepare in advance. **Records** lists every roll call that has run, with the one running now at the top.
+Roll Call is marked **Beta** in the side menu and on its page. The **Roll Call** page has two tabs. **Templates** holds the roll calls you prepare in advance. **Records** lists every roll call that has run, with the one running now at the top.
 
 A roll call lists the people who badged in at one of its Entrance Readers during its counting period, and have not badged out since. Each person is **Unknown** until they badge at a Muster Point Reader, or you mark them **Safe**. Someone who came in without presenting a credential at an Entrance Reader, such as with a remote unlock, is not on the roll call.
 
