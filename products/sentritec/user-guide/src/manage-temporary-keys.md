@@ -99,7 +99,7 @@ Share the key so the visitor has it before they arrive. For a visitor at the fro
       ![The Temporary Key dialog for Andrew Lim, with its QR code, PIN, validity and the Share button](ui/manage-temporary-keys/share-a-temporary-key/03-temporary-key-pass.webp)
 
    2. Click **Share**.
-      *Sentritec One emails the visitor at the key's email address, with the QR code, the PIN, the validity and the doors.*
+      *Sentritec One emails the visitor at the key's email address, with the QR code, the PIN, the validity and the doors. The message **Invitation sent to** and the email address appears briefly at the top of the page.*
 
    **Share** is greyed out for a key with no email, and for an expired or revoked key. Point at it to see why. If your admin role does not include **Share / Resend Key**, **Share** does not appear.
 

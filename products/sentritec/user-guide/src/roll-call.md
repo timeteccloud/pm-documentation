@@ -39,7 +39,7 @@ Create a template for each site before you need it, so a roll call starts with o
 5. Click **Next**.
 6. On **Entrance Readers**, check each door people come in through, for example **Finance & Legal Entrance** and **HR & People Ops Entrance**. Only a door's entry reader can count people in: an **Exit reader (OUT)** is greyed out. A reader you checked as a Muster Point Reader is also greyed out here: a reader can have only one role.
 
-   ![The Entrance Doors step for Tower A Fire Drill: Finance & Legal Entrance and HR & People Ops Entrance checked, and Main Lobby Entrance greyed out as the Muster Point Door](ui/roll-call/create-a-template/06-entrance-doors.webp)
+   ![The Entrance Readers step for Tower A Fire Drill: Finance & Legal Entrance and HR & People Ops Entrance checked, and Main Lobby Entrance greyed out as the Muster Point Reader](ui/roll-call/create-a-template/06-entrance-doors.webp)
 
 7. Click **Next**.
 8. (Optional) On **Notifications**, under **Select Who To Notify**, check each admin to notify when the roll call starts, for example **Muhammad Hafiz Ismail**. To find someone, enter part of their name or email in **Add users…**.
@@ -99,7 +99,7 @@ Start a roll call in an emergency or a drill. It starts as soon as you select th
    - Go to **Reports › Roll Call**, click **Run**, then select the template.
    - Go to **Reports › Roll Call › Templates**, then click the **Run roll call** icon (the play button) on the template's row.
 
-     ![The Templates tab with Tower A Fire Drill: muster point Main Lobby Entrance, 2 entrance doors, 1 person notified, and the Run roll call icon marked](ui/roll-call/start-a-roll-call/01-templates-list.webp)
+     ![The Templates tab with Tower A Fire Drill: Muster Point Reader Main Lobby Entrance (IN), 2 Entrance Readers, 1 person notified, and the Run roll call icon marked](ui/roll-call/start-a-roll-call/01-templates-list.webp)
 
    A template marked **Running** already has a roll call running. Selecting it opens that roll call instead of starting a second one.
 

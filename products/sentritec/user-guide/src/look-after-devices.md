@@ -41,6 +41,10 @@ Sync a device when it has missed changes, for example after it was offline. Sync
 
 ### Troubleshooting
 
+**The dialog reads Sync commands queued**
+- **Cause:** The device is offline. Beside **Users**, the dialog reads **Device offline: the sync runs when the device is back online.**
+- **Solution:** Click **Close**. The device applies the sync when it comes back online. If it stays **Offline**, check its power and network connection.
+
 **The dialog reads A sync is already in progress**
 - **Cause:** The device is still syncing, from your earlier sync or another admin's. Sentritec One does not start a second sync, and the dialog shows the running sync's progress.
 - **Solution:** Wait until the dialog reads **The sync in progress has ended**, then click **Close**. Sync the device again if it still needs the latest changes.
