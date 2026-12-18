@@ -75,7 +75,7 @@ Export the event log when you need the events outside Sentritec One, for example
 
 1. Go to **Reports › Event Log**.
 2. Set the date range and the filters for the events you need. See [Find an event](#find-an-event).
-3. Click **Export CSV**, at the top right of the list.
+3. Click **Export CSV**, at the top right of the page, beside the **Event Log** title.
    *A file named after the date range downloads, for example `event-log-2026-12-08-to-2026-12-14.csv`.*
 
 **Export CSV** is greyed out while the list has no events.

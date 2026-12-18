@@ -3,7 +3,7 @@ title: Your profile
 portal: User Admin Portal
 section: Getting started
 order: 4
-summary: Check and change your own account details, set or change the password you sign in with, and turn your notifications on or off.
+summary: Check and change your own account details, and set or change the password you sign in with.
 ---
 
 Your profile is the **My Profile** page, where you change your own account details and password.
@@ -93,11 +93,3 @@ Set a password if you have always signed in with an email link or with SSO. You 
 > **Note:** To stop the **Set password** reminder without setting a password, click the × beside it in the menu.
 
 **Next:** sign in with your password next time. See [Sign in with password](sign-in-to-sentritec-one.html#sign-in-with-password).
-
-## Turn notifications on or off
-
-The **Notifications** card on the left of your profile has two switches: **Email Alerts** (access events and alarms) and **System Notices** (updates and maintenance).
-
-1. At the top right of any page, click your name, then click **My Profile**.
-2. Under **Notifications**, turn **Email Alerts** or **System Notices** on or off.
-   *The change is kept straight away. There is no Save button.*

@@ -60,6 +60,10 @@ A credential is what a person shows at a door: a **Pin**, a **Keycard**, their f
 - **Cause:** The person already holds 4 active keycards.
 - **Solution:** Deactivate or remove a keycard the person no longer uses, then add the new one.
 
+**The Credentials tab reads You do not have permission to view Mobile App (Remote Unlock, Bluetooth Unlock).**
+- **Cause:** Your admin role cannot see **Mobile App (Remote Unlock, Bluetooth Unlock)**, under **Privacy & Personal Info**. The **Mobile App** row does not appear.
+- **Solution:** Ask your Full Access Admin to turn on the Sentritec Pass app for the person, or to change your role.
+
 ## Change or remove a user's credential
 
 Change a credential when a person forgets their PIN or gets a new photo. Take one away when a keycard is lost, or when the person must no longer open doors with it. Their other credentials keep working.

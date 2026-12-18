@@ -35,7 +35,15 @@ Sync a device when it has missed changes, for example after it was offline. Sync
 3. In the **Sync Device** dialog, click **Sync**.
    *The dialog shows **Requesting current state from device…** while Sentritec One waits for the device. When the device answers, the dialog shows what was sent for **Users** and **Schedules**.*
 4. Click **Close**. To close the dialog before the device answers, click **Hide**.
-   *If you clicked **Hide**, the sync goes on. The notice **Syncing L12 Finance Entrance…** appears, and the device's **Status** is **Syncing** until it ends. To see the progress again, click **View details** in the notice, or click **Sync Device** again.*
+   *If you clicked **Hide**, the sync goes on. The notice **Syncing L12 Finance Entrance…** appears, and the device's **Status** is **Syncing** until it ends. To see the progress again, click **View details** in the notice, or click **Syncing** in the device's row.*
+
+**Syncing** also shows while another admin syncs the device, and after you reload the page.
+
+### Troubleshooting
+
+**The dialog reads A sync is already in progress**
+- **Cause:** The device is still syncing, from your earlier sync or another admin's. Sentritec One does not start a second sync, and the dialog shows the running sync's progress.
+- **Solution:** Wait until the dialog reads **The sync in progress has ended**, then click **Close**. Sync the device again if it still needs the latest changes.
 
 ## Reboot a device
 

@@ -26,6 +26,8 @@ Find a user when you need to check or change one person's access.
    | **App Access** | Enabled, Disabled |
    | **Status** | Not invited, Pending, Active, Inactive |
 
+   The **App Access** column appears only if your admin role can see **Mobile App (Remote Unlock, Bluetooth Unlock)**, under **Privacy & Personal Info**.
+
 4. Click the person's name.
    *The person's details page opens on the **Credentials** tab. The **User Details** card on the left shows the person's details, groups and active credentials, and the **Door Access** switch.*
 
@@ -166,6 +168,8 @@ Export users when you need a list of people outside Sentritec One, for example f
    *A bar appears above the list, showing how many rows are selected.*
 2. In the bar, click the **Export CSV** icon.
    *The file users.csv downloads, with each person's **Name**, **Email**, **Unit**, **Role**, **Door Access**, **App Access**, **Status** and **Phone**.*
+
+   The file has no **App Access** column if your admin role cannot see **Mobile App (Remote Unlock, Bluetooth Unlock)**.
 
 ## Delete users
 

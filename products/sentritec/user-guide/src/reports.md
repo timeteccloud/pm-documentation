@@ -19,7 +19,7 @@ Each report belongs to a module:
 | **Users** | **User Summary Report** | Every user, with their email, role, access status and how many groups they are in |
 | **Users** | **User Activity Report** | Each user's events, how many were granted and denied, and their last activity |
 | **Users** | **Inactive Users Report** | Users who have access but no door event in the last 30 days |
-| **Users** | **Pre-Authorized Visitors Report** | Each visitor, with their host, purpose, site, expected time and status |
+| **Users** | **Pre-Authorized Guests Report** | Each guest, with their host, purpose, site, expected time and status |
 | **Devices** | **Device Status Report** | Every device, with its model, serial number, door, and whether it is online and assigned |
 | **Devices** | **Device Activity Summary** | Each device's events and its last event |
 | **Audit Log** | **Admin Audit Log** | Each change made in Sentritec One: time, user, module, action and detail |
@@ -92,6 +92,9 @@ Download a report again when you need the same file, for example for another per
 
 Run a report again when you need it with newer data. Its module, report type, name, filters and dates are filled in for you, so you can change only what you need.
 
+> **Important:** Prerequisites:
+> - Your role must include **Edit** on **Reports**, under **Reports**. Without it, the **More actions** icon does not appear.
+
 1. Go to **Reports › Reports**, then click **History**.
 2. On the report's row, click the **More actions** icon (three dots), then click **Re-run report**.
    *The Reports page opens with the report's settings on the **Generate Report** card.*
@@ -124,7 +127,7 @@ Add a schedule when admins need the same report regularly, for example the denie
 To schedule the report you are setting up on the **Generate Report** card, click **Schedule this instead** under **Report Preview**, before you click **Generate**. The **Add scheduled report** dialog opens with the report, its name and its filters filled in.
 
 > **Important:** Prerequisites:
-> - Each recipient must be an admin whose role includes **Export Data**, under **Reports**. Other people are not listed under **Recipients**. See [Admins and roles](manage-admins-and-roles.html).
+> - Each recipient must be an admin whose role includes **Export Data** and **View** on **Reports**, under **Reports**. Other people are not listed under **Recipients**. See [Admins and roles](manage-admins-and-roles.html).
 
 1. Go to **Reports › Reports**, then click **Scheduled**.
    *The Schedule Report page opens.*
@@ -151,18 +154,18 @@ To schedule the report you are setting up on the **Generate Report** card, click
   - **Name is required**: **Report name** is empty.
   - **A weekly schedule needs 1 to 7 different days, …**: no day is selected.
   - **Choose 1 to 50 recipients**: no one is checked under **Recipients**, or more than 50 are. <!-- guide-style: ok -->
-  - **One or more recipients cannot download reports**: a person's role no longer includes **Export Data**.
+  - **One or more recipients cannot download reports**: a person's role no longer includes **Export Data**, or **View** on **Reports**.
 - **Solution:** Correct the dialog, then click **Save Schedule** again.
 
 **A person is not listed under Recipients**
 
-- **Cause:** The person is not an admin, or their role does not include **Export Data**, under **Reports**.
-- **Solution:** Ask your Full Access Admin to give the person a role with **Export Data**. See [Add an admin](manage-admins-and-roles.html#add-an-admin).
+- **Cause:** The person is not an admin, or their role does not include **Export Data** and **View** on **Reports**, under **Reports**.
+- **Solution:** Ask your Full Access Admin to give the person a role with both. See [Add an admin](manage-admins-and-roles.html#add-an-admin).
 
 **A recipient no longer gets the email**
 
-- **Cause:** The person's role no longer includes **Export Data**. Each run leaves out the recipients who cannot download reports.
-- **Solution:** Give the person a role with **Export Data** again, or edit the schedule and select another recipient.
+- **Cause:** The person's role no longer includes **Export Data**, or **View** on **Reports**. Each run leaves out the recipients who cannot download reports.
+- **Solution:** Give the person a role with both again, or edit the schedule and select another recipient.
 
 ### Edit a schedule
 

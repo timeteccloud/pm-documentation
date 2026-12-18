@@ -66,8 +66,8 @@ The **Door Exceptions** card lists the door exceptions that apply to the door. T
 ### Troubleshooting
 
 **A schedule is greyed out, with No PIN keypad**
-- **Cause:** The schedule uses **Card + PIN**, and the door's entry reader has no PIN keypad.
-- **Solution:** Give the door a schedule without **Card + PIN**, or change the schedule. See [Edit a door schedule](manage-door-schedules.html#edit-a-door-schedule).
+- **Cause:** The schedule uses **Card + PIN** or **PIN + Card**, and the door's entry reader has no PIN keypad.
+- **Solution:** Give the door a schedule that uses neither, or change the schedule. See [Edit a door schedule](manage-door-schedules.html#edit-a-door-schedule).
 
 **I click Save and a red message appears in the dialog**
 - **Cause:** Two of the checked schedules have time blocks at the same time on the same day, or another schedule on the same reader does. The message names what to change.
@@ -119,6 +119,7 @@ Clear a door's alarm once you have checked the door, for example after it was fo
 
    #### Option B: From the door's page
    1. Go to **Doors / Access Levels › Doors**, then click the door's name.
+      *At the top of the **Overview** tab, **Alarm on this door** lists each alarm, such as **Forced open**, and since when.*
    2. On the entry reader's tile, click **Release alarm**.
    3. In the **Release alarm?** dialog, click **Release**.
 

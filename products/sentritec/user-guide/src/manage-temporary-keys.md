@@ -149,7 +149,7 @@ Revoke a key when the visit is cancelled or ends early, or when the QR code or P
 
       ![The list of temporary keys, with the Revoke icon on Andrew Lim's row marked](ui/manage-temporary-keys/revoke-temporary-keys/02-revoke-icon.webp)
 
-   2. In the **Revoke guest key?** dialog, click **Revoke**.
+   2. In the **Revoke temporary key?** dialog, click **Revoke**.
       *The key's **Status** changes to Revoked.*
 
    #### Option B: Revoke several keys at once in Sentritec One

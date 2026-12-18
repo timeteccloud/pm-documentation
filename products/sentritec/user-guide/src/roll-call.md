@@ -3,13 +3,13 @@ title: Roll call
 portal: User Admin Portal
 section: Monitoring and reports
 order: 4
-summary: Count who is safe on a site in an emergency or a drill, and prepare the templates that say which doors to count.
+summary: Count who is safe on a site in an emergency or a drill, and prepare the templates that say which door readers to count.
 permission: "**Roll Call**, under **Reports**"
 ---
 
 The **Roll Call** page has two tabs. **Templates** holds the roll calls you prepare in advance. **Records** lists every roll call that has run, with the one running now at the top.
 
-A roll call lists the people who badged in at one of its Entrance Doors during its counting period, and have not badged out since. Each person is **Unknown** until they badge at a Muster Point Door, or you mark them **Safe**. Someone who came in without presenting a credential at an Entrance Door, such as with a remote unlock, is not on the roll call.
+A roll call lists the people who badged in at one of its Entrance Readers during its counting period, and have not badged out since. Each person is **Unknown** until they badge at a Muster Point Reader, or you mark them **Safe**. Someone who came in without presenting a credential at an Entrance Reader, such as with a remote unlock, is not on the roll call.
 
 > **Note:** In an emergency, go straight to [Start a roll call](#start-a-roll-call).
 
@@ -19,7 +19,7 @@ With **View** but not **Edit** on **Roll Call**, you can open and export roll ca
 
 ### Create a template
 
-Create a template for each site before you need it, so a roll call starts with one click. The template names the site, the doors that count, and the admins to notify.
+Create a template for each site before you need it, so a roll call starts with one click. The template names the site, the door readers that count, and the admins to notify.
 
 > **Important:** Prerequisites:
 > - The site's doors must exist, each with its reader. See [Add a door](add-doors.html#add-a-door).
@@ -32,38 +32,39 @@ Create a template for each site before you need it, so a roll call starts with o
    3. In **Count people who badged in**, select how far back to count, for example **In the last 4 hours**. To count from a set time each day, select **Since a time of day**, then enter the time. If the roll call runs before that time, counting starts from that time yesterday.
    4. **Timezone** starts at **Account time zone**. Change it only for a site in another timezone.
 3. Click **Next**.
-4. On **Muster Point Doors**, check each door at the place where people gather, for example **Main Lobby Entrance**. A badge at one of these doors marks the person **Safe**, even if the door does not open. To find a door, enter part of its name in **Select doors…**.
+4. On **Muster Point Readers**, check each door at the place where people gather, for example **Main Lobby Entrance**. A badge at one of its readers marks the person **Safe**, even if the door does not open. To find a door, enter part of its name in **Select readers…**.
+   - A door with two readers lists **Entry reader (IN)** and **Exit reader (OUT)** under it. Checking the door checks both. To use one reader only, check its row instead.
+   - A door with only some of its readers checked shows a dash.
+   - A reader fitted on more than one door is checked on each of them.
 5. Click **Next**.
-6. On **Entrance Doors**, check each door people come in through, for example **Finance & Legal Entrance** and **HR & People Ops Entrance**. A door you checked as a Muster Point Door is greyed out here: a door can have only one role.
+6. On **Entrance Readers**, check each door people come in through, for example **Finance & Legal Entrance** and **HR & People Ops Entrance**. Only a door's entry reader can count people in: an **Exit reader (OUT)** is greyed out. A reader you checked as a Muster Point Reader is also greyed out here: a reader can have only one role.
 
    ![The Entrance Doors step for Tower A Fire Drill: Finance & Legal Entrance and HR & People Ops Entrance checked, and Main Lobby Entrance greyed out as the Muster Point Door](ui/roll-call/create-a-template/06-entrance-doors.webp)
 
 7. Click **Next**.
-8. On **Notifications**:
-   1. (Optional) Under **Select Who To Notify**, check each admin to notify when the roll call starts, for example **Muhammad Hafiz Ismail**. To find someone, enter part of their name or email in **Add users…**.
-   2. Under **Send by**, **App push** and **Email** start checked. Uncheck either one you do not want.
+8. (Optional) On **Notifications**, under **Select Who To Notify**, check each admin to notify when the roll call starts, for example **Muhammad Hafiz Ismail**. To find someone, enter part of their name or email in **Add users…**.
 9. Click **Save**.
 
 #### Troubleshooting
 
-**A red message appears under the door list: Choose 1 to 200 Muster Point Doors. or Choose 1 to 200 Entrance Doors.** <!-- guide-style: ok -->
+**A red message appears under the door list: Choose 1 to 200 Muster Point Readers. or Choose 1 to 200 Entrance Readers.** <!-- guide-style: ok -->
 
-- **Cause:** No door is checked on that step.
-- **Solution:** Check at least one door, then click **Next** again.
+- **Cause:** No reader is checked on that step.
+- **Solution:** Check at least one door or reader, then click **Next** again.
 
-**The door list reads This site has no doors yet.**
+**The door list reads This site has no doors.**
 
 - **Cause:** The site you selected on **Name** has no doors.
 - **Solution:** Add the site's doors first. See [Add a door](add-doors.html#add-a-door).
 
 ### Edit a template
 
-Edit a template when its doors change, or when other admins must be notified. A roll call already running keeps the setup it started with.
+Edit a template when its door readers change, or when other admins must be notified. A roll call already running keeps the setup it started with.
 
 1. Go to **Reports › Roll Call › Templates**.
 2. On the template's row, click the **More actions** icon (three dots), then click **Edit**.
    *The Edit Roll Call Template dialog opens on **Name**.*
-3. Change what you need, clicking **Next** to reach each step. Changing **Site** unchecks every door, so you check the new site's doors on the next two steps.
+3. Change what you need, clicking **Next** to reach each step. Changing **Site** unchecks every reader, so you check the new site's doors on the next two steps.
 4. On **Notifications**, click **Save**.
 
 ### Preview a template
@@ -88,7 +89,7 @@ Delete a template your organisation no longer uses. You cannot delete a template
 
 ### Start a roll call
 
-Start a roll call in an emergency or a drill. It starts as soon as you select the template, without a dialog. The admins on the template are notified, and the Roll Call Details page opens.
+Start a roll call in an emergency or a drill. It starts as soon as you select the template, without a dialog, and the Roll Call Details page opens. The admins on the template are notified by app push and email. Everyone on the roll call gets an email asking them to go to their muster point.
 
 > **Important:** Prerequisites:
 > - The site must have a template. See [Create a template](#create-a-template).
@@ -108,18 +109,18 @@ Start a roll call in an emergency or a drill. It starts as soon as you select th
 
 **The template is greyed out, or a red message appears under its name**
 
-- **Cause:** The message says which doors are missing: **The template has no Muster Point Door that is live on its site.** or **The template has no Entrance Door that is live on its site.** Its doors were deleted or moved to another site.
-- **Solution:** Check the doors again. See [Edit a template](#edit-a-template).
+- **Cause:** The message says which readers are missing: **The template has no Muster Point Reader on a live door of its site.** or **The template has no Entrance Reader on a live door of its site.** Its doors or readers were deleted or moved to another site.
+- **Solution:** Check the readers again. See [Edit a template](#edit-a-template).
 
 ### Mark people safe
 
-Mark a person safe when you have seen them at the assembly point, or they have told you they are safe. People who badge at a Muster Point Door become **Safe** without you. The page updates every few seconds while the roll call runs.
+Mark a person safe when you have seen them at the assembly point, or they have told you they are safe. People who badge at a Muster Point Reader become **Safe** without you. The page updates every few seconds while the roll call runs.
 
 1. Go to **Reports › Roll Call**, then click the roll call's row. Its **Status** is **Running**.
    *The Roll Call Details page opens. The card on the left counts the people who are **Safe** and **Unknown**. The list shows everyone on the roll call, **Unknown** first.*
 2. Click **Unknown**, for example **Unknown (3)**, to list only the people not yet accounted for.
 3. (Optional) To narrow the list:
-   - Click **Groups**, then check a group, for example **Finance**. Visitors with a temporary key are under **Temp key holders**, marked **TEMP KEY** with their host.
+   - Click **Groups**, then check a group, for example **Finance**. Guests with a temporary key are under **Guests**, marked **GUEST** with their host.
    - In **Search people…**, enter part of a name, for example `Ali`.
 
    **Last Location** is the door where the person last badged; point at it to see the building and floor. **Last Seen** is when.

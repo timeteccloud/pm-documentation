@@ -121,12 +121,12 @@ The building's geofence and Wi-Fi allow-list limit only the Sentritec Pass app. 
   2. Click **Create** again.
 
 **Geofence radius, Latitude and Longitude are greyed out**
-- **Cause:** Your role does not include **Configure Geofencing**. The dialog reads **Changing the geofence needs the Configure Geofencing permission.**
-- **Solution:** Ask your Full Access Admin to add **Configure Geofencing** to your role, or to set the geofence for you.
+- **Cause:** Your role does not include **Configure Geofencing**. The dialog reads **Changing the geofence needs Edit on Mobile Restriction and the Configure Geofencing permission.**
+- **Solution:** Ask your Full Access Admin to add Edit on **Mobile Restriction** and **Configure Geofencing** to your role, or to set the geofence for you.
 
 **I can't see Wi-Fi restriction**
-- **Cause:** **WiFi Networks** is turned off in **Settings › Mobile Restriction**, or your role does not include **Manage Wi-Fi Networks**.
-- **Solution:** Ask your Full Access Admin to turn on **WiFi Networks**, or to add **Manage Wi-Fi Networks** to your role. See [Restrict unlocking to Wi-Fi networks](manage-mobile-restriction.html#restrict-unlocking-to-wi-fi-networks).
+- **Cause:** **WiFi Networks** is turned off in **Settings › Mobile Restriction**.
+- **Solution:** Ask your Full Access Admin to turn on **WiFi Networks**. See [Restrict unlocking to Wi-Fi networks](manage-mobile-restriction.html#restrict-unlocking-to-wi-fi-networks).
 
 **The building is not on the site map**
 - **Cause:** The building has no **Latitude** and **Longitude**. Without them, it also has no geofence.
@@ -150,7 +150,7 @@ Add a Wi-Fi network when people unlock a building's doors from the Sentritec Pas
 
 > **Important:** Prerequisites:
 > - **WiFi Networks** must be turned on in **Settings › Mobile Restriction**, and the network must be registered there. Otherwise the Wi-Fi allow-list does not appear. See [Add a Wi-Fi network](manage-mobile-restriction.html#add-a-wi-fi-network) and [Restrict unlocking to Wi-Fi networks](manage-mobile-restriction.html#restrict-unlocking-to-wi-fi-networks).
-> - Your role must include **Manage Wi-Fi Networks**. Otherwise **Add** does not appear.
+> - Your role must include Edit on **Buildings**. Otherwise **Add** does not appear.
 
 1. Go to **Sites**, then select the building in the site list, for example **Tower A**.
 2. In the building's **Details** panel, beside **Wi-Fi allow-list**, click **Add**.

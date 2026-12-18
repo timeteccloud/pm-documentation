@@ -19,7 +19,7 @@ prototype). Read the code on the branches named in `product.yml`, pulled first.
 
 | App | Repo (folder) | Where to look |
 | --- | --- | --- |
-| Sentritec One, User Admin Portal | `sentritec-web` (branch master) | `web-portal/src/pages/admin/` for the pages, `web-portal/src/components/admin/` for dialogs and wizards, `web-portal/src/components/layout/` for the side menu and top bar, `web-portal/src/App.tsx` for routes. `TimeTec.IoT.Platform.Frontend/` is the old Vue app: ignore it. |
+| Sentritec One, User Admin Portal | `sentritec-web` (branch master) | `web-portal/admin/pages/` for the pages, `web-portal/admin/components/` for dialogs and wizards, `web-portal/admin/components/layout/` and `web-portal/shared/components/layout/` for the side menu and top bar, `web-portal/admin/App.tsx` for routes, `web-portal/shared/` for pages and parts shared with the other portals (profile, reports, permissions), `web-portal/src/pages/auth/` for sign-in and password pages. |
 | Sentritec Pass (mobile) | `sentritec-mobile` (branch main) | `lib/v2/` (current app; `lib/v1/` is old). Screen text, letter for letter: `lib/v2/l10n/app_en.arb`. |
 
 Where the real product and the prototype differ, the guide follows the real

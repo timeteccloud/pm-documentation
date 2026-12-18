@@ -43,7 +43,7 @@ The side menu holds these pages, in this order:
 | **Reports** | **Audit Trail** | Who changed what in Sentritec One, and when. |
 | **Reports** | **Event Log** | Every door event: who presented which credential at which door, and the result. |
 | **Reports** | **Reports** | Reports you run, schedule and look back on. |
-| **Reports** | **Roll Call** | Roll calls that list who is safe on a site in an emergency, and their templates. |
+| **Reports** | **Roll Call** | Roll calls that list who is safe on a site in an emergency, and their templates. Marked **Beta**. |
 | **Settings** | **General** | Your organisation's details, timezone, and date and time format. |
 | **Settings** | **Admins & Roles** | Who can sign in to Sentritec One, and what each admin role allows. |
 | **Settings** | **Authentication** | SSO and SCIM provisioning with your identity provider. |
@@ -91,4 +91,11 @@ The Dashboard gives a picture of your organisation at a glance. To open it, clic
 - **Occupancy Trends** (marked **Beta**). A chart of entries, exits and net occupancy, updated as door events arrive. Click **Today**, **7 days** or **30 days** to change the period.
 - **System Usage.** How many users, user groups, doors, access levels, devices, temporary keys, door schedules and door exceptions you have, across all sites. Click a number to open its page.
 
-> **Note:** A link to another page, such as **View All**, appears only if your admin role can open that page. To see the names behind a colour on the Device or Door card, point at it.
+> **Note:** The Dashboard shows only what your admin role can view:
+> - **Device** needs **Devices**, and **Door** needs **Doors**. On the **Door** card, **Closed** also needs **Lockdowns**, and **Door activity today** also needs **Event Log**.
+> - **Live Events** and **Occupancy Trends** need **Event Log**.
+> - The site and building filters need **Buildings**.
+> - Each **System Usage** number needs its own page, for example **Users** for the number of users.
+> - A link to another page, such as **View All**, appears only if your admin role can open that page.
+>
+> If your admin role can view no card, the Dashboard reads **Nothing on the dashboard for your role yet.** To see the names behind a colour on the Device or Door card, point at it.

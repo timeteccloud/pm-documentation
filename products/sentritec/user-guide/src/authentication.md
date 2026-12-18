@@ -7,7 +7,7 @@ summary: Let people sign in to Sentritec One through your identity provider with
 permission: "**Single Sign-On** and **SCIM Provisioning**, under **Settings**"
 ---
 
-The **Authentication** page has two tabs. **Single Sign-On** lets people sign in with their work account from your identity provider, such as Microsoft Entra ID, Okta or Google Workspace. **SCIM Provisioning** lets your identity provider add, change and remove users in Sentritec One.
+The **Authentication** page has two tabs. **Single Sign-On** lets people sign in with their work account from your identity provider, such as Microsoft Entra ID, Okta or Google Workspace. **SCIM Provisioning** lets your identity provider add, change and remove users in Sentritec One. Each tab appears only if your admin role includes **View** on it.
 
 Click **Edit** on a tab to change it, and **Done** when you finish. Each change saves as soon as you make it, except the OIDC fields, which save when you run the login test.
 

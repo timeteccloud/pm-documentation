@@ -19,6 +19,7 @@ A door with no schedule is **Access Controlled**: users unlock it with their cre
 | **Unlocked** | The door is open. Anyone walks through, with no credential. |
 | **Locked** | The door stays locked for everyone, even a user whose access level includes the door. |
 | **Card + PIN** | The user taps a keycard, then enters their PIN. |
+| **PIN + Card** | The user enters their PIN, then taps a keycard. |
 
 Apart from [a remote unlock](unlock-doors.html#unlock-a-door-from-sentritec-one) or [a lockdown](prepare-for-an-incident.html#activate-and-release-a-lockdown), one of these sets what a door does on any date:
 
@@ -28,7 +29,7 @@ Apart from [a remote unlock](unlock-doors.html#unlock-a-door-from-sentritec-one)
 
 A user's credential gives access to a door only when both of these allow it at that moment:
 
-- the door is in an access mode that needs a credential: **Access Controlled** or **Card + PIN**
+- the door is in an access mode that needs a credential: **Access Controlled**, **Card + PIN** or **PIN + Card**
 - the user's access level is **Access Granted**
 
 For example, Ali Rahman is in the Finance group, which has the **Finance & Legal Floor** access level. The floor's door, **Finance & Legal Entrance**, is **Access Controlled** during the day. Its **Finance After-Hours** schedule makes it **Card + PIN** from 7:00 PM to midnight on weekdays. The access level grants access from 8:00 AM to 7:00 PM. So Ali's keycard opens the door from 8:00 AM to 7:00 PM on weekdays, and not after.

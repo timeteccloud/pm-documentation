@@ -35,6 +35,8 @@ What each checkbox allows:
 
 - **View** opens the page and shows what is on it. **Edit** adds, changes and deletes there. Checking **Edit** also checks **View**.
 - A permission with only an **Edit** box is an action, such as **Reboot Device**. One with only a **View** box can only be read, such as **Audit Trail**.
+- Unchecking the last permission of a module turns the module off. **Modules** counts only the modules that grant something.
+- Some permissions need another one first, such as **Remote Unlock (Web Portal)**, which needs **View** on **Doors**. Until the role has it, their boxes are greyed out. See [Troubleshooting](#troubleshooting).
 - An amber triangle marks a high-impact permission, such as **Remote Unlock (Web Portal)**. Give it only to roles that need it.
 
 **Privacy & Personal Info** sets what the role can see and change about people:
@@ -67,13 +69,22 @@ When the role needs only a few permissions, click **Disable All** first. Every p
 
 **I can't see the Roles & Permissions tab**
 
-- **Cause:** Your role needs both **View** and **Edit** on **Roles & Permissions**, under **Settings**.
+- **Cause:** Your role does not include **View** on **Roles & Permissions**, under **Settings**.
+- **Solution:** Ask your Full Access Admin to give your role **View** on **Roles & Permissions**.
+
+**I can't see New Role, or Edit role is greyed out**
+
+- **Cause:** Your role includes **View** on **Roles & Permissions** but not **Edit**. You can open each role to see what it allows, but not change it. **Assign admin** and **Delete role** are greyed out too.
 - **Solution:** Ask your Full Access Admin to give your role **Edit** on **Roles & Permissions**.
 
-**The Edit box of Remote Unlock (Web Portal) is greyed out**
+**A permission's box is greyed out, and pointing at it shows Needs …**
 
-- **Cause:** **Remote Unlock (Web Portal)** needs **View** on **Doors**.
-- **Solution:** Under **Doors / Access Levels**, check **View** on **Doors** first.
+- **Cause:** The permission needs another one in the same module first:
+  - **Remote Unlock (Web Portal)** needs **View** on **Doors**.
+  - **Share / Resend Key**, **Revoke Key** and **Manage Settings** need **View** on **Temporary Keys**.
+  - **Schedule Reports** and **Export Data** need **View** on **Reports**.
+  - **Manage Wi-Fi Networks**, **Configure Geofencing**, **Manage Exemptions** and **Configure Access Methods** need **Edit** on **Mobile Restriction**.
+- **Solution:** Check the permission the message names first, for example **View** on **Doors**.
 
 ### Edit a role
 

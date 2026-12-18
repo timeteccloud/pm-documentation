@@ -10,6 +10,12 @@ checked: live
 
 The **Mobile Restriction** page turns **Bluetooth Unlock** and **Remote Unlock** on or off for your organisation. It also limits remote unlocks to a building's geofence or Wi-Fi networks. Each change saves as soon as you make it. Click **Done** to lock the page again.
 
+> **Important:** Prerequisites:
+> - To change **Access Methods**, your admin role must also include **Configure Access Methods**, under **Settings**. Otherwise its switches and its checkbox are greyed out.
+> - To change **Geofencing**, your admin role must also include **Configure Geofencing**. Otherwise the switch and **Default radius for all locations** are greyed out.
+> - To change **WiFi Networks**, your admin role must also include **Manage Wi-Fi Networks**. Otherwise the switch is greyed out, and you cannot add, change or remove a network.
+> - To change **Exemptions**, your admin role must also include **Manage Exemptions**. Otherwise **Add Exemption** and each row's checkboxes and icon are greyed out.
+
 ## Access methods
 
 ### Turn an unlock method on or off
@@ -68,9 +74,6 @@ Turn on **Geofencing** to let people unlock a building's doors from the Sentrite
 Add a Wi-Fi network when phones must be on it to unlock a building's doors from the Sentritec Pass app. A network restricts unlocking only at the buildings it is added to, and only while **WiFi Networks** is turned on.
 
 You can add the network to one building here. To add it to more buildings, see [Add a Wi-Fi network to a building](set-up-sites-and-buildings.html#add-a-wi-fi-network-to-a-building).
-
-> **Important:** Prerequisites:
-> - Your role must also include **Manage Wi-Fi Networks**, under **Settings**. Otherwise Sentritec One refuses the network.
 
 1. Go to **Settings › Mobile Restriction**, then click **Edit**.
 2. Under **WiFi Networks**, in the row above the list:
