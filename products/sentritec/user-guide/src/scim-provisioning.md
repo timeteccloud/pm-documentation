@@ -5,6 +5,7 @@ section: Account and settings
 order: 5
 summary: Connect your identity provider with SCIM, so it adds, changes and turns off your users in Sentritec One and sends its groups.
 permission: "**SCIM Provisioning**, under **Settings**"
+checked: live
 ---
 
 SCIM allows your identity provider to add users to Sentritec One, keep their names and emails up to date, and send its groups. It works with Microsoft Entra ID, Okta and other SCIM 2.0 identity providers, whichever SSO protocol you use, but not with Google Workspace.
@@ -20,10 +21,9 @@ Connect SCIM so your identity provider adds, changes and removes your users in S
 1. Go to **Settings › Authentication › SCIM Provisioning**, then click **Edit**.
 2. Under **SCIM endpoint URL**, click **Copy**, and send the address to your IT team. <!-- guide-style: ok -->
 3. Under **Refresh SCIM token**, click **Generate Token**.
-   *The token appears under the button.*
+   *The token appears under the button. **Sync status** reads **Initial sync pending** until your identity provider sends its first users.*
 4. Click **Copy** beside the token, and send it to your IT team.
 5. Click **Done**.
-   ***Sync status** reads **Initial sync pending** until your identity provider sends its first users.*
 
 > **Important:** The token is shown only once, and Sentritec One does not keep it. If you lose it, see [Refresh the SCIM token](#refresh-the-scim-token).
 

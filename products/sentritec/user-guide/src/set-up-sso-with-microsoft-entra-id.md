@@ -38,7 +38,7 @@ Your IT team does these steps. Send them this section, or follow it yourself if 
 1. Go to **Settings › Authentication**, then click **Edit** on the **Single Sign-On (SSO) Configuration** card.
 2. Turn on the switch at the top right of the card, beside **Cancel**.
    *The rest of the card is no longer greyed out.*
-3. Under **Wire protocol**, click **OIDC**. It is the only protocol that also signs people in to the Sentritec Pass app.
+3. Under **Wire protocol**, click **OIDC**. It is the only protocol that also signs people in to the Sentritec Pass app. A new protocol is saved at once, even if you click **Cancel**, and needs a new login test.
 4. In the list beside **OIDC Credentials**, select **Microsoft Entra ID**.
 5. Enter the values from your IT team in **Directory (Tenant) ID**, **Application (Client) ID** and **Client Secret**.
    They are saved when you run the login test. If you click **Cancel** or leave the page first, they are lost.

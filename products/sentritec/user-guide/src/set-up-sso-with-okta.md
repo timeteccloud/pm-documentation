@@ -41,7 +41,7 @@ Okta needs two apps for Sentritec One: a **Web Application** for Sentritec One a
 1. Go to **Settings › Authentication**, then click **Edit** on the **Single Sign-On (SSO) Configuration** card.
 2. Turn on the switch at the top right of the card, beside **Cancel**.
    *The rest of the card is no longer greyed out.*
-3. Under **Wire protocol**, click **OIDC**. It is the only protocol that also signs people in to the Sentritec Pass app.
+3. Under **Wire protocol**, click **OIDC**. It is the only protocol that also signs people in to the Sentritec Pass app. A new protocol is saved at once, even if you click **Cancel**, and needs a new login test.
 4. In the list beside **OIDC Credentials**, select **Okta**.
 5. Enter the values from your IT team:
    1. In **Okta domain**, enter the Okta domain.

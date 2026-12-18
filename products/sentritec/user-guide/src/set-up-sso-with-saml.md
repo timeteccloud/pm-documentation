@@ -24,7 +24,7 @@ Set up SSO with SAML 2.0 when your identity provider is not Microsoft Entra ID, 
 4. In the **Add Email Domains** dialog:
    1. Enter a domain your people's emails use, for example `example.com`, then click **Add**. Do the same for each domain.
    2. Click the button at the bottom right, for example **Add 1 domain**.
-5. Under **Wire protocol**, click **SAML 2.0**.
+5. Under **Wire protocol**, click **SAML 2.0**. A new protocol is saved at once, even if you click **Cancel**, and needs a new login test.
 6. Under **SAML 2.0 Setup**, click **Copy** beside **Your Client ID**, and send it to your IT team. Do the same for **SAML Reply URL (ACS)**.
 7. Click **Done**.
 

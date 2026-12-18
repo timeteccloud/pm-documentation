@@ -5,6 +5,7 @@ section: Account and settings
 order: 4
 summary: Allow people to sign in to Sentritec One with the work account from your identity provider, and find the set-up page for your identity provider.
 permission: "**Single Sign-On**, under **Settings**"
+checked: live
 ---
 
 Single sign-on (SSO) allows people to sign in to Sentritec One with their work account, such as a Microsoft, Okta or Google account. Setting it up takes two people: you, on the **Single Sign-On** tab of **Settings › Authentication**, and your IT team, in the identity provider.
