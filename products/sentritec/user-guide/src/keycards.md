@@ -1,9 +1,9 @@
 ---
 title: Keycards
 portal: User Admin Portal
-section: Managing people
-parent: manage-users-and-user-groups
-order: 4
+section: Users and credentials
+parent: give-users-credentials
+order: 2
 summary: Give a user a card to hold to a door's reader, and stop or remove it when it is lost or no longer needed.
 permission: Users
 checked: live

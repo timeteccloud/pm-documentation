@@ -1,9 +1,9 @@
 ---
 title: PINs
 portal: User Admin Portal
-section: Managing people
-parent: manage-users-and-user-groups
-order: 3
+section: Users and credentials
+parent: give-users-credentials
+order: 1
 summary: Give a user a code to type at a door's keypad, and change or remove it.
 permission: Users
 checked: live

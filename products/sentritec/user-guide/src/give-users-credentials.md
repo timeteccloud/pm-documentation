@@ -1,8 +1,7 @@
 ---
-title: Give users credentials
+title: Credentials
 portal: User Admin Portal
-section: Managing people
-parent: manage-users-and-user-groups
+section: Users and credentials
 order: 2
 summary: Compare the four kinds of credential, then open the page for the one you need.
 permission: Users

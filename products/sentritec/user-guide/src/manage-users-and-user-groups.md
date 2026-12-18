@@ -1,9 +1,9 @@
 ---
 title: Users and user groups
 portal: User Admin Portal
-section: Managing people
+section: Users and credentials
 order: 1
-summary: Add people to Sentritec One, give them credentials, keep their details up to date and organise them into user groups.
+summary: Add people to Sentritec One, keep their details up to date and organise them into user groups.
 permission: Users
 checked: live
 ---

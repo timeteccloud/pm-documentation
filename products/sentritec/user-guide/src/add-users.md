@@ -1,7 +1,7 @@
 ---
 title: Add users
 portal: User Admin Portal
-section: Managing people
+section: Users and credentials
 parent: manage-users-and-user-groups
 order: 1
 summary: Add people one at a time, or many at once from a CSV file.
@@ -30,7 +30,7 @@ Add a user when a new person needs to get through your doors. They can access do
 3. Click **Create**.
    *The person appears in the user list. If you checked **Send invitation mailer now**, their **Status** changes from **Not invited** to **Pending** once the email is sent.*
 
-**Next:** give the person a credential, such as a keycard. See [Give users credentials](give-users-credentials.html).
+**Next:** give the person a credential, such as a keycard. See [Credentials](give-users-credentials.html).
 
 ### Troubleshooting
 

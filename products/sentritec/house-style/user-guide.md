@@ -64,11 +64,11 @@ do, not by module name.
 | Section | Guides about |
 | --- | --- |
 | Getting started | Signing in, finding your way round, the first setup tasks in order, your own profile |
-| Managing people | Users, user groups, admins and roles |
+| Users and credentials | Users, user groups and the credentials they open doors with |
 | Sites and devices | Sites, buildings, floors and devices |
 | Doors and access | Doors, access levels, schedules, temporary keys, lockdowns |
 | Monitoring and reports | Monitoring, access logs, roll call, audit trail |
-| Account and settings | Organisation settings |
+| Account and settings | Organisation settings, admins and roles |
 | Sentritec Pass app | For the people who hold the Sentritec Pass app, not admins: signing in, unlocking doors, temporary keys for guests, their own profile and settings |
 
 ## Banned words

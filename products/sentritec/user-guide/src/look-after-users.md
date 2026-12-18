@@ -1,11 +1,12 @@
 ---
 title: Look after users
 portal: User Admin Portal
-section: Managing people
+section: Users and credentials
 parent: manage-users-and-user-groups
-order: 8
+order: 2
 summary: Find a user, invite them to the Sentritec Pass app, change their details, export the list or delete them.
 permission: Users
+checked: live
 ---
 
 ## Find a user
@@ -48,7 +49,7 @@ Check a person's doors when they report that a door will not open for them, or b
    *Each door is listed with the **User Groups** and **Access Levels** that give it, its **Schedule** and the **Credentials** the person holds.*
 3. (Optional) To see when the person used their doors, click the **Events** tab. Select a period, such as **Past 7 days**, a door, a site, or **Granted** or **Denied** to narrow the list.
 
-A person with access to doors but no credential gets the message **ACTION NEEDED · CREDENTIAL GAP** on the **Credentials** tab. See [Give users credentials](give-users-credentials.html).
+A person with access to doors but no credential gets the message **ACTION NEEDED · CREDENTIAL GAP** on the **Credentials** tab. See [Credentials](give-users-credentials.html).
 
 ## Send an invitation
 

@@ -1,9 +1,9 @@
 ---
 title: Face Unlock
 portal: User Admin Portal
-section: Managing people
-parent: manage-users-and-user-groups
-order: 5
+section: Users and credentials
+parent: give-users-credentials
+order: 3
 summary: Let a user get in with their face by uploading a photo of it, and replace or remove the photo.
 permission: Users
 checked: live

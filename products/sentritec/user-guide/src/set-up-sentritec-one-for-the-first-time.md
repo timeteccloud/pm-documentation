@@ -56,7 +56,7 @@ To access a door, a user needs both:
 Go to **Users**. For the steps, see [Users and user groups](manage-users-and-user-groups.html):
 
 - [Add a user](add-users.html#add-a-user), or [Import users from a CSV file](add-users.html#import-users-from-a-csv-file) for many people at once.
-- [Give users credentials](give-users-credentials.html).
+- [Credentials](give-users-credentials.html).
 - [Create a user group](manage-user-groups.html#create-a-user-group) on the **Group** tab. You can add the group's access levels in step 4.
 
 ## Step 4: Add doors and access levels

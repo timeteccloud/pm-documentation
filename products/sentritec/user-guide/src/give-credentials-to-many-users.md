@@ -1,9 +1,9 @@
 ---
 title: Give credentials to many users
 portal: User Admin Portal
-section: Managing people
-parent: manage-users-and-user-groups
-order: 7
+section: Users and credentials
+parent: give-users-credentials
+order: 5
 summary: Give many people the same kind of credential in one go, from the user list or from a CSV file.
 permission: Users
 checked: live
