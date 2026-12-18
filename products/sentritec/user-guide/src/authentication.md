@@ -7,7 +7,7 @@ summary: Allow people to sign in to Sentritec One with the work account from you
 permission: "**Single Sign-On**, under **Settings**"
 ---
 
-Single sign-on (SSO) allows people to sign in to Sentritec One with the work account they already use, from your identity provider, such as Microsoft Entra ID, Okta or Google Workspace. You set it up on the **Single Sign-On** tab of **Settings › Authentication**. The page's other tab has its own guide: [SCIM provisioning](scim-provisioning.html).
+Single sign-on (SSO) allows people to sign in to Sentritec One with the work account they already use. The account comes from your identity provider, such as Microsoft Entra ID, Okta or Google Workspace. You set it up on the **Single Sign-On** tab of **Settings › Authentication**. The page's other tab has its own guide: [SCIM provisioning](scim-provisioning.html).
 
 To change the settings on the tab, click **Edit**. Each change is saved as soon as you make it. Click **Done** when you have finished.
 
