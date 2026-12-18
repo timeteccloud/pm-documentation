@@ -80,7 +80,7 @@ To add an access level, go to **Doors / Access Levels › Access Levels**, then 
 - Under **Assign User Groups**, check the groups you created in step 3.
 - Click **Create**.
 
-For the full steps, see [Add a door](add-doors.html#add-a-door) and [Create an access level](manage-access-levels.html#create-an-access-level) in [Doors and access levels](manage-doors-and-access-levels.html).
+For the full steps, see [Add a door](add-doors.html#add-a-door) and [Create an access level](manage-access-levels.html#create-an-access-level) in [Doors](manage-doors-and-access-levels.html).
 
 ## Step 5: Set door schedules
 

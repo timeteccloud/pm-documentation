@@ -1,7 +1,7 @@
 ---
 title: Add doors
 portal: User Admin Portal
-section: Doors and access
+section: Configuration
 parent: manage-doors-and-access-levels
 order: 1
 summary: Add a door on the reader it uses.

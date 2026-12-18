@@ -1,9 +1,8 @@
 ---
 title: Access levels
 portal: User Admin Portal
-section: Doors and access
-parent: manage-doors-and-access-levels
-order: 4
+section: Access
+order: 1
 summary: Create access levels, set their hours, doors and user groups, and delete the ones you no longer need.
 permission: Doors / Access Levels
 checked: live

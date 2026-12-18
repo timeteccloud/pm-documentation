@@ -1,7 +1,7 @@
 ---
 title: Schedules
 portal: User Admin Portal
-section: Doors and access
+section: Access
 order: 2
 summary: Set how each door behaves through the week, change doors on selected dates, and keep the holiday calendars those changes can follow.
 permission: Schedules
@@ -37,4 +37,4 @@ For example, Ali Rahman is in the Finance group, which has the **Finance & Legal
 A **holiday** changes nothing on its own: it gives a door exception the dates to run on.
 
 > **Important:** Prerequisites:
-> - Your doors must be added to Sentritec One. You assign door schedules and door exceptions to them. See [Doors and access levels](manage-doors-and-access-levels.html).
+> - Your doors must be added to Sentritec One. You assign door schedules and door exceptions to them. See [Doors](manage-doors-and-access-levels.html).

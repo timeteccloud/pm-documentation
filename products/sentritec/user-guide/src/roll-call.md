@@ -1,8 +1,8 @@
 ---
 title: Roll call
 portal: User Admin Portal
-section: Monitoring and reports
-order: 4
+section: Emergency response
+order: 2
 summary: Count who is safe on a site in an emergency or a drill, and prepare the templates that say which door readers to count.
 permission: "**Roll Call**, under **Reports**"
 ---

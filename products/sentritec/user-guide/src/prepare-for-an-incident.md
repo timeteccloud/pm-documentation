@@ -1,9 +1,8 @@
 ---
 title: Prepare for an incident
 portal: User Admin Portal
-section: Doors and access
-parent: manage-doors-and-access-levels
-order: 6
+section: Emergency response
+order: 1
 summary: Create lockdown scenarios, and activate and release a lockdown.
 permission: Doors / Access Levels
 checked: live

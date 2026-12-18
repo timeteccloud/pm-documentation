@@ -1,7 +1,7 @@
 ---
 title: Holidays
 portal: User Admin Portal
-section: Doors and access
+section: Access
 parent: manage-schedules
 order: 4
 summary: Keep the holiday calendars that door exceptions can follow.

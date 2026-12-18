@@ -1,17 +1,13 @@
 ---
-title: Doors and access levels
+title: Doors
 portal: User Admin Portal
-section: Doors and access
-order: 1
-summary: Add doors on their readers, decide which user groups can access them and when, unlock doors from Sentritec One and prepare lockdowns for an incident.
+section: Configuration
+order: 3
+summary: Add doors on their readers, change their settings and delete them.
 permission: Doors / Access Levels
 checked: live
 ---
-Use the **Doors / Access Levels** page to add doors, decide who can access them and when, and prepare for an incident. The page is headed **Access Control** and has three tabs:
-
-- **Doors** for every door and its reader
-- **Access Levels** for who can access which doors, and when
-- **Lockdowns** for the lockdown scenarios
+Use the **Doors** tab of the **Doors / Access Levels** page to add doors on their readers, change their settings and delete them. The page is headed **Access Control**. Its other two tabs have their own guides: [Access levels](manage-access-levels.html) for who can access which doors, and when, and [Prepare for an incident](prepare-for-an-incident.html) for lockdowns.
 
 > **Note:** Not sure who can access a door, or when? See [How door access works](how-door-access-works.html).
 

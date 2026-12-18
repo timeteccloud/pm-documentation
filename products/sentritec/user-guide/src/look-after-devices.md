@@ -11,7 +11,7 @@ checked: live
 
 ## Edit a device
 
-Edit a device when its name no longer says where it is, or its timezone is wrong. For example, the device has moved to another door. The door keeps its own name. To rename a door, see [Doors and access levels](manage-doors-and-access-levels.html).
+Edit a device when its name no longer says where it is, or its timezone is wrong. For example, the device has moved to another door. The door keeps its own name. To rename a door, see [Doors](manage-doors-and-access-levels.html).
 
 1. Go to **Devices**, then click the three dots at the right end of the device's row.
 2. Click **Edit**.

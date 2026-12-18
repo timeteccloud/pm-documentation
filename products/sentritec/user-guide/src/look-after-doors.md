@@ -1,7 +1,7 @@
 ---
 title: Manage doors
 portal: User Admin Portal
-section: Doors and access
+section: Configuration
 parent: manage-doors-and-access-levels
 order: 2
 summary: Find a door, and change its details, its schedules or its access methods, or delete it.

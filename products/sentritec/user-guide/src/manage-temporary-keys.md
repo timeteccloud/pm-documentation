@@ -1,7 +1,7 @@
 ---
 title: Temporary keys
 portal: User Admin Portal
-section: Doors and access
+section: Access
 order: 3
 summary: Give a visitor a QR code and PIN that opens selected doors for a set time, share it with them, and revoke it if the visit ends early.
 permission: Temporary Keys
