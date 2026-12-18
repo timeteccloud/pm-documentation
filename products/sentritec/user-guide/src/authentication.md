@@ -24,13 +24,18 @@ To keep your users up to date from the identity provider as well, see [SCIM prov
 
 ## Work with your IT team
 
-What to send your IT team, and what to ask them for, for each way of setting up SSO:
+For OIDC, your IT team registers two redirect addresses in the identity provider:
+
+- **Web address:** `https://api.sentritec.io/api/v2/auth/sso/oidc/callback`
+- **App address:** `com.timetec.sentritec://auth/callback`, for the Sentritec Pass app
+
+What to send your IT team, and what to ask them for:
 
 | Set up | Send your IT team | Ask your IT team for |
 | --- | --- | --- |
-| [Microsoft Entra ID (OIDC)](set-up-sso-with-microsoft-entra-id.html) | `https://api.sentritec.io/api/v2/auth/sso/oidc/callback`, under the **Web** platform, not **Single-page application**. `com.timetec.sentritec://auth/callback`, under **Mobile and desktop applications** | The **Directory (Tenant) ID**, the **Application (Client) ID** and a **Client Secret**. To import staff with Directory Sync, the app also needs the `User.Read.All` permission |
-| [Okta (OIDC)](set-up-sso-with-okta.html) | `https://api.sentritec.io/api/v2/auth/sso/oidc/callback`, on a **Web Application**. `com.timetec.sentritec://auth/callback`, on a separate **Native Application** | The Okta domain, the Web Application's **Client ID** and **Client Secret**, and the Native Application's **Client ID** |
-| [Google Workspace (OIDC)](set-up-sso-with-google-workspace.html) | `https://api.sentritec.io/api/v2/auth/sso/oidc/callback`, on a **Web application** OAuth client | The **Client ID** and **Client Secret** of that OAuth client |
+| [Microsoft Entra ID (OIDC)](set-up-sso-with-microsoft-entra-id.html) | The web address, under the **Web** platform, not **Single-page application**. The app address, under **Mobile and desktop applications** | The **Directory (Tenant) ID**, the **Application (Client) ID** and a **Client Secret**. To import staff with Directory Sync, the app also needs the `User.Read.All` permission |
+| [Okta (OIDC)](set-up-sso-with-okta.html) | The web address, on a **Web Application**. The app address, on a separate **Native Application** | The Okta domain, the Web Application's **Client ID** and **Client Secret**, and the Native Application's **Client ID** |
+| [Google Workspace (OIDC)](set-up-sso-with-google-workspace.html) | The web address, on a **Web application** OAuth client | The **Client ID** and **Client Secret** of that OAuth client |
 | [Any provider (SAML 2.0)](set-up-sso-with-saml.html) | **Your Client ID** and **SAML Reply URL (ACS)**, copied from the **Single Sign-On** tab | The metadata XML file |
 
 **Next:** to see what people do to sign in, see [Sign in with SSO](sign-in-to-sentritec-one.html#sign-in-with-sso).
