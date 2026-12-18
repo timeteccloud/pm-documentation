@@ -15,7 +15,7 @@ Unlock a door from Sentritec One to let someone in who has no credential with th
 
 > **Important:** Prerequisites:
 > - Your admin role must include **Remote Unlock (Web Portal)**, under **Doors / Access Levels**. Otherwise the padlock icon does not appear.
-> - The door's reader must be **Online**. For an offline door, the padlock icon is greyed out.
+> - The door's reader must be **Online**. For an offline door, the padlock icon is greyed out, and pointing at it shows **Offline — cannot unlock**.
 > - You must have access to the door yourself: one of your user groups must have an access level that covers it.
 
 1. Go to **Doors / Access Levels › Doors**, then click the door's row.

@@ -42,8 +42,8 @@ Create a door exception for a public holiday, a renovation or an open day. On ea
 - **Cause:** **Exception name** is empty.
 - **Solution:** Enter a name, then click **Create** again.
 
-**I click Create and a red message appears at the bottom of the dialog**
-- **Cause:** A door you checked already has another door exception on one of the dates. A door can have only one door exception on a date. The message names the clash.
+**I click Create and the dialog stays open**
+- **Cause:** A door you checked already has another door exception on one of the dates. A door can have only one door exception on a date. A red message at the bottom of the dialog names the clash. On a small screen, scroll down the dialog to see it.
 - **Solution:**
   1. Uncheck the door, or remove the date.
   2. Click **Create** again.
