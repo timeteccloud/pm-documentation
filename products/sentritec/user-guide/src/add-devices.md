@@ -37,7 +37,7 @@ The device takes your organisation's timezone. To change it, see [Edit a device]
   - **Serial number is required.**
   - **Serial number must be at least 7 characters long**
   - **This serial number is already registered to this account.** The device is already in your organisation's list.
-  - **Serial number is not registered in the system. Please contact support to register this device.**
+  - **Serial number is not registered in the system. Please contact support to register this device.** <!-- guide-style: ok -->
 - **Solution:**
   1. Check the serial number against the device's label, and correct **Serial number**.
   2. If the device is already added, look for it in the list. See [Find a device](check-devices.html#find-a-device).
