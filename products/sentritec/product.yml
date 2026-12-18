@@ -43,8 +43,8 @@ screenshots:
 # `section:` must be one of these.
 user_guide_sections:
   - Getting started
-  - Users and credentials
   - Configuration
+  - Users and credentials
   - Doors and access
   - Monitoring and reports
   - Account and settings
