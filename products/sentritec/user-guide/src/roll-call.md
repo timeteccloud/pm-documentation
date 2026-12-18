@@ -93,7 +93,7 @@ A roll call lists the people who badged in at one of its Entrance Readers during
 
 ### Start a roll call
 
-Start a roll call in an emergency or a drill. It starts as soon as you select the template, without a dialog, and the Roll Call Details page opens. The admins on the template are notified by app push and email. Everyone on the roll call gets an email asking them to go to their muster point.
+Start a roll call in an emergency or a drill. The admins on the template are notified by app push and email. Everyone on the roll call gets an email asking them to go to their muster point.
 
 > **Important:** Prerequisites:
 > - The site must have a template. See [Create a template](#create-a-template).
@@ -104,6 +104,8 @@ Start a roll call in an emergency or a drill. It starts as soon as you select th
    - Go to **Reports › Roll Call › Templates**, then click the **Run roll call** icon (the play button) on the template's row.
 
      ![The Templates tab with Tower A Fire Drill: Muster Point Reader Main Lobby Entrance (IN), 2 Entrance Readers, 1 person notified, and the Run roll call icon marked](ui/roll-call/start-a-roll-call/01-templates-list.webp)
+
+   *The roll call starts as soon as you select the template, without a dialog, and the Roll Call Details page opens.*
 
    A template marked **Running** already has a roll call running. Selecting it opens that roll call instead of starting a second one.
 

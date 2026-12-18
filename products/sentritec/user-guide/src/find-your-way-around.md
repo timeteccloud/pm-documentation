@@ -13,13 +13,16 @@ Every page of Sentritec One has the same frame. The side menu is on the left, th
 
 ## The side menu
 
-Use the side menu to go to any page. It shows only the pages your admin role allows you to open. Each time you open or reload Sentritec One, the side menu shows every page name. On a narrow screen, the side menu is hidden: click the Sentritec icon at the left of the top bar to open it.
+Use the side menu to go to any page. It shows only the pages your admin role allows you to open.
+
+> **Note:** On a narrow screen, the side menu is hidden. Click the Sentritec icon at the left of the top bar to open it.
 
 1. Go to **Reports** or **Settings**.
    *Its pages appear below it.*
    To hide them, click it again.
 2. To show icons only, click the Sentritec logo at the top of the side menu, or the icon to its right.
    *The side menu narrows to a column of icons.*
+   Each time you open or reload Sentritec One, the side menu shows every page name again.
 3. To see the name of a page while the side menu shows icons only, point at its icon.
    *The page's name appears beside the icon.*
    Clicking the **Reports** or **Settings** icon opens one of its pages. To see the full list, show every name again.

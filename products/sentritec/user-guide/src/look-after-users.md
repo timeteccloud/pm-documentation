@@ -55,8 +55,6 @@ A person with access to doors but no credential gets the message **ACTION NEEDED
 
 Send an invitation when a person needs the Sentritec Pass app. The email allows them to download the app and sign in with their email address. Their door access and credentials do not change.
 
-The person's **Status** changes to Pending, then to Active once they sign in to the Sentritec Pass app. Send the invitation to one person or to several people at once.
-
 > **Important:** Prerequisites:
 > - The person must already be in the User list, with an email address. See [Add a user](add-users.html#add-a-user).
 
@@ -80,6 +78,8 @@ The person's **Status** changes to Pending, then to Active once they sign in to 
       *The person's details page opens on the **Credentials** tab.*
    2. Under **Mobile App**, click **Send invitation**, then click **Send invitation** in the dialog.
 
+The person's **Status** changes to Pending, then to Active once they sign in to the Sentritec Pass app.
+
 An admin who has not yet activated their Sentritec One account gets an invitation to activate it instead. On their row, the icon is **Resend admin invitation**.
 
 ### Troubleshooting
@@ -99,8 +99,6 @@ An admin who has not yet activated their Sentritec One account gets an invitatio
 
 Edit a user when a person's details change, when they move to another team, or when they must stop opening doors for a while. When you give, change or remove an admin role, the person is notified by email, in the Sentritec Pass app and in Sentritec One.
 
-To add several users to a group at once, see [Add users to a group](manage-user-groups.html#add-users-to-a-group). The person's Sentritec Pass app access is set on the **Credentials** tab: see [Sentritec Pass app access](sentritec-pass-app.html).
-
 > **Important:** Prerequisites:
 > - To change details, the user must have been added in Sentritec One. A user whose **Source** is SCIM is managed by your identity provider. Change their details there.
 
@@ -114,7 +112,7 @@ To add several users to a group at once, see [Add users to a group](manage-user-
 
    2. In the **Edit User** dialog:
       1. Change **First Name**, **Last Name** or **Email** as needed.
-      2. (Optional) In **User Groups**, select each group to add the person to. To take the person out of a group, click the **x** on the group's name.
+      2. (Optional) In **User Groups**, select each group to add the person to. To take the person out of a group, click the **x** on the group's name. To add several users to a group at once, see [Add users to a group](manage-user-groups.html#add-users-to-a-group).
       3. (Optional) To end the person's access on a set day, check **Set validity period**, then enter the last day in **End date**. To change an existing validity period, change **Start date** or **End date**. To remove it, uncheck **Set validity period**.
       4. (Optional) To make the person an admin, check **Assign as admin** and select their role in **Role**. To change an admin's role, select another role.
       5. (Optional) If the person has no Sentritec Pass app login yet, check **Enable mobile app login**. The person can then sign in to the Sentritec Pass app. See [Sign in to Sentritec Pass](sign-in-to-sentritec-pass.html).
@@ -135,6 +133,8 @@ To add several users to a group at once, see [Add users to a group](manage-user-
       *A bar appears above the list, showing how many rows are selected.*
    2. In the bar, click the **Change access status** icon, then click **Enable** or **Disable**.
    3. If you clicked **Disable**, click the button that gives the number of people, for example **Disable 3**.
+
+> **Note:** The person's Sentritec Pass app access is set on the **Credentials** tab. See [Sentritec Pass app access](sentritec-pass-app.html).
 
 ### Troubleshooting
 

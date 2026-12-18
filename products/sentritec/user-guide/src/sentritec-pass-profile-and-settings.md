@@ -107,10 +107,12 @@ To remove the passkey, tap **Passkey**, tap **Remove passkey**, then tap **Confi
 
 ## Turn on App lock
 
-Turn on **App lock** so that nobody else can open Sentritec Pass on your phone. Sentritec Pass then asks you to confirm it is you each time you open it. It asks again when you come back after more than a minute away. Bluetooth unlock keeps working while Sentritec Pass is locked.
+Turn on **App lock** so that nobody else can open Sentritec Pass on your phone. Sentritec Pass then asks you to confirm it is you each time you open it. It asks again when you come back after more than a minute away.
 
 1. Tap the grid icon at the bottom right of the screen.
 2. Turn on **App lock**.
+
+> **Note:** Bluetooth unlock keeps working while Sentritec Pass is locked.
 
 ### Troubleshooting
 

@@ -36,8 +36,6 @@ Find a location when you need to check it or change it. Sites opens on the first
 
 Add a site for each location your organisation controls. Buildings, floors and doors all go under a site.
 
-The site's map pin and boundary only show where the site is. They do not limit where the Sentritec Pass app can unlock a door. A building's geofence does that, while **Geofencing** is turned on in **Settings › Mobile Restriction**. See [Restrict unlocking to a geofence](manage-mobile-restriction.html#restrict-unlocking-to-a-geofence).
-
 1. Go to **Sites**, then click **Add Site**. With no sites yet, click **Add your first site** instead.
 2. In the **Add Site** dialog:
    1. In **Site Name**, enter the location's name, for example `KL HQ — Menara TechHub`.
@@ -49,6 +47,8 @@ The site's map pin and boundary only show where the site is. They do not limit w
 
    ![The Add Site dialog filled in for KL HQ — Menara TechHub](ui/manage-sites-buildings-and-floors/add-a-site/02-add-site-dialog.webp)
 3. Click **Create**.
+
+> **Note:** The site's map pin and boundary only show where the site is. They do not limit where the Sentritec Pass app can unlock a door. A building's geofence does that, while **Geofencing** is turned on in **Settings › Mobile Restriction**. See [Restrict unlocking to a geofence](manage-mobile-restriction.html#restrict-unlocking-to-a-geofence).
 
 **Next:** add the site's buildings. See [Add a building](#add-a-building).
 
@@ -86,8 +86,6 @@ Edit a site when its name, address or boundary changes, or to change which unloc
 
 Add a building for each structure at a site. Sentritec One creates the building's floors at the same time.
 
-The building's geofence and Wi-Fi allow-list limit only the Sentritec Pass app. They apply while **Geofencing** and **WiFi Networks** are turned on in **Settings › Mobile Restriction**. See [Restrict unlocking to a geofence](manage-mobile-restriction.html#restrict-unlocking-to-a-geofence) and [Restrict unlocking to Wi-Fi networks](manage-mobile-restriction.html#restrict-unlocking-to-wi-fi-networks). A keycard, PIN or face at the reader is never checked against them.
-
 > **Important:** Prerequisites:
 > - The site must already exist. See [Add a site](#add-a-site).
 
@@ -104,6 +102,8 @@ The building's geofence and Wi-Fi allow-list limit only the Sentritec Pass app. 
    ![The Add Building dialog filled in for Tower A, with the address taken from its site](ui/manage-sites-buildings-and-floors/add-a-building/03-add-building-dialog.webp)
 4. Click **Create**.
    *The building's floors are named Level 1 to Level 12.*
+
+> **Note:** The building's geofence and Wi-Fi allow-list limit only the Sentritec Pass app. They apply while **Geofencing** and **WiFi Networks** are turned on in **Settings › Mobile Restriction**. See [Restrict unlocking to a geofence](manage-mobile-restriction.html#restrict-unlocking-to-a-geofence) and [Restrict unlocking to Wi-Fi networks](manage-mobile-restriction.html#restrict-unlocking-to-wi-fi-networks). A keycard, PIN or face at the reader is never checked against them.
 
 **Next:** rename the floors, or upload their floor plans. See [Manage the floors of a building](set-up-floors-and-floor-plans.html#manage-the-floors-of-a-building).
 

@@ -11,12 +11,12 @@ checked: live
 
 ## Edit a device
 
-Edit a device when its name no longer says where it is, or its timezone is wrong. For example, the device has moved to another door. The door keeps its own name. To rename a door, see [Doors](manage-doors-and-access-levels.html).
+Edit a device when its name no longer says where it is, or its timezone is wrong. For example, the device has moved to another door. The door keeps its own name.
 
 1. Go to **Devices**, then click the three dots at the right end of the device's row.
 2. Click **Edit**.
 3. In the **Edit device** dialog:
-   1. In **Device name**, enter the new name, for example `Main Lobby Entrance West`.
+   1. In **Device name**, enter the new name, for example `Main Lobby Entrance West`. To rename a door, see [Doors](manage-doors-and-access-levels.html).
    2. (Optional) In **Timezone**, select the timezone of the device's site.
 4. Click **Save**.
 

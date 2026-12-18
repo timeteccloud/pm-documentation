@@ -48,7 +48,9 @@ Take one kind of credential away from several users in one go, for example the k
 
 ## Import credentials from a CSV file
 
-Import credentials when many users need a PIN, a keycard or a face photo at once, for example right after you import them. Each row of the file names one user and the credentials to give them. The Sentritec Pass app cannot be imported: turn it on for each user. See [Turn an unlock method on or off](sentritec-pass-app.html#turn-an-unlock-method-on-or-off).
+Import credentials when many users need a PIN, a keycard or a face photo at once, for example right after you import them.
+
+> **Note:** The Sentritec Pass app cannot be imported: turn it on for each user. See [Turn an unlock method on or off](sentritec-pass-app.html#turn-an-unlock-method-on-or-off).
 
 > **Important:** Prerequisites:
 > - Every person in the file must already be a user. See [Import users from a CSV file](add-users.html#import-users-from-a-csv-file).

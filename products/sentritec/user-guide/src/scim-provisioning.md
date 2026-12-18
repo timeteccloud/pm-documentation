@@ -50,8 +50,6 @@ Where your IT team pastes the two values, as **Where to configure this in your I
 
 Add your email domains to allow SCIM to add only people whose email is on them. With no domain, SCIM adds people on every domain.
 
-In your identity provider, assign only people on these domains to the Sentritec One app. SCIM refuses everyone else, and many refusals can make your identity provider stop syncing.
-
 > **Important:** Prerequisites:
 > - Your admin role must include **Edit** on **SCIM Provisioning**, under **Settings**.
 
@@ -61,6 +59,8 @@ In your identity provider, assign only people on these domains to the Sentritec 
    1. Enter a domain, for example `example.com`, then click **Add**. Do the same for each domain.
    2. Click the button at the bottom right, for example **Add 1 domain**.
 4. Click **Done**.
+
+> **Important:** In your identity provider, assign only people on these domains to the Sentritec One app. SCIM refuses everyone else, and many refusals can make your identity provider stop syncing.
 
 To remove a domain, click the **x** on it, then click **Remove** in the **Remove email domain?** dialog. SCIM then refuses new people on that domain. The people it already added stay.
 

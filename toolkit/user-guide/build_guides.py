@@ -267,6 +267,32 @@ def overview_sentences(lines, first_body_line):
     return count
 
 
+def long_task_openings(lines, first_body_line, limit=3):
+    """(line number, heading, sentence count) for each task whose opening, the prose
+    between its ## or ### heading and its first step, callout, list or table, has
+    more than `limit` sentences: when to do it, then the result."""
+    found = []
+    heads = [n for n, l in enumerate(lines, 1)
+             if n >= first_body_line and re.match(r'#{2,3} ', l)]
+    for i, h in enumerate(heads):
+        end = heads[i + 1] if i + 1 < len(heads) else len(lines) + 1
+        body = lines[h:end - 1]
+        if not any(re.match(r'\s*1\.\s', l) for l in body):
+            continue                                   # not a task: no steps
+        count = 0
+        for l in body:
+            s = l.strip()
+            if not s:
+                continue
+            if s.startswith(('>', '|', '![', '#', '<!--')) or re.match(r'([-*]|\d+\.)\s', s):
+                break
+            s = re.sub(r'\[([^\]]*)\]\([^)]*\)', r'\1', s)
+            count += len([x for x in re.split(r'(?<=[.!?])\s+', s) if x.strip()])
+        if count > limit:
+            found.append((h, lines[h - 1].lstrip('#').strip(), count))
+    return found
+
+
 # ---------------------------------------------------------------- markdown
 def inline(text):
     """Inline Markdown on one escaped run of text."""
@@ -1192,6 +1218,9 @@ def build(path, guides):
     if n_overview > 2:
         warnings.append(f'overview: {n_overview} sentences (one or two: what the page is for); '
                         'move the rest under a heading or into the task it belongs to')
+    for n, head, count in long_task_openings(lines, body_start + 1):
+        warnings.append(f'line {n}: "{head}" opens with {count} sentences (up to three: when, '
+                        'then the result); move the rest into the steps, a callout or its own heading')
     for n, count, start in long_sentences(lines, body_start + 1):
         warnings.append(f'line {n}: a sentence of {count} words (over {MAX_WORDS}): "{start} …"')
     d = last_updated(path)

@@ -32,9 +32,25 @@ Check a role before you give it to someone, or when an admin cannot open a page 
 
 ### Create a role
 
-Create a role when none of the roles fits a job. For example, a facilities team looks after devices and door schedules, but not users. Then give the role to the people who do that job. See [Add an admin](#add-an-admin).
+Create a role when none of the roles fits a job. For example, a facilities team looks after devices and door schedules, but not users.
 
-What each checkbox allows:
+> **Important:** You can give a role only the permissions your own role has. The others are greyed out. A Full Access Admin can give every permission.
+
+1. Go to **Settings › Admins & Roles › Roles & Permissions**, then click **New Role**.
+   *The New Role dialog opens with every permission checked.*
+2. In the **New Role** dialog:
+   1. In **Role Name**, enter a name for the job, for example `Facilities Manager`.
+   2. Under **Modules**, turn off each module the role does not need, for example **Users**.
+   3. For each module left on, click the arrow at the end of its row. Then uncheck each **View** or **Edit** the role does not need, for example **Edit** on **Doors**. See [What each checkbox allows](#what-each-checkbox-allows).
+   4. Click **Privacy & Personal Info**, then uncheck each detail the role must not see or change.
+
+   ![The New Role dialog for Facilities Manager, with Devices turned on and expanded at 6 of 6 permissions, and Organization and Users turned off](ui/manage-admins-and-roles/create-a-role/02-new-role-dialog.webp)
+
+3. Click **Create**.
+
+When the role needs only a few permissions, click **Disable All** first. Every permission is unchecked, under **Privacy & Personal Info** too. Then turn on each module the role needs, open it and check its permissions. A module you turn on after **Disable All** starts with none checked.
+
+#### What each checkbox allows
 
 - **View** opens the page and shows what is on it. **Edit** adds, changes and deletes there. Checking **Edit** also checks **View**.
 - A permission with only an **Edit** box is an action, such as **Reboot Device**. One with only a **View** box can only be read, such as **Audit Trail**.
@@ -52,21 +68,7 @@ What each checkbox allows:
 
 A detail the role cannot see shows as •••.
 
-> **Important:** You can give a role only the permissions your own role has. The others are greyed out. A Full Access Admin can give every permission.
-
-1. Go to **Settings › Admins & Roles › Roles & Permissions**, then click **New Role**.
-   *The New Role dialog opens with every permission checked.*
-2. In the **New Role** dialog:
-   1. In **Role Name**, enter a name for the job, for example `Facilities Manager`.
-   2. Under **Modules**, turn off each module the role does not need, for example **Users**.
-   3. For each module left on, click the arrow at the end of its row. Then uncheck each **View** or **Edit** the role does not need, for example **Edit** on **Doors**.
-   4. Click **Privacy & Personal Info**, then uncheck each detail the role must not see or change.
-
-   ![The New Role dialog for Facilities Manager, with Devices turned on and expanded at 6 of 6 permissions, and Organization and Users turned off](ui/manage-admins-and-roles/create-a-role/02-new-role-dialog.webp)
-
-3. Click **Create**.
-
-When the role needs only a few permissions, click **Disable All** first. Every permission is unchecked, under **Privacy & Personal Info** too. Then turn on each module the role needs, open it and check its permissions. A module you turn on after **Disable All** starts with none checked.
+**Next:** give the role to the people who do that job. See [Add an admin](#add-an-admin).
 
 #### Troubleshooting
 
@@ -137,7 +139,7 @@ The **Admins** tab appears only if your role can also view **Users**, under **Us
 
 Add an admin when someone who is already a user must sign in to Sentritec One. The person is notified by email, in the Sentritec Pass app and in Sentritec One. They also get an email to activate their admin account.
 
-You can also make someone an admin when you add or edit them as a user. See [Add a user](add-users.html#add-a-user).
+> **Note:** You can also make someone an admin when you add or edit them as a user. See [Add a user](add-users.html#add-a-user).
 
 > **Important:** Prerequisites:
 > - The person must already be a user, with an email address. See [Add a user](add-users.html#add-a-user).

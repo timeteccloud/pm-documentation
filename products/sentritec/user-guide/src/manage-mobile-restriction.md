@@ -77,13 +77,11 @@ Turn on **Geofencing** to allow people to unlock a building's doors from the Sen
 
 Add a Wi-Fi network when phones must be on it to unlock a building's doors from the Sentritec Pass app. A network restricts unlocking only at the buildings it is added to, and only while **WiFi Networks** is turned on.
 
-You can add the network to one building here. To add it to more buildings, see [Add a Wi-Fi network to a building](set-up-sites-and-buildings.html#add-a-wi-fi-network-to-a-building).
-
 1. Go to **Settings › Mobile Restriction**, then click **Edit**.
 2. Under **WiFi Networks**, in the row above the list:
    1. In **SSID**, enter the network's name exactly as phones show it, for example `MTH-Staff-5G`.
    2. (Optional) Enter the **BSSID** and a **Label**, for example `Tower A staff Wi-Fi`.
-   3. (Optional) In **Building**, select the building whose doors need this network, for example **Tower A (KL HQ — Menara TechHub)**.
+   3. (Optional) In **Building**, select the building whose doors need this network, for example **Tower A (KL HQ — Menara TechHub)**. You can add the network to one building here. To add it to more buildings, see [Add a Wi-Fi network to a building](set-up-sites-and-buildings.html#add-a-wi-fi-network-to-a-building).
 
    ![The WiFi Networks section in edit mode, with SSID MTH-Staff-5G, Label Tower A staff Wi-Fi and Building Tower A (KL HQ — Menara TechHub) filled in](ui/manage-mobile-restriction/add-a-wifi-network/03-wifi-network-row.webp)
 
@@ -102,8 +100,6 @@ You can add the network to one building here. To add it to more buildings, see [
 
 Turn on **WiFi Networks** to allow people to unlock a building's doors from the Sentritec Pass app only on the building's own networks. The phone must be on a network in the building's Wi-Fi allow-list. A building with no network in its Wi-Fi allow-list is not checked.
 
-While **WiFi Networks** is on, each building's Wi-Fi allow-list appears on the **Sites** page.
-
 > **Important:** Prerequisites:
 > - The networks must be added, each to its buildings. See [Add a Wi-Fi network](#add-a-wi-fi-network).
 
@@ -111,6 +107,7 @@ While **WiFi Networks** is on, each building's Wi-Fi allow-list appears on the *
 
 1. Go to **Settings › Mobile Restriction**, then click **Edit**.
 2. Turn on **WiFi Networks**.
+   *While **WiFi Networks** is on, each building's Wi-Fi allow-list appears on the **Sites** page.*
 
 #### Troubleshooting
 

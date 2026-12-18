@@ -52,6 +52,19 @@ To leave without changing anything, click **Cancel**.
 
 Change the timezone when your organisation works in another one, and the date format to the one your admins prefer. Sentritec One shows the timestamps on its admin pages in this timezone and format.
 
+1. Go to **Settings › General**, then click **Edit** on the **Preferences & Policies** card.
+2. On the **Preferences & Policies** card:
+   1. In **Timezone**, select your organisation's timezone, for example **Asia/Kuala_Lumpur (+08:00)**.
+   2. In **Date & time format**, select the format, for example **DD/MM/YYYY HH:mm**. See [Date and time formats](#date-and-time-formats).
+
+   ![The Preferences & Policies card in edit mode, with Timezone Asia/Kuala_Lumpur (+08:00) and Date & time format DD/MM/YYYY HH:mm](ui/manage-general-settings/change-the-timezone-and-date-format/02-preferences-and-policies.webp)
+
+3. Click **Save Changes**.
+
+To leave without changing anything, click **Cancel**.
+
+#### Date and time formats
+
 **Date & time format** has five options. This is how each shows 9 April 2026 at 2:30 in the afternoon:
 
 | Format | Example |
@@ -61,17 +74,6 @@ Change the timezone when your organisation works in another one, and the date fo
 | **DD/MM/YYYY HH:mm** | 09/04/2026 14:30 |
 | **DD MMM YYYY hh:mm A** | 09 Apr 2026 02:30 PM |
 | **MM/DD/YYYY hh:mm A** | 04/09/2026 02:30 PM |
-
-1. Go to **Settings › General**, then click **Edit** on the **Preferences & Policies** card.
-2. On the **Preferences & Policies** card:
-   1. In **Timezone**, select your organisation's timezone, for example **Asia/Kuala_Lumpur (+08:00)**.
-   2. In **Date & time format**, select the format, for example **DD/MM/YYYY HH:mm**.
-
-   ![The Preferences & Policies card in edit mode, with Timezone Asia/Kuala_Lumpur (+08:00) and Date & time format DD/MM/YYYY HH:mm](ui/manage-general-settings/change-the-timezone-and-date-format/02-preferences-and-policies.webp)
-
-3. Click **Save Changes**.
-
-To leave without changing anything, click **Cancel**.
 
 #### Troubleshooting
 

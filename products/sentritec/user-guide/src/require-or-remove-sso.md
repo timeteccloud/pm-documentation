@@ -10,11 +10,7 @@ permission: "**Single Sign-On**, under **Settings**"
 
 ## Require SSO
 
-Turn on **Require SSO** when everyone whose email is on your domains must sign in through your identity provider. Turn it on last, once SSO is set up and a login test has passed.
-
-People on those domains can then sign in only with SSO, in Sentritec One and in the Sentritec Pass app. Their password, email link and passkey no longer work, and **Forgot password?** sends them no reset link. Sentritec One keeps their password: if you turn **Require SSO** off or remove their domain, they can sign in with it again. People already signed in stay signed in.
-
-New admins on those domains get no activation email: they sign in with SSO from the start.
+Turn on **Require SSO** when everyone whose email is on your domains must sign in through your identity provider. People on those domains can then sign in only with SSO, in Sentritec One and in the Sentritec Pass app.
 
 > **Important:** Prerequisites:
 > - Your admin role must include **Edit** on **Single Sign-On**, under **Settings**.
@@ -32,6 +28,17 @@ New admins on those domains get no activation email: they sign in with SSO from 
 > **Note:** Changing the setup turns **Require SSO** off: a new protocol, metadata file or OIDC field, or turning SSO off. Run the login test again, then turn **Require SSO** back on.
 
 To stop requiring SSO, turn off **Require SSO** in step 2. People on your domains who have a password can sign in with it again.
+
+### What changes for people on your domains
+
+While **Require SSO** is on:
+
+- Their password, email link and passkey no longer work.
+- **Forgot password?** sends them no reset link.
+- People already signed in stay signed in.
+- New admins on those domains get no activation email: they sign in with SSO from the start.
+
+Sentritec One keeps their password. If you remove their domain, they can sign in with it again. See [Remove an email domain](#remove-an-email-domain).
 
 ## Remove an email domain
 

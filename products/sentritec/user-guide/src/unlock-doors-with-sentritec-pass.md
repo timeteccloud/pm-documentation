@@ -70,7 +70,7 @@ Tap a door's padlock to unlock it from wherever you are, for example to let a vi
 
 ## Unlock a door with Bluetooth
 
-With Bluetooth, your phone unlocks a door when you reach its reader, without tapping anything. Each door's reader is set to be triggered in its own way. Sentritec Pass shows no message when a door unlocks this way. Bluetooth also works at a door that shows **Offline**.
+With Bluetooth, your phone unlocks a door when you reach its reader, without tapping anything. Each door's reader is set to be triggered in its own way. Bluetooth also works at a door that shows **Offline**.
 
 > **Important:** Prerequisites:
 > - Your admin must have turned on **Bluetooth Unlock** for you and for the door.
@@ -84,6 +84,7 @@ With Bluetooth, your phone unlocks a door when you reach its reader, without tap
    - **Approach and wave**: walk up to the reader and wave your hand near it.
    - **Approach**: walk to within a couple of feet of the reader.
 3. At the door, do what the dialog shows.
+   *Sentritec Pass shows no message when the door unlocks.*
 
 ### Troubleshooting
 

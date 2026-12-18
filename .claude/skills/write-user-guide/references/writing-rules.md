@@ -86,10 +86,14 @@ house style.
 
 The sentences under a task's heading, before the steps.
 
+The whole opening is three sentences at most: one for when, one or two for the
+result. The build warns on a longer one. Any other fact goes in the step it
+belongs to, a callout, or a heading of its own after the steps.
+
 - First, when the reader does this task.
 - Then what happens as a result, if the steps do not show it: what changes,
   what stays, what is sent and to whom, and how to undo it if it can be undone.
-  One or two sentences; every fact comes from the code.
+  Every fact comes from the code.
 - An action that cannot be undone is said once, in its **Warning:** callout
   (see `format-rules.md`, Callouts), not again in the opening.
 - A task the reader can do more than one way lists the ways (see "Choices").

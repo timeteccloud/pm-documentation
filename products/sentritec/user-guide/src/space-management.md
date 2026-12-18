@@ -19,7 +19,7 @@ The Space Management page links each meeting room to its doors, so the people in
 
 ### Connect a calendar
 
-Connect your organisation's Microsoft Outlook or Google Calendar when your meeting rooms are booked there. Sentritec One then reads each room's bookings every 5 minutes. It only reads the calendars and never changes a booking. You can connect both calendars at once.
+Connect your organisation's Microsoft Outlook or Google Calendar when your meeting rooms are booked there. Sentritec One then reads each room's bookings every 5 minutes. It only reads the calendars and never changes a booking.
 
 > **Important:** Prerequisites:
 > - The **Calendar integrations** icon must be on the page. It appears only for organisations that have calendar integrations. Without it, add bookings yourself. See [Book a room](#book-a-room).
@@ -28,7 +28,7 @@ Connect your organisation's Microsoft Outlook or Google Calendar when your meeti
 
 1. Go to **Space Management**, then click the **Calendar integrations** icon (the gear), at the right end of the page's title bar.
    *The Calendar integrations panel opens. Each tab shows its calendar's status: **not connected**, **active** or **error**.*
-2. Do one of the following:
+2. Do one of the following. You can connect both calendars at once.
 
    #### Option A: Microsoft Outlook
    1. On the **Microsoft Outlook** tab, enter the Entra application's **Directory (tenant) ID** and **Application (client) ID**.
