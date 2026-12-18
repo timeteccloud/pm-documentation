@@ -50,6 +50,10 @@ serial number or other such value is a made-up one in the same format.
 A live shot is captured in the browser, signed in to that environment, and
 saved under the name below; the shot list is for the prototype's build only.
 
+A shot from the mobile app is captured on a phone, cropped below the phone's status
+bar, and saved 600 pixels wide. A page shows every shot at half its width, so a
+phone shot appears 300 pixels wide, the size of a phone screen.
+
 Build the prototype once, and again after a UI change. `product.yml` says
 how, under `screenshots: prototype:`:
 
