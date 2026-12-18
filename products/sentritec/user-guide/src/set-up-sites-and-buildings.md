@@ -21,7 +21,7 @@ Find a location when you need to check it or change it. Sites opens on the first
    | You select | The right of the page shows |
    | --- | --- |
    | A site | The counts **Buildings**, **Doors**, **Devices** and **Users**, a map with the site's buildings, and a **Details** panel with the address, access methods, created date and coordinates |
-   | A building | The counts **Floors**, **Doors**, **Devices** and **Users**, a drawing with one slab per floor, and a **Details** panel with the address, the Wi-Fi allow-list, the created date, the coordinates and the geofence radius |
+   | A building | The counts **Floors**, **Doors**, **Devices** and **Users**, a drawing with one slab per floor, and a **Details** panel with the address, the Wi-Fi allow-list (while **WiFi Networks** is on in **Settings › Mobile Restriction**), the created date, the coordinates and the geofence radius |
    | A floor | The counts **Doors**, **Devices**, **Users** and **Emergency exits**, and the floor plan with a pin for each door placed on it. Click a pin to see the door's device, **Auto lock delay**, schedules and access levels |
 
 4. (Optional) To open the **Doors / Access Levels**, **Devices** or **Users** page, click that count. The page lists every door, device or user, not only those at this location. A count of 0 cannot be clicked.
