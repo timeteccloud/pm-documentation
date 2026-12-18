@@ -111,6 +111,8 @@ table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}
 tr>:first-child{border-left:0}tr>:last-child{border-right:0}thead th{border-top:0}tbody tr:last-child td{border-bottom:0}
 th{background:#f3f4f6;color:var(--muted);font-weight:400}
+/* A long code value (an address, a key) wraps in its cell instead of widening the column. */
+td code{overflow-wrap:anywhere}
 .toc{font-size:13.5px}
 .rail,.side{scrollbar-width:thin;scrollbar-color:transparent transparent}
 .rail:hover,.side:hover{scrollbar-color:#cfd3da transparent}
@@ -268,6 +270,7 @@ h2{font-size:21px;font-weight:650;letter-spacing:-.012em}
 p{margin:0}
 code,.ref{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px}
 code{background:#ECEDF2;color:var(--chrome);padding:0 4px;border-radius:3px}
+td code{overflow-wrap:anywhere}
 .ref{color:var(--chrome);background:#ECEDF2;padding:1px 5px;border-radius:3px;white-space:nowrap;font-size:11.5px}
 .eyebrow{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .masthead{padding:76px 56px 56px}

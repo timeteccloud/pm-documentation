@@ -28,6 +28,7 @@ h2{font-size:21px;font-weight:650;letter-spacing:-.012em}
 p{margin:0}
 code,.ref{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px}
 code{background:#EDEEF4;color:var(--chrome);padding:0 4px;border-radius:3px}
+td code{overflow-wrap:anywhere}
 .ref{color:var(--chrome);background:#EDEEF4;padding:1px 5px;border-radius:3px;white-space:nowrap;font-size:11.5px}
 .eyebrow{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .masthead{padding:76px 56px 56px}
