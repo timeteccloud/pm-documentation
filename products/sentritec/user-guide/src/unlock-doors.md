@@ -1,7 +1,7 @@
 ---
 title: Unlock doors
 portal: User Admin Portal
-section: Access
+section: Access control
 order: 4
 summary: "Let someone in without a credential: unlock a door from Sentritec One or from the Sentritec Pass app."
 permission: Doors / Access Levels

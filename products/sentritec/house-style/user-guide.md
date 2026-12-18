@@ -66,7 +66,7 @@ do, not by module name.
 | Getting started | Signing in, finding your way round, the first setup tasks in order, your own profile |
 | Configuration | Setting up Sentritec One: sites, buildings, floors, devices and their hardware settings, doors, and how unlock methods work |
 | Users and credentials | Users, user groups and the credentials they open doors with |
-| Access | Who can access which doors, and when: access levels, schedules, temporary keys, unlocking doors |
+| Access control | Who can access which doors, and when: access levels, schedules, temporary keys, unlocking doors |
 | Emergency response | Lockdowns and roll calls |
 | Monitoring and reports | Event log, reports and audit trail |
 | Account and settings | Organisation settings, admins and roles |

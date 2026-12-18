@@ -1,7 +1,7 @@
 ---
 title: Door exceptions
 portal: User Admin Portal
-section: Access
+section: Access control
 parent: manage-schedules
 order: 2
 summary: Change what doors do on selected dates, such as a holiday or an open day.

@@ -1,7 +1,7 @@
 ---
 title: How door access works
 portal: User Admin Portal
-section: Access
+section: Access control
 order: 0
 summary: Learn who can access which door, and when, in two pictures.
 ---

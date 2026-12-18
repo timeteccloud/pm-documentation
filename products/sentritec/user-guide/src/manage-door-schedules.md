@@ -1,7 +1,7 @@
 ---
 title: Door schedules
 portal: User Admin Portal
-section: Access
+section: Access control
 parent: manage-schedules
 order: 1
 summary: Set how doors behave on each day of the week.

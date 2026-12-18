@@ -1,7 +1,7 @@
 ---
 title: Schedules
 portal: User Admin Portal
-section: Access
+section: Access control
 order: 2
 summary: Set how each door behaves through the week, change doors on selected dates, and keep the holiday calendars those changes can follow.
 permission: Schedules

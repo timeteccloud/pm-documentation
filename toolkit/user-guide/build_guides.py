@@ -245,6 +245,28 @@ def long_sentences(lines, first_body_line):
     return found
 
 
+def overview_sentences(lines, first_body_line):
+    """How many sentences of prose the guide's overview has: the text before the
+    first ## heading, leaving out callouts, lists, tables, figures and comments.
+    The format rules allow one or two."""
+    count, in_fence = 0, False
+    for n, line in enumerate(lines, 1):
+        s = line.strip()
+        if n < first_body_line:
+            continue
+        if s.startswith('## '):
+            break
+        if s.startswith('```'):
+            in_fence = not in_fence
+            continue
+        if (in_fence or not s or s.startswith(('>', '|', '![', '<!--', '[Screenshot:', '#'))
+                or re.match(r'([-*]|\d+\.)\s', s)):
+            continue
+        s = re.sub(r'\[([^\]]*)\]\([^)]*\)', r'\1', s)
+        count += len([x for x in re.split(r'(?<=[.!?])\s+', s) if x.strip()])
+    return count
+
+
 # ---------------------------------------------------------------- markdown
 def inline(text):
     """Inline Markdown on one escaped run of text."""
@@ -1166,6 +1188,10 @@ def build(path, guides):
     content = blocks([re.sub(r'[ \t]*' + re.escape(ALLOW), '', l) for l in lines[body_start:]])
     content += footnote_section()
     content += subpage_cards(meta, guides)
+    n_overview = overview_sentences(lines, body_start + 1)
+    if n_overview > 2:
+        warnings.append(f'overview: {n_overview} sentences (one or two: what the page is for); '
+                        'move the rest under a heading or into the task it belongs to')
     for n, count, start in long_sentences(lines, body_start + 1):
         warnings.append(f'line {n}: a sentence of {count} words (over {MAX_WORDS}): "{start} …"')
     d = last_updated(path)
