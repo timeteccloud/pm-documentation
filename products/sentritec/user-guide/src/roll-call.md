@@ -7,13 +7,17 @@ summary: Count who is safe on a site in an emergency or a drill, and prepare the
 permission: "**Roll Call**, under **Reports**"
 ---
 
-Roll Call is marked **Beta** in the side menu and on its page. The **Roll Call** page has two tabs. **Templates** holds the roll calls you prepare in advance. **Records** lists every roll call that has run, with the one running now at the top.
-
-A roll call lists the people who badged in at one of its Entrance Readers during its counting period, and have not badged out since. Each person is **Unknown** until they badge at a Muster Point Reader, or you mark them **Safe**. Someone who came in without presenting a credential at an Entrance Reader, such as with a remote unlock, is not on the roll call.
-
 > **Note:** In an emergency, go straight to [Start a roll call](#start-a-roll-call).
 
-With **View** but not **Edit** on **Roll Call**, you can open and export roll calls. **Create**, **Run**, **Mark Safe** and **End Report** do not appear, and neither does the **Start roll call** icon in the top bar.
+A roll call counts who is still on a site, so you can check everyone is safe. The **Roll Call** page, marked **Beta**, has two tabs:
+
+- **Templates**: the roll calls you prepare in advance.
+- **Records**: every roll call that has run, with the one running now at the top.
+
+A roll call lists the people who badged in at one of its Entrance Readers during its counting period and have not badged out since. Each person is **Unknown** until they badge at a Muster Point Reader, or you mark them **Safe**. Someone who came in without badging at an Entrance Reader, such as with a remote unlock, is not on the roll call.
+
+> **Important:** Prerequisites:
+> - To create, run or end a roll call, or mark people safe, your admin role must include **Edit** on **Roll Call**. With **View** only, you can open and export roll calls.
 
 ## Templates
 

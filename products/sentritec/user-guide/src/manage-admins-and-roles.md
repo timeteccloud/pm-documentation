@@ -8,9 +8,12 @@ permission: "**Admins** and **Roles & Permissions**, under **Settings**"
 checked: live
 ---
 
-The **Admins & Roles** page has two tabs. **Roles & Permissions** lists the admin roles and what each one allows. **Admins** lists the people who can sign in to Sentritec One, with their role.
+The **Admins & Roles** page has two tabs:
 
-Your organisation starts with four roles: **Full Access Admin**, **Manager**, **Site Admin** and **Auditor**. **Full Access Admin** has every permission. Its permissions cannot be changed, and it cannot be deleted.
+- **Roles & Permissions**: the admin roles, and what each one allows.
+- **Admins**: the people who can sign in to Sentritec One, with their role.
+
+Your organisation starts with four roles: **Full Access Admin**, **Manager**, **Site Admin** and **Auditor**. **Full Access Admin** has every permission. It cannot be changed or deleted.
 
 ## Manage roles
 

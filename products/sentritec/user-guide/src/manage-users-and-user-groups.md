@@ -13,4 +13,7 @@ Everyone who can access your doors is a user.
 
 Not sure which doors an access level covers, or when? See [How door access works](how-door-access-works.html).
 
-Everything here happens on the **Users** page, in the side menu. It has two tabs: **User** for people and **Group** for user groups.
+Everything here happens on the **Users** page. It has two tabs:
+
+- **User**: the people.
+- **Group**: the user groups.
