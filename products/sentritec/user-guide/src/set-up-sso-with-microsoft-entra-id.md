@@ -5,6 +5,7 @@ section: Account and settings
 parent: authentication
 order: 1
 summary: Connect Sentritec One to Microsoft Entra ID with OIDC, so people sign in with their Microsoft work account, then import your staff from it.
+checked: live
 permission: "**Single Sign-On**, under **Settings**"
 ---
 
@@ -37,14 +38,14 @@ Your IT team does these steps. Send them this section, or follow it yourself if 
 1. Go to **Settings › Authentication**, then click **Edit** on the **Single Sign-On (SSO) Configuration** card.
 2. Turn on the switch at the top right of the card, beside **Cancel**.
    *The rest of the card is no longer greyed out.*
-3. Under **Email Domains**, click **Add Domain**. The login test needs at least one domain.
-4. In the **Add Email Domains** dialog:
+3. Under **Wire protocol**, click **OIDC**. It is the only protocol that also signs people in to the Sentritec Pass app.
+4. In the list beside **OIDC Credentials**, select **Microsoft Entra ID**.
+5. Enter the values from your IT team in **Directory (Tenant) ID**, **Application (Client) ID** and **Client Secret**.
+   They are saved when you run the login test. If you click **Cancel** or leave the page first, they are lost.
+6. Under **Email Domains**, click **Add Domain**, further down the card. The login test needs at least one domain.
+7. In the **Add Email Domains** dialog:
    1. Enter a domain your people's emails use, for example `example.com`, then click **Add**. Do the same for each domain.
    2. Click the button at the bottom right, for example **Add 1 domain**.
-5. Under **Wire protocol**, click **OIDC**.
-6. In the list beside **OIDC Credentials**, select **Microsoft Entra ID**.
-7. Enter the values from your IT team in **Directory (Tenant) ID**, **Application (Client) ID** and **Client Secret**.
-   They are saved when you run the login test in the next step. If you click **Cancel** or leave the page first, they are lost.
 8. Click **Run login test**.
    *A new window opens at the Microsoft sign-in page.*
 9. In the new window, sign in with your own work account.
@@ -63,7 +64,7 @@ Your IT team does these steps. Send them this section, or follow it yourself if 
 **The card reads Add at least one email domain below first.**
 
 - **Cause:** No email domain is added yet. Until one is, **Run login test** is greyed out.
-- **Solution:** Add your domains first, as in steps 3 and 4.
+- **Solution:** Add your domains, as in steps 6 and 7.
 
 **A red message appears when I click Run login test, such as Client ID is required**
 

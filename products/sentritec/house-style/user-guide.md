@@ -69,6 +69,7 @@ do, not by module name.
 | Access control | Who can access which doors, and when: access levels, schedules, temporary keys, unlocking doors |
 | Emergency response | Lockdowns and roll calls |
 | Monitoring and reports | Event log, reports and audit trail |
+| Integrations | Beta features that connect Sentritec One to other services: space management and alert integration |
 | Account and settings | Organisation settings, admins and roles |
 | Sentritec Pass app | For the people who hold the Sentritec Pass app, not admins: signing in, unlocking doors, temporary keys for guests, their own profile and settings |
 
