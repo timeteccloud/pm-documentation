@@ -1162,7 +1162,8 @@ def build(path, guides):
     features.clear()
     footnotes.clear()
     footnote_order.clear()
-    content = blocks(lines[body_start:])
+    # The gate's exception marker is for the gate only; it never reaches the page.
+    content = blocks([re.sub(r'[ \t]*' + re.escape(ALLOW), '', l) for l in lines[body_start:]])
     content += footnote_section()
     content += subpage_cards(meta, guides)
     for n, count, start in long_sentences(lines, body_start + 1):
