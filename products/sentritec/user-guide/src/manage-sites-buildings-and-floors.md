@@ -1,7 +1,7 @@
 ---
 title: Sites, buildings and floors
 portal: User Admin Portal
-section: Sites and devices
+section: Configuration
 order: 1
 summary: Record your organisation's sites, buildings and floors, upload floor plans and pin each door on its plan.
 permission: Organization

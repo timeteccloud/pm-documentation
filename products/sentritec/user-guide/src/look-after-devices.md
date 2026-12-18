@@ -1,7 +1,7 @@
 ---
 title: Manage devices
 portal: User Admin Portal
-section: Sites and devices
+section: Configuration
 parent: manage-devices
 order: 3
 summary: Edit, sync, reboot or delete a device, and set up what is wired to it.

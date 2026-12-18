@@ -1,10 +1,11 @@
 ---
 title: Delete sites, buildings and floors
 portal: User Admin Portal
-section: Sites and devices
+section: Configuration
 parent: manage-sites-buildings-and-floors
 order: 4
 summary: Delete a site, building or floor you no longer need.
+checked: live
 permission: Organization
 ---
 

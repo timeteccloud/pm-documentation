@@ -1,7 +1,7 @@
 ---
 title: Check devices
 portal: User Admin Portal
-section: Sites and devices
+section: Configuration
 parent: manage-devices
 order: 2
 summary: Find a device and check its status, details, configuration and users.

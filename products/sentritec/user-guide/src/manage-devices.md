@@ -1,7 +1,7 @@
 ---
 title: Devices
 portal: User Admin Portal
-section: Sites and devices
+section: Configuration
 order: 2
 summary: Add devices to your organisation, check their status and details, and edit, sync, reboot or delete them.
 permission: Devices

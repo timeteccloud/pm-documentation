@@ -1,7 +1,7 @@
 ---
 title: Add devices
 portal: User Admin Portal
-section: Sites and devices
+section: Configuration
 parent: manage-devices
 order: 1
 summary: Link a controller or reader to your organisation, or many at once from a CSV file.

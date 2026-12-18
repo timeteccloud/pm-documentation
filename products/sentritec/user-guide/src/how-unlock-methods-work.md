@@ -1,0 +1,39 @@
+---
+title: How unlock methods work
+portal: User Admin Portal
+section: Configuration
+order: 0
+summary: Learn where Bluetooth Unlock and Remote Unlock are turned on, and how each level can only narrow the one above it.
+checked: live
+---
+
+**Bluetooth Unlock** and **Remote Unlock** let people unlock doors with the Sentritec Pass app. Each method is set at four levels, and a person can use it only where every level allows it.
+
+## Four levels, each narrower than the last
+
+A method turned off at one level is off for everything below it. The switches below it are greyed out until it is turned back on.
+
+| Level | What it decides | Where you set it |
+| --- | --- | --- |
+| Organisation | Whether anyone can use the method at all. Turning off **Remote Unlock** here also stops admins unlocking doors from Sentritec One | **Settings › Mobile Restriction**, under **Access Methods** |
+| Site | Whether the method works at that site's doors | The site's **Edit Site** dialog, under **Access methods** |
+| Door | Whether the method works at that door, and how Bluetooth starts an unlock (its **Trigger**) | The door's **Access Methods** panel |
+| Person | Whether that person can use the method | The **Mobile App** row on the person's **Credentials** tab |
+
+**Auto-enable Bluetooth for new users**, under **Access Methods** in **Settings › Mobile Restriction**, turns on **Bluetooth Unlock** for each person you add from then on.
+
+## Where the phone must be
+
+**Geofencing** and **WiFi Networks** limit only **Remote Unlock**. While either is on, the phone must be inside the building's geofence, or on one of the building's Wi-Fi networks, to unlock its doors. **Bluetooth Unlock**, and a keycard, PIN or face at the reader, are not checked against them.
+
+An exempt person or user group skips the geofence check, the Wi-Fi check or both.
+
+## Where to set them
+
+- The methods for your whole organisation: [Turn an unlock method on or off](manage-mobile-restriction.html#turn-an-unlock-method-on-or-off)
+- The methods at one site: [Edit a site](set-up-sites-and-buildings.html#edit-a-site)
+- The methods at one door: [Set a door's access methods](look-after-doors.html#set-a-door-s-access-methods)
+- The methods for one person: [Turn an unlock method on or off](sentritec-pass-app.html#turn-an-unlock-method-on-or-off) in [Sentritec Pass app access](sentritec-pass-app.html)
+- The geofence: [Restrict unlocking to a geofence](manage-mobile-restriction.html#restrict-unlocking-to-a-geofence)
+- Wi-Fi networks: [Restrict unlocking to Wi-Fi networks](manage-mobile-restriction.html#restrict-unlocking-to-wi-fi-networks)
+- Exemptions: [Exempt users or groups](manage-mobile-restriction.html#exempt-users-or-groups)

@@ -1,7 +1,7 @@
 ---
 title: Set up floors and floor plans
 portal: User Admin Portal
-section: Sites and devices
+section: Configuration
 parent: manage-sites-buildings-and-floors
 order: 2
 summary: Add the floors of a building and pin each door on its floor plan.

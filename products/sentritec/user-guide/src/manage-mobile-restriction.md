@@ -18,6 +18,8 @@ The **Mobile Restriction** page turns **Bluetooth Unlock** and **Remote Unlock**
 
 ## Access methods
 
+An unlock method is also set for each site, door and person, and each level can only narrow the one above it. See [How unlock methods work](how-unlock-methods-work.html).
+
 ### Turn an unlock method on or off
 
 Turn a method off when your organisation does not use it. Sites, doors and users can only narrow what is turned on here.

@@ -1,7 +1,7 @@
 ---
 title: Set up sites and buildings
 portal: User Admin Portal
-section: Sites and devices
+section: Configuration
 parent: manage-sites-buildings-and-floors
 order: 1
 summary: Add your sites and their buildings, and give a building its Wi-Fi network.
