@@ -15,8 +15,12 @@ A credential is what a person shows at a door: a **Pin**, a **Keycard**, their f
 > **Important:** Prerequisites:
 > - The person must already be a user. See [Add a user](add-users.html#add-a-user).
 
+> **Note:** While a person has access to doors but no credential, their **Credentials** tab shows **ACTION NEEDED · CREDENTIAL GAP**. Every reader turns them away until they get a credential.
+
 1. Go to **Users › User**, then click the person's name.
    *The person's details page opens on the **Credentials** tab, with a row for each kind of credential.*
+
+   ![The Credentials tab with a PIN set and one active keycard, and the Face Unlock and Mobile App rows](ui/give-users-credentials/give-a-user-a-credential/01-credentials-tab.webp)
 
 2. Do one of the following:
 

@@ -28,6 +28,7 @@ Add a user when a new person needs to get through your doors. They can access do
    ![The Add User dialog filled in for Ali Rahman, with the Finance group selected](ui/manage-users-and-user-groups/add-a-user/02-add-user-dialog.webp)
 
 3. Click **Create**.
+   *The person appears in the user list. If you checked **Send invitation mailer now**, their **Status** changes from **Not invited** to **Pending** once the email is sent.*
 
 **Next:** give the person a credential, such as a keycard. See [Give a user a credential](give-users-credentials.html#give-a-user-a-credential).
 
@@ -96,6 +97,8 @@ Import users when you have many people to add at once. Each row of the file beco
 
 6. Click **Next**.
    *Step 3 of 4 — Review Rows appears. If some rows cannot be imported, a message says how many, and the list shows each problem with its **Column**, **Value** and **Reason**.*
+
+   ![Step 3 of 4 — Review Rows, with one row not imported because its group Finanse does not exist](ui/manage-users-and-user-groups/import-users-from-a-csv-file/06-review-rows.webp)
 7. Click **Create**.
    *Step 4 of 4 — Import shows how many users were imported, and how many failed.*
 8. Click **Done**.
