@@ -1,5 +1,5 @@
 ---
-title: Look after users
+title: Manage users
 portal: User Admin Portal
 section: Users and credentials
 parent: manage-users-and-user-groups

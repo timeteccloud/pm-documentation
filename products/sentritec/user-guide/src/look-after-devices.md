@@ -1,5 +1,5 @@
 ---
-title: Look after devices
+title: Manage devices
 portal: User Admin Portal
 section: Sites and devices
 parent: manage-devices

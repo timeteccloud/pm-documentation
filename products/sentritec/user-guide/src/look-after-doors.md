@@ -1,5 +1,5 @@
 ---
-title: Look after doors
+title: Manage doors
 portal: User Admin Portal
 section: Doors and access
 parent: manage-doors-and-access-levels

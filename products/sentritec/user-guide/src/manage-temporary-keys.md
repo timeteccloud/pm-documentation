@@ -94,7 +94,7 @@ Share the key so the visitor has it before they arrive. For a visitor at the fro
 
 To share a key from the Sentritec Pass app, see [Share a temporary key](give-guests-temporary-keys.html#share-a-temporary-key).
 
-## Look after keys
+## Manage keys
 
 ### Find a temporary key
 

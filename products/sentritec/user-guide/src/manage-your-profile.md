@@ -48,7 +48,7 @@ Change your details when your name or work email changes. A new email is the one
 
 To leave without changing anything, click **Cancel**.
 
-## Look after your password
+## Manage your password
 
 ### Change your password
 
