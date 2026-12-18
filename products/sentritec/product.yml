@@ -34,8 +34,10 @@ screenshots:
   # Full Access Admin of a demo organisation.
   live:
     url: https://app.sentritec.io/login
-    organisation: Sentritec Demo   # the demo organisation; never capture from a customer's
-                                   # account. Sign in as its Full Access Admin (password kept out of git)
+    organisation: Sentritec Demo (Aisyah)  # the demo organisation with the demo data; never capture
+                                   # from a customer's account. Sign in as its Full Access Admin
+                                   # (password kept out of git). Shots show it as "Sentritec Demo":
+                                   # remove " (Aisyah)" from the page text before each capture
 
 # User guides: the left list's sections, in reading order. A guide's
 # `section:` must be one of these.

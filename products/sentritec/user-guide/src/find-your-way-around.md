@@ -79,7 +79,7 @@ While a lockdown is on, the top bar turns red and does not show the alarm banner
 The Dashboard gives a picture of your organisation at a glance. To open it, click **Dashboard** in the side menu. Its title is your organisation's name, with the time the page was last updated under it.
 
 - **Site and building filters.** At the top right, **All sites** and **All buildings** set what the cards show. Select a site first; the building list then shows that site's buildings. While the Dashboard is open, the alarm banner in the top bar counts only the doors in the site or building you selected. The Dashboard starts again at **All sites** each time you open it.
-- **Device.** The total number of devices and their uptime over the last 30 days. A bar splits them into **Online** and **Offline**: click a colour to open the **Devices** page showing only those devices. **Unassigned devices** counts the devices no door uses yet; click it to see them. **View All** opens the **Devices** page.
+- **Device.** The total number of devices. Beside it, **30-day uptime** reads **Coming soon** until Sentritec One can show it. A bar splits them into **Online** and **Offline**: click a colour to open the **Devices** page showing only those devices. **Unassigned devices** counts the devices no door uses yet; click it to see them. **View All** opens the **Devices** page.
 - **Door.** The total number of doors and a bar that splits them by status. **View All** opens the **Doors / Access Levels** page.
   - **Opened** counts doors standing open, unlocked by their schedule or forced open.
   - **Closed** counts doors locked by a lockdown.
