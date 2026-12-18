@@ -248,4 +248,3 @@ Cancel a booking's access when a meeting is called off, or must no longer open d
 2. In the dialog, click **Cancel access**.
    *The **Access** column changes to **cancelled**.*
 
-**Cancel access** appears only on a booking whose **Access** column shows a number of active grants, such as **2 active**.
