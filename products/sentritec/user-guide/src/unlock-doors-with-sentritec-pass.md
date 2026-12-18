@@ -5,6 +5,7 @@ section: Sentritec Pass app
 parent: use-the-sentritec-pass-app
 order: 2
 summary: Open a door from your phone, by tapping its padlock or by bringing your phone to its reader, and keep the doors you use most at the top.
+checked: live
 ---
 
 There are two ways to unlock a door with Sentritec Pass:
@@ -27,6 +28,9 @@ Tap a door's padlock to unlock it from wherever you are, for example to let a vi
    *Sentritec Pass lists the doors you have access to, by floor. Doors that are on no floor are listed under **Other**.*
 2. (Optional) In **Search doors…**, enter part of the door's name or floor, for example `Finance`.
 3. On the door's row, tap the padlock. For a door under **Favourites**, tap its card.
+
+   ![The door list, by floor, with Main Lobby Entrance under Favourites and the padlock on its row marked](ui/unlock-doors-with-sentritec-pass/unlock-a-door-from-the-list/01-door-list.webp)
+
    *The door shows **Unlocking…**, and **Still trying…** after 3 seconds. When the door unlocks, the padlock turns green and opens. While it is green, tapping it again does nothing.*
 
 ### Troubleshooting

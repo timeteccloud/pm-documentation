@@ -5,6 +5,7 @@ section: Sentritec Pass app
 parent: use-the-sentritec-pass-app
 order: 3
 summary: Give a guest a QR code and PIN that opens selected doors for a set time, send it to them, and revoke it if the visit ends early.
+checked: live
 ---
 
 A temporary key allows a guest through your organisation's doors for a set time, without an account of their own. The key icon at the bottom of the screen opens the **Temporary Key** page, which lists the keys you gave:
@@ -25,6 +26,9 @@ Add a key for each guest, for example a friend visiting or a supplier coming to 
    2. (Optional) In **Purpose**, enter why they are coming, for example `Supplier meeting`. Left empty, the purpose is `Guest`.
    3. Tap **Access Level**, check each access level whose doors the guest needs, then tap **Done**.
    4. Tap **Valid From**, select the date, then the time the key starts working. Then do the same for **Valid To**. They start at now and 24 hours from now. A key can be valid for up to 180 days.
+
+   ![The Add Temporary Key form filled in for Andrew Lim, a supplier meeting, with Finance & Legal Floor selected](ui/give-guests-temporary-keys/add-a-temporary-key/02-add-temporary-key-form.webp)
+
 3. Tap **Create Key**.
 
 **Next:** send the key to your guest. See [Share a temporary key](#share-a-temporary-key).
@@ -58,6 +62,9 @@ Share the key so your guest has it before they arrive. The key is a QR code and 
 
 1. Tap the key icon at the bottom of the screen, then tap the guest's key.
    *The key opens on its **QR Code** tab, with the QR code, the validity and the PIN.*
+
+   ![A temporary key on its QR Code tab, with the QR code, the validity, the PIN, Share and Revoke Access](ui/give-guests-temporary-keys/share-a-temporary-key/01-temporary-key.webp)
+
 2. Tap **Share**, then select how to send it, for example a messaging app.
    *The message holds the validity, the purpose, the PIN and the QR code as a picture. It is written in English, whatever language Sentritec Pass is set to.*
 

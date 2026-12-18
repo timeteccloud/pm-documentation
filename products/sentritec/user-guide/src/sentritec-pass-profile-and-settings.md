@@ -5,6 +5,7 @@ section: Sentritec Pass app
 parent: use-the-sentritec-pass-app
 order: 4
 summary: Enrol your face for the readers, keep your photo, password and passkey up to date, read your notifications and set up Sentritec Pass the way you like it.
+checked: live
 ---
 
 When you tap the grid icon at the bottom right of the screen, a card with your name and your organisation appears at the top. Under it are your profile, your face, your sign-in options and the app's settings.

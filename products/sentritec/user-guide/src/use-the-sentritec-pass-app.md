@@ -4,6 +4,7 @@ portal: Sentritec Pass
 section: Sentritec Pass app
 order: 1
 summary: Unlock your organisation's doors with your phone, give guests temporary keys and look after your own Sentritec Pass account.
+checked: live
 ---
 
 With the Sentritec Pass app, you unlock the doors your organisation gives you access to from your phone. You can also give a guest a temporary key, and enrol your face for the door readers.
