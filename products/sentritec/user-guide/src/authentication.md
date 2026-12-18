@@ -9,8 +9,8 @@ permission: "**Single Sign-On** and **SCIM Provisioning**, under **Settings**"
 
 The **Authentication** page connects Sentritec One to your identity provider, such as Microsoft Entra ID, Okta or Google Workspace. It has two tabs:
 
-- **Single Sign-On**: people sign in with their work account.
-- **SCIM Provisioning**: your identity provider adds, changes and removes your users.
+- **Single Sign-On**: lets people sign in to Sentritec One with their work account.
+- **SCIM Provisioning**: lets your identity provider add, update and remove users in Sentritec One automatically.
 
 To change a tab, click **Edit**. Changes save as you make them. Click **Done** when you finish.
 

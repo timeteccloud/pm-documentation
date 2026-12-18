@@ -9,9 +9,9 @@ checked: live
 ---
 The **Schedules** page sets when your doors are open, when they need a credential and when they stay shut. It has three tabs:
 
-- **Door Schedules**: what doors do on each day of the week.
-- **Door Exceptions**: what doors do on particular dates, such as a public holiday.
-- **Holidays**: the dates that door exceptions can follow.
+- **Door Schedules**: sets how doors behave on each day of the week.
+- **Door Exceptions**: sets how doors behave on particular dates, such as a public holiday.
+- **Holidays**: holds the dates that door exceptions can follow.
 
 Not sure who can access a door, or when? See [How door access works](how-door-access-works.html).
 

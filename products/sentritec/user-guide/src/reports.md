@@ -9,9 +9,9 @@ permission: "**Reports**, under **Reports**"
 
 The **Reports** page has three parts:
 
-- **Generate Report**: build a report and preview its first page.
-- **History**: the reports downloaded in the past 7 days.
-- **Scheduled**: reports that run on their own and are emailed to admins.
+- **Generate Report**: builds a report and shows a preview of its first page.
+- **History**: lists the reports downloaded in the past 7 days.
+- **Scheduled**: lists the reports that run automatically and are emailed to admins.
 
 Each report belongs to a module:
 

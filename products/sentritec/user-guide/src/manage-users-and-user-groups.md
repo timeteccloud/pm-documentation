@@ -15,5 +15,5 @@ Not sure which doors an access level covers, or when? See [How door access works
 
 Everything here happens on the **Users** page. It has two tabs:
 
-- **User**: the people.
-- **Group**: the user groups.
+- **User**: lists the people who can access your doors.
+- **Group**: lists the user groups those people belong to.
