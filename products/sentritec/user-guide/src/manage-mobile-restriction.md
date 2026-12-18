@@ -43,7 +43,7 @@ Check **Auto-enable Bluetooth for new users** when most people you add unlock do
 
 ### Restrict unlocking to a geofence
 
-Turn on **Geofencing** to let people unlock a building's doors from the Sentritec Pass app only near the building. The phone must be within the building's **Geofence radius**, or within **Default radius for all locations** if the building has none.
+Turn on **Geofencing** to allow people to unlock a building's doors from the Sentritec Pass app only near the building. The phone must be within the building's **Geofence radius**, or within **Default radius for all locations** if the building has none.
 
 > **Important:** Prerequisites:
 > - Each building must have a **Latitude** and **Longitude**. A building without them has no geofence, so its doors are not checked. See [Edit a building](set-up-sites-and-buildings.html#edit-a-building).
@@ -98,7 +98,7 @@ You can add the network to one building here. To add it to more buildings, see [
 
 ### Restrict unlocking to Wi-Fi networks
 
-Turn on **WiFi Networks** to let people unlock a building's doors from the Sentritec Pass app only on the building's own networks. The phone must be on a network in the building's Wi-Fi allow-list. A building with no network in its Wi-Fi allow-list is not checked.
+Turn on **WiFi Networks** to allow people to unlock a building's doors from the Sentritec Pass app only on the building's own networks. The phone must be on a network in the building's Wi-Fi allow-list. A building with no network in its Wi-Fi allow-list is not checked.
 
 While **WiFi Networks** is on, each building's Wi-Fi allow-list appears on the **Sites** page.
 

@@ -7,7 +7,7 @@ summary: Learn where Bluetooth Unlock and Remote Unlock are turned on, and how e
 checked: live
 ---
 
-**Bluetooth Unlock** and **Remote Unlock** let people unlock doors with the Sentritec Pass app. Each method is set at four levels, and a person can use it only where every level allows it.
+**Bluetooth Unlock** and **Remote Unlock** allow people to unlock doors with the Sentritec Pass app. Each method is set at four levels, and a person can use it only where every level allows it.
 
 ## Four levels, each narrower than the last
 

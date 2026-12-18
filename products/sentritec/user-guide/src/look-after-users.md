@@ -53,7 +53,7 @@ A person with access to doors but no credential gets the message **ACTION NEEDED
 
 ## Send an invitation
 
-Send an invitation when a person needs the Sentritec Pass app. The email lets them download the app and sign in with their email address. Their door access and credentials do not change.
+Send an invitation when a person needs the Sentritec Pass app. The email allows them to download the app and sign in with their email address. Their door access and credentials do not change.
 
 The person's **Status** changes to Pending, then to Active once they sign in to the Sentritec Pass app. Send the invitation to one person or to several people at once.
 

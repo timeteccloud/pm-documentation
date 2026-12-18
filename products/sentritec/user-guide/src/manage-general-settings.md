@@ -45,7 +45,7 @@ To leave without changing anything, click **Cancel**.
 
 **Edit is greyed out**
 
-- **Cause:** Your admin role lets you view **General** but not edit it. The page says you have read-only access to settings.
+- **Cause:** Your admin role allows you to view **General** but not to edit it. The page says you have read-only access to settings.
 - **Solution:** Ask your Full Access Admin to give your role **Edit** on **General**, under **Settings**.
 
 ### Change the timezone and date format
@@ -77,5 +77,5 @@ To leave without changing anything, click **Cancel**.
 
 **Edit is greyed out**
 
-- **Cause:** Your admin role lets you view **General** but not edit it. The page says you have read-only access to settings.
+- **Cause:** Your admin role allows you to view **General** but not to edit it. The page says you have read-only access to settings.
 - **Solution:** Ask your Full Access Admin to give your role **Edit** on **General**, under **Settings**.

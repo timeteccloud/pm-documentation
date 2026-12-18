@@ -29,7 +29,7 @@ Install the Sentritec Pass app when your organisation invites you. The invitatio
 3. Open Sentritec Pass.
    *A welcome page opens, followed by three pages: **Enable Location**, **Enable Bluetooth** and **Enable Notifications**.*
 4. On each page, tap **Continue**. When your phone asks, allow Sentritec Pass to use what the page names:
-   - **Enable Location**: your location is needed when your organisation lets you unlock its doors only near the building.
+   - **Enable Location**: your location is needed when your organisation allows you to unlock its doors only near the building.
    - **Enable Bluetooth**: Bluetooth is needed to unlock doors as you reach them.
    - **Enable Notifications**: notifications alert you, for example when a guest uses your temporary key.
 

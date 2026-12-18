@@ -7,7 +7,7 @@ order: 3
 summary: Give a guest a QR code and PIN that opens selected doors for a set time, send it to them, and revoke it if the visit ends early.
 ---
 
-A temporary key lets a guest through your organisation's doors without an account of their own. The key is a QR code and a PIN. The guest shows the QR code at the reader, or enters the PIN. The key opens the doors of the access levels you give it, and only between its start and end times.
+A temporary key allows a guest through your organisation's doors without an account of their own. The key is a QR code and a PIN. The guest shows the QR code at the reader, or enters the PIN. The key opens the doors of the access levels you give it, and only between its start and end times.
 
 When you tap the key icon at the bottom of the screen, the **Temporary Key** page lists the keys you gave:
 
@@ -35,7 +35,7 @@ Add a key for each guest, for example a friend visiting or a supplier coming to 
 
 **The Temporary Key page shows Access Denied**
 - **Cause:** Your organisation has turned temporary keys off, or you are not in a group that is allowed to give them.
-- **Solution:** Ask your admin to let you give temporary keys. Then pull the page down to check again.
+- **Solution:** Ask your admin to allow you to give temporary keys. Then pull the page down to check again.
 
 **The form shows a message in red when I tap Create Key**
 - **Cause:** A field is missing or not valid. The message says which, for example:

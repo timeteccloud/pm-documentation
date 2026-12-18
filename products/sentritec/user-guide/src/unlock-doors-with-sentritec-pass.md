@@ -23,7 +23,7 @@ Tap a door's padlock to unlock it from wherever you are, for example to let a vi
 > **Important:** Prerequisites:
 > - Your admin must have turned on **Remote Unlock** for you and for the door.
 > - The door's reader must be online. An offline door shows **Offline** under its name, and its padlock is greyed out.
-> - Your organisation may let you unlock a building's doors only near the building, or only on its Wi-Fi. Then Sentritec Pass must be allowed to use your phone's location, and your phone must be on the building's Wi-Fi.
+> - Your organisation may allow you to unlock a building's doors only near the building, or only on its Wi-Fi. Then Sentritec Pass must be allowed to use your phone's location, and your phone must be on the building's Wi-Fi.
 
 1. Tap the house icon at the bottom of the screen.
 2. (Optional) In **Search doors…**, enter part of the door's name or floor, for example `Finance`.
@@ -40,13 +40,13 @@ Tap a door's padlock to unlock it from wherever you are, for example to let a vi
 - **Solution:** Ask your admin to check your access to the door. Until then, use your keycard, PIN or face at the reader.
 
 **The Access Restricted dialog says how near the building I must be, or asks for location**
-- **Cause:** Your organisation lets you unlock the building's doors only near the building. The message is one of these:
+- **Cause:** Your organisation allows you to unlock the building's doors only near the building. The message is one of these:
   - **You must be within 50 m of the building to unlock doors.** The number is the distance allowed.
   - **Location access is required to unlock doors.**
 - **Solution:** Move closer to the building. If the message asks for location, turn on your phone's location and allow Sentritec Pass to use it, then tap the padlock again.
 
 **The Access Restricted dialog says You are not on an authorized WiFi network.**
-- **Cause:** Your organisation lets you unlock the building's doors only on the building's own Wi-Fi.
+- **Cause:** Your organisation allows you to unlock the building's doors only on the building's own Wi-Fi.
 - **Solution:** Join the building's Wi-Fi, then tap the padlock again.
 
 **The Access Restricted dialog says Remote unlock is not possible during a lockdown or a locked period.**

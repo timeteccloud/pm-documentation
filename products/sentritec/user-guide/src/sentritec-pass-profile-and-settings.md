@@ -15,7 +15,7 @@ Enrol your face when your organisation's readers let you in by face. Once your p
 
 1. Tap the grid icon at the bottom right of the screen, then tap **Face Recognition**.
 2. Tap **Add Face Recognition**.
-   *The camera opens. The first time, your phone asks to let Sentritec Pass use the camera.*
+   *The camera opens. The first time, your phone asks you to allow Sentritec Pass to use the camera.*
 3. Hold the phone in front of your face, then tap the round button at the bottom of the screen.
    *Sentritec Pass shows **Uploading...**, then **You're all set!** once your face is sent to the readers.*
 4. Tap **Done**.

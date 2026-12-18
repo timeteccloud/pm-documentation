@@ -136,4 +136,4 @@ Import users when you have many people to add at once. Each row of the file beco
 
 **The dialog shows Import needs email visibility**
 - **Cause:** Your admin role cannot see email addresses. The import matches people by email, so it cannot run.
-- **Solution:** Ask your Full Access Admin to let your role see **Email address**.
+- **Solution:** Ask your Full Access Admin to allow your role to see **Email address**.

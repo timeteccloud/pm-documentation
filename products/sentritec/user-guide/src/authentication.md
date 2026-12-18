@@ -3,14 +3,14 @@ title: Authentication
 portal: User Admin Portal
 section: Account and settings
 order: 4
-summary: Let people sign in to Sentritec One through your identity provider with SSO, and let the identity provider keep your users up to date with SCIM.
+summary: Allow people to sign in to Sentritec One through your identity provider with SSO, and allow the identity provider to keep your users up to date with SCIM.
 permission: "**Single Sign-On** and **SCIM Provisioning**, under **Settings**"
 ---
 
 The **Authentication** page connects Sentritec One to your identity provider, such as Microsoft Entra ID, Okta or Google Workspace. It has two tabs:
 
-- **Single Sign-On**: lets people sign in to Sentritec One with their work account.
-- **SCIM Provisioning**: lets your identity provider add, update and remove users in Sentritec One automatically.
+- **Single Sign-On**: allows people to sign in to Sentritec One with their work account.
+- **SCIM Provisioning**: allows your identity provider to add, update and remove users in Sentritec One automatically.
 
 To change the settings on either tab, click **Edit** on that tab. Each change is saved as soon as you make it. Click **Done** when you have finished.
 
@@ -180,7 +180,7 @@ Connect SCIM so your identity provider adds, changes and removes your users in S
 
 ### Limit SCIM to your email domains
 
-Add your email domains to let SCIM add only people whose email is on them. With no domain, SCIM adds people on every domain.
+Add your email domains to allow SCIM to add only people whose email is on them. With no domain, SCIM adds people on every domain.
 
 In your identity provider, assign only people on these domains to the Sentritec One app. SCIM refuses everyone else, and many refusals can make your identity provider stop syncing.
 
