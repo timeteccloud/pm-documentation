@@ -4,6 +4,7 @@ portal: User Admin Portal
 section: Monitoring and reports
 order: 1
 summary: Find who changed what in Sentritec One and when, and export the record to a spreadsheet.
+checked: live
 permission: "**Audit Trail**, under **Reports**"
 ---
 

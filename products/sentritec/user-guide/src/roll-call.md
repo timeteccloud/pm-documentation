@@ -5,14 +5,15 @@ section: Emergency response
 order: 2
 summary: Count who is safe on a site in an emergency or a drill, and prepare the templates that say which door readers to count.
 permission: "**Roll Call**, under **Reports**"
+checked: live
 ---
 
 > **Note:** In an emergency, go straight to [Start a roll call](#start-a-roll-call).
 
 A roll call counts who is still on a site, so you can check everyone is safe. The **Roll Call** page, marked **Beta**, has two tabs:
 
-- **Templates**: holds the roll calls you prepare in advance.
 - **Records**: lists every roll call that has run, with any roll call in progress at the top.
+- **Templates**: holds the roll calls you prepare in advance.
 
 > **Important:** Prerequisites:
 > - To create, run or end a roll call, or mark people safe, your admin role must include **Edit** on **Roll Call**. With **View** only, you can open and export roll calls.

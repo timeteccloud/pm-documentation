@@ -4,6 +4,7 @@ portal: User Admin Portal
 section: Monitoring and reports
 order: 2
 summary: Find who was let in or refused at a door and when, see the reader's photo, and export the events to a CSV file.
+checked: live
 permission: "**Event Log**, under **Reports**"
 hatnote: Looking for who changed something in Sentritec One? See [Review the audit trail](review-the-audit-trail.html).
 ---

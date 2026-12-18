@@ -5,6 +5,7 @@ section: Monitoring and reports
 order: 3
 summary: Build a report on door events, users, devices or admin changes, download it, and have it emailed to admins on a schedule.
 permission: "**Reports**, under **Reports**"
+checked: live
 ---
 
 The **Reports** page builds reports on door events, users, devices and admin changes, to download or to email to admins on a schedule. It has three parts:
@@ -144,13 +145,12 @@ To schedule the report you are setting up on the **Generate Report** card, click
    2. (Optional) In **Report name**, enter a name the recipients will recognise, for example `Finance & Legal denied access`. The email's subject ends with it.
    3. In **Time period**, select how far back each run looks, for example **Last 7 days**. It starts on **Last 30 days**. The period ends on the day the report runs.
    4. (Optional) For an **Access Events** report, select the **Result** and **Access Method** to include, for example **Denied**.
-   5. Click how often the report runs: **Daily**, **Weekly**, **Monthly** or **Yearly**. It starts on **Weekly**.
+   5. Click how often the report runs: **Daily**, **Weekly**, **Monthly** or **Yearly**. It starts on **Weekly**. **Never** saves the schedule without running it, and hides the day and time fields.
    6. For **Weekly**, click each day the report runs, for example **M** for Monday. Tuesday starts selected. For **Monthly**, select the **Day of month**. For **Yearly**, select the **Month** and **Day**. The days go up to the 28th, so the report runs every month.
    7. In **Time of day**, enter when the report runs, for example `08:00`. It starts at `09:00`, in the timezone shown under the box.
    8. Click **Select recipients**, then check each person who gets the email, for example **Muhammad Hafiz Ismail**. Enter part of a name or email to find someone. A schedule can have up to 50 recipients.
 4. Click **Save Schedule**.
-
-**Never** saves the schedule without running it.
+   *The schedule's **Status** is **Active**. A schedule set to **Never** shows **Paused** under **Frequency** and **Status**.*
 
 #### Troubleshooting
 
