@@ -37,7 +37,7 @@ Set up SSO so people sign in to Sentritec One with the work account they already
    2. Click **Upload XML**, then select the metadata XML file from your identity provider.
       *The file's name appears, with **Saved** under it.*
 
-   SAML 2.0 works in Sentritec One only. People sign in to the Sentritec Pass app with their password. For SSO in the Sentritec Pass app too, use **OIDC**.
+   SAML 2.0 works in Sentritec One only. People sign in to the Sentritec Pass app another way, such as an email link or their password. See [Sign in to Sentritec Pass](sign-in-to-sentritec-pass.html). For SSO in the Sentritec Pass app too, use **OIDC**.
 
    #### Option B: OIDC
    1. In the list beside **OIDC Credentials**, select your identity provider: **Microsoft Entra ID**, **Okta** or **Google Workspace**.

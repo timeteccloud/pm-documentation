@@ -30,7 +30,7 @@ Add a user when a new person needs to get through your doors. They can access do
 3. Click **Create**.
    *The person appears in the user list. If you checked **Send invitation mailer now**, their **Status** changes from **Not invited** to **Pending** once the email is sent.*
 
-**Next:** give the person a credential, such as a keycard. See [Give a user a credential](give-users-credentials.html#give-a-user-a-credential).
+**Next:** give the person a credential, such as a keycard. See [Give users credentials](give-users-credentials.html).
 
 ### Troubleshooting
 
@@ -103,7 +103,7 @@ Import users when you have many people to add at once. Each row of the file beco
    *Step 4 of 4 — Import shows how many users were imported, and how many failed.*
 8. Click **Done**.
 
-**Next:** give the users credentials. See [Import credentials from a CSV file](give-users-credentials.html#import-credentials-from-a-csv-file).
+**Next:** give the users credentials. See [Import credentials from a CSV file](give-credentials-to-many-users.html#import-credentials-from-a-csv-file).
 
 ### Troubleshooting
 

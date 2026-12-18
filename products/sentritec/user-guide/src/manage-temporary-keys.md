@@ -10,7 +10,7 @@ checked: live
 
 A temporary key gives a visitor access to doors without being added as a user. The key is a QR code and a PIN. The visitor shows the QR code at the reader, or enters the PIN. The key opens the doors of the access levels you give it, and only between its start and end times.
 
-Users can also issue, share and revoke their own keys in the Sentritec Pass app.
+Users can also issue, share and revoke their own keys in the Sentritec Pass app. See [Give guests temporary keys](give-guests-temporary-keys.html).
 
 Each key has one of these statuses:
 
@@ -37,27 +37,19 @@ Issue a key for each visitor, for example a supplier coming to a meeting. You ar
 > - Temporary keys must be turned on, and you must be in one of the allowed groups, if any are set. Otherwise **Add Temp Key** is greyed out. See [Change the Temporary Keys settings](#change-the-temporary-keys-settings).
 > - The visitor's doors must have **Access Core Pro** or **Face Core** readers. Temporary keys work only on those, with the QR code or the PIN.
 
-1. Do one of the following:
+1. Go to **Temporary Keys**, then click **Add Temp Key**.
+2. In the **Add Temp Key** dialog:
+   1. Enter the **Guest Name** and, if you like, the **Purpose**, for example `Andrew Lim` and `Supplier meeting`.
+   2. (Optional) In **Email**, enter the visitor's email address, for example `andrew.lim@example.com`. You need it to share the key by email.
+   3. In **Valid From** and **Valid To**, enter the date and time the key starts and ends working. They start at now and 24 hours from now. A key can be valid for up to 180 days.
+   4. Under **Assign Access Level**, check each access level whose doors the visitor needs, for example **Finance & Legal Floor**. To see a level's doors, click the arrow before its name.
 
-   #### In Sentritec One
-   1. Go to **Temporary Keys**, then click **Add Temp Key**.
-   2. In the **Add Temp Key** dialog:
-      1. Enter the **Guest Name** and, if you like, the **Purpose**, for example `Andrew Lim` and `Supplier meeting`.
-      2. (Optional) In **Email**, enter the visitor's email address, for example `andrew.lim@example.com`. You need it to share the key by email.
-      3. In **Valid From** and **Valid To**, enter the date and time the key starts and ends working. They start at now and 24 hours from now. A key can be valid for up to 180 days.
-      4. Under **Assign Access Level**, check each access level whose doors the visitor needs, for example **Finance & Legal Floor**. To see a level's doors, click the arrow before its name.
+   ![The Add Temp Key dialog filled in for Andrew Lim, a supplier meeting, with Finance & Legal Floor checked](ui/manage-temporary-keys/issue-a-temporary-key/06-add-temp-key-dialog.webp)
 
-      ![The Add Temp Key dialog filled in for Andrew Lim, a supplier meeting, with Finance & Legal Floor checked](ui/manage-temporary-keys/issue-a-temporary-key/06-add-temp-key-dialog.webp)
+3. Click **Create**.
+   *The Temporary Key dialog opens with the key's QR code and PIN, so you can show it to a visitor who is with you.*
 
-   3. Click **Create**.
-      *The Temporary Key dialog opens with the key's QR code and PIN, so you can show it to a visitor who is with you.*
-
-   #### In Sentritec Pass
-   1. In the Sentritec Pass app, tap the key icon at the bottom of the screen, then tap **Add Temporary Key**.
-   2. Enter the visitor's **Name** and, if you like, the **Purpose**.
-   3. Tap **Access Level**, then select the access level whose doors the visitor needs.
-   4. Set **Valid From** and **Valid To**.
-   5. Tap **Create Key**.
+To issue a key from the Sentritec Pass app, see [Add a temporary key](give-guests-temporary-keys.html#add-a-temporary-key).
 
 **Next:** give the visitor the key. See [Share a temporary key](#share-a-temporary-key).
 
@@ -74,8 +66,8 @@ Issue a key for each visitor, for example a supplier coming to a meeting. You ar
   1. Correct each field outlined in red.
   2. Click **Create** again.
 
-**Sentritec Pass shows Access Denied on the key screen**
-- **Cause:** You are not in a group that is allowed to issue temporary keys.
+**Sentritec Pass shows Access Denied on the Temporary Key page**
+- **Cause:** Temporary keys are turned off, or you are not in a group that is allowed to issue them.
 - **Solution:** Ask an admin to add one of your groups to **Allowed groups**. See [Change the Temporary Keys settings](#change-the-temporary-keys-settings).
 
 **I need to change a key's times or access levels**
@@ -88,26 +80,19 @@ Issue a key for each visitor, for example a supplier coming to a meeting. You ar
 
 Share the key so the visitor has it before they arrive. For a visitor at the front desk, show them the QR code instead.
 
-1. Do one of the following:
+1. Go to **Temporary Keys**, then click the **View temporary key** icon (the QR code) at the right end of the key's row.
+   *The Temporary Key dialog opens, with the key's QR code and PIN. To copy the PIN, click the **Copy PIN** icon.*
 
-   #### In Sentritec One
-   1. Go to **Temporary Keys**, then click the **View temporary key** icon (the QR code) at the right end of the key's row.
-      *The Temporary Key dialog opens, with the key's QR code and PIN. To copy the PIN, click the **Copy PIN** icon.*
+   ![The list of temporary keys, with the View temporary key icon on Andrew Lim's row marked](ui/manage-temporary-keys/share-a-temporary-key/02-view-temporary-key-icon.webp)
 
-      ![The list of temporary keys, with the View temporary key icon on Andrew Lim's row marked](ui/manage-temporary-keys/share-a-temporary-key/02-view-temporary-key-icon.webp)
+   ![The Temporary Key dialog for Andrew Lim, with its QR code, PIN, validity and the Share button](ui/manage-temporary-keys/share-a-temporary-key/03-temporary-key-pass.webp)
 
-      ![The Temporary Key dialog for Andrew Lim, with its QR code, PIN, validity and the Share button](ui/manage-temporary-keys/share-a-temporary-key/03-temporary-key-pass.webp)
+2. Click **Share**.
+   *Sentritec One emails the visitor at the key's email address, with the QR code, the PIN, the validity and the doors. The message **Invitation sent to** and the email address appears briefly at the top of the page.*
 
-   2. Click **Share**.
-      *Sentritec One emails the visitor at the key's email address, with the QR code, the PIN, the validity and the doors. The message **Invitation sent to** and the email address appears briefly at the top of the page.*
+**Share** is greyed out for a key with no email, and for an expired or revoked key. Point at it to see why. If your admin role does not include **Share / Resend Key**, **Share** does not appear.
 
-   **Share** is greyed out for a key with no email, and for an expired or revoked key. Point at it to see why. If your admin role does not include **Share / Resend Key**, **Share** does not appear.
-
-   #### In Sentritec Pass
-   1. In the Sentritec Pass app, tap the key icon at the bottom of the screen, then tap the key.
-      *The key's QR code and PIN appear.*
-   2. Tap **Share**, then select how to send it, for example a messaging app.
-      *The message holds the key's details and the QR code as a picture.*
+To share a key from the Sentritec Pass app, see [Share a temporary key](give-guests-temporary-keys.html#share-a-temporary-key).
 
 ## Look after keys
 
@@ -159,9 +144,7 @@ Revoke a key when the visit is cancelled or ends early, or when the QR code or P
    3. In the dialog, click **Revoke**.
       *Each key's **Status** changes to Revoked.*
 
-   #### Option C: Revoke a key in Sentritec Pass
-   1. In the Sentritec Pass app, tap the key icon at the bottom of the screen, then tap the key.
-   2. Tap **Revoke Access**, then tap **Revoke**.
+To revoke a key from the Sentritec Pass app, see [Revoke a temporary key](give-guests-temporary-keys.html#revoke-a-temporary-key).
 
 ## Set the rules for temporary keys
 

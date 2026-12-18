@@ -3,7 +3,7 @@ title: User groups
 portal: User Admin Portal
 section: Managing people
 parent: manage-users-and-user-groups
-order: 4
+order: 9
 summary: Put users in groups, so each group can get its own access levels.
 permission: Users
 checked: live

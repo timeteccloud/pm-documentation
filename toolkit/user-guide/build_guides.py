@@ -1253,7 +1253,7 @@ def run(guide_dir, args):
         return
     # Every page lists every guide, so the list is read from all of them.
     guides = sorted((read_meta(f)[0] for f in sorted(SRC.glob('*.md'))),
-                    key=lambda g: (g['portal'], SECTIONS.index(g['section']),
+                    key=lambda g: (SECTIONS.index(g['section']), g['portal'],
                                    int(g.get('order', 999)), g['title']))
     global SEARCH_JSON
     SEARCH_JSON = search_index(guides)

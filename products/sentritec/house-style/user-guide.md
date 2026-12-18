@@ -69,6 +69,7 @@ do, not by module name.
 | Doors and access | Doors, access levels, schedules, temporary keys, lockdowns |
 | Monitoring and reports | Monitoring, access logs, roll call, audit trail |
 | Account and settings | Organisation settings |
+| Sentritec Pass app | For the people who hold the Sentritec Pass app, not admins: signing in, unlocking doors, temporary keys for guests, their own profile and settings |
 
 ## Banned words
 

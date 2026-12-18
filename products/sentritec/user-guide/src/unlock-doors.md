@@ -46,32 +46,13 @@ Unlock a door from Sentritec One to let someone in who has no credential with th
 
 ## Unlock a door from Sentritec Pass
 
-Unlock a door from the Sentritec Pass app when you are away from your computer.
+Admins unlock a door from the Sentritec Pass app the same way as everyone else: by tapping its padlock in the door list. See [Unlock a door from the list](unlock-doors-with-sentritec-pass.html#unlock-a-door-from-the-list).
 
-> **Important:** Prerequisites:
-> - **Remote Unlock** must be on for the door. See [Set a door's access methods](look-after-doors.html#set-a-door-s-access-methods).
-> - One of your user groups must have an access level that covers the door.
-> - The door's reader must be online. An offline door shows **Offline** under its name, and its padlock is greyed out.
+For anyone to unlock a door from the Sentritec Pass app, **Remote Unlock** must be on at every level:
 
-1. In the Sentritec Pass app, tap the home icon at the bottom of the screen.
-   *The doors you have access to are listed by floor.*
-2. On the door's row, tap the padlock.
-   *The door shows **Unlocking…** until its reader confirms the unlock, and **Still trying…** after 3 seconds.*
+- For your organisation. See [Turn an unlock method on or off](manage-mobile-restriction.html#turn-an-unlock-method-on-or-off).
+- For the door's site. See [Edit a site](set-up-sites-and-buildings.html#edit-a-site).
+- For the door. See [Set a door's access methods](look-after-doors.html#set-a-door-s-access-methods).
+- For the person. See [Turn an unlock method on or off](sentritec-pass-app.html#turn-an-unlock-method-on-or-off), on the person's **Credentials** tab.
 
-### Troubleshooting
-
-**The Access Restricted dialog appears**
-- **Cause:** Sentritec One refused the unlock, for example because remote unlock is off for the door's site or your organisation. The dialog gives the reason.
-- **Solution:** Ask an admin to turn on remote unlock where the dialog says. For your whole organisation, see [Turn an unlock method on or off](manage-mobile-restriction.html#turn-an-unlock-method-on-or-off).
-
-**A message says the door is offline or did not respond**
-- **Cause:** The door's reader lost contact with Sentritec One, or did not receive the unlock in time. The door stayed locked. The message is one of these:
-  - **This door is offline.**
-  - **Door did not respond.**
-- **Solution:** Tap the padlock again. If the door now shows **Offline**, ask an admin to check its reader.
-
-**A message asks me to check the door before trying again**
-- **Cause:** The reader did not confirm the unlock, or the connection dropped, so the door may have opened. The message is one of these:
-  - **Could not confirm the door unlocked.**
-  - **Connection problem.**
-- **Solution:** Check whether the door is unlocked before you tap the padlock again.
+When one of them is off, the Sentritec Pass app shows the **Access Restricted** dialog with **Remote unlock is not enabled for this door.**

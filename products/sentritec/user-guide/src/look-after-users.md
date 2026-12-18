@@ -3,7 +3,7 @@ title: Look after users
 portal: User Admin Portal
 section: Managing people
 parent: manage-users-and-user-groups
-order: 3
+order: 8
 summary: Find a user, invite them to the Sentritec Pass app, change their details, export the list or delete them.
 permission: Users
 ---
@@ -48,7 +48,7 @@ Check a person's doors when they report that a door will not open for them, or b
    *Each door is listed with the **User Groups** and **Access Levels** that give it, its **Schedule** and the **Credentials** the person holds.*
 3. (Optional) To see when the person used their doors, click the **Events** tab. Select a period, such as **Past 7 days**, a door, a site, or **Granted** or **Denied** to narrow the list.
 
-A person with access to doors but no credential gets the message **Action needed · Credential gap** on the **Credentials** tab. See [Give a user a credential](give-users-credentials.html#give-a-user-a-credential).
+A person with access to doors but no credential gets the message **ACTION NEEDED · CREDENTIAL GAP** on the **Credentials** tab. See [Give users credentials](give-users-credentials.html).
 
 ## Send an invitation
 
@@ -98,7 +98,7 @@ An admin who has not yet activated their Sentritec One account gets an invitatio
 
 Edit a user when a person's details change, when they move to another team, or when they must stop opening doors for a while. When you give, change or remove an admin role, the person is notified by email, in the Sentritec Pass app and in Sentritec One.
 
-To add several users to a group at once, see [Add users to a group](manage-user-groups.html#add-users-to-a-group). The person's Sentritec Pass app access is set on the **Credentials** tab: see [Option D](give-users-credentials.html#option-d-let-the-person-unlock-with-the-sentritec-pass-app).
+To add several users to a group at once, see [Add users to a group](manage-user-groups.html#add-users-to-a-group). The person's Sentritec Pass app access is set on the **Credentials** tab: see [Sentritec Pass app access](sentritec-pass-app.html).
 
 > **Important:** Prerequisites:
 > - To change details, the user must have been added in Sentritec One. A user whose **Source** is SCIM is managed by your identity provider. Change their details there.
@@ -116,7 +116,7 @@ To add several users to a group at once, see [Add users to a group](manage-user-
       2. (Optional) In **User Groups**, select each group to add the person to. To take the person out of a group, click the **x** on the group's name.
       3. (Optional) To end the person's access on a set day, check **Set validity period**, then enter the last day in **End date**. To change an existing validity period, change **Start date** or **End date**. To remove it, uncheck **Set validity period**.
       4. (Optional) To make the person an admin, check **Assign as admin** and select their role in **Role**. To change an admin's role, select another role.
-      5. (Optional) If the person has no Sentritec Pass app login yet, check **Enable mobile app login**. The person then verifies their email and sets their own password in the app.
+      5. (Optional) If the person has no Sentritec Pass app login yet, check **Enable mobile app login**. The person can then sign in to the Sentritec Pass app. See [Sign in to Sentritec Pass](sign-in-to-sentritec-pass.html).
    3. Click **Save**. If you unchecked **Assign as admin** for an admin, click **Remove** in the Remove admin? dialog.
 
    ### Option B: Turn one person's door access off or on
