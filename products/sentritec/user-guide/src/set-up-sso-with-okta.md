@@ -1,5 +1,5 @@
 ---
-title: Set up SSO with Okta
+title: Okta
 portal: User Admin Portal
 section: Account and settings
 parent: authentication

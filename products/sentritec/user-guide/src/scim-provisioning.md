@@ -2,8 +2,7 @@
 title: SCIM provisioning
 portal: User Admin Portal
 section: Account and settings
-parent: authentication
-order: 6
+order: 5
 summary: Connect your identity provider with SCIM, so it adds, changes and turns off your users in Sentritec One and sends its groups.
 permission: "**SCIM Provisioning**, under **Settings**"
 ---

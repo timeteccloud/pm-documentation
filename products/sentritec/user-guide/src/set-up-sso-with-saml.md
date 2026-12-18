@@ -1,5 +1,5 @@
 ---
-title: Set up SSO with SAML
+title: Other providers (SAML)
 portal: User Admin Portal
 section: Account and settings
 parent: authentication

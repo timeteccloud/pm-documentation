@@ -1,5 +1,5 @@
 ---
-title: Set up SSO with Google Workspace
+title: Google Workspace
 portal: User Admin Portal
 section: Account and settings
 parent: authentication

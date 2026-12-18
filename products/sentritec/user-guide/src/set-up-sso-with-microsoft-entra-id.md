@@ -1,5 +1,5 @@
 ---
-title: Set up SSO with Microsoft Entra ID
+title: Microsoft Entra ID
 portal: User Admin Portal
 section: Account and settings
 parent: authentication
