@@ -100,7 +100,7 @@ Start a roll call in an emergency or a drill. The admins on the template are not
 > - The site must have a template. See [Create a template](#create-a-template).
 
 1. Do one of the following:
-   - In the top bar, click the **Start roll call** icon (two people), then select the template, for example **Tower A Fire Drill**.
+   - In the top bar, click the **Start roll call** icon (two people), then select the template, for example **Tower A Fire Drill**. A green dot on the icon means a roll call is running.
    - Go to **Reports › Roll Call**, click **Run**, then select the template.
    - Go to **Reports › Roll Call › Templates**, then click the **Run roll call** icon (the play button) on the template's row.
 

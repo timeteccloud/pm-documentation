@@ -1,8 +1,8 @@
 ---
-title: Manage Your Profile
+title: Change Your Password and Details
 portal: User Admin Portal
-section: Getting started
-order: 5
+section: Account and settings
+order: 4
 summary: Check and change your own account details, and set or change the password you sign in with.
 checked: live
 ---

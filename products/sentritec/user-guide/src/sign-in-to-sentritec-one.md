@@ -136,7 +136,7 @@ Some people are admins in more than one organisation, with the same email. After
 2. Click the card of the organisation you want to open.
    *The **Dashboard** of that organisation opens.*
 
-To change organisation once you are signed in, see [The top bar](find-your-way-around.html#the-top-bar).
+To change organisation once signed in, click the **Switch profile** icon at the top right, then the organisation in the **Switch Profile** dialog. The icon appears only if you hold more than one organisation or role.
 
 ## Reset your password
 
