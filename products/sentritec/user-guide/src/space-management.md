@@ -199,7 +199,7 @@ Give a guest a temporary key when they are invited to a meeting but are not a us
 
 > **Important:** Prerequisites:
 > - Your admin role must include **Edit** on **Temporary Keys**. Otherwise **Add as Temp Key** does not appear.
-> - Temporary keys must be turned on, and you must be in one of the allowed groups, if any are set. See [Change the Temporary Keys settings](manage-temporary-keys.html#change-the-temporary-keys-settings).
+> - Temporary keys must be turned on, and you must be in one of the allowed groups, if any are set. See [Change the Temporary Keys settings](set-temporary-key-rules.html#change-the-temporary-keys-settings).
 > - The meeting must not have ended yet.
 
 1. Go to **Space Management**, then under **Reservations**, on the booking's row, click the number in the **Attendees** column. The number in amber is how many attendees are unresolved.
@@ -231,7 +231,7 @@ A user whose **Door Access** is turned off is **Unresolved**. To fix that, see [
   - **Temporary Keys feature is disabled**
   - **You are not in a group that is allowed to issue temporary keys**
   - **This meeting has already ended**
-- **Solution:** For the first two, ask an admin to change the Temporary Keys settings. See [Change the Temporary Keys settings](manage-temporary-keys.html#change-the-temporary-keys-settings). A meeting that has ended needs no key.
+- **Solution:** For the first two, ask an admin to change the Temporary Keys settings. See [Change the Temporary Keys settings](set-temporary-key-rules.html#change-the-temporary-keys-settings). A meeting that has ended needs no key.
 
 ### Cancel a reservation's access
 

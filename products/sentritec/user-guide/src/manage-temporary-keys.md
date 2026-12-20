@@ -22,7 +22,7 @@ Issue a key for each guest, for example a supplier coming to a meeting. You are 
 
 > **Important:** Prerequisites:
 > - Your admin role must include **Edit** on **Temporary Keys**. Otherwise **Add Temp Key** does not appear.
-> - Temporary keys must be turned on, and you must be in one of the allowed groups, if any are set. Otherwise **Add Temp Key** is greyed out. See [Change the Temporary Keys settings](#change-the-temporary-keys-settings).
+> - Temporary keys must be turned on, and you must be in one of the allowed groups, if any are set. Otherwise **Add Temp Key** is greyed out. See [Change the Temporary Keys settings](set-temporary-key-rules.html#change-the-temporary-keys-settings).
 > - The guest's doors must have **Access Core Pro** or **Face Core** readers. Temporary keys work only on those, with the QR code or the PIN.
 
 1. Go to **Temporary Keys**, then click **Add Temp Key**.
@@ -58,7 +58,7 @@ To issue a key from the Sentritec Pass app, see [Add a temporary key](give-guest
 
 **Sentritec Pass shows Access Denied on the Temporary Key page**
 - **Cause:** Temporary keys are turned off, or you are not in a group that is allowed to issue them.
-- **Solution:** Ask an admin to add one of your groups to **Allowed groups**. See [Change the Temporary Keys settings](#change-the-temporary-keys-settings).
+- **Solution:** Ask an admin to turn on **Enable feature**, or to add one of your groups to **Allowed groups**. See [Change the Temporary Keys settings](set-temporary-key-rules.html#change-the-temporary-keys-settings).
 
 **I need to change a key's times or access levels**
 - **Cause:** A key cannot be changed once it is created.
@@ -148,24 +148,3 @@ Revoke a key when the visit is cancelled or ends early, or when the QR code or P
       *Each key's **Status** changes to Revoked.*
 
 To revoke a key from the Sentritec Pass app, see [Revoke a temporary key](give-guests-temporary-keys.html#revoke-a-temporary-key).
-
-## Set the rules for temporary keys
-
-### Change the Temporary Keys settings
-
-The settings decide whether temporary keys are in use in your organisation, who can issue them and which access levels they can give.
-
-> **Important:** Prerequisites:
-> - Your admin role must include **Edit** on **Manage Settings**, under **Temporary Keys**. With **View** only, the panel opens greyed out. Without **View**, the settings icon does not appear.
-
-1. Go to **Temporary Keys**, then click the **Temporary Keys settings** icon (the sliders), beside **Add Temp Key**.
-
-   ![The Temporary Keys settings panel, with Enable feature on, every group allowed to issue keys, and Finance & Legal Floor and HR & People Ops Floor allowed](ui/manage-temporary-keys/change-the-temporary-keys-settings/02-settings-panel.webp)
-
-2. In the **Temporary Keys settings** panel:
-   1. (Optional) To stop everyone from issuing temporary keys, turn off **Enable feature**. Keys already issued keep working until they end; to stop one, revoke it. Meanwhile the Sentritec Pass app shows **Access Denied** on its **Temporary Key** page.
-   2. Click the list under **Allowed groups**, then check the user groups whose members can issue temporary keys. With none checked, anyone can issue them.
-   3. Click the list under **Allowed access levels**, then check the access levels a temporary key can give. With none checked, a key can give any access level.
-
-   To take a group or an access level out, click the **x** on its name under the list.
-3. Click **Save changes**. To put back the saved settings instead, click **Discard**.
