@@ -90,7 +90,7 @@ Delete a template your organisation no longer uses. You cannot delete a template
 
 ## Roll calls
 
-A roll call lists the people who badged in at one of its Entrance Readers during its counting period and have not badged out since. Each person is **Unknown** until they badge at a Muster Point Reader, or you mark them **Safe**. Someone who came in without badging at an Entrance Reader, such as with a remote unlock, is not on the roll call.
+A roll call lists the people who badged in at one of its Entrance Readers during its counting period and have not badged out since. Each person is **Unknown** until they badge at a Muster Point Reader, or you mark them **Safe**. Someone who came in without badging at an Entrance Reader, such as with a remote unlock, is not on the roll call. Someone who leaves through a door with no exit reader, or by its push button, stays on it.
 
 ### Start a roll call
 

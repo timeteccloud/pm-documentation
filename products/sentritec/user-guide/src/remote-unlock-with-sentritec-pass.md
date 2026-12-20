@@ -21,7 +21,7 @@ Unlock a door remotely when you are not at it, for example to let a guest in. Th
 > - Your organisation may allow you to unlock a building's doors only near the building, or only on its Wi-Fi. Then Sentritec Pass must be allowed to use your phone's location, and your phone must be on the building's Wi-Fi.
 
 1. Tap the house icon at the bottom of the screen.
-   *Sentritec Pass lists the doors you have access to, by floor. Doors that are on no floor are listed under **Other**.*
+   *Sentritec Pass lists the doors you have access to, by floor. Doors that are on no floor are listed under **Other**. They cannot be unlocked by phone until your admin places them on a floor.*
 2. (Optional) In **Search doors…**, enter part of the door's name or floor, for example `Finance`.
 3. On the door's row, tap the padlock. For a door under **Favourites**, tap its card. See [Add Favourite Doors](favourite-doors-in-sentritec-pass.html).
 
@@ -46,7 +46,7 @@ Unlock a door remotely when you are not at it, for example to let a guest in. Th
 
 **The Access Restricted dialog says You are not on an authorized WiFi network.**
 - **Cause:** Your organisation allows you to unlock the building's doors only on the building's own Wi-Fi.
-- **Solution:** Join the building's Wi-Fi, then tap the padlock again.
+- **Solution:** Join the building's Wi-Fi, and allow Sentritec Pass to use your phone's location, then tap the padlock again. Your phone shares the Wi-Fi's name only with location allowed.
 
 **The Access Restricted dialog says Remote unlock is not possible during a lockdown or a locked period.**
 - **Cause:** The building is in a lockdown, or the door is locked by its schedule at this time.

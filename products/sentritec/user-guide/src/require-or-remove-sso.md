@@ -21,6 +21,8 @@ Turn on **Require SSO** when everyone whose email is on your domains must sign i
 
 > **Important:** With **SAML 2.0**, people on your domains can no longer sign in to the Sentritec Pass app. The app does not support SAML, and **Require SSO** turns off their password and email link. Use OIDC if they need the Sentritec Pass app.
 
+> **Important:** Before you turn on **Require SSO**, add everyone on your domains through SCIM or Directory Sync. People added in Sentritec One cannot sign in at all while it is on. The sign-in page shows **Something went wrong. Please try again.** <!-- guide-style: ok -->
+
 1. Go to **Settings › Authentication**, then click **Edit** on the **Single Sign-On (SSO) Configuration** card.
 2. Turn on **Require SSO**.
 3. Click **Done**.

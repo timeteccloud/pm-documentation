@@ -39,4 +39,6 @@ What to send your IT team, and what to ask them for:
 | [Google Workspace (OIDC)](set-up-sso-with-google-workspace.html) | The web address, on a **Web application** OAuth client | The **Client ID** and **Client Secret** of that OAuth client |
 | [Any provider (SAML 2.0)](set-up-sso-with-saml.html) | **Your Client ID** and **SAML Reply URL (ACS)**, copied from the **Single Sign-On** tab | The metadata XML file |
 
+Only people whom SCIM or Directory Sync added can sign in with SSO. People you add in Sentritec One keep signing in with an email link or a password. See [Set Up SCIM Provisioning](scim-provisioning.html) and [Import users from Microsoft Entra ID](set-up-sso-with-microsoft-entra-id.html#import-users-from-microsoft-entra-id).
+
 **Next:** to see what people do to sign in, see [Sign in with SSO](sign-in-to-sentritec-one.html#sign-in-with-sso).

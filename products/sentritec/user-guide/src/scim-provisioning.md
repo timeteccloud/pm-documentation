@@ -48,7 +48,7 @@ Where your IT team pastes the two values, as **Where to configure this in your I
 
 ## Limit SCIM to your email domains
 
-Add your email domains to allow SCIM to add only people whose email is on them. With no domain, SCIM adds people on every domain.
+Add your email domains to allow SCIM to add only people whose email is on them. With no domain, SCIM adds people on every domain. These domains are separate from the SSO **Email Domains**, and **Require SSO** uses only the SSO ones.
 
 > **Important:** Prerequisites:
 > - Your admin role must include **Edit** on **SCIM Provisioning**, under **Settings**.

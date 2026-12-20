@@ -47,6 +47,10 @@ Use Bluetooth Unlock when you are at the door. Each door's reader is set to be t
 - **Cause:** Sentritec Pass could not start Bluetooth unlock.
 - **Solution:** Tap the bar to try again. If **Still unavailable** appears, try again later.
 
+**Nothing happens when I reach the reader**
+- **Cause:** **Bluetooth Unlock** is off for the door, its site or your organisation, or the door is not in your access level.
+- **Solution:** Ask your admin to check the door's **Access Methods** and your access.
+
 ## Turn Bluetooth unlock off on your phone
 
 Turn off **Bluetooth Access** when you do not want your phone to unlock doors as you pass them. You can still unlock doors with the padlock. Turn it back on the same way.

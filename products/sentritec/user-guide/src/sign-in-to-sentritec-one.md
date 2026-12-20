@@ -77,6 +77,10 @@ Use this way when you do not want to type a password. Sentritec One emails you a
 - **Cause:** The link goes to the email you entered on the **Get started** page.
 - **Solution:** On the **Check your inbox** page, click **Sign in another way**. The **Get started** page opens, with your email still in **Email Address** to correct.
 
+**A page asks me to download Sentritec Pass**
+- **Cause:** You are a user but not an admin, so you sign in to the Sentritec Pass app, not Sentritec One.
+- **Solution:** Use the Sentritec Pass app. If you need Sentritec One, ask your Full Access Admin to add you as an admin.
+
 ## Sign in with password
 
 Use this way when you have set a Sentritec One password. **Use my password** appears only on accounts that have one.
@@ -113,7 +117,7 @@ Use this way when you have set a Sentritec One password. **Use my password** app
 
 ## Sign in with SSO
 
-Use this way when your organisation has set up SSO. The button names your organisation's sign-in service, for example **Continue with Microsoft**, **Continue with Google** or **Continue with Okta**.
+Use this way when your organisation has set up SSO and added you through SCIM or Directory Sync. People added in Sentritec One get no **Continue with** button. The button names your organisation's sign-in service, for example **Continue with Microsoft**, **Continue with Google** or **Continue with Okta**.
 
 1. Open Sentritec One in your web browser.
    *The **Get started** page opens.*

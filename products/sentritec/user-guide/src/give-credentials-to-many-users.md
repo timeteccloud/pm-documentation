@@ -83,6 +83,10 @@ Import credentials when many users need a PIN, a keycard or a face photo at once
 
 ### Troubleshooting
 
+**The dialog shows Import needs email visibility**
+- **Cause:** Your admin role cannot see email addresses. The import matches people by email, so it cannot run.
+- **Solution:** Ask your Full Access Admin to allow your role to see **Email address**.
+
 **Some rows were skipped**
 - **Cause:** Each skipped row has a problem, listed under **What went wrong**, for example:
   - **No user found matching email or external_id**

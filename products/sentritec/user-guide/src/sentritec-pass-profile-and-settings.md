@@ -12,7 +12,7 @@ When you tap the grid icon at the bottom right of the screen, a card with your n
 
 ## Enrol your face
 
-Enrol your face when your organisation's readers let you in by face. Once your photo reaches the readers, your face opens the doors you have access to. Your admin can also upload a photo of your face for you.
+Enrol your face when your organisation's readers let you in by face. Once your photo reaches the readers, your face opens the doors you have access to, at readers with a camera. Your admin can also upload a photo of your face for you.
 
 1. Tap the grid icon at the bottom right of the screen, then tap **Face Recognition**.
 2. Tap **Add Face Recognition**.

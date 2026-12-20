@@ -47,7 +47,7 @@ Check a person's doors when they report that a door will not open for them, or b
 1. Go to **Users › User**, then click the person's name. To find the person, see [Find a user](#find-a-user).
 2. Click the **Door Access** tab. The tab shows how many doors the person can open.
    *Each door is listed with the **User Groups** and **Access Levels** that give it, its **Schedule** and the **Credentials** the person holds.*
-3. (Optional) To see when the person used their doors, click the **Events** tab. Select a period, such as **Past 7 days**, a door, a site, or **Granted** or **Denied** to narrow the list.
+3. (Optional) To see when the person used their doors, click the **Events** tab. Select a period, such as **Past 7 days**, a door, a site, or **Granted** or **Denied** to narrow the list. The **Events** tab appears only if your role can see **Personal access history**, under **Privacy & Personal Info**, and can view **Event Log**.
 
 A person with access to doors but no credential gets the message **ACTION NEEDED · CREDENTIAL GAP** on the **Credentials** tab. See [Credentials](give-users-credentials.html).
 
@@ -120,7 +120,7 @@ Edit a user when a person's details change, when they move to another team, or w
 
    ### Option B: Turn one person's door access off or on
 
-   > **Warning:** Turning off **Door Access** stops the person at every door straight away, whatever their user groups allow. They are also signed out of the Sentritec Pass app.
+   > **Warning:** Turning off **Door Access** stops the person at every door straight away, whatever their user groups allow. They are also signed out of the Sentritec Pass app. A reader that is **Offline** gets the change when it is back online; until then it still accepts the person's credentials.
 
    1. Click the person's name, then turn off **Door Access** on the **User Details** card.
    2. Click **Disable** in the Disable door access? dialog.

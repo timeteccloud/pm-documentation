@@ -33,6 +33,8 @@ Each report belongs to a module:
 
 **User Summary Report**, **Inactive Users Report** and **Device Status Report** show how things are now, so they have no dates.
 
+**User Summary Report**, **User Activity Report** and **Inactive Users Report** list emails. They are hidden unless your role can see **Email address**, under **Privacy & Personal Info**.
+
 ## Generate Report
 
 ### Generate a report
@@ -95,6 +97,12 @@ Download a report again when you need the same file, for example for another per
    *The Report History page opens.*
 2. On the report's row, click the **Download report** icon (an arrow pointing down).
 
+#### Troubleshooting
+
+**The message This report shows email addresses that your role cannot view. appears**
+- **Cause:** An admin whose role can see emails made the report, and your role cannot see **Email address**.
+- **Solution:** Generate the report again yourself. Its emails are hidden. See [Generate a report](#generate-a-report).
+
 ### Run a report again
 
 Run a report again when you need it with newer data. Its module, report type, name, filters and dates are filled in for you, so you can change only what you need.
@@ -147,7 +155,7 @@ To schedule the report you are setting up on the **Generate Report** card, click
    4. (Optional) For an **Access Events** report, select the **Result** and **Access Method** to include, for example **Denied**.
    5. Click how often the report runs: **Daily**, **Weekly**, **Monthly** or **Yearly**. It starts on **Weekly**. **Never** saves the schedule without running it, and hides the day and time fields.
    6. For **Weekly**, click each day the report runs, for example **M** for Monday. Tuesday starts selected. For **Monthly**, select the **Day of month**. For **Yearly**, select the **Month** and **Day**. The days go up to the 28th, so the report runs every month.
-   7. In **Time of day**, enter when the report runs, for example `08:00`. It starts at `09:00`, in the timezone shown under the box.
+   7. In **Time of day**, enter when the report runs, for example `08:00`. It starts at `09:00`, in your organisation's timezone, shown under the box and set in **Settings › General**.
    8. Click **Select recipients**, then check each person who gets the email, for example **Muhammad Hafiz Ismail**. Enter part of a name or email to find someone. A schedule can have up to 50 recipients.
 4. Click **Save Schedule**.
    *The schedule's **Status** is **Active**. A schedule set to **Never** shows **Paused** under **Frequency** and **Status**.*

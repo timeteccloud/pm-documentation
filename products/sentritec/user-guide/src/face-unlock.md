@@ -11,6 +11,8 @@ checked: live
 
 With Face Unlock, a person gets in with their face. You upload a photo of their face in Sentritec One, or the person enrols their own face in the Sentritec Pass app.
 
+> **Note:** A face opens only doors whose reader has a camera, such as a **Face Core**. **Access Core** and **Access Core Pro** readers have no camera, so give the people who use those doors a keycard or a PIN.
+
 ## Upload a face photo
 
 Upload a face photo when a person gets in with their face and has not enrolled it in the Sentritec Pass app. Their face then opens only the doors their user groups give them access to.

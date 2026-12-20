@@ -45,7 +45,7 @@ Create a door schedule to set how one or more doors behave each day of the week,
 - **Solution:** Enter a name in **Schedule Name**, then click **Create** again.
 
 **A door is greyed out under Assign Doors, with No PIN keypad**
-- **Cause:** The schedule uses **Card + PIN** or **PIN + Card**, and the door's reader has no PIN keypad. Once such a door is checked, **Card + PIN** and **PIN + Card** are greyed out.
+- **Cause:** The schedule uses **Card + PIN** or **PIN + Card**, and the door's reader has no PIN keypad, for example an **Access Core**. Once such a door is checked, **Card + PIN** and **PIN + Card** are greyed out.
 - **Solution:** Change the schedule's **Card + PIN** and **PIN + Card** time blocks to another access mode, or give the door another schedule.
 
 **I click Create and a red message appears at the bottom of the dialog**
@@ -99,7 +99,7 @@ The **Door Exceptions** card lists the door exceptions that apply to the door. T
 ### Troubleshooting
 
 **A schedule is greyed out, with No PIN keypad**
-- **Cause:** The schedule uses **Card + PIN** or **PIN + Card**, and the door's entry reader has no PIN keypad.
+- **Cause:** The schedule uses **Card + PIN** or **PIN + Card**, and the door's entry reader has no PIN keypad, for example an **Access Core**.
 - **Solution:** Give the door a schedule that uses neither, or change the schedule. See [Edit a door schedule](#edit-a-door-schedule).
 
 **I click Save and a red message appears in the dialog**

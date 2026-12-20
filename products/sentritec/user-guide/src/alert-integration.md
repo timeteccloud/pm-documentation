@@ -110,7 +110,7 @@ The events, and the severity each is sent at:
 | **Device recovered** | Info | A device that was offline responds again |
 | **Device tamper** | Critical | A device reports that it was tampered with |
 
-**Device recovered** is sent only by a rule set to **Info and above**. The other event types, such as **Door forced open**, are greyed out: no device reports them yet. Point at one to see why.
+**Device recovered** is sent only by a rule set to **Info and above**. **Door forced open**, **Door held open** and **Door restored** are greyed out and marked **Needs a door sensor**. Point at one to see why. A device sends **Device tamper** only when its **Tamper Alarm** is turned on in **Hardware Settings**.
 
 **Next:** check that the rule sends to its channel. See [Queue a test event](#queue-a-test-event).
 

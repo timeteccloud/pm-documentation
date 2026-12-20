@@ -11,6 +11,8 @@ checked: live
 
 A PIN is a code of 4 to 6 digits that a person types at a door's keypad. Each person has one PIN.
 
+> **Note:** An **Access Core** reader has no keypad, so a PIN does not open its doors.
+
 ## Set a PIN
 
 Set a PIN when a person gets in at doors with a keypad. The PIN opens only the doors their user groups give them access to.

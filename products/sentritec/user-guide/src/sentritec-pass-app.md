@@ -11,7 +11,7 @@ checked: live
 
 With the Sentritec Pass app, a person unlocks doors with their phone. There are two ways to unlock with the app:
 
-- **Remote Unlock**: the person unlocks a door from the app, while they are inside the building's geofence.
+- **Remote Unlock**: the person unlocks a door from the app, from wherever they are, unless your organisation limits it to the building's geofence or Wi-Fi.
 - **Bluetooth Unlock**: the person's phone unlocks nearby doors automatically.
 
 ## Turn an unlock method on or off
@@ -20,6 +20,7 @@ Turn on an unlock method when a person gets in with their phone. Turn it off whe
 
 > **Important:** Prerequisites:
 > - The person must already be a user. See [Add a user](add-users.html#add-a-user).
+> - The person must have an email address. Without one, turning on a method shows **This user has no mobile login account**.
 
 1. Go to **Users › User**, then click the person's name.
    *The person's details page opens on the **Credentials** tab.*

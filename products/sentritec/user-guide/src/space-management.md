@@ -199,14 +199,14 @@ Give a guest a temporary key when they are invited to a meeting but are not a us
 
 > **Important:** Prerequisites:
 > - Your admin role must include **Edit** on **Temporary Keys**. Otherwise **Add as Temp Key** does not appear.
-> - Temporary keys must be turned on, and you must be in a group that is allowed to issue them. See [Change the Temporary Keys settings](manage-temporary-keys.html#change-the-temporary-keys-settings).
+> - Temporary keys must be turned on, and you must be in one of the allowed groups, if any are set. See [Change the Temporary Keys settings](manage-temporary-keys.html#change-the-temporary-keys-settings).
 > - The meeting must not have ended yet.
 
 1. Go to **Space Management**, then under **Reservations**, on the booking's row, click the number in the **Attendees** column. The number in amber is how many attendees are unresolved.
    *The Attendees dialog opens, with each attendee's name, email and status.*
 2. On the guest's row, click **Add as Temp Key**.
    *The Add Temp Key dialog opens. The guest's name and email, the purpose `Meeting:` with the subject, and the meeting's times are filled in.*
-3. Under **Assign Access Level**, check each access level whose doors the guest needs. The key does not follow the doors linked to the room.
+3. Under **Assign Access Level**, check each access level whose doors the guest needs. The key does not follow the doors linked to the room. The list shows only the access levels allowed for temporary keys.
 4. Click **Create**.
    *The Temporary Key dialog opens with the key's QR code and PIN.*
 5. (Optional) To email the key to the guest, click **Share**.
@@ -221,7 +221,7 @@ Each attendee has one of these statuses:
 | **Unresolved** | The email matches no such user, such as a guest. The person gets no door access from the booking. |
 | **Declined** | The person declined the meeting. They get no door access from the booking. |
 
-A user whose **Door Access** is turned off is **Unresolved**. To fix that, see [Edit a user](look-after-users.html#edit-a-user).
+A user whose **Door Access** is turned off is **Unresolved**. To fix that, see [Edit a user](look-after-users.html#edit-a-user). Sentritec One matches attendees when it reads the booking, so a change to the user applies only once the meeting changes in its calendar.
 
 
 #### Troubleshooting

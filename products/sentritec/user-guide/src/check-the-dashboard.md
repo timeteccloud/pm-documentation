@@ -17,10 +17,10 @@ To open it, click **Dashboard** in the side menu.
 - **Device.** The total number of devices. Beside it, **30-day uptime** reads **Coming soon** until Sentritec One can show it. A bar splits them into **Online** and **Offline**: click a colour to open the **Devices** page showing only those devices. **Unassigned devices** counts the devices no door uses yet; click it to see them. **View All** opens the **Devices** page.
 - **Door.** The total number of doors and a bar that splits them by status. **View All** opens the **Doors / Access Levels** page.
   - **Opened** counts doors standing open, unlocked by their schedule or forced open.
-  - **Closed** counts doors locked by a lockdown.
+  - **Closed** counts online doors locked by a lockdown. A locked door that is offline or open counts under **Offline** or **Opened**.
   - **Offline** counts doors that are offline.
   - **Normal** counts every other door.
-  - Click a colour to open the door list. **Door activity today** gives today's number of door events. **Doors with sensor** counts the doors that can raise forced-open, held-open or tamper alarms.
+  - Click a colour to open the door list. **Door activity today** gives today's number of door events. **Doors with sensor** counts the doors marked as fitted with a door sensor. A door raises forced-open and held-open alarms only when its reader has **Door Sensor** turned on in **Hardware Settings**.
   - The red banner, such as **3 doors on alarm**, opens the **Door alarms** dialog, where you can [clear an alarm](clear-door-alarms.html#clear-a-door-s-alarm). The amber banner, such as **1 door held open**, lists the doors held open today.
 - **Live Events.** Today's latest door events, with **Success** or **Failed**, the time, the door and the person. Click **Denied** or **Granted** to show only that result, or **All** for both. **View All** opens the **Event Log** page.
 - **Occupancy Trends** (marked **Beta**). A chart of entries, exits and net occupancy, updated as door events arrive. Click **Today**, **7 days** or **30 days** to change the period.

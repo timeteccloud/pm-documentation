@@ -19,7 +19,7 @@ Set up a device's hardware when a door sensor or a push button is wired to it. T
 2. Click **Hardware Settings**.
    *The Hardware Settings panel opens, with the device's name as its title.*
 3. Turn on each part that is wired to the device, and turn off each part that is not:
-   - **Door Sensor**: detects whether the door is open or closed.
+   - **Door Sensor**: detects whether the door is open or closed. Turning it on also turns on the door's forced-open and held-open alarms.
    - **Push Button**: a button inside the door that lets people out.
    - **Tamper Alarm**: alerts you when the device's casing is opened or the device is removed.
 

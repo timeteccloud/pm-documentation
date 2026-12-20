@@ -142,7 +142,7 @@ Use this way to sign in with your face, your fingerprint or your phone's screen 
 
 ## Sign in with SSO
 
-Use this way when your organisation has set up SSO. The button names your organisation's sign-in service: **Microsoft**, **Okta** or **Google**.
+Use this way when your organisation has set up SSO and added you through SCIM or Directory Sync. People added in Sentritec One get no SSO button. The button names your organisation's sign-in service: **Microsoft**, **Okta** or **Google**.
 
 1. Open Sentritec Pass.
    *The **Let's get you in** page opens.*

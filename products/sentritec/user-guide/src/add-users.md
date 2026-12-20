@@ -21,7 +21,7 @@ Add a user when a new person needs to get through your doors. They can access do
 2. In the **Add User** dialog:
    1. Enter the person's **First Name**, **Last Name** and **Email**, for example `Ali`, `Rahman` and `ali.rahman@example.com`.
    2. (Optional) In **User Groups**, select each group the person belongs to, for example **Finance**. Each group you select appears below the field.
-   3. (Optional) To give the person access for a set period only, check **Set validity period**. **Start date** is filled in with today; change it to start on a later day. Then enter the last day in **End date**.
+   3. (Optional) To give the person access for a set period only, check **Set validity period**. **Start date** is filled in with today; change it to start on a later day. Then enter the last day in **End date**. Access starts and ends at midnight in your organisation's timezone, set in **Settings › General**.
    4. (Optional) To make the person an admin, check **Assign as admin**, then select their **Role**. The message the person gets appears under **Role**. Not sure which role to give? See [See what a role allows](manage-admins-and-roles.html#see-what-a-role-allows).
    5. (Optional) To email the person their invitation to the Sentritec Pass app now, check **Send invitation mailer now**. You can also [send it later](look-after-users.html#send-an-invitation).
 
@@ -90,7 +90,7 @@ Import users when you have many people to add at once. Each row of the file beco
 5. Click **Next**.
    *Step 2 of 4 — Configure appears.*
    1. (Optional) To update people who are already users, turn on **Overwrite existing users**. A row matches a user by external ID or email. The file's user groups are added to the person's groups; no group is removed, and credentials do not change.
-   2. Under **Send invitation mailer**, select who receives the invitation to the Sentritec Pass app:
+   2. Under **Send invitation mailer**, select who receives the invitation to the Sentritec Pass app. Unless your role can change **Mobile App**, only **Don't send invitations** can be selected:
       - **Send to all users in the CSV**
       - **Send to new users only**
       - **Don't send invitations**, which is selected at first. You can [invite people later](look-after-users.html#send-an-invitation).

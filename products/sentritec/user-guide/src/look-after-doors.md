@@ -49,7 +49,9 @@ Edit a door when its name, photo, reader, location or access levels change, or t
 
 ## Set a door's access methods
 
-Set a door's access methods to decide how users unlock it with the Sentritec Pass app: by Bluetooth near the reader, or remotely from anywhere.
+Set a door's access methods to decide how users unlock it with the Sentritec Pass app: by Bluetooth near the reader, or remotely.
+
+> **Note:** If one reader serves two or more doors, Bluetooth works at it only when **Bluetooth Unlock** is on for each of them. The reader keeps its own trigger.
 
 1. Go to **Doors / Access Levels › Doors**, then click the door's name.
 2. At the top right of the page, click the **Access methods** icon.

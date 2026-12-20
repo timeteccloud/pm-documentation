@@ -121,6 +121,12 @@ Delete a user group when the team it stands for no longer exists, for example a 
    2. In the bar, click the **Delete groups** icon (the bin).
    3. Click **Delete**.
 
+### Troubleshooting
+
+**The message This group is the only group allowed to activate … Add another group to the scenario first. appears**
+- **Cause:** The group is the only group in **Can activate lockdown** or **Can deactivate lockdown** of a lockdown scenario.
+- **Solution:** Add another group to that field of the scenario, then delete the group. See [Set Up and Activate Lockdowns](prepare-for-an-incident.html).
+
 ## Export user groups to a CSV file
 
 Export user groups when you need a list of your groups outside Sentritec One, for example to check access with a team lead. The file holds only the rows you select.

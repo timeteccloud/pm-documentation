@@ -17,8 +17,8 @@ A method turned off at one level is off for everything below it. The switches be
 | Level | What it decides | Where you set it |
 | --- | --- | --- |
 | Organisation | Whether anyone can use the method at all. Turning off **Remote Unlock** here also stops admins unlocking doors from Sentritec One | **Settings › Mobile Restriction**, under **Access Methods** |
-| Site | Whether the method works at that site's doors | The site's **Edit Site** dialog, under **Access methods** |
-| Door | Whether the method works at that door, and how Bluetooth starts an unlock (its **Trigger**) | The door's **Access Methods** panel |
+| Site | Whether the method works at that site's doors. Turning off **Remote Unlock** here also stops admins unlocking these doors from Sentritec One | The site's **Edit Site** dialog, under **Access methods** |
+| Door | Whether the method works at that door, and how Bluetooth starts an unlock (its **Trigger**). Turning off **Remote Unlock** here also stops admins unlocking it from Sentritec One | The door's **Access Methods** panel |
 | Person | Whether that person can use the method | The **Mobile App** row on the person's **Credentials** tab |
 
 

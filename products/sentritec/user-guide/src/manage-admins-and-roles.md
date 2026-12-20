@@ -142,6 +142,7 @@ Add an admin when someone who is already a user must sign in to Sentritec One. T
 > **Note:** You can also make someone an admin when you add or edit them as a user. See [Add a user](add-users.html#add-a-user).
 
 > **Important:** Prerequisites:
+> - Your admin role must include **Edit** on **Admins** and **View** on **Roles & Permissions**, under **Settings**. It must also be able to see **Email address**, under **Privacy & Personal Info**.
 > - The person must already be a user, with an email address. See [Add a user](add-users.html#add-a-user).
 > - The role must exist. See [Create a role](#create-a-role).
 
@@ -160,7 +161,7 @@ Add an admin when someone who is already a user must sign in to Sentritec One. T
 
 **The person is not listed under Name, or No eligible users to promote. appears**
 
-- **Cause:** The person is already an admin, has no email address, or is not a user yet.
+- **Cause:** The person is already an admin, has no email address, or is not a user yet. Or your role cannot see **Email address**.
 - **Solution:** Check the **Admins** tab first. If the person is not there, add their email address (see [Edit a user](look-after-users.html#edit-a-user)) or add them as a user (see [Add a user](add-users.html#add-a-user)).
 
 **Full Access Admin is not listed in Role**

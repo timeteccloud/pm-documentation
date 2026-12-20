@@ -10,6 +10,10 @@ checked: live
 
 A door raises an alarm when it is forced open or its reader is tampered with. While a door is in alarm, the top bar turns light red and shows how many doors are on alarm.
 
+> **Important:** Prerequisites:
+> - The door's entry reader must have **Door Sensor** turned on for forced-open and held-open alarms, and **Tamper Alarm** for tamper alarms. See [Set Up Door Sensors, Push Buttons and Tamper Alarms](set-up-door-sensors-push-buttons-and-tamper-alarms.html).
+> - The reader must be the entry reader of one door only. An exit reader, or a reader used as the entry reader of two doors, raises no door alarm.
+
 ## Clear a door's alarm
 
 Clear a door's alarm once you have checked the door, for example after it was forced open or its reader was tampered with. The alarm closes when the door's reader reports that it has ended, so it can stay listed for a few moments.

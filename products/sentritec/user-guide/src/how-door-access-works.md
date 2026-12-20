@@ -19,6 +19,13 @@ An access level gives its user groups access to its doors at set times. A user c
 
 A credential gives access only when the door's schedule and the access level both allow it. A door with no schedule is **Access Controlled** at all times: it stays locked, and a credential unlocks it.
 
+There are two exceptions to the hours:
+
+- **Remote Unlock** in the Sentritec Pass app unlocks a door the person's access level covers, at any hour.
+- A guest's temporary key works at any time between its **Valid From** and **Valid To**.
+
+Neither opens a door that is **Locked** or in a lockdown.
+
 ![](figures/how-door-access-works/both-must-allow.svg)
 
 ## Where to set them

@@ -26,7 +26,7 @@ A door with no schedule is **Access Controlled**: users unlock it with their cre
 | --- | --- |
 | **Access Controlled** | The door stays locked. A user unlocks it with a valid credential, such as a keycard, a PIN or their face. |
 | **Unlocked** | The door is open. Anyone walks through, with no credential. |
-| **Locked** | The door stays locked for everyone, even a user whose access level includes the door. |
+| **Locked** | The door stays locked, even for a user whose access level includes the door. Only members of a **Can unlock doors** group of a lockdown scenario that includes the door can open it, with their card, face or PIN. Remote unlock is refused. |
 | **Card + PIN** | The user taps a keycard, then enters their PIN. |
 | **PIN + Card** | The user enters their PIN, then taps a keycard. |
 

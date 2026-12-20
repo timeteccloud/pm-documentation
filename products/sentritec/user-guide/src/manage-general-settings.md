@@ -19,7 +19,7 @@ Change your organisation's details when its registration, address or contact inb
 1. Go to **Settings › General**, then click **Edit** on the **Organization Profile** card.
 2. On the **Organization Profile** card:
    1. In **Registration No.**, enter your organisation's company registration number, for example `1456789-K`.
-   2. In **Registered Name**, check your organisation's name. It is also **Organisation** on **My Profile**, so a change renames your organisation for every admin.
+   2. In **Registered Name**, check your organisation's name. A change renames your organisation for every admin. The name is shown at the top of each page, on **My Profile**, where admins select an organisation, and in report headers.
    3. In **Address**, enter the street address of your registered office, for example `Level 12, Menara TechHub, Jalan Tun Razak`.
    4. Select the **Country**, then the **State**. Changing **Country** clears **State**. For **Hong Kong**, enter the state in **State / Province**.
    5. Enter the **City** and **Postcode**.
@@ -50,7 +50,7 @@ To leave without changing anything, click **Cancel**.
 
 ### Change the timezone and date format
 
-Change the timezone when your organisation works in another one, and the date format to the one your admins prefer. Sentritec One shows the timestamps on its admin pages in this timezone and format.
+Change the timezone when your organisation works in another one, and the date format to the one your admins prefer. Sentritec One shows the timestamps on its admin pages and in reports in this timezone and format. The timezone also sets when a user's validity period starts and ends, and the **Time of day** of scheduled reports.
 
 1. Go to **Settings › General**, then click **Edit** on the **Preferences & Policies** card.
 2. On the **Preferences & Policies** card:

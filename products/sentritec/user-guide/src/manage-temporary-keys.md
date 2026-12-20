@@ -30,12 +30,14 @@ Issue a key for each guest, for example a supplier coming to a meeting. You are 
    1. Enter the **Guest Name** and, if you like, the **Purpose**, for example `Andrew Lim` and `Supplier meeting`.
    2. (Optional) In **Email**, enter the guest's email address, for example `andrew.lim@example.com`. You need it to share the key by email.
    3. In **Valid From** and **Valid To**, enter the date and time the key starts and ends working. They start at now and 24 hours from now. A key can be valid for up to 180 days.
-   4. Under **Assign Access Level**, check each access level whose doors the guest needs, for example **Finance & Legal Floor**. To see a level's doors, click the arrow before its name.
+   4. Under **Assign Access Level**, check each access level whose doors the guest needs, for example **Finance & Legal Floor**. To see a level's doors, click the arrow before its name. The list shows only the access levels allowed for temporary keys.
 
    ![The Add Temp Key dialog filled in for Andrew Lim, a supplier meeting, with Finance & Legal Floor checked](ui/manage-temporary-keys/issue-a-temporary-key/06-add-temp-key-dialog.webp)
 
 3. Click **Create**.
    *The Temporary Key dialog opens with the key's QR code and PIN, so you can show it to a guest who is with you.*
+
+The key works at any time between **Valid From** and **Valid To**, whatever the access level's schedule. It does not open doors during a lockdown.
 
 To issue a key from the Sentritec Pass app, see [Add a temporary key](give-guests-temporary-keys.html#add-a-temporary-key).
 
@@ -161,7 +163,7 @@ The settings decide whether temporary keys are in use in your organisation, who 
    ![The Temporary Keys settings panel, with Enable feature on, every group allowed to issue keys, and Finance & Legal Floor and HR & People Ops Floor allowed](ui/manage-temporary-keys/change-the-temporary-keys-settings/02-settings-panel.webp)
 
 2. In the **Temporary Keys settings** panel:
-   1. (Optional) To stop everyone from issuing or using temporary keys, turn off **Enable feature**.
+   1. (Optional) To stop everyone from issuing temporary keys, turn off **Enable feature**. Keys already issued keep working until they end; to stop one, revoke it. Meanwhile the Sentritec Pass app shows **Access Denied** on its **Temporary Key** page.
    2. Click the list under **Allowed groups**, then check the user groups whose members can issue temporary keys. With none checked, anyone can issue them.
    3. Click the list under **Allowed access levels**, then check the access levels a temporary key can give. With none checked, a key can give any access level.
 
