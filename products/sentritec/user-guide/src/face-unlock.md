@@ -1,5 +1,5 @@
 ---
-title: Face Unlock
+title: Upload Face Photos
 portal: User Admin Portal
 section: Users and credentials
 parent: give-users-credentials

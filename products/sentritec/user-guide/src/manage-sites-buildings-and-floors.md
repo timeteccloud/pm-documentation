@@ -1,5 +1,5 @@
 ---
-title: Sites, buildings and floors
+title: Sites, Buildings and Floors
 portal: User Admin Portal
 section: Configuration
 order: 1

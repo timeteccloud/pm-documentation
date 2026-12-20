@@ -1,5 +1,5 @@
 ---
-title: Check devices
+title: Check Device Status and Details
 portal: User Admin Portal
 section: Configuration
 parent: manage-devices

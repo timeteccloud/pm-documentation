@@ -1,5 +1,5 @@
 ---
-title: Favourite Doors
+title: Add Favourite Doors
 portal: Sentritec Pass
 section: Users and credentials
 parent: use-the-sentritec-pass-app
@@ -20,4 +20,4 @@ Add the doors you use most, and remove a door you no longer use.
 3. Tap the star of each door to add. To take a door out of your favourites, tap its star again.
 4. Tap **Done**.
 
-To unlock a favourite door, tap its card. See [Remote Unlock](remote-unlock-with-sentritec-pass.html).
+To unlock a favourite door, tap its card. See [Unlock a Door Remotely](remote-unlock-with-sentritec-pass.html).

@@ -1,5 +1,5 @@
 ---
-title: Single sign-on (SSO)
+title: Single Sign-On (SSO)
 portal: User Admin Portal
 section: Account and settings
 order: 4
@@ -21,7 +21,7 @@ Single sign-on (SSO) allows people to sign in to Sentritec One with their work a
 
 Use **OIDC** if your identity provider is Microsoft Entra ID, Okta or Google Workspace. It is the only protocol that also signs people in to the Sentritec Pass app. **SAML 2.0** works in Sentritec One only.
 
-To keep your users up to date from the identity provider as well, see [SCIM provisioning](scim-provisioning.html). It works with either protocol.
+To keep your users up to date from the identity provider as well, see [Set Up SCIM Provisioning](scim-provisioning.html). It works with either protocol.
 
 ## Work with your IT team
 

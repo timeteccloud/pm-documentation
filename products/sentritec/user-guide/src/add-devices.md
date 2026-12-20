@@ -1,5 +1,5 @@
 ---
-title: Add devices
+title: Add Devices
 portal: User Admin Portal
 section: Configuration
 parent: manage-devices

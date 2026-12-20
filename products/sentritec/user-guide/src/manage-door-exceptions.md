@@ -1,5 +1,5 @@
 ---
-title: Door exceptions
+title: Add Door Exceptions
 portal: User Admin Portal
 section: Access control
 parent: manage-schedules

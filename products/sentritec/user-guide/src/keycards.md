@@ -1,5 +1,5 @@
 ---
-title: Keycards
+title: Add and Manage Keycards
 portal: User Admin Portal
 section: Users and credentials
 parent: give-users-credentials

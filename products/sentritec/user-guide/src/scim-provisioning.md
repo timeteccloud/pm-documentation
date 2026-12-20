@@ -1,5 +1,5 @@
 ---
-title: SCIM provisioning
+title: Set Up SCIM Provisioning
 portal: User Admin Portal
 section: Account and settings
 order: 5

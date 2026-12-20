@@ -1,5 +1,5 @@
 ---
-title: User groups
+title: Add and Modify User Groups
 portal: User Admin Portal
 section: Users and credentials
 parent: manage-users-and-user-groups

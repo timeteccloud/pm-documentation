@@ -1,12 +1,12 @@
 ---
-title: Other providers (SAML)
+title: Set Up SSO with Another Provider (SAML)
 portal: User Admin Portal
 section: Account and settings
 parent: authentication
 order: 4
 summary: Connect Sentritec One to any SAML 2.0 identity provider, so people sign in to Sentritec One with their work account.
 permission: "**Single Sign-On**, under **Settings**"
-hatnote: Want SSO in the Sentritec Pass app too? Use OIDC with [Microsoft Entra ID](set-up-sso-with-microsoft-entra-id.html), [Okta](set-up-sso-with-okta.html) or [Google Workspace](set-up-sso-with-google-workspace.html).
+hatnote: Want SSO in the Sentritec Pass app too? Use OIDC with [Set Up SSO with Microsoft Entra ID](set-up-sso-with-microsoft-entra-id.html), [Set Up SSO with Okta](set-up-sso-with-okta.html) or [Set Up SSO with Google Workspace](set-up-sso-with-google-workspace.html).
 ---
 
 Set up SSO with SAML 2.0 when your identity provider is not Microsoft Entra ID, Okta or Google Workspace, or your IT team prefers SAML. People with a password can still use it until you [require SSO](require-or-remove-sso.html#require-sso).
@@ -53,7 +53,7 @@ Your IT team does these steps. Send them this section, with the two values from 
 
 > **Important:** When the signing certificate expires, SSO stops working without warning. Before that date, ask your IT team for a new metadata file, click **Reupload** beside the file, then run the login test again.
 
-> **Note:** SAML 2.0 works in Sentritec One only. People sign in to the Sentritec Pass app another way, such as an email link or their password. See [Sign in to Sentritec Pass](sign-in-to-sentritec-pass.html).
+> **Note:** SAML 2.0 works in Sentritec One only. People sign in to the Sentritec Pass app another way, such as an email link or their password. See [Sign In to Sentritec Pass](sign-in-to-sentritec-pass.html).
 
 **Next:** to make everyone on your domains sign in with SSO, see [Require SSO](require-or-remove-sso.html#require-sso).
 

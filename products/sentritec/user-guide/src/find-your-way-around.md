@@ -1,5 +1,5 @@
 ---
-title: Find your way around
+title: Find Your Way Around
 portal: User Admin Portal
 section: Getting started
 order: 2
@@ -9,7 +9,7 @@ checked: live
 
 Every page of Sentritec One has the same frame. The side menu is on the left, the top bar across the top, and the page itself below the top bar.
 
-> **Important:** You need to be signed in to Sentritec One. See [Sign in to Sentritec One](sign-in-to-sentritec-one.html). If you do not have an account, ask your Full Access Admin to add you.
+> **Important:** You need to be signed in to Sentritec One. See [Sign In to Sentritec One](sign-in-to-sentritec-one.html). If you do not have an account, ask your Full Access Admin to add you.
 
 ## The side menu
 
@@ -65,7 +65,7 @@ The top bar stays at the top of every page. From left to right, it shows:
 - **Organisation name.** The organisation you are managing, for example **Sentritec Demo**. It is hidden on a narrow screen.
 - **Start roll call** icon (two people). Opens the **Start Roll Call** menu, which lists your roll call templates and their sites. Select a template to start a roll call for its site. A template marked **Running** opens the roll call already running instead. Click **All roll calls** to open the **Roll Call** page. A green dot on the icon means a roll call is running. The icon appears only if your admin role can edit **Roll Call**.
 - **Lockdown** icon (the shield). Opens the **Select Lockdown to Activate** dialog. The icon appears only if your admin role can view **Lockdowns** and includes **Activate / Release Lockdown**.
-- **Your name and admin role.** Click your name to open a menu with **My Profile**, your email and **Logout**. **My Profile** opens your profile page (see [Your profile](manage-your-profile.html#open-your-profile)). **Logout** signs you out.
+- **Your name and admin role.** Click your name to open a menu with **My Profile**, your email and **Logout**. **My Profile** opens your profile page (see [Manage Your Profile](manage-your-profile.html#open-your-profile)). **Logout** signs you out.
 - **Switch profile** icon. Opens the **Switch Profile** dialog, where you click another organisation or role that you hold. The icon appears only if you hold more than one.
 
 > **Important:** Selecting a template under **Start roll call** starts the roll call straight away and opens its report.

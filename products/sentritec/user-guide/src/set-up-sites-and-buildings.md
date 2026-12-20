@@ -1,5 +1,5 @@
 ---
-title: Set up sites and buildings
+title: Set Up Sites and Buildings
 portal: User Admin Portal
 section: Configuration
 parent: manage-sites-buildings-and-floors

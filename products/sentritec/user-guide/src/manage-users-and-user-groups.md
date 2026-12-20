@@ -1,5 +1,5 @@
 ---
-title: Users and user groups
+title: Users and User Groups
 portal: User Admin Portal
 section: Users and credentials
 order: 1
@@ -11,7 +11,7 @@ Everyone who can access your doors is a user.
 
 ![What a user has](figures/manage-users-and-user-groups/what-a-user-has.svg)
 
-> **Note:** Not sure which doors an access level covers, or when? See [How door access works](how-door-access-works.html).
+> **Note:** Not sure which doors an access level covers, or when? See [How Door Access Works](how-door-access-works.html).
 
 The **Users** page has two tabs:
 

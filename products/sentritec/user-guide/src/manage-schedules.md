@@ -1,5 +1,5 @@
 ---
-title: Schedules
+title: Door Schedules and Exceptions
 portal: User Admin Portal
 section: Access control
 order: 2
@@ -13,7 +13,7 @@ The **Schedules** page sets when your doors are open, when they need a credentia
 - **Door Exceptions**: sets how doors behave on particular dates, such as a public holiday.
 - **Holidays**: holds the dates that door exceptions can follow.
 
-> **Note:** Not sure who can access a door, or when? See [How door access works](how-door-access-works.html).
+> **Note:** Not sure who can access a door, or when? See [How Door Access Works](how-door-access-works.html).
 
 > **Important:** Prerequisites:
 > - Your doors must be added to Sentritec One. You assign door schedules and door exceptions to them. See [Doors](manage-doors-and-access-levels.html).

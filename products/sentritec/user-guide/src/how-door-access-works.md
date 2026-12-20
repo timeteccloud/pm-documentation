@@ -1,5 +1,5 @@
 ---
-title: How door access works
+title: How Door Access Works
 portal: User Admin Portal
 section: Access control
 order: 0
@@ -24,6 +24,6 @@ A credential gives access only when the door's schedule and the access level bot
 ## Where to set them
 
 - Doors: [Doors](manage-doors-and-access-levels.html)
-- Access levels: [Access levels](manage-access-levels.html)
-- Door schedules and exceptions: [Schedules](manage-schedules.html)
+- Access levels: [Add and Modify Access Levels](manage-access-levels.html)
+- Door schedules and exceptions: [Door Schedules and Exceptions](manage-schedules.html)
 - A lockdown scenario locks a prepared list of doors in one action: [Create a lockdown scenario](prepare-for-an-incident.html#create-a-lockdown-scenario)

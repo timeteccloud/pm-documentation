@@ -1,5 +1,5 @@
 ---
-title: Manage doors
+title: Edit and Delete Doors
 portal: User Admin Portal
 section: Configuration
 parent: manage-doors-and-access-levels

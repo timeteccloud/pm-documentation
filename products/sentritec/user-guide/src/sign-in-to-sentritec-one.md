@@ -1,5 +1,5 @@
 ---
-title: Sign in to Sentritec One
+title: Sign In to Sentritec One
 portal: User Admin Portal
 section: Getting started
 order: 1

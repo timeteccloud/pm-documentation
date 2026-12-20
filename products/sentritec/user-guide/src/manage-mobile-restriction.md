@@ -1,5 +1,5 @@
 ---
-title: Mobile restriction
+title: Restrict Mobile Unlocking
 portal: User Admin Portal
 section: Account and settings
 order: 6
@@ -20,7 +20,7 @@ The **Mobile Restriction** page turns **Bluetooth Unlock** and **Remote Unlock**
 
 ## Access methods
 
-An unlock method is also set for each site, door and person, and each level can only narrow the one above it. See [How unlock methods work](how-unlock-methods-work.html).
+An unlock method is also set for each site, door and person, and each level can only narrow the one above it. See [How Unlock Methods Work](how-unlock-methods-work.html).
 
 ### Turn an unlock method on or off
 

@@ -1,5 +1,5 @@
 ---
-title: Profile and Settings
+title: Manage Your Profile and Settings
 portal: Sentritec Pass
 section: Users and credentials
 parent: use-the-sentritec-pass-app

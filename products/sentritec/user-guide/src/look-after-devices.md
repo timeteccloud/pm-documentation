@@ -1,5 +1,5 @@
 ---
-title: Manage devices
+title: Edit, Sync and Delete Devices
 portal: User Admin Portal
 section: Configuration
 parent: manage-devices

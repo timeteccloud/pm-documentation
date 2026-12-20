@@ -1,11 +1,11 @@
 ---
-title: Remote Unlock
+title: Unlock a Door Remotely
 portal: Sentritec Pass
 section: Users and credentials
 parent: use-the-sentritec-pass-app
 order: 2
 summary: Unlock a door from wherever you are by tapping its padlock.
-hatnote: Want your phone to unlock a door as you reach it? See [Bluetooth Unlock](bluetooth-unlock-with-sentritec-pass.html).
+hatnote: Want your phone to unlock a door as you reach it? See [Unlock a Door with Bluetooth](bluetooth-unlock-with-sentritec-pass.html).
 checked: live
 ---
 
@@ -23,7 +23,7 @@ Unlock a door remotely when you are not at it, for example to let a visitor in. 
 1. Tap the house icon at the bottom of the screen.
    *Sentritec Pass lists the doors you have access to, by floor. Doors that are on no floor are listed under **Other**.*
 2. (Optional) In **Search doors…**, enter part of the door's name or floor, for example `Finance`.
-3. On the door's row, tap the padlock. For a door under **Favourites**, tap its card. See [Favourite Doors](favourite-doors-in-sentritec-pass.html).
+3. On the door's row, tap the padlock. For a door under **Favourites**, tap its card. See [Add Favourite Doors](favourite-doors-in-sentritec-pass.html).
 
    ![The door list, by floor, with Main Lobby Entrance under Favourites and the padlock on its row marked](ui/remote-unlock-with-sentritec-pass/unlock-a-door-with-remote-unlock/01-door-list.webp)
 

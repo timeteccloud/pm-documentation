@@ -1,5 +1,5 @@
 ---
-title: Reports
+title: Generate and Schedule Reports
 portal: User Admin Portal
 section: Monitoring and reports
 order: 3
@@ -134,7 +134,7 @@ Add a schedule when admins need the same report regularly, for example the denie
 To schedule the report you are setting up on the **Generate Report** card, click **Schedule this instead** under **Report Preview**, before you click **Generate**. The **Add scheduled report** dialog opens with the report, its name and its filters filled in.
 
 > **Important:** Prerequisites:
-> - Each recipient must be an admin whose role includes **Export Data** and **View** on **Reports**, under **Reports**. Other people are not listed under **Recipients**. See [Admins and roles](manage-admins-and-roles.html).
+> - Each recipient must be an admin whose role includes **Export Data** and **View** on **Reports**, under **Reports**. Other people are not listed under **Recipients**. See [Manage Admins and Roles](manage-admins-and-roles.html).
 
 1. Go to **Reports › Reports**, then click **Scheduled**.
    *The Schedule Report page opens.*

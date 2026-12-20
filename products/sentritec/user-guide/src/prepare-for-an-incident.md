@@ -1,5 +1,5 @@
 ---
-title: Prepare for an incident
+title: Set Up and Activate Lockdowns
 portal: User Admin Portal
 section: Emergency response
 order: 1

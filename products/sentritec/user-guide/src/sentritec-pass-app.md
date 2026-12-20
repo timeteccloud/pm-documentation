@@ -1,5 +1,5 @@
 ---
-title: Sentritec Pass app access
+title: Give Sentritec Pass App Access
 portal: User Admin Portal
 section: Users and credentials
 parent: give-users-credentials

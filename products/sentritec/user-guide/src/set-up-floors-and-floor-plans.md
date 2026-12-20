@@ -1,5 +1,5 @@
 ---
-title: Set up floors and floor plans
+title: Set Up Floors and Floor Plans
 portal: User Admin Portal
 section: Configuration
 parent: manage-sites-buildings-and-floors

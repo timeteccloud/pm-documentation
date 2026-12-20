@@ -1,5 +1,5 @@
 ---
-title: Add users
+title: Add Users
 portal: User Admin Portal
 section: Users and credentials
 parent: manage-users-and-user-groups

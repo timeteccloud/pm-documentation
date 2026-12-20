@@ -1,12 +1,12 @@
 ---
-title: Event log
+title: Search the Event Log
 portal: User Admin Portal
 section: Monitoring and reports
 order: 2
 summary: Find who was let in or refused at a door and when, see the reader's photo, and export the events to a CSV file.
 checked: live
 permission: "**Event Log**, under **Reports**"
-hatnote: Looking for who changed something in Sentritec One? See [Review the audit trail](review-the-audit-trail.html).
+hatnote: Looking for who changed something in Sentritec One? See [Review the Audit Trail](review-the-audit-trail.html).
 ---
 
 The **Event Log** page lists every door event: when it happened, the event, the person, and the site, building and door.

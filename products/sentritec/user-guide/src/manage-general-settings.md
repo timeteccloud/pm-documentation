@@ -1,5 +1,5 @@
 ---
-title: General settings
+title: Change Organisation Settings
 portal: User Admin Portal
 section: Account and settings
 order: 1

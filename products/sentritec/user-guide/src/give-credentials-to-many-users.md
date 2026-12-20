@@ -1,5 +1,5 @@
 ---
-title: Give credentials to many users
+title: Give Credentials to Many Users
 portal: User Admin Portal
 section: Users and credentials
 parent: give-users-credentials

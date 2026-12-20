@@ -1,5 +1,5 @@
 ---
-title: Review the audit trail
+title: Review the Audit Trail
 portal: User Admin Portal
 section: Monitoring and reports
 order: 1

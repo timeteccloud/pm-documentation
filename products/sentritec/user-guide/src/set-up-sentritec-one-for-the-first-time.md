@@ -1,5 +1,5 @@
 ---
-title: First-time setup
+title: Set Up Sentritec One for the First Time
 portal: User Admin Portal
 section: Getting started
 order: 3
@@ -26,7 +26,7 @@ Add them first: every door you add later goes on a floor.
 4. In the **Add Building** dialog, enter the **Building Name** and the **Number of floors**, then click **Create**.
    *Sentritec One creates the floors, named Level 1 to Level N.*
 
-For the full steps, see [Add a site](set-up-sites-and-buildings.html#add-a-site) and [Add a building](set-up-sites-and-buildings.html#add-a-building) in [Sites, buildings and floors](manage-sites-buildings-and-floors.html).
+For the full steps, see [Add a site](set-up-sites-and-buildings.html#add-a-site) and [Add a building](set-up-sites-and-buildings.html#add-a-building) in [Sites, Buildings and Floors](manage-sites-buildings-and-floors.html).
 
 ## Step 2: Add your devices
 
@@ -52,7 +52,7 @@ To access a door, a user needs both:
 - a credential, such as a PIN or a keycard
 - membership of a user group that has an access level
 
-Go to **Users**. For the steps, see [Users and user groups](manage-users-and-user-groups.html):
+Go to **Users**. For the steps, see [Users and User Groups](manage-users-and-user-groups.html):
 
 - [Add a user](add-users.html#add-a-user), or [Import users from a CSV file](add-users.html#import-users-from-a-csv-file) for many people at once.
 - [Credentials](give-users-credentials.html).
@@ -95,6 +95,6 @@ Go to **Schedules › Door Schedules**, then click **New Schedule**. In the **Ne
 - Under **Assign Doors**, check the doors that follow the schedule.
 - Click **Create**.
 
-For the full steps, see [Create a door schedule](manage-door-schedules.html#create-a-door-schedule) in [Schedules](manage-schedules.html). The other tabs, **Door Exceptions** and **Holidays**, change the usual week on set dates. You can add them later.
+For the full steps, see [Create a door schedule](manage-door-schedules.html#create-a-door-schedule) in [Door Schedules and Exceptions](manage-schedules.html). The other tabs, **Door Exceptions** and **Holidays**, change the usual week on set dates. You can add them later.
 
 **Next:** to let visitors in without adding them as users, issue them temporary keys. See [Issue a temporary key](manage-temporary-keys.html#issue-a-temporary-key).

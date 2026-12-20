@@ -1,5 +1,5 @@
 ---
-title: Admins and roles
+title: Manage Admins and Roles
 portal: User Admin Portal
 section: Account and settings
 order: 3

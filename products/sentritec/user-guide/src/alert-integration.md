@@ -1,5 +1,5 @@
 ---
-title: Alert Integration
+title: Send Alerts to Slack or Teams
 portal: User Admin Portal
 section: Integrations
 order: 2

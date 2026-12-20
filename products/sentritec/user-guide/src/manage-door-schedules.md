@@ -1,12 +1,12 @@
 ---
-title: Door schedules
+title: Set Door Schedules
 portal: User Admin Portal
 section: Access control
 parent: manage-schedules
 order: 1
 summary: Set how doors behave on each day of the week.
 permission: Schedules
-hatnote: Looking to change what doors do on selected dates, such as a public holiday? See [Door exceptions](manage-door-exceptions.html).
+hatnote: Looking to change what doors do on selected dates, such as a public holiday? See [Add Door Exceptions](manage-door-exceptions.html).
 checked: live
 ---
 

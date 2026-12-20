@@ -10,13 +10,14 @@ Wording is in `writing-rules.md`; what to write for a change is in
 A guide covers one side menu page (Users) and has one section for each task on
 it (Add a user), so a reader jumps straight to the task they need. When the
 page holds several kinds of thing, the title names them
-(`Sites, buildings and floors`) and each gets its own `##` group.
+(`Sites, Buildings and Floors`) and each gets its own `##` group.
 
-- A guide about one kind of thing is titled with its name, as the screen
-  spells it; a guide for one job starts with the verb. No title starts with
-  "Manage": in the left list, every page would start the same way.
-  **Use:** `Devices` · `Door schedules` · `Add users` · `Unlock doors`
-  **Not:** `Manage devices` · `Manage door schedules`
+- A guide is titled with what the reader does on it, starting with the verb,
+  in Title Case, so a reader searching for a task finds it by its words.
+  A parent page that only groups its sub-pages, and a page that explains how
+  something works, is titled with its topic instead.
+  **Use:** `Add and Modify Access Levels` · `Search the Event Log` · `Door Schedules and Exceptions` · `How Door Access Works`
+  **Not:** `Access levels` · `Event log` · `Schedules`
 
 ```markdown
 ---

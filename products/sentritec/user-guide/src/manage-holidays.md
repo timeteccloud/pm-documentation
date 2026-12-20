@@ -1,5 +1,5 @@
 ---
-title: Holidays
+title: Manage Holiday Calendars
 portal: User Admin Portal
 section: Access control
 parent: manage-schedules

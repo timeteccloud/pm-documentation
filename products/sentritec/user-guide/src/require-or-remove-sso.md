@@ -1,5 +1,5 @@
 ---
-title: Require or remove SSO
+title: Require or Remove SSO
 portal: User Admin Portal
 section: Account and settings
 parent: authentication
@@ -14,7 +14,7 @@ Turn on **Require SSO** when everyone whose email is on your domains must sign i
 
 > **Important:** Prerequisites:
 > - Your admin role must include **Edit** on **Single Sign-On**, under **Settings**.
-> - SSO must be turned on and set up, with at least one email domain. See [Single sign-on (SSO)](authentication.html) for the page for your identity provider.
+> - SSO must be turned on and set up, with at least one email domain. See [Single Sign-On (SSO)](authentication.html) for the page for your identity provider.
 > - A login test must have passed since the last change to the setup. Until then, **Require SSO** is greyed out, and the text under it says what is missing.
 
 > **Warning:** Everyone on your domains, you included, can then sign in only through your identity provider. If SSO stops working, for example when the client secret or the signing certificate expires, they cannot sign in at all. Keep one Full Access Admin whose email is not on these domains, so someone can still sign in and turn **Require SSO** off.

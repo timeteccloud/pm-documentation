@@ -1,5 +1,5 @@
 ---
-title: Unlock doors
+title: Unlock a Door from Sentritec One
 portal: User Admin Portal
 section: Access control
 order: 4

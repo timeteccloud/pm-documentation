@@ -1,5 +1,5 @@
 ---
-title: Space Management
+title: Connect Meeting Rooms to Doors
 portal: User Admin Portal
 section: Integrations
 order: 1
@@ -227,7 +227,7 @@ Give a visitor a temporary key when they are invited to a meeting but are not a 
    *The Temporary Key dialog opens with the key's QR code and PIN.*
 5. (Optional) To email the key to the visitor, click **Share**.
 
-The key then appears on the Temporary Keys page like any other key. See [Guest Access](manage-temporary-keys.html).
+The key then appears on the Temporary Keys page like any other key. See [Give Visitors Temporary Keys](manage-temporary-keys.html).
 
 #### Troubleshooting
 

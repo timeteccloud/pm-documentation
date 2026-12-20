@@ -1,5 +1,5 @@
 ---
-title: Manage users
+title: Edit and Delete Users
 portal: User Admin Portal
 section: Users and credentials
 parent: manage-users-and-user-groups
@@ -115,7 +115,7 @@ Edit a user when a person's details change, when they move to another team, or w
       2. (Optional) In **User Groups**, select each group to add the person to. To take the person out of a group, click the **x** on the group's name. To add several users to a group at once, see [Add users to a group](manage-user-groups.html#add-users-to-a-group).
       3. (Optional) To end the person's access on a set day, check **Set validity period**, then enter the last day in **End date**. To change an existing validity period, change **Start date** or **End date**. To remove it, uncheck **Set validity period**.
       4. (Optional) To make the person an admin, check **Assign as admin** and select their role in **Role**. To change an admin's role, select another role.
-      5. (Optional) If the person has no Sentritec Pass app login yet, check **Enable mobile app login**. The person can then sign in to the Sentritec Pass app. See [Sign in to Sentritec Pass](sign-in-to-sentritec-pass.html).
+      5. (Optional) If the person has no Sentritec Pass app login yet, check **Enable mobile app login**. The person can then sign in to the Sentritec Pass app. See [Sign In to Sentritec Pass](sign-in-to-sentritec-pass.html).
    3. Click **Save**. If you unchecked **Assign as admin** for an admin, click **Remove** in the Remove admin? dialog.
 
    ### Option B: Turn one person's door access off or on
@@ -134,7 +134,7 @@ Edit a user when a person's details change, when they move to another team, or w
    2. In the bar, click the **Change access status** icon, then click **Enable** or **Disable**.
    3. If you clicked **Disable**, click the button that gives the number of people, for example **Disable 3**.
 
-> **Note:** The person's Sentritec Pass app access is set on the **Credentials** tab. See [Sentritec Pass app access](sentritec-pass-app.html).
+> **Note:** The person's Sentritec Pass app access is set on the **Credentials** tab. See [Give Sentritec Pass App Access](sentritec-pass-app.html).
 
 ### Troubleshooting
 

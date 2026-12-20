@@ -1,5 +1,5 @@
 ---
-title: Delete sites, buildings and floors
+title: Delete Sites, Buildings and Floors
 portal: User Admin Portal
 section: Configuration
 parent: manage-sites-buildings-and-floors

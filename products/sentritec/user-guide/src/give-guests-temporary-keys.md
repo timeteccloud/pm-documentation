@@ -1,5 +1,5 @@
 ---
-title: Guest Access
+title: Give Guests Temporary Keys
 portal: Sentritec Pass
 section: Users and credentials
 parent: use-the-sentritec-pass-app

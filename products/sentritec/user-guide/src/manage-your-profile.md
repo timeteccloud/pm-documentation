@@ -1,5 +1,5 @@
 ---
-title: Your profile
+title: Manage Your Profile
 portal: User Admin Portal
 section: Getting started
 order: 4
@@ -9,7 +9,7 @@ checked: live
 
 Your profile is the **My Profile** page, where you change your own account details and password.
 
-> **Important:** You need to be signed in to Sentritec One. See [Sign in to Sentritec One](sign-in-to-sentritec-one.html). If you do not have an account, ask your Full Access Admin to add you.
+> **Important:** You need to be signed in to Sentritec One. See [Sign In to Sentritec One](sign-in-to-sentritec-one.html). If you do not have an account, ask your Full Access Admin to add you.
 
 ## Check your account
 
