@@ -35,7 +35,7 @@ counts for a claim is set by principle 1, "Every statement has a source", in
 
 ## Example persona
 
-**<Full name>, <who they are, e.g. a user in the Finance group>.** Every example
+**<Full name>, <who they are, e.g. a user in the Finance group> (<pronouns>).** Every example
 in every SRS uses them. Do not invent other example names. Where a path involves
 two people of the same kind, <first name> is the one acting.
 

@@ -16,7 +16,7 @@ products/<product>/product.yml.
 
 A module guide's shots go to ui/<guide>/<task>/; a Getting started guide has
 one key, named after the guide, and its shots go to ui/<guide>/. Name files
-NN-what-it-shows.webp, where NN is the step number in the guide.
+NN-what-it-shows.webp; NN puts a task's shots in order.
 """
 import importlib.util
 import sys

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Sentritec Dashboard SRS — regenerates docs/srs/org-admin-dashboard-srs.html.
+"""Sentritec Dashboard SRS — regenerates org-admin-dashboard-srs.html.
 
 Edit the DOCUMENT CONTENT block, then run:
-    python3 gen_dashboard_srs.py out.html
+    python gen_dashboard_srs.py out.html
 The page shell (styles, glossary, contents bar, lightbox) is taken verbatim from
 the reviewed 22 Sep 2026 file. Screenshots live in ui/ next to the output.
 No dependencies; Python 3.8+.
@@ -201,7 +201,7 @@ def wrap(text, limit):
 
 
 # ================================================================ DOCUMENT CONTENT
-# Matches docs/srs/org-admin-dashboard-srs.html (reviewed 22 Sep 2026).
+# Matches org-admin-dashboard-srs.html (reviewed 22 Sep 2026).
 # Edit here and re-run; the page shell at the bottom is taken from that file.
 DOC_TITLE = 'ST220926-1 - SentriTec One - (Dashboard) SRS'
 from _last_updated import TOKEN as LAST_UPDATED   # the generator fills in the date and time
@@ -306,7 +306,7 @@ SCOPE = [
     'The alarm indicator in the top bar.',
     'Which page each link on the Dashboard opens, and what that page shows first.',
 ]
-# Every SRS shares one glossary — see docs/srs/_glossary.py.
+# Every SRS shares one glossary — see _glossary.py.
 GLOSSARY = glossary()
 
 # ---------------------------------------------------------------- 2 System Overview
@@ -952,7 +952,7 @@ if inline:
 # --- style gate -------------------------------------------------------------
 # The writing rules are mechanical here so a banned word cannot reach the
 # page. Scans the DOCUMENT CONTENT block above and exits without writing
-# if anything fails. See docs/srs/_srs_style.py.
+# if anything fails. See _srs_style.py.
 _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '.'))
 import _srs_style
 _src = open(_os.path.abspath(__file__), encoding='utf-8').read().splitlines()

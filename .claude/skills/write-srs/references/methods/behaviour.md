@@ -88,6 +88,8 @@ Only the rules this method adds to the principles.
   **Use:** `An admin's name and email are changed in the Users module, not on the Admins tab.`
   **Not:** `On an admin who already holds access, only the role can be changed.`
 - Main steps are actions only. **Not:** toast text · counts
+- A step gives the location before the action. **Use:** `On the Admins tab, the admin clicks Add.`
+- A flow of one step is a bullet, not a numbered list.
 - Two symptoms on two screens are two paths.
   **Use:** `Ali holds a custom role → Full Access Admin is hidden from the Role options.` and, separately, `Ali holds a custom role → Edit admin is disabled on every row whose Admin Role is Full Access Admin.`
   **Not:** both in one path

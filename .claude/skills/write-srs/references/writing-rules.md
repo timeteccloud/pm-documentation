@@ -49,7 +49,7 @@ were statements no one checked, not style.
 | What the system enforces beyond the screen — a credential accepted at a door, which of schedule, exception, override and lockdown takes effect | the agreed product decision; the prototype cannot show it |
 
 - Where the prototype and a decision disagree about the screen, follow the code and report the gap.
-- Where nothing is decided, write `Not yet settled` and name who settles it (the decision owner in the house style). Never a guess that reads as a decision.
+- Where nothing is decided, write `Not yet settled` and say what is undecided. Never a guess that reads as a decision. **Use:** `Not yet settled: whether a deleted site's doors are kept.`
 - Check the screen, not your memory of it. **Not:** a search box the page never renders · a field named for what it is not · a status derived from the wrong column
 - A path is an error path only if the action is stopped. **Use:** `A tag or name is empty in Manage floors → outlined in red. Save still saves the floor.` as an alternate path **Not:** the same, filed as an error path
 - Where two levels hold the same setting, name whose setting a panel shows. **Not:** `a Details panel with its address, access methods and coordinates` (it showed the organisation's methods, not the site's)
@@ -73,6 +73,7 @@ A reader cannot ask what a word points at.
   - **Use:** `the Admins and Roles & Permissions tabs` **Not:** `both tabs`
   - **Use:** `the Admins tab opens` **Not:** `the back button returns here` (the FR covered a list, a tab and a details page)
   - **Use:** `Uploads a floor plan for each floor` and `Marks where each door is on its floor plan, with a pin` **Not:** `Uploads floor plans and places each floor's doors on them` (`them` is the plans or the floors; `places` reads as adding doors)
+- Name the element, not its colour or position. **Use:** `Save` **Not:** `the green button` · `the panel on the right`
 - A dropdown has options; a table is a list. **Not:** `the Role list`, misread beside `the Admins list`
 
 ### 4. One name per thing, one place per fact
@@ -108,6 +109,11 @@ An SRS describes what the product does, in the present tense, in plain words.
 - A rule's title names what it governs. **Use:** `Deleting a role that admins hold` **Not:** `Deleting a held role settles what happens to its admins`
 - A verb says what the actor does and has one reading. **Use:** `tracks who on a site is Safe and who is still Unknown` **Not:** `sees who on a site is Safe` (the admin also marks people Safe) · `accounts for everyone` (also reads as "is responsible for")
 - Behaviour, not implementation: no file paths, routes, code or component names.
+- No exclamation points, no "please", and no filler (`simply`, `just`, `easily`, `obviously`, `of course`). **Use:** `The admin clicks Save.` **Not:** `Please simply click Save!`
+- No time anchors: `currently`, `at present`, `is now available`. A UI label keeps its words, and `new` meaning "did not exist before" is fine. **Use:** `Send invitation mailer now` · `new users` **Not:** `Roll call is now available`
+- "Clicks", not "clicks on".
+- "They" for anyone unnamed. The example person's pronoun is in the house style.
+- No ableist or violent idioms. **Use:** `confirmation check` **Not:** `sanity check`
 
 ### 7. Easy to read
 
@@ -119,7 +125,7 @@ An SRS describes what the product does, in the present tense, in plain words.
 - A rule opens with its main fact, then lists the exceptions as bullets. **Use:** `Every module and permission is enabled when the editor opens. The admin unchecks what the role does not need.` plus one bullet per exception **Not:** BR-08 as one paragraph of four ideas with a `so that` clause
 - Delete what restates a heading, a table beside it or another section. **Use:** `How many permissions the role grants, out of all permissions. For example, 35/71.` **Not:** `The Permission column on the roles list: how many permissions …` in a row whose Field is Permission
 - Where a value never changes, say `always` instead of listing what does not change it. **Use:** `always shows System` **Not:** `shows System. Saving who holds the role does not change it.`
-- Purpose and perspective: two sentences at most. **Use:** `Roll Call lists who is on a site from the doors each person entered and left by.` **Not:** `Roll Call works out from door events who is on a site, so that in an evacuation the admin can see who is accounted for`
+- Purpose: one plain sentence. **Use:** `To list who is on a site from the doors each person entered and left by.` **Not:** `To work out from door events who is on a site, so that in an evacuation the admin can see who is accounted for`
 
 *Worked example — a rewrite that fixed the meaning and lost the reader:*
 
@@ -145,26 +151,9 @@ An SRS describes what the product does, in the present tense, in plain words.
 
 ## Reference: what goes where
 
-Read the part you are writing. FRs, paths, notes, business rules, decision tables
-and the data model are in `methods/` (see the table in the SRS template's `SKILL.md`).
-
-### Sections
-
-- **1.1 Purpose** starts `This document specifies …`; **3.1 Purpose** starts
-  `To …`. One sentence each.
-- 1.1 Purpose names the module as a module. *Failed review:* `specifies the Roll
-  Call page under Reports`. *Passed:* `specifies the Roll Call module under Reports
-  in Sentritec One`.
-- **1.2 Scope** — what is covered, what this document defines outside the module,
-  and what is left to another document (name it). Where no document covers it
-  yet, say only that it is out of scope. *Failed review:* `the Sentritec Pass
-  screen where a person taps "I'm safe" … Which document specifies these two is
-  not yet settled. Aisyah Razali settles it.` *Passed:* `Sentritec Pass is out of
-  scope for now.`
-- **3.3 Functional Requirements** opens with FR-01. No summary paragraph of how
-  many FRs there are or what each covers; the table of contents shows that.
-- **One FR per feature or behaviour**, with its own screens, data model and
-  business rules. A flow diagram only where the flow branches or changes state.
+Read the part you are writing. The sections and the FR block are in
+`format-rules.md`; FRs, paths, notes, business rules, decision tables and the
+data model are in `methods/`.
 
 ### Glossary
 
@@ -173,6 +162,18 @@ and the data model are in `methods/` (see the table in the SRS template's `SKILL
   Every admin is also a user in Users.`
 - Not behaviour, a constraint or a field's values — those are FRs and rules.
 - Every term a new user admin could not work out on their first day gets an entry.
+
+## Revision notes
+
+A confirmed SRS logs every change with a note (how to run it: `generator.md`).
+One note per changed part, in the form `<part>: <what changed>`, for example
+`--note "BR-05: A new user has a Bluetooth code from the system. Bluetooth Unlock remains off until an admin toggles it on."`
+
+- Say what the reader now finds, not how you edited it ("Adds the Bluetooth code
+  field", not "Updated the table").
+- Plain words, one idea per sentence, no banned word: the style gate checks notes
+  too.
+- If the person who asked for the change gives a note's wording, use it as given.
 
 ---
 

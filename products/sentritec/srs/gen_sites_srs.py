@@ -27,7 +27,7 @@ from _concept_figures import sites_figures  # the module box figures
 #   1. Copy this file and rename it, e.g. gen_users_srs.py.
 #   2. Fill in the blocks below, top to bottom. Everything a reader sees is in
 #      this section; nothing below "PAGE" needs editing.
-#   3. Run:  python3 gen_<module>_srs.py out.html
+#   3. Run:  python gen_<module>_srs.py out.html
 #      No libraries needed. Python 3.8+.
 #   4. The output is a page fragment (no <html> wrapper) ready for the Artifact
 #      platform. To open it as a local file, wrap it:
@@ -70,8 +70,6 @@ B = '→'                                   # arrow used in alternate and error 
 KIV = lambda t: t
 
 # ---------------------------------------------------------------- 1 Introduction
-PURPOSE = ('This document specifies the Sites module of Sentritec One: the sites, buildings and floors an '
-           'organisation controls, and the floor plans that show where each door is.')
 SCOPE_INTRO = ('<a href="#fig-1">Figure 1</a> shows how sites, buildings, floors and doors fit together '
                '(<a href="#br-01">BR-01</a>).')
 SCOPE = [
@@ -99,9 +97,7 @@ SCOPE_ELSEWHERE = [
 GLOSSARY = glossary()
 
 # ---------------------------------------------------------------- 2 System Overview
-PERSPECTIVE = ('Sentritec One is the web portal organisations use to manage access control. The Sites module is '
-               'where an admin records the organisation&rsquo;s sites, buildings and floors, and marks where each '
-               'door is on its floor plan.')
+LOCATION = ['User Admin Portal', 'Configuration', 'Sites']   # 2.1 Location: the side menu path
 OVERVIEW_SHOT = None
 ROLES = [
     ('User Admin', '<ul style="margin:0;padding-left:18px"><li>Adds, edits and deletes sites, buildings and floors</li>'

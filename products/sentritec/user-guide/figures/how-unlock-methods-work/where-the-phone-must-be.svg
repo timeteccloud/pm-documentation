@@ -1,0 +1,44 @@
+<svg class="cf" viewBox="0 0 660 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A Remote Unlock to a Tower A door is checked against the building's geofence and Wi-Fi networks, and the door opens only if the phone passes the checks that are turned on. A member of the exempt Facilities group skips those checks. Bluetooth Unlock, and a keycard, PIN or face at the reader, are never checked against them.">
+  <defs>
+    <marker id="cf-wp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="head" d="M0 0 10 5 0 10z"/></marker>
+  </defs>
+
+  <!-- Column headings -->
+  <text x="0" y="18" class="muted small">How the person unlocks</text>
+  <text x="345" y="18" text-anchor="middle" class="muted small">Checked while Geofencing or WiFi Networks is on</text>
+  <text x="600" y="18" text-anchor="middle" class="muted small">Tower A door</text>
+
+  <!-- Row 1: Remote Unlock -->
+  <text x="0" y="56" class="strong">Remote Unlock</text>
+  <text x="0" y="74" class="muted small">taps the padlock in the app</text>
+  <rect class="box" x="200" y="40" width="140" height="40" rx="8"/>
+  <text x="270" y="58" text-anchor="middle" class="small">Inside the</text>
+  <text x="270" y="73" text-anchor="middle" class="small">geofence?</text>
+  <rect class="box" x="350" y="40" width="140" height="40" rx="8"/>
+  <text x="420" y="58" text-anchor="middle" class="small">On the building's</text>
+  <text x="420" y="73" text-anchor="middle" class="small">Wi-Fi?</text>
+  <path class="arrow" d="M496 60H544" marker-end="url(#cf-wp)"/>
+  <rect class="opens" x="550" y="40" width="100" height="40" rx="8"/>
+  <text x="600" y="58" text-anchor="middle" class="on-brand small">Opens if</text>
+  <text x="600" y="73" text-anchor="middle" class="on-brand small">it passes</text>
+
+  <!-- Row 2: exempt -->
+  <text x="0" y="126" class="strong">Remote Unlock,</text>
+  <text x="0" y="144" class="muted small">exempt, such as Facilities</text>
+  <rect class="neutral" x="200" y="110" width="290" height="40" rx="8"/>
+  <text x="345" y="135" text-anchor="middle" class="muted">Skips the checks it is exempt from</text>
+  <path class="arrow" d="M496 130H544" marker-end="url(#cf-wp)"/>
+  <rect class="opens" x="550" y="110" width="100" height="40" rx="8"/>
+  <text x="600" y="135" text-anchor="middle" class="on-brand">Opens</text>
+
+  <!-- Row 3: not checked -->
+  <text x="0" y="196" class="strong">Bluetooth Unlock</text>
+  <text x="0" y="214" class="muted small">or a keycard, PIN or face</text>
+  <rect class="neutral" x="200" y="180" width="290" height="40" rx="8"/>
+  <text x="345" y="205" text-anchor="middle" class="muted">Never checked</text>
+  <path class="arrow" d="M496 200H544" marker-end="url(#cf-wp)"/>
+  <rect class="opens" x="550" y="180" width="100" height="40" rx="8"/>
+  <text x="600" y="205" text-anchor="middle" class="on-brand">Opens</text>
+
+  <text x="345" y="244" text-anchor="middle" class="muted small">The door still opens only if the person's access level allows it.</text>
+</svg>

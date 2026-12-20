@@ -164,7 +164,7 @@ colours follow the product's theme.
 
 - The bold label is not printed. A `>` line with no label is a Note.
 - A callout can hold paragraphs and a list. No callout inside a callout.
-- Which one to use: `content-types.md`.
+- Which one to use: `format-rules.md`, Callouts.
 
 ## Troubleshooting
 
@@ -180,9 +180,10 @@ followed by its two bullets:
 ```
 
 Each problem is a row with **+** that opens its **Cause** and **Solution**,
-shown as small grey labels beside their text (above it on a phone). A Solution can hold numbered steps. A printed or saved page shows every
-answer. A link to the Troubleshooting heading (`#troubleshooting`) lands on the
-panel. The layout of the entry is in `content-types.md`.
+shown as small grey labels beside their text (above it on a phone). A Solution
+can hold numbered steps. A printed or saved page shows every answer. A link to
+the Troubleshooting heading (`#troubleshooting`) lands on the list. The layout
+of the entry is in `format-rules.md`.
 
 ## Download cards
 

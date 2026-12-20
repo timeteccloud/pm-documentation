@@ -19,8 +19,8 @@ methods and the generator to copy are in the `write-srs` skill
 ```bash
 cp .claude/skills/write-srs/assets/template.py products/<product>/srs/gen_users_srs.py
 cd products/<product>/srs
-python3 gen_users_srs.py users-srs.html            # screenshots read from ui/
-python3 gen_users_srs.py users-srs.html --inline   # one self-contained file to send
+python gen_users_srs.py users-srs.html            # screenshots read from ui/
+python gen_users_srs.py users-srs.html --inline   # one self-contained file to send
 ```
 
 No dependencies. Python 3.8+. Fill in the DOCUMENT CONTENT block at the top of the

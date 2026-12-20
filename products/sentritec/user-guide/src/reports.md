@@ -1,13 +1,20 @@
 ---
-title: Reports
+title: Generate and Schedule Reports
 portal: User Admin Portal
 section: Monitoring and reports
 order: 3
 summary: Build a report on door events, users, devices or admin changes, download it, and have it emailed to admins on a schedule.
 permission: "**Reports**, under **Reports**"
+checked: live
 ---
 
-The **Reports** page builds a report on the **Generate Report** card and shows its first page as a preview. **History** opens the reports downloaded in the past 7 days. **Scheduled** opens the reports that run on their own and are emailed to admins.
+The **Reports** page builds reports on door events, users, devices and admin changes, to download or to email to admins on a schedule. It has three parts:
+
+- **Generate Report**: builds a report and shows a preview of its first page.
+- **History**: lists the reports downloaded in the past 7 days.
+- **Scheduled**: lists the reports that run automatically and are emailed to admins.
+
+## Report types
 
 Each report belongs to a module:
 
@@ -19,12 +26,14 @@ Each report belongs to a module:
 | **Users** | **User Summary Report** | Every user, with their email, role, access status and how many groups they are in |
 | **Users** | **User Activity Report** | Each user's events, how many were granted and denied, and their last activity |
 | **Users** | **Inactive Users Report** | Users who have access but no door event in the last 30 days |
-| **Users** | **Pre-Authorized Visitors Report** | Each visitor, with their host, purpose, site, expected time and status |
+| **Users** | **Pre-Authorized Guests Report** | Each guest, with their host, purpose, site, expected time and status |
 | **Devices** | **Device Status Report** | Every device, with its model, serial number, door, and whether it is online and assigned |
 | **Devices** | **Device Activity Summary** | Each device's events and its last event |
 | **Audit Log** | **Admin Audit Log** | Each change made in Sentritec One: time, user, module, action and detail |
 
 **User Summary Report**, **Inactive Users Report** and **Device Status Report** show how things are now, so they have no dates.
+
+**User Summary Report**, **User Activity Report** and **Inactive Users Report** list emails. They are hidden unless your role can see **Email address**, under **Privacy & Personal Info**.
 
 ## Generate Report
 
@@ -88,9 +97,18 @@ Download a report again when you need the same file, for example for another per
    *The Report History page opens.*
 2. On the report's row, click the **Download report** icon (an arrow pointing down).
 
+#### Troubleshooting
+
+**The message This report shows email addresses that your role cannot view. appears**
+- **Cause:** An admin whose role can see emails made the report, and your role cannot see **Email address**.
+- **Solution:** Generate the report again yourself. Its emails are hidden. See [Generate a report](#generate-a-report).
+
 ### Run a report again
 
 Run a report again when you need it with newer data. Its module, report type, name, filters and dates are filled in for you, so you can change only what you need.
+
+> **Important:** Prerequisites:
+> - Your role must include **Edit** on **Reports**, under **Reports**. Without it, the **More actions** icon does not appear.
 
 1. Go to **Reports › Reports**, then click **History**.
 2. On the report's row, click the **More actions** icon (three dots), then click **Re-run report**.
@@ -124,7 +142,7 @@ Add a schedule when admins need the same report regularly, for example the denie
 To schedule the report you are setting up on the **Generate Report** card, click **Schedule this instead** under **Report Preview**, before you click **Generate**. The **Add scheduled report** dialog opens with the report, its name and its filters filled in.
 
 > **Important:** Prerequisites:
-> - Each recipient must be an admin whose role includes **Export Data**, under **Reports**. Other people are not listed under **Recipients**. See [Admins and roles](manage-admins-and-roles.html).
+> - Each recipient must be an admin whose role includes **Export Data** and **View** on **Reports**, under **Reports**. Other people are not listed under **Recipients**. See [Manage Admins and Roles](manage-admins-and-roles.html).
 
 1. Go to **Reports › Reports**, then click **Scheduled**.
    *The Schedule Report page opens.*
@@ -135,13 +153,12 @@ To schedule the report you are setting up on the **Generate Report** card, click
    2. (Optional) In **Report name**, enter a name the recipients will recognise, for example `Finance & Legal denied access`. The email's subject ends with it.
    3. In **Time period**, select how far back each run looks, for example **Last 7 days**. It starts on **Last 30 days**. The period ends on the day the report runs.
    4. (Optional) For an **Access Events** report, select the **Result** and **Access Method** to include, for example **Denied**.
-   5. Click how often the report runs: **Daily**, **Weekly**, **Monthly** or **Yearly**. It starts on **Weekly**.
+   5. Click how often the report runs: **Daily**, **Weekly**, **Monthly** or **Yearly**. It starts on **Weekly**. **Never** saves the schedule without running it, and hides the day and time fields.
    6. For **Weekly**, click each day the report runs, for example **M** for Monday. Tuesday starts selected. For **Monthly**, select the **Day of month**. For **Yearly**, select the **Month** and **Day**. The days go up to the 28th, so the report runs every month.
-   7. In **Time of day**, enter when the report runs, for example `08:00`. It starts at `09:00`, in the timezone shown under the box.
+   7. In **Time of day**, enter when the report runs, for example `08:00`. It starts at `09:00`, in your organisation's timezone, shown under the box and set in **Settings › General**.
    8. Click **Select recipients**, then check each person who gets the email, for example **Muhammad Hafiz Ismail**. Enter part of a name or email to find someone. A schedule can have up to 50 recipients.
 4. Click **Save Schedule**.
-
-**Never** saves the schedule without running it.
+   *The schedule's **Status** is **Active**. A schedule set to **Never** shows **Paused** under **Frequency** and **Status**.*
 
 #### Troubleshooting
 
@@ -151,18 +168,18 @@ To schedule the report you are setting up on the **Generate Report** card, click
   - **Name is required**: **Report name** is empty.
   - **A weekly schedule needs 1 to 7 different days, …**: no day is selected.
   - **Choose 1 to 50 recipients**: no one is checked under **Recipients**, or more than 50 are. <!-- guide-style: ok -->
-  - **One or more recipients cannot download reports**: a person's role no longer includes **Export Data**.
+  - **One or more recipients cannot download reports**: a person's role no longer includes **Export Data**, or **View** on **Reports**.
 - **Solution:** Correct the dialog, then click **Save Schedule** again.
 
 **A person is not listed under Recipients**
 
-- **Cause:** The person is not an admin, or their role does not include **Export Data**, under **Reports**.
-- **Solution:** Ask your Full Access Admin to give the person a role with **Export Data**. See [Add an admin](manage-admins-and-roles.html#add-an-admin).
+- **Cause:** The person is not an admin, or their role does not include **Export Data** and **View** on **Reports**, under **Reports**.
+- **Solution:** Ask your Full Access Admin to give the person a role with both. See [Add an admin](manage-admins-and-roles.html#add-an-admin).
 
 **A recipient no longer gets the email**
 
-- **Cause:** The person's role no longer includes **Export Data**. Each run leaves out the recipients who cannot download reports.
-- **Solution:** Give the person a role with **Export Data** again, or edit the schedule and select another recipient.
+- **Cause:** The person's role no longer includes **Export Data**, or **View** on **Reports**. Each run leaves out the recipients who cannot download reports.
+- **Solution:** Give the person a role with both again, or edit the schedule and select another recipient.
 
 ### Edit a schedule
 

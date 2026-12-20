@@ -33,7 +33,7 @@ counts for a claim is set by principle 1, "Every statement has a source", in
 
 ## Example persona
 
-**Ali Rahman, a user in the Finance group.** Every example in every SRS uses him.
+**Ali Rahman, a user in the Finance group** (he/him). Every example in every SRS uses him.
 Do not invent other example names. Where a path involves two people of the same
 kind, Ali is the one acting.
 

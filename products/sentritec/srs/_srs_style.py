@@ -4,7 +4,7 @@ The style gate is shared by every product: toolkit/srs/srs_style.py.
 This file only points to it, under the name the confirmed SRSs' generators
 and _changelog.py import (`import _srs_style`). It adds nothing of its own:
 change the gate in the toolkit, and the banned words in
-_template/references/house-style.md.
+products/sentritec/house-style/srs.md.
 """
 import os
 import sys

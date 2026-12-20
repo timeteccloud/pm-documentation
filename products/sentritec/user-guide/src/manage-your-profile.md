@@ -1,22 +1,31 @@
 ---
-title: Your profile
+title: Change Your Password and Details
 portal: User Admin Portal
-section: Getting started
+section: Account and settings
 order: 4
-summary: Check and change your own account details, set or change the password you sign in with, and turn your notifications on or off.
+summary: Check and change your own account details, and set or change the password you sign in with.
+checked: live
 ---
 
 Your profile is the **My Profile** page, where you change your own account details and password.
 
-> **Important:** You need to be signed in to Sentritec One. See [Sign in to Sentritec One](sign-in-to-sentritec-one.html). If you do not have an account, ask your Full Access Admin to add you.
+> **Important:** You need to be signed in to Sentritec One. See [Sign In to Sentritec One](sign-in-to-sentritec-one.html). If you do not have an account, ask your Full Access Admin to add you.
 
-## Check your account
+## Your account
 
-### Open your profile
+### Change your account details
 
-Open your profile to check the details of your own admin account.
+Change your details when your name or work email changes. A new email is the one you sign in with from then on.
+
+> **Important:** **Organisation** is your organisation's name, not only yours. Changing it renames your organisation for every admin, and in the top bar.
 
 1. At the top right of any page, click your name, then click **My Profile**.
+2. On the **Account Details** card, click **Edit**.
+   *The details become fields. **Role** and **Timezone** are greyed out.*
+3. Change **Full Name**, **Email** or **Organisation**.
+4. Click **Save**.
+
+To leave without changing anything, click **Cancel**.
 
 The **Account Details** card shows:
 
@@ -34,21 +43,7 @@ The **Account Details** card shows:
 - **Cause:** Your Full Access Admin gives you your admin role.
 - **Solution:** Ask your Full Access Admin to change your admin role.
 
-### Change your account details
-
-Change your details when your name or work email changes. A new email is the one you sign in with from then on.
-
-> **Important:** **Organisation** is your organisation's name, not only yours. Changing it renames your organisation for every admin, and in the top bar.
-
-1. At the top right of any page, click your name, then click **My Profile**.
-2. On the **Account Details** card, click **Edit**.
-   *The details become fields. **Role** and **Timezone** are greyed out.*
-3. Change **Full Name**, **Email** or **Organisation**.
-4. Click **Save**.
-
-To leave without changing anything, click **Cancel**.
-
-## Look after your password
+## Manage your password
 
 ### Change your password
 
@@ -93,11 +88,3 @@ Set a password if you have always signed in with an email link or with SSO. You 
 > **Note:** To stop the **Set password** reminder without setting a password, click the × beside it in the menu.
 
 **Next:** sign in with your password next time. See [Sign in with password](sign-in-to-sentritec-one.html#sign-in-with-password).
-
-## Turn notifications on or off
-
-The **Notifications** card on the left of your profile has two switches: **Email Alerts** (access events and alarms) and **System Notices** (updates and maintenance).
-
-1. At the top right of any page, click your name, then click **My Profile**.
-2. Under **Notifications**, turn **Email Alerts** or **System Notices** on or off.
-   *The change is kept straight away. There is no Save button.*

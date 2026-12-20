@@ -19,7 +19,7 @@ prototype). Read the code on the branches named in `product.yml`, pulled first.
 
 | App | Repo (folder) | Where to look |
 | --- | --- | --- |
-| Sentritec One, User Admin Portal | `sentritec-web` (branch master) | `web-portal/src/pages/admin/` for the pages, `web-portal/src/components/admin/` for dialogs and wizards, `web-portal/src/components/layout/` for the side menu and top bar, `web-portal/src/App.tsx` for routes. `TimeTec.IoT.Platform.Frontend/` is the old Vue app: ignore it. |
+| Sentritec One, User Admin Portal | `sentritec-web` (branch master) | `web-portal/admin/pages/` for the pages, `web-portal/admin/components/` for dialogs and wizards, `web-portal/admin/components/layout/` and `web-portal/shared/components/layout/` for the side menu and top bar, `web-portal/admin/App.tsx` for routes, `web-portal/shared/` for pages and parts shared with the other portals (profile, reports, permissions), `web-portal/src/pages/auth/` for sign-in and password pages. |
 | Sentritec Pass (mobile) | `sentritec-mobile` (branch main) | `lib/v2/` (current app; `lib/v1/` is old). Screen text, letter for letter: `lib/v2/l10n/app_en.arb`. |
 
 Where the real product and the prototype differ, the guide follows the real
@@ -52,6 +52,7 @@ Added to the shared table in the style guide:
 | Use | Not |
 | --- | --- |
 | the Sentritec Pass app | the app, the mobile app |
+| guest | visitor |
 | SSO | single sign-on |
 | who can access a door, has access to | who can open a door, who opens (for permission; "open" stays for the act: "a keycard that opens the door") |
 
@@ -64,11 +65,23 @@ do, not by module name.
 | Section | Guides about |
 | --- | --- |
 | Getting started | Signing in, finding your way round, the first setup tasks in order, your own profile |
-| Managing people | Users, user groups, admins and roles |
-| Sites and devices | Sites, buildings, floors and devices |
-| Doors and access | Doors, access levels, schedules, temporary keys, lockdowns |
-| Monitoring and reports | Monitoring, access logs, roll call, audit trail |
-| Account and settings | Organisation settings |
+| Configuration | Making Sentritec One match the building, set up once and changed only when the building or its hardware changes: sites, buildings and floors; devices and what is wired to them; doors; and how doors can be unlocked, including the limits on phone unlocking |
+| Users and credentials | Who the people are and what they open doors with: users, user groups, credentials; and, for the people who hold it, the Sentritec Pass app |
+| Access control | Which doors people can open, and when: access levels, door schedules and exceptions, holidays, temporary keys, unlocking a door from Sentritec One |
+| Emergency response | What to do when something goes wrong: lockdowns, roll calls, door alarms |
+| Monitoring and reports | What happened: event log, reports and audit trail |
+| Integrations | Beta features that connect Sentritec One to other services: space management and alert integration |
+| Account and settings | Who runs Sentritec One: organisation settings, admins and roles |
+| Security | How people sign in: single sign-on and SCIM provisioning |
+
+To place a page, first ask whether it is about Sentritec One as a whole (signing
+in, the organisation, admins, single sign-on) or about doors and access. Then
+pick the section by the job the reader is doing, not by where the screen sits in
+the portal's menu. **Mobile Restriction** sits under **Settings**, but it decides
+how doors unlock, so it belongs in Configuration.
+
+A page that could sit in two sections goes where most readers would look first,
+and the other section links to it.
 
 ## Banned words
 

@@ -1,7 +1,7 @@
 ---
-title: Set up floors and floor plans
+title: Set Up Floors and Floor Plans
 portal: User Admin Portal
-section: Sites and devices
+section: Configuration
 parent: manage-sites-buildings-and-floors
 order: 2
 summary: Add the floors of a building and pin each door on its floor plan.
@@ -71,7 +71,7 @@ Edit one floor when you need to rename it, change its tag, or upload, replace or
 Place doors on a floor plan once the floor's doors are added, so anyone looking at the plan can find each one. A pin keeps its place if you replace the plan.
 
 > **Important:** Prerequisites:
-> - The doors must already be on this floor. A door is added, and marked as an emergency exit, on the **Doors / Access Levels** page. See [Doors and access levels](manage-doors-and-access-levels.html).
+> - The doors must already be on this floor. A door is added, and marked as an emergency exit, on the **Doors / Access Levels** page. See [Doors](manage-doors-and-access-levels.html).
 
 1. Go to **Sites**, then select the building and its floor, for example **Tower A** and **Level 8 — HR & People Ops**.
 2. Click **Manage doors**, at the top left of the floor plan. It is also in the floor's **More actions** menu.

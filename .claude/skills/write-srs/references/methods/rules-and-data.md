@@ -80,7 +80,7 @@ repeat them.
   `True / False`.
 - Every combination in exactly one row. `Any` merges rows, never `—`. One outcome
   per cell.
-- Every row has a source. An undecided row says `Not yet settled` and who settles it.
+- Every row has a source. An undecided row says `Not yet settled`.
 - Most common case first, `Not yet settled` rows last.
 - A missing or unknown input (reader offline, no schedule) gets its own row.
 - Inputs from several modules → the table is stated once, in the document that
@@ -109,7 +109,7 @@ Only the rules this method adds to the principles.
   **Use:** one `Module` row, default `Enabled`, whose rules list the modules and say what a disabled module does **Not:** a `Module` row and a separate `Module enabled — Yes / No` row
 - A status gives its consequence and says what it does not change.
   **Use:** `App Access does not change Status: a user whose app access is revoked after signing in remains Active.`
-- An undecided rule says `Not yet settled` and names who settles it. Never a guess that reads as a decision.
+- An undecided rule says `Not yet settled` and what is undecided. Never a guess that reads as a decision.
 
 ## Done when
 

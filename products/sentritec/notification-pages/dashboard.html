@@ -108,6 +108,8 @@ table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}
 tr>:first-child{border-left:0}tr>:last-child{border-right:0}thead th{border-top:0}tbody tr:last-child td{border-bottom:0}
 th{background:#f3f4f6;color:var(--muted);font-weight:400}
+/* A long code value (an address, a key) wraps in its cell instead of widening the column. */
+td code{overflow-wrap:anywhere}
 .toc{font-size:13.5px}
 .rail,.side{scrollbar-width:thin;scrollbar-color:transparent transparent}
 .rail:hover,.side:hover{scrollbar-color:#cfd3da transparent}
@@ -443,7 +445,7 @@ if(gal&&e.key==='ArrowLeft')openAt(gi-1);
 </div>
 <div class="otus-pop" id="otus-pop" hidden><p>Past chats appear here.</p></div></div>
 <div class="otus-body" id="otus-body">
-<div class="otus-qs"><button type="button" class="otus-q">How do I add a user and give them a keycard?</button><button type="button" class="otus-q">How do I set the hours a door unlocks on its own?</button><button type="button" class="otus-q">How do I give a visitor a temporary key?</button></div>
+<div class="otus-qs"><button type="button" class="otus-q">How do I add a user and give them a keycard?</button><button type="button" class="otus-q">How do I set the hours a door unlocks on its own?</button><button type="button" class="otus-q">How do I give a guest a temporary key?</button></div>
 </div>
 <form class="otus-ask" id="otus-form"><textarea id="otus-input" rows="2" placeholder="Ask, search, or explain…" aria-label="Ask Otus"></textarea>
 <div class="otus-foot"><span><kbd>Ctrl</kbd><kbd>I</kbd> to open or close</span><button type="submit" class="otus-send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button></div></form>

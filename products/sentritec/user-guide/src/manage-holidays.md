@@ -1,7 +1,7 @@
 ---
-title: Holidays
+title: Manage Holiday Calendars
 portal: User Admin Portal
-section: Doors and access
+section: Access control
 parent: manage-schedules
 order: 4
 summary: Keep the holiday calendars that door exceptions can follow.
@@ -9,7 +9,7 @@ permission: Schedules
 checked: live
 ---
 
-The **Holidays** tab shows one holiday calendar for one year. Select the calendar and the year in the two lists above the table. Click **Year** to see the twelve months with each holiday marked, and **List** to go back to the table.
+The **Holidays** tab shows one holiday calendar for one year, selected in the two lists above the table. Click **Year** to see the twelve months with each holiday marked, or **List** for the table.
 
 > **Important:** Prerequisites:
 > - Your admin role must include **Edit** on **Door Exceptions & Holidays**, under **Schedules**. Otherwise **Add Holiday**, **Import Calendar**, **+ New Calendar** and the icons on each row do not appear. The switches under **Status** are greyed out.

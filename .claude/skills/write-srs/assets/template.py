@@ -27,7 +27,7 @@ import srs_engine
 #   1. Copy this file and rename it, e.g. gen_users_srs.py.
 #   2. Fill in the blocks below, top to bottom. Everything a reader sees is in
 #      this section; nothing below "PAGE" needs editing.
-#   3. Run:  python3 gen_<module>_srs.py out.html
+#   3. Run:  python gen_<module>_srs.py out.html
 #      No libraries needed. Python 3.8+.
 #   4. The output is a page fragment (no <html> wrapper) ready for the Artifact
 #      platform. To open it as a local file, wrap it:
@@ -73,11 +73,16 @@ B = '→'                                   # arrow used in alternate and error 
 KIV = lambda t: t
 
 # ---------------------------------------------------------------- 1 Introduction
-PURPOSE = ('[ This document specifies ... \u2014 name the module, what a reader sees, and what each part does. One sentence. ]')
+MODULE_PURPOSE = ('[ To ... \u2014 start with "To", say why the module exists and for whom. One sentence. ]')
 SCOPE = [
     '[ What this document specifies: the screens, the parts of each screen, and the result of each action. ]',
     '[ Anything outside the module that this document still defines, e.g. an indicator in the top bar. ]',
     '[ Add a line for anything deliberately left out, if that needs saying. ]',
+]
+# 1.3 Related documents: the SRSs and concept pages this one builds on, each
+# linked, with what it takes from them. Leave the list empty when there are none.
+RELATED = [
+    '<a href="[ page ].html">[ Other SRS ]</a>: [ what this document takes from it ]',
 ]
 # One glossary for every SRS of the product: srs/_glossary.py (a new product
 # starts it from .claude/skills/write-srs/assets/_glossary.example.py). Add a term there, not here.
@@ -85,8 +90,9 @@ from _glossary import glossary
 GLOSSARY = glossary()
 
 # ---------------------------------------------------------------- 2 System Overview
-PERSPECTIVE = ('[ One short paragraph: what the product is, where this module belongs in it, and what '
-               'the module is for. Two sentences at most. ]')
+# 2.1 Location: the path from the portal to the module's page, each name as
+# the side menu spells it, e.g. ['User Admin Portal', 'Configuration', 'Sites'].
+LOCATION = ['[ Portal ]', '[ Side menu section ]', '[ Page ]']
 OVERVIEW_SHOT = None          # e.g. ('overview.webp', 'The module at a glance', 'wide') — or None
 ROLES = [
     ('[ Role ]', '[ What this role does in this module, and anything it may not do. ]'),
@@ -95,7 +101,7 @@ CONSTRAINTS = [
     '[ Where it runs: web, app, or both. ]',
     '[ Hard limits: levels, sizes, supported browsers or hardware. ]',
     '[ What is fixed for this release. ]',
-    '[ An assumption still to be confirmed — name what is undecided and who settles it. ]',
+    '[ An assumption still to be confirmed — name what is undecided. ]',
 ]
 
 # ---------------------------------------------------------------- 3 Module Specification
@@ -117,15 +123,38 @@ MODULE_INTRO = (
 # relationship with real demo-data names (the house style's example person,
 # a real group or place), never a screen mock-up. Draw it in
 # products/<product>/srs/_concept_figures.py with the
-# shared helpers so every SRS matches: ink #191919 icons, indigo #8389B5
+# shared helpers so every SRS matches: ink #191919 icons, the product's colour (C["chrome_soft"]) for
 # containers, grey #CFCBC2 arrows, IBM Plex Mono column labels
 # (letter-spacing 2). Captions are plain text (they are escaped): write &,
 # not &amp;. The build warns when the list is empty.
 CONCEPT_FIGURES = [
-    # ('<svg viewBox="0 0 720 300" ...>...</svg>', 'what the figure shows'),
+    # A placeholder: replace it with the module's own figure, drawn with the
+    # helpers in products/<product>/srs/_concept_figures.py.
+    ('<svg viewBox="0 0 720 260" xmlns="http://www.w3.org/2000/svg" role="img" '
+     'aria-label="[ One sentence saying what the figure shows ]" font-family="IBM Plex Sans, sans-serif" '
+     'style="min-width:0">'
+     '<g font-family="IBM Plex Mono, monospace" font-size="12" letter-spacing="2" fill="#6E6B66" text-anchor="middle">'
+     '<text x="90" y="30">[ WHO ]</text><text x="360" y="30">[ WHAT ]</text><text x="610" y="30">[ WHAT IT REACHES ]</text></g>'
+     '<circle cx="90" cy="112" r="11" fill="#191919"/><path d="M73 148 a17 17 0 0 1 34 0 z" fill="#191919"/>'
+     '<text x="90" y="172" text-anchor="middle" font-size="13" font-weight="600" fill="#191919">[ Person ]</text>'
+     '<path d="M130 130 H272" stroke="#CFCBC2" stroke-width="2"/>'
+     '<text x="200" y="120" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" '
+     'letter-spacing="1.5" fill="#6E6B66">[ HAS ]</text>'
+     f'<rect x="272" y="104" width="176" height="52" rx="8" fill="#fff" stroke="{C["chrome_soft"]}" stroke-width="2"/>'
+     '<text x="360" y="127" text-anchor="middle" font-size="13" fill="#191919">[ The thing ]</text>'
+     '<text x="360" y="145" text-anchor="middle" font-size="11" fill="#6E6B66">[ what it is, in a few words ]</text>'
+     '<g stroke="#CFCBC2" stroke-width="2" fill="none"><path d="M448 130 L540 72"/><path d="M448 130 L540 130"/>'
+     '<path d="M448 130 L540 188"/></g>'
+     '<text x="476" y="74" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" '
+     'letter-spacing="1.5" fill="#6E6B66">[ GIVES ]</text>'
+     '<g fill="#fff" stroke="#191919" stroke-width="2"><rect x="540" y="52" width="140" height="40" rx="6"/>'
+     '<rect x="540" y="110" width="140" height="40" rx="6"/><rect x="540" y="168" width="140" height="40" rx="6"/></g>'
+     '<g font-size="12.5" fill="#191919" text-anchor="middle"><text x="610" y="77">[ One ]</text>'
+     '<text x="610" y="135">[ Two ]</text><text x="610" y="193">[ Three ]</text></g>'
+     '<text x="610" y="232" text-anchor="middle" font-size="14" fill="#6E6B66">…</text></svg>',
+     '[ What the figure shows ]'),
 ]
-MODULE_PURPOSE = ('[ To ... \u2014 start with "To", say what the module gives whom. One sentence. ]')
-_ul = lambda items: '<ul>' + ''.join(f'<li>{x}</li>' for x in items) + '</ul>'
+_ul =lambda items: '<ul>' + ''.join(f'<li>{x}</li>' for x in items) + '</ul>'
 ACTORS = [
     ('[ Role ]', 'View', '[ What they can see. ]'),
     ('[ Role ]', 'Create / edit', '[ What they can change. ]'),

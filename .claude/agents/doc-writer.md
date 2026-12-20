@@ -42,7 +42,7 @@ A task that covers both document types is two jobs: do each with its own skill a
 
 Read only the skill for the job's document type, in full, every time. It is the only copy of the rules; do not work from memory.
 
-- **SRS**: `.claude/skills/write-srs/references/writing-rules.md`, the house style, `.claude/skills/write-srs/SKILL.md`, the methods for the parts you are writing (its "Which method" table) and the reference FR named in the house style. Then decide the flow (A: module built, B: editing an existing SRS, C: module not built) and say it in your first line.
+- **SRS**: `.claude/skills/write-srs/references/writing-rules.md`, the house style, `.claude/skills/write-srs/SKILL.md`, the references and methods for the parts you are writing (its Files table) and the reference FR named in the house style. Then decide the flow (A: module built, B: editing an existing SRS, C: module not built) and say it in your first line.
 - **User guide**: `.claude/skills/write-user-guide/SKILL.md`, then each reference file when its workflow step names it, and any existing guide in `products/<product>/user-guide/src/` to match its tone. Then name, in your first line, the side menu page, its tasks, its portal and the role of the reader.
 
 ## Hard limits
@@ -57,7 +57,7 @@ Read only the skill for the job's document type, in full, every time. It is the 
 
 ## Write or update
 
-- **SRS**: follow "Which flow are you in?", the build steps and "Before you deliver" in `write-srs/SKILL.md`. For a confirmed SRS the task names, follow its "Revision history" section, and list each revision note under **Done**.
+- **SRS**: follow "Which flow are you in?", the build steps and "Before you deliver" in `write-srs/SKILL.md`. For a confirmed SRS the task names, follow "Revision history of a confirmed SRS" in `write-srs/references/generator.md` and "Revision notes" in its `writing-rules.md`, and list each revision note under **Done**.
 - **User guide**: follow the workflow in `write-user-guide/SKILL.md`, steps 1 to 8, including "Before you hand over".
 
 ## Apply findings

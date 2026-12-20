@@ -1,16 +1,15 @@
 ---
-title: Event log
+title: Search the Event Log
 portal: User Admin Portal
 section: Monitoring and reports
 order: 2
 summary: Find who was let in or refused at a door and when, see the reader's photo, and export the events to a CSV file.
+checked: live
 permission: "**Event Log**, under **Reports**"
-hatnote: Looking for who changed something in Sentritec One? See [Review the audit trail](review-the-audit-trail.html).
+hatnote: Looking for who changed something in Sentritec One? See [Review the Audit Trail](review-the-audit-trail.html).
 ---
 
-The **Event Log** page lists every door event: when it happened, the event, the person, and the site, building and door. An event that ends in **Unlock**, such as **Face Unlock**, let the person in. One that ends in **Denied**, such as **Card Denied**, refused them.
-
-The page opens on the last 7 days, newest first, 15 events to a page. While the date range runs to now, new events appear on their own. They stop if you go to another page or sort the list.
+The **Event Log** page lists every door event: when it happened, the event, the person, and the site, building and door.
 
 ## Check the event log
 
@@ -19,6 +18,7 @@ The page opens on the last 7 days, newest first, 15 events to a page. While the 
 Find an event when you need to know who went through a door, or who was refused.
 
 1. Go to **Reports › Event Log**.
+   *The list shows the last 7 days, newest first, 15 events to a page.*
 2. (Optional) To change the dates, click the date range under **Timestamp**, then do one of the following:
    - Select a quick range, such as **Last 24 hours** or **Last 30 days**.
    - Select the first and last day on the calendar, change **Start time** and **End time** if needed, then click **Apply**.
@@ -36,6 +36,10 @@ Find an event when you need to know who went through a door, or who was refused.
 
 4. (Optional) To sort the list, click a column heading. Click it again to reverse the order, and a third time to go back to newest first.
 5. To see more events, click **›** at the bottom right of the list, or enter a page number in **Go to**. To show more events on a page, select a number at the bottom left: **25**, **50**, **100** or **200**.
+
+An event that ends in **Unlock**, such as **Face Unlock**, let the person in. One that ends in **Denied**, such as **Card Denied**, refused them.
+
+While the date range runs to now, new events appear on their own. They stop if you go to another page or sort the list.
 
 A pale amber row marks a person refused three or more times within 10 minutes. Only the events on the page you are looking at are counted.
 
@@ -75,7 +79,7 @@ Export the event log when you need the events outside Sentritec One, for example
 
 1. Go to **Reports › Event Log**.
 2. Set the date range and the filters for the events you need. See [Find an event](#find-an-event).
-3. Click **Export CSV**, at the top right of the list.
+3. Click **Export CSV**, at the top right of the page, beside the **Event Log** title.
    *A file named after the date range downloads, for example `event-log-2026-12-08-to-2026-12-14.csv`.*
 
 **Export CSV** is greyed out while the list has no events.

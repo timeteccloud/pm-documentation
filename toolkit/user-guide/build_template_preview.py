@@ -3,12 +3,12 @@
 Build the write-user-guide skill's assets/template-preview.html: what the
 guide template (assets/template.md) looks like once built.
 
-    python toolkit/user-guide/build_template_preview.py [products/<product>]
+    python toolkit/user-guide/build_template_preview.py
 
-The template is built by the real guide builder, in a temporary copy of the
-product (its settings and house style only; default products/sentritec), so
-the preview shows the product's colour and the current look. The template's
-example screenshot does not exist, so a grey placeholder stands in for it.
+The template is built by the real guide builder, in a temporary neutral
+product (a placeholder logo, no product's name or colour), so the preview shows the current
+look and nothing of any one product. The template's example screenshot does
+not exist, so a grey placeholder stands in for it.
 Every image is embedded, so the page opens on its own. Run it again after a
 change to the template, the builder or user-guide.css.
 """
@@ -25,6 +25,8 @@ HERE = Path(__file__).resolve().parent                    # toolkit/user-guide
 REPO = HERE.parents[1]
 SKILL = REPO / '.claude' / 'skills' / 'write-user-guide' / 'assets'
 SLUG = 'template-preview'
+sys.path.insert(0, str(REPO / 'toolkit'))
+import preview_product  # noqa: E402  the neutral product both previews use
 
 
 def placeholder(width=1200, height=640):
@@ -41,17 +43,18 @@ def placeholder(width=1200, height=640):
 
 
 def main():
-    product = Path(sys.argv[1] if len(sys.argv) > 1 else REPO / 'products' / 'sentritec').resolve()
     template = (SKILL / 'template.md').read_text(encoding='utf-8')
     work = Path(tempfile.mkdtemp(prefix='guide-preview-'))
     try:
-        demo = work / 'products' / product.name
+        demo = work / 'products' / 'product'
         guide = demo / 'user-guide'
         (guide / 'src').mkdir(parents=True)
-        shutil.copy(product / 'product.yml', demo / 'product.yml')
-        if (product / 'house-style').is_dir():
-            shutil.copytree(product / 'house-style', demo / 'house-style')
-        (guide / 'src' / f'{SLUG}.md').write_text(template, encoding='utf-8')
+        # A neutral product, not a real one (toolkit/preview_product.py).
+        preview_product.make(demo)
+        # A template is never checked in the live app; the preview leaves out the
+        # Not checked label so the page reads like a finished guide.
+        shown = template.replace('\n---\n', '\nchecked: live\n---\n', 1)
+        (guide / 'src' / f'{SLUG}.md').write_text(shown, encoding='utf-8')
         for src in re.findall(r'!\[[^\]]*\]\(([^)\s]+)\)', template):
             shot = guide / src
             shot.parent.mkdir(parents=True, exist_ok=True)

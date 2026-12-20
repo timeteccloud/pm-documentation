@@ -26,7 +26,7 @@ from _glossary import glossary
 #   1. Copy this file and rename it, e.g. gen_users_srs.py.
 #   2. Fill in the blocks below, top to bottom. Everything a reader sees is in
 #      this section; nothing below "PAGE" needs editing.
-#   3. Run:  python3 gen_<module>_srs.py out.html
+#   3. Run:  python gen_<module>_srs.py out.html
 #      No libraries needed. Python 3.8+.
 #   4. The output is a page fragment (no <html> wrapper) ready for the Artifact
 #      platform. To open it as a local file, wrap it:
@@ -44,8 +44,7 @@ from _glossary import glossary
 #   * FR IDs: FR-01, FR-02 … Rule IDs are numbered automatically: BR-01, BR-02 …
 #   * Plain product language. A few technical words are fine (filter, pop-up,
 #     tooltip, scope) — put them in the GLOSSARY.
-#   * 1.1 Purpose starts "This document specifies ..." — what the document covers.
-#     3.1 Purpose starts "To ..." — what the module is for. One sentence each.
+#   * 1.1 Purpose starts "To ..." — why the module exists and for whom. One sentence.
 #   * Anything not yet decided is written as ordinary prose, naming what is
 #     undecided and who decides it. There is no highlight or badge for it.
 #   * Write behaviour, not implementation. No file paths, no URLs, no code names.
@@ -269,8 +268,6 @@ B = '→'
 KIV = lambda t: t
 
 # ---------------------------------------------------------------- 1 Introduction
-PURPOSE = ('This document specifies the Doors / Access Levels module of Sentritec One, where the admin manages and unlocks doors and '
-           'sets which users may open them. The admin also prepares lockdowns, which list the doors to lock during an incident.')
 SCOPE = [
     '<b>Doors:</b> the Doors tab and a door’s own page; adding, editing and deleting a door; unlocking doors from the portal.',
     '<b>Access levels:</b> the Access Levels tab and creating an access level.',
@@ -280,9 +277,7 @@ SCOPE = [
 GLOSSARY = glossary()
 
 # ---------------------------------------------------------------- 2 System Overview
-PERSPECTIVE = ('Sentritec One is the web portal organisations use to manage access control. On the Doors / '
-               'Access Levels page, the admin manages the doors, the access levels that determine which users may open them, and the '
-               'lockdown scenarios prepared for an incident.')
+LOCATION = ['User Admin Portal', 'Access Control', 'Doors / Access Levels']   # 2.1 Location: the side menu path
 OVERVIEW_SHOT = None
 from _concept_figures import doors_figures
 CONCEPT_FIGURES = doors_figures()

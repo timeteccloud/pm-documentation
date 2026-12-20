@@ -1,7 +1,7 @@
 ---
-title: Add users
+title: Add Users
 portal: User Admin Portal
-section: Managing people
+section: Users and credentials
 parent: manage-users-and-user-groups
 order: 1
 summary: Add people one at a time, or many at once from a CSV file.
@@ -21,15 +21,16 @@ Add a user when a new person needs to get through your doors. They can access do
 2. In the **Add User** dialog:
    1. Enter the person's **First Name**, **Last Name** and **Email**, for example `Ali`, `Rahman` and `ali.rahman@example.com`.
    2. (Optional) In **User Groups**, select each group the person belongs to, for example **Finance**. Each group you select appears below the field.
-   3. (Optional) To give the person access for a set period only, check **Set validity period**. **Start date** is filled in with today; change it to start on a later day. Then enter the last day in **End date**.
+   3. (Optional) To give the person access for a set period only, check **Set validity period**. **Start date** is filled in with today; change it to start on a later day. Then enter the last day in **End date**. Access starts and ends at midnight in your organisation's timezone, set in **Settings › General**.
    4. (Optional) To make the person an admin, check **Assign as admin**, then select their **Role**. The message the person gets appears under **Role**. Not sure which role to give? See [See what a role allows](manage-admins-and-roles.html#see-what-a-role-allows).
    5. (Optional) To email the person their invitation to the Sentritec Pass app now, check **Send invitation mailer now**. You can also [send it later](look-after-users.html#send-an-invitation).
 
    ![The Add User dialog filled in for Ali Rahman, with the Finance group selected](ui/manage-users-and-user-groups/add-a-user/02-add-user-dialog.webp)
 
 3. Click **Create**.
+   *The person appears in the user list. If you checked **Send invitation mailer now**, their **Status** changes from **Not invited** to **Pending** once the email is sent.*
 
-**Next:** give the person a credential, such as a keycard. See [Give a user a credential](give-users-credentials.html#give-a-user-a-credential).
+**Next:** give the person a credential, such as a keycard. See [Credentials](give-users-credentials.html).
 
 ### Troubleshooting
 
@@ -89,18 +90,20 @@ Import users when you have many people to add at once. Each row of the file beco
 5. Click **Next**.
    *Step 2 of 4 — Configure appears.*
    1. (Optional) To update people who are already users, turn on **Overwrite existing users**. A row matches a user by external ID or email. The file's user groups are added to the person's groups; no group is removed, and credentials do not change.
-   2. Under **Send invitation mailer**, select who receives the invitation to the Sentritec Pass app:
+   2. Under **Send invitation mailer**, select who receives the invitation to the Sentritec Pass app. Unless your role can change **Mobile App**, only **Don't send invitations** can be selected:
       - **Send to all users in the CSV**
       - **Send to new users only**
       - **Don't send invitations**, which is selected at first. You can [invite people later](look-after-users.html#send-an-invitation).
 
 6. Click **Next**.
    *Step 3 of 4 — Review Rows appears. If some rows cannot be imported, a message says how many, and the list shows each problem with its **Column**, **Value** and **Reason**.*
+
+   ![Step 3 of 4 — Review Rows, with one row not imported because its group Finanse does not exist](ui/manage-users-and-user-groups/import-users-from-a-csv-file/06-review-rows.webp)
 7. Click **Create**.
    *Step 4 of 4 — Import shows how many users were imported, and how many failed.*
 8. Click **Done**.
 
-**Next:** give the users credentials. See [Import credentials from a CSV file](give-users-credentials.html#import-credentials-from-a-csv-file).
+**Next:** give the users credentials. See [Import credentials from a CSV file](give-credentials-to-many-users.html#import-credentials-from-a-csv-file).
 
 ### Troubleshooting
 
@@ -133,4 +136,4 @@ Import users when you have many people to add at once. Each row of the file beco
 
 **The dialog shows Import needs email visibility**
 - **Cause:** Your admin role cannot see email addresses. The import matches people by email, so it cannot run.
-- **Solution:** Ask your Full Access Admin to let your role see **Email address**.
+- **Solution:** Ask your Full Access Admin to allow your role to see **Email address**.

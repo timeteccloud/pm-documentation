@@ -27,7 +27,7 @@ from _last_updated import TOKEN as LAST_UPDATED   # the generator fills in the d
 BYLINE = 'Prepared (by Siti Aisyah) 01/10/2026; Last Updated ' + LAST_UPDATED
 
 
-# Every SRS shares one glossary — see docs/srs/_glossary.py.
+# Every SRS shares one glossary — see _glossary.py.
 GLOSSARY = glossary()
 
 

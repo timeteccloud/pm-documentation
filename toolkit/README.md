@@ -22,6 +22,7 @@ from are in the skills that use them (`.claude/skills/<skill>/references/` and
 | `screenshots/capture.py` | Takes real screenshots with headless Chrome, crops them and saves them as WebP, for both SRSs and user guides. A product keeps only its list of shots. | `sources` (it shoots a build of the prototype) |
 | `srs/srs_engine.py`, `srs/srs_page.py` | The SRS diagram engine and page shell. A product's SRS generator holds only its document and ends with `srs_engine.build(globals())`. Used by draft SRSs; confirmed SRSs keep their own copy until they are next revised. | — |
 | `srs/changelog.py`, `srs/last_updated.py` | The revision history of a confirmed SRS (it stops an unlogged change), and the Last Updated date in each SRS byline. | — |
+| `srs/build_template_preview.py` | Builds the write-srs skill's `assets/template-preview.html` from its template, with the current page shell, so it matches the SRSs in the hub. | — |
 | `srs/srs_style.py` | The SRS style gate: stops a generator writing the page while a banned word from the product's `house-style/srs.md` is in it. | — |
 | `srs/build_skill_zip.py` | Packs the `write-srs` skill, a product's house style and this SRS code into a zip for another Claude account. | — |
 | `product.example.yml` | The starter `product.yml` for a new product, every key explained. | — |

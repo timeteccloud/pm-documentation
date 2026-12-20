@@ -1,5 +1,5 @@
 ---
-title: Admins and roles
+title: Manage Admins and Roles
 portal: User Admin Portal
 section: Account and settings
 order: 3
@@ -8,11 +8,14 @@ permission: "**Admins** and **Roles & Permissions**, under **Settings**"
 checked: live
 ---
 
-The **Admins & Roles** page has two tabs. **Roles & Permissions** lists the admin roles and what each one allows. **Admins** lists the people who can sign in to Sentritec One, with their role.
+The **Admins & Roles** page has two tabs:
 
-Your organisation starts with four roles: **Full Access Admin**, **Manager**, **Site Admin** and **Auditor**. **Full Access Admin** has every permission. Its permissions cannot be changed, and it cannot be deleted.
+- **Roles & Permissions**: lists the admin roles and what each one allows.
+- **Admins**: lists the people who can sign in to Sentritec One, with their role.
 
 ## Manage roles
+
+Your organisation starts with four roles: **Full Access Admin**, **Manager**, **Site Admin** and **Auditor**. **Full Access Admin** has every permission. It cannot be changed or deleted.
 
 ### See what a role allows
 
@@ -29,12 +32,30 @@ Check a role before you give it to someone, or when an admin cannot open a page 
 
 ### Create a role
 
-Create a role when none of the roles fits a job. For example, a facilities team looks after devices and door schedules, but not users. Then give the role to the people who do that job. See [Add an admin](#add-an-admin).
+Create a role when none of the roles fits a job. For example, a facilities team looks after devices and door schedules, but not users.
 
-What each checkbox allows:
+> **Important:** You can give a role only the permissions your own role has. The others are greyed out. A Full Access Admin can give every permission.
+
+1. Go to **Settings › Admins & Roles › Roles & Permissions**, then click **New Role**.
+   *The New Role dialog opens with every permission checked.*
+2. In the **New Role** dialog:
+   1. In **Role Name**, enter a name for the job, for example `Facilities Manager`.
+   2. Under **Modules**, turn off each module the role does not need, for example **Users**.
+   3. For each module left on, click the arrow at the end of its row. Then uncheck each **View** or **Edit** the role does not need, for example **Edit** on **Doors**. See [What each checkbox allows](#what-each-checkbox-allows).
+   4. Click **Privacy & Personal Info**, then uncheck each detail the role must not see or change.
+
+   ![The New Role dialog for Facilities Manager, with Devices turned on and expanded at 6 of 6 permissions, and Organization and Users turned off](ui/manage-admins-and-roles/create-a-role/02-new-role-dialog.webp)
+
+3. Click **Create**.
+
+When the role needs only a few permissions, click **Disable All** first. Every permission is unchecked, under **Privacy & Personal Info** too. Then turn on each module the role needs, open it and check its permissions. A module you turn on after **Disable All** starts with none checked.
+
+#### What each checkbox allows
 
 - **View** opens the page and shows what is on it. **Edit** adds, changes and deletes there. Checking **Edit** also checks **View**.
 - A permission with only an **Edit** box is an action, such as **Reboot Device**. One with only a **View** box can only be read, such as **Audit Trail**.
+- Unchecking the last permission of a module turns the module off. **Modules** counts only the modules that grant something.
+- Some permissions need another one first, such as **Remote Unlock (Web Portal)**, which needs **View** on **Doors**. Until the role has it, their boxes are greyed out. See [Troubleshooting](#troubleshooting).
 - An amber triangle marks a high-impact permission, such as **Remote Unlock (Web Portal)**. Give it only to roles that need it.
 
 **Privacy & Personal Info** sets what the role can see and change about people:
@@ -47,33 +68,28 @@ What each checkbox allows:
 
 A detail the role cannot see shows as •••.
 
-> **Important:** You can give a role only the permissions your own role has. The others are greyed out. A Full Access Admin can give every permission.
-
-1. Go to **Settings › Admins & Roles › Roles & Permissions**, then click **New Role**.
-   *The New Role dialog opens with every permission checked.*
-2. In the **New Role** dialog:
-   1. In **Role Name**, enter a name for the job, for example `Facilities Manager`.
-   2. Under **Modules**, turn off each module the role does not need, for example **Users**.
-   3. For each module left on, click the arrow at the end of its row. Then uncheck each **View** or **Edit** the role does not need, for example **Edit** on **Doors**.
-   4. Click **Privacy & Personal Info**, then uncheck each detail the role must not see or change.
-
-   ![The New Role dialog for Facilities Manager, with Devices turned on and expanded at 6 of 6 permissions, and Organization and Users turned off](ui/manage-admins-and-roles/create-a-role/02-new-role-dialog.webp)
-
-3. Click **Create**.
-
-When the role needs only a few permissions, click **Disable All** first. Every permission is unchecked, under **Privacy & Personal Info** too. Then turn on each module the role needs, open it and check its permissions. A module you turn on after **Disable All** starts with none checked.
+**Next:** give the role to the people who do that job. See [Add an admin](#add-an-admin).
 
 #### Troubleshooting
 
 **I can't see the Roles & Permissions tab**
 
-- **Cause:** Your role needs both **View** and **Edit** on **Roles & Permissions**, under **Settings**.
+- **Cause:** Your role does not include **View** on **Roles & Permissions**, under **Settings**.
+- **Solution:** Ask your Full Access Admin to give your role **View** on **Roles & Permissions**.
+
+**I can't see New Role, or Edit role is greyed out**
+
+- **Cause:** Your role includes **View** on **Roles & Permissions** but not **Edit**. You can open each role to see what it allows, but not change it. **Assign admin** and **Delete role** are greyed out too.
 - **Solution:** Ask your Full Access Admin to give your role **Edit** on **Roles & Permissions**.
 
-**The Edit box of Remote Unlock (Web Portal) is greyed out**
+**A permission's box is greyed out, and pointing at it shows Needs …**
 
-- **Cause:** **Remote Unlock (Web Portal)** needs **View** on **Doors**.
-- **Solution:** Under **Doors / Access Levels**, check **View** on **Doors** first.
+- **Cause:** The permission needs another one in the same module first:
+  - **Remote Unlock (Web Portal)** needs **View** on **Doors**.
+  - **Share / Resend Key**, **Revoke Key** and **Manage Settings** need **View** on **Temporary Keys**.
+  - **Schedule Reports** and **Export Data** need **View** on **Reports**.
+  - **Manage Wi-Fi Networks**, **Configure Geofencing**, **Manage Exemptions** and **Configure Access Methods** need **Edit** on **Mobile Restriction**.
+- **Solution:** Check the permission the message names first, for example **View** on **Doors**.
 
 ### Edit a role
 
@@ -123,9 +139,10 @@ The **Admins** tab appears only if your role can also view **Users**, under **Us
 
 Add an admin when someone who is already a user must sign in to Sentritec One. The person is notified by email, in the Sentritec Pass app and in Sentritec One. They also get an email to activate their admin account.
 
-You can also make someone an admin when you add or edit them as a user. See [Add a user](add-users.html#add-a-user).
+> **Note:** You can also make someone an admin when you add or edit them as a user. See [Add a user](add-users.html#add-a-user).
 
 > **Important:** Prerequisites:
+> - Your admin role must include **Edit** on **Admins** and **View** on **Roles & Permissions**, under **Settings**. It must also be able to see **Email address**, under **Privacy & Personal Info**.
 > - The person must already be a user, with an email address. See [Add a user](add-users.html#add-a-user).
 > - The role must exist. See [Create a role](#create-a-role).
 
@@ -144,7 +161,7 @@ You can also make someone an admin when you add or edit them as a user. See [Add
 
 **The person is not listed under Name, or No eligible users to promote. appears**
 
-- **Cause:** The person is already an admin, has no email address, or is not a user yet.
+- **Cause:** The person is already an admin, has no email address, or is not a user yet. Or your role cannot see **Email address**.
 - **Solution:** Check the **Admins** tab first. If the person is not there, add their email address (see [Edit a user](look-after-users.html#edit-a-user)) or add them as a user (see [Add a user](add-users.html#add-a-user)).
 
 **Full Access Admin is not listed in Role**

@@ -1,7 +1,7 @@
 ---
-title: Door exceptions
+title: Add Door Exceptions
 portal: User Admin Portal
-section: Doors and access
+section: Access control
 parent: manage-schedules
 order: 2
 summary: Change what doors do on selected dates, such as a holiday or an open day.
@@ -29,7 +29,7 @@ Create a door exception for a public holiday, a renovation or an open day. On ea
 
       *The grid shows one row per date. Each row starts **Locked** all day.*
 
-   3. Leave the rows **Locked**, or change them as in a door schedule. Click **Unlocked**, **Locked** or **Card + PIN** beside **Access Mode**, then drag along a row. See [Create a door schedule](manage-door-schedules.html#create-a-door-schedule). Hours you do not change stay **Locked**, and **Remove** in **Edit Time Block** sets a time block's hours back to **Locked**.
+   3. Leave the rows **Locked**, or change them as in a door schedule. Click **Unlocked**, **Locked**, **Card + PIN** or **PIN + Card** beside **Access Mode**, then drag along a row. See [Create a door schedule](manage-door-schedules.html#create-a-door-schedule). Hours you do not change stay **Locked**, and **Remove** in **Edit Time Block** sets a time block's hours back to **Locked**.
       To give every date the same time block, click the time block, check **Apply to all selected dates** in **Edit Time Block**, then click **Apply**.
    4. Click **Apply to doors**, then check each door the exception applies to. Check a site, building or floor to check every door in it.
 
@@ -42,8 +42,8 @@ Create a door exception for a public holiday, a renovation or an open day. On ea
 - **Cause:** **Exception name** is empty.
 - **Solution:** Enter a name, then click **Create** again.
 
-**I click Create and a red message appears at the bottom of the dialog**
-- **Cause:** A door you checked already has another door exception on one of the dates. A door can have only one door exception on a date. The message names the clash.
+**I click Create and the dialog stays open**
+- **Cause:** A door you checked already has another door exception on one of the dates. A door can have only one door exception on a date. A red message at the bottom of the dialog names the clash. On a small screen, scroll down the dialog to see it.
 - **Solution:**
   1. Uncheck the door, or remove the date.
   2. Click **Create** again.

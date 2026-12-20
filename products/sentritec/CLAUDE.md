@@ -31,7 +31,7 @@ The rules come down to seven principles, repeated here so they load every sessio
 
 1. **Every statement has a source** — the prototype's code for what the portal
    shows; the agreed decision for what the system enforces beyond the screen;
-   otherwise `Not yet settled`, naming who settles it.
+   otherwise `Not yet settled`, saying what is undecided.
 2. **Every requirement can be tested** — trigger, result and boundary.
 3. **Every reference points at one thing** — no `it`, `both` or `here` a reader
    could resolve two ways.

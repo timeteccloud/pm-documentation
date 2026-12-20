@@ -95,6 +95,8 @@ table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}
 tr>:first-child{border-left:0}tr>:last-child{border-right:0}thead th{border-top:0}tbody tr:last-child td{border-bottom:0}
 th{background:#f3f4f6;color:var(--muted);font-weight:400}
+/* A long code value (an address, a key) wraps in its cell instead of widening the column. */
+td code{overflow-wrap:anywhere}
 .toc{font-size:13.5px}
 .rail,.side{scrollbar-width:thin;scrollbar-color:transparent transparent}
 .rail:hover,.side:hover{scrollbar-color:#cfd3da transparent}

@@ -37,7 +37,7 @@ html{scroll-padding-top:126px}   /* a jump lands below the top bar and tabs */
 .srs-main .crumbs{font-size:13px;color:#5d6472;margin:0 0 14px}
 .srs-main .crumbs span+span{color:var(--link)}
 .srs-main .crumbs span+span::before{content:'\203A';margin:0 8px;color:#a0a6b0}
-.srs-main.srs-scope{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:none;font-size:15px}
+.srs-main.srs-scope{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:none;font-size:15.5px}   /* the guides' body size */
 .srs-scope h1,.srs-scope h2,.srs-scope h3,.srs-scope .sec h4,.srs-scope .gloss-btn,.srs-scope .toc-title,
 .srs-scope table.spec>thead th,.srs-scope table.spec>tbody>tr>th{font-family:'Plus Jakarta Sans',system-ui,sans-serif}
 .srs-main .wrap{max-width:none;margin:0;gap:64px;zoom:1!important}
@@ -53,6 +53,11 @@ html{scroll-padding-top:126px}   /* a jump lands below the top bar and tabs */
 .srs-main .masthead nav.toc,.srs-main .doc-toc{display:none}
 .srs-main section.sec>h2{font-size:24px}
 .srs-main section.flow-sheet{padding-top:8px;border-top:1px solid #e6e8ec}
+/* The document starts closer under its title than one section is to the next. */
+.srs-main .masthead+section.sec{margin-top:-24px}
+/* The first FR follows the 3.3 heading: no divider, and not a whole section's gap away. */
+.srs-main section.sec:has(#frs)+section.flow-sheet{margin-top:-64px;padding-top:0;border-top:0}
+.srs-main section.sec:has(#frs)+section.flow-sheet>.flow-block>h4:first-child{margin-top:14px}
 /* The shell's floating extras give way to the layout. */
 .toc-bar,.page-badge,.zoom-ctl{display:none!important}
 /* The right column: the revision history button (the glossary is left off for now). */
@@ -196,7 +201,13 @@ def compose(product_dir, me, body, srs_css, fonts, toc_items, rail_extra='', tai
     version_page()); the latest otherwise."""
     _bg.configure(_bg.Path(product_dir) / 'user-guide')
     product = _bg.Product(product_dir)
-    docs = _bp.documents(_bg.Path(product_dir) / 'index.html', 'srs')
+    if os.environ.get('SRS_TEMPLATE_PREVIEW'):
+        # The skill's template preview (build_template_preview.py): the template
+        # alone, in a neutral product.
+        docs = [{'file': me, 'label': title or 'Template', 'category': 'Template',
+                 'description': '', 'page': True}]
+    else:
+        docs = _bp.documents(_bg.Path(product_dir) / 'index.html', 'srs')
 
     def href(d):
         # A page of its own (page: true in TEMPLATES) opens itself; the others open in the hub.
@@ -259,6 +270,7 @@ def compose(product_dir, me, body, srs_css, fonts, toc_items, rail_extra='', tai
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{_html.escape(label)} | SRS | {_html.escape(hub_name)}</title>
+<!-- Built by the SRS generator with toolkit/srs/. Edit the generator, not this page. -->
 {_bg.ICON}{fonts}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
 <style>{srs_vars}

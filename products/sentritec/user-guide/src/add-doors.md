@@ -1,7 +1,7 @@
 ---
-title: Add doors
+title: Add Doors
 portal: User Admin Portal
-section: Doors and access
+section: Configuration
 parent: manage-doors-and-access-levels
 order: 1
 summary: Add a door on the reader it uses.
@@ -14,7 +14,7 @@ checked: live
 Add a door when a new door gets a reader. The door opens for nobody until it is in an access level that a user group is assigned to.
 
 > **Important:** Prerequisites:
-> - Your sites, buildings and floors must exist. Every door goes on a floor. See [Sites, buildings and floors](manage-sites-buildings-and-floors.html).
+> - Your sites, buildings and floors must exist. Every door goes on a floor. See [Sites, Buildings and Floors](manage-sites-buildings-and-floors.html).
 > - The reader must be added to Sentritec One, and no other door may use it. See [Add a device](add-devices.html#add-a-device).
 
 1. Go to **Doors / Access Levels › Doors**, then click **New Door**.
@@ -35,7 +35,7 @@ Add a door when a new door gets a reader. The door opens for nobody until it is 
    ![The New Door dialog filled in for Finance & Legal Entrance, a Standard Door using the L12 Finance Entrance reader on Level 12](ui/manage-doors-and-access-levels/add-a-door/03-new-door-dialog.webp)
 3. Click **Create**.
 
-**Next:** if the door is in no access level yet, add it to one. See [Create an access level](manage-access-levels.html#create-an-access-level).
+**Next:** if the door is in no access level yet, add it to one. See [Create an access level and its schedule](manage-access-levels.html#create-an-access-level-and-its-schedule).
 
 ### Troubleshooting
 
@@ -49,4 +49,4 @@ Add a door when a new door gets a reader. The door opens for nobody until it is 
 
 **Building / Floor shows No floors in this building**
 - **Cause:** The building has no floor yet.
-- **Solution:** Add a floor first. See [Sites, buildings and floors](manage-sites-buildings-and-floors.html).
+- **Solution:** Add a floor first. See [Sites, Buildings and Floors](manage-sites-buildings-and-floors.html).

@@ -1,5 +1,5 @@
 ---
-title: Sign in to Sentritec One
+title: Sign In to Sentritec One
 portal: User Admin Portal
 section: Getting started
 order: 1
@@ -13,7 +13,9 @@ There are three ways to sign in to Sentritec One:
 - [Password](#sign-in-with-password)
 - [SSO](#sign-in-with-sso)
 
-Each way starts on the **Get started** page. After you enter your email, the **How would you like to sign in?** page shows only the ways your account can use. Once you are signed in, the **Dashboard** opens. If you opened a link to another page, such as a report download in a scheduled report email, that page opens instead.
+After you enter your email, the **How would you like to sign in?** page shows only the ways your account can use.
+
+> **Note:** If you came from a link, such as a report download in a scheduled report email, the link's page opens, not the **Dashboard**.
 
 > **Important:** Prerequisites:
 > - You must have a Sentritec One admin account. If you do not have one, ask your Full Access Admin to add you, then [activate it](#activate-your-admin-account).
@@ -75,6 +77,10 @@ Use this way when you do not want to type a password. Sentritec One emails you a
 - **Cause:** The link goes to the email you entered on the **Get started** page.
 - **Solution:** On the **Check your inbox** page, click **Sign in another way**. The **Get started** page opens, with your email still in **Email Address** to correct.
 
+**A page asks me to download Sentritec Pass**
+- **Cause:** You are a user but not an admin, so you sign in to the Sentritec Pass app, not Sentritec One.
+- **Solution:** Use the Sentritec Pass app. If you need Sentritec One, ask your Full Access Admin to add you as an admin.
+
 ## Sign in with password
 
 Use this way when you have set a Sentritec One password. **Use my password** appears only on accounts that have one.
@@ -111,7 +117,7 @@ Use this way when you have set a Sentritec One password. **Use my password** app
 
 ## Sign in with SSO
 
-Use this way when your organisation has set up SSO. The button names your organisation's sign-in service, for example **Continue with Microsoft**, **Continue with Google** or **Continue with Okta**.
+Use this way when your organisation has set up SSO and added you through SCIM or Directory Sync. People added in Sentritec One get no **Continue with** button. The button names your organisation's sign-in service, for example **Continue with Microsoft**, **Continue with Google** or **Continue with Okta**.
 
 1. Open Sentritec One in your web browser.
    *The **Get started** page opens.*
@@ -134,7 +140,7 @@ Some people are admins in more than one organisation, with the same email. After
 2. Click the card of the organisation you want to open.
    *The **Dashboard** of that organisation opens.*
 
-To change organisation once you are signed in, see [The top bar](find-your-way-around.html#the-top-bar).
+To change organisation once signed in, click the **Switch profile** icon at the top right, then the organisation in the **Switch Profile** dialog. The icon appears only if you hold more than one organisation or role.
 
 ## Reset your password
 

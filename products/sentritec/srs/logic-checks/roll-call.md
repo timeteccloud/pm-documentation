@@ -1,7 +1,7 @@
 # Logic checks — Roll Call
 
 Newest first. Findings are proposals; decisions live in the SRS
-(`docs/srs/gen_roll_call_srs.py`). Method: `docs/srs/_template/references/methods/logic-check.md`.
+(`products/sentritec/srs/gen_roll_call_srs.py`). Method: `.claude/skills/write-srs/references/methods/logic-check.md`.
 
 ---
 

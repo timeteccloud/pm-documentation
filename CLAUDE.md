@@ -90,13 +90,43 @@ relative to this repo's root (the repos are cloned next to pm-documentation).
   copied from `.claude/skills/write-srs/assets/house-style.example.md`, its glossary terms in `srs/_glossary.py` (started from
   `.claude/skills/write-srs/assets/_glossary.example.py`) and its generators. The glossary panel, style
   gate, revision history and Last Updated are shared too. Each generator is copied
-  from `.claude/skills/write-srs/assets/template.py`.
+  from `.claude/skills/write-srs/assets/template.py`; the capture script,
+  `srs/capture_srs_ui.py`, is the skill's `assets/capture_srs_ui.py` copied
+  unchanged, with one shot list per module in `srs/shots/`.
 - Every SRS page sits in the docs' page layout (`toolkit/srs/page_layout.py`): the
   guides' top bar and tabs, the SRS list on the left (an SRS with versions lists them under its arrow), the
   document, and "On this page". A draft gets it from `srs_page.py`; a confirmed
   SRS's generator ends with `page_layout.wrap(html, out)`, which also writes a page
   for each older version in `srs/versions/` (`<file>.v0.1.html`). In the hub's
   `TEMPLATES`, an SRS has `page: true`.
+
+## How a skill is laid out
+
+Every `write-<document>` skill follows one map, so whoever knows one skill can
+find their way round another. A skill has only the files its document needs;
+a file that does one of these jobs has this name.
+
+| File | Job |
+| --- | --- |
+| `SKILL.md` | The workflow, the principles, the hand-over checklist and a table of the skill's files. Short: the details are in `references/` |
+| `references/writing-rules.md` | How the document is worded |
+| `references/format-rules.md` | How it is put together: its parts and the layout of each |
+| `references/content-types.md` | What to write for each kind of change, and what else the change reaches |
+| `references/<builder>.md` | What the builder or generator reads (`markdown.md`, `generator.md`) |
+| `references/screenshots.md` | Which shots, and how to capture and name them |
+| `references/proofread.md` | How to check a finished document |
+| `references/methods/` | Steps for writing one kind of section, when a document needs them (the SRS's FRs, rules, logic check) |
+| `assets/template.<ext>` | The skeleton a document starts from |
+| `assets/template-preview.html` | The template, built. A script in `toolkit/<document>/` rebuilds it |
+| `assets/<file it becomes>.example.<ext>` | A file a product fills in once (`house-style.example.md`) |
+
+- Each rule exists once, in its skill. A product's `house-style/<document>.md`
+  holds only the product's values; `toolkit/` holds code and how to run it.
+  Neither restates a rule.
+- A generated file has a script that makes it, and the skill says when to run it.
+- A rule says what to do. Why it changed goes in the commit message.
+- An agent points at its skill and adds only how it works: its tools, its
+  limits and what it reports.
 
 ## Working in this repo
 

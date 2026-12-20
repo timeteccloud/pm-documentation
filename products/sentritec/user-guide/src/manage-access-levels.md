@@ -1,15 +1,14 @@
 ---
-title: Access levels
+title: Add and Modify Access Levels
 portal: User Admin Portal
-section: Doors and access
-parent: manage-doors-and-access-levels
-order: 4
+section: Access control
+order: 1
 summary: Create access levels, set their hours, doors and user groups, and delete the ones you no longer need.
 permission: Doors / Access Levels
 checked: live
 ---
 
-## Create an access level
+## Create an access level and its schedule
 
 Create an access level to give user groups a set of doors, at the times it allows. Most organisations need three or four, for example one for each floor and one for the facilities team.
 
@@ -50,16 +49,6 @@ Create an access level to give user groups a set of doors, at the times it allow
 - **Cause:** The level has no time block.
 - **Solution:** Drag along at least one day's row.
 
-## View an access level
-
-View an access level to see its user groups, its doors by floor and its hours on one screen.
-
-1. Go to **Doors / Access Levels › Access Levels**.
-2. On the level's row, click the **More actions** icon (the three dots), then click **View details**.
-   *A dialog named after the level opens, with **Groups**, **Doors**, **Last Modified** and **Schedule**. To change the level, click **Edit**.*
-
-   ![The Access Levels tab with Finance & Legal Floor, HR & People Ops Floor and Facilities — All Doors, and the More actions menu open on Finance & Legal Floor: View details, Edit and Delete](ui/manage-doors-and-access-levels/view-an-access-level/02-row-menu.webp)
-
 ## Change an access level's doors or user groups
 
 Change a level's doors or user groups when who can access which doors changes. There are three ways:
@@ -76,9 +65,9 @@ Edit an access level when its name, hours, doors or user groups change.
 
 > **Warning:** Unchecking a door or a user group stops those users opening the door straight away, unless another of their access levels also covers it.
 
-1. Go to **Doors / Access Levels › Access Levels**.
+1. Go to **Doors / Access Levels › Access Levels**. To check a level's groups, doors and hours first, click **View details** in its **More actions** menu.
 2. On the level's row, click the **More actions** icon (the three dots), then click **Edit**.
-3. In the **Edit Access Level** dialog, change the **Name**, the time block, the doors or the user groups. See [Create an access level](#create-an-access-level).
+3. In the **Edit Access Level** dialog, change the **Name**, the time block, the doors or the user groups. See [Create an access level and its schedule](#create-an-access-level-and-its-schedule).
 
    A note under **Name** appears when other access levels share this level's hours. Changing the time block changes their hours too.
 

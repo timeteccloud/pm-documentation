@@ -28,6 +28,7 @@ h2{font-size:21px;font-weight:650;letter-spacing:-.012em}
 p{margin:0}
 code,.ref{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px}
 code{background:#EDEEF4;color:var(--chrome);padding:0 4px;border-radius:3px}
+td code{overflow-wrap:anywhere}
 .ref{color:var(--chrome);background:#EDEEF4;padding:1px 5px;border-radius:3px;white-space:nowrap;font-size:11.5px}
 .eyebrow{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .masthead{padding:76px 56px 56px}
@@ -104,15 +105,17 @@ figure{margin:0;padding-top:56px;animation:rise .5s cubic-bezier(.2,.7,.3,1) bot
 .canvas:hover::-webkit-scrollbar-thumb:hover{background:rgba(0,0,0,.35)}
 .canvas svg{display:block;min-width:900px;width:100%;height:auto}
 figcaption{margin-top:18px;overflow-x:auto}
-table.spec{width:100%;border-collapse:collapse;font-size:13.3px;line-height:1.5;background:var(--surface);border:1px solid var(--rule-strong)}
-table.spec>thead th{background:var(--chrome);color:#fff;text-align:left;padding:9px 12px;font-family:Archivo,sans-serif;font-weight:600;font-size:13px;letter-spacing:.01em;border:1px solid var(--chrome)}
-table.spec>tbody>tr>th{width:190px;text-align:left;vertical-align:top;padding:11px 12px;background:var(--surface-sunk,#F1EFEB);border:1px solid var(--rule-strong);font-family:Archivo,sans-serif;font-weight:600;font-size:13.5px;color:var(--ink)}
-table.spec>tbody>tr>td{vertical-align:top;padding:10px 12px;border:1px solid var(--rule-strong);color:var(--ink-soft)}
+table.spec{width:100%;border-collapse:separate;border-spacing:0;font-size:13.3px;line-height:1.5;background:var(--surface);border:1px solid #e6e8ec;border-radius:8px;overflow:hidden}
+table.spec>thead th{background:#f3f4f6;color:var(--muted);text-align:left;padding:9px 12px;font-weight:400;font-size:13px;border-bottom:1px solid #e6e8ec;border-right:1px solid #e6e8ec}
+table.spec>tbody>tr>th{width:190px;text-align:left;vertical-align:top;padding:11px 12px;background:#fafafb;border-bottom:1px solid #e6e8ec;border-right:1px solid #e6e8ec;font-weight:500;font-size:13.5px;color:var(--ink)}
+table.spec>tbody>tr>td{vertical-align:top;padding:10px 12px;border-bottom:1px solid #e6e8ec;border-right:1px solid #e6e8ec;color:var(--ink-soft)}
+table.spec tr>:last-child,table.sub>*>tr>:last-child{border-right:0}
+table.spec>tbody>tr:last-child>*,table.sub>tbody>tr:last-child>*{border-bottom:0}
 table.spec ul,table.spec ol{margin:0;padding-left:18px}
 table.spec li+li{margin-top:4px}
-table.sub{width:100%;border-collapse:collapse;font-size:13px}
-table.sub th{text-align:left;font-weight:600;color:var(--ink);background:#F7F6F3;padding:6px 10px;border:1px solid var(--rule)}
-table.sub td{vertical-align:top;padding:6px 10px;border:1px solid var(--rule);color:var(--ink-soft)}
+table.sub{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;border:1px solid #e6e8ec;border-radius:8px;overflow:hidden}
+table.sub th{text-align:left;font-weight:400;color:var(--muted);background:#f3f4f6;padding:7px 10px;border-bottom:1px solid #e6e8ec;border-right:1px solid #e6e8ec}
+table.sub td{vertical-align:top;padding:7px 10px;border-bottom:1px solid #e6e8ec;border-right:1px solid #e6e8ec;color:var(--ink-soft)}
 table.sub td:first-child{width:30%;font-weight:600;color:var(--ink)}table.sub tr.cont td:first-child{width:auto;font-weight:400;color:var(--ink-soft)}table.sub td a,table.spec td a,figcaption a{color:var(--chrome);font-weight:500;text-decoration:underline;text-underline-offset:2px}table.sub td a:hover,table.spec td a:hover{color:var(--chrome-soft)}figure[id^="fig-"],span[id^="br-"],h4[id^="fr-"],h4[id^="ent-"],h3[id]{scroll-margin-top:64px}
 table.sub td p{margin:0 0 6px}
 .cell-note{display:block;margin-top:7px;padding:6px 10px;background:#F7F6F3;border-left:2px solid var(--chrome-soft);border-radius:0 4px 4px 0;color:var(--muted);font-size:12.4px;line-height:1.5}
@@ -127,8 +130,8 @@ table.sub td p.note{margin:6px 0 0;font-size:12.3px;color:var(--muted)}
 table.sub td ul{margin:0;padding-left:16px}
 table.sub td li+li{margin-top:3px}
 table.mini{width:100%;border-collapse:collapse;font-size:12.6px;margin:2px 0}
-table.mini th{text-align:left;font-weight:600;color:var(--muted);background:#FAF9F7;padding:4px 8px;border:1px solid var(--rule)}
-table.mini td{padding:4px 8px;border:1px solid var(--rule);vertical-align:top;color:var(--ink-soft)}
+table.mini th{text-align:left;font-weight:400;color:var(--muted);background:#f3f4f6;padding:4px 8px;border:1px solid #e6e8ec}
+table.mini td{padding:4px 8px;border:1px solid #e6e8ec;vertical-align:top;color:var(--ink-soft)}
 table.mini td:first-child{width:44%;font-weight:500;color:var(--ink)}
 .lu{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:#67718a;background:#fff;border:1px solid var(--rule);border-radius:999px;padding:3px 11px;white-space:nowrap}
 .lu.amber{color:#96540F;background:#FDF2E6;border-color:#F5C58F}
@@ -136,7 +139,10 @@ table.mini td:first-child{width:44%;font-weight:500;color:var(--ink)}
 .lu-spin{width:11px;height:11px;border:2px solid #CFCBC2;border-top-color:#454B6B;border-radius:50%;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 table.states td:first-child{width:16%}table.states td:nth-child(2){width:34%}
-.ui-label{margin-top:18px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.14em;color:var(--muted)}
+.ui-label{margin:32px 0 8px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.14em;color:var(--muted)}
+.ui-label+.entity{margin-top:0}
+.sec p.path{font-weight:500;color:var(--ink)}
+.sec p.path .sep{color:var(--muted);margin:0 8px;font-weight:400}
 .shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:8px}
 figure.shot{margin:0;animation:none;padding:0}
 figure.shot.wide{grid-column:1/-1}
@@ -187,35 +193,26 @@ section.sec>h2{font-size:26px;padding-bottom:10px;border-bottom:2px solid var(--
 .box ul{margin:0;padding-left:18px;font-size:14px;color:var(--ink-soft)}
 .box li+li{margin-top:4px}
 @media (max-width:760px){.two{grid-template-columns:1fr}}
-.module{margin-top:26px;padding:20px 22px;background:#EDEEF4;border-radius:12px}
+.module{margin-top:30px;padding:20px 22px;background:#EDEEF4;border-radius:12px}
 .module h3{margin:0 0 4px}
 .flow-block{margin-top:34px;padding-top:6px;border-top:1px dashed var(--rule-strong)}
 .flow-block h4 .fid{font-family:"IBM Plex Mono",monospace;font-size:12px;color:#fff;background:var(--chrome);border-radius:4px;padding:2px 7px;margin-right:9px;vertical-align:2px}
 table.flow{table-layout:fixed}table.flow thead th:first-child{width:170px}
 table.br td:first-child{width:76px;white-space:nowrap;font-family:"IBM Plex Mono",monospace;font-size:12px}table.br td:nth-child(2){width:24%;font-weight:600;color:var(--ink)}
 table.dt{width:auto;margin:6px 0 2px;border-collapse:collapse;font-size:12.5px}
-table.dt th,table.br table.dt td{width:auto;padding:4px 10px;border:1px solid var(--rule);text-align:left;vertical-align:top;white-space:normal;font-family:inherit;font-size:inherit;font-weight:400;color:var(--ink-soft)}
-table.dt th{background:#F7F6F3;font-weight:600;color:var(--ink)}
+table.dt th,table.br table.dt td{width:auto;padding:4px 10px;border:1px solid #e6e8ec;text-align:left;vertical-align:top;white-space:normal;font-family:inherit;font-size:inherit;font-weight:400;color:var(--ink-soft)}
+table.dt th{background:#f3f4f6;font-weight:400;color:var(--muted)}
 table.br table.dt td:last-child{font-weight:600;color:var(--ink)}
-figure.fig{padding-top:14px}
+figure.fig{padding-top:18px}
 figure.fig figcaption{margin-top:8px;font-size:12.8px;color:var(--muted);overflow:visible}
 figure.fig figcaption b{color:var(--ink-soft)}
 .entity{margin-top:20px}
 .entity h4{margin:0 0 2px}
-.entity p{font-size:12.8px;color:var(--muted);margin-bottom:6px}
+.entity p{font-size:12.8px;color:var(--muted);margin-bottom:8px}
 table.dm td:first-child{font-weight:600;color:var(--ink);width:16%}.dm-foot{margin:8px 0 0;font-size:12.8px;color:var(--muted)}
 table.dm td:nth-child(2),table.dm td:nth-child(3):not(:last-child){white-space:nowrap}table.dm .enum-vals{white-space:normal;max-width:200px;font-size:12.3px;line-height:1.5;color:var(--muted);margin-top:3px}.car{position:relative;margin-top:8px}.car-vp{overflow:hidden}.car-track{display:flex;transition:transform .35s cubic-bezier(.2,.7,.3,1)}.car-track>figure{flex:0 0 100%;min-width:100%;margin:0;padding-top:8px;animation:none}.car-btn{position:absolute;top:45%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:1px solid var(--rule-strong);background:var(--surface);color:var(--chrome);font-size:20px;line-height:1;cursor:pointer;box-shadow:var(--shadow);z-index:2;display:flex;align-items:center;justify-content:center;padding:0}.car-prev{left:10px}.car-next{right:10px}.car-btn:hover:not(:disabled){background:var(--sunk);border-color:var(--chrome-soft);color:var(--chrome)}.car-btn:disabled{opacity:.3;cursor:default}.car-dots{display:flex;gap:7px;justify-content:center;margin-top:10px}.car-dots span{width:8px;height:8px;border-radius:50%;background:var(--rule-strong);cursor:pointer}.car-dots span.on{background:var(--chrome)}
 table.dm th:last-child,table.dm td:last-child{width:38%;min-width:220px}
-.ui-label{margin-top:18px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.14em;color:var(--muted)}
-.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:8px}
-figure.shot{margin:0;animation:none;padding:0}
-figure.shot.wide{grid-column:1/-1}
-.sec>figure.shot{margin-top:16px}
-figure.shot img{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:10px;box-shadow:var(--shadow);background:#fff;transition:transform .2s}
-figure.shot a:hover img{transform:translateY(-2px)}
-figure.shot figcaption{margin-top:7px;font-size:12.8px;color:var(--muted)}
-figure.shot figcaption b{color:var(--ink-soft)}
-@media (max-width:760px){.shots{grid-template-columns:1fr}}
+
 .doc-toc a .k{letter-spacing:.04em}
 </style>
 <div class="gloss-fab">
@@ -250,6 +247,8 @@ figure.shot figcaption b{color:var(--ink-soft)}
 })();
 </script>
 '''
+# In the product's colour (theme: brand: in product.yml; srs_engine.C).
+SHELL_HEAD = srs_engine.recolour(SHELL_HEAD)
 
 _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(srs_engine.__file__))))   # toolkit/
 from lightbox import LIGHTBOX as _LIGHTBOX   # click a picture to see it big, as on every docs page
@@ -325,12 +324,15 @@ def shot(file, caption, cls=''):
             f'<img src="{UI_DIR}/{file}" alt="{esc(caption)}" loading="lazy"{size}></a>'
             f'<figcaption><b>Figure {FIG[0]}</b> — {esc(caption)}</figcaption></figure>')
 
-NAV = [('s1', '1', 'Introduction', [('n1-1', '1.1', 'Purpose'), ('n1-2', '1.2', 'Scope')]),
-       ('s2', '2', 'System Overview', [('n2-1', '2.1', 'Product Perspective'), ('n2-2', '2.2', 'User Roles'),
+# 1.3 Related documents only when the generator lists some (RELATED).
+RELATED = globals().get('RELATED') or []
+NAV = [('s1', '1', 'Introduction', [('n1-1', '1.1', 'Purpose'), ('n1-2', '1.2', 'Scope')]
+        + ([('n1-3', '1.3', 'Related documents')] if RELATED else [])),
+       ('s2', '2', 'System Overview', [('n2-1', '2.1', 'Location'), ('n2-2', '2.2', 'User Roles'),
                                        ('n2-3', '2.3', 'Assumptions &amp; Constraints')]),
-       ('s3', '3', 'Module Specification', [('n3-1', '3.1', 'Purpose'), ('n3-2', '3.2', 'Actors'),
-                                            ('frs', '3.3', 'Functional Requirements')]),
-       ('frs', '3.3', 'Functional Requirements',
+       ('s3', '3', 'Module Specification', [('n3-1', '3.1', 'Actors'),
+                                            ('frs', '3.2', 'Functional Requirements')]),
+       ('frs', '3.2', 'Functional Requirements',
         [(f"fr-{i + 1:02d}", FRS[fg['id']]['fid'], esc(FRS[fg['id']]['name'])) for i, fg in enumerate(figures)])]
 
 gloss_dl = ''.join(f'<dt>{esc(k)}</dt><dd>{esc(v)}</dd>' for k, v in GLOSSARY)
@@ -360,15 +362,20 @@ if globals().get('SCOPE_ELSEWHERE'):
 {table(['Item', 'Set in', 'Specified in'], SCOPE_ELSEWHERE)}''')
 else:
     scope_html = scope_list
+related_html = (f'''<h3 id="n1-3"><span class="num">1.3</span>Related documents</h3>
+<ul class="body">{''.join(li(x) for x in RELATED)}</ul>''' if RELATED else '')
 parts.append(f'''<section class="sec" id="s1"><h2><span class="num">1</span>Introduction</h2>
-<h3 id="n1-1"><span class="num">1.1</span>Purpose</h3><p class="body">{PURPOSE}</p>
+<h3 id="n1-1"><span class="num">1.1</span>Purpose</h3><p class="body">{MODULE_PURPOSE}</p>
 <h3 id="n1-2"><span class="num">1.2</span>Scope</h3>
 {scope_html}
+{related_html}
 </section>''')
 
 # 2 System Overview
+# 2.1 Location: the path from the portal to the page (LOCATION).
+location_html = ('<p class="body path">' + '<span class="sep">›</span>'.join(esc(x) for x in LOCATION) + '</p>')
 parts.append(f'''<section class="sec" id="s2"><h2><span class="num">2</span>System Overview</h2>
-<h3 id="n2-1"><span class="num">2.1</span>Product Perspective</h3><p class="body">{PERSPECTIVE}</p>
+<h3 id="n2-1"><span class="num">2.1</span>Location</h3>{location_html}
 {shot(*OVERVIEW_SHOT) if OVERVIEW_SHOT else ''}
 <h3 id="n2-2"><span class="num">2.2</span>User Roles</h3>
 <p class="hint">Every role that interacts with this module and what it does here.</p>
@@ -387,10 +394,9 @@ concept_figs = ''.join(
     for i, (svg, cap) in enumerate(CONCEPT_FIGURES))
 parts.append(f'''<section class="sec" id="s3"><h2><span class="num">3</span>Module Specification</h2>
 <div class="module"><h3>{esc(MODULE_QUESTION)}</h3>{MODULE_INTRO}{concept_figs}</div>
-<h3 id="n3-1"><span class="num">3.1</span>Purpose</h3><p class="body">{MODULE_PURPOSE}</p>
-<h3 id="n3-2"><span class="num">3.2</span>Actors</h3>
+<h3 id="n3-1"><span class="num">3.1</span>Actors</h3>
 {table(['Role', 'Interaction', 'Where'], ACTORS, merge_first=True)}
-<h3 id="frs"><span class="num">3.3</span>Functional Requirements</h3>
+<h3 id="frs"><span class="num">3.2</span>Functional Requirements</h3>
 </section>''')
 
 # one sheet per functional requirement: table, diagram, screens, data model, rules
@@ -472,7 +478,7 @@ for i, fg in enumerate(figures):
     parts.append(f'''<section class="sec flow-sheet"><div class="flow-block" id="{fg['id']}">
 <h4 id="fr-{i + 1:02d}"><span class="fid">{fr['fid']}</span>{esc(fr['name'])}</h4>
 <p class="claim">{fr['claim']}</p>
-{fig_html}<div style="margin-top:12px;overflow-x:auto"><table class="spec flow"><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>{body}</tbody></table></div>
+{fig_html}<div style="margin-top:32px;overflow-x:auto"><table class="spec flow"><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>{body}</tbody></table></div>
 {shots_html}
 {data_html}
 {rules_html}

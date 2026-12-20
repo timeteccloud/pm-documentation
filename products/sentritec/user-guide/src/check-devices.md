@@ -1,7 +1,7 @@
 ---
-title: Check devices
+title: Check Device Status and Details
 portal: User Admin Portal
-section: Sites and devices
+section: Configuration
 parent: manage-devices
 order: 2
 summary: Find a device and check its status, details, configuration and users.
@@ -40,21 +40,6 @@ Find a device when you need to check one device's status or act on it.
 4. (Optional) To save rows as a file, check the box at the start of each row. Then click the **Export to CSV** icon in the bar above the list.
    *The file devices.csv downloads, with one line per row you checked.*
 5. Click the device's row.
-   *The device's details dialog opens. See [View a device's details](#view-a-device-s-details).*
-
-### Troubleshooting
-
-**The list shows No devices match your filters.**
-- **Cause:** A filter from an earlier search is still set, or no device matches every filter.
-- **Solution:**
-  1. Click the **Clear filters** icon, at the right end of the row of filter boxes.
-  2. Click the **Total** card.
-
-## View a device's details
-
-View a device's details to check where it is installed, its firmware and how many users and schedules it holds.
-
-1. Go to **Devices**, then click the device's row, for example **L12 Finance Entrance**. To find the device, see [Find a device](#find-a-device).
    *The device's details dialog opens, with the device's name and model as its title.*
 
    ![The details dialog of L12 Finance Entrance, an Access Core Pro: online, its hardware and details, and the actions at the bottom](ui/manage-devices/view-a-devices-details/02-device-details.webp)
@@ -65,17 +50,26 @@ The dialog shows:
 - where the device is, as site › building › floor. A device with no location shows **In catalog — not yet installed**.
 - under **Hardware**: **Door**, **Device name**, **Model**, **Type**, **Serial number** and **Firmware**. To copy the serial number, click the **Copy serial number** icon beside it.
 - under **Details**: **Timezone**, **MAC address**, **IP address**, **Floor**, **Location** and **Installed**
-- under **Device Capacity**, once the device has reported them: the number of **Users** and **Schedules** stored on the device, with the device's limit. To ask the device for them, see [View a device's configuration](#view-a-device-s-configuration).
+- under **Device Capacity**, once the device has reported them: the number of **Users** and **Schedules** stored on the device, with the device's limit. To ask the device for them, see [Ask a device for its current settings](#ask-a-device-for-its-current-settings).
 - at the bottom, the same actions as the row menu:
   - **Edit**: see [Edit a device](look-after-devices.html#edit-a-device)
-  - **View Config**: see [View a device's configuration](#view-a-device-s-configuration)
+  - **View Config**: see [Ask a device for its current settings](#ask-a-device-for-its-current-settings)
   - **Reboot**: see [Reboot a device](look-after-devices.html#reboot-a-device)
   - **Sync**: see [Sync a device](look-after-devices.html#sync-a-device)
   - **Delete**: see [Delete a device](look-after-devices.html#delete-a-device)
 
-## View a device's configuration
 
-View a device's configuration when you or your installer need its network details, or to ask the device for its current counts.
+### Troubleshooting
+
+**The list shows No devices match your filters.**
+- **Cause:** A filter from an earlier search is still set, or no device matches every filter.
+- **Solution:**
+  1. Click the **Clear filters** icon, at the right end of the row of filter boxes.
+  2. Click the **Total** card.
+
+## Ask a device for its current settings
+
+Ask a device for its settings when you or your installer need its network details, or to ask the device for its current counts.
 
 1. Go to **Devices**, then click the three dots at the right end of the device's row.
 

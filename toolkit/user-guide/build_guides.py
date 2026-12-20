@@ -245,6 +245,54 @@ def long_sentences(lines, first_body_line):
     return found
 
 
+def overview_sentences(lines, first_body_line):
+    """How many sentences of prose the guide's overview has: the text before the
+    first ## heading, leaving out callouts, lists, tables, figures and comments.
+    The format rules allow one or two."""
+    count, in_fence = 0, False
+    for n, line in enumerate(lines, 1):
+        s = line.strip()
+        if n < first_body_line:
+            continue
+        if s.startswith('## '):
+            break
+        if s.startswith('```'):
+            in_fence = not in_fence
+            continue
+        if (in_fence or not s or s.startswith(('>', '|', '![', '<!--', '[Screenshot:', '#'))
+                or re.match(r'([-*]|\d+\.)\s', s)):
+            continue
+        s = re.sub(r'\[([^\]]*)\]\([^)]*\)', r'\1', s)
+        count += len([x for x in re.split(r'(?<=[.!?])\s+', s) if x.strip()])
+    return count
+
+
+def long_task_openings(lines, first_body_line, limit=3):
+    """(line number, heading, sentence count) for each task whose opening, the prose
+    between its ## or ### heading and its first step, callout, list or table, has
+    more than `limit` sentences: when to do it, then the result."""
+    found = []
+    heads = [n for n, l in enumerate(lines, 1)
+             if n >= first_body_line and re.match(r'#{2,3} ', l)]
+    for i, h in enumerate(heads):
+        end = heads[i + 1] if i + 1 < len(heads) else len(lines) + 1
+        body = lines[h:end - 1]
+        if not any(re.match(r'\s*1\.\s', l) for l in body):
+            continue                                   # not a task: no steps
+        count = 0
+        for l in body:
+            s = l.strip()
+            if not s:
+                continue
+            if s.startswith(('>', '|', '![', '#', '<!--')) or re.match(r'([-*]|\d+\.)\s', s):
+                break
+            s = re.sub(r'\[([^\]]*)\]\([^)]*\)', r'\1', s)
+            count += len([x for x in re.split(r'(?<=[.!?])\s+', s) if x.strip()])
+        if count > limit:
+            found.append((h, lines[h - 1].lstrip('#').strip(), count))
+    return found
+
+
 # ---------------------------------------------------------------- markdown
 def inline(text):
     """Inline Markdown on one escaped run of text."""
@@ -1036,12 +1084,10 @@ def nav_html(guides, current):
     `user_guide_list: checked`, only checked guides are listed, and a parent
     that has a checked sub-page."""
     guides = listed(guides)
-    out, portal, section = [], None, None
+    out, section = [], None
     for g in guides:
         if g.get('parent'):
             continue
-        if g['portal'] != portal:
-            portal, section = g['portal'], None
         if g['section'] != section:
             section = g['section']
             out.append(f'<p class="nav-section">{html.escape(section)}</p>')
@@ -1152,7 +1198,7 @@ def build(path, guides):
         for n, name, word, fix, text in problems:
             print(f'  {n:>4}  {name}: "{word}"  ->  {fix}', file=sys.stderr)
             print(f'        {text}', file=sys.stderr)
-        print('\n  Rules: ' + ', '.join(str(p.relative_to(HERE.parents[2])) for p in GATE_FILES),
+        print('\n  Rules: ' + ', '.join(os.path.relpath(p, HERE.parents[2]) for p in GATE_FILES),
               file=sys.stderr)
         print(f'  A deliberate exception takes a trailing  {ALLOW}\n', file=sys.stderr)
         return False
@@ -1162,9 +1208,17 @@ def build(path, guides):
     features.clear()
     footnotes.clear()
     footnote_order.clear()
-    content = blocks(lines[body_start:])
+    # The gate's exception marker is for the gate only; it never reaches the page.
+    content = blocks([re.sub(r'[ \t]*' + re.escape(ALLOW), '', l) for l in lines[body_start:]])
     content += footnote_section()
     content += subpage_cards(meta, guides)
+    n_overview = overview_sentences(lines, body_start + 1)
+    if n_overview > 2:
+        warnings.append(f'overview: {n_overview} sentences (one or two: what the page is for); '
+                        'move the rest under a heading or into the task it belongs to')
+    for n, head, count in long_task_openings(lines, body_start + 1):
+        warnings.append(f'line {n}: "{head}" opens with {count} sentences (up to three: when, '
+                        'then the result); move the rest into the steps, a callout or its own heading')
     for n, count, start in long_sentences(lines, body_start + 1):
         warnings.append(f'line {n}: a sentence of {count} words (over {MAX_WORDS}): "{start} …"')
     d = last_updated(path)
@@ -1200,7 +1254,7 @@ def build(path, guides):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 {ICON}<meta name="description" content="{html.escape(meta['summary'])}">
-<!-- Built by docs/user-guide/build_guides.py from src/{path.name}. Do not edit by hand. -->
+<!-- Built by toolkit/user-guide/build_guides.py from src/{path.name}. Do not edit by hand. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
@@ -1252,7 +1306,7 @@ def run(guide_dir, args):
         return
     # Every page lists every guide, so the list is read from all of them.
     guides = sorted((read_meta(f)[0] for f in sorted(SRC.glob('*.md'))),
-                    key=lambda g: (g['portal'], SECTIONS.index(g['section']),
+                    key=lambda g: (SECTIONS.index(g['section']),
                                    int(g.get('order', 999)), g['title']))
     global SEARCH_JSON
     SEARCH_JSON = search_index(guides)

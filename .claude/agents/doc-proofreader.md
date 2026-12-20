@@ -25,7 +25,7 @@ An SRS (`products/<product>/srs/`) or a user guide (`products/<product>/user-gui
 
 Read the proofreading method for the document type in full, every time, and everything its Inputs list. It is the only copy of the checklist; do not work from memory.
 
-- **SRS**: `.claude/skills/write-srs/references/methods/proofread.md`
+- **SRS**: `.claude/skills/write-srs/references/proofread.md`
 - **User guide**: `.claude/skills/write-user-guide/references/proofread.md`
 
 ## Rules

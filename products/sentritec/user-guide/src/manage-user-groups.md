@@ -1,9 +1,9 @@
 ---
-title: User groups
+title: Add and Modify User Groups
 portal: User Admin Portal
-section: Managing people
+section: Users and credentials
 parent: manage-users-and-user-groups
-order: 4
+order: 3
 summary: Put users in groups, so each group can get its own access levels.
 permission: Users
 checked: live
@@ -93,6 +93,12 @@ Add a group from SCIM when your organisation already keeps the team in its ident
    2. (Optional) Under **Assign Access Levels**, check each access level the groups need, for example **Finance & Legal Floor**. Every group you add gets them; to give groups different access levels, edit each group afterwards. To make a new access level, click **Add** beside **Assign Access Levels**.
 3. Click **Create**.
 
+### Troubleshooting
+
+**The dialog reads No SCIM groups discovered yet.**
+- **Cause:** Your identity provider has not sent any groups to Sentritec One, for example because SCIM is not set up yet.
+- **Solution:** Set up SCIM provisioning, then push the groups from your identity provider. See [Connect your identity provider](scim-provisioning.html#connect-your-identity-provider).
+
 ## Delete a user group
 
 Delete a user group when the team it stands for no longer exists, for example a project that has ended. Its members stay in Sentritec One.
@@ -114,6 +120,12 @@ Delete a user group when the team it stands for no longer exists, for example a 
       *A bar appears above the list, showing how many rows are selected.*
    2. In the bar, click the **Delete groups** icon (the bin).
    3. Click **Delete**.
+
+### Troubleshooting
+
+**The message This group is the only group allowed to activate … Add another group to the scenario first. appears**
+- **Cause:** The group is the only group in **Can activate lockdown** or **Can deactivate lockdown** of a lockdown scenario.
+- **Solution:** Add another group to that field of the scenario, then delete the group. See [Set Up Lockdown Scenarios](prepare-for-an-incident.html).
 
 ## Export user groups to a CSV file
 

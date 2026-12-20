@@ -26,7 +26,7 @@ import srs_engine
 #   1. Copy this file and rename it, e.g. gen_users_srs.py.
 #   2. Fill in the blocks below, top to bottom. Everything a reader sees is in
 #      this section; nothing below "PAGE" needs editing.
-#   3. Run:  python3 gen_<module>_srs.py out.html
+#   3. Run:  python gen_<module>_srs.py out.html
 #      No libraries needed. Python 3.8+.
 #   4. The output is a page fragment (no <html> wrapper) ready for the Artifact
 #      platform. To open it as a local file, wrap it:
@@ -71,8 +71,6 @@ _ul = lambda items: '<ul>' + ''.join(f'<li>{x}</li>' for x in items) + '</ul>'
 NYS = 'Not yet settled. Aisyah Razali settles it.'
 
 # ---------------------------------------------------------------- 1 Introduction
-PURPOSE = ('This document specifies the Roll Call module under Reports in Sentritec One, where an admin starts a roll call from a '
-           'template and tracks who on a site is Safe and who is still Unknown.')
 SCOPE = [
     '<b>Records:</b> the Records tab, which lists every roll call (<a href="#fr-01">FR-01</a>).',
     '<b>Templates:</b> the Templates tab, creating, editing and deleting a template, and a template&rsquo;s '
@@ -85,8 +83,7 @@ SCOPE = [
 GLOSSARY = glossary()
 
 # ---------------------------------------------------------------- 2 System Overview
-PERSPECTIVE = ('Sentritec One is the web portal organisations use to manage access control. Roll Call, under '
-               'Reports, lists who is on a site from the doors each person entered and left by.')
+LOCATION = ['User Admin Portal', 'Reports', 'Roll Call']   # 2.1 Location: the side menu path
 OVERVIEW_SHOT = None
 from _concept_figures import roll_call_figures
 CONCEPT_FIGURES = roll_call_figures()

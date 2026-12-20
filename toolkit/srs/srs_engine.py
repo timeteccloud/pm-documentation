@@ -15,7 +15,67 @@ The confirmed SRSs still carry their own copy of this code and are not
 switched over until they are next revised.
 """
 import html
+import re
 from pathlib import Path
+
+
+# ------------------------------------------------------------------ colours
+# The product's colour, from `theme: brand:` in the product.yml one level above
+# the generator's srs/ folder (the guides use the same setting). The darker and
+# lighter shades are worked out from it; the greys and the red, amber and green
+# of stop, alternate and success paths are the same for every product.
+def _rgb(h):
+    h = h.lstrip('#')
+    return [int(h[i:i + 2], 16) for i in (0, 2, 4)]
+
+
+def _hex(c):
+    return '#' + ''.join(f'{max(0, min(255, round(v))):02X}' for v in c)
+
+
+def _shade(h, k):
+    """Darker: each channel times k."""
+    return _hex([v * k for v in _rgb(h)])
+
+
+def _tint(h, w):
+    """Lighter: mixed with w parts of white."""
+    return _hex([v + (255 - v) * w for v in _rgb(h)])
+
+
+def _product_brand():
+    import os
+    import sys
+    gen = os.path.abspath(sys.argv[0]) if sys.argv and sys.argv[0] else os.getcwd()
+    product_dir = os.path.dirname(os.path.dirname(gen))
+    toolkit = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    if toolkit not in sys.path:
+        sys.path.insert(0, toolkit)
+    try:
+        from product import Product
+        brand = (Product(product_dir).setting('theme', 'brand') or '').strip().strip('"\'')
+        return brand if re.fullmatch(r'#[0-9A-Fa-f]{6}', brand) else None
+    except Exception:
+        return None
+
+
+BRAND = _product_brand() or '#616794'
+C = {
+    'brand': BRAND,
+    'chrome': _shade(BRAND, .71),        # table headers, heading rules, arrows
+    'chrome_soft': _tint(BRAND, .24),    # section numbers, system nodes
+    'dark': _shade(BRAND, .52),          # text on the brand's palest tint
+    'fill': _tint(BRAND, .88),           # pale fills
+    'email_fill': _tint(BRAND, .89),
+}
+# The colours the shell and the figures were first drawn in, and what each is now.
+WAS = {'#454B6B': C['chrome'], '#8389B5': C['chrome_soft'], '#2F3550': C['dark'],
+       '#EDEEF4': C['fill'], '#EEF1F8': C['email_fill'], '#616794': C['brand']}
+
+
+def recolour(text):
+    """Swap the colours the shell and figures were first drawn in for the product's."""
+    return re.sub('|'.join(WAS), lambda m: WAS[m.group(0).upper()], text, flags=re.I)
 
 COL_W = 208
 GRID_COLS = 7
@@ -83,7 +143,7 @@ class Flow:
                    f'xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Sans, sans-serif">')
         out.append('<defs>'
                    '<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">'
-                   '<path d="M0,0 L10,5 L0,10 z" fill="#454B6B"/></marker>'
+                   f'<path d="M0,0 L10,5 L0,10 z" fill="{C["chrome"]}"/></marker>'
                    '<marker id="ah-dead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">'
                    '<path d="M0,0 L10,5 L0,10 z" fill="#ED5145"/></marker>'
                    '<marker id="ah-mock" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">'
@@ -102,7 +162,7 @@ class Flow:
         for ed in self.edges:
             A, B = self.geom(ed['a']), self.geom(ed['b'])
             kind = ed['kind'] or 'norm'
-            color = {'stop': '#ED5145', 'alt': '#F28F3B'}.get(kind, '#454B6B')
+            color = {'stop': '#ED5145', 'alt': '#F28F3B'}.get(kind, C['chrome'])
             marker = {'stop': 'ah-dead', 'alt': 'ah-mock'}.get(kind, 'ah')
             dash = ' stroke-dasharray="4 4"' if kind in ('alt', 'ghost') else ''
             if kind == 'ghost': color = '#B5B1A8'; marker = 'ah'
@@ -173,14 +233,14 @@ class Flow:
 
 KIND_STYLE = {
     # kind: (fill, stroke, text, dash)
-    'start':   ('#EDEEF4', '#454B6B', '#191919', None),
+    'start':   (C['fill'], C['chrome'], '#191919', None),
     'step':    ('#FFFFFF', '#191919', '#191919', None),
-    'system':  ('#F1EFEB', '#8389B5', '#3E3E3C', None),
-    'decision':('#FFFFFF', '#454B6B', '#454B6B', None),
+    'system':  ('#F1EFEB', C['chrome_soft'], '#3E3E3C', None),
+    'decision':('#FFFFFF', C['chrome'], C['chrome'], None),
     'ok':      ('#E8F5F0', '#059669', '#046B4C', None),
     'alt':     ('#FDF2E6', '#F28F3B', '#96540F', '5 4'),
     'stop':    ('#FDEDEB', '#ED5145', '#A32A20', None),
-    'email':   ('#EEF1F8', '#616794', '#2F3550', None),
+    'email':   (C['email_fill'], C['brand'], C['dark'], None),
     'ghost':   ('#FFFFFF', '#CFCBC2', '#8B877F', '3 4'),
 }
 
