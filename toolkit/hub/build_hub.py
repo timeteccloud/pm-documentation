@@ -37,6 +37,8 @@ The rest comes from the product's product.yml:
 """
 import html
 import re
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -132,6 +134,29 @@ def tint(hex_colour, white):
     return '#' + ''.join(f'{round(c + (255 - c) * white):02X}' for c in rgb)
 
 
+def check_blocks(shell, out):
+    """Stop the build when TEMPLATES or DOC_TYPES is not valid JavaScript.
+
+    One bad line in either, such as an apostrophe inside a single-quoted
+    string, stops the hub's whole script: no tabs and no documents show.
+    Needs Node; without it the check is skipped with a note.
+    """
+    if not shutil.which('node'):
+        print('  ! node not found: TEMPLATES and DOC_TYPES not checked')
+        return
+    for start in BLOCKS:
+        i, j = span(shell, start)
+        result = subprocess.run(
+            ['node', '-e', "new Function(require('fs').readFileSync(0, 'utf8'))"],
+            input=shell[i:j], capture_output=True, text=True, encoding='utf-8')
+        if result.returncode:
+            line = shell[:i].count('\n') + 1
+            reason = next((l for l in result.stderr.splitlines() if 'Error' in l), result.stderr.strip())
+            sys.exit(f'{out}: {start.strip()} (from line {line}) is not valid JavaScript, '
+                     f'so the hub would show nothing.\n  {reason}\n'
+                     "  Look for a quote inside a string: use \"...\" around a text with an apostrophe.")
+
+
 def build(product_dir):
     product = Product(product_dir)
     out = product.dir / 'index.html'
@@ -157,6 +182,7 @@ def build(product_dir):
     if '{{' in shell:
         sys.exit('hub.html has a placeholder build_hub.py does not fill: '
                  + re.search(r'\{\{\w+\}\}', shell).group(0))
+    check_blocks(shell, out)
     logo = product.dir / settings(product)['{{LOGO}}']
     if not logo.exists():
         print(f'  ! the hub icon {logo} does not exist yet')
