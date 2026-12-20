@@ -2,7 +2,7 @@
 title: Find Your Way Around
 portal: User Admin Portal
 section: Getting started
-order: 2
+order: 3
 summary: Learn the side menu, the top bar and the Dashboard, so you know where each part of Sentritec One lives.
 checked: live
 ---

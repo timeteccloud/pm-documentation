@@ -2,7 +2,7 @@
 title: Manage Your Profile
 portal: User Admin Portal
 section: Getting started
-order: 4
+order: 5
 summary: Check and change your own account details, and set or change the password you sign in with.
 checked: live
 ---
