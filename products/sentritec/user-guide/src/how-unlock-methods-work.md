@@ -28,6 +28,8 @@ A method turned off at one level is off for everything below it. The switches be
 
 An exempt person or user group skips the geofence check, the Wi-Fi check or both.
 
+![](figures/how-unlock-methods-work/where-the-phone-must-be.svg)
+
 ## Where to set them
 
 - The methods for your whole organisation: [Turn an unlock method on or off](manage-mobile-restriction.html#turn-an-unlock-method-on-or-off)
