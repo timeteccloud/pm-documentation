@@ -1,5 +1,5 @@
 ---
-title: Require or Remove SSO
+title: Require or Remove
 portal: User Admin Portal
 section: Security
 parent: authentication

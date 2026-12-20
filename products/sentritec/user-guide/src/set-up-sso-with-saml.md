@@ -1,12 +1,12 @@
 ---
-title: Set Up SSO with Another Provider (SAML)
+title: Other Providers (SAML)
 portal: User Admin Portal
 section: Security
 parent: authentication
 order: 4
 summary: Connect Sentritec One to any SAML 2.0 identity provider, so people sign in to Sentritec One with their work account.
 permission: "**Single Sign-On**, under **Settings**"
-hatnote: Want SSO in the Sentritec Pass app too? Use OIDC with [Set Up SSO with Microsoft Entra ID](set-up-sso-with-microsoft-entra-id.html), [Set Up SSO with Okta](set-up-sso-with-okta.html) or [Set Up SSO with Google Workspace](set-up-sso-with-google-workspace.html).
+hatnote: Want SSO in the Sentritec Pass app too? Use OIDC with [SSO with Microsoft Entra ID](set-up-sso-with-microsoft-entra-id.html), [SSO with Okta](set-up-sso-with-okta.html) or [SSO with Google Workspace](set-up-sso-with-google-workspace.html).
 ---
 
 Set up SSO with SAML 2.0 when your identity provider is not Microsoft Entra ID, Okta or Google Workspace, or your IT team prefers SAML. People with a password can still use it until you [require SSO](require-or-remove-sso.html#require-sso).

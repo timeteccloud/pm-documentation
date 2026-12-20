@@ -18,6 +18,10 @@ page holds several kinds of thing, the title names them
   something works, is titled with its topic instead.
   **Use:** `Add and Modify Access Levels` · `Search the Event Log` · `Door Schedules and Exceptions` · `How Door Access Works`
   **Not:** `Access levels` · `Event log` · `Schedules`
+- A sub-page leaves out the words its parent's title already says. The
+  breadcrumb above the title shows the parent.
+  **Use:** under `Single Sign-On (SSO)`: `Okta` · `Require or Remove`
+  **Not:** `Set Up SSO with Okta` · `Require or Remove SSO`
 
 ```markdown
 ---
