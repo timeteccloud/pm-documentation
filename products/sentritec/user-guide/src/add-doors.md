@@ -35,7 +35,7 @@ Add a door when a new door gets a reader. The door opens for nobody until it is 
    ![The New Door dialog filled in for Finance & Legal Entrance, a Standard Door using the L12 Finance Entrance reader on Level 12](ui/manage-doors-and-access-levels/add-a-door/03-new-door-dialog.webp)
 3. Click **Create**.
 
-**Next:** if the door is in no access level yet, add it to one. See [Create an access level](manage-access-levels.html#create-an-access-level).
+**Next:** if the door is in no access level yet, add it to one. See [Create an access level and its schedule](manage-access-levels.html#create-an-access-level-and-its-schedule).
 
 ### Troubleshooting
 

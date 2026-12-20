@@ -8,7 +8,7 @@ permission: Doors / Access Levels
 checked: live
 ---
 
-## Create an access level
+## Create an access level and its schedule
 
 Create an access level to give user groups a set of doors, at the times it allows. Most organisations need three or four, for example one for each floor and one for the facilities team.
 
@@ -77,7 +77,7 @@ Edit an access level when its name, hours, doors or user groups change.
 
 1. Go to **Doors / Access Levels › Access Levels**.
 2. On the level's row, click the **More actions** icon (the three dots), then click **Edit**.
-3. In the **Edit Access Level** dialog, change the **Name**, the time block, the doors or the user groups. See [Create an access level](#create-an-access-level).
+3. In the **Edit Access Level** dialog, change the **Name**, the time block, the doors or the user groups. See [Create an access level and its schedule](#create-an-access-level-and-its-schedule).
 
    A note under **Name** appears when other access levels share this level's hours. Changing the time block changes their hours too.
 

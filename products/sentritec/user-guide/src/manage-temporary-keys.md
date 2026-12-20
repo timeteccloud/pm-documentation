@@ -11,7 +11,7 @@ checked: live
 A temporary key gives a visitor access to doors for a set time, without being added as a user. Users can also issue, share and revoke their own keys in the Sentritec Pass app (see [Give Guests Temporary Keys](give-guests-temporary-keys.html)).
 
 > **Important:** Prerequisites:
-> - At least one access level must exist. A key gives access to the doors of the access levels you give it. See [Create an access level](manage-access-levels.html#create-an-access-level).
+> - At least one access level must exist. A key gives access to the doors of the access levels you give it. See [Create an access level and its schedule](manage-access-levels.html#create-an-access-level-and-its-schedule).
 
 ## Issue keys
 
