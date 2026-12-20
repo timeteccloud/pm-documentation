@@ -35,6 +35,8 @@ Find a device when you need to check one device's status or act on it.
    | **Site** | **Unassigned**, or a site's name |
    | **Building / Floor** | Part of the building's or floor's name |
 
+   A yellow triangle after a device's **Status** means the device did not finish start-up or a sync. Point at it to read what to do. See [Sync a device](look-after-devices.html#sync-a-device).
+
    ![The Devices page with three devices online, the cards above the list and a filter box under each column heading](ui/manage-devices/find-a-device/03-devices-page.webp)
 
 4. (Optional) To save rows as a file, check the box at the start of each row. Then click the **Export to CSV** icon in the bar above the list.
@@ -70,6 +72,9 @@ The dialog shows:
 ## Ask a device for its current settings
 
 Ask a device for its settings when you or your installer need its network details, or to ask the device for its current counts.
+
+> **Important:** Prerequisites:
+> - Your admin role must include **View Device Config**, under **Devices**. Otherwise **View Config** does not appear.
 
 1. Go to **Devices**, then click the three dots at the right end of the device's row.
 

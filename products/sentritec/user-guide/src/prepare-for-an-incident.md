@@ -32,7 +32,7 @@ Create a lockdown scenario before an incident, so nobody has to decide during on
 
       To give a field the same groups as **Can activate lockdown**, click the copy icon beside it.
 
-      During a lockdown, the scenario's doors refuse every card, face and PIN, guests' temporary keys and the push button. Members of the **Can unlock doors** groups can still open the doors their access level gives them. They can also open those doors during **Locked** door-schedule hours, whether or not the lockdown is active.
+      During a lockdown, the scenario's doors refuse every card, face and PIN, guests' temporary keys and the push button. Members of the **Can unlock doors** groups can still open the doors their access level gives them, with their card, face or PIN. They can also open those doors during **Locked** door-schedule hours, whether or not the lockdown is active. Remote unlock from Sentritec One or the Sentritec Pass app is refused during a lockdown or **Locked** hours, for these members too.
 
    ![The Create Lockdown Scenario dialog for Finance Floor Lockdown, with its emergency message and Finance & Legal Entrance checked](ui/manage-doors-and-access-levels/create-a-lockdown-scenario/04-create-lockdown-scenario.webp)
 3. Click **Create**. It is greyed out until **Can activate lockdown** and **Can deactivate lockdown** each have a group.

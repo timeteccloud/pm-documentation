@@ -13,6 +13,9 @@ checked: live
 
 Manage a building's floors when you rename them, add or delete a floor, put them in order, or upload many floor plans at once. Nothing is saved until you click **Save**.
 
+> **Important:** Prerequisites:
+> - Your admin role must include **Edit** on **Floors**, under **Organization**. Otherwise **Manage floors** does not appear.
+
 1. Go to **Sites**, then select the building in the site list, for example **Tower A**.
 2. Click the **More actions** icon (the three dots), at the top right of the building, then click **Manage floors**.
 3. In the **Manage floors** dialog, make the changes you need. Each floor is a card, from the top floor down.
@@ -31,7 +34,7 @@ Manage a building's floors when you rename them, add or delete a floor, put them
 
    ![The Manage floors dialog for Tower A, with Level 12 renamed Level 12 — Finance & Legal](ui/manage-sites-buildings-and-floors/manage-the-floors-of-a-building/04-manage-floors-dialog.webp)
 
-> **Warning:** A floor you delete here is deleted when you click **Save**, together with its floor plan. No dialog asks you to confirm and you cannot undo it. The floor's doors are not deleted: they become unassigned.
+> **Warning:** A floor you delete here is deleted when you click **Save**, together with its floor plan. No dialog asks you to confirm and you cannot undo it. The floor's doors are not deleted: they become unassigned. Until you move an unassigned door to a floor, nobody can unlock it from the Sentritec Pass app or Sentritec One.
 
 4. Click **Save**.
 
@@ -48,6 +51,9 @@ Manage a building's floors when you rename them, add or delete a floor, put them
 ## Edit a floor
 
 Edit one floor when you need to rename it, change its tag, or upload, replace or remove its floor plan.
+
+> **Important:** Prerequisites:
+> - Your admin role must include **Edit** on **Floors**, under **Organization**. Otherwise **Edit floor** does not appear.
 
 1. Go to **Sites**, then select the building and its floor, for example **Tower A** and **Level 8 — HR & People Ops**.
 2. Click the **More actions** icon (the three dots), at the top right of the floor, then click **Edit floor**.
@@ -72,6 +78,7 @@ Place doors on a floor plan once the floor's doors are added, so anyone looking 
 
 > **Important:** Prerequisites:
 > - The doors must already be on this floor. A door is added, and marked as an emergency exit, on the **Doors / Access Levels** page. See [Doors](manage-doors-and-access-levels.html).
+> - Your admin role must include **Edit** on **Floors**, under **Organization**. Otherwise **Manage doors** does not appear.
 
 1. Go to **Sites**, then select the building and its floor, for example **Tower A** and **Level 8 — HR & People Ops**.
 2. Click **Manage doors**, at the top left of the floor plan. It is also in the floor's **More actions** menu.

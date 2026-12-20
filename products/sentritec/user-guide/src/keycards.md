@@ -63,6 +63,16 @@ Reactivate a keycard when a deactivated card turns up again, or the person needs
 3. Click **Reactivate**, then click **Reactivate** again in the dialog.
    *The card's status changes to Active. It opens the doors the person has access to again.*
 
+### Troubleshooting
+
+**The card stays Deactivated, and a message appears**
+- **Cause:** The message gives the reason:
+  - **Maximum 4 RFID cards allowed per user**: the person already holds 4 active keycards.
+  - **This card number is already assigned to a user in this building**: the card's UID is now on another user's active keycard.
+- **Solution:**
+  - For the limit, [deactivate](#deactivate-a-keycard) or [remove](#remove-a-keycard) a keycard the person no longer uses, then reactivate this one.
+  - For the UID, find out who holds the card now. Remove it from the user who no longer uses it. See [Remove a keycard](#remove-a-keycard).
+
 ## Remove a keycard
 
 Remove a keycard when the card will never be used again, or when it now belongs to someone else.

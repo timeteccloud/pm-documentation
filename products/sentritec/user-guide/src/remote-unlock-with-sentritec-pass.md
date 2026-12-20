@@ -45,8 +45,14 @@ Unlock a door remotely when you are not at it, for example to let a guest in. Th
 - **Solution:** Move closer to the building. If the message asks for location, turn on your phone's location and allow Sentritec Pass to use it, then tap the padlock again.
 
 **The Access Restricted dialog says You are not on an authorized WiFi network.**
-- **Cause:** Your organisation allows you to unlock the building's doors only on the building's own Wi-Fi.
+- **Cause:** Your organisation allows you to unlock the building's doors only on the building's own Wi-Fi. The message also appears when Sentritec Pass is not allowed to use your phone's location, because it then cannot read the Wi-Fi's name.
 - **Solution:** Join the building's Wi-Fi, and allow Sentritec Pass to use your phone's location, then tap the padlock again. Your phone shares the Wi-Fi's name only with location allowed.
+
+**The Access Restricted dialog says the door device refused or cannot receive commands**
+- **Cause:** The door's reader refused the unlock, or cannot take commands right now. Your access to the door is not the problem. The message is one of these:
+  - **The door device refused to unlock.**
+  - **The door device cannot receive commands right now.**
+- **Solution:** Tap the padlock again. If the message keeps appearing, ask your admin to check the door's reader. Until then, use your keycard, PIN or face at the reader.
 
 **The Access Restricted dialog says Remote unlock is not possible during a lockdown or a locked period.**
 - **Cause:** The building is in a lockdown, or the door is locked by its schedule at this time.
@@ -57,6 +63,10 @@ Unlock a door remotely when you are not at it, for example to let a guest in. Th
   - **This door is offline.**
   - **Door did not respond.**
 - **Solution:** Tap the padlock again. If the door now shows **Offline**, ask your admin to check its reader.
+
+**A message says Failed to open, with the door's name**
+- **Cause:** Sentritec One did not unlock the door, and gave no reason. The door stayed locked.
+- **Solution:** Tap the padlock again. If the message appears again, ask your admin to check the door.
 
 **A message asks me to check the door before trying again**
 - **Cause:** The reader did not confirm the unlock, or the connection dropped, so the door may have opened. The message is one of these:

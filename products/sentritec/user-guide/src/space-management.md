@@ -68,9 +68,18 @@ To change a connection later, open the same tab, change the fields and click **S
   1. Check the IDs, the secret or the JSON key, and the permissions in Microsoft 365 or Google Workspace.
   2. Click **Save and test connection** again.
 
-**The message Calendar sync failed appears after Sync now**
-- **Cause:** Sentritec One could not read the room calendars, although the sign-in test passed. The test does not check access to each room's calendar.
-- **Solution:** Ask your Microsoft 365 or Google Workspace administrator to check the application's access to the room calendars. Then click **Sync now** again.
+**An error message appears after Sync now**
+- **Cause:** Sentritec One could not sign in to Microsoft 365 or Google Workspace. The message gives the reason.
+- **Solution:**
+  1. Check the IDs, the secret or the JSON key.
+  2. Click **Save and test connection** again.
+
+**Sync now reports success, but a room's bookings do not appear**
+- **Cause:** Sentritec One cannot read that room's calendar. **Sync now** and the connection test show no error for one room.
+- **Solution:**
+  1. Check the room's **Provider resource ID**. See [Edit a meeting room](#edit-a-meeting-room).
+  2. Ask your Microsoft 365 or Google Workspace administrator to check the application's access to that room's calendar.
+  3. Click **Sync now** again.
 
 ## Meeting rooms
 
@@ -129,7 +138,9 @@ Link a room to every door its attendees pass through, such as the room's own doo
 4. Click **Save mappings**.
    *The badge on the room's row shows the number of doors.*
 
-To take a door off the room, uncheck it in the same dialog, then click **Save mappings**. The change applies to bookings that are added or changed after you save.
+To take a door off the room, uncheck it in the same dialog, then click **Save mappings**. A door you add applies to bookings added or changed after you save.
+
+> **Important:** Taking a door off does not take back access that bookings already listed give to it. To stop that access before the booking ends, cancel the booking's access. See [Cancel a reservation's access](room-bookings.html#cancel-a-reservation-s-access).
 
 #### Troubleshooting
 
@@ -154,7 +165,7 @@ Edit a room when its name, resource ID, email or timezone changes. Its calendar 
 
 Remove a room when it is no longer used for meetings. The room leaves the list, and its bookings stop giving door access.
 
-> **Warning:** Removing a room cannot be undone from Sentritec One. Its bookings are cancelled, and attendees lose any access they have now or are due to get from them.
+> **Warning:** Removing a room cannot be undone from Sentritec One. Its bookings are cancelled, and attendees lose any access they have now or are due to get from them. A removed room cannot be added again with the same **Calendar provider** and **Provider resource ID**.
 
 1. Go to **Space Management**, then on the room's row under **Meeting rooms**, click the **Remove room** icon (the bin).
 2. In the dialog, click **Remove**.

@@ -13,8 +13,10 @@ checked: live
 Create an access level to give user groups a set of doors, at the times it allows. Most organisations need three or four, for example one for each floor and one for the facilities team.
 
 > **Important:** Prerequisites:
+> - Your admin role must include **Edit** on **Access Levels**, under **Doors / Access Levels**. Otherwise **New Level** does not appear.
 > - The doors must already exist. See [Add a door](add-doors.html#add-a-door).
 > - To assign user groups now, the groups must already exist. See [Create a user group](manage-user-groups.html#create-a-user-group).
+> - To assign user groups now, your admin role must also include **Bind Access Levels**, under **Users**. Otherwise the level is not created.
 
 1. Go to **Doors / Access Levels › Access Levels**, then click **New Level**.
 2. In the **New Access Level** dialog:
@@ -49,6 +51,16 @@ Create an access level to give user groups a set of doors, at the times it allow
 - **Cause:** The level has no time block.
 - **Solution:** Drag along at least one day's row.
 
+**A red message says You do not have permission to bind access levels to user groups.**
+- **Cause:** You checked user groups under **Assign User Groups**, and your admin role does not include **Bind Access Levels**.
+- **Solution:** Uncheck the user groups, then click **Create** again. To assign them later, ask an admin whose role includes **Bind Access Levels**.
+
+**A red message says a device would need more schedules than it can hold, or a user would have more schedules than the device accepts**
+- **Cause:** The level adds more schedules to a door's device than the device can hold. The message names the device, and the user if there is one.
+- **Solution:**
+  1. Give the level the same hours as an existing access level, or take that device's doors out of this level or another level.
+  2. Click **Create** again.
+
 ## Change an access level's doors or user groups
 
 Change a level's doors or user groups when who can access which doors changes. There are three ways:
@@ -63,6 +75,10 @@ Change a level's doors or user groups when who can access which doors changes. T
 
 Edit an access level when its name, hours, doors or user groups change.
 
+> **Important:** Prerequisites:
+> - Your admin role must include **Edit** on **Access Levels**, under **Doors / Access Levels**. Otherwise **Edit** does not appear in the **More actions** menu.
+> - To change the level's user groups, your admin role must also include **Bind Access Levels**, under **Users**. Otherwise the change is not saved.
+
 > **Warning:** Unchecking a door or a user group stops those users opening the door straight away, unless another of their access levels also covers it.
 
 1. Go to **Doors / Access Levels › Access Levels**. To check a level's groups, doors and hours first, click **View details** in its **More actions** menu.
@@ -73,9 +89,23 @@ Edit an access level when its name, hours, doors or user groups change.
 
 4. Click **Save**.
 
+### Troubleshooting
+
+**A red message appears when I click Save**
+- **Cause:** The save is refused. The message says one of these:
+  - **You do not have permission to bind access levels to user groups.** You changed the user groups, and your admin role does not include **Bind Access Levels**.
+  - A device would need more schedules than it can hold, or a user would have more schedules than the device accepts. The message names the device.
+- **Solution:**
+  1. For the permission message, put the user groups back as they were. To change them, ask an admin whose role includes **Bind Access Levels**.
+  2. For a device message, give the level an existing level's hours, or take that device's doors out of this level or another one.
+  3. Click **Save** again.
+
 ## Delete an access level
 
 Delete an access level when no user group needs it any more.
+
+> **Important:** Prerequisites:
+> - Your admin role must include **Edit** on **Access Levels**, under **Doors / Access Levels**. Otherwise **Delete** does not appear in the **More actions** menu.
 
 > **Warning:** Deleting an access level cannot be undone. The user groups that had it no longer have access to its doors through it.
 

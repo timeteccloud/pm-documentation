@@ -54,8 +54,8 @@ Change the timezone when your organisation works in another one, and the date fo
 
 1. Go to **Settings › General**, then click **Edit** on the **Preferences & Policies** card.
 2. On the **Preferences & Policies** card:
-   1. In **Timezone**, select your organisation's timezone, for example **Asia/Kuala_Lumpur (+08:00)**.
-   2. In **Date & time format**, select the format, for example **DD/MM/YYYY HH:mm**. See [Date and time formats](#date-and-time-formats).
+   1. In **Timezone**, select your organisation's timezone. A new organisation starts on **Asia/Kuala_Lumpur (+08:00)**.
+   2. In **Date & time format**, select the format, for example **DD/MM/YYYY HH:mm**. A new organisation starts on **MM/DD/YYYY hh:mm A**. See [Date and time formats](#date-and-time-formats).
 
    ![The Preferences & Policies card in edit mode, with Timezone Asia/Kuala_Lumpur (+08:00) and Date & time format DD/MM/YYYY HH:mm](ui/manage-general-settings/change-the-timezone-and-date-format/02-preferences-and-policies.webp)
 

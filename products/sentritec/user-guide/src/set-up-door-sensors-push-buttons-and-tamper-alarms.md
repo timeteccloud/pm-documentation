@@ -13,7 +13,7 @@ A device's **Hardware Settings** say which parts are wired to it, such as a door
 
 ## Change a device's hardware settings
 
-Set up a device's hardware when a door sensor or a push button is wired to it. Turn on its tamper alarm to be alerted when someone opens or removes it.
+Set up a device's hardware when a door sensor or a push button is wired to it. Turn on its tamper alarm to be alerted when someone opens or removes it. A new device starts with **Door Sensor**, **Push Button** and **Tamper Alarm** all turned off.
 
 1. Go to **Devices**, then click the three dots at the right end of the device's row.
 2. Click **Hardware Settings**.

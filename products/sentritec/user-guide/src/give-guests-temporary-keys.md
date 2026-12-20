@@ -37,8 +37,12 @@ Add a key for each guest, for example a friend visiting or a supplier coming to 
 ### Troubleshooting
 
 **The Temporary Key page shows Access Denied**
-- **Cause:** Your organisation has turned temporary keys off, or you are not in a group that is allowed to give them.
-- **Solution:** Ask your admin to allow you to give temporary keys. Then pull the page down to check again.
+- **Cause:** One of these:
+  - Your organisation has turned temporary keys off, or you are not in a group that is allowed to give them.
+  - The page could not load, for example because your phone lost its connection.
+- **Solution:**
+  1. Check your phone's connection, then pull the page down to check again.
+  2. If **Access Denied** still appears, ask your admin to allow you to give temporary keys.
 
 **The form shows a message in red when I tap Create Key**
 - **Cause:** A field is missing or not valid. The message says which, for example:
@@ -48,7 +52,7 @@ Add a key for each guest, for example a friend visiting or a supplier coming to 
 - **Solution:** Correct the field, then tap **Create Key** again.
 
 **Select Access Level shows No access levels available**
-- **Cause:** Your organisation has not allowed any access level for temporary keys.
+- **Cause:** The access levels allowed for temporary keys were all deleted, or your organisation has no access levels.
 - **Solution:** Ask your admin which access levels temporary keys can give.
 
 **I need to change a key's times or doors**

@@ -53,10 +53,13 @@ Use this way when you do not want to type a password. Sentritec Pass emails you 
 ### Troubleshooting
 
 **The email has not arrived**
-- **Cause:** The email is still on its way, or it went to your spam folder.
+- **Cause:** One of these:
+  - The email is still on its way, or it went to your spam folder.
+  - Your account is not active, or it has no Sentritec Pass access. Sentritec Pass then sends no email, and no message says so.
 - **Solution:**
   1. Check your spam folder.
   2. On the **Check your inbox** page, wait until **Didn't receive the email? Resend in** stops counting down, then tap **Resend**.
+  3. If the email still does not arrive, ask your admin to check that your account is active and has Sentritec Pass access.
 
 **The page shows Link has expired.**
 - **Cause:** More than 15 minutes have passed since the email was sent.
@@ -95,8 +98,8 @@ Use this way once you have set a password. **Password** appears only on accounts
 ### Troubleshooting
 
 **The page shows Invalid credentials**
-- **Cause:** The password is wrong, or the email has a typo.
-- **Solution:** Check the password and try again. To check the email, tap **Use a different method**, then **Use a different email**.
+- **Cause:** The password is wrong, or the email has a typo. The same message appears when your account is not active or has no Sentritec Pass access.
+- **Solution:** Check the password and try again. To check the email, tap **Use a different method**, then **Use a different email**. If both are right, ask your admin to check your account.
 
 **The page shows Too many failed attempts. Try again in, with a countdown**
 - **Cause:** Too many wrong passwords. **Sign In** stays greyed out until the countdown ends, and each new lockout lasts longer.
@@ -118,6 +121,8 @@ Reset your password when you cannot remember it. Sentritec emails you a link to 
 7. Tap **Open Sentritec Pass**.
    *Sentritec Pass opens and signs you in.*
 
+> **Note:** Resetting your password signs you out of Sentritec Pass and Sentritec One on every phone and computer. It also removes your passkey. To sign in with a passkey again, see [Set up a passkey](sentritec-pass-profile-and-settings.html#set-up-a-passkey).
+
 ## Sign in with a passkey
 
 Use this way to sign in with your face, your fingerprint or your phone's screen lock. **Passkey** appears only once you have set one up in Sentritec Pass. See [Set up a passkey](sentritec-pass-profile-and-settings.html#set-up-a-passkey).
@@ -137,8 +142,8 @@ Use this way to sign in with your face, your fingerprint or your phone's screen 
 - **Solution:** Sign in another way. Then remove the passkey and set it up again on this phone. See [Set up a passkey](sentritec-pass-profile-and-settings.html#set-up-a-passkey).
 
 **The page shows This passkey no longer works**
-- **Cause:** A new passkey was set up for your account on another phone. Each account has one passkey.
-- **Solution:** Sign in another way, or use the phone where the new passkey was set up.
+- **Cause:** Your passkey was removed. Either a new passkey was set up on another phone, or your password was changed or reset.
+- **Solution:** Sign in another way. Then set up the passkey again. See [Set up a passkey](sentritec-pass-profile-and-settings.html#set-up-a-passkey).
 
 ## Sign in with SSO
 

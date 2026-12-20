@@ -21,10 +21,17 @@ A method turned off at one level is off for everything below it. The switches be
 | Door | Whether the method works at that door, and how Bluetooth starts an unlock (its **Trigger**). Turning off **Remote Unlock** here also stops admins unlocking it from Sentritec One | The door's **Access Methods** panel |
 | Person | Whether that person can use the method | The **Mobile App** row on the person's **Credentials** tab |
 
+Both methods start on at every level, and each new site and door starts with both on. A new user starts with **Remote Unlock** on, and with **Bluetooth Unlock** on unless you [change it for new users](#set-bluetooth-unlock-for-new-users).
 
 ## Where the phone must be
 
-**Geofencing** and **WiFi Networks** limit only **Remote Unlock**. While either is on, the phone must be inside the building's geofence, or on one of the building's Wi-Fi networks, to unlock its doors. **Bluetooth Unlock**, and a keycard, PIN or face at the reader, are not checked against them.
+**Geofencing** and **WiFi Networks** limit only **Remote Unlock**. Both start off, so a person can unlock remotely from anywhere until you turn one on.
+
+- While **Geofencing** is on, the phone must be inside the building's geofence.
+- While **WiFi Networks** is on, the phone must be on one of the building's Wi-Fi networks.
+- While both are on, the phone must pass both checks. The Wi-Fi check comes first, so a phone that fails both gets the Wi-Fi message.
+
+**Bluetooth Unlock**, and a keycard, PIN or face at the reader, are not checked against them.
 
 An exempt person or user group skips the geofence check, the Wi-Fi check or both.
 
@@ -57,9 +64,13 @@ Turn a method off when your organisation does not use it. Sites, doors and users
 2. Under **Access Methods**, turn on or turn off **Bluetooth Unlock** or **Remote Unlock**.
    *While a method is off, its switch is off and greyed out for every site, door and user. When you turn it back on, each keeps its own setting.*
 
-## Give new users Bluetooth Unlock
+   A site added while a method is off for your organisation starts with that method off. After you turn the method back on, turn it on for that site too. See [Edit a site](set-up-sites-and-buildings.html#edit-a-site).
 
-Check **Auto-enable Bluetooth for new users** when most people you add unlock doors with their phone over Bluetooth. Users you already have keep their own setting. To change one person's setting, see [Turn an unlock method on or off](sentritec-pass-app.html#turn-an-unlock-method-on-or-off).
+## Set Bluetooth Unlock for new users
+
+**Auto-enable Bluetooth for new users** starts checked, so each user you add gets **Bluetooth Unlock**. Uncheck it when most people you add do not unlock doors with their phone over Bluetooth.
 
 1. Go to **Settings › Mobile Restriction**, then click **Edit**.
 2. Under **Access Methods**, check or uncheck **Auto-enable Bluetooth for new users**.
+
+   Users you already have keep their own setting. To change one person's setting, see [Turn an unlock method on or off](sentritec-pass-app.html#turn-an-unlock-method-on-or-off).

@@ -40,6 +40,7 @@ Start from your question, then open the guide it points to.
 
 - Who opened a door, and when? See [Search the Event Log](event-log.html).
 - Who changed a setting in Sentritec One? See [Review the Audit Trail](review-the-audit-trail.html).
+- Who signed in to Sentritec One, and when? See [Review the Audit Trail](review-the-audit-trail.html).
 - Need a report to share or email every week? See [Generate and Schedule Reports](reports.html).
 
 ## Setting up and signing in

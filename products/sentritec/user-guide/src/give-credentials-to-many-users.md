@@ -26,12 +26,22 @@ Give several users one kind of credential in one go, for example a PIN for every
 2. In the bar, click the icon of the credential: **Pin**, **Keycard**, **Face Unlock** or **Mobile App**.
 3. Click **Enroll**.
    *A dialog opens, for example **Enroll Pin for 3 users**, with a row for each person.*
-4. On each person's row, enter what they get. Leave a row blank to skip that person.
+4. On each person's row, enter what they get. The row of a person who already has a PIN or keycard shows it. Leave a row blank to skip that person.
    - **Pin:** 4 to 8 digits. To have Sentritec One make up a PIN, click the **Generate random pin** icon on the row, or **Generate all** for every row.
-   - **Keycard:** the UID printed on the card, in **Card UID**.
+   - **Keycard:** the UID printed on the card, in **Card UID**. Clear the row of each person who keeps their current card: a card that is already assigned is refused.
    - **Face Unlock:** click **Choose photo** and select a photo of the person's face. <!-- guide-style: ok -->
    - **Mobile App:** nothing to enter. Each person completes pairing in the Sentritec Pass app.
 5. Click **Create**.
+
+### Troubleshooting
+
+**A message says that some users failed**
+- **Cause:** Sentritec One refused those rows, for example because a PIN is already in use or a card is already assigned. The message names the first person and the reason:
+  - **Key Card enrolled for 2 users, 1 failed: Ali Rahman: This card number is already assigned to a user in this building**
+- **Solution:**
+  1. Open the person the message names. Their **Credentials** tab shows what they hold now.
+  2. Give the person the credential with another PIN or card. See [Set PINs](pins.html) or [Add and Manage Keycards](keycards.html).
+  3. Check the **Credentials** tab of each other person you selected, since the message names only the first.
 
 ## Take a credential away from several users
 

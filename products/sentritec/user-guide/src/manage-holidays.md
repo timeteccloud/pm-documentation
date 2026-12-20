@@ -52,6 +52,14 @@ Add a holiday by hand for a day the import does not include, such as a company d
    4. Leave **Active · Apply on Holiday Exception** on, so that door exceptions that follow the calendar run on this date.
 3. Click **Create**.
 
+### Troubleshooting
+
+**A red message says the holiday adds a date to a door exception, but a door already has another exception on that date**
+- **Cause:** A door exception follows this calendar and would run on the new date. One of its doors, or a door that shares its entry reader, already has another door exception on that date.
+- **Solution:**
+  1. Edit or delete the other door exception named in the message, or take that door out of it. See [Door exceptions](manage-door-exceptions.html).
+  2. Click **Create** again.
+
 ## Turn a holiday off or on
 
 Turn a holiday off when your organisation works on that day this year. The holiday stays in the calendar, but door exceptions that follow the calendar no longer run on its date. To undo it, turn the switch back on.
@@ -59,6 +67,12 @@ Turn a holiday off when your organisation works on that day this year. The holid
 1. Go to **Schedules › Holidays**, then select the calendar and the year above the table.
 2. On the holiday's row, turn off the switch under **Status**.
    *The holiday becomes Inactive.*
+
+### Troubleshooting
+
+**I turn a holiday back on, and its switch goes back off**
+- **Cause:** A door exception follows this calendar, and one of its doors already has another door exception on the holiday's date. The message that appears names them.
+- **Solution:** Edit or delete the other door exception named in the message, or take that door out of it. Then turn the holiday on again.
 
 ## Edit a holiday
 
@@ -70,6 +84,12 @@ Turn a holiday off when your organisation works on that day this year. The holid
 3. In the **Edit Holiday** dialog, change **Name**, **Date** or the switches. With more than one calendar, you can select another **Calendar** to move the holiday to.
 4. Click **Save**.
    *If you moved the holiday, the tab shows its new calendar.*
+
+### Troubleshooting
+
+**A red message says the holiday adds a date to a door exception, but a door already has another exception on that date**
+- **Cause:** A door exception follows the holiday's calendar and would run on the new date. One of its doors already has another door exception on that date.
+- **Solution:** Edit or delete the other door exception named in the message, or take that door out of it, then click **Save** again.
 
 ## Delete a holiday
 

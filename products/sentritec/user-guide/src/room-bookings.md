@@ -20,7 +20,17 @@ Each attendee on a booking has one of these statuses:
 | **Unresolved** | The email matches no such user, such as a guest. The person gets no door access from the booking. |
 | **Declined** | The person declined the meeting. They get no door access from the booking. |
 
+For a booking read from a calendar, the organiser is listed as an attendee too, and gets door access like the others.
+
 A user whose **Door Access** is turned off is **Unresolved**. To fix that, see [Edit a user](look-after-users.html#edit-a-user). Sentritec One matches attendees when it reads the booking, so a change to the user applies only once the meeting changes in its calendar.
+
+## Changes in the calendar
+
+Sentritec One follows a change to a meeting in its calendar at the next sync:
+
+- A meeting moved to other times moves its door access to the new times.
+- An attendee taken off the meeting, or who declines it, loses door access.
+- A meeting cancelled in its calendar shows **cancelled** in the **Access** column, and its attendees lose door access.
 
 ## Book a room
 

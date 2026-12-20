@@ -18,6 +18,7 @@ Unlock a door from Sentritec One to let someone in who has no credential with th
 > - You must have access to the door yourself: one of your user groups must have an access level that covers it.
 > - **Remote Unlock** must be on for your organisation, the door's site and the door. See [Set Up Mobile Unlock](how-unlock-methods-work.html).
 > - Your own **Door Access** must be on, and today must be inside your validity period.
+> - The door must not be in a lockdown or in a **Locked** period of its door schedule.
 
 1. Go to **Doors / Access Levels › Doors**, then click the door's row.
    *The door's details appear in the panel on the right.*
@@ -30,6 +31,18 @@ Unlock a door from Sentritec One to let someone in who has no credential with th
 **The Access Required dialog appears**
 - **Cause:** No access level or user group gives you access to this door.
 - **Solution:** Give one of your user groups an access level that covers the door. See [Change an access level's doors or user groups](manage-access-levels.html#change-an-access-level-s-doors-or-user-groups).
+
+**Remote unlock is not enabled for this door.**
+- **Cause:** **Remote Unlock** is off for your organisation, the door's site or the door.
+- **Solution:** Turn **Remote Unlock** on at each level, or ask an admin who can. See [Unlock a door from Sentritec Pass](#unlock-a-door-from-sentritec-pass) for where to set each one.
+
+**Your door access is not active. Please contact your administrator.** <!-- guide-style: ok -->
+- **Cause:** Your own **Door Access** is off, or today is outside your validity period.
+- **Solution:** Ask your Full Access Admin to turn on your **Door Access**, or to change your validity period.
+
+**Remote unlock is not possible during a lockdown or a locked period. Use your card, face or PIN at the door.**
+- **Cause:** The door is in a lockdown, or in a **Locked** period of its door schedule.
+- **Solution:** Release the lockdown, or wait for the **Locked** period to end. See [Activate and release a lockdown](lockdowns.html#activate-and-release-a-lockdown). To open the door now, use a card, face or PIN at the reader.
 
 **This door is offline.**
 - **Cause:** The door's reader has lost contact with Sentritec One, so the unlock was not sent.

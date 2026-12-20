@@ -30,6 +30,9 @@ Find a door to check its status, open its page or unlock it.
 
 Edit a door when its name, photo, reader, location or access levels change, or to mark it as an emergency exit.
 
+> **Important:** Prerequisites:
+> - Your admin role must include **Edit** on **Doors**, under **Doors / Access Levels**. Otherwise the **Edit door** icon does not appear.
+
 1. Go to **Doors / Access Levels › Doors**, then click the door's name. To find the door, see [Find a door](#find-a-door).
 2. On the **Door Details** card, click the **Edit door** icon (the pencil).
 
@@ -47,11 +50,17 @@ Edit a door when its name, photo, reader, location or access levels change, or t
    - **Assign Access Level**: check each access level that includes the door, and uncheck each one that no longer does. To find a level, enter its name in **Search by name…**.
 4. Click **Save**.
 
+### Troubleshooting
+
+**Door updated, but device sync failed — the physical device may be out of date.**
+- **Cause:** Your change is saved, but the door's reader did not receive it. The message stays until you click **OK**.
+- **Solution:**
+  1. Check that the door's reader is **Online** on the **Devices** page.
+  2. Sync the reader. See [Sync a device](look-after-devices.html#sync-a-device).
+
 ## Set a door's access methods
 
-Set a door's access methods to decide how users unlock it with the Sentritec Pass app: by Bluetooth near the reader, or remotely.
-
-> **Note:** If one reader serves two or more doors, Bluetooth works at it only when **Bluetooth Unlock** is on for each of them. The reader keeps its own trigger.
+Set a door's access methods to decide how users unlock it with the Sentritec Pass app: by Bluetooth near the reader, or remotely. A new door starts with **Bluetooth Unlock** and **Remote Unlock** on, and its **Trigger** set to **Bring phone to reader**.
 
 1. Go to **Doors / Access Levels › Doors**, then click the door's name.
 2. At the top right of the page, click the **Access methods** icon.
@@ -80,6 +89,9 @@ Set a door's access methods to decide how users unlock it with the Sentritec Pas
 
 Delete a door when it is removed from the building.
 
+> **Important:** Prerequisites:
+> - Your admin role must include **Edit** on **Doors**, under **Doors / Access Levels**. Otherwise the **Delete door** icon does not appear.
+
 > **Warning:** Deleting a door cannot be undone. Nobody can open the door through Sentritec One any more, and the door is removed from every access level that included it.
 
 1. Go to **Doors / Access Levels › Doors**, then click the door's name.
@@ -89,3 +101,11 @@ Delete a door when it is removed from the building.
 
 3. In the **Delete door?** dialog, click **Delete**.
    *The Doors tab opens.*
+
+### Troubleshooting
+
+**Door deleted, but device sync failed — the physical device may be out of date.**
+- **Cause:** The door is deleted, but its reader did not receive the change. The message stays until you click **OK**.
+- **Solution:**
+  1. Check that the reader is **Online** on the **Devices** page.
+  2. Sync the reader. See [Sync a device](look-after-devices.html#sync-a-device).

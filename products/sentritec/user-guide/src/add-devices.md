@@ -16,6 +16,7 @@ Add a device when new hardware is installed at one of your sites. The device is 
 
 > **Important:** Prerequisites:
 > - The device must be powered on and connected, with the serial number from its label to hand.
+> - Your admin role must include **Edit** on **Devices**. Otherwise **Add Device** does not appear.
 
 1. Go to **Devices**, then click **Add Device**.
    *The Add Device dialog opens on the **Manual Entry** tab.*
@@ -38,10 +39,12 @@ The device takes your organisation's timezone. To change it, see [Edit a device]
   - **Serial number must be at least 7 characters long**
   - **This serial number is already registered to this account.** The device is already in your organisation's list.
   - **Serial number is not registered in the system. Please contact support to register this device.** <!-- guide-style: ok -->
+  - **Serial number is already in use by another company** The device is in another organisation's list.
 - **Solution:**
   1. Check the serial number against the device's label, and correct **Serial number**.
   2. If the device is already added, look for it in the list. See [Find a device](check-devices.html#find-a-device).
-  3. If the serial number matches the label but is not registered, contact Sentritec support.
+  3. If the device is in another organisation's list, ask that organisation to delete it, then click **Create** again.
+  4. If the serial number matches the label but is still refused, contact Sentritec support.
 
 ## Import devices from a CSV file
 
@@ -50,6 +53,7 @@ Import devices when you have many to add at once, for example when an installer 
 > **Important:** Prerequisites:
 > - Every device in the file must be powered on and connected.
 > - Your spreadsheet program must be able to save a file as CSV.
+> - Your admin role must include **Edit** on **Devices**. Otherwise **Add Device** does not appear.
 
 1. Go to **Devices**, then click **Add Device**.
 2. Click the **Import CSV** tab.

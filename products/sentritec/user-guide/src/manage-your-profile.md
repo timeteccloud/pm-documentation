@@ -47,7 +47,9 @@ The **Account Details** card shows:
 
 ### Change your password
 
-Change your password when you think someone else knows it, or when you want a new one.
+Change your password when you want a new one. Changing it also removes your Sentritec Pass passkey. Anyone already signed in to your account stays signed in.
+
+> **Note:** Think someone else knows your password? Reset it instead. A reset also signs you out of Sentritec One and Sentritec Pass on every device. See [Reset your password](sign-in-to-sentritec-one.html#reset-your-password).
 
 > **Important:** Prerequisites:
 > - You must know your current password. If you have forgotten it, sign out and follow [Reset your password](sign-in-to-sentritec-one.html#reset-your-password).
@@ -63,6 +65,8 @@ Change your password when you think someone else knows it, or when you want a ne
       - A special character
    3. In **Confirm New Password**, enter the new password again.
 3. Click **Update Password**.
+
+**Next:** if you used a passkey in Sentritec Pass, set it up again. See [Set up a passkey](sentritec-pass-profile-and-settings.html#set-up-a-passkey).
 
 #### Troubleshooting
 
@@ -84,6 +88,8 @@ Set a password if you have always signed in with an email link or with SSO. You 
    2. In **Confirm New Password**, enter the password again.
 3. Click **Set Password**.
    *You can now also sign in with your password, and **Set password** no longer appears in the menu.*
+
+> **Note:** Setting a password removes your Sentritec Pass passkey. Set the passkey up again in the app. See [Set up a passkey](sentritec-pass-profile-and-settings.html#set-up-a-passkey).
 
 > **Note:** To stop the **Set password** reminder without setting a password, click the × beside it in the menu.
 

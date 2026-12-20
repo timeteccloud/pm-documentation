@@ -106,6 +106,8 @@ Change who holds a role from the role itself when several people move at once. T
 
 > **Warning:** Unchecking a person removes their admin access. They can no longer sign in to Sentritec One. They stay a user, with their door access and credentials.
 
+> **Important:** Your organisation must keep at least one **Full Access Admin**. To take the role from the last one, first give **Full Access Admin** to someone else.
+
 1. Go to **Settings › Admins & Roles › Roles & Permissions**.
 2. On the role's row, do one of the following:
    - For **Full Access Admin**, click the **Assign admin** icon (a person with a cog).
@@ -200,6 +202,8 @@ Change an admin's role when their job changes. The admin is notified of their ne
 Remove an admin when the person no longer looks after Sentritec One. They are notified by email, in the Sentritec Pass app and in Sentritec One.
 
 > **Warning:** The person can no longer sign in to Sentritec One. They stay a user, with their door access and credentials. To make them an admin again, [add them again](#add-an-admin).
+
+> **Important:** Your organisation must keep at least one **Full Access Admin**. To remove the last one, first give **Full Access Admin** to someone else. See [Change who holds a role](#change-who-holds-a-role).
 
 1. Go to **Settings › Admins & Roles › Admins**.
 2. On the admin's row, click the **Remove admin** icon (a person with a minus sign).

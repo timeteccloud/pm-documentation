@@ -47,6 +47,13 @@ Add a user when a new person needs to get through your doors. They can access do
 - **Cause:** Another user already has this email address. The message names that user.
 - **Solution:** Click **View existing user** in the message to open that user, or enter a different email address.
 
+**The user is added, but a message says the mobile login could not be set up**
+- **Cause:** The person has no Sentritec Pass login yet, most often because another login in your organisation already uses the email. The message gives the reason. No invitation is sent.
+- **Solution:**
+  1. If another person uses the email, correct **Email**. See [Edit a user](look-after-users.html#edit-a-user).
+  2. In the **Edit User** dialog, check **Enable mobile app login**, then click **Save**.
+  3. Send the invitation. See [Send an invitation](look-after-users.html#send-an-invitation).
+
 **I can't see User Groups in the dialog**
 - **Cause:** Your organisation has no user groups yet.
 - **Solution:** Create the group first, then add the person to it. See [Create a user group](manage-user-groups.html#create-a-user-group).
@@ -64,6 +71,7 @@ Add a user when a new person needs to get through your doors. They can access do
 Import users when you have many people to add at once. Each row of the file becomes one user. By default, the import emails nobody, and existing users are left as they are.
 
 > **Important:** Prerequisites:
+> - Your admin role must include **Import from CSV**, under **Users**. Otherwise **Import** does not appear.
 > - Every user group named in the file must already exist. See [Create a user group](manage-user-groups.html#create-a-user-group).
 > - Your spreadsheet program must be able to save a file as CSV.
 
@@ -85,13 +93,13 @@ Import users when you have many people to add at once. Each row of the file beco
 
 4. Drag the file onto **Drop CSV file here**, or click **Browse files** and select the file.
 
-> **Warning:** With **Overwrite existing users** turned on, a row's `start_date` and `end_date` replace the dates of the user it matches. An earlier `end_date` shortens that person's access.
+> **Warning:** With **Overwrite existing users** turned on, a row's `start_date` and `end_date` replace the dates of the user it matches. A blank cell removes that date, so a blank `end_date` means the person's access never ends. An earlier `end_date` shortens that person's access. To keep people's dates, delete the `start_date` and `end_date` columns from the file.
 
 5. Click **Next**.
    *Step 2 of 4 — Configure appears.*
    1. (Optional) To update people who are already users, turn on **Overwrite existing users**. A row matches a user by external ID or email. The file's user groups are added to the person's groups; no group is removed, and credentials do not change.
    2. Under **Send invitation mailer**, select who receives the invitation to the Sentritec Pass app. Unless your role can change **Mobile App**, only **Don't send invitations** can be selected:
-      - **Send to all users in the CSV**
+      - **Send to all users in the CSV**. People who are already users are invited too. With **Overwrite existing users** off, their details do not change. People who already use the Sentritec Pass app are not invited again, and a person whose door access is off is not invited.
       - **Send to new users only**
       - **Don't send invitations**, which is selected at first. You can [invite people later](look-after-users.html#send-an-invitation).
 

@@ -31,7 +31,7 @@ When your Full Access Admin adds you as an admin, Sentritec One emails you an in
 
    ![The Activate your account page, before a password is entered](ui/sign-in-to-sentritec-one/02-activate-your-account.webp)
 3. Do one of the following:
-   - To sign in with a password later, enter it in **New password** and **Confirm password**, then click **Set password & continue**. **Set password & continue** stays greyed out until the password meets every rule under **Password must contain**.
+   - To sign in with a password later, enter it in **New password** and **Confirm password**, then click **Set password & continue**. Each rule under **Password must contain** turns green when the password meets it. A password that breaks a rule is refused.
    - To sign in with an email link or SSO instead, click **Skip for now**. You can set a password later from your profile.
 
    *The **Dashboard** opens.*
@@ -108,8 +108,8 @@ Use this way when you have set a Sentritec One password. **Use my password** app
 - **Solution:** Check the password and try again, or click **Sign in another way** and sign in with an email link.
 
 **The page shows You can try again in, with a countdown**
-- **Cause:** Too many wrong passwords. **Password** stays greyed out until the countdown ends.
-- **Solution:** Wait for the countdown to end, or click **Sign in another way** and sign in with an email link.
+- **Cause:** Five wrong passwords within 15 minutes lock password sign-in for 15 minutes. Each new lock within 30 days of the last one lasts twice as long. **Password** stays greyed out until the countdown ends.
+- **Solution:** Wait for the countdown to end. To end the lock now, click **Sign in another way** and sign in with an email link, or [reset your password](#reset-your-password).
 
 **I have forgotten my password**
 - **Cause:** You need a new password to sign in this way.
@@ -131,6 +131,21 @@ Use this way when your organisation has set up SSO and added you through SCIM or
 
 > **Note:** If more than one of your organisations uses SSO, there is one **Continue with** button for each, with the organisation's name after it. Click the one for the organisation you want to open.
 
+#### Troubleshooting
+
+**The Sign-in failed page opens**
+- **Cause:** The message under **Sign-in failed** says why:
+  - **You signed in as a different person than the email address you entered.**: your organisation's sign-in page used another account.
+  - **Your email address was not found in this organization.**: your organisation has not added you.
+  - **Single sign-on is not set up for this email address.**: SSO is not set up for your email.
+  - **Your account has been deactivated.**: your account is turned off.
+  - **Your organization’s account is not active.**: your organisation's account is turned off.
+  - **This account is not authorized to access the web portal.**: you are a user but not an admin.
+- **Solution:** Do what fits the message:
+  - For a different person: sign out of that account on your organisation's sign-in page. Then click **Back to login** and sign in again.
+  - For a user who is not an admin: sign in to the Sentritec Pass app instead.
+  - For any other message: ask your Full Access Admin or your IT team.
+
 ## Select an organisation
 
 Some people are admins in more than one organisation, with the same email. After you sign in, Sentritec One asks which one to open. The page does not appear if you belong to one organisation only.
@@ -145,6 +160,8 @@ To change organisation once signed in, click the **Switch profile** icon at the 
 ## Reset your password
 
 Reset your password when you cannot remember it. Sentritec One emails you a link to set a new one. The link stops working after 15 minutes, and it works only once.
+
+> **Important:** A reset signs you out of Sentritec One and Sentritec Pass on every device. It also removes your Sentritec Pass passkey.
 
 1. Open Sentritec One in your web browser.
    *The **Get started** page opens.*
@@ -169,7 +186,15 @@ Reset your password when you cannot remember it. Sentritec One emails you a link
 11. Click **Go to Sentritec One**.
     *Sentritec One signs you in and shows the **Dashboard**.*
 
+**Next:** if you used a passkey in Sentritec Pass, set it up again. See [Set up a passkey](sentritec-pass-profile-and-settings.html#set-up-a-passkey).
+
 #### Troubleshooting
+
+**The page shows that the reset link is not valid**
+- **Cause:** The page shows one of these:
+  - **This reset link is no longer valid. Please request a new one.**: the link is more than 15 minutes old, it was already used, or a newer link replaced it. <!-- guide-style: ok -->
+  - **Invalid reset link. Please request a new one from the login page.**: the page opened without the full link, for example when only part of it was copied. <!-- guide-style: ok -->
+- **Solution:** Click **Back to login**, then follow these steps again to get a new link.
 
 **The reset email has not arrived**
 - **Cause:** The email is still on its way, or it went to your spam folder.

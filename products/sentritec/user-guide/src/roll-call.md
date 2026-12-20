@@ -39,6 +39,8 @@ Start a roll call in an emergency or a drill. The admins on the template are not
 
    A template marked **Running** already has a roll call running. Selecting it opens that roll call instead of starting a second one.
 
+> **Note:** People on the roll call who sign in to the Sentritec Pass app also get a push: **Are you safe? Let's meet at the muster point.** The push does not mark them **Safe**. They become **Safe** only when they badge at a Muster Point Reader, or you mark them safe.
+
 **Next:** account for the people who are still **Unknown**. See [Mark people safe](#mark-people-safe).
 
 #### Troubleshooting

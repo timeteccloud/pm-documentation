@@ -36,6 +36,9 @@ Find a location when you need to check it or change it. Sites opens on the first
 
 Add a site for each location your organisation controls. Buildings, floors and doors all go under a site.
 
+> **Important:** Prerequisites:
+> - Your admin role must include **Edit** on **Sites**, under **Organization**. Otherwise **Add Site** does not appear.
+
 1. Go to **Sites**, then click **Add Site**. With no sites yet, click **Add your first site** instead.
 2. In the **Add Site** dialog:
    1. In **Site Name**, enter the location's name, for example `KL HQ — Menara TechHub`.
@@ -66,11 +69,16 @@ Add a site for each location your organisation controls. Buildings, floors and d
 
 **The Bluetooth Unlock or Remote Unlock switch is greyed out**
 - **Cause:** The method is turned off for your whole organisation in **Settings › Mobile Restriction**. The switch reads **Disabled org-wide — enable in Settings → Mobile Restriction first.**
-- **Solution:** Ask your Full Access Admin to turn the method on under **Access Methods** in **Settings › Mobile Restriction**. A site can only narrow what your organisation allows. See [Turn an unlock method on or off](how-unlock-methods-work.html#turn-an-unlock-method-on-or-off).
+- **Solution:**
+  1. Ask your Full Access Admin to turn the method on under **Access Methods** in **Settings › Mobile Restriction**. A site can only narrow what your organisation allows. See [Turn an unlock method on or off](how-unlock-methods-work.html#turn-an-unlock-method-on-or-off).
+  2. Edit the site and turn the method on under **Access methods**. A site added while the method is off is saved with it off, and stays off. See [Edit a site](#edit-a-site).
 
 ## Edit a site
 
 Edit a site when its name, address or boundary changes, or to change which unlock methods work there.
+
+> **Important:** Prerequisites:
+> - Your admin role must include **Edit** on **Sites**, under **Organization**. Otherwise **Edit site** does not appear.
 
 1. Go to **Sites**, then select the site in the site list, for example **KL HQ — Menara TechHub**.
 2. Click the **More actions** icon (the three dots), at the top right beside **Add building**, then click **Edit site**.
@@ -88,6 +96,7 @@ Add a building for each structure at a site. Sentritec One creates the building'
 
 > **Important:** Prerequisites:
 > - The site must already exist. See [Add a site](#add-a-site).
+> - Your admin role must include **Edit** on **Buildings**, under **Organization**. Otherwise **Add building** does not appear.
 
 1. Go to **Sites**, then select the site in the site list, for example **KL HQ — Menara TechHub**.
 2. Click **Add building**, at the top right of the site.
@@ -136,6 +145,9 @@ Add a building for each structure at a site. Sentritec One creates the building'
 
 Edit a building when its name, address, geofence or Wi-Fi allow-list changes.
 
+> **Important:** Prerequisites:
+> - Your admin role must include **Edit** on **Buildings**, under **Organization**. Otherwise **Edit building** does not appear.
+
 1. Go to **Sites**, then select the building in the site list, for example **Tower A**.
 2. Click the **More actions** icon (the three dots), at the top right of the building, then click **Edit building**.
 
@@ -150,7 +162,7 @@ Add a Wi-Fi network when people unlock a building's doors from the Sentritec Pas
 
 > **Important:** Prerequisites:
 > - **WiFi Networks** must be turned on in **Settings › Mobile Restriction**, and the network must be registered there. Otherwise the Wi-Fi allow-list does not appear. See [Add a Wi-Fi network](restrict-unlocking-to-wi-fi-networks.html#add-a-wi-fi-network) and [Restrict unlocking to Wi-Fi networks](restrict-unlocking-to-wi-fi-networks.html#restrict-unlocking-to-wi-fi-networks).
-> - Your role must include Edit on **Buildings**. Otherwise **Add** does not appear.
+> - Your admin role must include **Edit** on **Buildings**, under **Organization**. Otherwise **Add** does not appear.
 
 1. Go to **Sites**, then select the building in the site list, for example **Tower A**.
 2. In the building's **Details** panel, beside **Wi-Fi allow-list**, click **Add**.

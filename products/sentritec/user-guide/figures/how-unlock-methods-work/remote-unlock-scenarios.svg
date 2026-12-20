@@ -1,4 +1,4 @@
-<svg class="cf" viewBox="0 0 660 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="With Geofencing and WiFi Networks both on for Tower A: Ali inside the geofence and on the building's Wi-Fi can unlock a door remotely. Ali inside the geofence but on mobile data is refused, because the phone is not on an authorised Wi-Fi network. Ali at home is refused, because the phone is outside the geofence. A member of the exempt Facilities group can unlock from home.">
+<svg class="cf" viewBox="0 0 660 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="With Geofencing and WiFi Networks both on for Tower A: Ali inside the geofence and on the building's Wi-Fi can unlock a door remotely. Ali inside the geofence but on mobile data is refused, because the phone is not on an authorised Wi-Fi network. Ali at home, outside the geofence and off the building's Wi-Fi, is refused with the Wi-Fi message, because the Wi-Fi check comes first. A member of the exempt Facilities group can unlock from home.">
 <text x="330" y="14" text-anchor="middle" class="muted small">Tower A, with Geofencing and WiFi Networks both turned on</text>
 <g transform="translate(0 28)">
 <rect class="group" x="2" y="0" width="158" height="290" rx="12"/>
@@ -33,11 +33,12 @@
 <path class="arrow" d="M46 46a14 14 0 0 1 20 0M50 50a8 8 0 0 1 12 0"/><circle class="knob" cx="56" cy="54" r="1.8"/>
 <circle class="person on" cx="138" cy="106" r="6"/><path class="person on" d="M128 128a10 10 0 0 1 20 0z"/>
 <text x="81" y="158" text-anchor="middle" class="strong small">Ali at home</text>
-<text x="81" y="176" text-anchor="middle" class="muted small">outside the geofence</text>
+<text x="81" y="176" text-anchor="middle" class="muted small">outside the geofence,</text>
+<text x="81" y="192" text-anchor="middle" class="muted small">off Tower A Wi-Fi</text>
 <rect class="neutral" x="12" y="212" width="138" height="34" rx="8"/>
 <text x="81" y="234" text-anchor="middle" class="small">Refused</text>
-<text x="81" y="264" text-anchor="middle" class="muted small">"You must be within 50 m</text>
-<text x="81" y="280" text-anchor="middle" class="muted small">of the building…"</text>
+<text x="81" y="264" text-anchor="middle" class="muted small">"You are not on an</text>
+<text x="81" y="280" text-anchor="middle" class="muted small">authorized WiFi network."</text>
 </g>
 <g transform="translate(498 28)">
 <rect class="group" x="2" y="0" width="158" height="290" rx="12"/>

@@ -97,6 +97,18 @@ Import staff from Microsoft Entra ID when you add them as users, rather than one
 
 **Next:** put the new users in their user groups. See [Add users to a group](manage-user-groups.html#add-users-to-a-group).
 
+### Troubleshooting
+
+**The dialog reads Could not connect to Azure AD**
+
+- **Cause:** The message under it says why:
+  - **Entra directory sync needs …**: the value it names is empty on the **Single Sign-On (SSO) Configuration** card.
+  - **Failed to obtain Microsoft access token**: Microsoft Entra ID refused a value on the card, such as an expired **Client Secret**.
+  - **Graph API error**: your app in Microsoft Entra ID does not have the `User.Read.All` permission with admin consent.
+- **Solution:** Do one of the following, then click **Sync from Microsoft** again:
+  - Enter or correct the value on the card, then click **Run login test** to save it. See [In Sentritec One](#in-sentritec-one).
+  - Ask your IT team to add the permission. See [In Microsoft Entra ID](#in-microsoft-entra-id), step 10.
+
 ## Delete users who left
 
 The **Sync from Microsoft Azure AD** dialog also lists, under **Left Company — Delete User**, users whose Microsoft Entra ID account is disabled or removed. Delete them when they have left your organisation.

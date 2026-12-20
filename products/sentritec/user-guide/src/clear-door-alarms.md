@@ -12,7 +12,7 @@ A door raises an alarm when it is forced open or its reader is tampered with. Wh
 
 > **Important:** Prerequisites:
 > - The door's entry reader must have **Door Sensor** turned on for forced-open and held-open alarms, and **Tamper Alarm** for tamper alarms. See [Set Up Door Sensors, Push Buttons and Tamper Alarms](set-up-door-sensors-push-buttons-and-tamper-alarms.html).
-> - The reader must be the entry reader of one door only. An exit reader, or a reader used as the entry reader of two doors, raises no door alarm.
+> - The reader must be the door's entry reader. An exit reader raises no door alarm.
 
 ## Clear a door's alarm
 
@@ -24,7 +24,7 @@ Clear a door's alarm once you have checked the door, for example after it was fo
 1. Do one of the following:
 
    #### Option A: From the Door alarms dialog
-   1. In the top bar, click the number of doors on alarm, for example **3 doors on alarm**.
+   1. In the top bar, click the number of doors on alarm, for example **3 doors on alarm**. During a lockdown, the red lockdown header takes the place of this number. Click the red banner on the Dashboard's **Door** card instead.
       *The Door alarms dialog lists each door on alarm, with its alarm, such as **Forced open** or **Tampered**, and since when.*
    2. On the door's row, click **Release**. To clear every alarm in the dialog, click **Release all** instead.
    3. In the **Release alarm?** dialog, click **Release**, or in the **Release all alarms?** dialog, click **Release all**.

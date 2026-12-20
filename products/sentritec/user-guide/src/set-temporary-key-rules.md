@@ -17,6 +17,7 @@ Turn temporary keys on before anyone issues a key: for a new organisation they s
 
 > **Important:** Prerequisites:
 > - Your admin role must include **Edit** on **Manage Settings**, under **Temporary Keys**. With **View** only, the panel opens greyed out. Without **View**, the settings icon does not appear.
+> - Your admin role must also include **View** on **User Groups**, under **Users**, and **View** on **Access Levels**, under **Doors / Access Levels**. Otherwise a list shows **No options available.** and does not show what is saved.
 
 1. Go to **Temporary Keys**, then click the **Temporary Keys settings** icon (the sliders), beside **Add Temp Key**.
 

@@ -68,6 +68,8 @@ Set a password if you want to sign in with one instead of an email link. Change 
    - **Include at least one special character**
 5. Tap **Save Password**, or **Set Password** for a new password.
 
+> **Note:** Changing or setting your password removes your passkey. To sign in with a passkey again, see [Set up a passkey](#set-up-a-passkey).
+
 ### Troubleshooting
 
 **A message says New password and confirmation do not match.**

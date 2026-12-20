@@ -29,6 +29,14 @@ Find a user when you need to check or change one person's access.
 
    The **App Access** column appears only if your admin role can see **Mobile App (Remote Unlock, Bluetooth Unlock)**, under **Privacy & Personal Info**.
 
+   **Status** follows the person's invitation to the Sentritec Pass app, unless their validity period has ended:
+   - **Not invited** means the person has not been sent an invitation.
+   - **Pending** means the person was invited but has not signed in to the app yet.
+   - **Active** means the person has signed in to the app at least once. It stays Active after their app access is taken away.
+   - **Inactive** means the end date of the person's validity period has passed.
+
+   Whether the person can open doors shows under **Door Access**, not under **Status**.
+
 4. Click the person's name.
    *The person's details page opens on the **Credentials** tab. The **User Details** card on the left shows the person's details, groups and active credentials, and the **Door Access** switch.*
 
@@ -85,8 +93,12 @@ An admin who has not yet activated their Sentritec One account gets an invitatio
 ### Troubleshooting
 
 **The Send invitation icon is greyed out**
-- **Cause:** The person already uses the Sentritec Pass app. Pointing at the icon shows **Already using the app — this account does not need another invitation.**
-- **Solution:** No invitation is needed. If the person has a new phone, they sign in to the Sentritec Pass app with their email address.
+- **Cause:** Pointing at the icon gives the reason:
+  - **Already using the app — this account does not need another invitation.**: the person already uses the Sentritec Pass app.
+  - **You do not have permission to change Mobile App (Remote Unlock, Bluetooth Unlock).**: your admin role cannot change this setting, under **Privacy & Personal Info**.
+- **Solution:**
+  - For the app, no invitation is needed. If the person has a new phone, they sign in to the Sentritec Pass app with their email address.
+  - For the permission, ask your Full Access Admin to send the invitation, or to change your role.
 
 **A row has no Send invitation icon**
 - **Cause:** One of these:
@@ -101,6 +113,7 @@ Edit a user when a person's details change, when they move to another team, or w
 
 > **Important:** Prerequisites:
 > - To change details, the user must have been added in Sentritec One. A user whose **Source** is SCIM is managed by your identity provider. Change their details there.
+> - To turn door access off or on, your admin role must include **Edit** on **Users** and **Enable / Disable Door Access**, under **Users**. Otherwise the **Door Access** switch is greyed out, and the **Change access status** icon does not appear.
 
 1. Go to **Users › User**. To find the person, see [Find a user](#find-a-user).
 2. Do one of the following:

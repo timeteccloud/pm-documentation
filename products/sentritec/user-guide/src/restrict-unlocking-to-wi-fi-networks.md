@@ -23,7 +23,7 @@ Add a Wi-Fi network when phones must be on it to unlock a building's doors from 
 1. Go to **Settings › Mobile Restriction**, then click **Edit**.
 2. Under **WiFi Networks**, in the row above the list:
    1. In **SSID**, enter the network's name exactly as phones show it, for example `MTH-Staff-5G`.
-   2. (Optional) Enter the **BSSID** and a **Label**, for example `Tower A staff Wi-Fi`.
+   2. (Optional) Enter the **BSSID** and a **Label**, for example `Tower A staff Wi-Fi`. They only help you tell networks apart: the Sentritec Pass app is checked against the **SSID** alone.
    3. (Optional) In **Building**, select the building whose doors need this network, for example **Tower A (KL HQ — Menara TechHub)**. You can add the network to one building here. To add it to more buildings, see [Add a Wi-Fi network to a building](set-up-sites-and-buildings.html#add-a-wi-fi-network-to-a-building).
 
    ![The WiFi Networks section in edit mode, with SSID MTH-Staff-5G, Label Tower A staff Wi-Fi and Building Tower A (KL HQ — Menara TechHub) filled in](ui/manage-mobile-restriction/add-a-wifi-network/03-wifi-network-row.webp)
@@ -62,6 +62,8 @@ Turn on **WiFi Networks** to allow people to unlock a building's doors from the 
 ## Change a Wi-Fi network
 
 Change a network when its name changes, or to move it to another building.
+
+> **Warning:** **Building** shows only one of the network's buildings. Selecting a building, or **None**, replaces every building the network is in. To add the network to more buildings, see [Add a Wi-Fi network to a building](set-up-sites-and-buildings.html#add-a-wi-fi-network-to-a-building).
 
 1. Go to **Settings › Mobile Restriction**, then click **Edit**.
 2. Under **WiFi Networks**, click the network's SSID in the list, for example **MTH-Staff-5G**.

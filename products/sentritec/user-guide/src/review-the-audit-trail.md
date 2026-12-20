@@ -3,18 +3,18 @@ title: Review the Audit Trail
 portal: User Admin Portal
 section: Monitoring and reports
 order: 1
-summary: Find who changed what in Sentritec One and when, and export the record to a spreadsheet.
+summary: Find who changed what in Sentritec One and who signed in, and export the record to a spreadsheet.
 checked: live
 permission: "**Audit Trail**, under **Reports**"
 ---
 
-The audit trail is the record of changes made in Sentritec One. For each change, it shows who made it and when, the module, what was done, where it came from and the IP address.
+The audit trail is the record of changes made in Sentritec One, and of each sign-in and sign-out, including failed sign-ins. For each event, it shows who and when, the module, what was done, where it came from and the IP address.
 
 ## Check the audit trail
 
 ### Find an event
 
-Find an event when you need to know who made a change, or when.
+Find an event when you need to know who made a change or signed in, or when.
 
 1. Go to **Reports › Audit Trail**.
    *The list shows the last 7 days, newest first, 50 events to a page.*
@@ -29,7 +29,7 @@ Find an event when you need to know who made a change, or when.
    | --- | --- |
    | **User** | Part of the name or email of the person who made the change |
    | **Role** | One or more roles, such as Admin, Manager or System. **System** is Sentritec One itself |
-   | **Module** | One or more modules, such as Access Groups, Devices, Settings or Users |
+   | **Module** | One or more modules, such as Access Groups, Devices, Settings or Users. Sign-ins and sign-outs are under **Security** |
    | **Action / Detail** | A word from what was done |
    | **Source** | **Web Portal**, **Mobile App** or **System** |
    | **IP Address** | Part of the IP address, for example `10.0` |

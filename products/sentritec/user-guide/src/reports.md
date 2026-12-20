@@ -88,7 +88,7 @@ Download a report to keep it or share it outside Sentritec One. The file holds e
 
 ### Download a report again
 
-Download a report again when you need the same file, for example for another person. After 7 days a report's **Status** becomes **Expired** and it can no longer be downloaded. To get it again, [run it again](#run-a-report-again).
+Download a report again when you need the same file, for example for another person. After 7 days a report is removed from **Report History** and can no longer be downloaded. To get it again, [generate it again](#generate-a-report).
 
 > **Important:** Prerequisites:
 > - Your role must also include **Export Data**, under **Reports**. Without it, the **Download report** icon does not appear.

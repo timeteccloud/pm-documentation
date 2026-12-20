@@ -24,7 +24,7 @@ Set a PIN when a person gets in at doors with a keypad. The PIN opens only the d
    *The person's details page opens on the **Credentials** tab.*
 2. On the **Pin** row, click the **Set Pin** icon (+).
    *The Set Pin dialog opens.*
-3. Enter 4 to 6 digits. To have Sentritec One make up a PIN, click the **Generate random Pin** icon instead.
+3. Enter 4 to 6 digits that no one else in your organisation uses, including guests' temporary keys. To have Sentritec One make up a PIN, click the **Generate random Pin** icon instead.
 4. Click **Save**.
 
 ### Troubleshooting
@@ -32,6 +32,10 @@ Set a PIN when a person gets in at doors with a keypad. The PIN opens only the d
 **Save stays greyed out**
 - **Cause:** The PIN has fewer than 4 digits.
 - **Solution:** Enter 4 to 6 digits, or click the **Generate random Pin** icon.
+
+**The message This PIN is already in use appears**
+- **Cause:** Another user or a guest's temporary key already has this PIN.
+- **Solution:** Enter other digits, or click the **Generate random Pin** icon.
 
 **The Set Pin icon is greyed out or does not appear**
 - **Cause:** Your admin role does not allow you to change credentials:

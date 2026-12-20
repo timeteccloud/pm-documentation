@@ -91,6 +91,9 @@ Add a group from SCIM when your organisation already keeps the team in its ident
 2. In the **Add SCIM group** dialog:
    1. Under **Discovered SCIM Groups**, check each group to add, for example **KL HQ Staff**. Each group shows its number of members. To find a group, enter its name in **Search by name...**. To add every group, check **Select all**.
    2. (Optional) Under **Assign Access Levels**, check each access level the groups need, for example **Finance & Legal Floor**. Every group you add gets them; to give groups different access levels, edit each group afterwards. To make a new access level, click **Add** beside **Assign Access Levels**.
+
+   > **Warning:** A group marked **overwrite** has the same name as a group already in Sentritec One, or was added before. Adding it replaces that group's members with the members in your identity provider. A person who is removed loses the doors the group gave them, unless another of their groups opens them too. The group keeps its access levels.
+
 3. Click **Create**.
 
 ### Troubleshooting

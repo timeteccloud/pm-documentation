@@ -4,7 +4,7 @@ portal: User Admin Portal
 section: Emergency response
 order: 1
 summary: Lock every door in a lockdown scenario at once during an incident, and release the lockdown when it is over.
-permission: "**Activate / Release Lockdown**, under **Doors / Access Levels**"
+permission: "**Lockdowns** and **Activate / Release Lockdown**, under **Doors / Access Levels**"
 checked: live
 ---
 
@@ -16,7 +16,9 @@ Activate a lockdown during an incident, to lock the scenario's doors. Release it
 
 > **Important:** Prerequisites:
 > - A lockdown scenario must exist. See [Create a lockdown scenario](prepare-for-an-incident.html#create-a-lockdown-scenario).
-> - Your admin role must include **Activate / Release Lockdown**, under **Doors / Access Levels**. Otherwise **Activate**, **Release** and the **Lockdown** icon do not appear.
+> - Your admin role must include **View** on **Lockdowns** and **Activate / Release Lockdown**, both under **Doors / Access Levels**.
+>   - Without **View** on **Lockdowns**, the Lockdowns tab, the **Lockdown** icon and the red lockdown header do not appear.
+>   - Without **Activate / Release Lockdown**, **Activate**, **Release** and the **Lockdown** icon do not appear.
 > - To activate a scenario, you must be in one of its **Can activate lockdown** groups. To release it, you must be in one of its **Can deactivate lockdown** groups. You are in a group when the user your admin account belongs to is a member of it.
 
 > **Warning:** Only one lockdown is active at a time. Activating a scenario while another is active releases the other, with no separate dialog. You must also be in a **Can deactivate lockdown** group of the active one. A door whose reader is **Offline** locks only when its reader is back online.
@@ -32,7 +34,7 @@ Activate a lockdown during an incident, to lock the scenario's doors. Release it
    2. In the **Select Lockdown to Activate** dialog, click the scenario.
 
 2. In the **Activate Lockdown** dialog, which lists each site with its number of doors, click **Activate**.
-   *The page reloads. The header at the top of every page turns red. It shows **Lockdown**, the scenario's name, its number of locked doors, the emergency message and **Release**.*
+   *The page reloads. For every admin whose role includes **View** on **Lockdowns**, the header at the top of every page turns red. It shows **Lockdown**, the scenario's name, its number of locked doors, the emergency message and **Release**.*
 
    ![The red header during Finance Floor Lockdown: Lockdown, the scenario's name, 1 door locked, the emergency message and Release](ui/manage-doors-and-access-levels/activate-and-release-a-lockdown/02-lockdown-header.webp)
 
@@ -47,3 +49,7 @@ Activate a lockdown during an incident, to lock the scenario's doors. Release it
 **The message Lockdown is active, but the lockdown switch could not be sent to all of its door readers appears**
 - **Cause:** A door's reader did not get the lockdown, so the door may still open.
 - **Solution:** Release the lockdown and activate it again. If the message comes back, check the doors' devices. See [Check Device Status and Details](check-devices.html).
+
+**The message Lockdown is released, but the lockdown switch could not be sent to all of its door readers appears**
+- **Cause:** A door's reader did not get the release, so the door may stay locked. The message stays until you click **Reload**.
+- **Solution:** Activate the lockdown and release it again. If the message comes back, check the doors' devices. See [Check Device Status and Details](check-devices.html).

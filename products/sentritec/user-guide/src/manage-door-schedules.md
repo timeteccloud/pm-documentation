@@ -85,6 +85,7 @@ Delete a door schedule when no door needs it any more.
 Set a door's schedules when its access mode changes through the week, for example **Unlocked** during office hours. A door can follow more than one door schedule. Without one, the door is **Access Controlled** at all times: locked, and a credential opens it during the times its access level allows.
 
 > **Important:** Prerequisites:
+> - Your admin role must include **Edit** on **Doors**, under **Doors / Access Levels**. Otherwise the **Edit schedule** icon does not appear.
 > - The door schedules must already exist. See [Create a door schedule](#create-a-door-schedule).
 
 1. Go to **Doors / Access Levels › Doors**, then click the door's name.
