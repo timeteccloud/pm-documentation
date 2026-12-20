@@ -1084,12 +1084,10 @@ def nav_html(guides, current):
     `user_guide_list: checked`, only checked guides are listed, and a parent
     that has a checked sub-page."""
     guides = listed(guides)
-    out, portal, section = [], None, None
+    out, section = [], None
     for g in guides:
         if g.get('parent'):
             continue
-        if g['portal'] != portal:
-            portal, section = g['portal'], None
         if g['section'] != section:
             section = g['section']
             out.append(f'<p class="nav-section">{html.escape(section)}</p>')
@@ -1308,7 +1306,7 @@ def run(guide_dir, args):
         return
     # Every page lists every guide, so the list is read from all of them.
     guides = sorted((read_meta(f)[0] for f in sorted(SRC.glob('*.md'))),
-                    key=lambda g: (SECTIONS.index(g['section']), g['portal'],
+                    key=lambda g: (SECTIONS.index(g['section']),
                                    int(g.get('order', 999)), g['title']))
     global SEARCH_JSON
     SEARCH_JSON = search_index(guides)

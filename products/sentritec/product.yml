@@ -50,7 +50,6 @@ user_guide_sections:
   - Monitoring and reports
   - Integrations
   - Account and settings
-  - Sentritec Pass app
 
 # The left list: checked lists only the guides checked in the live app (front
 # matter checked: live); mark lists every guide and labels the others

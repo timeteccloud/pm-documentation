@@ -1,7 +1,7 @@
 ---
 title: Give guests temporary keys
 portal: Sentritec Pass
-section: Sentritec Pass app
+section: Users and credentials
 parent: use-the-sentritec-pass-app
 order: 3
 summary: Give a guest a QR code and PIN that opens selected doors for a set time, send it to them, and revoke it if the visit ends early.

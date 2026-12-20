@@ -65,13 +65,12 @@ do, not by module name.
 | --- | --- |
 | Getting started | Signing in, finding your way round, the first setup tasks in order, your own profile |
 | Configuration | Setting up Sentritec One: sites, buildings, floors, devices and their hardware settings, doors, and how unlock methods work |
-| Users and credentials | Users, user groups and the credentials they open doors with |
+| Users and credentials | Users, user groups and the credentials they open doors with; and, for the people who hold it, the Sentritec Pass app: signing in, unlocking doors, temporary keys for guests, their own profile and settings |
 | Access control | Who can access which doors, and when: access levels, schedules, temporary keys, unlocking doors |
 | Emergency response | Lockdowns and roll calls |
 | Monitoring and reports | Event log, reports and audit trail |
 | Integrations | Beta features that connect Sentritec One to other services: space management and alert integration |
 | Account and settings | Organisation settings, admins and roles |
-| Sentritec Pass app | For the people who hold the Sentritec Pass app, not admins: signing in, unlocking doors, temporary keys for guests, their own profile and settings |
 
 ## Banned words
 

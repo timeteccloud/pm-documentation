@@ -1,7 +1,7 @@
 ---
 title: Unlock doors with Sentritec Pass
 portal: Sentritec Pass
-section: Sentritec Pass app
+section: Users and credentials
 parent: use-the-sentritec-pass-app
 order: 2
 summary: Open a door from your phone, by tapping its padlock or by bringing your phone to its reader, and keep the doors you use most at the top.

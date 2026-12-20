@@ -1,8 +1,8 @@
 ---
 title: Use the Sentritec Pass app
 portal: Sentritec Pass
-section: Sentritec Pass app
-order: 1
+section: Users and credentials
+order: 3
 summary: Unlock your organisation's doors with your phone, give guests temporary keys and look after your own Sentritec Pass account.
 checked: live
 ---

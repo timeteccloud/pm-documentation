@@ -1,7 +1,7 @@
 ---
 title: Your profile and settings
 portal: Sentritec Pass
-section: Sentritec Pass app
+section: Users and credentials
 parent: use-the-sentritec-pass-app
 order: 4
 summary: Enrol your face for the readers, keep your photo, password and passkey up to date, read your notifications and set up Sentritec Pass the way you like it.
