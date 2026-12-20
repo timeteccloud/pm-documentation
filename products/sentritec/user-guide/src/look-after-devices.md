@@ -4,7 +4,7 @@ portal: User Admin Portal
 section: Configuration
 parent: manage-devices
 order: 3
-summary: Edit, sync, reboot or delete a device, and set up what is wired to it.
+summary: Edit, sync, reboot or delete a device.
 permission: Devices
 checked: live
 ---
@@ -58,23 +58,6 @@ Reboot a device when it stops responding or behaves oddly. The device reconnects
 1. Go to **Devices**, then click the three dots at the right end of the device's row.
 2. Click **Reboot**.
 3. In the **Reboot device?** dialog, click **Reboot**.
-
-## Change a device's hardware settings
-
-Set up a device's hardware when a door sensor or a push button is wired to it. Turn on its tamper alarm to be alerted when someone opens or removes it.
-
-1. Go to **Devices**, then click the three dots at the right end of the device's row.
-2. Click **Hardware Settings**.
-   *The Hardware Settings panel opens, with the device's name as its title.*
-3. Turn on each part that is wired to the device, and turn off each part that is not:
-   - **Door Sensor**: detects whether the door is open or closed.
-   - **Push Button**: a button inside the door that lets people out.
-   - **Tamper Alarm**: alerts you when the device's casing is opened or the device is removed.
-
-   ![The Hardware Settings panel of L12 Finance Entrance, with Door Sensor, Push Button and Tamper Alarm turned on](ui/manage-devices/set-up-a-devices-door-sensor-push-button-and-tamper-alarm/03-hardware-settings.webp)
-4. Click **Save**.
-
-Without permission to change hardware settings, the panel shows the settings greyed out, with **Close** in place of **Save**.
 
 ## Delete a device
 

@@ -79,3 +79,31 @@ Delete a door schedule when no door needs it any more.
    ![The Door Schedules list, with the Delete schedule icon on the Office Hours row marked](ui/manage-schedules/delete-a-door-schedule/02-delete-schedule-icon.webp)
 
 2. Click **Delete**.
+
+## Set a door's schedules
+
+Set a door's schedules when its access mode changes through the week, for example **Unlocked** during office hours. A door can follow more than one door schedule. Without one, the door is **Access Controlled** at all times: locked, and a credential opens it during the times its access level allows.
+
+> **Important:** Prerequisites:
+> - The door schedules must already exist. See [Create a door schedule](#create-a-door-schedule).
+
+1. Go to **Doors / Access Levels › Doors**, then click the door's name.
+2. Click the **Schedule** tab.
+3. On the **Door Schedule** card, click the **Edit schedule** icon (the pencil).
+4. In the **Edit Door Schedule** dialog, check each schedule the door follows, and uncheck each one it no longer follows. To find a schedule, enter its name in **Search schedules…**. To keep the door **Access Controlled**, uncheck every schedule.
+5. Click **Save**.
+   ***Calendar View** shows the door's new week.*
+
+The **Door Exceptions** card lists the door exceptions that apply to the door. To change them, click one: the **Door Exceptions** tab of the Schedules page opens. See [Edit a door exception](manage-door-exceptions.html#edit-a-door-exception).
+
+### Troubleshooting
+
+**A schedule is greyed out, with No PIN keypad**
+- **Cause:** The schedule uses **Card + PIN** or **PIN + Card**, and the door's entry reader has no PIN keypad.
+- **Solution:** Give the door a schedule that uses neither, or change the schedule. See [Edit a door schedule](#edit-a-door-schedule).
+
+**I click Save and a red message appears in the dialog**
+- **Cause:** Two of the checked schedules have time blocks at the same time on the same day, or another schedule on the same reader does. The message names what to change.
+- **Solution:**
+  1. Uncheck one of the schedules the message names, or change its time blocks. See [Edit a door schedule](#edit-a-door-schedule).
+  2. Click **Save** again.

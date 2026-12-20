@@ -1,5 +1,5 @@
 ---
-title: Restrict Unlocking to a Geofence
+title: Restrict Remote Unlock to a Geofence
 portal: User Admin Portal
 section: Configuration
 order: 6

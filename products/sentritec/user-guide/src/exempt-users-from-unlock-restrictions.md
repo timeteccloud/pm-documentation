@@ -1,5 +1,5 @@
 ---
-title: Exempt Users from Unlock Restrictions
+title: Exempt Users from Remote Unlock Restrictions
 portal: User Admin Portal
 section: Configuration
 order: 8

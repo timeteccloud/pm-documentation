@@ -1,5 +1,5 @@
 ---
-title: Restrict Unlocking to Wi-Fi Networks
+title: Restrict Remote Unlock to Wi-Fi Networks
 portal: User Admin Portal
 section: Configuration
 order: 7

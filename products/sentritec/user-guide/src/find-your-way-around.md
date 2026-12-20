@@ -61,7 +61,7 @@ The top bar stays at the top of every page. From left to right, it shows:
 ![The top bar on the Dashboard: the page name, the organisation name, the Start roll call and Lockdown icons, the admin's name and role, and the Switch profile icon](ui/find-your-way-around/02-top-bar.webp)
 
 - **Breadcrumb.** The side menu group and the page you are on, for example **Configuration › Users**. Click an earlier part of the breadcrumb to go back to that page. A side menu group, such as **Configuration**, is not a link.
-- **Alarm banner.** While a door is in alarm, the top bar turns light red and shows **Active alarm**. Beside it is the number of doors, for example **3 doors on alarm**. Click the number to open the **Door alarms** dialog on the page you are on. The banner stays until every alarm is cleared. See [Clear a door's alarm](look-after-doors.html#clear-a-door-s-alarm).
+- **Alarm banner.** While a door is in alarm, the top bar turns light red and shows **Active alarm**. Beside it is the number of doors, for example **3 doors on alarm**. Click the number to open the **Door alarms** dialog on the page you are on. The banner stays until every alarm is cleared. See [Clear a door's alarm](clear-door-alarms.html#clear-a-door-s-alarm).
 - **Organisation name.** The organisation you are managing, for example **Sentritec Demo**. It is hidden on a narrow screen.
 - **Start roll call** icon (two people). Opens the **Start Roll Call** menu, which lists your roll call templates and their sites. Select a template to start a roll call for its site. A template marked **Running** opens the roll call already running instead. Click **All roll calls** to open the **Roll Call** page. A green dot on the icon means a roll call is running. The icon appears only if your admin role can edit **Roll Call**.
 - **Lockdown** icon (the shield). Opens the **Select Lockdown to Activate** dialog. The icon appears only if your admin role can view **Lockdowns** and includes **Activate / Release Lockdown**.
@@ -89,7 +89,7 @@ The Dashboard gives a picture of your organisation at a glance. It is the first 
   - **Offline** counts doors that are offline.
   - **Normal** counts every other door.
   - Click a colour to open the door list. **Door activity today** gives today's number of door events. **Doors with sensor** counts the doors that can raise forced-open, held-open or tamper alarms.
-  - The red banner, such as **3 doors on alarm**, opens the **Door alarms** dialog, where you can [clear an alarm](look-after-doors.html#clear-a-door-s-alarm). The amber banner, such as **1 door held open**, lists the doors held open today.
+  - The red banner, such as **3 doors on alarm**, opens the **Door alarms** dialog, where you can [clear an alarm](clear-door-alarms.html#clear-a-door-s-alarm). The amber banner, such as **1 door held open**, lists the doors held open today.
 - **Live Events.** Today's latest door events, with **Success** or **Failed**, the time, the door and the person. Click **Denied** or **Granted** to show only that result, or **All** for both. **View All** opens the **Event Log** page.
 - **Occupancy Trends** (marked **Beta**). A chart of entries, exits and net occupancy, updated as door events arrive. Click **Today**, **7 days** or **30 days** to change the period.
 - **System Usage.** How many users, user groups, doors, access levels, devices, temporary keys, door schedules and door exceptions you have, across all sites. Click a number to open its page.

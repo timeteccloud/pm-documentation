@@ -64,14 +64,17 @@ do, not by module name.
 | Section | Guides about |
 | --- | --- |
 | Getting started | Signing in, finding your way round, the first setup tasks in order, your own profile |
-| Configuration | Setting up Sentritec One: sites, buildings, floors, devices and their hardware settings, doors, and how unlock methods work, including geofence, Wi-Fi and exemptions for phone unlocking |
-| Users and credentials | Users, user groups and the credentials they open doors with; and, for the people who hold it, the Sentritec Pass app: signing in, unlocking doors, temporary keys for guests, their own profile and settings |
-| Access control | Who can access which doors, and when: access levels, schedules, temporary keys, unlocking doors |
-| Emergency response | Lockdowns and roll calls |
-| Monitoring and reports | Event log, reports and audit trail |
+| Configuration | Making Sentritec One match the building, set up once and changed only when the building or its hardware changes: sites, buildings and floors; devices and what is wired to them; doors; and how doors can be unlocked, including the limits on phone unlocking |
+| Users and credentials | Who the people are and what they open doors with: users, user groups, credentials; and, for the people who hold it, the Sentritec Pass app |
+| Access control | Which doors people can open, and when: access levels, door schedules and exceptions, holidays, temporary keys, unlocking a door from Sentritec One |
+| Emergency response | What to do when something goes wrong: lockdowns, roll calls, door alarms |
+| Monitoring and reports | What happened: event log, reports and audit trail |
 | Integrations | Beta features that connect Sentritec One to other services: space management and alert integration |
-| Account and settings | Organisation settings, admins and roles |
-| Security | Who can sign in and how: single sign-on and SCIM provisioning |
+| Account and settings | Who runs Sentritec One: organisation settings, admins and roles |
+| Security | How people sign in: single sign-on and SCIM provisioning |
+
+A page that could sit in two sections goes where most readers would look first,
+and the other section links to it.
 
 ## Banned words
 
