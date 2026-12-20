@@ -22,6 +22,7 @@ from are in the skills that use them (`.claude/skills/<skill>/references/` and
 | `srs/build_skill_zip.py` | Packs the `write-srs` skill, a product's house style and this SRS code into a zip for another Claude account. | — |
 | `product.example.yml` | The starter `product.yml` for a new product, every key explained. | — |
 | `notifications/build_list.py` | Builds one notification page per module from `notifications.json`, and lists the pages in the docs hub. | `name`, `theme: brand` |
+| `qa/build_checklist.py` | Builds a module's test checklist workbook (`qa/<module>.xlsx`) from its release files, one tab per release, and the blank template in the `write-test-checklist` skill. Needs openpyxl (`pip install openpyxl`). | — |
 
 ## Run a tool
 
@@ -31,6 +32,7 @@ Every tool takes the product's folder:
 python toolkit/user-guide/build_guides.py products/<product>/user-guide
 python toolkit/user-guide/export_csv_templates.py products/<product>
 python toolkit/notifications/build_list.py products/<product>
+python toolkit/qa/build_checklist.py products/<product>/qa/<module>
 ```
 
 A product's own `user-guide/build_guides.py` and `user-guide/capture_guide_ui.py`

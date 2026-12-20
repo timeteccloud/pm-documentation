@@ -21,6 +21,7 @@ pm-documentation/
 │   ├── hub/                 the shared docs hub (hub.html) and build_hub.py
 │   ├── screenshots/         shared screenshot engine (capture.py)
 │   ├── srs/                 SRS diagram engine, page shell, style gate, skill zip builder
+│   ├── qa/                  test checklist workbook builder (build_checklist.py)
 │   └── user-guide/          shared guide builder, look (user-guide.css) and CSV template copier
 └── products/
     └── <product>/
@@ -30,6 +31,8 @@ pm-documentation/
         ├── index.html       the product's docs hub, built from toolkit/hub/ (edit only its
         │                    TEMPLATES and DOC_TYPES blocks)
         ├── srs/  user-guide/  mailers/  others/  …
+        ├── qa/              test checklists: a release file per release tested, and the
+        │                    workbook built from them (the write-test-checklist skill)
         └── _product.py      reads product.yml for the product's scripts
 ```
 

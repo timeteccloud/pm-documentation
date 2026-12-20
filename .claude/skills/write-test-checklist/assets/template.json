@@ -1,0 +1,35 @@
+{
+  "release": "v26.12.9.1",
+  "release_note": "Release note v26.12.9.1, items 1-4",
+  "requirement_document": "SRS Users v1.0",
+  "module": "Users",
+  "environment_url": "https://app.sentritec.io/login",
+  "test_account": "Full Access Admin, Sentritec Demo (Aisyah)",
+  "tester": "qa-tester agent, for Aisyah Razali",
+  "test_date": "2026-12-20",
+  "general_precondition": "Go to the environment URL and log in with the test account.",
+  "cases": [
+    {
+      "id": "TC-1",
+      "req": "FR-2",
+      "summary": "An admin adds a user with only the required fields",
+      "precondition": "No user with the email qa.tc1@example.com exists",
+      "steps": [
+        "Go to Users",
+        "Click Add User",
+        "Enter First Name \"QA\", Last Name \"TC1\" and Email \"qa.tc1@example.com\"",
+        "Click Save"
+      ],
+      "expected": [
+        "The Users list opens",
+        "The Add User dialog opens",
+        "The fields accept the values",
+        "The dialog closes and QA TC1 appears in the Users list"
+      ],
+      "actual": "As expected",
+      "result": "P",
+      "comments": "",
+      "evidence": "evidence/v26.12.9.1/TC-1.png"
+    }
+  ]
+}
