@@ -3,7 +3,7 @@ title: Guest Access
 portal: Sentritec Pass
 section: Users and credentials
 parent: use-the-sentritec-pass-app
-order: 4
+order: 5
 summary: Give a guest a QR code and PIN that opens selected doors for a set time, send it to them, and revoke it if the visit ends early.
 checked: live
 ---

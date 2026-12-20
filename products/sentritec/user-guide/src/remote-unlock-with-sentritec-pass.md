@@ -4,7 +4,7 @@ portal: Sentritec Pass
 section: Users and credentials
 parent: use-the-sentritec-pass-app
 order: 2
-summary: Unlock a door from wherever you are by tapping its padlock, and keep the doors you use most at the top.
+summary: Unlock a door from wherever you are by tapping its padlock.
 hatnote: Want your phone to unlock a door as you reach it? See [Bluetooth Unlock](bluetooth-unlock-with-sentritec-pass.html).
 checked: live
 ---
@@ -23,7 +23,7 @@ Unlock a door remotely when you are not at it, for example to let a visitor in. 
 1. Tap the house icon at the bottom of the screen.
    *Sentritec Pass lists the doors you have access to, by floor. Doors that are on no floor are listed under **Other**.*
 2. (Optional) In **Search doors…**, enter part of the door's name or floor, for example `Finance`.
-3. On the door's row, tap the padlock. For a door under **Favourites**, tap its card.
+3. On the door's row, tap the padlock. For a door under **Favourites**, tap its card. See [Favourite Doors](favourite-doors-in-sentritec-pass.html).
 
    ![The door list, by floor, with Main Lobby Entrance under Favourites and the padlock on its row marked](ui/remote-unlock-with-sentritec-pass/unlock-a-door-with-remote-unlock/01-door-list.webp)
 
@@ -67,13 +67,3 @@ Unlock a door remotely when you are not at it, for example to let a visitor in. 
 **A door I need is not in the list, or the list says No Doors**
 - **Cause:** The search box still holds an earlier search, or you have no access to the door.
 - **Solution:** Clear **Search doors…**, then pull the list down to refresh it. If the door is still not there, ask your admin for access.
-
-## Keep your favourite doors at the top
-
-Add the doors you use most to your favourites. They appear as cards under **Favourites**, at the top of the door list. Your favourites are saved on this phone only.
-
-1. Tap the house icon at the bottom of the screen.
-2. Tap the star, at the right of **Search doors…**.
-   *A star appears at the end of each door's row.*
-3. Tap the star of each door to add. To take a door out of your favourites, tap its star again.
-4. Tap **Done**.
