@@ -13,7 +13,7 @@ With **Remote Unlock**, you tap a door's padlock in Sentritec Pass to unlock it 
 
 ## Unlock a door with Remote Unlock
 
-Unlock a door remotely when you are not at it, for example to let a visitor in. The door relocks by itself after a few seconds.
+Unlock a door remotely when you are not at it, for example to let a guest in. The door relocks by itself after a few seconds.
 
 > **Important:** Prerequisites:
 > - Your admin must have turned on **Remote Unlock** for you and for the door.

@@ -30,4 +30,4 @@ Set up a new organisation in this order: it starts empty, and each step needs th
 2. Ask someone in a user group to open one of their doors with their credential.
 3. Find their event in the Event Log. An event that ends in **Unlock**, such as **NFC Unlock** for a keycard, let them in. See [Search the Event Log](event-log.html#find-an-event).
 
-**Next:** to let visitors in without adding them as users, see [Give Visitors Temporary Keys](manage-temporary-keys.html).
+**Next:** to let guests in without adding them as users, see [Give Guests Temporary Keys](manage-temporary-keys.html).

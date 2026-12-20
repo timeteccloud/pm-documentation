@@ -195,7 +195,7 @@ Book a room in Sentritec One when the booking is not in a connected calendar. Ex
 
 ### Give an unresolved attendee a temporary key
 
-Give a visitor a temporary key when they are invited to a meeting but are not a user. The key works on its own: cancelling the meeting does not revoke it.
+Give a guest a temporary key when they are invited to a meeting but are not a user. The key works on its own: cancelling the meeting does not revoke it.
 
 > **Important:** Prerequisites:
 > - Your admin role must include **Edit** on **Temporary Keys**. Otherwise **Add as Temp Key** does not appear.
@@ -204,21 +204,21 @@ Give a visitor a temporary key when they are invited to a meeting but are not a 
 
 1. Go to **Space Management**, then under **Reservations**, on the booking's row, click the number in the **Attendees** column. The number in amber is how many attendees are unresolved.
    *The Attendees dialog opens, with each attendee's name, email and status.*
-2. On the visitor's row, click **Add as Temp Key**.
-   *The Add Temp Key dialog opens. The visitor's name and email, the purpose `Meeting:` with the subject, and the meeting's times are filled in.*
-3. Under **Assign Access Level**, check each access level whose doors the visitor needs. The key does not follow the doors linked to the room.
+2. On the guest's row, click **Add as Temp Key**.
+   *The Add Temp Key dialog opens. The guest's name and email, the purpose `Meeting:` with the subject, and the meeting's times are filled in.*
+3. Under **Assign Access Level**, check each access level whose doors the guest needs. The key does not follow the doors linked to the room.
 4. Click **Create**.
    *The Temporary Key dialog opens with the key's QR code and PIN.*
-5. (Optional) To email the key to the visitor, click **Share**.
+5. (Optional) To email the key to the guest, click **Share**.
 
-The key then appears on the Temporary Keys page like any other key. See [Give Visitors Temporary Keys](manage-temporary-keys.html).
+The key then appears on the Temporary Keys page like any other key. See [Give Guests Temporary Keys](manage-temporary-keys.html).
 
 Each attendee has one of these statuses:
 
 | Status | What it means |
 | --- | --- |
 | **Resolved** | The email matches a user whose **Door Access** is turned on. The person can open the room's doors during the booking. |
-| **Unresolved** | The email matches no such user, such as a visitor. The person gets no door access from the booking. |
+| **Unresolved** | The email matches no such user, such as a guest. The person gets no door access from the booking. |
 | **Declined** | The person declined the meeting. They get no door access from the booking. |
 
 A user whose **Door Access** is turned off is **Unresolved**. To fix that, see [Edit a user](look-after-users.html#edit-a-user).

@@ -16,12 +16,12 @@ Start from your question, then open the guide it points to.
 - Want to see what happened when they tried? See [Search the Event Log](event-log.html#find-an-event).
 - Need to let someone in now, without a credential? See [Unlock a Door from Sentritec One](unlock-doors.html).
 
-## People and visitors
+## People and guests
 
 - A new person is joining? See [Add Users](add-users.html#add-a-user), then [Credentials](give-users-credentials.html).
 - Someone lost their keycard? See [Deactivate a keycard](keycards.html#deactivate-a-keycard).
 - Someone has left? See [Delete users](look-after-users.html#delete-users).
-- A visitor is coming? See [Give Visitors Temporary Keys](manage-temporary-keys.html).
+- A guest is coming? See [Give Guests Temporary Keys](manage-temporary-keys.html).
 - Someone wants to unlock doors with their phone? See [Give Sentritec Pass App Access](sentritec-pass-app.html).
 
 ## Doors and opening hours
