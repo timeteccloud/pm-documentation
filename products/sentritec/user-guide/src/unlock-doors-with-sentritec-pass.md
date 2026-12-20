@@ -4,20 +4,20 @@ portal: Sentritec Pass
 section: Users and credentials
 parent: use-the-sentritec-pass-app
 order: 2
-summary: Open a door from your phone, by tapping its padlock or by bringing your phone to its reader, and keep the doors you use most at the top.
+summary: Open a door from your phone with Remote Unlock or Bluetooth Unlock, and keep the doors you use most at the top.
 checked: live
 ---
 
 There are two ways to unlock a door with Sentritec Pass:
 
-- [Padlock](#unlock-a-door-from-the-list)
-- [Bluetooth](#unlock-a-door-with-bluetooth)
+- [Remote Unlock](#unlock-a-door-with-remote-unlock)
+- [Bluetooth Unlock](#unlock-a-door-with-bluetooth-unlock)
 
 Your keycard, PIN or face keep working at the reader as before.
 
-## Unlock a door from the list
+## Unlock a door with Remote Unlock
 
-Tap a door's padlock to unlock it from wherever you are, for example to let a visitor in. The door relocks by itself after a few seconds.
+With **Remote Unlock**, you tap a door's padlock to unlock it from wherever you are, for example to let a visitor in. The door relocks by itself after a few seconds.
 
 > **Important:** Prerequisites:
 > - Your admin must have turned on **Remote Unlock** for you and for the door.
@@ -29,7 +29,7 @@ Tap a door's padlock to unlock it from wherever you are, for example to let a vi
 2. (Optional) In **Search doors…**, enter part of the door's name or floor, for example `Finance`.
 3. On the door's row, tap the padlock. For a door under **Favourites**, tap its card.
 
-   ![The door list, by floor, with Main Lobby Entrance under Favourites and the padlock on its row marked](ui/unlock-doors-with-sentritec-pass/unlock-a-door-from-the-list/01-door-list.webp)
+   ![The door list, by floor, with Main Lobby Entrance under Favourites and the padlock on its row marked](ui/unlock-doors-with-sentritec-pass/unlock-a-door-with-remote-unlock/01-door-list.webp)
 
    *The door shows **Unlocking…**, and **Still trying…** after 3 seconds. When the door unlocks, the padlock turns green and opens. While it is green, tapping it again does nothing.*
 
@@ -72,9 +72,9 @@ Tap a door's padlock to unlock it from wherever you are, for example to let a vi
 - **Cause:** The search box still holds an earlier search, or you have no access to the door.
 - **Solution:** Clear **Search doors…**, then pull the list down to refresh it. If the door is still not there, ask your admin for access.
 
-## Unlock a door with Bluetooth
+## Unlock a door with Bluetooth Unlock
 
-With Bluetooth, your phone unlocks a door when you reach its reader, without tapping anything. Each door's reader is set to be triggered in its own way. Bluetooth also works at a door that shows **Offline**.
+With **Bluetooth Unlock**, your phone unlocks a door when you reach its reader, without tapping anything. Each door's reader is set to be triggered in its own way. Bluetooth also works at a door that shows **Offline**.
 
 > **Important:** Prerequisites:
 > - Your admin must have turned on **Bluetooth Unlock** for you and for the door.

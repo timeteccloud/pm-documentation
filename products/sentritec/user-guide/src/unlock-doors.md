@@ -45,7 +45,7 @@ Unlock a door from Sentritec One to let someone in who has no credential with th
 
 ## Unlock a door from Sentritec Pass
 
-Admins unlock a door from the Sentritec Pass app the same way as everyone else: by tapping its padlock in the door list. See [Unlock a door from the list](unlock-doors-with-sentritec-pass.html#unlock-a-door-from-the-list).
+Admins unlock a door from the Sentritec Pass app the same way as everyone else: by tapping its padlock in the door list. See [Unlock a door with Remote Unlock](unlock-doors-with-sentritec-pass.html#unlock-a-door-with-remote-unlock).
 
 For anyone to unlock a door from the Sentritec Pass app, **Remote Unlock** must be on at every level:
 
