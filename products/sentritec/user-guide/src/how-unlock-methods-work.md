@@ -30,6 +30,8 @@ An exempt person or user group skips the geofence check, the Wi-Fi check or both
 
 ![](figures/how-unlock-methods-work/where-the-phone-must-be.svg)
 
+![Remote Unlock at Tower A, in four places](figures/how-unlock-methods-work/remote-unlock-scenarios.svg)
+
 ## Where to set them
 
 - The methods for your whole organisation: [Turn an unlock method on or off](manage-mobile-restriction.html#turn-an-unlock-method-on-or-off)
