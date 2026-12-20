@@ -1,5 +1,5 @@
 ---
-title: Use the Sentritec Pass app
+title: Sentritec Pass App
 portal: Sentritec Pass
 section: Users and credentials
 order: 3
