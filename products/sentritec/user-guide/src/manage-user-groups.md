@@ -125,7 +125,7 @@ Delete a user group when the team it stands for no longer exists, for example a 
 
 **The message This group is the only group allowed to activate … Add another group to the scenario first. appears**
 - **Cause:** The group is the only group in **Can activate lockdown** or **Can deactivate lockdown** of a lockdown scenario.
-- **Solution:** Add another group to that field of the scenario, then delete the group. See [Set Up and Activate Lockdowns](prepare-for-an-incident.html).
+- **Solution:** Add another group to that field of the scenario, then delete the group. See [Set Up Lockdown Scenarios](prepare-for-an-incident.html).
 
 ## Export user groups to a CSV file
 

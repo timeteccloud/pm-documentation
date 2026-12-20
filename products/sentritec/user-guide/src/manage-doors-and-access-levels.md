@@ -10,7 +10,7 @@ checked: live
 Add, change and delete doors on the **Doors** tab of the **Doors / Access Levels** page, headed **Access Control**. The page's other tabs have their own guides:
 
 - **Access Levels**: see [Add and Modify Access Levels](manage-access-levels.html).
-- **Lockdowns**: see [Set Up and Activate Lockdowns](prepare-for-an-incident.html).
+- **Lockdowns**: see [Activate and Release a Lockdown](lockdowns.html).
 
 > **Note:** Not sure who can access a door, or when? See [How Door Access Works](how-door-access-works.html).
 

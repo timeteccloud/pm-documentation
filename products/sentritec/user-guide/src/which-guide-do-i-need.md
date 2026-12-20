@@ -32,7 +32,7 @@ Start from your question, then open the guide it points to.
 
 ## Emergencies
 
-- Need to lock doors now? See [Set Up and Activate Lockdowns](prepare-for-an-incident.html).
+- Need to lock doors now? See [Activate and Release a Lockdown](lockdowns.html).
 - Need to check everyone is safe? See [Run a Roll Call](roll-call.html).
 - A door shows an alarm? See [Clear Door Alarms](clear-door-alarms.html).
 

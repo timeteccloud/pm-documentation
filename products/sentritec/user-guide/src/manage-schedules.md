@@ -32,7 +32,7 @@ A door with no schedule is **Access Controlled**: users unlock it with their cre
 
 ## Which access mode applies
 
-Apart from [a remote unlock](unlock-doors.html#unlock-a-door-from-sentritec-one) or [a lockdown](prepare-for-an-incident.html#activate-and-release-a-lockdown), one of these sets what a door does on any date:
+Apart from [a remote unlock](unlock-doors.html#unlock-a-door-from-sentritec-one) or [a lockdown](lockdowns.html#activate-and-release-a-lockdown), one of these sets what a door does on any date:
 
 1. A **door exception** for that door on that date. Its time blocks replace the door's schedules for the whole day.
 2. Otherwise, the **door schedules** the door follows, for that day of the week. A door can follow several, as long as their time blocks do not overlap.
