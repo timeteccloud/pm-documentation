@@ -9,7 +9,7 @@ permission: Schedules
 checked: live
 ---
 
-The **Holidays** tab shows one holiday calendar for one year. Select the calendar and the year in the two lists above the table.
+The **Holidays** tab shows one holiday calendar for one year, selected in the two lists above the table. Click **Year** to see the twelve months with each holiday marked, or **List** for the table.
 
 > **Important:** Prerequisites:
 > - Your admin role must include **Edit** on **Door Exceptions & Holidays**, under **Schedules**. Otherwise **Add Holiday**, **Import Calendar**, **+ New Calendar** and the icons on each row do not appear. The switches under **Status** are greyed out.
@@ -51,13 +51,6 @@ Add a holiday by hand for a day the import does not include, such as a company d
    3. (Optional) For a one-off day, turn off **Repeats on this date every year**.
    4. Leave **Active · Apply on Holiday Exception** on, so that door exceptions that follow the calendar run on this date.
 3. Click **Create**.
-
-## See a year's holidays on a calendar
-
-1. Go to **Schedules › Holidays**, then select the calendar and the year above the table.
-2. Click **Year**.
-   *The twelve months appear, with each holiday marked.*
-3. To go back to the table, click **List**.
 
 ## Turn a holiday off or on
 

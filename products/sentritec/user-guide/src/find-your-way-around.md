@@ -65,7 +65,7 @@ The top bar stays at the top of every page. From left to right, it shows:
 - **Organisation name.** The organisation you are managing, for example **Sentritec Demo**. It is hidden on a narrow screen.
 - **Start roll call** icon (two people). Opens the **Start Roll Call** menu, which lists your roll call templates and their sites. Select a template to start a roll call for its site. A template marked **Running** opens the roll call already running instead. Click **All roll calls** to open the **Roll Call** page. A green dot on the icon means a roll call is running. The icon appears only if your admin role can edit **Roll Call**.
 - **Lockdown** icon (the shield). Opens the **Select Lockdown to Activate** dialog. The icon appears only if your admin role can view **Lockdowns** and includes **Activate / Release Lockdown**.
-- **Your name and admin role.** Click your name to open a menu with **My Profile**, your email and **Logout**. **My Profile** opens your profile page (see [Manage Your Profile](manage-your-profile.html#open-your-profile)). **Logout** signs you out.
+- **Your name and admin role.** Click your name to open a menu with **My Profile**, your email and **Logout**. **My Profile** opens your profile page (see [Manage Your Profile](manage-your-profile.html)). **Logout** signs you out.
 - **Switch profile** icon. Opens the **Switch Profile** dialog, where you click another organisation or role that you hold. The icon appears only if you hold more than one.
 
 > **Important:** Selecting a template under **Start roll call** starts the roll call straight away and opens its report.

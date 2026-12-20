@@ -193,12 +193,25 @@ Book a room in Sentritec One when the booking is not in a connected calendar. Ex
 - **Cause:** Your organisation has no meeting room yet. The tip on the button says **Add a meeting room first**.
 - **Solution:** Add a room first. See [Add a meeting room](#add-a-meeting-room).
 
-### View a reservation's attendees
+### Give an unresolved attendee a temporary key
 
-View the attendees to see who gets door access from a booking, and who does not. The **Attendees** column gives the number of attendees and, in amber, the number that are unresolved.
+Give a visitor a temporary key when they are invited to a meeting but are not a user. The key works on its own: cancelling the meeting does not revoke it.
 
-1. Go to **Space Management**, then under **Reservations**, on the booking's row, click the number in the **Attendees** column.
+> **Important:** Prerequisites:
+> - Your admin role must include **Edit** on **Temporary Keys**. Otherwise **Add as Temp Key** does not appear.
+> - Temporary keys must be turned on, and you must be in a group that is allowed to issue them. See [Change the Temporary Keys settings](manage-temporary-keys.html#change-the-temporary-keys-settings).
+> - The meeting must not have ended yet.
+
+1. Go to **Space Management**, then under **Reservations**, on the booking's row, click the number in the **Attendees** column. The number in amber is how many attendees are unresolved.
    *The Attendees dialog opens, with each attendee's name, email and status.*
+2. On the visitor's row, click **Add as Temp Key**.
+   *The Add Temp Key dialog opens. The visitor's name and email, the purpose `Meeting:` with the subject, and the meeting's times are filled in.*
+3. Under **Assign Access Level**, check each access level whose doors the visitor needs. The key does not follow the doors linked to the room.
+4. Click **Create**.
+   *The Temporary Key dialog opens with the key's QR code and PIN.*
+5. (Optional) To email the key to the visitor, click **Share**.
+
+The key then appears on the Temporary Keys page like any other key. See [Give Visitors Temporary Keys](manage-temporary-keys.html).
 
 Each attendee has one of these statuses:
 
@@ -210,24 +223,6 @@ Each attendee has one of these statuses:
 
 A user whose **Door Access** is turned off is **Unresolved**. To fix that, see [Edit a user](look-after-users.html#edit-a-user).
 
-### Give an unresolved attendee a temporary key
-
-Give a visitor a temporary key when they are invited to a meeting but are not a user. The key works on its own: cancelling the meeting does not revoke it.
-
-> **Important:** Prerequisites:
-> - Your admin role must include **Edit** on **Temporary Keys**. Otherwise **Add as Temp Key** does not appear.
-> - Temporary keys must be turned on, and you must be in a group that is allowed to issue them. See [Change the Temporary Keys settings](manage-temporary-keys.html#change-the-temporary-keys-settings).
-> - The meeting must not have ended yet.
-
-1. Go to **Space Management**, then under **Reservations**, on the booking's row, click the number in the **Attendees** column.
-2. On the visitor's row, click **Add as Temp Key**.
-   *The Add Temp Key dialog opens. The visitor's name and email, the purpose `Meeting:` with the subject, and the meeting's times are filled in.*
-3. Under **Assign Access Level**, check each access level whose doors the visitor needs. The key does not follow the doors linked to the room.
-4. Click **Create**.
-   *The Temporary Key dialog opens with the key's QR code and PIN.*
-5. (Optional) To email the key to the visitor, click **Share**.
-
-The key then appears on the Temporary Keys page like any other key. See [Give Visitors Temporary Keys](manage-temporary-keys.html).
 
 #### Troubleshooting
 

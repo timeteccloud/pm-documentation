@@ -11,13 +11,21 @@ Your profile is the **My Profile** page, where you change your own account detai
 
 > **Important:** You need to be signed in to Sentritec One. See [Sign In to Sentritec One](sign-in-to-sentritec-one.html). If you do not have an account, ask your Full Access Admin to add you.
 
-## Check your account
+## Your account
 
-### Open your profile
+### Change your account details
 
-Open your profile to check the details of your own admin account.
+Change your details when your name or work email changes. A new email is the one you sign in with from then on.
+
+> **Important:** **Organisation** is your organisation's name, not only yours. Changing it renames your organisation for every admin, and in the top bar.
 
 1. At the top right of any page, click your name, then click **My Profile**.
+2. On the **Account Details** card, click **Edit**.
+   *The details become fields. **Role** and **Timezone** are greyed out.*
+3. Change **Full Name**, **Email** or **Organisation**.
+4. Click **Save**.
+
+To leave without changing anything, click **Cancel**.
 
 The **Account Details** card shows:
 
@@ -34,20 +42,6 @@ The **Account Details** card shows:
 **My admin role is not the one I need**
 - **Cause:** Your Full Access Admin gives you your admin role.
 - **Solution:** Ask your Full Access Admin to change your admin role.
-
-### Change your account details
-
-Change your details when your name or work email changes. A new email is the one you sign in with from then on.
-
-> **Important:** **Organisation** is your organisation's name, not only yours. Changing it renames your organisation for every admin, and in the top bar.
-
-1. At the top right of any page, click your name, then click **My Profile**.
-2. On the **Account Details** card, click **Edit**.
-   *The details become fields. **Role** and **Timezone** are greyed out.*
-3. Change **Full Name**, **Email** or **Organisation**.
-4. Click **Save**.
-
-To leave without changing anything, click **Cancel**.
 
 ## Manage your password
 
