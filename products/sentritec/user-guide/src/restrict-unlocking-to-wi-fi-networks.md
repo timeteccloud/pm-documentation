@@ -2,8 +2,7 @@
 title: Restrict Unlocking to Wi-Fi Networks
 portal: User Admin Portal
 section: Configuration
-parent: how-unlock-methods-work
-order: 3
+order: 7
 summary: Allow people to unlock a building's doors from the Sentritec Pass app only on the building's Wi-Fi, and keep the list of networks up to date.
 permission: "**Mobile Restriction**, under **Settings**"
 checked: live

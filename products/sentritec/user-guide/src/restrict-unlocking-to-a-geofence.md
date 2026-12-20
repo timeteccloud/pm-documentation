@@ -2,8 +2,7 @@
 title: Restrict Unlocking to a Geofence
 portal: User Admin Portal
 section: Configuration
-parent: how-unlock-methods-work
-order: 2
+order: 6
 summary: Allow people to unlock a building's doors from the Sentritec Pass app only near the building.
 permission: "**Mobile Restriction**, under **Settings**"
 checked: live

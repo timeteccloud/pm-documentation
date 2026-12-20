@@ -2,8 +2,7 @@
 title: Turn Unlock Methods On or Off
 portal: User Admin Portal
 section: Configuration
-parent: how-unlock-methods-work
-order: 1
+order: 5
 summary: Turn Bluetooth Unlock and Remote Unlock on or off for your whole organisation, and give new users Bluetooth Unlock.
 permission: "**Mobile Restriction**, under **Settings**"
 checked: live
