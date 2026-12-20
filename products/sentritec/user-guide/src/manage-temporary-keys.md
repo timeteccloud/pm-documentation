@@ -1,5 +1,5 @@
 ---
-title: Temporary keys
+title: Guest Access
 portal: User Admin Portal
 section: Access control
 order: 3
