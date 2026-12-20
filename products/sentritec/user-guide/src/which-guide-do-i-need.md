@@ -21,7 +21,7 @@ Start from your question, then open the guide it points to.
 - A new person is joining? See [Add Users](add-users.html#add-a-user), then [Credentials](give-users-credentials.html).
 - Someone lost their keycard? See [Deactivate a keycard](keycards.html#deactivate-a-keycard).
 - Someone has left? See [Delete users](look-after-users.html#delete-users).
-- A guest is coming? See [Give Guests Temporary Keys](manage-temporary-keys.html).
+- A guest is coming? See [Temporary Keys](manage-temporary-keys.html).
 - Someone wants to unlock doors with their phone? See [Give Sentritec Pass App Access](sentritec-pass-app.html).
 
 ## Doors and opening hours

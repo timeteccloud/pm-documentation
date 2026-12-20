@@ -211,7 +211,7 @@ Give a guest a temporary key when they are invited to a meeting but are not a us
    *The Temporary Key dialog opens with the key's QR code and PIN.*
 5. (Optional) To email the key to the guest, click **Share**.
 
-The key then appears on the Temporary Keys page like any other key. See [Give Guests Temporary Keys](manage-temporary-keys.html).
+The key then appears on the Temporary Keys page like any other key. See [Temporary Keys](manage-temporary-keys.html).
 
 Each attendee has one of these statuses:
 
