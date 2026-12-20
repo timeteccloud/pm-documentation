@@ -1,5 +1,5 @@
 ---
-title: Set Up Sentritec One for the First Time
+title: Set Up Sentritec One
 portal: User Admin Portal
 section: Getting started
 order: 3
