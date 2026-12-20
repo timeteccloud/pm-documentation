@@ -146,7 +146,7 @@ Edit a building when its name, address, geofence or Wi-Fi allow-list changes.
 
 ## Add a Wi-Fi network to a building
 
-Add a Wi-Fi network when people unlock a building's doors from the Sentritec Pass app on that network. The building's Wi-Fi allow-list names the networks a phone must be on to do so. With no network in the list, mobile unlocks rely on the geofence alone.
+Add a Wi-Fi network when people unlock a building's doors from the Sentritec Pass app on that network. The building's Wi-Fi allow-list names the networks a phone must be on to do so. With no network in the list, the building's doors are not checked against Wi-Fi.
 
 > **Important:** Prerequisites:
 > - **WiFi Networks** must be turned on in **Settings › Mobile Restriction**, and the network must be registered there. Otherwise the Wi-Fi allow-list does not appear. See [Add a Wi-Fi network](restrict-unlocking-to-wi-fi-networks.html#add-a-wi-fi-network) and [Restrict unlocking to Wi-Fi networks](restrict-unlocking-to-wi-fi-networks.html#restrict-unlocking-to-wi-fi-networks).
