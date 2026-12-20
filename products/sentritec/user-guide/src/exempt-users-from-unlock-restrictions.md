@@ -1,8 +1,9 @@
 ---
-title: Exempt Users from Remote Unlock Restrictions
+title: Exemptions
 portal: User Admin Portal
 section: Configuration
-order: 8
+parent: remote-unlock-restrictions
+order: 3
 summary: Allow people or user groups to unlock from the Sentritec Pass app wherever they are, whatever the geofence or Wi-Fi check.
 permission: "**Mobile Restriction**, under **Settings**"
 checked: live

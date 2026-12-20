@@ -1,14 +1,15 @@
 ---
-title: Restrict Remote Unlock to Wi-Fi Networks
+title: Wi-Fi Networks
 portal: User Admin Portal
 section: Configuration
-order: 7
+parent: remote-unlock-restrictions
+order: 2
 summary: Allow people to unlock a building's doors from the Sentritec Pass app only on the building's Wi-Fi, and keep the list of networks up to date.
 permission: "**Mobile Restriction**, under **Settings**"
 checked: live
 ---
 
-**WiFi Networks** checks only **Remote Unlock** in the Sentritec Pass app. **Bluetooth Unlock**, and a keycard, PIN or face at the reader, are not checked against it.
+**WiFi Networks** allows people to unlock a building's doors remotely only when their phone is on one of the building's Wi-Fi networks.
 
 > **Note:** After you click **Edit**, each change saves as soon as you make it. Click **Done** to lock the page again.
 

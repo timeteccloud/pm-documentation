@@ -1,14 +1,15 @@
 ---
-title: Restrict Remote Unlock to a Geofence
+title: Geofence
 portal: User Admin Portal
 section: Configuration
-order: 6
+parent: remote-unlock-restrictions
+order: 1
 summary: Allow people to unlock a building's doors from the Sentritec Pass app only near the building.
 permission: "**Mobile Restriction**, under **Settings**"
 checked: live
 ---
 
-**Geofencing** checks only **Remote Unlock** in the Sentritec Pass app. **Bluetooth Unlock**, and a keycard, PIN or face at the reader, are not checked against it.
+**Geofencing** allows people to unlock a building's doors remotely only when their phone is near the building.
 
 > **Note:** After you click **Edit**, each change saves as soon as you make it. Click **Done** to lock the page again.
 

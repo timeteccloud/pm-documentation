@@ -73,6 +73,12 @@ do, not by module name.
 | Account and settings | Who runs Sentritec One: organisation settings, admins and roles |
 | Security | How people sign in: single sign-on and SCIM provisioning |
 
+To place a page, first ask whether it is about Sentritec One as a whole (signing
+in, the organisation, admins, single sign-on) or about doors and access. Then
+pick the section by the job the reader is doing, not by where the screen sits in
+the portal's menu. **Mobile Restriction** sits under **Settings**, but it decides
+how doors unlock, so it belongs in Configuration.
+
 A page that could sit in two sections goes where most readers would look first,
 and the other section links to it.
 
