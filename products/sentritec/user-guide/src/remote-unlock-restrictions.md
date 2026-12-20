@@ -2,7 +2,7 @@
 title: Remote Unlock Restrictions
 portal: User Admin Portal
 section: Configuration
-order: 6
+order: 5
 summary: Limit where people can unlock doors remotely from the Sentritec Pass app, by place or by Wi-Fi network, and exempt the people who must unlock from anywhere.
 permission: "**Mobile Restriction**, under **Settings**"
 checked: live

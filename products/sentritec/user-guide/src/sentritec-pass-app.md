@@ -25,7 +25,7 @@ Turn on an unlock method when a person gets in with their phone. Turn it off whe
    *The person's details page opens on the **Credentials** tab.*
 2. Under **Mobile App**, turn **Remote Unlock**, **Bluetooth Unlock** or both on or off.
 
-   A greyed-out switch gives the reason under its name. Either the method is turned off for your whole organisation, or your role cannot change it. To turn a method on for your organisation, see [Turn an unlock method on or off](manage-mobile-restriction.html#turn-an-unlock-method-on-or-off).
+   A greyed-out switch gives the reason under its name. Either the method is turned off for your whole organisation, or your role cannot change it. To turn a method on for your organisation, see [Turn an unlock method on or off](how-unlock-methods-work.html#turn-an-unlock-method-on-or-off).
 
 **Next:** if the person does not have the Sentritec Pass app yet, see [Invite a user to the app](#invite-a-user-to-the-app).
 

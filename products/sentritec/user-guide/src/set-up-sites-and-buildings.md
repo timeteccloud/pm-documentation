@@ -66,7 +66,7 @@ Add a site for each location your organisation controls. Buildings, floors and d
 
 **The Bluetooth Unlock or Remote Unlock switch is greyed out**
 - **Cause:** The method is turned off for your whole organisation in **Settings › Mobile Restriction**. The switch reads **Disabled org-wide — enable in Settings → Mobile Restriction first.**
-- **Solution:** Ask your Full Access Admin to turn the method on under **Access Methods** in **Settings › Mobile Restriction**. A site can only narrow what your organisation allows. See [Turn an unlock method on or off](manage-mobile-restriction.html#turn-an-unlock-method-on-or-off).
+- **Solution:** Ask your Full Access Admin to turn the method on under **Access Methods** in **Settings › Mobile Restriction**. A site can only narrow what your organisation allows. See [Turn an unlock method on or off](how-unlock-methods-work.html#turn-an-unlock-method-on-or-off).
 
 ## Edit a site
 

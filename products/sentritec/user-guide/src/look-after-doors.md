@@ -72,7 +72,7 @@ Set a door's access methods to decide how users unlock it with the Sentritec Pas
 - **Cause:** One of these:
   - The method is turned off for your whole organisation or for the door's site. Text under the switch names where, for example **Disabled at Global. Enable in Settings → Mobile.**
   - Your admin role does not include **Edit** on **Doors**. Every control in the panel is greyed out, and the panel shows **Close** instead of **Save changes**.
-- **Solution:** Turn the method on where the text says, or ask an admin who can. For your whole organisation, see [Turn an unlock method on or off](manage-mobile-restriction.html#turn-an-unlock-method-on-or-off). If every control is greyed out, ask your Full Access Admin to give your role **Edit** on **Doors**.
+- **Solution:** Turn the method on where the text says, or ask an admin who can. For your whole organisation, see [Turn an unlock method on or off](how-unlock-methods-work.html#turn-an-unlock-method-on-or-off). If every control is greyed out, ask your Full Access Admin to give your role **Edit** on **Doors**.
 
 ## Delete a door
 
