@@ -1,7 +1,7 @@
 ---
 title: Set Up SSO with Microsoft Entra ID
 portal: User Admin Portal
-section: Account and settings
+section: Security
 parent: authentication
 order: 1
 summary: Connect Sentritec One to Microsoft Entra ID with OIDC, so people sign in with their Microsoft work account, then import your staff from it.

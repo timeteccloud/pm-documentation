@@ -1,8 +1,8 @@
 ---
 title: Set Up SCIM Provisioning
 portal: User Admin Portal
-section: Account and settings
-order: 5
+section: Security
+order: 2
 summary: Connect your identity provider with SCIM, so it adds, changes and turns off your users in Sentritec One and sends its groups.
 permission: "**SCIM Provisioning**, under **Settings**"
 checked: live

@@ -1,7 +1,7 @@
 ---
 title: Set Up SSO with Okta
 portal: User Admin Portal
-section: Account and settings
+section: Security
 parent: authentication
 order: 2
 summary: Connect Sentritec One to Okta with OIDC, so people sign in to Sentritec One and the Sentritec Pass app with their Okta account.

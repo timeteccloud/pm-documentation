@@ -1,8 +1,8 @@
 ---
 title: Restrict Mobile Unlocking
 portal: User Admin Portal
-section: Account and settings
-order: 6
+section: Security
+order: 3
 summary: Set how people can unlock doors from the Sentritec Pass app, and where their phone must be to do it.
 permission: "**Mobile Restriction**, under **Settings**"
 checked: live

@@ -1,8 +1,8 @@
 ---
 title: Single Sign-On (SSO)
 portal: User Admin Portal
-section: Account and settings
-order: 4
+section: Security
+order: 1
 summary: Allow people to sign in to Sentritec One with the work account from your identity provider, and find the set-up page for your identity provider.
 permission: "**Single Sign-On**, under **Settings**"
 checked: live

@@ -71,6 +71,7 @@ do, not by module name.
 | Monitoring and reports | Event log, reports and audit trail |
 | Integrations | Beta features that connect Sentritec One to other services: space management and alert integration |
 | Account and settings | Organisation settings, admins and roles |
+| Security | Who can sign in and how: single sign-on, SCIM provisioning, and where phones can unlock doors |
 
 ## Banned words
 

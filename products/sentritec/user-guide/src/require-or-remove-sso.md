@@ -1,7 +1,7 @@
 ---
 title: Require or Remove SSO
 portal: User Admin Portal
-section: Account and settings
+section: Security
 parent: authentication
 order: 5
 summary: Make everyone on your email domains sign in with SSO once it works, and remove a domain or the whole SSO configuration when you no longer need it.

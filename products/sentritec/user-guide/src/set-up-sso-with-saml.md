@@ -1,7 +1,7 @@
 ---
 title: Set Up SSO with Another Provider (SAML)
 portal: User Admin Portal
-section: Account and settings
+section: Security
 parent: authentication
 order: 4
 summary: Connect Sentritec One to any SAML 2.0 identity provider, so people sign in to Sentritec One with their work account.

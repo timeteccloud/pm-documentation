@@ -1,7 +1,7 @@
 ---
 title: Set Up SSO with Google Workspace
 portal: User Admin Portal
-section: Account and settings
+section: Security
 parent: authentication
 order: 3
 summary: Connect Sentritec One to Google Workspace with OIDC, so people sign in to Sentritec One and the Sentritec Pass app with their Google work account.
