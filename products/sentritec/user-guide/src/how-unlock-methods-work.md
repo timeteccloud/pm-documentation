@@ -2,7 +2,7 @@
 title: How Unlock Methods Work
 portal: User Admin Portal
 section: Configuration
-order: 0
+order: 4
 summary: Learn where Bluetooth Unlock and Remote Unlock are turned on, and how each level can only narrow the one above it.
 checked: live
 ---
@@ -34,6 +34,6 @@ An exempt person or user group skips the geofence check, the Wi-Fi check or both
 - The methods at one site: [Edit a site](set-up-sites-and-buildings.html#edit-a-site)
 - The methods at one door: [Set a door's access methods](look-after-doors.html#set-a-door-s-access-methods)
 - The methods for one person: [Turn an unlock method on or off](sentritec-pass-app.html#turn-an-unlock-method-on-or-off) in [Give Sentritec Pass App Access](sentritec-pass-app.html)
-- The geofence: [Restrict unlocking to a geofence](manage-mobile-restriction.html#restrict-unlocking-to-a-geofence)
-- Wi-Fi networks: [Restrict unlocking to Wi-Fi networks](manage-mobile-restriction.html#restrict-unlocking-to-wi-fi-networks)
-- Exemptions: [Exempt users or groups](manage-mobile-restriction.html#exempt-users-or-groups)
+- The geofence: [Restrict unlocking to a geofence](restrict-unlocking-to-a-geofence.html#restrict-unlocking-to-a-geofence)
+- Wi-Fi networks: [Restrict unlocking to Wi-Fi networks](restrict-unlocking-to-wi-fi-networks.html#restrict-unlocking-to-wi-fi-networks)
+- Exemptions: [Exempt users or groups](exempt-users-from-unlock-restrictions.html#exempt-users-or-groups)
