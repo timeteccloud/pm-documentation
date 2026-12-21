@@ -9,7 +9,7 @@ permission: "**Organization**, **Devices**, **Users**, **Doors / Access Levels**
 ---
 
 > **Important:** Prerequisites:
-> - Each device must be powered on and connected, with the serial number on its label to hand.
+> - Each device must be powered on and connected. Have its serial number ready: it is on the device's label.
 > - You must have the name and email of everyone who needs access to your doors.
 > - You must know which doors each team needs, and at what times.
 

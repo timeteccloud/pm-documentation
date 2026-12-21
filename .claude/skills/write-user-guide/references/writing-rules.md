@@ -92,7 +92,7 @@ house style.
 - Label the list "Prerequisites:" once. Don't start every bullet with
   "You need".
 
-**Use:** `Prerequisites:` · `- Each device must be powered on, with its serial number to hand.`
+**Use:** `Prerequisites:` · `- Each device must be powered on. Have its serial number ready: it is on the device's label.`
 **Not:** `- You need the serial number … - You need a list of …`
 
 ## A task's opening
@@ -139,6 +139,7 @@ One word per thing (the product's house style adds its own rows):
 | greyed out | grey, disabled |
 | your organisation | your company |
 | email | work email |
+| ready | to hand |
 | is emailed, sends (an email) | goes out (an email) |
 
 ## Verbs
