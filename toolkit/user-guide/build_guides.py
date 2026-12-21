@@ -1102,16 +1102,15 @@ def tabs_html(product, current='user-guide'):
 
 
 def support_button(contact):
-    """Contact support: an email address opens a new email to it; a web address opens it."""
+    """Contact Support: an email address opens a new email to it; a web address opens it."""
     if not contact:
         return ''
     href = contact if re.match(r'[a-z]+:', contact) else f'mailto:{contact}'
-    return (f'<a class="btn support" href="{html.escape(href)}">{icon("mail")}'
-            '<span>Contact support</span></a>')
+    return f'<a class="btn support" href="{html.escape(href)}">Contact Support</a>'
 
 
 def topbar_html(source=''):
-    """Logo and name, search, and the Ask, Contact support and Log In buttons a product sets."""
+    """Logo and name, search, and the Ask, Log In and Contact Support buttons a product sets."""
     h = HEADER
     name = f'<span>{html.escape(h["name"])}</span>' if h['name'] else ''
     brand = f'<a class="brand" href="../index.html" aria-label="Docs home">{h.get("logo", "")}{name}</a>'
@@ -1127,7 +1126,7 @@ def topbar_html(source=''):
     support = support_button(h.get('support'))
     # Three columns, as the page below: the logo over the left list, the
     # search where the content starts, the buttons over the right rail.
-    return f'<header class="topbar">{brand}{search}<div class="acts">{ask}{support}{login}</div></header>'
+    return f'<header class="topbar">{brand}{search}<div class="acts">{ask}{login}{support}</div></header>'
 
 
 def nav_html(guides, current):
