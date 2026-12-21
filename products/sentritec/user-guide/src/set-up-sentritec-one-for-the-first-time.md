@@ -11,7 +11,6 @@ permission: "**Organization**, **Devices**, **Users**, **Doors / Access Levels**
 > **Important:** Prerequisites:
 > - Each device must be powered on and connected. Have its serial number ready: it is on the device's label.
 > - The name and email of everyone who needs access to your doors must be in the CSV template. See [Import users from a CSV file](add-users.html#import-users-from-a-csv-file).
-> - You must know which doors each team needs, and at what times.
 
 ## The steps, in order
 
