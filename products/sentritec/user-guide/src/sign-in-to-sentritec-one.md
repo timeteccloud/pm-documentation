@@ -51,8 +51,9 @@ You can opt out of typing a password and use a sign-in link sent to your email i
    *The **How would you like to sign in?** page opens. If a link is your account's only way to sign in, the **Check your inbox** page opens instead and the link is emailed to you.*
 4. Click **Email me a sign-in link**.
    *The **Check your inbox** page opens.*
-5. In your inbox, open the email **Sentritec One — Your sign-in link**.
-6. In the email, click **Sign In**.
+5. In your inbox, open the sign-in link email and click **Sign In**.
+
+   ![The Sign in to your account email, with its Sign In button](ui/sign-in-to-sentritec-one/05-sign-in-email.webp)
    *Sentritec One opens in your browser, signs you in and shows the **Dashboard**.*
 
 #### Troubleshooting
