@@ -67,8 +67,8 @@ When, then what happens as a result. Not a list of the steps.
   changed or the dialog differs from adding, the Edit control is hard to find,
   or changing is the whole job (a setting, a password, a profile). Otherwise
   it is one line at the end of the add task:
-  **Use:** `To change a holiday later, click the **Edit holiday** icon on its row. The dialog is the same.`
-  **Not:** `### Edit a holiday` with four steps that repeat [Add a holiday](…).
+  **Use:** `To change an alert rule later, click the **Edit rule** icon (the pencil) on its row. The dialog is the same.`
+  **Not:** `### Edit an alert rule` with three steps that repeat [Create an alert rule](…).
 
 Getting started guides and concept pages (`How … works`) are the exceptions to
 one guide per page. The layout of each part is in "The parts of a guide" below.
