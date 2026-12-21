@@ -15,7 +15,7 @@ Your profile is the **My Profile** page. Change your own account details and pas
 
 ### Change your account details
 
-Change your details when your name or work email changes. From then on, sign in with the new email.
+Change your details when your name or email changes. From then on, sign in with the new email.
 
 > **Important:** **Organisation** is your organisation's name, not only yours. Changing it renames the organisation for every admin, and in the top bar.
 

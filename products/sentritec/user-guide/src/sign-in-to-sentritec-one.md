@@ -16,7 +16,7 @@ There are three ways to sign in to Sentritec One:
 
 > **Important:** Prerequisites:
 > - You must have a Sentritec One admin account. Without one, ask a Full Access Admin to add you, then [activate it](#activate-your-admin-account).
-> - To sign in with a link or reset the password, you must be able to open your work email inbox.
+> - To sign in with a link or reset the password, you must be able to open your email inbox.
 
 ## Activate your admin account
 
@@ -46,7 +46,7 @@ You can opt out of typing a password and use a sign-in link sent to your email i
 
 1. Open Sentritec One in your web browser.
    *The **Get started** page opens.*
-2. In **Email Address**, enter your work email.
+2. In **Email Address**, enter your email.
 3. Click **Continue**.
    *The **How would you like to sign in?** page opens. If a link is your account's only way to sign in, the email goes out straight away. The **Check your inbox** page opens instead.*
 4. Click **Email me a sign-in link**.
@@ -85,7 +85,7 @@ Use this way when you have set a Sentritec One password. **Use my password** app
 
 1. Open Sentritec One in your web browser.
    *The **Get started** page opens.*
-2. In **Email Address**, enter your work email.
+2. In **Email Address**, enter your email.
 3. Click **Continue**.
    *The **How would you like to sign in?** page opens.*
 4. Click **Use my password**.
@@ -119,7 +119,7 @@ Use this way when your organisation has set up SSO and added you through SCIM or
 
 1. Open Sentritec One in your web browser.
    *The **Get started** page opens.*
-2. In **Email Address**, enter your work email.
+2. In **Email Address**, enter your email.
 3. Click **Continue**.
    *The **How would you like to sign in?** page opens. If your organisation requires SSO, the **Taking you to your organization's sign-in** page appears instead and opens your organisation's sign-in page.*
 4. Click the **Continue with** button.
@@ -144,12 +144,12 @@ Reset your password when you cannot remember it. Sentritec One emails a link to 
 
 1. Open Sentritec One in your web browser.
    *The **Get started** page opens.*
-2. In **Email Address**, enter your work email.
+2. In **Email Address**, enter your email.
 3. Click **Continue**, then click **Use my password**.
    *The **Welcome back** page opens.*
 4. Click **Forgot password?**.
    *The **Reset your password** page opens.*
-5. In **Email address**, enter your work email.
+5. In **Email address**, enter your email.
 6. Click **Send reset link**.
    *Any reset link you asked for earlier stops working.*
 7. In your inbox, open the email **Sentritec Suite — Password Reset Request**, then click **Reset Password**.

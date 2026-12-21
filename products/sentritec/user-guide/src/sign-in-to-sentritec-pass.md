@@ -41,7 +41,7 @@ You can opt out of typing a password and use a sign-in link sent to your email i
 
 1. Open Sentritec Pass.
    *The **Let's get you in** page opens.*
-2. In **Email Address**, enter your work email, then tap **Continue**.
+2. In **Email Address**, enter your email, then tap **Continue**.
    *The **How would you like to sign in ?** page opens. If a link is your account's only way to sign in, the email goes out straight away, and the **Check your inbox** page opens instead.*
 3. Tap **Send me a link**.
    *The **Check your inbox** page opens. **Link expires in** counts down the time left.*
@@ -82,7 +82,7 @@ Use this way once you have set a password. **Password** appears only on accounts
 
 1. Open Sentritec Pass.
    *The **Let's get you in** page opens.*
-2. In **Email Address**, enter your work email, then tap **Continue**.
+2. In **Email Address**, enter your email, then tap **Continue**.
    *The **How would you like to sign in ?** page opens.*
 3. Tap **Password**.
    *The **Enter your password** page opens.*
@@ -104,10 +104,10 @@ Use this way once you have set a password. **Password** appears only on accounts
 
 Reset your password when you cannot remember it. Sentritec emails a link to set a new one.
 
-1. Open Sentritec Pass, enter your work email in **Email Address**, then tap **Continue**.
+1. Open Sentritec Pass, enter your email in **Email Address**, then tap **Continue**.
 2. Tap **Password**, then tap **Forgot Password ?**.
    *The **Reset Password** panel opens.*
-3. Enter your work email, then tap **Send Reset Link**.
+3. Enter your email, then tap **Send Reset Link**.
    *The message **Reset link sent! Check your email.** appears.*
 4. Open the email **Sentritec Suite — Password Reset Request**, then tap **Reset Password**.
    *The **Set new password** page opens in your web browser.*
@@ -122,7 +122,7 @@ Use this way to sign in with your face, fingerprint or phone's screen lock. **Pa
 
 1. Open Sentritec Pass.
    *The **Let's get you in** page opens.*
-2. In **Email Address**, enter your work email, then tap **Continue**.
+2. In **Email Address**, enter your email, then tap **Continue**.
    *The **How would you like to sign in ?** page opens.*
 3. Tap **Passkey**.
 4. When the phone asks, confirm it is you with your face, fingerprint or screen lock.
@@ -144,7 +144,7 @@ Use this way when your organisation has set up SSO and added you through SCIM or
 
 1. Open Sentritec Pass.
    *The **Let's get you in** page opens.*
-2. In **Email Address**, enter your work email, then tap **Continue**.
+2. In **Email Address**, enter your email, then tap **Continue**.
    *The **How would you like to sign in ?** page opens. If your organisation requires SSO, its sign-in page opens instead.*
 3. Tap the button of your organisation's sign-in service.
    *Your organisation's sign-in page opens.*

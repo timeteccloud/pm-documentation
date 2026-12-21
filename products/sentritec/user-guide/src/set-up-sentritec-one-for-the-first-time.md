@@ -12,7 +12,7 @@ Set up a new organisation in this order: it starts empty, and each step needs th
 
 > **Important:** Prerequisites:
 > - Each device must be powered on and connected, with the serial number on its label to hand.
-> - You must have the name and work email of everyone who needs access to your doors.
+> - You must have the name and email of everyone who needs access to your doors.
 > - You must know which doors each team needs, and at what times.
 
 ## The steps, in order

@@ -116,7 +116,7 @@ export it). Length alone is not a reason.
   appears or changes. Leave it out when it only repeats the label just clicked
   (see "Results" in `writing-rules.md`).
 - A field step names the field and what to enter:
-  `In **Email**, enter the person's work email.`
+  `In **Email**, enter the person's email.`
 - Optional steps start with `(Optional)`.
 
 ## The parts of a guide

@@ -138,6 +138,7 @@ One word per thing (the product's house style adds its own rows):
 | appears (a message, a page) | shows |
 | greyed out | grey, disabled |
 | your organisation | your company |
+| email | work email |
 
 ## Verbs
 
@@ -222,6 +223,7 @@ vague verb :: \b(utili[sz]e\w*|leverage\w*|hit|press(es)?)\b :: use / click / ta
 control verb :: \b(toggles?|ticks?|untick\w*|picks?|choose|chose|chosen|choosing)\b :: click / select / check / turn on (selected, not chosen)
 side menu :: \b(sidebar|side bar|left menu|left nav\w*|navbar)\b :: side menu
 dialog :: \b(modal|pop-?up)s?\b :: dialog
+email :: \bwork email\b :: email
 internal term :: \b(payload|endpoint|CRUD|FR-\d+|BR-\d+)\b :: the word the screen uses
 future tense result :: \bwill (appear|open|show|be)\b :: present tense: appears / opens / shows / is
 ```
