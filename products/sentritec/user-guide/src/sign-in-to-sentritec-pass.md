@@ -102,14 +102,16 @@ You can opt out of typing a password and use a sign-in link sent to your email i
 
 ## Reset your password
 
-Reset your password when you cannot remember it. Sentritec emails a link to set a new one.
+Reset your password when you cannot remember it. Sentritec emails a link to set a new one. Use the link once, within 15 minutes.
 
 1. Open Sentritec Pass, enter your email in **Email Address**, then tap **Continue**.
 2. Tap **Password**, then tap **Forgot Password ?**.
    *The **Reset Password** panel opens.*
 3. Enter your email, then tap **Send Reset Link**.
    *The message **Reset link sent! Check your email.** appears.*
-4. Open the email **Sentritec Suite — Password Reset Request**, then tap **Reset Password**.
+4. Open the password reset email and tap **Reset Password**.
+
+   ![The Reset Password email, with its Reset Password button](ui/sign-in-to-sentritec-pass/04-reset-password-email.webp)
    *The **Set new password** page opens in your web browser.*
 5. In **New password** and **Confirm password**, enter your new password. Each rule under the field turns green when the password meets it.
 6. Tap **Reset password**.
