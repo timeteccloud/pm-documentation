@@ -188,7 +188,7 @@ Reset your password when you cannot remember it. Sentritec One emails a link to 
 
 ## Sign out
 
-Sign out when you finish, especially on a shared computer.
+Sign out when you finish.
 
 1. At the top right of any page, click your name, then click **Logout**.
    *You are signed out, and the **Get started** page opens.*
