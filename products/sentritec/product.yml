@@ -109,3 +109,7 @@ csv_templates:
     repo: web
     source: web-portal/admin/utils/users/userCsv.ts
     rows: export const CRED_TEMPLATE_CSV = [
+  - file: sentritec_users_template.csv
+    repo: web
+    source: web-portal/admin/utils/users/userCsv.ts
+    columns: export const CSV_FIELD_MAP = {

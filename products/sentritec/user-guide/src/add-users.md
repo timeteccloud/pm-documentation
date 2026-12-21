@@ -68,6 +68,8 @@ Import users when you have many people to add at once. Each row of the file beco
 > - Every user group named in the file must already exist. See [Create a user group](manage-user-groups.html#create-a-user-group).
 > - Your spreadsheet program must be able to save a file as CSV.
 
+- [sentritec_users_template.csv](files/sentritec_users_template.csv) - Download template
+
 1. Go to **Users › User**, then click **Import › Import users (CSV)**.
    *The Import Users dialog opens at Step 1 of 4 — Upload.*
 2. Click **Download template**.
