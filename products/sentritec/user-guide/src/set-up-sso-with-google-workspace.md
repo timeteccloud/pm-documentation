@@ -16,7 +16,7 @@ Set up SSO with Google Workspace so people sign in to Sentritec One and the Sent
 
 ## In Google Workspace
 
-Your IT team does these steps. Send them this section, or follow it if you manage Google Workspace. The Sentritec Pass app uses Sentritec's own Google sign-in, so there is nothing to set up for it.
+These steps are done by whoever manages Google Workspace in your organisation. If that is not you, send them this section. The Sentritec Pass app uses Sentritec's own Google sign-in, so there is nothing to set up for it.
 
 1. In **Google Cloud Console**, select or create a project that your organisation owns.
 2. Set up the OAuth consent screen as **Internal**, with the scopes `openid`, `email` and `profile`.

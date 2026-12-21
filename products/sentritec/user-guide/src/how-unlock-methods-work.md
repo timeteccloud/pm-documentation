@@ -35,7 +35,7 @@ An exempt person or user group skips the geofence check, the Wi-Fi check or both
 ## Where to set them
 
 - The methods for your whole organisation: [Turn an unlock method on or off](#turn-an-unlock-method-on-or-off)
-- The methods at one site: [Edit a site](set-up-sites-and-buildings.html#edit-a-site)
+- The methods at one site: the site's **Edit Site** dialog, under **Access methods**
 - The methods at one door: [Set a door's access methods](look-after-doors.html#set-a-door-s-access-methods)
 - The methods for one person: [Turn an unlock method on or off](sentritec-pass-app.html#turn-an-unlock-method-on-or-off) in [Give Sentritec Pass App Access](sentritec-pass-app.html)
 - The geofence: [Restrict unlocking to a geofence](restrict-unlocking-to-a-geofence.html#restrict-unlocking-to-a-geofence)

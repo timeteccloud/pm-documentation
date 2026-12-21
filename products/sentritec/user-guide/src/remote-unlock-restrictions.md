@@ -16,5 +16,5 @@ Each check is turned on for your whole organisation in **Settings › Mobile Res
 
 | Check | Turned on in Mobile Restriction | Set on each building |
 | --- | --- | --- |
-| Geofence | **Geofencing**, and **Default radius for all locations** | **Latitude** and **Longitude**, and, if it needs its own, **Geofence radius**. See [Edit a building](set-up-sites-and-buildings.html#edit-a-building) |
-| Wi-Fi | **WiFi Networks**, and the list of networks | The building's **Wi-Fi allow-list**. See [Add a Wi-Fi network to a building](set-up-sites-and-buildings.html#add-a-wi-fi-network-to-a-building) |
+| Geofence | **Geofencing**, and **Default radius for all locations** | **Latitude** and **Longitude**, and, if it needs its own, **Geofence radius**. See [Edit a building](set-up-buildings.html#edit-a-building) |
+| Wi-Fi | **WiFi Networks**, and the list of networks | The building's **Wi-Fi allow-list**. See [Add a Wi-Fi network to a building](set-up-buildings.html#add-a-wi-fi-network-to-a-building) |

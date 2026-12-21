@@ -17,7 +17,7 @@ Set up SSO with Microsoft Entra ID so people sign in to Sentritec One and the Se
 
 ## In Microsoft Entra ID
 
-Your IT team does these steps. Send them this section, or follow it if you manage Microsoft Entra ID.
+These steps are done by whoever manages Microsoft Entra ID in your organisation. If that is not you, send them this section.
 
 1. At **portal.azure.com**, go to **App registrations**, then click **New registration**.
 2. Enter a name, for example `Sentritec One SSO`, select **Single tenant**, then click **Register**.

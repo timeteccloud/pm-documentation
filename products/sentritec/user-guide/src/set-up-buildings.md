@@ -1,74 +1,20 @@
 ---
-title: Set Up Sites and Buildings
+title: Set Up Buildings
 portal: User Admin Portal
 section: Configuration
 parent: manage-sites-buildings-and-floors
-order: 1
-summary: Add your sites and their buildings.
+order: 2
+summary: Add the buildings at a site, and set each building's geofence and Wi-Fi allow-list.
 permission: Organization
 checked: live
 ---
-
-## Add a site
-
-Add a site for each of your locations. Buildings, floors and doors all go under a site.
-
-1. Go to **Sites**, then click **Add Site**.
-2. In the **Add Site** dialog:
-   1. In **Site Name**, enter the location's name.
-   2. (Optional) Fill in the address in one of two ways:
-      - Search: enter at least three characters in **Search address**, then select the address. The rest of the address, the coordinates and the map pin fill in automatically.
-      - Manual: fill in the address fields and the coordinates yourself.
-
-      ![Typing KLC in Search address: after three characters, matching addresses appear; selecting KLCC fills in the address, latitude and longitude](ui/manage-sites-buildings-and-floors/add-a-site/02-search-address.gif)
-
-   3. (Optional) If the pin is not on your building, drag it to the right place on the map.
-      *The latitude and longitude change to match the new place.*
-
-3. Click **Create**.
-
-> **Note:** The site's map pin only shows where the site is. It does not limit where the Sentritec Pass app can unlock a door. A building's geofence does that, while **Geofencing** is turned on in **Settings › Mobile Restriction**. See [Restrict unlocking to a geofence](restrict-unlocking-to-a-geofence.html#restrict-unlocking-to-a-geofence).
-
-**Next:** add the site's buildings. See [Add a building](#add-a-building).
-
-### Troubleshooting
-
-**I click Create and the dialog stays open**
-- **Cause:** A field outlined in red is empty or not valid. The message under it says why, for example:
-  - **Site name is required.**
-  - **A site with this name already exists.**
-  - **Latitude and longitude must both be set or both be empty.**
-  - **Latitude must be between -90 and 90.** or **Longitude must be between -180 and 180.**
-- **Solution:**
-  1. Correct each field outlined in red.
-  2. Click **Create** again.
-
-## Edit a site
-
-Edit a site when its name or address changes, or to change which unlock methods work there.
-
-1. Go to **Sites**, then select the site in the site list.
-2. Click the **More actions** icon (the three dots), at the top right beside **Add building**, then click **Edit site**.
-
-   ![The site's More actions menu, with Edit site marked](ui/manage-sites-buildings-and-floors/edit-a-site/03-edit-site-menu.webp)
-
-> **Warning:** Turning off **Bluetooth Unlock** or **Remote Unlock** stops everyone using that method at every door of the site.
-
-3. In the **Edit Site** dialog, change the fields you need. They are the same as in [Add a site](#add-a-site), plus **Access methods**: turn **Bluetooth Unlock** or **Remote Unlock** on or off for this site. Not sure where else these are set? See [Set Up Mobile Unlock](how-unlock-methods-work.html).
-4. Click **Save**.
-
-### Troubleshooting
-
-**The Bluetooth Unlock or Remote Unlock switch is greyed out**
-- **Cause:** The method is turned off for your whole organisation in **Settings › Mobile Restriction**. The switch reads **Disabled org-wide — enable in Settings → Mobile Restriction first.**
-- **Solution:** Ask your Full Access Admin to turn the method on under **Access Methods** in **Settings › Mobile Restriction**. A site can only narrow what your organisation allows. See [Turn an unlock method on or off](how-unlock-methods-work.html#turn-an-unlock-method-on-or-off).
 
 ## Add a building
 
 Add a building for each structure at a site. Sentritec One creates the building's floors at the same time.
 
 > **Important:** Prerequisites:
-> - The site must already exist. See [Add a site](#add-a-site).
+> - The site must already exist. See [Add a site](set-up-sites.html#add-a-site).
 
 1. Go to **Sites**, then select the site in the site list.
 2. Click **Add building**, at the top right of the site.

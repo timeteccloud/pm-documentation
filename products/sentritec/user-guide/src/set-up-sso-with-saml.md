@@ -30,7 +30,7 @@ Set up SSO with SAML 2.0 when your identity provider is not Microsoft Entra ID, 
 
 ## In your identity provider
 
-Your IT team does these steps. Send them this section, with the two values from Sentritec One. The names below are the ones Microsoft Entra ID uses; other identity providers use similar names.
+These steps are done by whoever manages your identity provider. If that is not you, send them this section, with the two values from Sentritec One. The names below are the ones Microsoft Entra ID uses; other identity providers use similar names.
 
 1. Create an app for Sentritec One. In Microsoft Entra ID, go to **Enterprise applications › New application › Create your own application**.
    Then select **Integrate any other application you don't find in the gallery**.

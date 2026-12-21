@@ -53,7 +53,7 @@ Admins unlock a door from the Sentritec Pass app the same way as everyone else: 
 For anyone to unlock a door from the Sentritec Pass app, **Remote Unlock** must be on at every level:
 
 - For your organisation. See [Turn an unlock method on or off](how-unlock-methods-work.html#turn-an-unlock-method-on-or-off).
-- For the door's site. See [Edit a site](set-up-sites-and-buildings.html#edit-a-site).
+- For the door's site, in the site's **Edit Site** dialog, under **Access methods**.
 - For the door. See [Set a door's access methods](look-after-doors.html#set-a-door-s-access-methods).
 - For the person. See [Turn an unlock method on or off](sentritec-pass-app.html#turn-an-unlock-method-on-or-off), on the person's **Credentials** tab.
 

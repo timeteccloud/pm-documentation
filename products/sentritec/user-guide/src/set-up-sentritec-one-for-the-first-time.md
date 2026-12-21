@@ -14,7 +14,7 @@ permission: "**Organization**, **Devices**, **Users**, **Doors / Access Levels**
 
 ## The steps, in order
 
-1. **Add your sites, buildings and floors.** Every door goes on a floor. See [Set Up Sites and Buildings](set-up-sites-and-buildings.html).
+1. **Add your sites, buildings and floors.** Every door goes on a floor. See [Set Up Sites](set-up-sites.html), [Set Up Buildings](set-up-buildings.html) and [Set Up Floors and Floor Plans](set-up-floors-and-floor-plans.html).
 2. **Add your devices.** Every door needs a reader. See [Add Devices](add-devices.html).
 3. **Add your users and user groups.** Access is given to groups, not to each person. See [Add Users](add-users.html) and [Add and Modify User Groups](manage-user-groups.html).
 4. **Give your users credentials.** A person opens a door with a credential, such as a keycard, a PIN or their face. See [Credentials](give-users-credentials.html).

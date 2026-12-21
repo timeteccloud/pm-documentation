@@ -24,7 +24,7 @@ Add a Wi-Fi network when phones must be on it to unlock a building's doors from 
 2. Under **WiFi Networks**, in the row above the list:
    1. In **SSID**, enter the network's name exactly as phones show it, for example `MTH-Staff-5G`.
    2. (Optional) Enter the **BSSID** and a **Label**, for example `Tower A staff Wi-Fi`.
-   3. (Optional) In **Building**, select the building whose doors need this network, for example **Tower A (KL HQ — Menara TechHub)**. You can add the network to one building here. To add it to more buildings, see [Add a Wi-Fi network to a building](set-up-sites-and-buildings.html#add-a-wi-fi-network-to-a-building).
+   3. (Optional) In **Building**, select the building whose doors need this network, for example **Tower A (KL HQ — Menara TechHub)**. You can add the network to one building here. To add it to more buildings, see [Add a Wi-Fi network to a building](set-up-buildings.html#add-a-wi-fi-network-to-a-building).
 
    ![The WiFi Networks section in edit mode, with SSID MTH-Staff-5G, Label Tower A staff Wi-Fi and Building Tower A (KL HQ — Menara TechHub) filled in](ui/manage-mobile-restriction/add-a-wifi-network/03-wifi-network-row.webp)
 
@@ -37,7 +37,7 @@ Add a Wi-Fi network when phones must be on it to unlock a building's doors from 
 **The message Already in the list or This SSID is already in the list appears under SSID**
 
 - **Cause:** A network with this SSID is already in the list.
-- **Solution:** To add the network to another building, see [Add a Wi-Fi network to a building](set-up-sites-and-buildings.html#add-a-wi-fi-network-to-a-building).
+- **Solution:** To add the network to another building, see [Add a Wi-Fi network to a building](set-up-buildings.html#add-a-wi-fi-network-to-a-building).
 
 ## Restrict unlocking to Wi-Fi networks
 
