@@ -32,8 +32,8 @@ When a Full Access Admin adds you as an admin, Sentritec One emails an invitatio
 
    ![The Activate your account page, before a password is entered](ui/sign-in-to-sentritec-one/02-activate-your-account.webp)
 3. Do one of the following:
-   - To sign in with a password later, enter it in **New password** and **Confirm password**, then click **Set password & continue**. **Set password & continue** stays greyed out until the password meets every rule under **Password must contain**.
-   - To sign in with an email link or SSO instead, click **Skip for now**. You can set a password later from your profile.
+   - To use a password, enter it in **New password** and **Confirm password**, then click **Set password & continue**. The password must meet every rule under **Password must contain**.
+   - To use an email link or SSO, click **Skip for now**. Set a password later from [your profile](manage-your-profile.html#manage-your-password).
 
    *The **Dashboard** opens.*
 
