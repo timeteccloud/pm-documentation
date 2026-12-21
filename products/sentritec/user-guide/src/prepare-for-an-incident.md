@@ -24,7 +24,7 @@ Create a lockdown scenario before an incident, so nobody has to decide during on
 2. In the **Create Lockdown Scenario** dialog:
    1. In **Lockdown Name**, enter a name, for example `Finance Floor Lockdown`.
    2. (Optional) In **Emergency Message**, enter the message shown in the header of Sentritec One during the lockdown, up to 250 characters.
-   3. Under **Assign Doors**, check each door to lock. To find a door, enter its name, site, building or floor in **Search by site, building, floor, or door**, or click the **Filter doors** icon.
+   3. Under **Assign Doors**, select the checkbox beside each door to lock. To find a door, enter its name, site, building or floor in **Search by site, building, floor, or door**, or click the **Filter doors** icon.
    4. Click **Permissions**, then select the user groups in each field:
       - **Can activate lockdown**
       - **Can deactivate lockdown**
@@ -34,7 +34,7 @@ Create a lockdown scenario before an incident, so nobody has to decide during on
 
       During a lockdown, the scenario's doors refuse every card, face and PIN, guests' temporary keys and the push button. Members of the **Can unlock doors** groups can still open the doors their access level gives them. They can also open those doors during **Locked** door-schedule hours, whether or not the lockdown is active.
 
-   ![The Create Lockdown Scenario dialog for Finance Floor Lockdown, with its emergency message and Finance & Legal Entrance checked](ui/manage-doors-and-access-levels/create-a-lockdown-scenario/04-create-lockdown-scenario.webp)
+   ![The Create Lockdown Scenario dialog for Finance Floor Lockdown, with its emergency message and Finance & Legal Entrance selected](ui/manage-doors-and-access-levels/create-a-lockdown-scenario/04-create-lockdown-scenario.webp)
 3. Click **Create**. **Can activate lockdown** and **Can deactivate lockdown** must each have a group.
    *The scenario is not active until you activate it.*
 

@@ -24,8 +24,8 @@ Turn temporary keys on before anyone issues a key: they are off in a new organis
 
 2. In the **Temporary Keys settings** panel:
    1. Turn on **Enable feature** to allow temporary keys. To stop everyone from issuing them, turn it off. Keys already issued keep working until they end; to stop one, [revoke it](manage-temporary-keys.html#revoke-temporary-keys). While it is off, the Sentritec Pass app shows **Access Denied** on its **Temporary Key** page.
-   2. Click the list under **Allowed groups**, then check the user groups whose members can issue temporary keys. With none checked, anyone can issue them.
-   3. Click the list under **Allowed access levels**, then check the access levels a temporary key can give. With none checked, a key can give any access level.
+   2. Click the list under **Allowed groups**, then select the user groups whose members can issue temporary keys. With none selected, anyone can issue them.
+   3. Click the list under **Allowed access levels**, then select the access levels a temporary key can give. With none selected, a key can give any access level.
 
    To take a group or an access level out, click the **x** on its name under the list.
 3. Click **Save changes**. To put back the saved settings instead, click **Discard**.

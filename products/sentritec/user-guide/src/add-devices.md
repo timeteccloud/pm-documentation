@@ -52,10 +52,10 @@ Import devices when you have many to add at once, for example when an installer 
    | `deviceName` | A name that says where the device is. Leave it empty to use the serial number as the name. | `Main Lobby Entrance` |
 
 5. Click **Click to select a CSV file**, then select the file.
-   *The dialog lists each device found in the file, each one checked.*
+   *The dialog lists each device found in the file, each one selected.*
 
-   ![The Import CSV tab listing two devices found in the file, both checked](ui/manage-devices/import-devices-from-a-csv-file/05-csv-device-list.webp)
-6. (Optional) Uncheck each device you do not want to add. To check every device again, click **Select all**.
+   ![The Import CSV tab listing two devices found in the file, both selected](ui/manage-devices/import-devices-from-a-csv-file/05-csv-device-list.webp)
+6. (Optional) Clear the checkbox beside each device you do not want to add. To select every device again, click **Select all**.
 7. Click **Import**, followed by the number of devices, for example **Import 2 Devices**.
    *If any device is refused, the dialog stays open with only the refused devices. The box under them gives each one's serial number and reason.*
 

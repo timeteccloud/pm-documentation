@@ -27,10 +27,10 @@ Add a door when a new door gets a reader. The door opens for nobody until it is 
       - For an **In / Out Door**: in **Entry Reader (In)** and **Exit Reader (Out)**, select each reader.
 
       The lists show only readers that no other door uses.
-   5. (Optional) To show the door in green on the floor plan, check **Emergency exit**.
+   5. (Optional) To show the door in green on the floor plan, select **Emergency exit**.
    6. (Optional) In **Auto-lock delay**, enter how many seconds the door stays unlocked after someone opens it, from 1 to 60. It starts at 5.
    7. In **Building / Floor**, select the floor the door is on. With more than one site, select the **Site** first. The first site, building and floor are already selected.
-   8. (Optional) Under **Assign Access Level**, check each access level that includes the door, for example **Finance & Legal Floor**. To find a level, enter its name in **Search by name…**.
+   8. (Optional) Under **Assign Access Level**, select the checkbox beside each access level that includes the door, for example **Finance & Legal Floor**. To find a level, enter its name in **Search by name…**.
 
    ![The New Door dialog filled in for Finance & Legal Entrance, a Standard Door using the L12 Finance Entrance reader on Level 12](ui/manage-doors-and-access-levels/add-a-door/03-new-door-dialog.webp)
 3. Click **Create**.

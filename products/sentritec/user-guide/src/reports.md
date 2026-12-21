@@ -157,7 +157,7 @@ To schedule the report you are setting up on the **Generate Report** card, click
    5. Click how often the report runs: **Daily**, **Weekly**, **Monthly** or **Yearly**. It starts on **Weekly**. **Never** saves the schedule without running it, and hides the day and time fields.
    6. For **Weekly**, click each day the report runs, for example **M** for Monday. Tuesday starts selected. For **Monthly**, select the **Day of month**. For **Yearly**, select the **Month** and **Day**. The days go up to the 28th, so the report runs every month.
    7. In **Time of day**, enter when the report runs, for example `08:00`. It starts at `09:00`, in your organisation's timezone, shown under the box and set in **Settings › General**.
-   8. Click **Select recipients**, then check each person who gets the email, for example **Muhammad Hafiz Ismail**. Enter part of a name or email to find someone. A schedule can have up to 50 recipients.
+   8. Click **Select recipients**, then select the checkbox beside each person who gets the email, for example **Muhammad Hafiz Ismail**. Enter part of a name or email to find someone. A schedule can have up to 50 recipients.
 4. Click **Save Schedule**.
    *The schedule's **Status** is **Active**. A schedule set to **Never** shows **Paused** under **Frequency** and **Status**.*
 
@@ -170,7 +170,7 @@ To change a schedule later, click the **Edit schedule** icon (the pencil) on its
 - **Cause:** The message says what to fix:
   - **Name is required**: **Report name** is empty.
   - **A weekly schedule needs 1 to 7 different days, …**: no day is selected.
-  - **Choose 1 to 50 recipients**: no one is checked under **Recipients**, or more than 50 are. <!-- guide-style: ok -->
+  - **Choose 1 to 50 recipients**: no one is selected under **Recipients**, or more than 50 are. <!-- guide-style: ok -->
   - **One or more recipients cannot download reports**: a person's role no longer includes **Export Data**, or **View** on **Reports**.
 - **Solution:** Correct the dialog, then click **Save Schedule** again.
 

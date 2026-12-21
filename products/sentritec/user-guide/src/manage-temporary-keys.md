@@ -31,9 +31,9 @@ Issue a key for each guest, for example a supplier coming to a meeting. You are 
    1. Enter the **Guest Name** and, if you like, the **Purpose**, for example `Andrew Lim` and `Supplier meeting`.
    2. (Optional) In **Email**, enter the guest's email address, for example `andrew.lim@example.com`. You need it to share the key by email.
    3. In **Valid From** and **Valid To**, enter the date and time the key starts and ends working. They start at now and 24 hours from now. A key can be valid for up to 180 days.
-   4. Under **Assign Access Level**, check each access level whose doors the guest needs, for example **Finance & Legal Floor**. To see a level's doors, click the arrow before its name. The list shows only the access levels allowed for temporary keys.
+   4. Under **Assign Access Level**, select the checkbox beside each access level whose doors the guest needs, for example **Finance & Legal Floor**. To see a level's doors, click the arrow before its name. The list shows only the access levels allowed for temporary keys.
 
-   ![The Add Temp Key dialog filled in for Andrew Lim, a supplier meeting, with Finance & Legal Floor checked](ui/manage-temporary-keys/issue-a-temporary-key/06-add-temp-key-dialog.webp)
+   ![The Add Temp Key dialog filled in for Andrew Lim, a supplier meeting, with Finance & Legal Floor selected](ui/manage-temporary-keys/issue-a-temporary-key/06-add-temp-key-dialog.webp)
 
 3. Click **Create**.
    *The Temporary Key dialog opens with the key's QR code and PIN, so you can show it to a guest who is with you.*
@@ -101,7 +101,7 @@ Find a key to check its status or share it again.
    - **Validity**: select a date range.
    - **Status**: select a status, for example **Active**.
    - **Host**: enter part of the host's name.
-4. (Optional) To save keys to a CSV file that Excel opens, check the box at the start of each key's row. Then click the export icon in the bar above the list.
+4. (Optional) To save keys to a CSV file that Excel opens, select the checkbox at the start of each key's row. Then click the export icon in the bar above the list.
 
 #### Troubleshooting
 
@@ -131,7 +131,7 @@ Revoke a key when the visit is cancelled or ends early, or when the QR code or P
       *The key's **Status** changes to Revoked.*
 
    #### Option B: Revoke several keys at once in Sentritec One
-   1. Go to **Temporary Keys**, then check the box at the start of each key's row.
+   1. Go to **Temporary Keys**, then select the checkbox at the start of each key's row.
       *A bar appears above the list.*
    2. In the bar, click the revoke icon (the circular arrow).
    3. In the dialog, click **Revoke**.

@@ -151,13 +151,16 @@ One verb per kind of control:
 | Button, link, icon, menu item, tab | **Click** |
 | A page, from the side menu (its path) | **Go to** |
 | Option in a list or dropdown, a row | **Select** |
-| Checkbox | **Check** / **Uncheck** |
+| Checkbox | **Select** / **Clear** (the checkbox) |
 | Switch | **Turn on** / **Turn off** |
 | Text field | **Enter** (what to type) |
 | Mobile screen | **Tap** |
 
 **Use:** `Turn on **Door access**.`
 **Not:** `Toggle the Door Access switch.`
+
+**Use:** `Select the checkbox beside each network.`
+**Not:** `Check each network.` "Check" also reads as "look at".
 
 ## Results
 
@@ -222,7 +225,7 @@ filler :: \b(simply|just|easily|basically|actually|please)\b :: delete it
 hedging :: \bshould\b :: state the fact: "The dialog opens."
 "click on" :: \bclick on\b :: click
 vague verb :: \b(utili[sz]e\w*|leverage\w*|hit|press(es)?)\b :: use / click / tap
-control verb :: \b(toggles?|ticks?|untick\w*|picks?|choose|chose|chosen|choosing)\b :: click / select / check / turn on (selected, not chosen)
+control verb :: \b(toggles?|ticks?|untick\w*|uncheck\w*|picks?|choose|chose|chosen|choosing)\b :: click / select / clear / turn on (selected, not chosen)
 side menu :: \b(sidebar|side bar|left menu|left nav\w*|navbar)\b :: side menu
 dialog :: \b(modal|pop-?up)s?\b :: dialog
 email :: \bwork email\b :: email

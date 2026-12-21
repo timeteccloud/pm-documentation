@@ -31,8 +31,8 @@ Create an access level to give user groups a set of doors, at the times it allow
       4. Click **Apply**.
 
       To take one day out, click its time block, then click **Remove**.
-   4. Click **Assign Doors**, then click the site to show its doors, and check each door the level covers. To find a door, enter its site, building, floor or name in **Search by site, building, floor, or door**.
-   5. (Optional) Click **Assign User Groups**, then check each user group that gets this level, for example **Finance**. To find a group, enter its name in **Search by group name**.
+   4. Click **Assign Doors**, then click the site to show its doors, and select the checkbox beside each door the level covers. To find a door, enter its site, building, floor or name in **Search by site, building, floor, or door**.
+   5. (Optional) Click **Assign User Groups**, then select the checkbox beside each user group that gets this level, for example **Finance**. To find a group, enter its name in **Search by group name**.
 
    ![The New Access Level dialog for Finance & Legal Floor: weekdays 8 AM to 7 PM, two doors and the Finance group](ui/manage-doors-and-access-levels/create-an-access-level/06-new-access-level.webp)
 3. Click **Create**.
@@ -59,7 +59,7 @@ Change a level's doors or user groups when who can access which doors changes. T
 
 Edit an access level when its name, hours, doors or user groups change.
 
-> **Warning:** Unchecking a door or a user group stops those users opening the door straight away, unless another of their access levels also covers it.
+> **Warning:** Clearing a door or a user group stops those users opening the door straight away, unless another of their access levels also covers it.
 
 1. Go to **Doors / Access Levels › Access Levels**. To check a level's groups, doors and hours first, click **View details** in its **More actions** menu.
 2. On the level's row, click the **More actions** icon (the three dots), then click **Edit**.

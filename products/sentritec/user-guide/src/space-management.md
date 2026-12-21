@@ -101,14 +101,14 @@ Link a room to every door its attendees pass through, such as the room's own doo
 
 1. Go to **Space Management**, then on the room's row under **Meeting rooms**, click **Map doors**.
    *The Door access dialog opens, with the room's name in its title and every door in your organisation.*
-2. Check each door the attendees need.
+2. Select the checkbox beside each door the attendees need.
    ***Minutes before** and **Minutes after** appear under the door, both set to 0.*
 3. (Optional) In **Minutes before** and **Minutes after**, enter how long the door stays accessible before the meeting starts and after it ends. Each can be 0 to 240 minutes.
    For example, with 15 and 10 minutes, a meeting from 10:00 to 11:00 gives access from 09:45 to 11:10.
 4. Click **Save mappings**.
    *The badge on the room's row shows the number of doors.*
 
-To take a door off the room, uncheck it in the same dialog, then click **Save mappings**. The change applies to bookings that are added or changed after you save.
+To take a door off the room, clear its checkbox in the same dialog, then click **Save mappings**. The change applies to bookings that are added or changed after you save.
 
 #### Troubleshooting
 

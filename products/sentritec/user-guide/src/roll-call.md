@@ -57,7 +57,7 @@ Mark a person safe when you have seen them at the assembly point, or they have t
    *The Roll Call Details page opens. The card on the left counts the people who are **Safe** and **Unknown**. The list shows everyone on the roll call, **Unknown** first.*
 2. Click **Unknown**, for example **Unknown (3)**, to list only the people not yet accounted for.
 3. (Optional) To narrow the list:
-   - Click **Groups**, then check a group, for example **Finance**. Guests with a temporary key are under **Guests**, marked **GUEST** with their host.
+   - Click **Groups**, then select a group, for example **Finance**. Guests with a temporary key are under **Guests**, marked **GUEST** with their host.
    - In **Search people…**, enter part of a name, for example `Ali`.
 
    **Last Location** is the door where the person last badged; point at it to see the building and floor. **Last Seen** is when.

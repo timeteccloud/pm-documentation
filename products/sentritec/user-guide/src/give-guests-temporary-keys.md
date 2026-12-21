@@ -25,7 +25,7 @@ Add a key for each guest, for example a friend visiting or a supplier coming to 
 2. In the **Add Temporary Key** form:
    1. In **Name**, enter the guest's name, for example `Andrew Lim`.
    2. (Optional) In **Purpose**, enter why they are coming, for example `Supplier meeting`. Left empty, the purpose is `Guest`.
-   3. Tap **Access Level**, check each access level whose doors the guest needs, then tap **Done**.
+   3. Tap **Access Level**, select the checkbox beside each access level whose doors the guest needs, then tap **Done**.
    4. Tap **Valid From**, select the date, then the time the key starts working. Then do the same for **Valid To**. They start at now and 24 hours from now. A key can be valid for up to 180 days.
 
    ![The Add Temporary Key form filled in for Andrew Lim, a supplier meeting, with Finance & Legal Floor selected](ui/give-guests-temporary-keys/add-a-temporary-key/02-add-temporary-key-form.webp)

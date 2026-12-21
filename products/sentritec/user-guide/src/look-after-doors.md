@@ -35,16 +35,16 @@ Edit a door when its name, photo, reader, location or access levels change, or t
 
    ![The Finance & Legal Entrance door's page, with the Edit door icon on the Door Details card marked](ui/manage-doors-and-access-levels/edit-a-door/03-edit-door-icon.webp)
 
-> **Warning:** Unchecking an access level stops its user groups opening the door straight away, unless another of their access levels also covers the door.
+> **Warning:** Clearing an access level stops its user groups opening the door straight away, unless another of their access levels also covers the door.
 
 3. In the **Edit door** dialog, change the details as needed:
    - **Name**
    - the door thumbnail: point at the photo, then click the pencil to replace it or the **x** to remove it
    - the reader: **Device/Reader** for a standard door, or **Entry Reader (In)** and **Exit Reader (Out)** for an in/out door. The lists show only readers that no other door uses.
-   - **Emergency exit**: check it to show the door in green on the floor plan
+   - **Emergency exit**: select it to show the door in green on the floor plan
    - **Auto-lock delay**: how many seconds the door stays unlocked after someone opens it, from 1 to 60
    - **Site** (with more than one site) and **Building / Floor**
-   - **Assign Access Level**: check each access level that includes the door, and uncheck each one that no longer does. To find a level, enter its name in **Search by name…**.
+   - **Assign Access Level**: select the checkbox beside each access level that includes the door, and clear each one that no longer does. To find a level, enter its name in **Search by name…**.
 4. Click **Save**.
 
 ## Set a door's access methods

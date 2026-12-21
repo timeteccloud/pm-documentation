@@ -37,8 +37,8 @@ Find a device when you need to check one device's status or act on it.
 
    ![The Devices page with three devices online, the cards above the list and a filter box under each column heading](ui/manage-devices/find-a-device/03-devices-page.webp)
 
-4. (Optional) To save rows as a file, check the box at the start of each row. Then click the **Export to CSV** icon in the bar above the list.
-   *The file devices.csv downloads, with one line per row you checked.*
+4. (Optional) To save rows as a file, select the checkbox at the start of each row. Then click the **Export to CSV** icon in the bar above the list.
+   *The file devices.csv downloads, with one line per row you selected.*
 5. Click the device's row.
    *The device's details dialog opens, with the device's name and model as its title.*
 

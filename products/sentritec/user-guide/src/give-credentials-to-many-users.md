@@ -21,7 +21,7 @@ Give several users one kind of credential in one go, for example a PIN for every
 > **Important:** Prerequisites:
 > - The people must already be users. See [Add a user](add-users.html#add-a-user).
 
-1. Go to **Users › User**, then check the box at the start of each person's row.
+1. Go to **Users › User**, then select the checkbox at the start of each person's row.
    *A bar appears above the list, showing how many rows are selected.*
 2. In the bar, click the icon of the credential: **Pin**, **Keycard**, **Face Unlock** or **Mobile App**.
 3. Click **Enroll**.
@@ -37,7 +37,7 @@ Give several users one kind of credential in one go, for example a PIN for every
 
 Take one kind of credential away from several users in one go, for example the keycards of a team that has left. Their other credentials keep working.
 
-1. Go to **Users › User**, then check the box at the start of each person's row.
+1. Go to **Users › User**, then select the checkbox at the start of each person's row.
    *A bar appears above the list, showing how many rows are selected.*
 2. In the bar, click the icon of the credential: **Pin**, **Keycard**, **Face Unlock** or **Mobile App**.
 3. Click **Revoke**.

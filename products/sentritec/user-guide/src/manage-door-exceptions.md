@@ -33,8 +33,8 @@ Create a door exception for a public holiday, a renovation or an open day. On ea
       *The grid shows one row per date. Each row starts **Locked** all day.*
 
    3. Leave the rows **Locked**, or change them as in a door schedule. Click **Unlocked**, **Locked**, **Card + PIN** or **PIN + Card** beside **Access Mode**, then drag along a row. See [Create a door schedule](manage-door-schedules.html#create-a-door-schedule). Hours you do not change stay **Locked**, and **Remove** in **Edit Time Block** sets a time block's hours back to **Locked**.
-      To give every date the same time block, click the time block, check **Apply to all selected dates** in **Edit Time Block**, then click **Apply**.
-   4. Click **Apply to doors**, then check each door the exception applies to. Check a site, building or floor to check every door in it.
+      To give every date the same time block, click the time block, select **Apply to all selected dates** in **Edit Time Block**, then click **Apply**.
+   4. Click **Apply to doors**, then select the checkbox beside each door the exception applies to. Select a site, building or floor to select every door in it.
 
    ![The New Door Exception dialog for Year-End Audit on Saturday 19 December: Card + PIN from 9 AM to 5 PM and Locked for the rest of the day, applied to one door](ui/manage-schedules/create-a-door-exception/04-new-door-exception.webp)
 3. Click **Create**. At least one date and one door must be selected.

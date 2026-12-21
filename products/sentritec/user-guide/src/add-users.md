@@ -22,14 +22,14 @@ Add a user when a new person needs to get through your doors. They can access do
 2. In the **Add User** dialog:
    1. Enter the person's **First Name**, **Last Name** and **Email**, for example `Ali`, `Rahman` and `ali.rahman@example.com`.
    2. (Optional) In **User Groups**, select each group the person belongs to, for example **Finance**. Each group you select appears below the field.
-   3. (Optional) To give the person access for a set period only, check **Set validity period**. **Start date** is filled in with today; change it to start on a later day. Then enter the last day in **End date**. Access starts and ends at midnight in your organisation's timezone, set in **Settings › General**.
-   4. (Optional) To make the person an admin, check **Assign as admin**, then select their **Role**. The message the person gets appears under **Role**. Not sure which role to give? See [See what a role allows](manage-admins-and-roles.html#see-what-a-role-allows).
-   5. (Optional) To email the person their invitation to the Sentritec Pass app now, check **Send invitation mailer now**. You can also [send it later](look-after-users.html#send-an-invitation).
+   3. (Optional) To give the person access for a set period only, select **Set validity period**. **Start date** is filled in with today; change it to start on a later day. Then enter the last day in **End date**. Access starts and ends at midnight in your organisation's timezone, set in **Settings › General**.
+   4. (Optional) To make the person an admin, select the **Assign as admin** checkbox, then select their **Role**. The message the person gets appears under **Role**. Not sure which role to give? See [See what a role allows](manage-admins-and-roles.html#see-what-a-role-allows).
+   5. (Optional) To email the person their invitation to the Sentritec Pass app now, select **Send invitation mailer now**. You can also [send it later](look-after-users.html#send-an-invitation).
 
    ![The Add User dialog filled in for Ali Rahman, with the Finance group selected](ui/manage-users-and-user-groups/add-a-user/02-add-user-dialog.webp)
 
 3. Click **Create**.
-   *The person appears in the user list. If you checked **Send invitation mailer now**, their **Status** changes from **Not invited** to **Pending** once the email is sent.*
+   *The person appears in the user list. If you selected **Send invitation mailer now**, their **Status** changes from **Not invited** to **Pending** once the email is sent.*
 
 **Next:** give the person a credential, such as a keycard. See [Credentials](give-users-credentials.html).
 
