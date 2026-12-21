@@ -27,5 +27,3 @@ permission: "**Organization**, **Devices**, **Users**, **Doors / Access Levels**
 1. Open the Dashboard. On the **Device** card, check that your devices are **Online**. See [Check the Dashboard](check-the-dashboard.html).
 2. Ask someone in a user group to open one of their doors with their credential.
 3. Find their event in the Event Log. An event that ends in **Unlock**, such as **NFC Unlock** for a keycard, let them in. See [Search the Event Log](event-log.html#find-an-event).
-
-**Next:** to let guests in without adding them as users, see [Temporary Keys](manage-temporary-keys.html).
