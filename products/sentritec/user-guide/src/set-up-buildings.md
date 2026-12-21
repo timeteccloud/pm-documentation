@@ -19,10 +19,10 @@ Add a building for each structure at a site. Sentritec One creates the building'
 1. Go to **Sites**, then select the site in the site list.
 2. Click **Add building**, at the top right of the site.
 3. In the **Add Building** dialog:
-   1. In **Building Name**, enter the building's name, for example `Tower A`.
-   2. (Optional) Change the address, which starts as the site's. Enter at least three characters in **Search address** and select the address, or change the fields yourself.
-   3. (Optional) To place the building, drag its pin on the map.
-   4. (Optional) **Geofence radius** is how far from the pin, in meters, a person can unlock the building's doors from the Sentritec Pass app:
+   1. In **Building Name**, enter the building's name.
+   2. (Optional) The address is filled in from the site. If the building is at a different address, enter at least three characters in **Search address** and select the address, or change the fields yourself.
+   3. (Optional) If the pin is not on the building, drag it to the right place on the map. The building's geofence is measured from the pin.
+   4. (Optional) **Geofence radius** is how far from the pin, in meters, a person can use **Remote Unlock** on the building's doors:
       - To use your organisation's default, shown in the box, leave it empty.
       - To use another distance, enter it, for example `150`.
    5. In **Number of floors**, enter how many floors the building has, up to 200, for example `12`. It starts at 1.
@@ -50,7 +50,7 @@ Add a building for each structure at a site. Sentritec One creates the building'
 
 Edit a building when its name, address, geofence or Wi-Fi allow-list changes.
 
-1. Go to **Sites**, then select the building in the site list, for example **Tower A**.
+1. Go to **Sites**, then select the building in the site list.
 2. Click the **More actions** icon (the three dots), at the top right of the building, then click **Edit building**.
 
 > **Warning:** A smaller **Geofence radius**, or a network you remove from **Wi-Fi restriction**, can stop people unlocking the building's doors from the Sentritec Pass app.
@@ -66,7 +66,7 @@ Add a Wi-Fi network when people unlock a building's doors from the Sentritec Pas
 > - **WiFi Networks** must be turned on in **Settings › Mobile Restriction**, and the network must be registered there. Otherwise the Wi-Fi allow-list does not appear. See [Add a Wi-Fi network](restrict-unlocking-to-wi-fi-networks.html#add-a-wi-fi-network) and [Restrict unlocking to Wi-Fi networks](restrict-unlocking-to-wi-fi-networks.html#restrict-unlocking-to-wi-fi-networks).
 > - Your role must include Edit on **Buildings**. Otherwise **Add** does not appear.
 
-1. Go to **Sites**, then select the building in the site list, for example **Tower A**.
+1. Go to **Sites**, then select the building in the site list.
 2. In the building's **Details** panel, beside **Wi-Fi allow-list**, click **Add**.
 3. In the **Add Wi-Fi** dialog, check each network to add. To find one, enter its name in **Search SSID or BSSID**. To check every network in the list, check the box above it.
 4. Click **Create**.
@@ -85,7 +85,7 @@ To remove a network, click the **x** on its name under **Wi-Fi allow-list**.
 
 Delete a building when your organisation no longer uses it. Its doors are not deleted: they become unassigned, and each one can be moved to another floor in [Doors](manage-doors-and-access-levels.html).
 
-1. Go to **Sites**, then select the building in the site list, for example **Tower A**.
+1. Go to **Sites**, then select the building in the site list.
 2. Click the **More actions** icon (the three dots), at the top right of the building, then click **Delete building**.
    *The **Delete building?** dialog opens. It names how many floors are deleted with the building, for example **12 floors**, and how many doors become unassigned.*
 
