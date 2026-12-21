@@ -10,9 +10,7 @@ permission: "**Organization**, **Devices**, **Users**, **Doors / Access Levels**
 
 > **Important:** Prerequisites:
 > - Each device must be powered on and connected. Have its serial number ready: it is on the device's label.
-> - The name and email of everyone who needs access to your doors must be in the CSV template.
-
-- [sentritec_users_template.csv](files/sentritec_users_template.csv) - Download template
+> - The name and email of everyone who needs access to your doors. Template: [sentritec_users_template.csv](files/sentritec_users_template.csv)
 
 ## The steps, in order
 
