@@ -57,11 +57,13 @@ user_guide_sections:
 # "Not checked"; leave it out to list every guide with no label.
 user_guide_list: mark
 
-# The top bar on every guide page and on the docs hub. logo: a file in this folder. login: the
+# The top bar on every guide page and on the docs hub. logo: a file in this folder. home: the
+# website the logo opens. login: the
 # portal's sign-in page. ask: otus puts an Ask button beside the search that opens the
 # Otus panel (toolkit/assistant/; the interface only, not connected to the agent yet).
 user_guide_header:
   logo: _assets/brand/sentritec.svg   # the Sentritec wordmark
+  home: https://sentritec.io/        # the logo opens the Sentritec website
   login: https://app.sentritec.io/login
   support: support@sentritec.io      # Contact Support: an email address, or a web address
   ask: otus

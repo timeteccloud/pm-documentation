@@ -76,6 +76,9 @@ def settings(product):
     return {
         '{{TOPBAR_BRAND}}': topbar_brand(product, hub.get('name', name), hub['logo']),
         '{{TOPBAR_ACTS}}': topbar_acts(product),
+        # The logo opens the product's website (user_guide_header: home), else the hub's Home.
+        '{{BRAND_HREF}}': html.escape(product.setting('user_guide_header', 'home') or './'),
+        '{{BRAND_LABEL}}': 'Website' if product.setting('user_guide_header', 'home') else 'Docs home',
         '{{TOPBAR_ASK}}': otus_panel.ask_button() if otus else '',
         '{{OTUS}}': otus_panel.panel(otus_panel.suggestions(product)) if otus else '',
         '{{PRODUCT_NAME}}': name,

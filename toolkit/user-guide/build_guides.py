@@ -131,7 +131,7 @@ def configure(guide_dir):
     MARK_UNCHECKED = product.setting('user_guide_list') == 'mark'
     # Text beside the logo only when label: sets it; with no logo, the product's name.
     HEADER = {'name': product.setting('user_guide_header', 'label') or ''}
-    for key in ('login', 'ask', 'support'):
+    for key in ('home', 'login', 'ask', 'support'):
         HEADER[key] = product.setting('user_guide_header', key) or ''
     logo = product.setting('user_guide_header', 'logo')
     if logo and not (HERE.parent / logo).exists():
@@ -1113,7 +1113,9 @@ def topbar_html(source=''):
     """Logo and name, search, and the Ask, Log In and Contact Support buttons a product sets."""
     h = HEADER
     name = f'<span>{html.escape(h["name"])}</span>' if h['name'] else ''
-    brand = f'<a class="brand" href="../index.html" aria-label="Docs home">{h.get("logo", "")}{name}</a>'
+    # The logo opens the product's website (home:), else the docs hub.
+    href, label = (h['home'], 'Website') if h.get('home') else ('../index.html', 'Docs home')
+    brand = f'<a class="brand" href="{html.escape(href)}" aria-label="{label}">{h.get("logo", "")}{name}</a>'
     search = (f'<div class="search" role="search">{icon("search")}<input type="search" placeholder="Search…" '
               'aria-label="Search the user guides" autocomplete="off"><kbd>Ctrl</kbd><kbd>K</kbd>'
               '<div class="results" hidden></div></div>')
