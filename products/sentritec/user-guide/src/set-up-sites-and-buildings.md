@@ -25,7 +25,6 @@ Add a site for each of your locations. Buildings, floors and doors all go under 
    3. (Optional) If the pin is not on your building, drag it to the right place on the map.
       *The latitude and longitude change to match the new place.*
 
-   ![The Add Site dialog filled in for KL HQ — Menara TechHub](ui/manage-sites-buildings-and-floors/add-a-site/02-add-site-dialog.webp)
 3. Click **Create**.
 
 > **Note:** The site's map pin only shows where the site is. It does not limit where the Sentritec Pass app can unlock a door. A building's geofence does that, while **Geofencing** is turned on in **Settings › Mobile Restriction**. See [Restrict unlocking to a geofence](restrict-unlocking-to-a-geofence.html#restrict-unlocking-to-a-geofence).
