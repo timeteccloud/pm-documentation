@@ -59,8 +59,8 @@ Added to the shared table in the style guide:
 ## After signing in
 
 Never name the page that opens after signing in: it is not always the
-**Dashboard**. A role without permission on it, or a link the reader came
-from, opens another page. End a sign-in task at the step that signs in.
+**Dashboard**. A reader who came from a link, such as a report download in
+an email, lands on that link's page. End a sign-in task at the step that signs in.
 
 ## Guide sections
 
