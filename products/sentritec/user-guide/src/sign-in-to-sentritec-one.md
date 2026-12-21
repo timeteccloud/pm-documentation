@@ -126,6 +126,8 @@ Use this way when your organisation has set up SSO. The button names your organi
 2. In **Email Address**, enter your email.
 3. Click **Continue**.
    *The **How would you like to sign in?** page opens. If your organisation requires SSO, the **Taking you to your organization's sign-in** page appears instead and opens your organisation's sign-in page.*
+
+   ![The Taking you to your organization's sign-in page, shown while Sentritec One opens the organisation's sign-in page](ui/sign-in-to-sentritec-one/03-taking-you-to-sign-in.webp)
 4. Click the **Continue with** button.
 
    ![The How would you like to sign in? page, with Continue with Microsoft marked](ui/sign-in-to-sentritec-one/04-continue-with-sso.webp)
