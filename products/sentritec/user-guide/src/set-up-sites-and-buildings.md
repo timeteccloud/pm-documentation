@@ -17,15 +17,17 @@ Add a site for each of your locations. Buildings, floors and doors all go under 
 2. In the **Add Site** dialog:
    1. In **Site Name**, enter the location's name.
    2. (Optional) To fill in the address and map pin, enter at least three characters in **Search address**, then select the matching address. Or enter the address, **Latitude** and **Longitude** yourself: both coordinates or neither.
+
+      ![Typing in Search address: after three characters, matching addresses appear to select](ui/manage-sites-buildings-and-floors/add-a-site/02-search-address.gif)
+
    3. (Optional) To move the pin, drag it on the map.
       *The address fields change to the address at the new place.*
-   4. (Optional) To draw the site's boundary, click the map at each corner of the site, at least three times. Drag a point to move it, or right-click it to delete it. To start again, click **Clear boundary**.
-   5. (Optional) Under **Access methods**, turn off **Bluetooth Unlock** or **Remote Unlock** to stop people using that method at this site.
+   4. (Optional) Under **Access methods**, turn off **Bluetooth Unlock** or **Remote Unlock** to stop people using that method at this site.
 
    ![The Add Site dialog filled in for KL HQ — Menara TechHub](ui/manage-sites-buildings-and-floors/add-a-site/02-add-site-dialog.webp)
 3. Click **Create**.
 
-> **Note:** The site's map pin and boundary only show where the site is. They do not limit where the Sentritec Pass app can unlock a door. A building's geofence does that, while **Geofencing** is turned on in **Settings › Mobile Restriction**. See [Restrict unlocking to a geofence](restrict-unlocking-to-a-geofence.html#restrict-unlocking-to-a-geofence).
+> **Note:** The site's map pin only shows where the site is. It does not limit where the Sentritec Pass app can unlock a door. A building's geofence does that, while **Geofencing** is turned on in **Settings › Mobile Restriction**. See [Restrict unlocking to a geofence](restrict-unlocking-to-a-geofence.html#restrict-unlocking-to-a-geofence).
 
 **Next:** add the site's buildings. See [Add a building](#add-a-building).
 
@@ -47,7 +49,7 @@ Add a site for each of your locations. Buildings, floors and doors all go under 
 
 ## Edit a site
 
-Edit a site when its name, address or boundary changes, or to change which unlock methods work there.
+Edit a site when its name or address changes, or to change which unlock methods work there.
 
 1. Go to **Sites**, then select the site in the site list.
 2. Click the **More actions** icon (the three dots), at the top right beside **Add building**, then click **Edit site**.
