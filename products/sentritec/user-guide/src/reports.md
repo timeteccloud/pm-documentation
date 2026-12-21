@@ -161,6 +161,8 @@ To schedule the report you are setting up on the **Generate Report** card, click
 4. Click **Save Schedule**.
    *The schedule's **Status** is **Active**. A schedule set to **Never** shows **Paused** under **Frequency** and **Status**.*
 
+To change a schedule later, click the **Edit schedule** icon (the pencil) on its row. The dialog is the same.
+
 #### Troubleshooting
 
 **A red message appears in the dialog**
@@ -181,15 +183,6 @@ To schedule the report you are setting up on the **Generate Report** card, click
 
 - **Cause:** The person's role no longer includes **Export Data**, or **View** on **Reports**. Each run leaves out the recipients who cannot download reports.
 - **Solution:** Give the person a role with both again, or edit the schedule and select another recipient.
-
-### Edit a schedule
-
-Edit a schedule when its report, timing or recipients change.
-
-1. Go to **Reports › Reports**, then click **Scheduled**.
-2. On the schedule's row, click the **Edit schedule** icon (the pencil).
-3. In the **Edit scheduled report** dialog, change the fields you need, as in [Add a schedule](#add-a-schedule).
-4. Click **Save Changes**.
 
 ### Pause a schedule
 

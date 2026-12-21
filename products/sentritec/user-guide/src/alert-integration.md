@@ -100,6 +100,8 @@ The events, and the severity each is sent at:
 
 **Device recovered** is sent only by a rule set to **Info and above**. **Door forced open**, **Door held open** and **Door restored** are greyed out and marked **Needs a door sensor**. Point at one to see why. A device sends **Device tamper** only when its **Tamper Alarm** is turned on in **Hardware Settings**.
 
+To change an alert rule later, click the **Edit rule** icon (the pencil) on its row under **Alert rules**. The dialog is the same.
+
 **Next:** check that the rule sends to its channel. See [Queue a test event](#queue-a-test-event).
 
 #### Troubleshooting
@@ -122,15 +124,6 @@ Queue a test event to check that your rules send alerts to their channels. Sentr
 **I queue a test event and no Test security event row appears**
 - **Cause:** No turned-on rule has **Device offline** checked, or its channel shows **ERROR**. A rule also sends the same event only once a minute, so a second test within a minute sends nothing.
 - **Solution:** Check the rule's switch and its **Event types**, wait a minute, then click **Queue test event** again.
-
-### Edit an alert rule
-
-Edit a rule to change its channel, its severity or its events. A rule that is turned off stays turned off.
-
-1. Go to **Alert Integration**, then on the rule's row under **Alert rules**, click the **Edit rule** icon (the pencil).
-   *The Edit alert rule dialog opens.*
-2. Change the rule's **Rule name**, **Destination**, **Minimum severity** or **Event types**.
-3. Click **Save changes**.
 
 ### Turn an alert rule on or off
 
@@ -182,4 +175,4 @@ Each delivery has one of these statuses:
 
 **An event happened, but no delivery appears**
 - **Cause:** No turned-on rule matches the event. The rule may be turned off, miss the event type, or set a higher **Minimum severity**. A channel that shows **ERROR** also receives no alerts.
-- **Solution:** Check the rule's switch and its settings. See [Edit an alert rule](#edit-an-alert-rule).
+- **Solution:** Check the rule's switch and its settings. See [Create an alert rule](#create-an-alert-rule).
