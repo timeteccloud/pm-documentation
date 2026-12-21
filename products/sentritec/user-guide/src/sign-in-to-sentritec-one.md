@@ -82,7 +82,7 @@ You can opt out of typing a password and use a sign-in link sent to your email i
 
 ## Sign in with password
 
-Use this way when you have set a Sentritec One password. **Use my password** appears only on accounts that have one.
+**Use my password** appears only if your account has a password. To set one, see [Manage your password](manage-your-profile.html#manage-your-password).
 
 1. Open Sentritec One in your web browser.
    *The **Get started** page opens.*

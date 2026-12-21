@@ -78,7 +78,7 @@ You can opt out of typing a password and use a sign-in link sent to your email i
 
 ## Sign in with your password
 
-Use this way once you have set a password. **Password** appears only on accounts that have one. To set one, see [Change or set your password](sentritec-pass-profile-and-settings.html#change-or-set-your-password).
+**Password** appears only if your account has a password. To set one, see [Change or set your password](sentritec-pass-profile-and-settings.html#change-or-set-your-password).
 
 1. Open Sentritec Pass.
    *The **Let's get you in** page opens.*
