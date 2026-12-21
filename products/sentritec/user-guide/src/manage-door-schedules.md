@@ -95,7 +95,7 @@ Set a door's schedules when its access mode changes through the week, for exampl
 5. Click **Save**.
    ***Calendar View** shows the door's new week.*
 
-The **Door Exceptions** card lists the door exceptions that apply to the door. To change them, click one: the **Door Exceptions** tab of the Schedules page opens. See [Edit a door exception](manage-door-exceptions.html#edit-a-door-exception).
+The **Door Exceptions** card lists the door exceptions that apply to the door. To change them, click one: the **Door Exceptions** tab of the Schedules page opens. See [Add Door Exceptions](manage-door-exceptions.html).
 
 ### Troubleshooting
 

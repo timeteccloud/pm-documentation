@@ -10,6 +10,8 @@ permission: Schedules
 checked: live
 ---
 
+The **Door Exceptions** tab lists every exception: **Effect** and **Time** sum each one up, and pointing at the number in **Doors** shows its doors. To find one, use **Search door exceptions…**, **Filter by date** or the **Calendar** list.
+
 > **Important:** Prerequisites:
 > - Your admin role must include **Edit** on **Door Exceptions & Holidays**, under **Schedules**. Otherwise **New Exception** and the **Edit exception** and **Delete exception** icons do not appear.
 
@@ -37,23 +39,7 @@ Create a door exception for a public holiday, a renovation or an open day. On ea
    ![The New Door Exception dialog for Year-End Audit on Saturday 19 December: Card + PIN from 9 AM to 5 PM and Locked for the rest of the day, applied to one door](ui/manage-schedules/create-a-door-exception/04-new-door-exception.webp)
 3. Click **Create**. At least one date and one door must be selected.
 
-### Troubleshooting
-
-**I click Create and a red message appears under Exception name**
-- **Cause:** **Exception name** is empty.
-- **Solution:** Enter a name, then click **Create** again.
-
-## Edit a door exception
-
-Edit a door exception to see or change all of its time blocks. In the list, **Effect** and **Time** sum up each exception in one access mode and one time range. To see an exception's doors without opening it, point at the number in **Doors**.
-
-1. Go to **Schedules › Door Exceptions**, then on the exception's row, click the **Edit exception** icon (the pencil).
-   To find an exception, enter its name in **Search door exceptions…**. To see only the exceptions that run across a date, select it in **Filter by date**. To see only the exceptions that follow one holiday calendar, or those with **Specific dates**, select it in the **Calendar** list.
-
-   ![The Door Exceptions list, with the Edit exception icon on the first row marked](ui/manage-schedules/edit-a-door-exception/02-edit-exception-icon.webp)
-
-2. In the **Edit Door Exception** dialog, change the name, dates, time blocks or doors, the same way as in [Create a door exception](#create-a-door-exception).
-3. Click **Save**.
+To change a door exception later, click the **Edit exception** icon (the pencil) on its row. The dialog is the same.
 
 ## Delete a door exception
 
