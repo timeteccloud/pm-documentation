@@ -92,7 +92,7 @@ house style.
 - Label the list "Prerequisites:" once. Don't start every bullet with
   "You need".
 
-**Use:** `Prerequisites:` · `- Each device must be powered on, with the serial number from its label ready.`
+**Use:** `Prerequisites:` · `- Note each device's serial number from its label first, then power the device on.`
 **Not:** `- You need the serial number … - You need a list of …`
 
 ## A task's opening
