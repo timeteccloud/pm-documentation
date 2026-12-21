@@ -22,14 +22,13 @@ There are three ways to sign in to Sentritec One:
 
 You will receive an email invitation once you are added as an admin. Activate the account within 48 hours.
 
-1. In your inbox, open the invitation email.
+1. In your inbox, open the invitation email and click **Activate Now**.
 
    ![The You're invited to join Sentritec One email, with the Activate Now button under its three steps](ui/sign-in-to-sentritec-one/01-invitation-email.webp)
-2. In the email, click **Activate Now**.
    *The **Activate your account** page opens. It shows the organisation you are joining and your email.*
 
    ![The Activate your account page, before a password is entered](ui/sign-in-to-sentritec-one/02-activate-your-account.webp)
-3. Do one of the following:
+2. Do one of the following:
    - To use a password, enter it in **New password** and **Confirm password**, then click **Set password & continue**. The password must meet every rule under **Password must contain**.
    - To use an email link or SSO, click **Skip for now**. Set a password later from [your profile](manage-your-profile.html#manage-your-password).
 
