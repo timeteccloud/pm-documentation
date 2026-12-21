@@ -52,12 +52,14 @@ user_guide_sections:
 
 # Optional. The top bar on every guide page and on the docs hub: logo (a file in the product
 # folder), label (text beside the logo, optional),
-# login (the portal's sign-in page), ask (the assistant's link).
+# login (the portal's sign-in page), ask (the assistant's link), support (an
+# email address or a web address; a Contact support button).
 # A button shows only when its link is set.
 # user_guide_header:
 #   logo: _assets/brand/<product>.svg
 #   login: https://…
 #   ask: https://…
+#   support: support@<product>.io
 
 # Optional. The public help site: the user guides only, built into public/ by
 #   python toolkit/user-guide/build_public.py products/<product>

@@ -52,7 +52,7 @@ TABS = ''         # the docs hub's tabs row, so a guide looks the same in the hu
 OTUS = ''         # the Otus panel the Ask button opens (user_guide_header: ask: otus)
 CHECKED_ONLY = False  # list only guides whose front matter has checked: (user_guide_list: checked)
 MARK_UNCHECKED = False  # list every guide, labelling those without checked: (user_guide_list: mark)
-HEADER = {}           # the top bar: logo, name, login and ask links (user_guide_header: in product.yml)
+HEADER = {}           # the top bar: logo, name, login, ask and support links (user_guide_header: in product.yml)
 SEARCH_JSON = '[]'    # every listed guide's title, summary and headings, for the top bar's search
 OUT = None            # where the pages are written: HERE, or the public site's user-guide/ (build_public.py)
 PUBLISHED = None      # in the public build, the guides it publishes; a link to any other is plain text
@@ -131,7 +131,7 @@ def configure(guide_dir):
     MARK_UNCHECKED = product.setting('user_guide_list') == 'mark'
     # Text beside the logo only when label: sets it; with no logo, the product's name.
     HEADER = {'name': product.setting('user_guide_header', 'label') or ''}
-    for key in ('login', 'ask'):
+    for key in ('login', 'ask', 'support'):
         HEADER[key] = product.setting('user_guide_header', key) or ''
     logo = product.setting('user_guide_header', 'logo')
     if logo and not (HERE.parent / logo).exists():
@@ -1101,8 +1101,17 @@ def tabs_html(product, current='user-guide'):
     return f'<nav class="tabs" aria-label="Kinds of document"><div>{"".join(items)}</div></nav>'
 
 
+def support_button(contact):
+    """Contact support: an email address opens a new email to it; a web address opens it."""
+    if not contact:
+        return ''
+    href = contact if re.match(r'[a-z]+:', contact) else f'mailto:{contact}'
+    return (f'<a class="btn support" href="{html.escape(href)}">{icon("mail")}'
+            '<span>Contact support</span></a>')
+
+
 def topbar_html(source=''):
-    """Logo and name, search, and the Ask and Log In buttons a product sets."""
+    """Logo and name, search, and the Ask, Contact support and Log In buttons a product sets."""
     h = HEADER
     name = f'<span>{html.escape(h["name"])}</span>' if h['name'] else ''
     brand = f'<a class="brand" href="../index.html" aria-label="Docs home">{h.get("logo", "")}{name}</a>'
@@ -1115,9 +1124,10 @@ def topbar_html(source=''):
         import otus_panel
         search = f'<div class="find">{search}{otus_panel.ask_button(source)}</div>'
     login = f'<a class="btn login" href="{html.escape(h["login"])}">Log In</a>' if h.get('login') else ''
+    support = support_button(h.get('support'))
     # Three columns, as the page below: the logo over the left list, the
     # search where the content starts, the buttons over the right rail.
-    return f'<header class="topbar">{brand}{search}<div class="acts">{ask}{login}</div></header>'
+    return f'<header class="topbar">{brand}{search}<div class="acts">{ask}{support}{login}</div></header>'
 
 
 def nav_html(guides, current):

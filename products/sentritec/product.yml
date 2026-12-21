@@ -63,6 +63,7 @@ user_guide_list: mark
 user_guide_header:
   logo: _assets/brand/sentritec.svg   # the Sentritec wordmark
   login: https://app.sentritec.io/login
+  support: support@sentritec.io      # Contact support: an email address, or a web address
   ask: otus
 
 # The public help site for customers: the user guides only, built into public/ by
