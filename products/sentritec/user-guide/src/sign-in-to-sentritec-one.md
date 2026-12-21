@@ -91,7 +91,7 @@ You can opt out of typing a password and use a sign-in link sent to your email i
    *The **How would you like to sign in?** page opens.*
 4. Click **Use my password**.
    *The **Welcome back** page opens.*
-5. In **Password**, enter your password. To see what you typed, click the eye icon at the right end of the field.
+5. In **Password**, enter your password.
 6. (Optional) Check **Keep me signed in on this device**. Unchecked, Sentritec One signs you out after 14 days. Checked, the sign-in lasts up to one year while you keep using it.
 7. Click **Sign in**.
    *The **Dashboard** opens.*

@@ -86,7 +86,7 @@ You can opt out of typing a password and use a sign-in link sent to your email i
    *The **How would you like to sign in ?** page opens.*
 3. Tap **Password**.
    *The **Enter your password** page opens.*
-4. In **Password**, enter your password. To see what you typed, tap the eye icon at the right end of the field.
+4. In **Password**, enter your password.
 5. Tap **Sign In**.
    *The doors you can access appear.*
 
