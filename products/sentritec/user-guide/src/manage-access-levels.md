@@ -25,12 +25,13 @@ Create an access level to give user groups a set of doors, at the times it allow
 
       An access level has one time block, the same on every day it applies. Dragging on another day adds that day, and every day already added takes the new times.
    3. (Optional) To set exact times or more days, in **Edit Time Block**:
-      1. Change **From** and **To**, or click **Office Hours (8-5)** or **All Day**.
-      2. Under **Applies on these days**, click the letter of each other day the level applies on.
-      3. Click **Apply**.
+      1. Keep **Access Mode** on **Access Granted**.
+      2. Change **From** and **To**, or click **Office Hours (8-5)** or **All Day**.
+      3. Under **Applies on these days**, click the letter of each other day the level applies on.
+      4. Click **Apply**.
 
       To take one day out, click its time block, then click **Remove**.
-   4. Click **Assign Doors**, then check each door the level covers. To find a door, enter its site, building, floor or name in **Search by site, building, floor, or door**.
+   4. Click **Assign Doors**, then click the site to show its doors, and check each door the level covers. To find a door, enter its site, building, floor or name in **Search by site, building, floor, or door**.
    5. (Optional) Click **Assign User Groups**, then check each user group that gets this level, for example **Finance**. To find a group, enter its name in **Search by group name**.
 
    ![The New Access Level dialog for Finance & Legal Floor: weekdays 8 AM to 7 PM, two doors and the Finance group](ui/manage-doors-and-access-levels/create-an-access-level/06-new-access-level.webp)

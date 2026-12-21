@@ -45,7 +45,7 @@ Add a user when a new person needs to get through your doors. They can access do
   2. Click **Create** again.
 
 **The message A user with this email already exists appears**
-- **Cause:** Another user already has this email address. The message names that user.
+- **Cause:** Another user already has this email address. The message names that user, and **Email** is outlined in red.
 - **Solution:** Click **View existing user** in the message to open that user, or enter a different email address.
 
 **I can't see User Groups in the dialog**
