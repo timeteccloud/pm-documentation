@@ -15,7 +15,7 @@ Add a site for each of your locations. Buildings, floors and doors all go under 
 
 1. Go to **Sites**, then click **Add Site**.
 2. In the **Add Site** dialog:
-   1. In **Site Name**, enter the location's name, for example `KL HQ — Menara TechHub`.
+   1. In **Site Name**, enter the location's name.
    2. (Optional) To fill in the address and map pin, enter at least three characters in **Search address**, then select the matching address. Or enter the address, **Latitude** and **Longitude** yourself: both coordinates or neither.
    3. (Optional) To move the pin, drag it on the map.
       *The address fields change to the address at the new place.*
@@ -49,7 +49,7 @@ Add a site for each of your locations. Buildings, floors and doors all go under 
 
 Edit a site when its name, address or boundary changes, or to change which unlock methods work there.
 
-1. Go to **Sites**, then select the site in the site list, for example **KL HQ — Menara TechHub**.
+1. Go to **Sites**, then select the site in the site list.
 2. Click the **More actions** icon (the three dots), at the top right beside **Add building**, then click **Edit site**.
 
    ![The site's More actions menu, with Edit site marked](ui/manage-sites-buildings-and-floors/edit-a-site/03-edit-site-menu.webp)
@@ -66,7 +66,7 @@ Add a building for each structure at a site. Sentritec One creates the building'
 > **Important:** Prerequisites:
 > - The site must already exist. See [Add a site](#add-a-site).
 
-1. Go to **Sites**, then select the site in the site list, for example **KL HQ — Menara TechHub**.
+1. Go to **Sites**, then select the site in the site list.
 2. Click **Add building**, at the top right of the site.
 3. In the **Add Building** dialog:
    1. In **Building Name**, enter the building's name, for example `Tower A`.
