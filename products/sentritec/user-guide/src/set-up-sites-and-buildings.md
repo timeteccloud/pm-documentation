@@ -4,7 +4,7 @@ portal: User Admin Portal
 section: Configuration
 parent: manage-sites-buildings-and-floors
 order: 1
-summary: Add your sites and their buildings, and give a building its Wi-Fi network.
+summary: Add your sites and their buildings.
 permission: Organization
 checked: live
 ---
