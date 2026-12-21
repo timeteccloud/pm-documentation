@@ -16,7 +16,9 @@ Add a site for each of your locations. Buildings, floors and doors all go under 
 1. Go to **Sites**, then click **Add Site**.
 2. In the **Add Site** dialog:
    1. In **Site Name**, enter the location's name.
-   2. (Optional) To fill in the address and map pin, enter at least three characters in **Search address**, then select the matching address. Or enter the address, **Latitude** and **Longitude** yourself: both coordinates or neither.
+   2. (Optional) Fill in the address in one of two ways:
+      - To search for it, enter at least three characters in **Search address**, then select the address. The address fields and the map pin fill in.
+      - To enter it yourself, fill in the address fields, **Latitude** and **Longitude**. Enter both coordinates or neither.
 
       ![Typing KLC in Search address: after three characters, matching addresses appear; selecting KLCC fills in the address, latitude and longitude](ui/manage-sites-buildings-and-floors/add-a-site/02-search-address.gif)
 
