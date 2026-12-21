@@ -7,7 +7,7 @@ summary: See your devices, doors, today's door events and occupancy at a glance,
 checked: live
 ---
 
-The Dashboard gives a picture of your organisation at a glance, and is the first page after you sign in. Its title is the organisation's name, with the time the page was last updated under it.
+The Dashboard gives a picture of your organisation at a glance. Its title is the organisation's name, with the time the page was last updated under it.
 
 ## What the Dashboard shows
 

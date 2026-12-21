@@ -32,8 +32,6 @@ You will receive an email invitation once you are added as an admin. Activate th
 
    ![The Activate your account page, before a password is entered](ui/sign-in-to-sentritec-one/02-activate-your-account.webp)
 
-   *The **Dashboard** opens.*
-
 #### Troubleshooting
 
 **The page says Link no longer valid**
@@ -56,7 +54,7 @@ You can opt out of typing a password and use a sign-in link sent to your email i
 5. In your inbox, open the sign-in link email and click **Sign In**.
 
    ![The Sign in to your account email, with its Sign In button](ui/sign-in-to-sentritec-one/05-sign-in-email.webp)
-   *Sentritec One opens in your browser, signs you in and shows the **Dashboard**.*
+   *Sentritec One opens in your browser and signs you in.*
 
 #### Troubleshooting
 
@@ -100,7 +98,6 @@ You can opt out of typing a password and use a sign-in link sent to your email i
    - Checked: the sign-in lasts up to one year while you keep using Sentritec One.
    - Unchecked: Sentritec One signs you out after 14 days.
 7. Click **Sign in**.
-   *The **Dashboard** opens.*
 
 #### Troubleshooting
 
@@ -132,7 +129,6 @@ Use this way when your organisation has set up SSO and added you through SCIM or
 4. Click the **Continue with** button.
    *Your organisation's sign-in page opens.*
 5. Sign in on your organisation's sign-in page.
-   *The **Dashboard** opens.*
 
 ## Select an organisation
 
@@ -141,7 +137,7 @@ Some people are admins in more than one organisation, with the same email. After
 1. Sign in with an [email link](#sign-in-with-an-email-link) or your [password](#sign-in-with-password).
    *The **Choose an account** page opens. Each card shows an organisation, your name in it and your role.* <!-- guide-style: ok -->
 2. Click the card of the organisation you want to open.
-   *The **Dashboard** of that organisation opens.*
+   *That organisation opens.*
 
 To change organisation once signed in, click the **Switch profile** icon at the top right, then the organisation in the **Switch Profile** dialog. The icon appears only if you hold more than one organisation or role.
 
@@ -170,7 +166,7 @@ Reset your password when you cannot remember it. Sentritec One emails a link to 
 9. In **Confirm password**, enter the new password again.
 10. Click **Reset password**.
 11. Click **Go to Sentritec One**.
-    *Sentritec One signs you in and shows the **Dashboard**.*
+    *Sentritec One signs you in.*
 
 #### Troubleshooting
 

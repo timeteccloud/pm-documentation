@@ -56,6 +56,12 @@ Added to the shared table in the style guide:
 | SSO | single sign-on |
 | who can access a door, has access to | who can open a door, who opens (for permission; "open" stays for the act: "a keycard that opens the door") |
 
+## After signing in
+
+Never name the page that opens after signing in: it is not always the
+**Dashboard**. A role without permission on it, or a link the reader came
+from, opens another page. End a sign-in task at the step that signs in.
+
 ## Guide sections
 
 The left list's sections, in reading order (`user_guide_sections:` in
