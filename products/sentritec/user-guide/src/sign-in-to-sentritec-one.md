@@ -16,8 +16,6 @@ There are three ways to sign in to Sentritec One:
 
 After you enter your email, the **How would you like to sign in?** page shows only the ways the account can use.
 
-> **Note:** If you came from a link, such as a report download in a scheduled report email, the link's page opens, not the **Dashboard**.
-
 > **Important:** Prerequisites:
 > - You must have a Sentritec One admin account. Without one, ask a Full Access Admin to add you, then [activate it](#activate-your-admin-account).
 > - To sign in with a link or reset the password, you must be able to open your work email inbox.
@@ -129,8 +127,6 @@ Use this way when your organisation has set up SSO and added you through SCIM or
    *Your organisation's sign-in page opens.*
 5. Sign in on your organisation's sign-in page.
    *The **Dashboard** opens.*
-
-> **Note:** If more than one of your organisations uses SSO, there is one **Continue with** button for each, with the organisation's name after it. Click the one for the organisation you want to open.
 
 ## Select an organisation
 

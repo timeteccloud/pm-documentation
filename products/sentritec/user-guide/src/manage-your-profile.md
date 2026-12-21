@@ -85,6 +85,4 @@ Set a password if you have always signed in with an email link or with SSO. The 
 3. Click **Set Password**.
    *You can now also sign in with your password, and **Set password** no longer appears in the menu.*
 
-> **Note:** To stop the **Set password** reminder without setting a password, click the × beside it in the menu.
-
 **Next:** sign in with your password next time. See [Sign in with password](sign-in-to-sentritec-one.html#sign-in-with-password).

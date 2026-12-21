@@ -58,7 +58,10 @@ house style.
 ## What the reader needs
 
 - Write a sentence only if the reader acts on it, decides with it, or would be
-  surprised without it. How the system works behind the screen is none of these.
+  surprised without it. How the system works behind the screen is none of these,
+  and nor is a side case the screen already shows the reader: which page opens
+  after a link, one button per organisation, a × that closes a reminder.
+  **Not:** `> **Note:** If you came from a link, such as a report download in a scheduled report email, the link's page opens, not the **Dashboard**.`
   **Use:** `In **Serial number**, enter the serial number exactly as the label shows it.`
   **Not:** `… exactly as the label shows it. Sentritec One reads the model, such as **Access Core Pro**, from it.`
   **Use:** `Users can also issue, share and revoke their own keys in the Sentritec Pass app.`

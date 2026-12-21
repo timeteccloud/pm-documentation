@@ -183,7 +183,7 @@ The bold label is not printed, so the first words must make sense on their own.
 
 | Callout | Use it for |
 | --- | --- |
-| `> **Note:** …` | A fact that saves the reader time or a mistake, or a pointer to another guide |
+| `> **Note:** …` | A fact that saves the reader time or a mistake, or a pointer to another guide. Never a side case the screen already shows (see "What the reader needs" in `writing-rules.md`) |
 | `> **Important:** …` | Something that blocks the task or changes its result if missed: a prerequisite, a limit, a field that cannot be changed later |
 | `> **Warning:** …` | An action that cannot be undone, or one that removes someone's access. Every permanent delete gets one |
 

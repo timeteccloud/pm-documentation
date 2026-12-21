@@ -153,8 +153,6 @@ Use this way when your organisation has set up SSO and added you through SCIM or
 4. Sign in on your organisation's sign-in page.
    *The doors you can access appear.*
 
-> **Note:** If more than one of your organisations uses SSO, there is one button for each, with the organisation's name after it. Tap the one for the organisation you want to open.
-
 ## Select an account
 
 Some people belong to more than one organisation with the same email. After you sign in, Sentritec Pass asks which one to open. The question does not appear if you belong to one organisation only.
