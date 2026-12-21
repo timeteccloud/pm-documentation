@@ -12,6 +12,9 @@ house style.
 ## Voice and tense
 
 - Second person and the imperative: "Click **Save**." Not "The Save button should be clicked."
+- Name the reader as "you" or "your" at most twice in a paragraph or step. For
+  the rest, name the thing ("the account", "the email"), or start with the verb.
+  The build warns on a third.
 - Present tense for results: "*The user appears in the list.*" Not "will appear".
 - Keep sentences short: most under 20 words, and none over 25. Split a longer
   sentence, or turn its list into bullets when it names three or more things.
@@ -21,6 +24,9 @@ house style.
 
 **Use:** `Click **Save**.`
 **Not:** `Simply click on the Save button and you're done!`
+
+**Use:** `When a Full Access Admin adds you as an admin, Sentritec One emails an invitation. Activate the account from that email before the first sign-in.`
+**Not:** `When your Full Access Admin adds you as an admin, Sentritec One emails you an invitation. Activate your account from it before you sign in for the first time.`
 
 ## Choices
 

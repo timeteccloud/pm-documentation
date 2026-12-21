@@ -249,6 +249,27 @@ def long_sentences(lines, first_body_line):
     return found
 
 
+MAX_YOU = 2  # "you" and "your" in one paragraph or step
+
+
+def many_yous(lines, first_body_line):
+    """(line number, count) for each paragraph or step that names the reader
+    as "you" or "your" more than MAX_YOU times. Bold UI labels are not counted."""
+    found, in_fence = [], False
+    for n, line in enumerate(lines, 1):
+        s = line.strip()
+        if s.startswith('```'):
+            in_fence = not in_fence
+            continue
+        if n < first_body_line or in_fence or s.startswith(('#', '|', '![', '<!--')):
+            continue
+        s = re.sub(r'\*\*[^*]*\*\*|\[[^\]]*\]\([^)]*\)', '', s)   # labels and link text are the screen's words
+        count = len(re.findall(r"\byou(?:r|rs|rself|'re|'ll|'ve)?\b", s, re.I))
+        if count > MAX_YOU:
+            found.append((n, count))
+    return found
+
+
 def overview_sentences(lines, first_body_line):
     """How many sentences of prose the guide's overview has: the text before the
     first ## heading, leaving out callouts, lists, tables, figures and comments.
@@ -1228,6 +1249,9 @@ def build(path, guides):
                         'then the result); move the rest into the steps, a callout or its own heading')
     for n, count, start in long_sentences(lines, body_start + 1):
         warnings.append(f'line {n}: a sentence of {count} words (over {MAX_WORDS}): "{start} …"')
+    for n, count in many_yous(lines, body_start + 1):
+        warnings.append(f'line {n}: "you" or "your" {count} times (up to {MAX_YOU}); '
+                        'name the thing instead ("the account", "the email") or start with the verb')
     d = last_updated(path)
     updated = f'{d.day} {d:%B %Y}'  # month in words: 03/04 reads two ways
     title = html.escape(meta['title'])

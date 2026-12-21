@@ -24,7 +24,7 @@ After you enter your email, the **How would you like to sign in?** page shows on
 
 ## Activate your admin account
 
-When your Full Access Admin adds you as an admin, Sentritec One emails you an invitation. Activate your account from it before you sign in for the first time. The link in the email stops working after 48 hours, and it works only once.
+When a Full Access Admin adds you as an admin, Sentritec One emails an invitation. Activate the account from that email before the first sign-in. The link works only once and stops working after 48 hours.
 
 1. In your inbox, open the email **You're invited to join Sentritec One**.
 2. In the email, click **Activate Now**.
