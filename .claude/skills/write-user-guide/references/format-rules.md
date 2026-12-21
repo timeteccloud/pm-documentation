@@ -62,6 +62,13 @@ When, then what happens as a result. Not a list of the steps.
   `[Find a user](#find-a-user)`.
 - To add a task to a page that already has a guide, add a section to that
   guide, never a new guide.
+- An edit is its own task only when the change has a consequence (it has a
+  **Warning:**, or changes access for other people), some fields cannot be
+  changed or the dialog differs from adding, the Edit control is hard to find,
+  or changing is the whole job (a setting, a password, a profile). Otherwise
+  it is one line at the end of the add task:
+  **Use:** `To change a holiday later, click the **Edit holiday** icon on its row. The dialog is the same.`
+  **Not:** `### Edit a holiday` with four steps that repeat [Add a holiday](…).
 
 Getting started guides and concept pages (`How … works`) are the exceptions to
 one guide per page. The layout of each part is in "The parts of a guide" below.
