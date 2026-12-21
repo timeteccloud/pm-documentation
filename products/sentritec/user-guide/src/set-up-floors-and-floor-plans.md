@@ -4,7 +4,7 @@ portal: User Admin Portal
 section: Configuration
 parent: manage-sites-buildings-and-floors
 order: 3
-summary: Add the floors of a building and pin each door on its floor plan.
+summary: Add, edit and delete the floors of a building, and pin each door on its floor plan.
 permission: Organization
 checked: live
 ---
@@ -95,3 +95,22 @@ To change a placement before you click **Save**:
 | Show a label on the pin instead of its number | Click the circle at the start of the door's row (**Edit marker**) and enter up to 4 characters, for example `HR1`. |
 | Put every label back to its number | Click **Reset**, above the list. |
 | Change or remove the plan | Point at the plan, then click **Replace plan** or **Remove plan**. |
+
+## Delete a floor
+
+Delete a floor when the building no longer has it. Its doors are not deleted: they become unassigned, and each one can be moved to another floor in [Doors](manage-doors-and-access-levels.html). To delete several floors at once, without typing their names, see [Manage the floors of a building](#manage-the-floors-of-a-building).
+
+1. Go to **Sites**, then select the building and its floor, for example **Tower A** and **Level 8 — HR & People Ops**.
+2. Click the **More actions** icon (the three dots), at the top right of the floor, then click **Delete floor**.
+   *The **Delete floor?** dialog opens. It names how many doors become unassigned.*
+3. In **Type Level 8 — HR & People Ops to confirm**, enter the floor's name, letter for letter.
+
+> **Warning:** Deleting a floor cannot be undone. Its floor plan is deleted with it.
+
+4. Click **Delete floor**.
+
+### Troubleshooting
+
+**Delete floor is greyed out**
+- **Cause:** The name in the box does not match the floor's name, letter for letter, capitals included.
+- **Solution:** Enter the name exactly as the dialog shows it.

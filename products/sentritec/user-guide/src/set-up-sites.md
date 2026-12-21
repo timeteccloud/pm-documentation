@@ -4,7 +4,7 @@ portal: User Admin Portal
 section: Configuration
 parent: manage-sites-buildings-and-floors
 order: 1
-summary: Add a site for each of your locations.
+summary: Add a site for each of your locations, and delete one you no longer use.
 permission: Organization
 checked: live
 ---
@@ -42,3 +42,22 @@ Add a site for each of your locations. Buildings, floors and doors all go under 
 - **Solution:**
   1. Correct each field outlined in red.
   2. Click **Create** again.
+
+## Delete a site
+
+Delete a site when your organisation no longer uses it, for example a closed office. Its doors are not deleted: they become unassigned, and each one can be moved to another floor in [Doors](manage-doors-and-access-levels.html).
+
+1. Go to **Sites**, then select the site in the site list.
+2. Click the **More actions** icon (the three dots), at the top right, then click **Delete site**.
+   *The **Delete site?** dialog opens. It names how many buildings and floors are deleted with the site, and how many doors become unassigned.*
+3. In **Type KL HQ — Menara TechHub to confirm**, enter the site's name, letter for letter.
+
+> **Warning:** Deleting a site cannot be undone. It also deletes the site's buildings, their floors and floor plans, and ends any roll call running at the site.
+
+4. Click **Delete site**.
+
+### Troubleshooting
+
+**Delete site is greyed out**
+- **Cause:** The name in the box does not match the site's name, letter for letter, capitals included.
+- **Solution:** Enter the name exactly as the dialog shows it.

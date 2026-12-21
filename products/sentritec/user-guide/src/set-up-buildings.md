@@ -4,7 +4,7 @@ portal: User Admin Portal
 section: Configuration
 parent: manage-sites-buildings-and-floors
 order: 2
-summary: Add the buildings at a site, and set each building's geofence and Wi-Fi allow-list.
+summary: Add, edit and delete the buildings at a site, and set each building's geofence and Wi-Fi allow-list.
 permission: Organization
 checked: live
 ---
@@ -93,3 +93,25 @@ To remove a network, click the **x** on its name under **Wi-Fi allow-list**.
 **The Add Wi-Fi dialog reads No networks to add**
 - **Cause:** Every registered network is already in the building's Wi-Fi allow-list.
 - **Solution:** Register the new network under **WiFi Networks** in **Settings › Mobile Restriction**, then add it to the building. See [Add a Wi-Fi network](restrict-unlocking-to-wi-fi-networks.html#add-a-wi-fi-network).
+
+## Delete a building
+
+Delete a building when your organisation no longer uses it. Its doors are not deleted: they become unassigned, and each one can be moved to another floor in [Doors](manage-doors-and-access-levels.html).
+
+1. Go to **Sites**, then select the building in the site list, for example **Tower A**.
+2. Click the **More actions** icon (the three dots), at the top right of the building, then click **Delete building**.
+   *The **Delete building?** dialog opens. It names how many floors are deleted with the building, for example **12 floors**, and how many doors become unassigned.*
+
+   ![The More actions menu of the Tower A building, with Delete building marked](ui/manage-sites-buildings-and-floors/delete-a-site-building-or-floor/03-delete-building-menu.webp)
+
+3. In **Type Tower A to confirm**, enter the building's name, letter for letter.
+
+> **Warning:** Deleting a building cannot be undone. It also deletes the building's floors and their floor plans.
+
+4. Click **Delete building**.
+
+### Troubleshooting
+
+**Delete building is greyed out**
+- **Cause:** The name in the box does not match the building's name, letter for letter, capitals included.
+- **Solution:** Enter the name exactly as the dialog shows it.
