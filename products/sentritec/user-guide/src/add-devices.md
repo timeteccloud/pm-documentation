@@ -51,6 +51,8 @@ Import devices when you have many to add at once, for example when an installer 
 > - Every device in the file must be powered on and connected.
 > - Your spreadsheet program must be able to save a file as CSV.
 
+- [sentritec-devices-template.csv](files/sentritec-devices-template.csv) - Download template
+
 1. Go to **Devices**, then click **Add Device**.
 2. Click the **Import CSV** tab.
 3. Click **Download CSV template**.

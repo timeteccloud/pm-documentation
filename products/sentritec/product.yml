@@ -113,3 +113,7 @@ csv_templates:
     repo: web
     source: web-portal/admin/utils/users/userCsv.ts
     columns: export const CSV_FIELD_MAP = {
+  - file: sentritec-devices-template.csv
+    repo: web
+    source: web-portal/admin/hooks/devices/useAddDeviceWizard.ts
+    text: const downloadCsvTemplate = () => {
