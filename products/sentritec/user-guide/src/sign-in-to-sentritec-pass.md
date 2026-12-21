@@ -14,7 +14,7 @@ There are four ways to sign in to the Sentritec Pass app:
 - [Passkey](#sign-in-with-a-passkey)
 - [SSO](#sign-in-with-sso)
 
-After you enter your email, the **How would you like to sign in ?** page shows only the ways the account can use.
+Only the ways your account can use appear.
 
 ## Install the app
 
