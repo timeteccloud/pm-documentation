@@ -8,8 +8,6 @@ checked: live
 permission: "**Organization**, **Devices**, **Users**, **Doors / Access Levels** and **Schedules**"
 ---
 
-Set up a new organisation in this order: it starts empty, and each step needs the one before it. By the end, the people in your user groups can open the doors their access levels give them, at the times you set.
-
 > **Important:** Prerequisites:
 > - Each device must be powered on and connected, with the serial number on its label to hand.
 > - You must have the name and email of everyone who needs access to your doors.
