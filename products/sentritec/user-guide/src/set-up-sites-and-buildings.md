@@ -11,7 +11,7 @@ checked: live
 
 ## Add a site
 
-Add a site for each office or campus. Buildings, floors and doors all go under a site.
+Add a site for each of your locations. Buildings, floors and doors all go under a site.
 
 1. Go to **Sites**, then click **Add Site**. With no sites yet, click **Add your first site** instead.
 2. In the **Add Site** dialog:
