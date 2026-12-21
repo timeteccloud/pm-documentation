@@ -24,7 +24,6 @@ Add a site for each of your locations. Buildings, floors and doors all go under 
 
    3. (Optional) If the pin is not on your building, drag it to the right place on the map.
       *The address fields change to match the new place.*
-   4. (Optional) Under **Access methods**, turn off **Bluetooth Unlock** or **Remote Unlock** to stop people using that method at this site.
 
    ![The Add Site dialog filled in for KL HQ — Menara TechHub](ui/manage-sites-buildings-and-floors/add-a-site/02-add-site-dialog.webp)
 3. Click **Create**.
@@ -45,10 +44,6 @@ Add a site for each of your locations. Buildings, floors and doors all go under 
   1. Correct each field outlined in red.
   2. Click **Create** again.
 
-**The Bluetooth Unlock or Remote Unlock switch is greyed out**
-- **Cause:** The method is turned off for your whole organisation in **Settings › Mobile Restriction**. The switch reads **Disabled org-wide — enable in Settings → Mobile Restriction first.**
-- **Solution:** Ask your Full Access Admin to turn the method on under **Access Methods** in **Settings › Mobile Restriction**. A site can only narrow what your organisation allows. See [Turn an unlock method on or off](how-unlock-methods-work.html#turn-an-unlock-method-on-or-off).
-
 ## Edit a site
 
 Edit a site when its name or address changes, or to change which unlock methods work there.
@@ -60,8 +55,14 @@ Edit a site when its name or address changes, or to change which unlock methods 
 
 > **Warning:** Turning off **Bluetooth Unlock** or **Remote Unlock** stops everyone using that method at every door of the site.
 
-3. In the **Edit Site** dialog, change the fields you need. They are the same as in [Add a site](#add-a-site).
+3. In the **Edit Site** dialog, change the fields you need. They are the same as in [Add a site](#add-a-site), plus **Access methods**: turn **Bluetooth Unlock** or **Remote Unlock** on or off for this site. Not sure where else these are set? See [Set Up Mobile Unlock](how-unlock-methods-work.html).
 4. Click **Save**.
+
+### Troubleshooting
+
+**The Bluetooth Unlock or Remote Unlock switch is greyed out**
+- **Cause:** The method is turned off for your whole organisation in **Settings › Mobile Restriction**. The switch reads **Disabled org-wide — enable in Settings → Mobile Restriction first.**
+- **Solution:** Ask your Full Access Admin to turn the method on under **Access Methods** in **Settings › Mobile Restriction**. A site can only narrow what your organisation allows. See [Turn an unlock method on or off](how-unlock-methods-work.html#turn-an-unlock-method-on-or-off).
 
 ## Add a building
 
