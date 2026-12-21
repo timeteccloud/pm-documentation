@@ -43,11 +43,6 @@ To leave without changing anything, click **Cancel**.
   - **Must be a valid email address.**: **Contact email** is not one email address.
 - **Solution:** Correct the field, then click **Save Changes** again.
 
-**Edit is greyed out**
-
-- **Cause:** Your admin role can view **General** but not edit it. The page says you have read-only access to settings.
-- **Solution:** Ask your Full Access Admin to give your role **Edit** on **General**, under **Settings**.
-
 ### Change the timezone and date format
 
 Change the timezone when your organisation works in another one, and the date format to the one your admins prefer. Sentritec One shows the timestamps on its admin pages and in reports in this timezone and format. The timezone also sets when a user's validity period starts and ends, and the **Time of day** of scheduled reports.
@@ -75,9 +70,3 @@ To leave without changing anything, click **Cancel**.
 | **DD MMM YYYY hh:mm A** | 09 Apr 2026 02:30 PM |
 | **MM/DD/YYYY hh:mm A** | 04/09/2026 02:30 PM |
 
-#### Troubleshooting
-
-**Edit is greyed out**
-
-- **Cause:** Your admin role can view **General** but not edit it. The page says you have read-only access to settings.
-- **Solution:** Ask your Full Access Admin to give your role **Edit** on **General**, under **Settings**.

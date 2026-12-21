@@ -46,17 +46,6 @@ To issue a key from the Sentritec Pass app, see [Add a temporary key](give-guest
 
 #### Troubleshooting
 
-**I click Create and the dialog stays open**
-- **Cause:** A field outlined in red is empty or not valid. The message under it says why:
-  - **Name is required**
-  - **At least one access level is required**
-  - **Valid From cannot be a past date**
-  - **Valid To must be after Valid From**
-  - **A temporary key may not be valid for more than 180 days**
-- **Solution:**
-  1. Correct each field outlined in red.
-  2. Click **Create** again.
-
 **Sentritec Pass shows Access Denied on the Temporary Key page**
 - **Cause:** Temporary keys are turned off, or you are not in a group that is allowed to issue them.
 - **Solution:** Ask an admin to turn on **Enable feature**, or to add one of your groups to **Allowed groups**. See [Change the Temporary Keys settings](set-temporary-key-rules.html#change-the-temporary-keys-settings).

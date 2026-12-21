@@ -37,19 +37,6 @@ Connect a channel for each Slack or Microsoft Teams channel that receives alerts
 
 **Next:** check that the channel receives alerts. See [Send a test alert](#send-a-test-alert).
 
-#### Troubleshooting
-
-**I click Connect and the panel stays open**
-- **Cause:** A field outlined in red is empty or not valid. The message under it says why:
-  - **Display name is required.**
-  - **Webhook URL is required.** or **Enter a valid webhook URL.**
-  - **Webhook URL must use HTTPS.**
-  - **Slack webhooks must use hooks.slack.com.**
-  - **Enter a valid Microsoft Teams Workflow webhook URL.**
-- **Solution:**
-  1. Check that **Provider** matches the webhook, and copy the webhook URL again.
-  2. Click **Connect** again.
-
 ### Send a test alert
 
 Send a test alert after you connect a channel or change its webhook, to check that the alert reaches the channel. The test goes to that channel only, whatever the alert rules say.
@@ -116,16 +103,6 @@ The events, and the severity each is sent at:
 **Next:** check that the rule sends to its channel. See [Queue a test event](#queue-a-test-event).
 
 #### Troubleshooting
-
-**I click Create rule and the dialog stays open**
-- **Cause:** A field outlined in red is empty or not valid. The message under it says why:
-  - **Rule name is required.**
-  - **Destination is required.**
-  - **Minimum severity is required.**
-  - **Select at least one event type.**
-- **Solution:**
-  1. Correct each field outlined in red.
-  2. Click **Create rule** again.
 
 **Add Rule does not appear**
 - **Cause:** No channel is connected yet, or your admin role includes **View** but not **Edit** on **Alert Integration**. Without **Edit**, the page also hides the gear icon and every edit and delete icon.

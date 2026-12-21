@@ -58,7 +58,6 @@ The dialog shows:
   - **Sync**: see [Sync a device](look-after-devices.html#sync-a-device)
   - **Delete**: see [Delete a device](look-after-devices.html#delete-a-device)
 
-
 ### Troubleshooting
 
 **The list shows No devices match your filters.**

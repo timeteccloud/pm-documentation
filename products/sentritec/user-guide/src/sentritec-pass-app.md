@@ -49,14 +49,6 @@ Send an invitation when the person does not have the Sentritec Pass app yet. The
 2. Under **Mobile App**, click **Send invitation**.
 3. Click **Send invitation** in the dialog.
 
-### Troubleshooting
-
-**Send invitation is greyed out**
-- **Cause:** The line beside **Send invitation** gives the reason:
-  - **Already using the app — this account does not need another invitation.**
-  - **You do not have permission to change Mobile App (Remote Unlock, Bluetooth Unlock).**
-- **Solution:** A person who already uses the app needs no invitation. For the permission, ask your Full Access Admin to send the invitation, or to change your role.
-
 ## Revoke app access
 
 Revoke app access when the person must no longer unlock doors with their phone, for example when the phone is lost. Their keycard, PIN and face still open doors, and their access to Sentritec One does not change.

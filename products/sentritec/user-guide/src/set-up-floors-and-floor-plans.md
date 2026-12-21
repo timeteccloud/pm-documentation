@@ -35,16 +35,6 @@ Manage a building's floors when you rename them, add or delete a floor, put them
 
 4. Click **Save**.
 
-### Troubleshooting
-
-**Save is greyed out**
-- **Cause:** A card is outlined in red, or the bottom of the dialog gives the reason:
-  - **Enter a name for every floor.** A card has no name.
-  - Two cards have the same name. Point at the name to read **Another floor has this name.**
-  - A tag is longer than 4 characters.
-  - **Save fewer floor plans at a time, then add the rest.** One save takes up to 20 plans.
-- **Solution:** Correct each card outlined in red, or save some plans, then open **Manage floors** again for the rest.
-
 ## Edit a floor
 
 Edit one floor when you need to rename it, change its tag, or upload, replace or remove its floor plan.
@@ -59,12 +49,6 @@ Edit one floor when you need to rename it, change its tag, or upload, replace or
    - **Tag**: up to 4 characters, for example `L8`.
    - **Floor plan**: with no plan, click the area and select a PNG, JPG or WEBP image. With a plan, point at it, then click **Replace** or **Remove**.
 4. Click **Save**.
-
-### Troubleshooting
-
-**Save is greyed out**
-- **Cause:** Nothing has changed yet, or a field is outlined in red. For example, the message under **Floor name** reads **Enter a floor name.** or **A floor with this name already exists in this building.**
-- **Solution:** Correct the field outlined in red, and change at least one field.
 
 ## Place doors on a floor plan
 
@@ -109,8 +93,3 @@ Delete a floor when the building no longer has it. Its doors are not deleted: th
 
 4. Click **Delete floor**.
 
-### Troubleshooting
-
-**Delete floor is greyed out**
-- **Cause:** The name in the box does not match the floor's name, letter for letter, capitals included.
-- **Solution:** Enter the name exactly as the dialog shows it.

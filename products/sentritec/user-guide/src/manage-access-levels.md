@@ -41,12 +41,6 @@ Create an access level to give user groups a set of doors, at the times it allow
 
 ### Troubleshooting
 
-**I click Create and the dialog stays open**
-- **Cause:** **Name** is empty, or no door is checked. The field or the **Assign Doors** card is outlined in red, with **Name is required.** or **At least one door is required.**
-- **Solution:**
-  1. Enter the **Name**, or check at least one door under **Assign Doors**.
-  2. Click **Create** again.
-
 **The dialog says Nothing granted — members of this level cannot enter at any time.**
 - **Cause:** The level has no time block.
 - **Solution:** Drag along at least one day's row.

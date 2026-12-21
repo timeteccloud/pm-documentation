@@ -32,14 +32,6 @@ Add a keycard when a person gets a new card, or replaces a lost one. The card op
 - **Cause:** Another user already holds a keycard with this UID.
 - **Solution:** Check the UID printed on the card. If the card now belongs to this person, remove it from the other user first. See [Remove a keycard](#remove-a-keycard).
 
-**The Add new card icon is greyed out**
-- **Cause:** The tip on the icon gives the reason:
-  - **Maximum 4 cards reached**: the person already holds 4 active keycards.
-  - **You do not have permission to change Access credential (PIN, Keycard, Face).**: your admin role cannot change credentials.
-- **Solution:**
-  - For the limit, [deactivate](#deactivate-a-keycard) or [remove](#remove-a-keycard) a keycard the person no longer uses, then add the new one.
-  - For the permission, ask your Full Access Admin to add the keycard, or to change your role.
-
 **The Add new card icon does not appear**
 - **Cause:** Your admin role does not include **Edit** on **Manage Credentials**, under **Users**.
 - **Solution:** Ask your Full Access Admin to add the keycard, or to change your role.

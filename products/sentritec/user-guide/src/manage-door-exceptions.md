@@ -43,12 +43,6 @@ Create a door exception for a public holiday, a renovation or an open day. On ea
 - **Cause:** **Exception name** is empty.
 - **Solution:** Enter a name, then click **Create** again.
 
-**I click Create and the dialog stays open**
-- **Cause:** A door you checked already has another door exception on one of the dates. A door can have only one door exception on a date. A red message at the bottom of the dialog names the clash. On a small screen, scroll down the dialog to see it.
-- **Solution:**
-  1. Uncheck the door, or remove the date.
-  2. Click **Create** again.
-
 ## Edit a door exception
 
 Edit a door exception to see or change all of its time blocks. In the list, **Effect** and **Time** sum up each exception in one access mode and one time range. To see an exception's doors without opening it, point at the number in **Doors**.

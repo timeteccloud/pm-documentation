@@ -22,7 +22,9 @@ Add a building for each structure at a site. Sentritec One creates the building'
    1. In **Building Name**, enter the building's name, for example `Tower A`.
    2. (Optional) Change the address, which starts as the site's. Enter at least three characters in **Search address** and select the address, or change the fields yourself.
    3. (Optional) To place the building, drag its pin on the map.
-   4. (Optional) In **Geofence radius**, enter how far from the pin, in meters, a person can unlock the building's doors from the Sentritec Pass app. Leave it empty to use your organisation's default, shown in the box.
+   4. (Optional) **Geofence radius** is how far from the pin, in meters, a person can unlock the building's doors from the Sentritec Pass app:
+      - To use your organisation's default, shown in the box, leave it empty.
+      - To use another distance, enter it, for example `150`.
    5. In **Number of floors**, enter how many floors the building has, up to 200, for example `12`. It starts at 1.
    6. (Optional) Click **Wi-Fi restriction** and check each network a phone must be on to unlock the building's doors from the Sentritec Pass app. These networks make up the building's Wi-Fi allow-list. Leave it as **No restriction — any network allowed** to allow any network.
 
@@ -35,21 +37,6 @@ Add a building for each structure at a site. Sentritec One creates the building'
 **Next:** rename the floors, or upload their floor plans. See [Manage the floors of a building](set-up-floors-and-floor-plans.html#manage-the-floors-of-a-building).
 
 ### Troubleshooting
-
-**I click Create and the dialog stays open**
-- **Cause:** A field outlined in red is empty or not valid. The message under it says why, for example:
-  - **Building name is required.**
-  - **A building with this name already exists in this site.**
-  - **Latitude and longitude must both be set or both be empty.**
-  - **Geofence radius must be greater than 0.**
-  - **A new building can have at most 200 floors.**
-- **Solution:**
-  1. Correct each field outlined in red.
-  2. Click **Create** again.
-
-**Geofence radius, Latitude and Longitude are greyed out**
-- **Cause:** Your role does not include **Configure Geofencing**. The dialog reads **Changing the geofence needs Edit on Mobile Restriction and the Configure Geofencing permission.**
-- **Solution:** Ask a Full Access Admin to add Edit on **Mobile Restriction** and **Configure Geofencing** to your role, or to set the geofence for you.
 
 **I can't see Wi-Fi restriction**
 - **Cause:** **WiFi Networks** is turned off in **Settings › Mobile Restriction**.
@@ -110,8 +97,3 @@ Delete a building when your organisation no longer uses it. Its doors are not de
 
 4. Click **Delete building**.
 
-### Troubleshooting
-
-**Delete building is greyed out**
-- **Cause:** The name in the box does not match the building's name, letter for letter, capitals included.
-- **Solution:** Enter the name exactly as the dialog shows it.

@@ -38,16 +38,6 @@ Create a lockdown scenario before an incident, so nobody has to decide during on
 3. Click **Create**. **Can activate lockdown** and **Can deactivate lockdown** must each have a group.
    *The scenario is not active until you activate it.*
 
-### Troubleshooting
-
-**I click Create and the dialog stays open**
-- **Cause:** A field is outlined in red, with its message under it:
-  - **Name is required.**
-  - **At least one door is required.**
-- **Solution:**
-  1. Correct each field outlined in red.
-  2. Click **Create** again.
-
 ## Edit, duplicate or delete a lockdown scenario
 
 Edit a lockdown scenario when its doors, message or permissions change. Duplicate it to start a new scenario from a copy, or delete one you no longer need.

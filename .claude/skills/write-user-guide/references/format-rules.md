@@ -233,7 +233,12 @@ Model: `manage-access-levels.md`, "Change an access level's doors or user groups
 
 ### Troubleshooting
 
-After the task's steps and its Next line, for a problem readers often hit.
+After the task's steps and its Next line, for a problem readers often hit, and
+only when the screen does not give the reason and the fix. That is a control
+that is missing or greyed out with no message, a fix on another page or with
+another person, or a message that does not say what to do. Leave out a field
+outlined in red with its message under it, a button that waits for a field in
+the same dialog, a control whose tip gives the reason, and an empty list.
 
 ```markdown
 #### Troubleshooting

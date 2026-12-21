@@ -21,7 +21,6 @@ A method turned off at one level is off for everything below it. The switches be
 | Door | Whether the method works at that door, and how Bluetooth starts an unlock (its **Trigger**). Turning off **Remote Unlock** here also stops admins unlocking it from Sentritec One | The door's **Access Methods** panel |
 | Person | Whether that person can use the method | The **Mobile App** row on the person's **Credentials** tab |
 
-
 ## Where the phone must be
 
 **Geofencing** and **WiFi Networks** limit only **Remote Unlock**. While either is on, the phone must be inside the building's geofence, or on one of the building's Wi-Fi networks, to unlock its doors. **Bluetooth Unlock**, and a keycard, PIN or face at the reader, are not checked against them.

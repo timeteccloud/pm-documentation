@@ -29,10 +29,6 @@ Set a PIN when a person gets in at doors with a keypad. The PIN opens only the d
 
 ### Troubleshooting
 
-**Save stays greyed out**
-- **Cause:** The PIN has fewer than 4 digits.
-- **Solution:** Enter 4 to 6 digits, or click the **Generate random Pin** icon.
-
 **The Set Pin icon is greyed out or does not appear**
 - **Cause:** Your admin role does not allow you to change credentials:
   - Without **Edit** on **Manage Credentials**, under **Users**, the icon does not appear.

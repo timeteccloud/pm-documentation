@@ -83,15 +83,6 @@ A detail the role cannot see shows as •••.
 - **Cause:** Your role includes **View** on **Roles & Permissions** but not **Edit**. You can open each role to see what it allows, but not change it. **Assign admin** and **Delete role** are greyed out too.
 - **Solution:** Ask your Full Access Admin to give your role **Edit** on **Roles & Permissions**.
 
-**A permission's box is greyed out, and pointing at it shows Needs …**
-
-- **Cause:** The permission needs another one in the same module first:
-  - **Remote Unlock (Web Portal)** needs **View** on **Doors**.
-  - **Share / Resend Key**, **Revoke Key** and **Manage Settings** need **View** on **Temporary Keys**.
-  - **Schedule Reports** and **Export Data** need **View** on **Reports**.
-  - **Manage Wi-Fi Networks**, **Configure Geofencing**, **Manage Exemptions** and **Configure Access Methods** need **Edit** on **Mobile Restriction**.
-- **Solution:** Check the permission the message names first, for example **View** on **Doors**.
-
 ### Edit a role
 
 Edit a role when the job it is for changes. The change applies to every admin who holds the role. You can edit **Manager**, **Site Admin**, **Auditor** and the roles the organisation created, but not your own role.

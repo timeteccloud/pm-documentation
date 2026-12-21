@@ -43,18 +43,6 @@ Book a room in Sentritec One when the booking is not in a connected calendar. Ex
 3. Click **Create booking**.
    *The booking appears under **Reservations**. Attendees who are users can open the room's doors during the meeting.*
 
-### Troubleshooting
-
-**Create booking is greyed out**
-- **Cause:** A field is not valid. The message under it says why:
-  - **End time must be after the start time.**
-  - **Attendee email must be a valid email address.**
-- **Solution:** Correct the field. **Create booking** turns active once every field is valid.
-
-**New booking is greyed out**
-- **Cause:** Your organisation has no meeting room yet. The tip on the button says **Add a meeting room first**.
-- **Solution:** Add a room first. See [Add a meeting room](space-management.html#add-a-meeting-room).
-
 ## Give an unresolved attendee a temporary key
 
 Give a guest a temporary key when they are invited to a meeting but are not a user. The key works on its own: cancelling the meeting does not revoke it.
@@ -74,15 +62,6 @@ Give a guest a temporary key when they are invited to a meeting but are not a us
 5. (Optional) To email the key to the guest, click **Share**.
 
 The key then appears on the Temporary Keys page like any other key. See [Temporary Keys](manage-temporary-keys.html).
-
-### Troubleshooting
-
-**Add as Temp Key is greyed out**
-- **Cause:** The tip on the button gives the reason:
-  - **Temporary Keys feature is disabled**
-  - **You are not in a group that is allowed to issue temporary keys**
-  - **This meeting has already ended**
-- **Solution:** For the first two, ask an admin to change the Temporary Keys settings. See [Change the Temporary Keys settings](set-temporary-key-rules.html#change-the-temporary-keys-settings). A meeting that has ended needs no key.
 
 ## Cancel a reservation's access
 

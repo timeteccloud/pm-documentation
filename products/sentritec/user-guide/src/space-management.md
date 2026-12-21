@@ -51,18 +51,6 @@ To change a connection later, open the same tab, change the fields and click **S
 
 #### Troubleshooting
 
-**I click Save and test connection and the panel stays open with a field outlined in red**
-- **Cause:** A field is empty or not valid. The message under it says why:
-  - **Directory tenant ID is required.** or **Enter a valid tenant GUID.**
-  - **Application client ID is required.** or **Enter a valid client GUID.**
-  - **Client secret is required for the initial connection.**
-  - **Delegated Workspace user is required.** or **Enter a valid Workspace email address.**
-  - **Service-account JSON is required for the initial connection.**
-  - **Enter valid JSON.** or **JSON must contain a service-account type, client_email, and private_key.**
-- **Solution:**
-  1. Correct each field outlined in red.
-  2. Click **Save and test connection** again.
-
 **The tab's status is error**
 - **Cause:** The last connection test failed. The reason appears in red above the fields. Sentritec One stops reading that calendar until a test succeeds.
 - **Solution:**
@@ -96,16 +84,6 @@ Add a room for each meeting room whose bookings open doors. A room with **Manual
 **Next:** link the room to its doors. See [Link a room to its doors](#link-a-room-to-its-doors).
 
 #### Troubleshooting
-
-**I click Create room and the dialog stays open**
-- **Cause:** A field outlined in red is empty or not valid. The message under it says why:
-  - **Room name is required.**
-  - **Provider resource ID is required.**
-  - **Room timezone is required.**
-  - **Room email must be a valid email address.**
-- **Solution:**
-  1. Correct each field outlined in red.
-  2. Click **Create room** again.
 
 **Add room does not appear**
 - **Cause:** Your admin role includes **View** but not **Edit** on **Space Management**. Without **Edit**, the page also hides **New booking**, **Cancel access** and the edit and remove icons.

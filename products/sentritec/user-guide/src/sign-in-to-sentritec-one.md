@@ -58,10 +58,6 @@ You can opt out of typing a password and use a sign-in link sent to your email i
 
 #### Troubleshooting
 
-**Continue stays greyed out**
-- **Cause:** What you entered in **Email Address** is not a full email address.
-- **Solution:** Enter your whole email, with the @ and the part after it.
-
 **The email has not arrived**
 - **Cause:** The email is still on its way, or it went to your spam folder.
 - **Solution:**
