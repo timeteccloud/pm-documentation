@@ -139,6 +139,7 @@ One word per thing (the product's house style adds its own rows):
 | greyed out | grey, disabled |
 | your organisation | your company |
 | email | work email |
+| is emailed, sends (an email) | goes out (an email) |
 
 ## Verbs
 
@@ -224,6 +225,7 @@ control verb :: \b(toggles?|ticks?|untick\w*|picks?|choose|chose|chosen|choosing
 side menu :: \b(sidebar|side bar|left menu|left nav\w*|navbar)\b :: side menu
 dialog :: \b(modal|pop-?up)s?\b :: dialog
 email :: \bwork email\b :: email
+"goes out" :: \b(goes|go|went|gone) out\b :: is emailed / sends
 internal term :: \b(payload|endpoint|CRUD|FR-\d+|BR-\d+)\b :: the word the screen uses
 future tense result :: \bwill (appear|open|show|be)\b :: present tense: appears / opens / shows / is
 ```

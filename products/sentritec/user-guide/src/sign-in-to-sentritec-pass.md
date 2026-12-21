@@ -42,7 +42,7 @@ You can opt out of typing a password and use a sign-in link sent to your email i
 1. Open Sentritec Pass.
    *The **Let's get you in** page opens.*
 2. In **Email Address**, enter your email, then tap **Continue**.
-   *The **How would you like to sign in ?** page opens. If a link is your account's only way to sign in, the email goes out straight away, and the **Check your inbox** page opens instead.*
+   *The **How would you like to sign in ?** page opens. If a link is your account's only way to sign in, the **Check your inbox** page opens instead and the link is emailed to you.*
 3. Tap **Send me a link**.
    *The **Check your inbox** page opens. **Link expires in** counts down the time left.*
 4. On the same phone, open the email **Sentritec Pass — Your sign-in link**, then tap the link in it.
