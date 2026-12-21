@@ -6,6 +6,7 @@ parent: space-management
 order: 1
 summary: Book a room, give a meeting's guests a temporary key, and cancel a booking's door access.
 permission: Space Management
+beta: yes
 ---
 
 Under **Reservations**, the Space Management page lists the bookings from the previous 24 hours through the next 30 days. During each booking, attendees who are users can open the doors linked to its room.

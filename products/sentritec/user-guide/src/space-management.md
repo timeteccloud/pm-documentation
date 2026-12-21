@@ -5,6 +5,7 @@ section: Integrations
 order: 1
 summary: Connect your calendar and link your meeting rooms to their doors, so the people invited to a meeting can open those doors while it runs.
 permission: Space Management
+beta: yes
 ---
 
 The Space Management page links each meeting room to its doors, so the people invited to a booking can open those doors during the meeting. It has three parts:

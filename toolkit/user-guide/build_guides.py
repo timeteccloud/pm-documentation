@@ -1021,17 +1021,21 @@ def read_meta(path):
     return meta, body_start, lines
 
 
-def unchecked_tag(g):
-    """With user_guide_list: mark, a guide not yet followed in the live app is labelled."""
-    return '<span class="unchecked">Not checked</span>' if MARK_UNCHECKED and not g.get('checked') else ''
+def nav_tags(g):
+    """A beta guide (beta: yes) is labelled Beta. With user_guide_list: mark, a
+    guide not yet followed in the live app is labelled Not checked."""
+    beta = '<span class="beta">Beta</span>' if g.get('beta') else ''
+    return beta + ('<span class="unchecked">Not checked</span>' if MARK_UNCHECKED and not g.get('checked') else '')
 
 
 def listed(guides):
     """The guides the left list and the search show."""
     if not CHECKED_ONLY:
         return guides
-    return [g for g in guides if g.get('checked') or any(
-        k.get('parent') == g['slug'] and k.get('checked') for k in guides)]
+    # A beta guide is listed before it is checked: the product marks it Beta too.
+    shown = lambda g: g.get('checked') or g.get('beta')
+    return [g for g in guides if shown(g) or any(
+        k.get('parent') == g['slug'] and shown(k) for k in guides)]
 
 
 def search_index(guides):
@@ -1122,7 +1126,7 @@ def nav_html(guides, current):
                       key=lambda k: (int(k.get('order', 999)), k['title']))
         is_open = g['slug'] == current or any(k['slug'] == current for k in kids)
         attr = ' class="on" aria-current="page"' if g['slug'] == current else ''
-        link = f'<a href="{g["slug"]}.html"{attr}>{html.escape(g["title"])}{unchecked_tag(g)}</a>'
+        link = f'<a href="{g["slug"]}.html"{attr}>{html.escape(g["title"])}{nav_tags(g)}</a>'
         if not kids:
             out.append(link)
             continue
@@ -1133,7 +1137,7 @@ def nav_html(guides, current):
         out.append(f'<div class="nav-kids"{"" if is_open else " hidden"}>')
         for k in kids:
             on = ' class="on" aria-current="page"' if k['slug'] == current else ''
-            out.append(f'<a href="{k["slug"]}.html"{on}>{html.escape(k["title"])}{unchecked_tag(k)}</a>')
+            out.append(f'<a href="{k["slug"]}.html"{on}>{html.escape(k["title"])}{nav_tags(k)}</a>')
         out.append('</div>')
     return ''.join(out)
 
@@ -1303,7 +1307,7 @@ try{{if(window.self!==window.top)document.documentElement.classList.add('embedde
 <nav class="side" aria-label="User guides">{nav_html(guides, meta['slug'])}</nav>
 <main>
 <p class="crumbs"><span>User Guide</span><span>{html.escape(meta['portal'])}</span><span>{html.escape(meta['section'])}</span>{parent_crumb(meta, guides)}</p>
-<h1>{inline(meta['title'])}</h1>
+<h1>{inline(meta['title'])}{' <span class="beta">Beta</span>' if meta.get('beta') else ''}</h1>
 <p class="summary">{inline(page_summary(meta['summary']))}</p>{hatnote(meta)}{permission_line(meta)}
 {content}
 <p class="updated">Last updated {updated}</p>

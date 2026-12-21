@@ -33,6 +33,7 @@ summary: Add people to Sentritec One and organise them into user groups.
 | `hatnote` | No | One sentence under the summary for a reader who may be on the wrong page: `Looking to add a door? See [Add a door](add-doors.html#add-a-door).` See "What the reader needs" in `writing-rules.md` |
 | `parent` | No | On a sub-page: the slug of the guide it belongs to. It is listed, indented, under that guide in the side menu, and its crumb links back |
 | `keywords` | No | Words a reader may type in the search that the title, summary and headings do not use, separated by commas: the reader's own words for the problem (`lost card, stolen card, misplaced card`) and other names for the thing (`badge, access card`). Not shown on the page; only the search reads them. Leave out a word the page already uses |
+| `beta` | No | `yes` on a guide for a page the product marks **Beta**. A **Beta** tag shows beside the title and in the left list, and the guide is listed, and published on the public site, before it is checked. Mark each of its sub-pages too |
 | `checked` | No | `live` once the guide has been followed in the live app and its shots taken there. When `product.yml` sets `user_guide_list: checked`, only checked guides are in the left list; with `mark`, every guide is, and the others are labelled **Not checked** |
 
 A value that holds a colon followed by a space goes in double quotes

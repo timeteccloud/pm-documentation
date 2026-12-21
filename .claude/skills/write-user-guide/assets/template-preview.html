@@ -247,6 +247,8 @@ html:has(.tabs){scroll-padding-top:126px}
 html.embedded:has(.topbar),html.embedded:has(.tabs){scroll-padding-top:0}
 @media (max-width:1200px){.topbar,.tabs{grid-template-columns:240px minmax(0,1fr) auto}}
 @media (max-width:820px){.topbar{grid-template-columns:auto minmax(0,1fr) auto;gap:10px;padding:0 16px}.topbar .brand span,.topbar kbd{display:none}.topbar .btn{padding:0 12px}.tabs{display:block;padding:0 16px}.tabs>div{height:100%;gap:22px}}
+.side .beta,h1 .beta{margin-left:6px;padding:1px 6px;border-radius:999px;background:var(--brand-soft);border:1px solid var(--brand-line);color:var(--link);font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;vertical-align:1px}
+h1 .beta{font-size:12px;padding:2px 8px;vertical-align:6px}
 .side .unchecked{margin-left:6px;padding:1px 6px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--muted);font-size:10.5px;white-space:nowrap;vertical-align:1px}
 /* Export as PDF (the Ask menu) and printing: the guide alone. */
 @media print{.topbar,.tabs,.side,.rail,.otus,.feedback{display:none!important}.layout{display:block;padding:0}main{max-width:none}}

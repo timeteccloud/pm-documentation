@@ -5,6 +5,7 @@ section: Integrations
 order: 2
 summary: Send device alerts, such as a device going offline, to a Slack or Microsoft Teams channel, and check that each alert arrived.
 permission: Alert Integration
+beta: yes
 ---
 
 The Alert Integration page sends security and device-health events to your Slack or Microsoft Teams channels. It has three parts:
