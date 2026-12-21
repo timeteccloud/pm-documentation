@@ -3,7 +3,7 @@ title: Set Up Sentritec One
 portal: User Admin Portal
 section: Getting started
 order: 4
-summary: "Learn the order to set up a new organisation in: sites, devices, users and user groups, doors and access levels, then door schedules."
+summary: Learn the order to set up a new organisation.
 checked: live
 permission: "**Organization**, **Devices**, **Users**, **Doors / Access Levels** and **Schedules**"
 ---
