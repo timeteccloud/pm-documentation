@@ -119,7 +119,7 @@ You can opt out of typing a password and use a sign-in link sent to your email i
 
 ## Sign in with SSO
 
-Use this way when your organisation has set up SSO and added you through SCIM or Directory Sync. People added in Sentritec One get no **Continue with** button. The button names the organisation's sign-in service, for example **Continue with Microsoft**, **Continue with Google** or **Continue with Okta**.
+Use this way when your organisation has set up SSO. The button names your organisation's sign-in service, for example **Continue with Microsoft**.
 
 1. Open Sentritec One in your web browser.
    *The **Get started** page opens.*
