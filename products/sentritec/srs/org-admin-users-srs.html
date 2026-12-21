@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Users &amp; User Groups SRS | SRS | Sentritec</title>
+<!-- Built by the SRS generator with toolkit/srs/. Edit the generator, not this page. -->
 <link rel="icon" type="image/svg+xml" href="../_assets/brand/sentritec-icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
@@ -108,6 +109,8 @@ table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}
 tr>:first-child{border-left:0}tr>:last-child{border-right:0}thead th{border-top:0}tbody tr:last-child td{border-bottom:0}
 th{background:#f3f4f6;color:var(--muted);font-weight:400}
+/* A long code value (an address, a key) wraps in its cell instead of widening the column. */
+td code{overflow-wrap:anywhere}
 .toc{font-size:13.5px}
 .rail,.side{scrollbar-width:thin;scrollbar-color:transparent transparent}
 .rail:hover,.side:hover{scrollbar-color:#cfd3da transparent}
@@ -246,6 +249,8 @@ html:has(.tabs){scroll-padding-top:126px}
 html.embedded:has(.topbar),html.embedded:has(.tabs){scroll-padding-top:0}
 @media (max-width:1200px){.topbar,.tabs{grid-template-columns:240px minmax(0,1fr) auto}}
 @media (max-width:820px){.topbar{grid-template-columns:auto minmax(0,1fr) auto;gap:10px;padding:0 16px}.topbar .brand span,.topbar kbd{display:none}.topbar .btn{padding:0 12px}.tabs{display:block;padding:0 16px}.tabs>div{height:100%;gap:22px}}
+.side .beta,h1 .beta{margin-left:6px;padding:1px 6px;border-radius:999px;background:var(--brand-soft);border:1px solid var(--brand-line);color:var(--link);font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;vertical-align:1px}
+h1 .beta{font-size:12px;padding:2px 8px;vertical-align:6px}
 .side .unchecked{margin-left:6px;padding:1px 6px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--muted);font-size:10.5px;white-space:nowrap;vertical-align:1px}
 /* Export as PDF (the Ask menu) and printing: the guide alone. */
 @media print{.topbar,.tabs,.side,.rail,.otus,.feedback{display:none!important}.layout{display:block;padding:0}main{max-width:none}}
@@ -266,6 +271,7 @@ h2{font-size:21px;font-weight:650;letter-spacing:-.012em}
 p{margin:0}
 code,.ref{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px}
 code{background:#EDEEF4;color:var(--chrome);padding:0 4px;border-radius:3px}
+td code{overflow-wrap:anywhere}
 .ref{color:var(--chrome);background:#EDEEF4;padding:1px 5px;border-radius:3px;white-space:nowrap;font-size:11.5px}
 .eyebrow{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .masthead{padding:76px 56px 56px}
@@ -342,15 +348,17 @@ figure{margin:0;padding-top:56px;animation:rise .5s cubic-bezier(.2,.7,.3,1) bot
 .canvas:hover::-webkit-scrollbar-thumb:hover{background:rgba(0,0,0,.35)}
 .canvas svg{display:block;min-width:900px;width:100%;height:auto}
 figcaption{margin-top:18px;overflow-x:auto}
-table.spec{width:100%;border-collapse:collapse;font-size:13.3px;line-height:1.5;background:var(--surface);border:1px solid var(--rule-strong)}
-table.spec>thead th{background:var(--chrome);color:#fff;text-align:left;padding:9px 12px;font-family:Archivo,sans-serif;font-weight:600;font-size:13px;letter-spacing:.01em;border:1px solid var(--chrome)}
-table.spec>tbody>tr>th{width:190px;text-align:left;vertical-align:top;padding:11px 12px;background:var(--surface-sunk,#F1EFEB);border:1px solid var(--rule-strong);font-family:Archivo,sans-serif;font-weight:600;font-size:13.5px;color:var(--ink)}
-table.spec>tbody>tr>td{vertical-align:top;padding:10px 12px;border:1px solid var(--rule-strong);color:var(--ink-soft)}
+table.spec{width:100%;border-collapse:separate;border-spacing:0;font-size:13.3px;line-height:1.5;background:var(--surface);border:1px solid #e6e8ec;border-radius:8px;overflow:hidden}
+table.spec>thead th{background:#f3f4f6;color:var(--muted);text-align:left;padding:9px 12px;font-weight:400;font-size:13px;border-bottom:1px solid #e6e8ec;border-right:1px solid #e6e8ec}
+table.spec>tbody>tr>th{width:190px;text-align:left;vertical-align:top;padding:11px 12px;background:#fafafb;border-bottom:1px solid #e6e8ec;border-right:1px solid #e6e8ec;font-weight:500;font-size:13.5px;color:var(--ink)}
+table.spec>tbody>tr>td{vertical-align:top;padding:10px 12px;border-bottom:1px solid #e6e8ec;border-right:1px solid #e6e8ec;color:var(--ink-soft)}
+table.spec tr>:last-child,table.sub>*>tr>:last-child{border-right:0}
+table.spec>tbody>tr:last-child>*,table.sub>tbody>tr:last-child>*{border-bottom:0}
 table.spec ul,table.spec ol{margin:0;padding-left:18px}
 table.spec li+li{margin-top:4px}
-table.sub{width:100%;border-collapse:collapse;font-size:13px}
-table.sub th{text-align:left;font-weight:600;color:var(--ink);background:#F7F6F3;padding:6px 10px;border:1px solid var(--rule)}
-table.sub td{vertical-align:top;padding:6px 10px;border:1px solid var(--rule);color:var(--ink-soft)}
+table.sub{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;border:1px solid #e6e8ec;border-radius:8px;overflow:hidden}
+table.sub th{text-align:left;font-weight:400;color:var(--muted);background:#f3f4f6;padding:7px 10px;border-bottom:1px solid #e6e8ec;border-right:1px solid #e6e8ec}
+table.sub td{vertical-align:top;padding:7px 10px;border-bottom:1px solid #e6e8ec;border-right:1px solid #e6e8ec;color:var(--ink-soft)}
 table.sub td:first-child{width:30%;font-weight:600;color:var(--ink)}table.sub tr.cont td:first-child{width:auto;font-weight:400;color:var(--ink-soft)}table.sub td a,table.spec td a,figcaption a{color:var(--chrome);font-weight:500;text-decoration:underline;text-underline-offset:2px}table.sub td a:hover,table.spec td a:hover{color:var(--chrome-soft)}figure[id^="fig-"],span[id^="br-"],h4[id^="fr-"],h4[id^="ent-"],h3[id]{scroll-margin-top:64px}
 table.sub td p{margin:0 0 6px}
 .cell-note{display:block;margin-top:7px;padding:6px 10px;background:#F7F6F3;border-left:2px solid var(--chrome-soft);border-radius:0 4px 4px 0;color:var(--muted);font-size:12.4px;line-height:1.5}
@@ -364,8 +372,8 @@ table.sub td p.note{margin:6px 0 0;font-size:12.3px;color:var(--muted)}
 table.sub td ul{margin:0;padding-left:16px}
 table.sub td li+li{margin-top:3px}
 table.mini{width:100%;border-collapse:collapse;font-size:12.6px;margin:2px 0}
-table.mini th{text-align:left;font-weight:600;color:var(--muted);background:#FAF9F7;padding:4px 8px;border:1px solid var(--rule)}
-table.mini td{padding:4px 8px;border:1px solid var(--rule);vertical-align:top;color:var(--ink-soft)}
+table.mini th{text-align:left;font-weight:400;color:var(--muted);background:#f3f4f6;padding:4px 8px;border:1px solid #e6e8ec}
+table.mini td{padding:4px 8px;border:1px solid #e6e8ec;vertical-align:top;color:var(--ink-soft)}
 table.mini td:first-child{width:44%;font-weight:500;color:var(--ink)}
 .lu{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:#67718a;background:#fff;border:1px solid var(--rule);border-radius:999px;padding:3px 11px;white-space:nowrap}
 .lu.amber{color:#96540F;background:#FDF2E6;border-color:#F5C58F}
@@ -457,7 +465,7 @@ html{scroll-padding-top:126px}   /* a jump lands below the top bar and tabs */
 .srs-main .crumbs{font-size:13px;color:#5d6472;margin:0 0 14px}
 .srs-main .crumbs span+span{color:var(--link)}
 .srs-main .crumbs span+span::before{content:'\203A';margin:0 8px;color:#a0a6b0}
-.srs-main.srs-scope{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:none;font-size:15px}
+.srs-main.srs-scope{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:none;font-size:15.5px}   /* the guides' body size */
 .srs-scope h1,.srs-scope h2,.srs-scope h3,.srs-scope .sec h4,.srs-scope .gloss-btn,.srs-scope .toc-title,
 .srs-scope table.spec>thead th,.srs-scope table.spec>tbody>tr>th{font-family:'Plus Jakarta Sans',system-ui,sans-serif}
 .srs-main .wrap{max-width:none;margin:0;gap:64px;zoom:1!important}
@@ -473,6 +481,11 @@ html{scroll-padding-top:126px}   /* a jump lands below the top bar and tabs */
 .srs-main .masthead nav.toc,.srs-main .doc-toc{display:none}
 .srs-main section.sec>h2{font-size:24px}
 .srs-main section.flow-sheet{padding-top:8px;border-top:1px solid #e6e8ec}
+/* The document starts closer under its title than one section is to the next. */
+.srs-main .masthead+section.sec{margin-top:-24px}
+/* The first FR follows the 3.3 heading: no divider, and not a whole section's gap away. */
+.srs-main section.sec:has(#frs)+section.flow-sheet{margin-top:-64px;padding-top:0;border-top:0}
+.srs-main section.sec:has(#frs)+section.flow-sheet>.flow-block>h4:first-child{margin-top:14px}
 /* The shell's floating extras give way to the layout. */
 .toc-bar,.page-badge,.zoom-ctl{display:none!important}
 /* The right column: the revision history button (the glossary is left off for now). */
@@ -757,7 +770,8 @@ body.rev-docked .layout{grid-template-columns:256px minmax(0,780px)}
     if(!words.length) return out;
     GUIDES.forEach(function(g){
       var all = function(t){ t = t.toLowerCase(); return words.every(function(w){ return t.indexOf(w) >= 0; }); };
-      if(all(g.t + ' ' + g.s)) out.push({t: g.t, sub: g.s, u: g.u, rank: all(g.t) ? 0 : 2});
+      // keywords: the words a reader may type that the guide's own words do not use
+      if(all(g.t + ' ' + g.s + ' ' + (g.k || ''))) out.push({t: g.t, sub: g.s, u: g.u, rank: all(g.t) ? 0 : 2});
       g.h.forEach(function(h){ if(all(h[0])) out.push({t: h[0], sub: g.t, u: g.u + '#' + h[1], rank: 1}); });
     });
     return out.sort(function(a, b){ return a.rank - b.rank; }).slice(0, 8);
@@ -1028,7 +1042,7 @@ apply();
 </div>
 <div class="otus-pop" id="otus-pop" hidden><p>Past chats appear here.</p></div></div>
 <div class="otus-body" id="otus-body">
-<div class="otus-qs"><button type="button" class="otus-q">How do I add a user and give them a keycard?</button><button type="button" class="otus-q">How do I set the hours a door unlocks on its own?</button><button type="button" class="otus-q">How do I give a visitor a temporary key?</button></div>
+<div class="otus-qs"><button type="button" class="otus-q">How do I add a user and give them a keycard?</button><button type="button" class="otus-q">How do I set the hours a door unlocks on its own?</button><button type="button" class="otus-q">How do I give a guest a temporary key?</button></div>
 </div>
 <form class="otus-ask" id="otus-form"><textarea id="otus-input" rows="2" placeholder="Ask, search, or explain…" aria-label="Ask Otus"></textarea>
 <div class="otus-foot"><span><kbd>Ctrl</kbd><kbd>I</kbd> to open or close</span><button type="submit" class="otus-send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button></div></form>
