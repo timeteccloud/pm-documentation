@@ -9,29 +9,6 @@ permission: Organization
 checked: live
 ---
 
-## Find a site, building or floor
-
-Find a location when you need to check it or change it. Sites opens on the first site in the site list.
-
-1. Go to **Sites**.
-2. In **Search sites, buildings, floors…**, above the site list, enter part of the name, for example `Level 8`.
-   *The site list shows only the locations whose name matches, with the site and building each one is in.*
-3. In the site list, select the site, building or floor. You can also click a building on its site's map, or a floor's slab in its building's drawing.
-
-   | You select | The right of the page shows |
-   | --- | --- |
-   | A site | The counts **Buildings**, **Doors**, **Devices** and **Users**, a map with the site's buildings, and a **Details** panel with the address, access methods, created date and coordinates |
-   | A building | The counts **Floors**, **Doors**, **Devices** and **Users**, a drawing with one slab per floor, and a **Details** panel with the address, the Wi-Fi allow-list (while **WiFi Networks** is on in **Settings › Mobile Restriction**), the created date, the coordinates and the geofence radius |
-   | A floor | The counts **Doors**, **Devices**, **Users** and **Emergency exits**, and the floor plan with a pin for each door placed on it. Click a pin to see the door's device, **Auto lock delay**, schedules and access levels |
-
-4. (Optional) To open the **Doors / Access Levels**, **Devices** or **Users** page, click that count. The page lists every door, device or user, not only those at this location. A count of 0 cannot be clicked.
-
-### Troubleshooting
-
-**I can't see the Details panel**
-- **Cause:** The panel was hidden with its **Hide** icon, or the building has no floors yet. A building without floors shows no drawing and no **Details** panel.
-- **Solution:** Click the **Show details** icon at the top right of the map. For a building without floors, add its floors. See [Manage the floors of a building](set-up-floors-and-floor-plans.html#manage-the-floors-of-a-building).
-
 ## Add a site
 
 Add a site for each location your organisation controls. Buildings, floors and doors all go under a site.
