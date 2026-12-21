@@ -13,7 +13,7 @@ checked: live
 
 Add a site for each of your locations. Buildings, floors and doors all go under a site.
 
-1. Go to **Sites**, then click **Add Site**. With no sites yet, click **Add your first site** instead.
+1. Go to **Sites**, then click **Add Site**.
 2. In the **Add Site** dialog:
    1. In **Site Name**, enter the location's name, for example `KL HQ — Menara TechHub`.
    2. (Optional) To fill in the address and map pin, enter at least three characters in **Search address**, then select the matching address. Or enter the address, **Latitude** and **Longitude** yourself: both coordinates or neither.
