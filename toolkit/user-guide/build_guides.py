@@ -689,22 +689,34 @@ def blocks(lines):
             i += 1
             continue
         if m:
-            alt, src = m.groups()
-            size = ''
-            if not (HERE / src).exists():
-                warnings.append(f'missing screenshot: {src}')
+            # Shots on back-to-back lines are one sequence: side by side, each
+            # in its own frame, with an arrow between them.
+            shots = [m.groups()]
+            while i + 1 < len(lines) and IMG_RE.match(lines[i + 1].strip()):
+                i += 1
+                shots.append(IMG_RE.match(lines[i].strip()).groups())
+            imgs = []
+            for alt, src in shots:
+                size = ''
+                if not (HERE / src).exists():
+                    warnings.append(f'missing screenshot: {src}')
+                else:
+                    # Shots are captured at 2x; show them at their on-screen
+                    # size, never stretched to fill the column.
+                    try:
+                        from PIL import Image
+                        w, h = Image.open(HERE / src).size
+                        size = f' width="{w // 2}" height="{h // 2}"'
+                    except ImportError:
+                        pass
+                # No caption: the step above already says what the shot shows. The
+                # alt text stays, for screen readers.
+                imgs.append(f'<img src="{html.escape(src)}"{size} alt="{html.escape(alt)}">')
+            if len(imgs) == 1:
+                out.append(f'<figure>{imgs[0]}</figure>')
             else:
-                # Shots are captured at 2x; show them at their on-screen
-                # size, never stretched to fill the column.
-                try:
-                    from PIL import Image
-                    w, h = Image.open(HERE / src).size
-                    size = f' width="{w // 2}" height="{h // 2}"'
-                except ImportError:
-                    pass
-            # No caption: the step above already says what the shot shows. The
-            # alt text stays, for screen readers.
-            out.append(f'<figure><img src="{html.escape(src)}"{size} alt="{html.escape(alt)}"></figure>')
+                arrow = f'<span class="then" aria-hidden="true">{icon("chevron-right")}</span>'
+                out.append(f'<figure class="sequence">{arrow.join(imgs)}</figure>')
             i += 1
             continue
 

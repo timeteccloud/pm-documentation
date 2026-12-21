@@ -111,6 +111,10 @@ are not shown on the page.
   control marked.
 - Shown at half its pixel width, its real on-screen size (shots are captured
   at 2x), never stretched.
+- Shots on back-to-back lines, with no blank line between them, show side by
+  side in the order written, each in its own frame, with an arrow between
+  them: for one page that hands over to the next, such as the SSO hand-over to
+  the identity provider's sign-in page. Never draw two pages into one file.
 - `[Screenshot: what it will show]` on its own line is a placeholder for a shot
   not captured yet. It is a build warning, and never left in a guide that is
   handed over.

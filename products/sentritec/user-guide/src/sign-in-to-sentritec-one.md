@@ -127,7 +127,8 @@ Use this way when your organisation has set up SSO. The button names your organi
 3. Click **Continue**.
    *The **How would you like to sign in?** page opens. If your organisation requires SSO, the **Taking you to your organization's sign-in** page appears instead and opens your organisation's sign-in page.*
 
-   ![The Taking you to your organization's sign-in page, then the organisation's Microsoft sign-in page](ui/sign-in-to-sentritec-one/03-taking-you-to-microsoft-sign-in.webp)
+   ![The Taking you to your organization's sign-in page](ui/sign-in-to-sentritec-one/03-taking-you-to-sign-in.webp)
+   ![The organisation's Microsoft sign-in page that opens next](ui/sign-in-to-sentritec-one/03-microsoft-sign-in.webp)
 4. Click the **Continue with** button.
 
    ![The How would you like to sign in? page, with Continue with Microsoft marked](ui/sign-in-to-sentritec-one/04-continue-with-sso.webp)
