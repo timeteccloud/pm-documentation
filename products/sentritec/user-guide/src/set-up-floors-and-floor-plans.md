@@ -35,20 +35,7 @@ Manage a building's floors when you rename them, add or delete a floor, put them
 
 4. Click **Save**.
 
-## Edit a floor
-
-Edit one floor when you need to rename it, change its tag, or upload, replace or remove its floor plan.
-
-1. Go to **Sites**, then select the building and its floor, for example **Tower A** and **Level 8 — HR & People Ops**.
-2. Click the **More actions** icon (the three dots), at the top right of the floor, then click **Edit floor**.
-
-   ![The Edit floor dialog for Level 8 — HR & People Ops, with its tag and floor plan](ui/manage-sites-buildings-and-floors/edit-a-floor/03-edit-floor-dialog.webp)
-
-3. In the **Edit floor** dialog, change the fields you need:
-   - **Floor name**
-   - **Tag**: up to 4 characters, for example `L8`.
-   - **Floor plan**: with no plan, click the area and select a PNG, JPG or WEBP image. With a plan, point at it, then click **Replace** or **Remove**.
-4. Click **Save**.
+To change one floor only, select it in the site list, then click **More actions › Edit floor**. The fields are the same as its card here.
 
 ## Place doors on a floor plan
 
