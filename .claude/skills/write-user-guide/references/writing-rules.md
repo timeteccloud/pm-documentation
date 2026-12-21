@@ -173,9 +173,10 @@ One verb per kind of control:
   **Use:** `Click **Create**.` then `*Floors Level 1 to Level 12 are created.*`
   **Not:** `Click **Create**.` then `*The message **P1V100AB00125 activated and added to your account** appears, and the device appears in the list.*`
 - When a button needs something first, say what the input must be, not that
-  the button stays greyed out until then. Keep "greyed out" for a
-  Troubleshooting entry, where the reader is looking at it.
-  **Use:** `… then click **Set password & continue**. The password must meet every rule under **Password must contain**.`
+  the button stays greyed out until then. When the screen already lists what
+  it needs, such as the rules a password must meet, say nothing. Keep
+  "greyed out" for a Troubleshooting entry, where the reader is looking at it.
+  **Use:** `Click **Create**. At least one date and one door must be selected.`
   **Not:** `… then click **Set password & continue**. **Set password & continue** stays greyed out until the password meets every rule under **Password must contain**.`
 - Name what opens, appears or changes: "*The Edit role dialog opens.*"
 - A status is written with what it means for the reader:
