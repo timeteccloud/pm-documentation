@@ -155,7 +155,9 @@ Reset your password when you cannot remember it. Sentritec One emails a link to 
 5. In **Email address**, enter your email.
 6. Click **Send reset link**.
    *Any reset link you asked for earlier stops working.*
-7. In your inbox, open the email **Sentritec Suite — Password Reset Request**, then click **Reset Password**.
+7. In your inbox, open the password reset email and click **Reset Password**.
+
+   ![The Reset Password email, with its Reset Password button](ui/sign-in-to-sentritec-one/07-reset-password-email.webp)
    *The **Set new password** page opens.*
 8. In **New password**, enter your new password. Under **Password must contain**, each rule turns green when the password meets it:
    - 8 to 128 characters
