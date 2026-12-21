@@ -51,7 +51,7 @@ Start a roll call in an emergency or a drill. The admins on the template are not
 
 ### Mark people safe
 
-Mark a person safe when you have seen them at the assembly point, or they have told you they are safe. People who badge at a Muster Point Reader become **Safe** without you. The page updates every few seconds while the roll call runs.
+Mark a person safe when you have seen them at the assembly point, or they have told you they are safe. People who badge at a Muster Point Reader become **Safe** without being marked. The page updates every few seconds while the roll call runs.
 
 1. Go to **Reports › Roll Call**, then click the roll call's row. Its **Status** is **Running**.
    *The Roll Call Details page opens. The card on the left counts the people who are **Safe** and **Unknown**. The list shows everyone on the roll call, **Unknown** first.*

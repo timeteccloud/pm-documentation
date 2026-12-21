@@ -12,7 +12,7 @@ SCIM allows your identity provider to add users to Sentritec One, keep their nam
 
 ## Connect your identity provider
 
-Connect SCIM so your identity provider adds, changes and removes your users in Sentritec One. You send your IT team two values from Sentritec One, and they paste them into the identity provider.
+Connect SCIM so your identity provider adds, changes and removes users in Sentritec One. Send your IT team two values from Sentritec One, and they paste them into the identity provider.
 
 > **Important:** Prerequisites:
 > - Your admin role must include **Refresh SCIM Token**, under **Settings**. Otherwise **Generate Token** is greyed out.
@@ -44,7 +44,7 @@ Where your IT team pastes the two values, as **Where to configure this in your I
 **Edit does not appear on the card**
 
 - **Cause:** Your admin role includes neither **Edit** on **SCIM Provisioning** nor **Refresh SCIM Token**, under **Settings**.
-- **Solution:** Ask your Full Access Admin to give your role the permission you need.
+- **Solution:** Ask a Full Access Admin to give your role the permission you need.
 
 ## Limit SCIM to your email domains
 

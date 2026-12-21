@@ -31,7 +31,7 @@ Manage a building's floors when you rename them, add or delete a floor, put them
 
    ![The Manage floors dialog for Tower A, with Level 12 renamed Level 12 — Finance & Legal](ui/manage-sites-buildings-and-floors/manage-the-floors-of-a-building/04-manage-floors-dialog.webp)
 
-> **Warning:** A floor you delete here is deleted when you click **Save**, together with its floor plan. No dialog asks you to confirm and you cannot undo it. The floor's doors are not deleted: they become unassigned.
+> **Warning:** A floor you delete here is deleted when you click **Save**, together with its floor plan. No dialog asks for confirmation, and it cannot be undone. The floor's doors are not deleted: they become unassigned.
 
 4. Click **Save**.
 

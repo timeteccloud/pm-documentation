@@ -122,7 +122,7 @@ Add a building for each structure at a site. Sentritec One creates the building'
 
 **Geofence radius, Latitude and Longitude are greyed out**
 - **Cause:** Your role does not include **Configure Geofencing**. The dialog reads **Changing the geofence needs Edit on Mobile Restriction and the Configure Geofencing permission.**
-- **Solution:** Ask your Full Access Admin to add Edit on **Mobile Restriction** and **Configure Geofencing** to your role, or to set the geofence for you.
+- **Solution:** Ask a Full Access Admin to add Edit on **Mobile Restriction** and **Configure Geofencing** to your role, or to set the geofence for you.
 
 **I can't see Wi-Fi restriction**
 - **Cause:** **WiFi Networks** is turned off in **Settings › Mobile Restriction**.

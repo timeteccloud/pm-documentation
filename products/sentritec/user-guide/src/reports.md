@@ -106,7 +106,7 @@ Download a report again when you need the same file, for example for another per
 
 ### Run a report again
 
-Run a report again when you need it with newer data. Its module, report type, name, filters and dates are filled in for you, so you can change only what you need.
+Run a report again when you need it with newer data. Its module, report type, name, filters and dates are already filled in, so change only what needs changing.
 
 > **Important:** Prerequisites:
 > - Your role must include **Edit** on **Reports**, under **Reports**. Without it, the **More actions** icon does not appear.

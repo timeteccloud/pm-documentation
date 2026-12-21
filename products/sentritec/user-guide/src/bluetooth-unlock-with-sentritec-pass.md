@@ -9,7 +9,7 @@ hatnote: Want to unlock a door from wherever you are? See [Unlock a Door Remotel
 checked: live
 ---
 
-With **Bluetooth Unlock**, your phone unlocks a door when you reach its reader, without tapping anything. Your keycard, PIN or face keep working at the reader as before.
+With **Bluetooth Unlock**, your phone unlocks a door when you reach its reader, without tapping anything. A keycard, PIN or face still works at the reader as before.
 
 ## Unlock a door with Bluetooth Unlock
 
@@ -53,7 +53,7 @@ Use Bluetooth Unlock when you are at the door. Each door's reader is set to be t
 
 ## Turn Bluetooth unlock off on your phone
 
-Turn off **Bluetooth Access** when you do not want your phone to unlock doors as you pass them. You can still unlock doors with the padlock. Turn it back on the same way.
+Turn off **Bluetooth Access** to stop your phone unlocking doors as you pass them. The padlock still unlocks doors. Turn it back on the same way.
 
 1. Tap the grid icon at the bottom right of the screen.
 2. Under **Configuration**, turn off **Bluetooth Access**.

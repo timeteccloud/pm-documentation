@@ -18,7 +18,7 @@ Activate a lockdown during an incident, to lock the scenario's doors. Release it
 > **Important:** Prerequisites:
 > - A lockdown scenario must exist. See [Create a lockdown scenario](prepare-for-an-incident.html#create-a-lockdown-scenario).
 > - Your admin role must include **Activate / Release Lockdown**, under **Doors / Access Levels**. Otherwise **Activate**, **Release** and the **Lockdown** icon do not appear.
-> - To activate a scenario, you must be in one of its **Can activate lockdown** groups. To release it, you must be in one of its **Can deactivate lockdown** groups. You are in a group when the user your admin account belongs to is a member of it.
+> - To activate a scenario, you must be in one of its **Can activate lockdown** groups. To release it, you must be in one of its **Can deactivate lockdown** groups. An admin is in a group when the user their admin account belongs to is a member of it.
 
 > **Warning:** Only one lockdown is active at a time. Activating a scenario while another is active releases the other, with no separate dialog. You must also be in a **Can deactivate lockdown** group of the active one. A door whose reader is **Offline** locks only when its reader is back online.
 

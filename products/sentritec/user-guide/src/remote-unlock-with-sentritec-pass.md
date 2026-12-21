@@ -9,7 +9,7 @@ hatnote: Want your phone to unlock a door as you reach it? See [Unlock a Door wi
 checked: live
 ---
 
-With **Remote Unlock**, you tap a door's padlock in Sentritec Pass to unlock it from wherever you are. Your keycard, PIN or face keep working at the reader as before.
+With **Remote Unlock**, you tap a door's padlock in Sentritec Pass to unlock it from wherever you are. A keycard, PIN or face still works at the reader as before.
 
 ## Unlock a door with Remote Unlock
 
@@ -18,7 +18,7 @@ Unlock a door remotely when you are not at it, for example to let a guest in. Th
 > **Important:** Prerequisites:
 > - Your admin must have turned on **Remote Unlock** for you and for the door.
 > - The door's reader must be online. An offline door shows **Offline** under its name, and its padlock is greyed out.
-> - Your organisation may allow you to unlock a building's doors only near the building, or only on its Wi-Fi. Then Sentritec Pass must be allowed to use your phone's location, and your phone must be on the building's Wi-Fi.
+> - Your organisation may allow you to unlock a building's doors only near the building, or only on its Wi-Fi. Then Sentritec Pass must be allowed to use the phone's location, and the phone must be on the building's Wi-Fi.
 
 1. Tap the house icon at the bottom of the screen.
    *Sentritec Pass lists the doors you have access to, by floor. Doors that are on no floor are listed under **Other**. They cannot be unlocked by phone until your admin places them on a floor.*
@@ -36,7 +36,7 @@ Unlock a door remotely when you are not at it, for example to let a guest in. Th
   - **Remote unlock is not enabled for this door.**
   - **You do not have access to this door.**
   - **Your door access is not active.**
-- **Solution:** Ask your admin to check your access to the door. Until then, use your keycard, PIN or face at the reader.
+- **Solution:** Ask your admin to check your access to the door. Until then, use a keycard, PIN or face at the reader.
 
 **The Access Restricted dialog says how near the building I must be, or asks for location**
 - **Cause:** Your organisation allows you to unlock the building's doors only near the building. The message is one of these:

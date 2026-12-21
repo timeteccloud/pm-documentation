@@ -14,13 +14,13 @@ There are three ways to sign in to Sentritec One:
 - [Password](#sign-in-with-password)
 - [SSO](#sign-in-with-sso)
 
-After you enter your email, the **How would you like to sign in?** page shows only the ways your account can use.
+After you enter your email, the **How would you like to sign in?** page shows only the ways the account can use.
 
 > **Note:** If you came from a link, such as a report download in a scheduled report email, the link's page opens, not the **Dashboard**.
 
 > **Important:** Prerequisites:
-> - You must have a Sentritec One admin account. If you do not have one, ask your Full Access Admin to add you, then [activate it](#activate-your-admin-account).
-> - To sign in with a link or reset your password, you must be able to open your work email inbox.
+> - You must have a Sentritec One admin account. Without one, ask a Full Access Admin to add you, then [activate it](#activate-your-admin-account).
+> - To sign in with a link or reset the password, you must be able to open your work email inbox.
 
 ## Activate your admin account
 
@@ -45,7 +45,7 @@ When a Full Access Admin adds you as an admin, Sentritec One emails an invitatio
 
 ## Sign in with an email link
 
-Use this way when you do not want to type a password. Sentritec One emails you a link that signs you in. The link stops working after 15 minutes, and it works only once.
+Use this way when you do not want to type a password. Sentritec One emails a link that signs you in. The link stops working after 15 minutes, and it works only once.
 
 1. Open Sentritec One in your web browser.
    *The **Get started** page opens.*
@@ -80,7 +80,7 @@ Use this way when you do not want to type a password. Sentritec One emails you a
 
 **A page asks me to download Sentritec Pass**
 - **Cause:** You are a user but not an admin, so you sign in to the Sentritec Pass app, not Sentritec One.
-- **Solution:** Use the Sentritec Pass app. If you need Sentritec One, ask your Full Access Admin to add you as an admin.
+- **Solution:** Use the Sentritec Pass app. If you need Sentritec One, ask a Full Access Admin to add you as an admin.
 
 ## Sign in with password
 
@@ -94,7 +94,7 @@ Use this way when you have set a Sentritec One password. **Use my password** app
 4. Click **Use my password**.
    *The **Welcome back** page opens.*
 5. In **Password**, enter your password. To see what you typed, click the eye icon at the right end of the field.
-6. (Optional) Check **Keep me signed in on this device**. Unchecked, Sentritec One signs you out after 14 days. Checked, you stay signed in for up to one year while you keep using it.
+6. (Optional) Check **Keep me signed in on this device**. Unchecked, Sentritec One signs you out after 14 days. Checked, the sign-in lasts up to one year while you keep using it.
 7. Click **Sign in**.
    *The **Dashboard** opens.*
 
@@ -118,7 +118,7 @@ Use this way when you have set a Sentritec One password. **Use my password** app
 
 ## Sign in with SSO
 
-Use this way when your organisation has set up SSO and added you through SCIM or Directory Sync. People added in Sentritec One get no **Continue with** button. The button names your organisation's sign-in service, for example **Continue with Microsoft**, **Continue with Google** or **Continue with Okta**.
+Use this way when your organisation has set up SSO and added you through SCIM or Directory Sync. People added in Sentritec One get no **Continue with** button. The button names the organisation's sign-in service, for example **Continue with Microsoft**, **Continue with Google** or **Continue with Okta**.
 
 1. Open Sentritec One in your web browser.
    *The **Get started** page opens.*
@@ -145,7 +145,7 @@ To change organisation once signed in, click the **Switch profile** icon at the 
 
 ## Reset your password
 
-Reset your password when you cannot remember it. Sentritec One emails you a link to set a new one. The link stops working after 15 minutes, and it works only once.
+Reset your password when you cannot remember it. Sentritec One emails a link to set a new one. The link stops working after 15 minutes, and it works only once.
 
 1. Open Sentritec One in your web browser.
    *The **Get started** page opens.*

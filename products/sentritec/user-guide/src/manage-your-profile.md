@@ -7,17 +7,17 @@ summary: Check and change your own account details, and set or change the passwo
 checked: live
 ---
 
-Your profile is the **My Profile** page, where you change your own account details and password.
+Your profile is the **My Profile** page. Change your own account details and password there.
 
-> **Important:** You need to be signed in to Sentritec One. See [Sign In to Sentritec One](sign-in-to-sentritec-one.html). If you do not have an account, ask your Full Access Admin to add you.
+> **Important:** You need to be signed in to Sentritec One. See [Sign In to Sentritec One](sign-in-to-sentritec-one.html). Without an account, ask a Full Access Admin to add you.
 
 ## Your account
 
 ### Change your account details
 
-Change your details when your name or work email changes. A new email is the one you sign in with from then on.
+Change your details when your name or work email changes. From then on, sign in with the new email.
 
-> **Important:** **Organisation** is your organisation's name, not only yours. Changing it renames your organisation for every admin, and in the top bar.
+> **Important:** **Organisation** is your organisation's name, not only yours. Changing it renames the organisation for every admin, and in the top bar.
 
 1. At the top right of any page, click your name, then click **My Profile**.
 2. On the **Account Details** card, click **Edit**.
@@ -40,17 +40,17 @@ The **Account Details** card shows:
 #### Troubleshooting
 
 **My admin role is not the one I need**
-- **Cause:** Your Full Access Admin gives you your admin role.
+- **Cause:** A Full Access Admin gives you your admin role.
 - **Solution:** Ask your Full Access Admin to change your admin role.
 
 ## Manage your password
 
 ### Change your password
 
-Change your password when you think someone else knows it, or when you want a new one.
+Change your password when you think someone else knows it, or to get a new one.
 
 > **Important:** Prerequisites:
-> - You must know your current password. If you have forgotten it, sign out and follow [Reset your password](sign-in-to-sentritec-one.html#reset-your-password).
+> - You must know the current password. If you have forgotten it, sign out and follow [Reset your password](sign-in-to-sentritec-one.html#reset-your-password).
 
 1. At the top right of any page, click your name, then click **My Profile**.
 2. Under **Security**:
@@ -76,7 +76,7 @@ Change your password when you think someone else knows it, or when you want a ne
 
 ### Set a password
 
-Set a password if you have always signed in with an email link or with SSO. You can then also sign in with your password. Until you set one, **Set password** appears beside **My Profile** in the menu under your name.
+Set a password if you have always signed in with an email link or with SSO. The password then becomes another way to sign in. Until one is set, **Set password** appears beside **My Profile** in the menu under your name.
 
 1. At the top right of any page, click your name, then click **My Profile**.
 2. Under **Security**, in the **Set Password** part:

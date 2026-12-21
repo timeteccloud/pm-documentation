@@ -16,7 +16,7 @@ Set up SSO with Okta so people sign in to Sentritec One and the Sentritec Pass a
 
 ## In Okta
 
-Your IT team does these steps. Send them this section, or follow it yourself if you manage Okta.
+Your IT team does these steps. Send them this section, or follow it if you manage Okta.
 
 Okta needs two apps for Sentritec One: a **Web Application** for Sentritec One and a **Native Application** for the Sentritec Pass app.
 

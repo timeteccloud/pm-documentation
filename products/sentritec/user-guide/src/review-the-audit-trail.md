@@ -54,7 +54,7 @@ When a change added or removed many items in a list, its row shows **View all**.
 
 ### Export the audit trail
 
-Export the audit trail when you need the record outside Sentritec One, for example to keep it or to share it with an auditor. The file holds every event in the date range that matches your filters, not only the page you see.
+Export the audit trail when you need the record outside Sentritec One, for example to keep it or to share it with an auditor. The file holds every event in the date range that matches the filters, not only the page on screen.
 
 1. Go to **Reports › Audit Trail**.
 2. Set the date range and the filters for the events you need. See [Find an event](#find-an-event).

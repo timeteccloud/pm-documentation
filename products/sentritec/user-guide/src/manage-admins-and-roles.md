@@ -94,7 +94,7 @@ A detail the role cannot see shows as •••.
 
 ### Edit a role
 
-Edit a role when the job it is for changes. The change applies to every admin who holds the role. You can edit **Manager**, **Site Admin**, **Auditor** and the roles your organisation created, but not your own role.
+Edit a role when the job it is for changes. The change applies to every admin who holds the role. You can edit **Manager**, **Site Admin**, **Auditor** and the roles the organisation created, but not your own role.
 
 1. Go to **Settings › Admins & Roles › Roles & Permissions**.
 2. On the role's row, click the **More actions** icon (three dots), then click **Edit role**.
@@ -121,7 +121,7 @@ Change who holds a role from the role itself when several people move at once. T
 
 ### Delete a role
 
-Delete a role your organisation no longer uses. You can delete only the roles your organisation created, and not your own role. **Full Access Admin**, **Manager**, **Site Admin** and **Auditor** cannot be deleted.
+Delete a role your organisation no longer uses. Only the roles the organisation created can be deleted, and not your own role. **Full Access Admin**, **Manager**, **Site Admin** and **Auditor** cannot be deleted.
 
 > **Warning:** A deleted role cannot be restored. If you revoke the portal access of the admins who hold it, they can no longer sign in to Sentritec One.
 
