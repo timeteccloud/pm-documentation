@@ -33,13 +33,17 @@ house style.
 - When the reader can do something more than one way, list the ways, each
   linked to its section. Don't narrate them as a sequence.
 - Name each way in the fewest words that tell it apart, with no word that
-  every item repeats.
+  every item repeats. In a step's "Do one of the following", each way starts
+  "To use …" or "To …" and the way, nothing more.
 
 **Use:** `There are three ways to sign in:` followed by a linked list.
 **Not:** `After you enter your email, you sign in with a link or with your password. You can also sign in with Google.`
 
 **Use:** `- [Email link](…)` · `- [Password](…)` · `- [SSO](…)`
 **Not:** `- [With a link sent to your work email](…)` · `- [Your password](…)` · `- [Your organisation's single sign-on](…)`
+
+**Use:** `- To use an email link or SSO, click **Skip for now**. Set a password later from [your profile](…).`
+**Not:** `- To sign in with an email link or SSO instead, click **Skip for now**. You can set a password later from your profile.`
 
 ## Every step has a source
 
@@ -165,6 +169,11 @@ One verb per kind of control:
   must act on it or wait for it.
   **Use:** `Click **Create**.` then `*Floors Level 1 to Level 12 are created.*`
   **Not:** `Click **Create**.` then `*The message **P1V100AB00125 activated and added to your account** appears, and the device appears in the list.*`
+- When a button needs something first, say what the input must be, not that
+  the button stays greyed out until then. Keep "greyed out" for a
+  Troubleshooting entry, where the reader is looking at it.
+  **Use:** `… then click **Set password & continue**. The password must meet every rule under **Password must contain**.`
+  **Not:** `… then click **Set password & continue**. **Set password & continue** stays greyed out until the password meets every rule under **Password must contain**.`
 - Name what opens, appears or changes: "*The Edit role dialog opens.*"
 - A status is written with what it means for the reader:
   "*Ali's status changes to Inactive. He can no longer open doors.*"

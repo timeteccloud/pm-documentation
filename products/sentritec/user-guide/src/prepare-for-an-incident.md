@@ -35,7 +35,7 @@ Create a lockdown scenario before an incident, so nobody has to decide during on
       During a lockdown, the scenario's doors refuse every card, face and PIN, guests' temporary keys and the push button. Members of the **Can unlock doors** groups can still open the doors their access level gives them. They can also open those doors during **Locked** door-schedule hours, whether or not the lockdown is active.
 
    ![The Create Lockdown Scenario dialog for Finance Floor Lockdown, with its emergency message and Finance & Legal Entrance checked](ui/manage-doors-and-access-levels/create-a-lockdown-scenario/04-create-lockdown-scenario.webp)
-3. Click **Create**. It is greyed out until **Can activate lockdown** and **Can deactivate lockdown** each have a group.
+3. Click **Create**. **Can activate lockdown** and **Can deactivate lockdown** must each have a group.
    *The scenario is not active until you activate it.*
 
 ### Troubleshooting

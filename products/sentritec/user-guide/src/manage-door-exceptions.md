@@ -35,7 +35,7 @@ Create a door exception for a public holiday, a renovation or an open day. On ea
    4. Click **Apply to doors**, then check each door the exception applies to. Check a site, building or floor to check every door in it.
 
    ![The New Door Exception dialog for Year-End Audit on Saturday 19 December: Card + PIN from 9 AM to 5 PM and Locked for the rest of the day, applied to one door](ui/manage-schedules/create-a-door-exception/04-new-door-exception.webp)
-3. Click **Create**. It is greyed out until at least one date and one door are selected.
+3. Click **Create**. At least one date and one door must be selected.
 
 ### Troubleshooting
 
