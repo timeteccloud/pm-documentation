@@ -14,8 +14,6 @@ There are three ways to sign in to Sentritec One:
 - [Password](#sign-in-with-password)
 - [SSO](#sign-in-with-sso)
 
-Only the ways your account can use appear.
-
 > **Important:** Prerequisites:
 > - You must have a Sentritec One admin account. Without one, ask a Full Access Admin to add you, then [activate it](#activate-your-admin-account).
 > - To sign in with a link or reset the password, you must be able to open your work email inbox.
