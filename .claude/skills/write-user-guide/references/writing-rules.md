@@ -25,7 +25,7 @@ house style.
 **Use:** `Click **Save**.`
 **Not:** `Simply click on the Save button and you're done!`
 
-**Use:** `When a Full Access Admin adds you as an admin, Sentritec One emails an invitation. Activate the account from that email before the first sign-in.`
+**Use:** `You will receive an email invitation once a Full Access Admin adds you as an admin. Activate the account from that email before the first sign-in.`
 **Not:** `When your Full Access Admin adds you as an admin, Sentritec One emails you an invitation. Activate your account from it before you sign in for the first time.`
 
 ## Choices
