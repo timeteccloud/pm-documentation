@@ -23,7 +23,7 @@ Add a site for each of your locations. Buildings, floors and doors all go under 
       ![Typing KLC in Search address: after three characters, matching addresses appear; selecting KLCC fills in the address, latitude and longitude](ui/manage-sites-buildings-and-floors/add-a-site/02-search-address.gif)
 
    3. (Optional) If the pin is not on your building, drag it to the right place on the map.
-      *The address fields change to match the new place.*
+      *The latitude and longitude change to match the new place.*
 
    ![The Add Site dialog filled in for KL HQ — Menara TechHub](ui/manage-sites-buildings-and-floors/add-a-site/02-add-site-dialog.webp)
 3. Click **Create**.
