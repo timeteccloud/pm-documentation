@@ -51,12 +51,14 @@ user_guide_sections:
 # user_guide_list: checked
 
 # Optional. The top bar on every guide page and on the docs hub: logo (a file in the product
-# folder), label (text beside the logo, optional),
+# folder), label (text beside the logo, optional), home (the product's website, which the
+# logo opens; without it, the logo opens the docs hub),
 # login (the portal's sign-in page), ask (the assistant's link), support (an
 # email address or a web address; a Contact support button).
 # A button shows only when its link is set.
 # user_guide_header:
 #   logo: _assets/brand/<product>.svg
+#   home: https://…
 #   login: https://…
 #   ask: https://…
 #   support: support@<product>.io

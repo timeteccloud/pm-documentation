@@ -8,7 +8,8 @@ the notifications that module sends.
 Reads products/<product>/notifications/notifications.json and writes one page
 per module beside it (notifications/<module>.html), in the product's theme
 colour (theme: brand in product.yml), and the same list as an Excel file
-(notifications/<module>.xlsx) that the page's Export to Excel button downloads. It also writes the hub's entries for
+(notifications/<module>.xlsx), and every module in one (notifications/all-modules.xlsx),
+which the page's Export to Excel menu downloads. It also writes the hub's entries for
 these pages (between the "Notifications" and "Others" comments in index.html),
 so the hub's sidebar lists the modules. Never edit the pages or those entries
 by hand: change the JSON and rebuild.
@@ -27,12 +28,16 @@ Each entry:
   recipient  who receives it
   channels   each named as the product names it; the word in the name sets its
              colour: "email", "push", "bell" or "banner" (Sentritec: "Email",
-             "Sentritec Pass push", "Banner in Sentritec One")
+             "App push", "Admin Banner")
   title      title or email subject, letter for letter as the source has it
   message    body text, letter for letter (may be shortened with …)
   mailer     "mailers/<file>.html" when an email template exists
   status     "Built", "Specified" or "Deprecated"
   source     where it is defined (file and line), for whoever maintains it
+  by_channel when the channels word it differently: one {channels, title,
+             message, mailer} per wording, in place of those four fields,
+             with its own recipient when the channels reach different people.
+             Each gets its own row under the entry's one id.
 """
 import datetime
 import html
@@ -47,7 +52,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from product import Product  # noqa: E402
 
 # A channel's colour comes from the kind of channel its name says, so each
-# product names its channels its own way ("Sentritec Pass push").
+# product names its channels its own way ("Admin Banner").
 CHANNEL_KINDS = ('email', 'push', 'bell', 'banner')
 
 
@@ -108,11 +113,24 @@ h1{font-size:30px;line-height:1.2;margin:0 0 8px;letter-spacing:-.01em}
 table{border-collapse:collapse;width:100%;min-width:900px;font-size:13.5px}
 thead th{background:var(--soft);text-align:left;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding:10px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
 tbody td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
-tbody tr:last-child td{border-bottom:0}
+tbody:last-child tr:last-child td{border-bottom:0}
+tbody.one td.split{border-left:0}
+.tools{display:flex;gap:8px}
+.xmenu{position:relative}
+.xmenu summary{list-style:none;cursor:pointer}.xmenu summary::-webkit-details-marker{display:none}
+.xmenu .down{width:14px;height:14px;margin-left:2px}
+.menu{position:absolute;right:0;top:calc(100% + 6px);z-index:5;min-width:240px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(16,24,40,.1);padding:6px}
+.menu a{display:block;padding:8px 10px;border-radius:7px;color:var(--ink);text-decoration:none;font-size:13px;font-weight:500}
+.menu a:hover{background:var(--brand-soft)}
+.menu a span{display:block;color:var(--muted);font-weight:400;font-size:12px;margin-top:1px}
+.pick{cursor:pointer;padding-right:30px;appearance:none;-webkit-appearance:none;
+background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235d6472' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 9px center/14px;font-family:inherit}
+td.split{border-left:1px solid var(--line)}
 td.id{white-space:nowrap;color:var(--muted);font-variant-numeric:tabular-nums}
 td.event b{display:block;font-weight:600}
 td.msg .t{font-weight:600}
 td.msg .m{color:var(--muted);margin-top:2px}
+td.msg .m.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .ch{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:600;margin:0 4px 4px 0;white-space:nowrap}
 .ch-email{background:#e8f0fb;color:#1d4f91}.ch-push{background:#ede9fe;color:#5b21b6}
 .ch-bell{background:#fef3c7;color:#92400e}.ch-banner{background:#fde2e0;color:#9f2a15}
@@ -153,6 +171,43 @@ document.addEventListener('click',function(e){
 """
 
 
+# The channel filter: keeps the rows that use the chosen channel. The cells a
+# notification's rows share (data-span) move to its first kept row and span
+# only the kept rows; a notification with no kept row is hidden.
+FILTER_JS = """
+(function(){
+  var pick=document.querySelector('.pick');if(!pick)return;
+  pick.addEventListener('change',function(){
+    var ch=pick.value;
+    document.querySelectorAll('tbody').forEach(function(tb){
+      var rows=[].slice.call(tb.rows),kept=rows.filter(function(r){
+        return !ch||r.getAttribute('data-ch').split('|').indexOf(ch)>=0;});
+      rows.forEach(function(r){r.hidden=kept.indexOf(r)<0;});
+      tb.hidden=!kept.length;
+      var shared=tb.querySelectorAll('td[data-span]');
+      if(!kept.length||!shared.length)return;
+      for(var i=shared.length-1;i>=0;i--)kept[0].insertBefore(shared[i],kept[0].firstChild);
+      shared.forEach(function(c){c.rowSpan=kept.length;});
+      tb.classList.toggle('one',kept.length==1);
+    });
+  });
+})();
+"""
+
+
+# Lucide's chevron-down, for the Export to Excel menu.
+DOWN_ICON = ('<svg class="down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+             'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>')
+
+# The Export to Excel menu closes after a choice and on a click elsewhere.
+MENU_JS = """
+document.addEventListener('click',function(e){
+  var m=document.querySelector('.xmenu');if(!m)return;
+  if(!m.contains(e.target)||e.target.closest('.menu a'))m.removeAttribute('open');
+});
+"""
+
+
 # Lucide's sheet icon, for Export to Excel.
 XL_ICON = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
            'stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/>'
@@ -162,35 +217,51 @@ EXCEL_COLUMNS = [('ID', 12), ('Event', 34), ('Recipient', 24), ('Channel', 24), 
                  ('Message', 60), ('Email template', 24)]
 
 
+def wordings(n):
+    """The entry once per wording: as it is, or once per by_channel item."""
+    return [{**n, **v} for v in n['by_channel']] if n.get('by_channel') else [n]
+
+
+def channels_of(n):
+    return [c for w in wordings(n) for c in w.get('channels') or []]
+
+
 def excel_rows(items):
     """The table's rows for Excel, in the page's order."""
     return [[n['id'], n.get('event') or '', n.get('recipient') or '', ', '.join(n.get('channels') or []),
              n.get('title') or '', n.get('message') or '', Path(n['mailer']).stem if n.get('mailer') else '']
-            for n in sorted(items, key=lambda i: i.get('status') == 'Deprecated')]
+            for i in sorted(items, key=lambda i: i.get('status') == 'Deprecated') for n in wordings(i)]
 
 
-def write_excel(path, module, items, updated):
-    """The module's notifications as an Excel file. Written only when its rows
-    change, so a rebuild does not touch an unchanged file."""
-    from openpyxl import Workbook, load_workbook
+ALL_FILE = 'all-modules.xlsx'
+
+
+def sheet_title(module):
+    return module[:31].replace('/', '-')
+
+
+def module_sheet(module, items):
+    return sheet_title(module), EXCEL_COLUMNS, [[c for c, _ in EXCEL_COLUMNS]] + excel_rows(items)
+
+
+def all_sheets(order, items):
+    """Every module in one workbook: an All modules sheet with a Module
+    column to filter on, then one sheet per module."""
+    cols = [('Module', 22)] + EXCEL_COLUMNS
+    rows = [[c for c, _ in cols]]
+    sheets = []
+    for module in order:
+        mine = [n for n in items if n['module'] == module]
+        rows += [[module] + r for r in excel_rows(mine)]
+        sheets.append(module_sheet(module, mine))
+    return [('All modules', cols, rows)] + sheets
+
+
+def style_sheet(ws, cols, rows):
     from openpyxl.styles import Alignment, Font, PatternFill
-    rows = excel_rows(items)
-    header = [c for c, _ in EXCEL_COLUMNS]
-    if path.exists():
-        try:
-            old = [[c if c is not None else '' for c in r]
-                   for r in load_workbook(path, read_only=True).active.iter_rows(values_only=True)]
-            if old == [header] + rows:
-                return
-        except Exception:
-            pass
-    wb = Workbook()
-    ws = wb.active
-    ws.title = module[:31].replace('/', '-')
-    ws.append(header)
     for r in rows:
         ws.append(r)
-    for i, (_, width) in enumerate(EXCEL_COLUMNS, start=1):
+    for i, (_, width) in enumerate(cols, start=1):
         ws.column_dimensions[ws.cell(1, i).column_letter].width = width
     for cell in ws[1]:
         cell.font = Font(bold=True)
@@ -199,6 +270,25 @@ def write_excel(path, module, items, updated):
         for cell in r:
             cell.alignment = Alignment(wrap_text=True, vertical='top')
     ws.freeze_panes = 'A2'
+
+
+def write_excel(path, sheets, updated):
+    """Sheets [(title, columns, rows with the header first)] as an Excel file.
+    Written only when its rows change, so a rebuild does not touch an
+    unchanged file."""
+    from openpyxl import Workbook, load_workbook
+    if path.exists():
+        try:
+            old = [[[c if c is not None else '' for c in r] for r in ws.iter_rows(values_only=True)]
+                   for ws in load_workbook(path, read_only=True).worksheets]
+            if old == [rows for _, _, rows in sheets]:
+                return
+        except Exception:
+            pass
+    wb = Workbook()
+    wb.remove(wb.active)
+    for title, cols, rows in sheets:
+        style_sheet(wb.create_sheet(title), cols, rows)
     when = datetime.datetime.combine(updated, datetime.time())
     wb.properties.created = wb.properties.modified = when
     buf = io.BytesIO()
@@ -206,19 +296,47 @@ def write_excel(path, module, items, updated):
     path.write_bytes(buf.getvalue())
 
 
+def rows_of(item):
+    """The item's rows, in a tbody of their own so the channel filter can
+    treat them as one. With more than one wording, the id and event cells, and
+    the recipient cell when every wording has the same one, span them all
+    (data-span: the filter moves them to the first row it keeps)."""
+    ws = wordings(item)
+    span = f' rowspan="{len(ws)}" data-span' if len(ws) > 1 else ''
+    same_to = len({w.get('recipient') for w in ws}) == 1
+    out = []
+    for k, w in enumerate(ws):
+        cells = row(w)
+        if span:  # a line down the left of the cells each wording has its own
+            first = '<td class="chan">' if same_to else '<td class="to">'
+            cells = cells.replace(first, first[:-2] + ' split">', 1)
+        if k == 0:
+            out.append(cells.replace('<td class="id">', f'<td class="id"{span}>', 1)
+                       .replace('<td class="event">', f'<td class="event"{span}>', 1)
+                       .replace('<td class="to">', f'<td class="to"{span if same_to else ""}>', 1))
+        else:
+            cells = re.sub(r'<td class="id">.*?</td><td class="event">.*?</td>', '', cells, count=1)
+            if same_to:
+                cells = re.sub(r'<td class="to">.*?</td>', '', cells, count=1)
+            out.append(cells)
+    return f'<tbody{" class=multi" if span else ""}>{"".join(out)}</tbody>'
+
+
 def row(n):
     title = f'<div class="t">{esc(n.get("title"))}</div>' if n.get('title') else ''
-    msg = f'<div class="m">{esc(n.get("message"))}</div>' if n.get('message') else ''
+    # With an email template to open, three lines of the message are enough.
+    clamp = ' clamp' if n.get('mailer') else ''
+    msg = f'<div class="m{clamp}">{esc(n.get("message"))}</div>' if n.get('message') else ''
     mailer = (f'<a href="../{esc(n["mailer"])}" target="_blank" rel="noopener">{esc(Path(n["mailer"]).stem)}</a>'
               if n.get('mailer') else '<span class="none">—</span>')
     chans = n.get('channels') or []
     text = '\n'.join(x for x in (n.get('title'), n.get('message')) if x)
     copy = (f'<button type="button" class="cp" data-copy="{esc(text)}" title="Copy title and message" '
             f'aria-label="Copy the title and message of {esc(n["id"])}">{COPY_ICON}</button>' if text else '')
-    return (f'<tr><td class="id">{esc(n["id"])}</td>'
+    return (f'<tr data-ch="{esc("|".join(chans))}"><td class="id">{esc(n["id"])}</td>'
             f'<td class="event"><b>{esc(n["event"])}</b></td>'
-            f'<td>{esc(n.get("recipient"))}</td>'
-            f'<td>{"".join(chip(c) for c in chans) or "<span class=none>—</span>"}</td>'
+            f'<td class="to">{esc(n.get("recipient"))}</td>'
+            f'<td class="chan">{"".join(chip(c) for c in chans) or "<span class=none>—</span>"}</td>'
             f'<td class="msg">{title}{msg or ("" if title else "<span class=none>—</span>")}</td>'
             f'<td>{mailer}</td>'
             f'<td class="copy">{copy}</td></tr>')
@@ -226,7 +344,11 @@ def row(n):
 
 def page(product_name, module, items, css, updated):
     n = len(items)
-    rows = ''.join(row(i) for i in sorted(items, key=lambda i: i.get('status') == 'Deprecated'))
+    rows = ''.join(rows_of(i) for i in sorted(items, key=lambda i: i.get('status') == 'Deprecated'))
+    chans = list(dict.fromkeys(c for i in items for c in channels_of(i)))
+    # The channel filter, only where the module uses more than one channel.
+    pick = ('<select class="xl pick" aria-label="Filter by channel"><option value="">All channels</option>'
+            + ''.join(f'<option>{esc(c)}</option>' for c in chans) + '</select>') if len(chans) > 1 else ''
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -245,13 +367,15 @@ def page(product_name, module, items, css, updated):
 <p class="crumbs"><span>Notifications</span><span>{esc(module)}</span></p>
 <h1>{esc(module)}</h1>
 <div class="bar"><p class="summary">Last updated {updated.day} {updated:%B %Y}</p>
-<a class="xl" href="{slug(module)}.xlsx" download>{XL_ICON}Export to Excel</a></div>
+<div class="tools">{pick}<details class="xmenu"><summary class="xl">{XL_ICON}Export to Excel{DOWN_ICON}</summary>
+<div class="menu"><a href="{slug(module)}.xlsx" download>This module<span>{esc(module)}</span></a>
+<a href="{ALL_FILE}" download>All modules<span>Every module in one file</span></a></div></details></div></div>
 <div class="table-wrap"><table>
 <thead><tr><th>ID</th><th>Event</th><th>Recipient</th><th>Channel</th><th>Title and message</th><th>Email template</th><th aria-label="Copy"></th></tr></thead>
-<tbody>{rows}</tbody>
+{rows}
 </table></div>
 </div>
-<script>{COPY_JS}</script>
+<script>{COPY_JS}{FILTER_JS}{MENU_JS}</script>
 </body>
 </html>
 """
@@ -322,8 +446,10 @@ def build(product_dir):
         out = folder / f'{slug(module)}.html'
         out.write_text(page(name, module, mine, css, updated), encoding='utf-8', newline='\n')
         written.add(out.name)
-        write_excel(folder / f'{slug(module)}.xlsx', module, mine, updated)
+        write_excel(folder / f'{slug(module)}.xlsx', [module_sheet(module, mine)], updated)
         written.add(f'{slug(module)}.xlsx')
+    write_excel(folder / ALL_FILE, all_sheets(order, items), updated)
+    written.add(ALL_FILE)
     # Remove pages of modules that are no longer in the JSON.
     for old in [*folder.glob('*.html'), *folder.glob('*.xlsx')]:
         if old.name not in written:
@@ -352,7 +478,7 @@ def update_hub(product, order, items):
         mine = [n for n in items if n['module'] == module]
         chans = []
         for n in mine:
-            for c in n.get('channels') or []:
+            for c in channels_of(n):
                 if c not in chans:
                     chans.append(c)
         count = f"{len(mine)} notification{'s' if len(mine) != 1 else ''}"

@@ -194,7 +194,7 @@ skill, Sentritec's house style and the shared shell. It is not committed.
 ## Notification lists
 
 `products/sentritec/notifications/` holds one page per module (`<module>.html`), each a
-table of that module's notifications (email, Sentritec Pass push, banner): trigger,
+table of that module's notifications (email, app push, banner): trigger,
 recipient, channel, text, email template and status. Edit `notifications.json`, then
 build with `python toolkit/notifications/build_list.py products/sentritec`. The build
 also writes the hub's entries for these pages; never edit the pages or those entries.

@@ -664,7 +664,7 @@
   <div class="layout">
     <!-- ===== Top bar ===== -->
     <header class="topbar">
-      <a class="brand" id="brand-link" href="./" aria-label="Docs home"><svg viewBox="0 0 261 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <a class="brand" id="brand-link" href="https://sentritec.io/" aria-label="Website"><svg viewBox="0 0 261 56" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M63.7 30.1H44.1L45.7 26.1H65.3L63.7 30.1Z" fill="#3D3935"/>
 <path d="M63.7 18.1H44.1L45.7 14.1H65.3L63.7 18.1Z" fill="#3D3935"/>
 <path d="M63.7 42.1H44.1L45.7 38.1H65.3L63.7 42.1Z" fill="#3D3935"/>
@@ -1091,10 +1091,19 @@
         folder: 'user-guide',
         category: 'Configuration',
         parent: 'user-guide/manage-sites-buildings-and-floors.html',
-        file: 'user-guide/set-up-sites-and-buildings.html',
-        label: 'Set Up Sites and Buildings',
+        file: 'user-guide/set-up-sites.html',
+        label: 'Set Up Sites',
         draft: true,
-        description: 'Add your sites and their buildings.',
+        description: "Add a site for each of your locations, and delete one you no longer use.",
+      },
+      {
+        folder: 'user-guide',
+        category: 'Configuration',
+        parent: 'user-guide/manage-sites-buildings-and-floors.html',
+        file: 'user-guide/set-up-buildings.html',
+        label: 'Set Up Buildings',
+        draft: true,
+        description: "Add, edit and delete the buildings at a site, and set each building's geofence and Wi-Fi allow-list.",
       },
       {
         folder: 'user-guide',
@@ -1103,16 +1112,7 @@
         file: 'user-guide/set-up-floors-and-floor-plans.html',
         label: 'Set Up Floors and Floor Plans',
         draft: true,
-        description: 'Add the floors of a building and pin each door on its floor plan.',
-      },
-      {
-        folder: 'user-guide',
-        category: 'Configuration',
-        parent: 'user-guide/manage-sites-buildings-and-floors.html',
-        file: 'user-guide/delete-sites-buildings-and-floors.html',
-        label: 'Delete Sites, Buildings and Floors',
-        draft: true,
-        description: 'Delete a site, building or floor you no longer need.',
+        description: "Add, edit and delete the floors of a building, and pin each door on its floor plan.",
       },
       {
         folder: 'user-guide',
@@ -1630,7 +1630,7 @@
         file: 'notifications/admins-roles.html',
         label: "Admins & Roles",
         draft: true,
-        description: "5 notifications · Email, Sentritec Pass push",
+        description: "5 notifications · Email, App push",
       },
       {
         folder: 'notifications',
@@ -1646,7 +1646,7 @@
         file: 'notifications/temporary-keys.html',
         label: "Temporary Keys",
         draft: true,
-        description: "4 notifications · Email, Sentritec Pass push",
+        description: "4 notifications · Email, App push",
       },
       {
         folder: 'notifications',
@@ -1654,7 +1654,7 @@
         file: 'notifications/roll-call.html',
         label: "Roll Call",
         draft: true,
-        description: "3 notifications · Email, Sentritec Pass push",
+        description: "2 notifications · Email, App push",
       },
       {
         folder: 'notifications',
@@ -1670,7 +1670,7 @@
         file: 'notifications/lockdowns.html',
         label: "Lockdowns",
         draft: true,
-        description: "1 notification · Banner in Sentritec One",
+        description: "1 notification · Admin Banner",
       },
       {
         folder: 'notifications',
@@ -1678,7 +1678,7 @@
         file: 'notifications/doors-access-levels.html',
         label: "Doors / Access Levels",
         draft: true,
-        description: "2 notifications · Banner in Sentritec One",
+        description: "2 notifications · Admin Banner",
       },
       {
         folder: 'notifications',
@@ -1686,7 +1686,7 @@
         file: 'notifications/dashboard.html',
         label: "Dashboard",
         draft: true,
-        description: "3 notifications · Banner in Sentritec One",
+        description: "3 notifications · Admin Banner",
       },
       {
         folder: 'notifications',
@@ -1871,7 +1871,7 @@
         desc: 'Every notification Sentritec One sends',
         empty: {
           title: 'Notifications',
-          sub: 'Every email, Sentritec Pass push and Sentritec One alert: what triggers it, who receives it and what it says.',
+          sub: 'Every email, app push and Sentritec One alert: what triggers it, who receives it and what it says.',
           tip: 'Pick a list from the sidebar',
         },
       },
@@ -2636,8 +2636,9 @@
       }
     });
 
-    // The logo goes Home (in the reader view it opens the full hub).
+    // The logo goes Home (in the reader view it opens the full hub), unless it opens the product's website.
     document.getElementById('brand-link').addEventListener('click', (e) => {
+      if (e.currentTarget.getAttribute('href') !== './') return;
       if (READER || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
       e.preventDefault();
       setFolder('welcome');
