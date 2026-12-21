@@ -9,7 +9,7 @@ permission: "**Organization**, **Devices**, **Users**, **Doors / Access Levels**
 ---
 
 > **Important:** Prerequisites:
-> - Each device must be powered on and connected. Have its serial number ready: it is on the device's label. [Download template](files/sentritec-devices-template.csv)
+> - Each device must be powered on and connected, with the serial number from its label ready. [Download template](files/sentritec-devices-template.csv)
 > - The name and email of everyone who needs access to your doors. [Download template](files/sentritec_users_template.csv)
 
 ## The steps, in order

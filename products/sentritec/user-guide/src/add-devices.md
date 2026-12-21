@@ -15,7 +15,7 @@ checked: live
 Add a device when new hardware is installed at one of your sites. The device is counted under **Unassigned** until a door uses it.
 
 > **Important:** Prerequisites:
-> - The device must be powered on and connected. Have its serial number ready: it is on the device's label.
+> - The device must be powered on and connected, with the serial number from its label ready.
 
 1. Go to **Devices**, then click **Add Device**.
    *The Add Device dialog opens on the **Manual Entry** tab.*
