@@ -20,7 +20,7 @@ permission: "**Organization**, **Devices**, **Users**, **Doors / Access Levels**
 4. **Give your users credentials.** A person opens a door with a credential, such as a keycard, a PIN or their face. See [Credentials](give-users-credentials.html).
 5. **Add your doors and access levels.** A door uses a reader, and an access level says which groups can open it, and when. See [Add Doors](add-doors.html) and [Add and Modify Access Levels](manage-access-levels.html).
 6. **(Optional) Set door schedules**, for example to keep a door unlocked during office hours. See [Set Door Schedules](manage-door-schedules.html).
-7. **(Optional) Turn on temporary keys**, if you give guests access. They start off. See [Set Temporary Key Rules](set-temporary-key-rules.html).
+7. **(Optional) Turn on temporary keys**, if you give guests access. They are off in a new organisation. See [Set Temporary Key Rules](set-temporary-key-rules.html).
 
 ## Check that it works
 
