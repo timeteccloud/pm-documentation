@@ -42,7 +42,7 @@ You will receive an email invitation once you are added as an admin. Activate th
 
 ## Sign in with an email link
 
-You can opt out of typing a password and use a sign-in link sent to your email instead. The link stops working after 15 minutes, and it works only once.
+You can opt out of typing a password and use a sign-in link sent to your email instead. Use the link once, within 15 minutes.
 
 1. Open Sentritec One in your web browser.
    *The **Get started** page opens.*
@@ -140,7 +140,7 @@ To change organisation once signed in, click the **Switch profile** icon at the 
 
 ## Reset your password
 
-Reset your password when you cannot remember it. Sentritec One emails a link to set a new one. The link stops working after 15 minutes, and it works only once.
+Reset your password when you cannot remember it. Sentritec One emails a link to set a new one. Use the link once, within 15 minutes.
 
 1. Open Sentritec One in your web browser.
    *The **Get started** page opens.*
