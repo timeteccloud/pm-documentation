@@ -15,7 +15,7 @@ checked: live
 Add a device when new hardware is installed at one of your sites. The device is counted under **Unassigned** until a door uses it.
 
 > **Important:** Prerequisites:
-> - The device must be powered on and connected, with the serial number from its label to hand.
+> - Note the device's serial number from its label first, then power the device on and connect it.
 
 1. Go to **Devices**, then click **Add Device**.
    *The Add Device dialog opens on the **Manual Entry** tab.*
@@ -30,19 +30,6 @@ The device takes your organisation's timezone. To change it, see [Edit a device]
 
 **Next:** add a door that uses the device. See [Add a door](add-doors.html#add-a-door).
 
-### Troubleshooting
-
-**I click Create and the dialog stays open**
-- **Cause:** Sentritec One refused the serial number. The dialog shows one of these messages:
-  - **Serial number is required.**
-  - **Serial number must be at least 7 characters long**
-  - **This serial number is already registered to this account.** The device is already in your organisation's list.
-  - **Serial number is not registered in the system. Please contact support to register this device.** <!-- guide-style: ok -->
-- **Solution:**
-  1. Check the serial number against the device's label, and correct **Serial number**.
-  2. If the device is already added, look for it in the list. See [Find a device](check-devices.html#find-a-device).
-  3. If the serial number matches the label but is not registered, contact Sentritec support.
-
 ## Import devices from a CSV file
 
 Import devices when you have many to add at once, for example when an installer hands over a list of serial numbers. Each row of the file becomes one device, counted under **Unassigned** until a door uses it.
@@ -50,6 +37,8 @@ Import devices when you have many to add at once, for example when an installer 
 > **Important:** Prerequisites:
 > - Every device in the file must be powered on and connected.
 > - Your spreadsheet program must be able to save a file as CSV.
+
+- [sentritec-devices-template.csv](files/sentritec-devices-template.csv) - Download template
 
 1. Go to **Devices**, then click **Add Device**.
 2. Click the **Import CSV** tab.

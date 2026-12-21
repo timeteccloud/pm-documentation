@@ -3,8 +3,8 @@ title: Set Up Floors and Floor Plans
 portal: User Admin Portal
 section: Configuration
 parent: manage-sites-buildings-and-floors
-order: 2
-summary: Add the floors of a building and pin each door on its floor plan.
+order: 3
+summary: Add, edit and delete the floors of a building, and pin each door on its floor plan.
 permission: Organization
 checked: live
 ---
@@ -31,40 +31,11 @@ Manage a building's floors when you rename them, add or delete a floor, put them
 
    ![The Manage floors dialog for Tower A, with Level 12 renamed Level 12 — Finance & Legal](ui/manage-sites-buildings-and-floors/manage-the-floors-of-a-building/04-manage-floors-dialog.webp)
 
-> **Warning:** A floor you delete here is deleted when you click **Save**, together with its floor plan. No dialog asks you to confirm and you cannot undo it. The floor's doors are not deleted: they become unassigned.
+> **Warning:** A floor you delete here is deleted when you click **Save**, together with its floor plan. No dialog asks for confirmation, and it cannot be undone. The floor's doors are not deleted: they become unassigned.
 
 4. Click **Save**.
 
-### Troubleshooting
-
-**Save is greyed out**
-- **Cause:** A card is outlined in red, or the bottom of the dialog gives the reason:
-  - **Enter a name for every floor.** A card has no name.
-  - Two cards have the same name. Point at the name to read **Another floor has this name.**
-  - A tag is longer than 4 characters.
-  - **Save fewer floor plans at a time, then add the rest.** One save takes up to 20 plans.
-- **Solution:** Correct each card outlined in red, or save some plans, then open **Manage floors** again for the rest.
-
-## Edit a floor
-
-Edit one floor when you need to rename it, change its tag, or upload, replace or remove its floor plan.
-
-1. Go to **Sites**, then select the building and its floor, for example **Tower A** and **Level 8 — HR & People Ops**.
-2. Click the **More actions** icon (the three dots), at the top right of the floor, then click **Edit floor**.
-
-   ![The Edit floor dialog for Level 8 — HR & People Ops, with its tag and floor plan](ui/manage-sites-buildings-and-floors/edit-a-floor/03-edit-floor-dialog.webp)
-
-3. In the **Edit floor** dialog, change the fields you need:
-   - **Floor name**
-   - **Tag**: up to 4 characters, for example `L8`.
-   - **Floor plan**: with no plan, click the area and select a PNG, JPG or WEBP image. With a plan, point at it, then click **Replace** or **Remove**.
-4. Click **Save**.
-
-### Troubleshooting
-
-**Save is greyed out**
-- **Cause:** Nothing has changed yet, or a field is outlined in red. For example, the message under **Floor name** reads **Enter a floor name.** or **A floor with this name already exists in this building.**
-- **Solution:** Correct the field outlined in red, and change at least one field.
+To change one floor only, select it in the site list, then click **More actions › Edit floor**. The fields are the same as its card here.
 
 ## Place doors on a floor plan
 
@@ -95,3 +66,17 @@ To change a placement before you click **Save**:
 | Show a label on the pin instead of its number | Click the circle at the start of the door's row (**Edit marker**) and enter up to 4 characters, for example `HR1`. |
 | Put every label back to its number | Click **Reset**, above the list. |
 | Change or remove the plan | Point at the plan, then click **Replace plan** or **Remove plan**. |
+
+## Delete a floor
+
+Delete a floor when the building no longer has it. Its doors are not deleted: they become unassigned, and each one can be moved to another floor in [Doors](manage-doors-and-access-levels.html). To delete several floors at once, without typing their names, see [Manage the floors of a building](#manage-the-floors-of-a-building).
+
+1. Go to **Sites**, then select the building and its floor, for example **Tower A** and **Level 8 — HR & People Ops**.
+2. Click the **More actions** icon (the three dots), at the top right of the floor, then click **Delete floor**.
+   *The **Delete floor?** dialog opens. It names how many doors become unassigned.*
+3. In **Type Level 8 — HR & People Ops to confirm**, enter the floor's name, letter for letter.
+
+> **Warning:** Deleting a floor cannot be undone. Its floor plan is deleted with it.
+
+4. Click **Delete floor**.
+

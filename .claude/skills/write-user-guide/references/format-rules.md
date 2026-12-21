@@ -62,6 +62,13 @@ When, then what happens as a result. Not a list of the steps.
   `[Find a user](#find-a-user)`.
 - To add a task to a page that already has a guide, add a section to that
   guide, never a new guide.
+- An edit is its own task only when the change has a consequence (it has a
+  **Warning:**, or changes access for other people), some fields cannot be
+  changed or the dialog differs from adding, the Edit control is hard to find,
+  or changing is the whole job (a setting, a password, a profile). Otherwise
+  it is one line at the end of the add task:
+  **Use:** `To change an alert rule later, click the **Edit rule** icon (the pencil) on its row. The dialog is the same.`
+  **Not:** `### Edit an alert rule` with three steps that repeat [Create an alert rule](…).
 
 Getting started guides and concept pages (`How … works`) are the exceptions to
 one guide per page. The layout of each part is in "The parts of a guide" below.
@@ -116,7 +123,7 @@ export it). Length alone is not a reason.
   appears or changes. Leave it out when it only repeats the label just clicked
   (see "Results" in `writing-rules.md`).
 - A field step names the field and what to enter:
-  `In **Email**, enter the person's work email.`
+  `In **Email**, enter the person's email.`
 - Optional steps start with `(Optional)`.
 
 ## The parts of a guide
@@ -183,7 +190,7 @@ The bold label is not printed, so the first words must make sense on their own.
 
 | Callout | Use it for |
 | --- | --- |
-| `> **Note:** …` | A fact that saves the reader time or a mistake, or a pointer to another guide |
+| `> **Note:** …` | A fact that saves the reader time or a mistake, or a pointer to another guide. Never a side case the screen already shows (see "What the reader needs" in `writing-rules.md`) |
 | `> **Important:** …` | Something that blocks the task or changes its result if missed: a prerequisite, a limit, a field that cannot be changed later |
 | `> **Warning:** …` | An action that cannot be undone, or one that removes someone's access. Every permanent delete gets one |
 
@@ -233,7 +240,12 @@ Model: `manage-access-levels.md`, "Change an access level's doors or user groups
 
 ### Troubleshooting
 
-After the task's steps and its Next line, for a problem readers often hit.
+After the task's steps and its Next line, for a problem readers often hit, and
+only when the screen does not give the reason and the fix. That is a control
+that is missing or greyed out with no message, a fix on another page or with
+another person, or a message that does not say what to do. Leave out a field
+outlined in red with its message under it, a button that waits for a field in
+the same dialog, a control whose tip gives the reason, and an empty list.
 
 ```markdown
 #### Troubleshooting

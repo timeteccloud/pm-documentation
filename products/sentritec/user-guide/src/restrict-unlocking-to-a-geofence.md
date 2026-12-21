@@ -21,7 +21,7 @@ checked: live
 Turn on **Geofencing** to allow people to unlock a building's doors from the Sentritec Pass app only near the building. The phone must be within the building's **Geofence radius**, or within **Default radius for all locations** if the building has none.
 
 > **Important:** Prerequisites:
-> - Each building must have a **Latitude** and **Longitude**. A building without them has no geofence, so its doors are not checked. See [Edit a building](set-up-sites-and-buildings.html#edit-a-building).
+> - Each building must have a **Latitude** and **Longitude**. A building without them has no geofence, so its doors are not checked. See [Edit a building](set-up-buildings.html#edit-a-building).
 
 > **Warning:** Turning on **Geofencing** stops people outside a building's geofence unlocking its doors from the Sentritec Pass app, unless they are exempt. See [Exempt users or groups](exempt-users-from-unlock-restrictions.html#exempt-users-or-groups).
 

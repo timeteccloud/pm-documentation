@@ -4,6 +4,7 @@ portal: User Admin Portal
 section: Account and settings
 order: 3
 summary: Set what each admin role allows in Sentritec One, and decide who signs in as an admin and with which role.
+keywords: administrator, give admin access, permissions, access rights, portal access
 permission: "**Admins** and **Roles & Permissions**, under **Settings**"
 checked: live
 ---
@@ -82,18 +83,9 @@ A detail the role cannot see shows as •••.
 - **Cause:** Your role includes **View** on **Roles & Permissions** but not **Edit**. You can open each role to see what it allows, but not change it. **Assign admin** and **Delete role** are greyed out too.
 - **Solution:** Ask your Full Access Admin to give your role **Edit** on **Roles & Permissions**.
 
-**A permission's box is greyed out, and pointing at it shows Needs …**
-
-- **Cause:** The permission needs another one in the same module first:
-  - **Remote Unlock (Web Portal)** needs **View** on **Doors**.
-  - **Share / Resend Key**, **Revoke Key** and **Manage Settings** need **View** on **Temporary Keys**.
-  - **Schedule Reports** and **Export Data** need **View** on **Reports**.
-  - **Manage Wi-Fi Networks**, **Configure Geofencing**, **Manage Exemptions** and **Configure Access Methods** need **Edit** on **Mobile Restriction**.
-- **Solution:** Check the permission the message names first, for example **View** on **Doors**.
-
 ### Edit a role
 
-Edit a role when the job it is for changes. The change applies to every admin who holds the role. You can edit **Manager**, **Site Admin**, **Auditor** and the roles your organisation created, but not your own role.
+Edit a role when the job it is for changes. The change applies to every admin who holds the role. You can edit **Manager**, **Site Admin**, **Auditor** and the roles the organisation created, but not your own role.
 
 1. Go to **Settings › Admins & Roles › Roles & Permissions**.
 2. On the role's row, click the **More actions** icon (three dots), then click **Edit role**.
@@ -120,7 +112,7 @@ Change who holds a role from the role itself when several people move at once. T
 
 ### Delete a role
 
-Delete a role your organisation no longer uses. You can delete only the roles your organisation created, and not your own role. **Full Access Admin**, **Manager**, **Site Admin** and **Auditor** cannot be deleted.
+Delete a role your organisation no longer uses. Only the roles the organisation created can be deleted, and not your own role. **Full Access Admin**, **Manager**, **Site Admin** and **Auditor** cannot be deleted.
 
 > **Warning:** A deleted role cannot be restored. If you revoke the portal access of the admins who hold it, they can no longer sign in to Sentritec One.
 

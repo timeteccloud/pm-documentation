@@ -13,7 +13,7 @@ The Temporary Keys settings decide whether temporary keys are in use in your org
 
 ## Change the Temporary Keys settings
 
-Turn temporary keys on before anyone issues a key: for a new organisation they start off. Change the settings again when your rules for guests change.
+Turn temporary keys on before anyone issues a key: they are off in a new organisation. Change the settings again when your rules for guests change.
 
 > **Important:** Prerequisites:
 > - Your admin role must include **Edit** on **Manage Settings**, under **Temporary Keys**. With **View** only, the panel opens greyed out. Without **View**, the settings icon does not appear.

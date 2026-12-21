@@ -5,6 +5,7 @@ section: Integrations
 order: 2
 summary: Send device alerts, such as a device going offline, to a Slack or Microsoft Teams channel, and check that each alert arrived.
 permission: Alert Integration
+beta: yes
 ---
 
 The Alert Integration page sends security and device-health events to your Slack or Microsoft Teams channels. It has three parts:
@@ -35,19 +36,6 @@ Connect a channel for each Slack or Microsoft Teams channel that receives alerts
    *The channel appears under **Destinations** with the status **ACTIVE**.*
 
 **Next:** check that the channel receives alerts. See [Send a test alert](#send-a-test-alert).
-
-#### Troubleshooting
-
-**I click Connect and the panel stays open**
-- **Cause:** A field outlined in red is empty or not valid. The message under it says why:
-  - **Display name is required.**
-  - **Webhook URL is required.** or **Enter a valid webhook URL.**
-  - **Webhook URL must use HTTPS.**
-  - **Slack webhooks must use hooks.slack.com.**
-  - **Enter a valid Microsoft Teams Workflow webhook URL.**
-- **Solution:**
-  1. Check that **Provider** matches the webhook, and copy the webhook URL again.
-  2. Click **Connect** again.
 
 ### Send a test alert
 
@@ -112,19 +100,11 @@ The events, and the severity each is sent at:
 
 **Device recovered** is sent only by a rule set to **Info and above**. **Door forced open**, **Door held open** and **Door restored** are greyed out and marked **Needs a door sensor**. Point at one to see why. A device sends **Device tamper** only when its **Tamper Alarm** is turned on in **Hardware Settings**.
 
+To change an alert rule later, click the **Edit rule** icon (the pencil) on its row under **Alert rules**. The dialog is the same.
+
 **Next:** check that the rule sends to its channel. See [Queue a test event](#queue-a-test-event).
 
 #### Troubleshooting
-
-**I click Create rule and the dialog stays open**
-- **Cause:** A field outlined in red is empty or not valid. The message under it says why:
-  - **Rule name is required.**
-  - **Destination is required.**
-  - **Minimum severity is required.**
-  - **Select at least one event type.**
-- **Solution:**
-  1. Correct each field outlined in red.
-  2. Click **Create rule** again.
 
 **Add Rule does not appear**
 - **Cause:** No channel is connected yet, or your admin role includes **View** but not **Edit** on **Alert Integration**. Without **Edit**, the page also hides the gear icon and every edit and delete icon.
@@ -144,15 +124,6 @@ Queue a test event to check that your rules send alerts to their channels. Sentr
 **I queue a test event and no Test security event row appears**
 - **Cause:** No turned-on rule has **Device offline** checked, or its channel shows **ERROR**. A rule also sends the same event only once a minute, so a second test within a minute sends nothing.
 - **Solution:** Check the rule's switch and its **Event types**, wait a minute, then click **Queue test event** again.
-
-### Edit an alert rule
-
-Edit a rule to change its channel, its severity or its events. A rule that is turned off stays turned off.
-
-1. Go to **Alert Integration**, then on the rule's row under **Alert rules**, click the **Edit rule** icon (the pencil).
-   *The Edit alert rule dialog opens.*
-2. Change the rule's **Rule name**, **Destination**, **Minimum severity** or **Event types**.
-3. Click **Save changes**.
 
 ### Turn an alert rule on or off
 
@@ -204,4 +175,4 @@ Each delivery has one of these statuses:
 
 **An event happened, but no delivery appears**
 - **Cause:** No turned-on rule matches the event. The rule may be turned off, miss the event type, or set a higher **Minimum severity**. A channel that shows **ERROR** also receives no alerts.
-- **Solution:** Check the rule's switch and its settings. See [Edit an alert rule](#edit-an-alert-rule).
+- **Solution:** Check the rule's switch and its settings. See [Create an alert rule](#create-an-alert-rule).

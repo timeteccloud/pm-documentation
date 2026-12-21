@@ -5,6 +5,7 @@ section: Users and credentials
 parent: give-users-credentials
 order: 4
 summary: Let a user unlock doors with their phone, invite them to the Sentritec Pass app, and take the app away.
+keywords: mobile, phone unlock, mobile key, bluetooth, app access
 permission: Users
 checked: live
 ---
@@ -26,7 +27,7 @@ Turn on an unlock method when a person gets in with their phone. Turn it off whe
    *The person's details page opens on the **Credentials** tab.*
 2. Under **Mobile App**, turn **Remote Unlock**, **Bluetooth Unlock** or both on or off.
 
-   A greyed-out switch gives the reason under its name. Either the method is turned off for your whole organisation, or your role cannot change it. To turn a method on for your organisation, see [Turn an unlock method on or off](how-unlock-methods-work.html#turn-an-unlock-method-on-or-off).
+   A greyed-out switch gives the reason under its name. Either the method is turned off for your whole organisation, or your role cannot change it. To turn a method on for the organisation, see [Turn an unlock method on or off](how-unlock-methods-work.html#turn-an-unlock-method-on-or-off).
 
 **Next:** if the person does not have the Sentritec Pass app yet, see [Invite a user to the app](#invite-a-user-to-the-app).
 
@@ -48,14 +49,6 @@ Send an invitation when the person does not have the Sentritec Pass app yet. The
 2. Under **Mobile App**, click **Send invitation**.
 3. Click **Send invitation** in the dialog.
 
-### Troubleshooting
-
-**Send invitation is greyed out**
-- **Cause:** The line beside **Send invitation** gives the reason:
-  - **Already using the app — this account does not need another invitation.**
-  - **You do not have permission to change Mobile App (Remote Unlock, Bluetooth Unlock).**
-- **Solution:** A person who already uses the app needs no invitation. For the permission, ask your Full Access Admin to send the invitation, or to change your role.
-
 ## Revoke app access
 
 Revoke app access when the person must no longer unlock doors with their phone, for example when the phone is lost. Their keycard, PIN and face still open doors, and their access to Sentritec One does not change.
@@ -75,4 +68,4 @@ To give the app back, [invite the person again](#invite-a-user-to-the-app), then
 
 **Revoke access does not appear**
 - **Cause:** The person has no app access to take away: they have not been invited, or their access was revoked. **Revoke access** also does not appear when your admin role does not include **Manage App Access**, under **Users**.
-- **Solution:** If your role is the cause, ask your Full Access Admin to revoke the access, or to change your role.
+- **Solution:** If your role is the cause, ask a Full Access Admin to revoke the access, or to change your role.

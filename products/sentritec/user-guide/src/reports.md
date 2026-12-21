@@ -4,6 +4,7 @@ portal: User Admin Portal
 section: Monitoring and reports
 order: 3
 summary: Build a report on door events, users, devices or admin changes, download it, and have it emailed to admins on a schedule.
+keywords: export, weekly, monthly, email a report, CSV, Excel
 permission: "**Reports**, under **Reports**"
 checked: live
 ---
@@ -105,7 +106,7 @@ Download a report again when you need the same file, for example for another per
 
 ### Run a report again
 
-Run a report again when you need it with newer data. Its module, report type, name, filters and dates are filled in for you, so you can change only what you need.
+Run a report again when you need it with newer data. Its module, report type, name, filters and dates are already filled in, so change only what needs changing.
 
 > **Important:** Prerequisites:
 > - Your role must include **Edit** on **Reports**, under **Reports**. Without it, the **More actions** icon does not appear.
@@ -160,6 +161,8 @@ To schedule the report you are setting up on the **Generate Report** card, click
 4. Click **Save Schedule**.
    *The schedule's **Status** is **Active**. A schedule set to **Never** shows **Paused** under **Frequency** and **Status**.*
 
+To change a schedule later, click the **Edit schedule** icon (the pencil) on its row. The dialog is the same.
+
 #### Troubleshooting
 
 **A red message appears in the dialog**
@@ -180,15 +183,6 @@ To schedule the report you are setting up on the **Generate Report** card, click
 
 - **Cause:** The person's role no longer includes **Export Data**, or **View** on **Reports**. Each run leaves out the recipients who cannot download reports.
 - **Solution:** Give the person a role with both again, or edit the schedule and select another recipient.
-
-### Edit a schedule
-
-Edit a schedule when its report, timing or recipients change.
-
-1. Go to **Reports › Reports**, then click **Scheduled**.
-2. On the schedule's row, click the **Edit schedule** icon (the pencil).
-3. In the **Edit scheduled report** dialog, change the fields you need, as in [Add a schedule](#add-a-schedule).
-4. Click **Save Changes**.
 
 ### Pause a schedule
 

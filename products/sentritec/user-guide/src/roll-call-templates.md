@@ -74,7 +74,7 @@ Preview a template to see who would be on its roll call if it started now. Nobod
 
 ## Delete a template
 
-Delete a template your organisation no longer uses. You cannot delete a template while its roll call is running: **Delete** is greyed out until the roll call ends.
+Delete a template your organisation no longer uses. If its roll call is running, end the roll call first.
 
 > **Warning:** A deleted template cannot be restored. The roll calls that already ran from it are kept in **Records**.
 

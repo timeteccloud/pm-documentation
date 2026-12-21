@@ -44,16 +44,14 @@ Add an item when your organisation starts using something new. The item appears 
 
 **Next:** check that the item shows in the list. See [Find an item](#find-an-item).
 
-<!-- Troubleshooting: problems readers run into, in their words; the cause comes from the code. -->
+<!-- Troubleshooting: only what the screen does not explain, in the reader's words; the cause comes from the code. -->
 
 #### Troubleshooting
 
-**I click Save and the dialog stays open**
+**I can't see the Edit icon**
 
-- **Cause:** A field outlined in red is empty or not valid.
-- **Solution:**
-  1. Correct each field outlined in red.
-  2. Click **Save** again.
+- **Cause:** Your admin role does not include **Edit** on this page.
+- **Solution:** Ask your Full Access Admin to add **Edit** to your role.
 
 ## Look after items
 

@@ -99,15 +99,6 @@ Import credentials when many users need a PIN, a keycard or a face photo at once
   2. In your original file, correct those rows, and delete the rows that were imported.
   3. Import the corrected file, starting again from step 1.
 
-**Next stays greyed out after I add the file**
-- **Cause:** The file cannot be used. A message under the file gives the reason, for example:
-  - **This file has no data rows to import.**
-  - **None of the columns in this file match the expected template — check the header row.**
-  - **The file must be under 10 MB.**
-- **Solution:**
-  1. Correct the file and save it as CSV.
-  2. Click the **Remove file** icon beside the file name, then add the file again.
-
 **Import credentials (CSV) is greyed out**
 - **Cause:** Your admin role cannot change **Access credential (PIN, Keycard, Face)**.
 - **Solution:** Ask your Full Access Admin to import the credentials, or to change your role.

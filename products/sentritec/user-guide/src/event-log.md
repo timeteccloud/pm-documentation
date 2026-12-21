@@ -4,6 +4,7 @@ portal: User Admin Portal
 section: Monitoring and reports
 order: 2
 summary: Find who was let in or refused at a door and when, see the reader's photo, and export the events to a CSV file.
+keywords: who opened a door, access history, entry history, swipe, tap, denied, door activity
 checked: live
 permission: "**Event Log**, under **Reports**"
 hatnote: Looking for who changed something in Sentritec One? See [Review the Audit Trail](review-the-audit-trail.html).
@@ -75,7 +76,7 @@ See a door capture to check who was at the door, for example when a face was ref
 
 ### Export the event log
 
-Export the event log when you need the events outside Sentritec One, for example to share them with your security team. The file holds the events in the date range that match your filters, not only the page you see. It holds up to 10,000 events, newest first, without the photos.
+Export the event log when you need the events outside Sentritec One, for example to share them with your security team. The file holds the events in the date range that match the filters, not only the page on screen. It holds up to 10,000 events, newest first, without the photos.
 
 1. Go to **Reports › Event Log**.
 2. Set the date range and the filters for the events you need. See [Find an event](#find-an-event).

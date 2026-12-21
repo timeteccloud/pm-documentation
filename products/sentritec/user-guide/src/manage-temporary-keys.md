@@ -4,6 +4,7 @@ portal: User Admin Portal
 section: Access control
 order: 3
 summary: Give a guest a QR code and PIN that opens selected doors for a set time, share it with them, and revoke it if the visit ends early.
+keywords: visitor, contractor, delivery, guest pass, one-time access, QR
 permission: Temporary Keys
 hatnote: Giving a guest a key from your phone? See [Give Guests Temporary Keys](give-guests-temporary-keys.html) in the Sentritec Pass app.
 checked: live
@@ -44,17 +45,6 @@ To issue a key from the Sentritec Pass app, see [Add a temporary key](give-guest
 **Next:** give the guest the key. See [Share a temporary key](#share-a-temporary-key).
 
 #### Troubleshooting
-
-**I click Create and the dialog stays open**
-- **Cause:** A field outlined in red is empty or not valid. The message under it says why:
-  - **Name is required**
-  - **At least one access level is required**
-  - **Valid From cannot be a past date**
-  - **Valid To must be after Valid From**
-  - **A temporary key may not be valid for more than 180 days**
-- **Solution:**
-  1. Correct each field outlined in red.
-  2. Click **Create** again.
 
 **Sentritec Pass shows Access Denied on the Temporary Key page**
 - **Cause:** Temporary keys are turned off, or you are not in a group that is allowed to issue them.

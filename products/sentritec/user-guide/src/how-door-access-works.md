@@ -4,6 +4,7 @@ portal: User Admin Portal
 section: Access control
 order: 0
 summary: Learn who can access which door, and when, in two pictures.
+keywords: cannot get in, can't open a door, access denied, refused, locked out, door won't open, why
 checked: live
 ---
 

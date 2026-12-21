@@ -9,7 +9,7 @@ permission: "**Single Sign-On**, under **Settings**"
 hatnote: Want SSO in the Sentritec Pass app too? Use OIDC with [SSO with Microsoft Entra ID](set-up-sso-with-microsoft-entra-id.html), [SSO with Okta](set-up-sso-with-okta.html) or [SSO with Google Workspace](set-up-sso-with-google-workspace.html).
 ---
 
-Set up SSO with SAML 2.0 when your identity provider is not Microsoft Entra ID, Okta or Google Workspace, or your IT team prefers SAML. People with a password can still use it until you [require SSO](require-or-remove-sso.html#require-sso).
+Set up SSO with SAML 2.0 when your identity provider is not Microsoft Entra ID, Okta or Google Workspace, or the IT team prefers SAML. People with a password can still use it until you [require SSO](require-or-remove-sso.html#require-sso).
 
 > **Important:** Prerequisites:
 > - Your admin role must include **Edit** on **Single Sign-On**, under **Settings**.
@@ -30,7 +30,7 @@ Set up SSO with SAML 2.0 when your identity provider is not Microsoft Entra ID, 
 
 ## In your identity provider
 
-Your IT team does these steps. Send them this section, with the two values from Sentritec One. The names below are the ones Microsoft Entra ID uses; other identity providers use similar names.
+These steps are done by whoever manages your identity provider. The names below are the ones Microsoft Entra ID uses; other identity providers use similar names.
 
 1. Create an app for Sentritec One. In Microsoft Entra ID, go to **Enterprise applications › New application › Create your own application**.
    Then select **Integrate any other application you don't find in the gallery**.

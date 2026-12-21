@@ -12,6 +12,9 @@ house style.
 ## Voice and tense
 
 - Second person and the imperative: "Click **Save**." Not "The Save button should be clicked."
+- Name the reader as "you" or "your" at most twice in a paragraph or step. For
+  the rest, name the thing ("the account", "the email"), or start with the verb.
+  The build warns on a third.
 - Present tense for results: "*The user appears in the list.*" Not "will appear".
 - Keep sentences short: most under 20 words, and none over 25. Split a longer
   sentence, or turn its list into bullets when it names three or more things.
@@ -22,18 +25,25 @@ house style.
 **Use:** `Click **Save**.`
 **Not:** `Simply click on the Save button and you're done!`
 
+**Use:** `You will receive an email invitation once you are added as an admin. Activate the account from that email before the first sign-in.`
+**Not:** `When your Full Access Admin adds you as an admin, Sentritec One emails you an invitation. Activate your account from it before you sign in for the first time.`
+
 ## Choices
 
 - When the reader can do something more than one way, list the ways, each
   linked to its section. Don't narrate them as a sequence.
 - Name each way in the fewest words that tell it apart, with no word that
-  every item repeats.
+  every item repeats. In a step's "Do one of the following", each way starts
+  "To use …" or "To …" and the way, nothing more.
 
 **Use:** `There are three ways to sign in:` followed by a linked list.
 **Not:** `After you enter your email, you sign in with a link or with your password. You can also sign in with Google.`
 
 **Use:** `- [Email link](…)` · `- [Password](…)` · `- [SSO](…)`
 **Not:** `- [With a link sent to your work email](…)` · `- [Your password](…)` · `- [Your organisation's single sign-on](…)`
+
+**Use:** `- To use an email link or SSO, click **Skip for now**. Set a password later from [your profile](…).`
+**Not:** `- To sign in with an email link or SSO instead, click **Skip for now**. You can set a password later from your profile.`
 
 ## Every step has a source
 
@@ -48,7 +58,10 @@ house style.
 ## What the reader needs
 
 - Write a sentence only if the reader acts on it, decides with it, or would be
-  surprised without it. How the system works behind the screen is none of these.
+  surprised without it. How the system works behind the screen is none of these,
+  and nor is a side case the screen already shows the reader: which page opens
+  after a link, one button per organisation, a × that closes a reminder.
+  **Not:** `> **Note:** If you came from a link, such as a report download in a scheduled report email, the link's page opens, not the **Dashboard**.`
   **Use:** `In **Serial number**, enter the serial number exactly as the label shows it.`
   **Not:** `… exactly as the label shows it. Sentritec One reads the model, such as **Access Core Pro**, from it.`
   **Use:** `Users can also issue, share and revoke their own keys in the Sentritec Pass app.`
@@ -79,7 +92,7 @@ house style.
 - Label the list "Prerequisites:" once. Don't start every bullet with
   "You need".
 
-**Use:** `Prerequisites:` · `- Each device must be powered on, with its serial number to hand.`
+**Use:** `Prerequisites:` · `- Note each device's serial number from its label first, then power the device on.`
 **Not:** `- You need the serial number … - You need a list of …`
 
 ## A task's opening
@@ -125,6 +138,9 @@ One word per thing (the product's house style adds its own rows):
 | appears (a message, a page) | shows |
 | greyed out | grey, disabled |
 | your organisation | your company |
+| email | work email |
+| ready | to hand |
+| is emailed, sends (an email) | goes out (an email) |
 
 ## Verbs
 
@@ -159,6 +175,12 @@ One verb per kind of control:
   must act on it or wait for it.
   **Use:** `Click **Create**.` then `*Floors Level 1 to Level 12 are created.*`
   **Not:** `Click **Create**.` then `*The message **P1V100AB00125 activated and added to your account** appears, and the device appears in the list.*`
+- When a button needs something first, say what the input must be, not that
+  the button stays greyed out until then. When the screen already lists what
+  it needs, such as the rules a password must meet, say nothing. Keep
+  "greyed out" for a Troubleshooting entry, where the reader is looking at it.
+  **Use:** `Click **Create**. At least one date and one door must be selected.`
+  **Not:** `… then click **Set password & continue**. **Set password & continue** stays greyed out until the password meets every rule under **Password must contain**.`
 - Name what opens, appears or changes: "*The Edit role dialog opens.*"
 - A status is written with what it means for the reader:
   "*Ali's status changes to Inactive. He can no longer open doors.*"
@@ -203,6 +225,8 @@ vague verb :: \b(utili[sz]e\w*|leverage\w*|hit|press(es)?)\b :: use / click / ta
 control verb :: \b(toggles?|ticks?|untick\w*|picks?|choose|chose|chosen|choosing)\b :: click / select / check / turn on (selected, not chosen)
 side menu :: \b(sidebar|side bar|left menu|left nav\w*|navbar)\b :: side menu
 dialog :: \b(modal|pop-?up)s?\b :: dialog
+email :: \bwork email\b :: email
+"goes out" :: \b(goes|go|went|gone) out\b :: is emailed / sends
 internal term :: \b(payload|endpoint|CRUD|FR-\d+|BR-\d+)\b :: the word the screen uses
 future tense result :: \bwill (appear|open|show|be)\b :: present tense: appears / opens / shows / is
 ```

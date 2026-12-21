@@ -4,6 +4,7 @@ portal: User Admin Portal
 section: Access control
 order: 4
 summary: "Let someone in without a credential: unlock a door from Sentritec One or from the Sentritec Pass app."
+keywords: open a door remotely, remote unlock, let in, buzz in, open now
 permission: Doors / Access Levels
 checked: live
 ---
@@ -15,7 +16,7 @@ Unlock a door from Sentritec One to let someone in who has no credential with th
 > **Important:** Prerequisites:
 > - Your admin role must include **Remote Unlock (Web Portal)**, under **Doors / Access Levels**. Otherwise the padlock icon does not appear.
 > - The door's reader must be **Online**. For an offline door, the padlock icon is greyed out, and pointing at it shows **Offline — cannot unlock**.
-> - You must have access to the door yourself: one of your user groups must have an access level that covers it.
+> - You must have access to the door yourself, through a user group with an access level that covers it.
 > - **Remote Unlock** must be on for your organisation, the door's site and the door. See [Set Up Mobile Unlock](how-unlock-methods-work.html).
 > - Your own **Door Access** must be on, and today must be inside your validity period.
 
@@ -52,7 +53,7 @@ Admins unlock a door from the Sentritec Pass app the same way as everyone else: 
 For anyone to unlock a door from the Sentritec Pass app, **Remote Unlock** must be on at every level:
 
 - For your organisation. See [Turn an unlock method on or off](how-unlock-methods-work.html#turn-an-unlock-method-on-or-off).
-- For the door's site. See [Edit a site](set-up-sites-and-buildings.html#edit-a-site).
+- For the door's site, in the site's **Edit Site** dialog, under **Access methods**.
 - For the door. See [Set a door's access methods](look-after-doors.html#set-a-door-s-access-methods).
 - For the person. See [Turn an unlock method on or off](sentritec-pass-app.html#turn-an-unlock-method-on-or-off), on the person's **Credentials** tab.
 

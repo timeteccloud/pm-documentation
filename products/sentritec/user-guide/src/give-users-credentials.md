@@ -4,6 +4,7 @@ portal: User Admin Portal
 section: Users and credentials
 order: 2
 summary: Compare the four kinds of credential, then open the page for the one you need.
+keywords: keycard, card, PIN, face, phone, access method, badge
 permission: Users
 checked: live
 ---

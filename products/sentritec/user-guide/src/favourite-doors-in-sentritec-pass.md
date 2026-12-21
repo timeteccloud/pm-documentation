@@ -8,7 +8,7 @@ summary: Keep the doors you use most at the top of the door list in Sentritec Pa
 checked: live
 ---
 
-Your favourite doors appear as cards under **Favourites**, at the top of the door list, so you can unlock each one with a single tap. Your favourites are saved on this phone only.
+Your favourite doors appear as cards under **Favourites**, at the top of the door list, so you can unlock each one with a single tap. Favourites are saved on this phone only.
 
 ## Add or remove favourite doors
 

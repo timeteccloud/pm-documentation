@@ -114,15 +114,19 @@ def topbar_brand(product, hub_name, hub_logo):
 
 
 def topbar_acts(product):
-    """The Ask and Log In buttons, each only when product.yml sets its link."""
+    """The Ask, Log In and Contact Support buttons, each only when product.yml sets its link."""
     ask = product.setting('user_guide_header', 'ask')
     ask = None if ask == 'otus' else ask        # Otus: an Ask button beside the search instead
     login = product.setting('user_guide_header', 'login')
+    support = product.setting('user_guide_header', 'support')
     out = ''
     if ask:
         out += f'<a class="btn ask" href="{html.escape(ask)}">{icon("sparkle")}Ask</a>'
     if login:
         out += f'<a class="btn login" href="{html.escape(login)}">Log In</a>'
+    if support:                                 # an email address, or a web address
+        href = support if re.match(r'[a-z]+:', support) else f'mailto:{support}'
+        out += f'<a class="btn support" href="{html.escape(href)}">Contact Support</a>'
     return out
 
 

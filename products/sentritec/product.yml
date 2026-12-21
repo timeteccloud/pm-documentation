@@ -63,7 +63,18 @@ user_guide_list: mark
 user_guide_header:
   logo: _assets/brand/sentritec.svg   # the Sentritec wordmark
   login: https://app.sentritec.io/login
+  support: support@sentritec.io      # Contact Support: an email address, or a web address
   ask: otus
+
+# The public help site for customers: the user guides only, built into public/ by
+#   python toolkit/user-guide/build_public.py products/sentritec
+# (build_guides.py runs it too) and deployed to help.sentritec.io by
+# .github/workflows/deploy-sentritec-help.yml. The docs hub stays internal.
+public:
+  url: https://help.sentritec.io
+  documents: user-guide
+  guide_list: checked              # only the guides checked in the live app
+  ask: none                        # no Ask button until Otus is connected
 
 # The questions the Otus panel suggests before the reader types one.
 otus_suggestions:
@@ -99,3 +110,11 @@ csv_templates:
     repo: web
     source: web-portal/admin/utils/users/userCsv.ts
     rows: export const CRED_TEMPLATE_CSV = [
+  - file: sentritec_users_template.csv
+    repo: web
+    source: web-portal/admin/utils/users/userCsv.ts
+    columns: export const CSV_FIELD_MAP = {
+  - file: sentritec-devices-template.csv
+    repo: web
+    source: web-portal/admin/hooks/devices/useAddDeviceWizard.ts
+    text: const downloadCsvTemplate = () => {

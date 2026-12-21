@@ -5,6 +5,7 @@ section: Users and credentials
 parent: manage-users-and-user-groups
 order: 1
 summary: Add people one at a time, or many at once from a CSV file.
+keywords: new employee, new staff, new hire, joiner, joining, onboarding, person
 permission: Users
 checked: live
 ---
@@ -34,17 +35,8 @@ Add a user when a new person needs to get through your doors. They can access do
 
 ### Troubleshooting
 
-**I click Create and the dialog stays open**
-- **Cause:** A field outlined in red is empty or not valid. The message under the field gives the reason, for example:
-  - **End date is required when a validity period is set.**
-  - **End date cannot be in the past.**
-  - **End date must not be before start date.**
-- **Solution:**
-  1. Correct each field outlined in red.
-  2. Click **Create** again.
-
 **The message A user with this email already exists appears**
-- **Cause:** Another user already has this email address. The message names that user.
+- **Cause:** Another user already has this email address. The message names that user, and **Email** is outlined in red.
 - **Solution:** Click **View existing user** in the message to open that user, or enter a different email address.
 
 **I can't see User Groups in the dialog**
@@ -66,6 +58,8 @@ Import users when you have many people to add at once. Each row of the file beco
 > **Important:** Prerequisites:
 > - Every user group named in the file must already exist. See [Create a user group](manage-user-groups.html#create-a-user-group).
 > - Your spreadsheet program must be able to save a file as CSV.
+
+- [sentritec_users_template.csv](files/sentritec_users_template.csv) - Download template
 
 1. Go to **Users › User**, then click **Import › Import users (CSV)**.
    *The Import Users dialog opens at Step 1 of 4 — Upload.*
@@ -106,14 +100,6 @@ Import users when you have many people to add at once. Each row of the file beco
 **Next:** give the users credentials. See [Import credentials from a CSV file](give-credentials-to-many-users.html#import-credentials-from-a-csv-file).
 
 ### Troubleshooting
-
-**Next stays greyed out after I add the file**
-- **Cause:** The file is too big. A message under the file gives the reason:
-  - **The file must be under 10 MB.**
-  - **A bulk import cannot exceed 5,000 rows.**
-- **Solution:**
-  1. Split the file into smaller files.
-  2. Click the **Remove file** icon beside the file name, then add the first smaller file.
 
 **A red message appears when I click Next on Step 2 of 4 — Configure**
 - **Cause:** The file cannot be read as an import, for example **Missing required column(s): email.**

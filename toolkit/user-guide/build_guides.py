@@ -52,8 +52,10 @@ TABS = ''         # the docs hub's tabs row, so a guide looks the same in the hu
 OTUS = ''         # the Otus panel the Ask button opens (user_guide_header: ask: otus)
 CHECKED_ONLY = False  # list only guides whose front matter has checked: (user_guide_list: checked)
 MARK_UNCHECKED = False  # list every guide, labelling those without checked: (user_guide_list: mark)
-HEADER = {}           # the top bar: logo, name, login and ask links (user_guide_header: in product.yml)
+HEADER = {}           # the top bar: logo, name, login, ask and support links (user_guide_header: in product.yml)
 SEARCH_JSON = '[]'    # every listed guide's title, summary and headings, for the top bar's search
+OUT = None            # where the pages are written: HERE, or the public site's user-guide/ (build_public.py)
+PUBLISHED = None      # in the public build, the guides it publishes; a link to any other is plain text
 # The banned words come from the shared style guide and the product's house style.
 GATE_FILES = []
 
@@ -80,7 +82,9 @@ def configure(guide_dir):
                              opens the Otus panel, toolkit/assistant/)
     """
     global HERE, SRC, SECTIONS, CSS, GATE_FILES, BRAND, TOP_ROLE, ICON, TABS, OTUS, CHECKED_ONLY, MARK_UNCHECKED, HEADER
+    global OUT, PUBLISHED
     HERE = Path(guide_dir).resolve()
+    OUT, PUBLISHED = HERE, None
     SRC = HERE / 'src'
     GATE_FILES = [RULES_DIR / 'writing-rules.md']
     if (HERE.parent / 'house-style' / 'user-guide.md').exists():
@@ -127,7 +131,7 @@ def configure(guide_dir):
     MARK_UNCHECKED = product.setting('user_guide_list') == 'mark'
     # Text beside the logo only when label: sets it; with no logo, the product's name.
     HEADER = {'name': product.setting('user_guide_header', 'label') or ''}
-    for key in ('login', 'ask'):
+    for key in ('login', 'ask', 'support'):
         HEADER[key] = product.setting('user_guide_header', key) or ''
     logo = product.setting('user_guide_header', 'logo')
     if logo and not (HERE.parent / logo).exists():
@@ -242,6 +246,27 @@ def long_sentences(lines, first_body_line):
             words = sentence.split()
             if len(words) > MAX_WORDS:
                 found.append((n, len(words), ' '.join(words[:8])))
+    return found
+
+
+MAX_YOU = 2  # "you" and "your" in one paragraph or step
+
+
+def many_yous(lines, first_body_line):
+    """(line number, count) for each paragraph or step that names the reader
+    as "you" or "your" more than MAX_YOU times. Bold UI labels are not counted."""
+    found, in_fence = [], False
+    for n, line in enumerate(lines, 1):
+        s = line.strip()
+        if s.startswith('```'):
+            in_fence = not in_fence
+            continue
+        if n < first_body_line or in_fence or s.startswith(('#', '|', '![', '<!--')):
+            continue
+        s = re.sub(r'\*\*[^*]*\*\*|\[[^\]]*\]\([^)]*\)', '', s)   # labels and link text are the screen's words
+        count = len(re.findall(r"\byou(?:r|rs|rself|'re|'ll|'ve)?\b", s, re.I))
+        if count > MAX_YOU:
+            found.append((n, count))
     return found
 
 
@@ -664,22 +689,34 @@ def blocks(lines):
             i += 1
             continue
         if m:
-            alt, src = m.groups()
-            size = ''
-            if not (HERE / src).exists():
-                warnings.append(f'missing screenshot: {src}')
+            # Shots on back-to-back lines are one sequence: side by side, each
+            # in its own frame, with an arrow between them.
+            shots = [m.groups()]
+            while i + 1 < len(lines) and IMG_RE.match(lines[i + 1].strip()):
+                i += 1
+                shots.append(IMG_RE.match(lines[i].strip()).groups())
+            imgs = []
+            for alt, src in shots:
+                size = ''
+                if not (HERE / src).exists():
+                    warnings.append(f'missing screenshot: {src}')
+                else:
+                    # Shots are captured at 2x; show them at their on-screen
+                    # size, never stretched to fill the column.
+                    try:
+                        from PIL import Image
+                        w, h = Image.open(HERE / src).size
+                        size = f' width="{w // 2}" height="{h // 2}"'
+                    except ImportError:
+                        pass
+                # No caption: the step above already says what the shot shows. The
+                # alt text stays, for screen readers.
+                imgs.append(f'<img src="{html.escape(src)}"{size} alt="{html.escape(alt)}">')
+            if len(imgs) == 1:
+                out.append(f'<figure>{imgs[0]}</figure>')
             else:
-                # Shots are captured at 2x; show them at their on-screen
-                # size, never stretched to fill the column.
-                try:
-                    from PIL import Image
-                    w, h = Image.open(HERE / src).size
-                    size = f' width="{w // 2}" height="{h // 2}"'
-                except ImportError:
-                    pass
-            # No caption: the step above already says what the shot shows. The
-            # alt text stays, for screen readers.
-            out.append(f'<figure><img src="{html.escape(src)}"{size} alt="{html.escape(alt)}"></figure>')
+                arrow = f'<span class="then" aria-hidden="true">{icon("chevron-right")}</span>'
+                out.append(f'<figure class="sequence">{arrow.join(imgs)}</figure>')
             i += 1
             continue
 
@@ -877,7 +914,8 @@ SEARCH_JS = """
     if(!words.length) return out;
     GUIDES.forEach(function(g){
       var all = function(t){ t = t.toLowerCase(); return words.every(function(w){ return t.indexOf(w) >= 0; }); };
-      if(all(g.t + ' ' + g.s)) out.push({t: g.t, sub: g.s, u: g.u, rank: all(g.t) ? 0 : 2});
+      // keywords: the words a reader may type that the guide's own words do not use
+      if(all(g.t + ' ' + g.s + ' ' + (g.k || ''))) out.push({t: g.t, sub: g.s, u: g.u, rank: all(g.t) ? 0 : 2});
       g.h.forEach(function(h){ if(all(h[0])) out.push({t: h[0], sub: g.t, u: g.u + '#' + h[1], rank: 1}); });
     });
     return out.sort(function(a, b){ return a.rank - b.rank; }).slice(0, 8);
@@ -995,17 +1033,21 @@ def read_meta(path):
     return meta, body_start, lines
 
 
-def unchecked_tag(g):
-    """With user_guide_list: mark, a guide not yet followed in the live app is labelled."""
-    return '<span class="unchecked">Not checked</span>' if MARK_UNCHECKED and not g.get('checked') else ''
+def nav_tags(g):
+    """A beta guide (beta: yes) is labelled Beta. With user_guide_list: mark, a
+    guide not yet followed in the live app is labelled Not checked."""
+    beta = '<span class="beta">Beta</span>' if g.get('beta') else ''
+    return beta + ('<span class="unchecked">Not checked</span>' if MARK_UNCHECKED and not g.get('checked') else '')
 
 
 def listed(guides):
     """The guides the left list and the search show."""
     if not CHECKED_ONLY:
         return guides
-    return [g for g in guides if g.get('checked') or any(
-        k.get('parent') == g['slug'] and k.get('checked') for k in guides)]
+    # A beta guide is listed before it is checked: the product marks it Beta too.
+    shown = lambda g: g.get('checked') or g.get('beta')
+    return [g for g in guides if shown(g) or any(
+        k.get('parent') == g['slug'] and shown(k) for k in guides)]
 
 
 def search_index(guides):
@@ -1028,7 +1070,8 @@ def search_index(guides):
             used.add(slug)
             if len(m.group(1)) <= 3 and text.lower() not in LABEL_HEADINGS:
                 heads.append([text, slug])
-        out.append({'t': g['title'], 'u': g['slug'] + '.html', 's': g['summary'], 'h': heads})
+        out.append({'t': g['title'], 'u': g['slug'] + '.html', 's': g['summary'], 'h': heads,
+                    'k': g.get('keywords', '')})
     return json.dumps(out, ensure_ascii=False).replace('</', '<\\/')
 
 
@@ -1058,8 +1101,16 @@ def tabs_html(product, current='user-guide'):
     return f'<nav class="tabs" aria-label="Kinds of document"><div>{"".join(items)}</div></nav>'
 
 
+def support_button(contact):
+    """Contact Support: an email address opens a new email to it; a web address opens it."""
+    if not contact:
+        return ''
+    href = contact if re.match(r'[a-z]+:', contact) else f'mailto:{contact}'
+    return f'<a class="btn support" href="{html.escape(href)}">Contact Support</a>'
+
+
 def topbar_html(source=''):
-    """Logo and name, search, and the Ask and Log In buttons a product sets."""
+    """Logo and name, search, and the Ask, Log In and Contact Support buttons a product sets."""
     h = HEADER
     name = f'<span>{html.escape(h["name"])}</span>' if h['name'] else ''
     brand = f'<a class="brand" href="../index.html" aria-label="Docs home">{h.get("logo", "")}{name}</a>'
@@ -1072,9 +1123,10 @@ def topbar_html(source=''):
         import otus_panel
         search = f'<div class="find">{search}{otus_panel.ask_button(source)}</div>'
     login = f'<a class="btn login" href="{html.escape(h["login"])}">Log In</a>' if h.get('login') else ''
+    support = support_button(h.get('support'))
     # Three columns, as the page below: the logo over the left list, the
     # search where the content starts, the buttons over the right rail.
-    return f'<header class="topbar">{brand}{search}<div class="acts">{ask}{login}</div></header>'
+    return f'<header class="topbar">{brand}{search}<div class="acts">{ask}{login}{support}</div></header>'
 
 
 def nav_html(guides, current):
@@ -1095,7 +1147,7 @@ def nav_html(guides, current):
                       key=lambda k: (int(k.get('order', 999)), k['title']))
         is_open = g['slug'] == current or any(k['slug'] == current for k in kids)
         attr = ' class="on" aria-current="page"' if g['slug'] == current else ''
-        link = f'<a href="{g["slug"]}.html"{attr}>{html.escape(g["title"])}{unchecked_tag(g)}</a>'
+        link = f'<a href="{g["slug"]}.html"{attr}>{html.escape(g["title"])}{nav_tags(g)}</a>'
         if not kids:
             out.append(link)
             continue
@@ -1106,7 +1158,7 @@ def nav_html(guides, current):
         out.append(f'<div class="nav-kids"{"" if is_open else " hidden"}>')
         for k in kids:
             on = ' class="on" aria-current="page"' if k['slug'] == current else ''
-            out.append(f'<a href="{k["slug"]}.html"{on}>{html.escape(k["title"])}{unchecked_tag(k)}</a>')
+            out.append(f'<a href="{k["slug"]}.html"{on}>{html.escape(k["title"])}{nav_tags(k)}</a>')
         out.append('</div>')
     return ''.join(out)
 
@@ -1155,7 +1207,7 @@ def parent_crumb(meta, guides):
 
 def check_links(built):
     """Warn about a link to a guide page or a heading that does not exist."""
-    pages = {p.stem: p for p in HERE.glob('*.html')}
+    pages = {p.stem: p for p in OUT.glob('*.html')}
     ids = {}
     for name, page in pages.items():
         ids[name] = set(re.findall(r'\bid="([^"]+)"', page.read_text(encoding='utf-8')))
@@ -1179,7 +1231,8 @@ def check_links(built):
 
 def subpage_cards(meta, guides):
     """On a guide split into sub-pages: a card for each, with its summary."""
-    kids = sorted((g for g in guides if g.get('parent') == meta['slug']),
+    kids = sorted((g for g in guides if g.get('parent') == meta['slug']
+                   and (PUBLISHED is None or g['slug'] in PUBLISHED)),
                   key=lambda g: (int(g.get('order', 999)), g['title']))
     if not kids:
         return ''
@@ -1221,6 +1274,9 @@ def build(path, guides):
                         'then the result); move the rest into the steps, a callout or its own heading')
     for n, count, start in long_sentences(lines, body_start + 1):
         warnings.append(f'line {n}: a sentence of {count} words (over {MAX_WORDS}): "{start} …"')
+    for n, count in many_yous(lines, body_start + 1):
+        warnings.append(f'line {n}: "you" or "your" {count} times (up to {MAX_YOU}); '
+                        'name the thing instead ("the account", "the email") or start with the verb')
     d = last_updated(path)
     updated = f'{d.day} {d:%B %Y}'  # month in words: 03/04 reads two ways
     title = html.escape(meta['title'])
@@ -1272,7 +1328,7 @@ try{{if(window.self!==window.top)document.documentElement.classList.add('embedde
 <nav class="side" aria-label="User guides">{nav_html(guides, meta['slug'])}</nav>
 <main>
 <p class="crumbs"><span>User Guide</span><span>{html.escape(meta['portal'])}</span><span>{html.escape(meta['section'])}</span>{parent_crumb(meta, guides)}</p>
-<h1>{inline(meta['title'])}</h1>
+<h1>{inline(meta['title'])}{' <span class="beta">Beta</span>' if meta.get('beta') else ''}</h1>
 <p class="summary">{inline(page_summary(meta['summary']))}</p>{hatnote(meta)}{permission_line(meta)}
 {content}
 <p class="updated">Last updated {updated}</p>
@@ -1284,36 +1340,62 @@ try{{if(window.self!==window.top)document.documentElement.classList.add('embedde
 {LIGHTBOX}{OTUS}</body>
 </html>
 """
-    out = HERE / (path.stem + '.html')
+    if PUBLISHED is not None:
+        page = unlink_unpublished(page)
+    out = OUT / (path.stem + '.html')
     out.write_text(page, encoding='utf-8', newline='\n')
-    print(f'  wrote {out.relative_to(HERE.parent.parent)}')
+    print(f'  wrote {os.path.relpath(out, HERE.parents[2])}')
     for w in warnings:
         print(f'    warning: {w}')
     return True
 
 
-def run(guide_dir, args):
-    """Build one product's guides: every guide, or the one named in args."""
-    configure(guide_dir)
-    only = args[0] if args else None
+def unlink_unpublished(page):
+    """In the public build, a link to a guide it does not publish keeps its
+    words and loses the link."""
+    def plain(m):
+        return m.group(0) if m.group(1) in PUBLISHED else m.group(2)
+    return re.sub(r'<a href="([a-z0-9-]+)\.html(?:#[^"]*)?"[^>]*>(.*?)</a>', plain, page, flags=re.S)
+
+
+def guide_list():
+    """Every guide's front matter, in the left list's order."""
+    return sorted((read_meta(f)[0] for f in sorted(SRC.glob('*.md'))),
+                  key=lambda g: (SECTIONS.index(g['section']),
+                                 int(g.get('order', 999)), g['title']))
+
+
+def build_all(only=None):
+    """Build every guide, or the one named; True when every page was written.
+    In the public build, only the guides it publishes."""
     files = sorted(SRC.glob('*.md'))
+    if PUBLISHED is not None:
+        files = [f for f in files if f.stem in PUBLISHED]
     if only:
         files = [f for f in files if f.stem == only]
         if not files:
             sys.exit(f'No guide src/{only}.md')
     if not files:
         print('No guides in src/ yet.')
-        return
+        return True
     # Every page lists every guide, so the list is read from all of them.
-    guides = sorted((read_meta(f)[0] for f in sorted(SRC.glob('*.md'))),
-                    key=lambda g: (SECTIONS.index(g['section']),
-                                   int(g.get('order', 999)), g['title']))
+    guides = guide_list()
     global SEARCH_JSON
     SEARCH_JSON = search_index(guides)
     built = [f for f in files if build(f, guides)]
-    ok = len(built) == len(files)
     # A page the style check stopped was not written, so it has no links to check.
     check_links([f.stem for f in built])
+    return len(built) == len(files)
+
+
+def run(guide_dir, args):
+    """Build one product's guides: every guide, or the one named in args.
+    When the product's product.yml sets public:, its public site is rebuilt too."""
+    configure(guide_dir)
+    ok = build_all(args[0] if args else None)
+    if ok and Product(HERE.parent).block('public'):
+        import build_public
+        ok = build_public.run(HERE.parent)
     sys.exit(0 if ok else 1)
 
 

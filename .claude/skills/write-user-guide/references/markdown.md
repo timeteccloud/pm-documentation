@@ -32,6 +32,8 @@ summary: Add people to Sentritec One and organise them into user groups.
 | `permission` | No | The module a reader's role needs, as the role editor spells it (`Doors / Access Levels`). Shown under the summary as `You need <top admin role>, or a role that includes permission on <module>.` For several, write them in bold in quotes: `"**Users** and **Schedules**"` |
 | `hatnote` | No | One sentence under the summary for a reader who may be on the wrong page: `Looking to add a door? See [Add a door](add-doors.html#add-a-door).` See "What the reader needs" in `writing-rules.md` |
 | `parent` | No | On a sub-page: the slug of the guide it belongs to. It is listed, indented, under that guide in the side menu, and its crumb links back |
+| `keywords` | No | Words a reader may type in the search that the title, summary and headings do not use, separated by commas: the reader's own words for the problem (`lost card, stolen card, misplaced card`) and other names for the thing (`badge, access card`). Not shown on the page; only the search reads them. Leave out a word the page already uses |
+| `beta` | No | `yes` on a guide for a page the product marks **Beta**. A **Beta** tag shows beside the title and in the left list, and the guide is listed, and published on the public site, before it is checked. Mark each of its sub-pages too |
 | `checked` | No | `live` once the guide has been followed in the live app and its shots taken there. When `product.yml` sets `user_guide_list: checked`, only checked guides are in the left list; with `mark`, every guide is, and the others are labelled **Not checked** |
 
 A value that holds a colon followed by a space goes in double quotes
@@ -109,6 +111,10 @@ are not shown on the page.
   control marked.
 - Shown at half its pixel width, its real on-screen size (shots are captured
   at 2x), never stretched.
+- Shots on back-to-back lines, with no blank line between them, show side by
+  side in the order written, each in its own frame, with an arrow between
+  them: for one page that hands over to the next, such as the SSO hand-over to
+  the identity provider's sign-in page. Never draw two pages into one file.
 - `[Screenshot: what it will show]` on its own line is a placeholder for a shot
   not captured yet. It is a build warning, and never left in a guide that is
   handed over.
@@ -173,10 +179,10 @@ as a list, set apart by a dashed line. Each problem is written as a bold line
 followed by its two bullets:
 
 ```markdown
-**I click Create and the dialog stays open**
+**I can't see the Edit icon**
 
-- **Cause:** **Serial number** is empty.
-- **Solution:** Enter the serial number, then click **Create** again.
+- **Cause:** Your admin role does not include **Edit** on this page.
+- **Solution:** Ask your Full Access Admin to add **Edit** to your role.
 ```
 
 Each problem is a row with **+** that opens its **Cause** and **Solution**,

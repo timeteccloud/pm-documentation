@@ -129,7 +129,7 @@ Delete a user group when the team it stands for no longer exists, for example a 
 
 ## Export user groups to a CSV file
 
-Export user groups when you need a list of your groups outside Sentritec One, for example to check access with a team lead. The file holds only the rows you select.
+Export user groups when you need a list of the groups outside Sentritec One, for example to check access with a team lead. The file holds only the rows you select.
 
 1. Go to **Users › Group**, then check the box at the start of each group's row.
    *A bar appears above the list, showing how many rows are selected.*

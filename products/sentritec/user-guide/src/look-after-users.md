@@ -5,6 +5,7 @@ section: Users and credentials
 parent: manage-users-and-user-groups
 order: 2
 summary: Find a user, invite them to the Sentritec Pass app, change their details, export the list or delete them.
+keywords: staff left, employee left, resigned, leaver, offboarding, remove a person, which doors
 permission: Users
 checked: live
 ---
@@ -84,10 +85,6 @@ An admin who has not yet activated their Sentritec One account gets an invitatio
 
 ### Troubleshooting
 
-**The Send invitation icon is greyed out**
-- **Cause:** The person already uses the Sentritec Pass app. Pointing at the icon shows **Already using the app — this account does not need another invitation.**
-- **Solution:** No invitation is needed. If the person has a new phone, they sign in to the Sentritec Pass app with their email address.
-
 **A row has no Send invitation icon**
 - **Cause:** One of these:
   - The person has no email address.
@@ -137,16 +134,6 @@ Edit a user when a person's details change, when they move to another team, or w
 > **Note:** The person's Sentritec Pass app access is set on the **Credentials** tab. See [Give Sentritec Pass App Access](sentritec-pass-app.html).
 
 ### Troubleshooting
-
-**I click Save and the dialog stays open**
-- **Cause:** A field outlined in red is empty or not valid, for example:
-  - a name is empty
-  - the email address is not valid
-  - **End date** is empty, in the past or before **Start date**
-  - **Role** is empty
-- **Solution:**
-  1. Correct each field outlined in red.
-  2. Click **Save** again.
 
 **I can't see the Edit icon**
 - **Cause:** The user's **Source** is SCIM. The details page shows a **SCIM** badge beside the name, and the user's details come from your identity provider.

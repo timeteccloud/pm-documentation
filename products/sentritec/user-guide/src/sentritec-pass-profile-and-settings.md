@@ -8,11 +8,11 @@ summary: Enrol your face for the readers, keep your photo, password and passkey 
 checked: live
 ---
 
-When you tap the grid icon at the bottom right of the screen, a card with your name and your organisation appears at the top. Under it are your profile, your face, your sign-in options and the app's settings.
+When you tap the grid icon at the bottom right of the screen, a card with your name and organisation appears at the top. Under it are the profile, face recognition, sign-in options and the app's settings.
 
 ## Enrol your face
 
-Enrol your face when your organisation's readers let you in by face. Once your photo reaches the readers, your face opens the doors you have access to, at readers with a camera. Your admin can also upload a photo of your face for you.
+Enrol your face when the organisation's readers let people in by face. Once the photo reaches the readers, a reader with a camera opens any door you have access to when it recognises the face. An admin can also upload the photo instead.
 
 1. Tap the grid icon at the bottom right of the screen, then tap **Face Recognition**.
 2. Tap **Add Face Recognition**.
@@ -34,9 +34,9 @@ Enrol your face when your organisation's readers let you in by face. Once your p
 
 ## Re-scan or remove your face
 
-Re-scan your face when your appearance changes, or when the readers stop recognising you. Remove it when you no longer want to get in by face.
+Re-scan your face when your appearance changes, or when the readers stop recognising it. Remove it to stop getting in by face.
 
-> **Warning:** When you remove your face, the readers stop recognising you. To get in by face again, enrol your face again.
+> **Warning:** Removing your face stops the readers recognising you. To get in by face again, enrol it again.
 
 1. Tap the grid icon at the bottom right of the screen, then tap **Face Recognition**.
 2. Do one of the following:
@@ -45,13 +45,13 @@ Re-scan your face when your appearance changes, or when the readers stop recogni
 
 ## Change your profile photo
 
-Change your photo when you want a new picture on your profile. It is not the photo the readers use to recognise your face.
+Change your photo when you want a new picture on the profile. It is not the photo the readers use for face recognition.
 
 1. Tap the grid icon at the bottom right of the screen, then tap **Edit Profile**.
 2. Tap **Change Photo**.
 3. Tap **Capture Photo** to take a new photo, or **Choose from Library** to use one on your phone. <!-- guide-style: ok -->
 
-Your email appears under **CONTACT INFO**, and you cannot change it. To correct it, ask your admin.
+Your email appears under **CONTACT INFO**. It cannot be changed: to correct it, ask your admin.
 
 ## Change or set your password
 
@@ -87,11 +87,11 @@ Set a password if you want to sign in with one instead of an email link. Change 
 
 ## Set up a passkey
 
-Set up a passkey to sign in with your face, your fingerprint or your phone's screen lock instead of a link or a password. Your account has one passkey: setting one up stops any older one working.
+Set up a passkey to sign in with your face, fingerprint or phone's screen lock instead of a link or a password. Each account has one passkey: setting one up stops any older one working.
 
 1. Tap the grid icon at the bottom right of the screen.
 2. Tap **Passkey**. It reads **Not set up**.
-3. When your phone asks, confirm it is you with your face, fingerprint or screen lock.
+3. When the phone asks, confirm it is you with your face, fingerprint or screen lock.
    *The **Passkey** row reads **Set up**.*
 
 To remove the passkey, tap **Passkey**, tap **Remove passkey**, then tap **Confirm** in the dialog. You can still sign in with a link or your password. On a new phone where the passkey does not work, remove it, then set it up again.
@@ -108,7 +108,7 @@ To remove the passkey, tap **Passkey**, tap **Remove passkey**, then tap **Confi
 
 ## Turn on App lock
 
-Turn on **App lock** so that nobody else can open Sentritec Pass on your phone. Sentritec Pass then asks you to confirm it is you each time you open it. It asks again when you come back after more than a minute away.
+Turn on **App lock** so that nobody else can open Sentritec Pass on the phone. Sentritec Pass then asks you to confirm it is you each time it opens. It asks again after more than a minute away from Sentritec Pass.
 
 1. Tap the grid icon at the bottom right of the screen.
 2. Turn on **App lock**.
@@ -127,7 +127,7 @@ Turn on **App lock** so that nobody else can open Sentritec Pass on your phone. 
 
 ## Read your notifications
 
-Sentritec Pass notifies you about your account and your guests, for example when a guest uses your temporary key. Tapping a notification on your phone opens the list.
+Sentritec Pass notifies you about your account and guests, for example when a guest uses their temporary key. Tapping a notification on the phone opens the list.
 
 1. Tap the house icon at the bottom of the screen, then tap the bell icon at the top right.
    *The **Notifications** page lists your notifications. An unread one has a dot.*
@@ -148,4 +148,4 @@ Change the settings to see dates, times and screens the way you read them. Each 
    - **Language**: tap the language shown, then select **English**, **中文** or **Bahasa Melayu**.
    - **Temporary Key Activity**: turn it off to stop alerts when your guests arrive or use their key.
 
-Under **ABOUT DEVICE**, **App Version** shows the version of Sentritec Pass on your phone. Give it to your admin when you report a problem.
+Under **ABOUT DEVICE**, **App Version** shows the version of Sentritec Pass on the phone. Give it to your admin when you report a problem.
