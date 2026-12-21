@@ -179,10 +179,10 @@ as a list, set apart by a dashed line. Each problem is written as a bold line
 followed by its two bullets:
 
 ```markdown
-**I click Create and the dialog stays open**
+**I can't see the Edit icon**
 
-- **Cause:** **Serial number** is empty.
-- **Solution:** Enter the serial number, then click **Create** again.
+- **Cause:** Your admin role does not include **Edit** on this page.
+- **Solution:** Ask your Full Access Admin to add **Edit** to your role.
 ```
 
 Each problem is a row with **+** that opens its **Cause** and **Solution**,
