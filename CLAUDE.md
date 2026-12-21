@@ -36,6 +36,7 @@ pm-documentation/
         ├── index.html       the product's docs hub, built from toolkit/hub/ (edit only its
         │                    TEMPLATES and DOC_TYPES blocks)
         ├── srs/  user-guide/  mailers/  others/  …
+        ├── public/          the public help site (user guides only), built; see Public help site
         └── _product.py      reads product.yml for the product's scripts
 ```
 
@@ -167,6 +168,18 @@ inside this repo. How to publish it: `hub/README.md`.
 the product's own?** Do not decide for them. Shared is the default. A product that
 keeps its own style sets `hub: style: own` in its `product.yml`; `build_hub.py` then
 leaves its `index.html` alone, and fixes to the shared hub do not reach it.
+
+## Public help site
+
+The docs hub is internal. What customers see is a product's public help site: its user
+guides only, set under `public:` in `product.yml` (for Sentritec, help.sentritec.io). It is
+built into `products/<product>/public/` by `python toolkit/user-guide/build_public.py
+products/<product>`, which `build_guides.py` runs after every guide build, so commit
+`public/` with the guides. It publishes only the guides checked in the live app
+(`guide_list: checked`), has no tabs row and no "Not checked" labels, and shows the Ask
+button only with `ask: otus`. It deploys through its own workflow
+(`deploy-<product>-help.yml`) to its own server folder; the internal deploy leaves
+`public/` out.
 
 Each product deploys to its own server folder, named by its own secret (for example
 `INEIGHBOUR_SERVER_TARGET`). Never give two workflows the same target: the deploy

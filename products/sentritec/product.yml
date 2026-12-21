@@ -65,6 +65,16 @@ user_guide_header:
   login: https://app.sentritec.io/login
   ask: otus
 
+# The public help site for customers: the user guides only, built into public/ by
+#   python toolkit/user-guide/build_public.py products/sentritec
+# (build_guides.py runs it too) and deployed to help.sentritec.io by
+# .github/workflows/deploy-sentritec-help.yml. The docs hub stays internal.
+public:
+  url: https://help.sentritec.io
+  documents: user-guide
+  guide_list: checked              # only the guides checked in the live app
+  ask: none                        # no Ask button until Otus is connected
+
 # The questions the Otus panel suggests before the reader types one.
 otus_suggestions:
   - How do I add a user and give them a keycard?

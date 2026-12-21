@@ -59,6 +59,17 @@ user_guide_sections:
 #   login: https://…
 #   ask: https://…
 
+# Optional. The public help site: the user guides only, built into public/ by
+#   python toolkit/user-guide/build_public.py products/<product>
+# (build_guides.py runs it too) and deployed on its own. guide_list: checked
+# publishes only the guides checked in the live app; ask: none leaves out the
+# Ask button.
+# public:
+#   url: https://help.<product>.io
+#   documents: user-guide
+#   guide_list: checked
+#   ask: none
+
 # Required. The product's own primary colour, taken from its prototype (not a
 # separate choice); the lighter tints are worked out from it.
 theme:

@@ -54,6 +54,8 @@ CHECKED_ONLY = False  # list only guides whose front matter has checked: (user_g
 MARK_UNCHECKED = False  # list every guide, labelling those without checked: (user_guide_list: mark)
 HEADER = {}           # the top bar: logo, name, login and ask links (user_guide_header: in product.yml)
 SEARCH_JSON = '[]'    # every listed guide's title, summary and headings, for the top bar's search
+OUT = None            # where the pages are written: HERE, or the public site's user-guide/ (build_public.py)
+PUBLISHED = None      # in the public build, the guides it publishes; a link to any other is plain text
 # The banned words come from the shared style guide and the product's house style.
 GATE_FILES = []
 
@@ -80,7 +82,9 @@ def configure(guide_dir):
                              opens the Otus panel, toolkit/assistant/)
     """
     global HERE, SRC, SECTIONS, CSS, GATE_FILES, BRAND, TOP_ROLE, ICON, TABS, OTUS, CHECKED_ONLY, MARK_UNCHECKED, HEADER
+    global OUT, PUBLISHED
     HERE = Path(guide_dir).resolve()
+    OUT, PUBLISHED = HERE, None
     SRC = HERE / 'src'
     GATE_FILES = [RULES_DIR / 'writing-rules.md']
     if (HERE.parent / 'house-style' / 'user-guide.md').exists():
@@ -1155,7 +1159,7 @@ def parent_crumb(meta, guides):
 
 def check_links(built):
     """Warn about a link to a guide page or a heading that does not exist."""
-    pages = {p.stem: p for p in HERE.glob('*.html')}
+    pages = {p.stem: p for p in OUT.glob('*.html')}
     ids = {}
     for name, page in pages.items():
         ids[name] = set(re.findall(r'\bid="([^"]+)"', page.read_text(encoding='utf-8')))
@@ -1179,7 +1183,8 @@ def check_links(built):
 
 def subpage_cards(meta, guides):
     """On a guide split into sub-pages: a card for each, with its summary."""
-    kids = sorted((g for g in guides if g.get('parent') == meta['slug']),
+    kids = sorted((g for g in guides if g.get('parent') == meta['slug']
+                   and (PUBLISHED is None or g['slug'] in PUBLISHED)),
                   key=lambda g: (int(g.get('order', 999)), g['title']))
     if not kids:
         return ''
@@ -1284,36 +1289,62 @@ try{{if(window.self!==window.top)document.documentElement.classList.add('embedde
 {LIGHTBOX}{OTUS}</body>
 </html>
 """
-    out = HERE / (path.stem + '.html')
+    if PUBLISHED is not None:
+        page = unlink_unpublished(page)
+    out = OUT / (path.stem + '.html')
     out.write_text(page, encoding='utf-8', newline='\n')
-    print(f'  wrote {out.relative_to(HERE.parent.parent)}')
+    print(f'  wrote {os.path.relpath(out, HERE.parents[2])}')
     for w in warnings:
         print(f'    warning: {w}')
     return True
 
 
-def run(guide_dir, args):
-    """Build one product's guides: every guide, or the one named in args."""
-    configure(guide_dir)
-    only = args[0] if args else None
+def unlink_unpublished(page):
+    """In the public build, a link to a guide it does not publish keeps its
+    words and loses the link."""
+    def plain(m):
+        return m.group(0) if m.group(1) in PUBLISHED else m.group(2)
+    return re.sub(r'<a href="([a-z0-9-]+)\.html(?:#[^"]*)?"[^>]*>(.*?)</a>', plain, page, flags=re.S)
+
+
+def guide_list():
+    """Every guide's front matter, in the left list's order."""
+    return sorted((read_meta(f)[0] for f in sorted(SRC.glob('*.md'))),
+                  key=lambda g: (SECTIONS.index(g['section']),
+                                 int(g.get('order', 999)), g['title']))
+
+
+def build_all(only=None):
+    """Build every guide, or the one named; True when every page was written.
+    In the public build, only the guides it publishes."""
     files = sorted(SRC.glob('*.md'))
+    if PUBLISHED is not None:
+        files = [f for f in files if f.stem in PUBLISHED]
     if only:
         files = [f for f in files if f.stem == only]
         if not files:
             sys.exit(f'No guide src/{only}.md')
     if not files:
         print('No guides in src/ yet.')
-        return
+        return True
     # Every page lists every guide, so the list is read from all of them.
-    guides = sorted((read_meta(f)[0] for f in sorted(SRC.glob('*.md'))),
-                    key=lambda g: (SECTIONS.index(g['section']),
-                                   int(g.get('order', 999)), g['title']))
+    guides = guide_list()
     global SEARCH_JSON
     SEARCH_JSON = search_index(guides)
     built = [f for f in files if build(f, guides)]
-    ok = len(built) == len(files)
     # A page the style check stopped was not written, so it has no links to check.
     check_links([f.stem for f in built])
+    return len(built) == len(files)
+
+
+def run(guide_dir, args):
+    """Build one product's guides: every guide, or the one named in args.
+    When the product's product.yml sets public:, its public site is rebuilt too."""
+    configure(guide_dir)
+    ok = build_all(args[0] if args else None)
+    if ok and Product(HERE.parent).block('public'):
+        import build_public
+        ok = build_public.run(HERE.parent)
     sys.exit(0 if ok else 1)
 
 

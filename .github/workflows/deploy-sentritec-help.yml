@@ -1,0 +1,47 @@
+name: Deploy Sentritec Help
+
+# The public help site, help.sentritec.io: Sentritec's user guides only, from
+# products/sentritec/public/ (built by toolkit/user-guide/build_public.py, which
+# build_guides.py runs). The docs hub with every kind of document is internal
+# and deploys from deploy-sentritec-docs.yml; it never goes here.
+# SENTRITEC_HELP_TARGET is the help site's own server folder. With --delete, it
+# must never be the same as another workflow's target.
+# Manual only until the first deploy is checked; then add:
+#   push:
+#     branches: [main]
+#     paths: ['products/sentritec/public/**', '.github/workflows/deploy-sentritec-help.yml']
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sentritec-help
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Check the public site is built
+        run: test -f products/sentritec/public/index.html
+
+      - name: Deploy the help site to server
+        uses: easingthemes/ssh-deploy@v5.1.2
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SERVER_KEY }}
+          REMOTE_HOST: ${{ secrets.SERVER_HOST }}
+          REMOTE_USER: ${{ secrets.SERVER_USERNAME }}
+          REMOTE_PORT: ${{ secrets.SERVER_PORT }}
+          SOURCE: "products/sentritec/public/"
+          TARGET: ${{ secrets.SENTRITEC_HELP_TARGET }}
+          ARGS: "-avz --delete"
+          EXCLUDE: ".git*,.env*"
+          SSH_CMD_ARGS: "-o StrictHostKeyChecking=no"
