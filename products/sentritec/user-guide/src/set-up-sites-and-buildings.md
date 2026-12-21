@@ -11,7 +11,7 @@ checked: live
 
 ## Add a site
 
-Add a site for each location your organisation controls. Buildings, floors and doors all go under a site.
+Add a site for each place where your organisation has doors, such as an office or a campus. Buildings, floors and doors all go under a site.
 
 1. Go to **Sites**, then click **Add Site**. With no sites yet, click **Add your first site** instead.
 2. In the **Add Site** dialog:
