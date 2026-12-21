@@ -25,5 +25,7 @@ permission: "**Organization**, **Devices**, **Users**, **Doors / Access Levels**
 ## Check that it works
 
 1. Open the Dashboard. On the **Device** card, check that your devices are **Online**. See [Check the Dashboard](check-the-dashboard.html).
+
+   ![The Dashboard's Device card, with Fleet status showing every device online](ui/set-up-sentritec-one-for-the-first-time/01-device-card.webp)
 2. Ask someone in a user group to open one of their doors with their credential.
 3. Find their event in the Event Log. An event that ends in **Unlock**, such as **NFC Unlock** for a keycard, let them in. See [Search the Event Log](event-log.html#find-an-event).
