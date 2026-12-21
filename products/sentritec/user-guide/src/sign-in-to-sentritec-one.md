@@ -42,7 +42,7 @@ You will receive an email invitation once you are added as an admin. Activate th
 
 ## Sign in with an email link
 
-Sentritec One emails a sign-in link, so no password is needed. The link stops working after 15 minutes, and it works only once.
+You can opt out of typing a password and use a sign-in link sent to your email instead. The link stops working after 15 minutes, and it works only once.
 
 1. Open Sentritec One in your web browser.
    *The **Get started** page opens.*

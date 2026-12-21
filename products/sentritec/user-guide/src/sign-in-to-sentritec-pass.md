@@ -37,7 +37,7 @@ Install the Sentritec Pass app when your organisation invites you. The invitatio
 
 ## Sign in with an email link
 
-Sentritec Pass emails a sign-in link, so no password is needed. The link stops working after 15 minutes.
+You can opt out of typing a password and use a sign-in link sent to your email instead. The link stops working after 15 minutes.
 
 1. Open Sentritec Pass.
    *The **Let's get you in** page opens.*
