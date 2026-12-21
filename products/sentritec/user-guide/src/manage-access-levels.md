@@ -4,6 +4,7 @@ portal: User Admin Portal
 section: Access control
 order: 1
 summary: Create access levels, set their hours, doors and user groups, and delete the ones you no longer need.
+keywords: team, department, permission, restrict doors, which doors, door group, access rights
 permission: Doors / Access Levels
 checked: live
 ---

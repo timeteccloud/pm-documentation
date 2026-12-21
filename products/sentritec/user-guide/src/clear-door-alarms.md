@@ -4,6 +4,7 @@ portal: User Admin Portal
 section: Emergency response
 order: 3
 summary: Clear a door's alarm once you have checked the door, from the top bar or from the door's page.
+keywords: forced open, held open, door left open, siren, reset an alarm, alert
 permission: Doors / Access Levels
 checked: live
 ---

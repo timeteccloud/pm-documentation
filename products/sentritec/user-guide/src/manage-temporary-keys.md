@@ -4,6 +4,7 @@ portal: User Admin Portal
 section: Access control
 order: 3
 summary: Give a guest a QR code and PIN that opens selected doors for a set time, share it with them, and revoke it if the visit ends early.
+keywords: visitor, contractor, delivery, guest pass, one-time access, QR
 permission: Temporary Keys
 hatnote: Giving a guest a key from your phone? See [Give Guests Temporary Keys](give-guests-temporary-keys.html) in the Sentritec Pass app.
 checked: live

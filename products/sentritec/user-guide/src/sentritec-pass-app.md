@@ -5,6 +5,7 @@ section: Users and credentials
 parent: give-users-credentials
 order: 4
 summary: Let a user unlock doors with their phone, invite them to the Sentritec Pass app, and take the app away.
+keywords: mobile, phone unlock, mobile key, bluetooth, app access
 permission: Users
 checked: live
 ---

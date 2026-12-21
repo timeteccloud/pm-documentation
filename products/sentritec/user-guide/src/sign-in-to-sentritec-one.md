@@ -4,6 +4,7 @@ portal: User Admin Portal
 section: Getting started
 order: 1
 summary: Activate your admin account, sign in to Sentritec One with an email link, your password or your organisation's SSO, reset a forgotten password and sign out.
+keywords: forgot password, can't log in, login, log in, password reset, locked out
 checked: live
 ---
 

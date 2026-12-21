@@ -5,6 +5,7 @@ section: Access control
 parent: manage-schedules
 order: 1
 summary: Set how doors behave on each day of the week.
+keywords: office hours, opening hours, business hours, auto unlock, keep a door unlocked, timetable
 permission: Schedules
 hatnote: Looking to change what doors do on selected dates, such as a public holiday? See [Add Door Exceptions](manage-door-exceptions.html).
 checked: live

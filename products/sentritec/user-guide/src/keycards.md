@@ -5,6 +5,7 @@ section: Users and credentials
 parent: give-users-credentials
 order: 2
 summary: Give a user a card to hold to a door's reader, and stop or remove it when it is lost or no longer needed.
+keywords: stolen, misplaced, missing, badge, access card, block, disable
 permission: Users
 checked: live
 ---

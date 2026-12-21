@@ -4,6 +4,7 @@ portal: Sentritec Pass
 section: Users and credentials
 order: 3
 summary: Unlock your organisation's doors with your phone, give guests temporary keys and look after your own Sentritec Pass account.
+keywords: mobile app, phone app, download the app, install
 checked: live
 ---
 

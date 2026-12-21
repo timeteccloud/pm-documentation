@@ -5,6 +5,7 @@ section: Users and credentials
 parent: manage-users-and-user-groups
 order: 2
 summary: Find a user, invite them to the Sentritec Pass app, change their details, export the list or delete them.
+keywords: staff left, employee left, resigned, leaver, offboarding, remove a person, which doors
 permission: Users
 checked: live
 ---

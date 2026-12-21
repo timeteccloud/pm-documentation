@@ -881,7 +881,8 @@ SEARCH_JS = """
     if(!words.length) return out;
     GUIDES.forEach(function(g){
       var all = function(t){ t = t.toLowerCase(); return words.every(function(w){ return t.indexOf(w) >= 0; }); };
-      if(all(g.t + ' ' + g.s)) out.push({t: g.t, sub: g.s, u: g.u, rank: all(g.t) ? 0 : 2});
+      // keywords: the words a reader may type that the guide's own words do not use
+      if(all(g.t + ' ' + g.s + ' ' + (g.k || ''))) out.push({t: g.t, sub: g.s, u: g.u, rank: all(g.t) ? 0 : 2});
       g.h.forEach(function(h){ if(all(h[0])) out.push({t: h[0], sub: g.t, u: g.u + '#' + h[1], rank: 1}); });
     });
     return out.sort(function(a, b){ return a.rank - b.rank; }).slice(0, 8);
@@ -1032,7 +1033,8 @@ def search_index(guides):
             used.add(slug)
             if len(m.group(1)) <= 3 and text.lower() not in LABEL_HEADINGS:
                 heads.append([text, slug])
-        out.append({'t': g['title'], 'u': g['slug'] + '.html', 's': g['summary'], 'h': heads})
+        out.append({'t': g['title'], 'u': g['slug'] + '.html', 's': g['summary'], 'h': heads,
+                    'k': g.get('keywords', '')})
     return json.dumps(out, ensure_ascii=False).replace('</', '<\\/')
 
 

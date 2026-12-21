@@ -4,6 +4,7 @@ portal: User Admin Portal
 section: Monitoring and reports
 order: 3
 summary: Build a report on door events, users, devices or admin changes, download it, and have it emailed to admins on a schedule.
+keywords: export, weekly, monthly, email a report, CSV, Excel
 permission: "**Reports**, under **Reports**"
 checked: live
 ---

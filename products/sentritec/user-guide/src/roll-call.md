@@ -4,6 +4,7 @@ portal: User Admin Portal
 section: Emergency response
 order: 2
 summary: Count who is safe on a site in an emergency or a drill, mark people safe, and find and export past roll calls.
+keywords: headcount, evacuation, fire drill, muster, everyone safe, attendance
 permission: "**Roll Call**, under **Reports**"
 checked: live
 ---

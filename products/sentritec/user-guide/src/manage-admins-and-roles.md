@@ -4,6 +4,7 @@ portal: User Admin Portal
 section: Account and settings
 order: 3
 summary: Set what each admin role allows in Sentritec One, and decide who signs in as an admin and with which role.
+keywords: administrator, give admin access, permissions, access rights, portal access
 permission: "**Admins** and **Roles & Permissions**, under **Settings**"
 checked: live
 ---

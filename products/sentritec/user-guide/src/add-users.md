@@ -5,6 +5,7 @@ section: Users and credentials
 parent: manage-users-and-user-groups
 order: 1
 summary: Add people one at a time, or many at once from a CSV file.
+keywords: new employee, new staff, new hire, joiner, joining, onboarding, person
 permission: Users
 checked: live
 ---

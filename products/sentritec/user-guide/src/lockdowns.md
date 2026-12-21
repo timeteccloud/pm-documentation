@@ -4,6 +4,7 @@ portal: User Admin Portal
 section: Emergency response
 order: 1
 summary: Lock every door in a lockdown scenario at once during an incident, and release the lockdown when it is over.
+keywords: lock all doors, emergency, intruder, threat, lock down
 permission: "**Activate / Release Lockdown**, under **Doors / Access Levels**"
 checked: live
 ---

@@ -5,6 +5,7 @@ section: Access control
 parent: manage-schedules
 order: 2
 summary: Change what doors do on selected dates, such as a holiday or an open day.
+keywords: public holiday, special day, one-off, event, closure
 permission: Schedules
 checked: live
 ---
