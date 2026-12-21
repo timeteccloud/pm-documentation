@@ -20,45 +20,75 @@
       "module": "Admins & Roles",
       "event": "A user is made an admin.",
       "recipient": "The new admin",
-      "channels": [
-        "Email",
-        "Sentritec Pass push"
+      "by_channel": [
+        {
+          "channels": [
+            "Email"
+          ],
+          "title": "You are now an admin",
+          "message": "You have been assigned as ${roleName} in Sentritec One. … Sign in with ${email} … Your access: ${modules} … Sign in to Sentritec One … If you believe this change is incorrect, please contact your administrator.",
+          "mailer": "mailers/admin-access-granted.html"
+        },
+        {
+          "channels": [
+            "App push"
+          ],
+          "title": "You are now an admin",
+          "message": "You have been assigned as ${roleName} in Sentritec One."
+        }
       ],
-      "title": "You are now an admin",
-      "message": "You have been assigned as ${roleName} in Sentritec One. (Email adds: Sign in with ${email} … Your access: ${modules} … Sign in to Sentritec One)",
-      "mailer": "mailers/admin-access-granted.html",
       "status": "Built",
-      "source": "sentritec-web/Sentritec-Platform/sentritec-platform-services/shared-libraries/Sentritec.Platform.Infrastructure/Services/AdminAccess/AdminAccessMessages.cs:42, 70 (title, push and Notifications page text), :84-147 (email); AdminAccessService.cs:85, 246, 331-333 (grant), :768 (push), :832 (Notifications page row), :854 (email); web-portal/admin/components/users/AssignAsAdminFields.tsx:140"
+      "source": "Code type: email admin_access (AdminAccessService.cs:27); push and Notifications page admin_access. sentritec-web/Sentritec-Platform/sentritec-platform-services/shared-libraries/Sentritec.Platform.Infrastructure/Services/AdminAccess/AdminAccessMessages.cs:42, 70 (title, push and Notifications page text), :84-147 (email); AdminAccessService.cs:85, 246, 331-333 (grant), :768 (push), :832 (Notifications page row), :854 (email); web-portal/admin/components/users/AssignAsAdminFields.tsx:140"
     },
     {
       "id": "NT-AR-02",
       "module": "Admins & Roles",
       "event": "An admin's role is changed.",
       "recipient": "The admin whose role changed",
-      "channels": [
-        "Email",
-        "Sentritec Pass push"
+      "by_channel": [
+        {
+          "channels": [
+            "Email"
+          ],
+          "title": "Your admin role has changed",
+          "message": "Your role has been updated to ${roleName}. … Sign in with ${email} … Your access: ${modules} … Sign in to Sentritec One … If you believe this change is incorrect, please contact your administrator.",
+          "mailer": "mailers/admin-role-changed.html"
+        },
+        {
+          "channels": [
+            "App push"
+          ],
+          "title": "Your admin role has changed",
+          "message": "Your role in Sentritec One has been updated to ${roleName}."
+        }
       ],
-      "title": "Your admin role has changed",
-      "message": "Your role in Sentritec One has been updated to ${roleName}. (Email: Your role has been updated to ${roleName}. … Your access: ${modules} …)",
-      "mailer": "mailers/admin-role-changed.html",
       "status": "Built",
-      "source": "sentritec-web/Sentritec-Platform/sentritec-platform-services/shared-libraries/Sentritec.Platform.Infrastructure/Services/AdminAccess/AdminAccessMessages.cs:43, 71; AdminAccessService.cs:158, 339, 421 (role changed, or holders moved when a role is deleted), :768, :832, :854"
+      "source": "Code type: email admin_access (AdminAccessService.cs:27); push and Notifications page admin_access. sentritec-web/Sentritec-Platform/sentritec-platform-services/shared-libraries/Sentritec.Platform.Infrastructure/Services/AdminAccess/AdminAccessMessages.cs:43, 71; AdminAccessService.cs:158, 339, 421 (role changed, or holders moved when a role is deleted), :768, :832, :854"
     },
     {
       "id": "NT-AR-03",
       "module": "Admins & Roles",
       "event": "A user's admin role is removed.",
       "recipient": "The former admin",
-      "channels": [
-        "Email",
-        "Sentritec Pass push"
+      "by_channel": [
+        {
+          "channels": [
+            "Email"
+          ],
+          "title": "You are no longer an admin",
+          "message": "You can no longer sign in to Sentritec One. Your door access and the Sentritec Pass app are not affected. … If you believe this change is incorrect, please contact your administrator.",
+          "mailer": "mailers/admin-access-removed.html"
+        },
+        {
+          "channels": [
+            "App push"
+          ],
+          "title": "You are no longer an admin",
+          "message": "You can no longer sign in to Sentritec One. Your door access is not affected."
+        }
       ],
-      "title": "You are no longer an admin",
-      "message": "You can no longer sign in to Sentritec One. Your door access is not affected. (Email: You can no longer sign in to Sentritec One. Your door access and the Sentritec Pass app are not affected.)",
-      "mailer": "mailers/admin-access-removed.html",
       "status": "Built",
-      "source": "sentritec-web/Sentritec-Platform/sentritec-platform-services/shared-libraries/Sentritec.Platform.Infrastructure/Services/AdminAccess/AdminAccessMessages.cs:18-23, 72; AdminAccessService.cs:197, 345, 436 (removed, or revoked when a role is deleted), :768, :832, :854"
+      "source": "Code type: email admin_access (AdminAccessService.cs:27); push and Notifications page admin_access. sentritec-web/Sentritec-Platform/sentritec-platform-services/shared-libraries/Sentritec.Platform.Infrastructure/Services/AdminAccess/AdminAccessMessages.cs:18-23, 72; AdminAccessService.cs:197, 345, 436 (removed, or revoked when a role is deleted), :768, :832, :854"
     },
     {
       "id": "NT-AR-04",
@@ -72,7 +102,7 @@
       "message": "Sentritec has invited you as ${roleLabel} for ${orgName}. Sentritec One is the platform that unifies every part of access control … Get started in three steps. … Activate Now (link valid 48 hours)",
       "mailer": "mailers/admin-invitation.html",
       "status": "Built",
-      "source": "sentritec-web/Sentritec-Platform/sentritec-platform-services/services/Authentication/Infrastructure/V2/Services/V2EmailService.cs:192-201; Application/V2/Emails/V2EmailBodies.cs:136-192; Application/V2/Services/PortalAccountService.cs:685 (ResendInviteAsync), :931, :32 (48 hours); web-portal/admin/hooks/users/useUsers.ts:182, 188; useUserDetail.ts:355. Not sent when the organisation enforces SSO"
+      "source": "Code type: email portal_invitation (PortalAccountService.cs:33). sentritec-web/Sentritec-Platform/sentritec-platform-services/services/Authentication/Infrastructure/V2/Services/V2EmailService.cs:192-201; Application/V2/Emails/V2EmailBodies.cs:136-192; Application/V2/Services/PortalAccountService.cs:685 (ResendInviteAsync), :931, :32 (48 hours); web-portal/admin/hooks/users/useUsers.ts:182, 188; useUserDetail.ts:355. Not sent when the organisation enforces SSO"
     },
     {
       "id": "NT-US-01",
@@ -86,7 +116,7 @@
       "message": "You're receiving this email because you've been added as an access user at ${orgName}. Download Sentritec Pass on your phone to unlock doors, see live access events, and manage your guests — all from one app. Sign in with ${toEmail} …",
       "mailer": "mailers/user-invitation.html",
       "status": "Built",
-      "source": "sentritec-web/Sentritec-Platform/sentritec-platform-services/services/Authentication/Infrastructure/V2/Services/V2EmailService.cs:124-133; Application/V2/Emails/V2EmailBodies.cs:91-128; Application/V2/Services/AppAccessService.cs:249; web-portal/admin/hooks/users/useUsers.ts:206, 438; useUserDetail.ts:376"
+      "source": "Code type: email app_invitation (AppAccessService.cs:25). sentritec-web/Sentritec-Platform/sentritec-platform-services/services/Authentication/Infrastructure/V2/Services/V2EmailService.cs:124-133; Application/V2/Emails/V2EmailBodies.cs:91-128; Application/V2/Services/AppAccessService.cs:249; web-portal/admin/hooks/users/useUsers.ts:206, 438; useUserDetail.ts:376"
     },
     {
       "id": "NT-TK-01",
@@ -100,7 +130,7 @@
       "message": "Your Temporary Key Has Been Issued … Your temporary key is ready. Use the QR code or PIN below to access ${hostOrg}. … How to use your key …",
       "mailer": "mailers/temporary-key.html",
       "status": "Built",
-      "source": "sentritec-web/Sentritec-Platform/sentritec-platform-services/services/Suite/Application/Email/Templates/TemporaryKeyInvitationEmailTemplate.cs:30, 86-381; services/Suite/Application/TemporaryKeys/TemporaryKeyService.cs:261; web-portal/admin/components/common/TemporaryKeyPassModal.tsx:91, 226. Creating a key sends nothing; only an active or upcoming key with an email address can be shared"
+      "source": "Code type: email temp_key_invitation (TemporaryKeyInvitationEmailTemplate.cs:14). sentritec-web/Sentritec-Platform/sentritec-platform-services/services/Suite/Application/Email/Templates/TemporaryKeyInvitationEmailTemplate.cs:30, 86-381; services/Suite/Application/TemporaryKeys/TemporaryKeyService.cs:261; web-portal/admin/components/common/TemporaryKeyPassModal.tsx:91, 226. Creating a key sends nothing; only an active or upcoming key with an email address can be shared"
     },
     {
       "id": "NT-TK-02",
@@ -120,16 +150,28 @@
       "id": "NT-RC-01",
       "module": "Roll Call",
       "event": "An admin starts a roll call.",
-      "recipient": "The template's chosen recipients who are admins at the start",
-      "channels": [
-        "Email",
-        "Sentritec Pass push"
+      "recipient": "Admins chosen on the template",
+      "by_channel": [
+        {
+          "channels": [
+            "Email"
+          ],
+          "title": "Roll Call Started: ${rollCallName}",
+          "message": "Roll Call Started … A roll call has started at ${siteName}. If you are on site, please proceed to your designated muster point now. … Open the live headcount to see who has not been accounted for. … Open Roll Call",
+          "mailer": null,
+          "recipient": "The template's chosen recipients who are admins at the start, when the template has Email on"
+        },
+        {
+          "channels": [
+            "App push"
+          ],
+          "title": "Roll call started: ${rollCallName}",
+          "message": "${siteName}. Open the live headcount to see who is still Unknown.",
+          "recipient": "The template's chosen recipients who are admins at the start, when the template has Push on"
+        }
       ],
-      "title": "Roll call started: ${rollCallName} (Email: Roll Call Started: ${rollCallName})",
-      "message": "${siteName}. Open the live headcount to see who is still Unknown. (Email: A roll call has started at ${siteName}. If you are on site, please proceed to your designated muster point now. … Open Roll Call)",
-      "mailer": null,
       "status": "Built",
-      "source": "sentritec-web/Sentritec-Platform/sentritec-platform-services/services/Suite/Infrastructure/RollCalls/RollCallRepository.cs:248-276 (recipients; push when the template has Push on, email when Email on); sentritec-web/Sentritec-Platform/worker-services/Sentritec.Suite.Worker/RollCalls/RollCallNotificationProcessor.cs:114-115 (push), :181-183 (email); sentritec-web/Sentritec-Platform/sentritec-platform-services/services/Suite/Application/Email/Templates/RollCallStartedEmailTemplate.cs:28"
+      "source": "Code type: email roll_call_started (RollCallStartedEmailTemplate.cs:10); push roll_call_started, Notifications page roll_call (RollCallNotificationProcessor.cs:115, 135). sentritec-web/Sentritec-Platform/sentritec-platform-services/services/Suite/Infrastructure/RollCalls/RollCallRepository.cs:248-276 (recipients; push when the template has Push on, email when Email on); sentritec-web/Sentritec-Platform/worker-services/Sentritec.Suite.Worker/RollCalls/RollCallNotificationProcessor.cs:114-115 (push), :181-183 (email); sentritec-web/Sentritec-Platform/sentritec-platform-services/services/Suite/Application/Email/Templates/RollCallStartedEmailTemplate.cs:28"
     },
     {
       "id": "NT-DV-01",
@@ -149,7 +191,7 @@
       "event": "A lockdown is activated.",
       "recipient": "Every admin with Sentritec One open",
       "channels": [
-        "Banner in Sentritec One"
+        "Admin Banner"
       ],
       "title": "LOCKDOWN",
       "message": "${lockdownName} · ${n} door(s) locked · ${emergencyMessage} · Release (an admin in none of its deactivate groups sees: You are not in a deactivate group of this lockdown.)",
@@ -163,7 +205,7 @@
       "event": "An admin unlocks all doors.",
       "recipient": "Every admin with Sentritec One open",
       "channels": [
-        "Banner in Sentritec One"
+        "Admin Banner"
       ],
       "title": "All doors unlocked",
       "message": "reverts in <time> | until reverted … Revert",
@@ -177,7 +219,7 @@
       "event": "A door is forced open or tampered with.",
       "recipient": "Admins using Sentritec One (any page)",
       "channels": [
-        "Banner in Sentritec One"
+        "Admin Banner"
       ],
       "title": "ACTIVE ALARM",
       "message": "${n} door(s) on alarm (opens Door alarms; hidden during a lockdown)",
@@ -191,7 +233,7 @@
       "event": "A door is forced open or tampered with.",
       "recipient": "Admins viewing the Dashboard",
       "channels": [
-        "Banner in Sentritec One"
+        "Admin Banner"
       ],
       "title": "${n} door(s) on alarm",
       "message": "Tap to see what's happening (calm state: 'No active alarms' / 'All doors reporting normal')",
@@ -205,7 +247,7 @@
       "event": "A door is held open past its limit.",
       "recipient": "Admins viewing the Dashboard",
       "channels": [
-        "Banner in Sentritec One"
+        "Admin Banner"
       ],
       "title": "${n} door(s) held open",
       "message": "Tap to see the details (calm state: 'No doors held open' / 'All clear right now')",
@@ -225,7 +267,7 @@
       "message": "Your Scheduled Report is Ready … The \"${label}\" report for ${from} to ${to} has been generated. … Download Report",
       "mailer": null,
       "status": "Built",
-      "source": "sentritec-web/Sentritec-Platform/worker-services/Sentritec.Suite.Worker/Reports/ReportScheduleWorker.cs:288-292; sentritec-web/Sentritec-Platform/sentritec-platform-services/services/Suite/Application/Email/Templates/WorkflowEmailTemplate.cs:158"
+      "source": "Code type: email scheduled_report_ready (ReportScheduleWorker.cs:290). sentritec-web/Sentritec-Platform/worker-services/Sentritec.Suite.Worker/Reports/ReportScheduleWorker.cs:288-292; sentritec-web/Sentritec-Platform/sentritec-platform-services/services/Suite/Application/Email/Templates/WorkflowEmailTemplate.cs:158"
     },
     {
       "id": "NT-LC-01",
@@ -279,7 +321,7 @@
       "message": "Sign in to Sentritec One … Hi ${toName} — click the button below to sign in to Sentritec. … Sign In … This link expires in 15 minutes and can only be used once. … If you didn't request this email, you can safely ignore it. The link will expire on its own.",
       "mailer": "mailers/magic-link.html",
       "status": "Built",
-      "source": "sentritec-web/Sentritec-Platform/sentritec-platform-services/services/Authentication/Infrastructure/V2/Services/V2EmailService.cs:272-282; Application/V2/Emails/V2EmailBodies.cs:273-311; Application/V2/Services/LoginLinkService.cs:166 (platform web); web-portal/src/hooks/auth/signin/useSignIn.ts:119"
+      "source": "Code type: none (sent without a type). sentritec-web/Sentritec-Platform/sentritec-platform-services/services/Authentication/Infrastructure/V2/Services/V2EmailService.cs:272-282; Application/V2/Emails/V2EmailBodies.cs:273-311; Application/V2/Services/LoginLinkService.cs:166 (platform web); web-portal/src/hooks/auth/signin/useSignIn.ts:119"
     },
     {
       "id": "NT-SI-02",
@@ -293,7 +335,7 @@
       "message": "Reset Password … Dear ${toName}, A request has been received to change the password for your Sentritec account. … Reset Password … This link expires in 15 minutes and can only be used once. … If you didn't request this email, you can safely ignore it. The link will expire on its own.",
       "mailer": "mailers/password-reset.html",
       "status": "Built",
-      "source": "sentritec-web/Sentritec-Platform/sentritec-platform-services/services/Authentication/Infrastructure/V2/Services/V2EmailService.cs:80-89; Application/V2/Emails/V2EmailBodies.cs:41-83; Application/V2/Services/PasswordResetService.cs:168"
+      "source": "Code type: none (sent without a type). sentritec-web/Sentritec-Platform/sentritec-platform-services/services/Authentication/Infrastructure/V2/Services/V2EmailService.cs:80-89; Application/V2/Emails/V2EmailBodies.cs:41-83; Application/V2/Services/PasswordResetService.cs:168"
     },
     {
       "id": "NT-SI-03",
@@ -335,7 +377,7 @@
       "message": "You have been added as ${roleLabel} for ${orgName} in Sentritec One. Nothing to set up. Sign in with the email and password you already use. … Sign In",
       "mailer": null,
       "status": "Built",
-      "source": "sentritec-web/Sentritec-Platform/sentritec-platform-services/services/Authentication/Infrastructure/V2/Services/V2EmailService.cs:156-172; Application/V2/Emails/V2EmailBodies.cs:203-224; Application/V2/Services/PortalAccountService.cs:233, 294, 876. Reached from the Manager create path; no admin portal screen found that uses it"
+      "source": "Code type: none (sent without a type). sentritec-web/Sentritec-Platform/sentritec-platform-services/services/Authentication/Infrastructure/V2/Services/V2EmailService.cs:156-172; Application/V2/Emails/V2EmailBodies.cs:203-224; Application/V2/Services/PortalAccountService.cs:233, 294, 876. Reached from the Manager create path; no admin portal screen found that uses it"
     },
     {
       "id": "NT-TK-03",
@@ -343,13 +385,13 @@
       "event": "A guest's temporary key is accepted at a door.",
       "recipient": "The key's host, when Temporary Key Activity is on in Sentritec Pass",
       "channels": [
-        "Sentritec Pass push"
+        "App push"
       ],
       "title": "Guest arrived",
       "message": "${visitorName} entered via ${doorName}.",
       "mailer": null,
       "status": "Built",
-      "source": "sentritec-web/Sentritec-Platform/sentritec-platform-services/shared-libraries/Sentritec.Platform.Infrastructure/Services/Push/TemporaryKeyArrivalNotifier.cs:38, 99-130 (host only; same guest, door and result not repeated within 5 seconds; visitorName falls back to \"A guest\", doorName to the device name, then \"the door\"); sentritec-web/Sentritec-Platform/device-akuvox-services/Sentritec.Akuvox.Infrastructure/Services/DoorLogs/DoorLogIngestor.cs:71-74; sentritec-mobile/lib/v2/l10n/app_en.arb:1262-1266 (Temporary Key Activity)"
+      "source": "Code type: push and Notifications page access_event (TemporaryKeyArrivalNotifier.cs:125). sentritec-web/Sentritec-Platform/sentritec-platform-services/shared-libraries/Sentritec.Platform.Infrastructure/Services/Push/TemporaryKeyArrivalNotifier.cs:38, 99-130 (host only; same guest, door and result not repeated within 5 seconds; visitorName falls back to \"A guest\", doorName to the device name, then \"the door\"); sentritec-web/Sentritec-Platform/device-akuvox-services/Sentritec.Akuvox.Infrastructure/Services/DoorLogs/DoorLogIngestor.cs:71-74; sentritec-mobile/lib/v2/l10n/app_en.arb:1262-1266 (Temporary Key Activity)"
     },
     {
       "id": "NT-TK-04",
@@ -357,41 +399,40 @@
       "event": "A guest's temporary key is denied at a door.",
       "recipient": "The key's host, when Temporary Key Activity is on in Sentritec Pass",
       "channels": [
-        "Sentritec Pass push"
+        "App push"
       ],
       "title": "Guest access denied",
       "message": "${visitorName} was denied at ${doorName}.",
       "mailer": null,
       "status": "Built",
-      "source": "sentritec-web/Sentritec-Platform/sentritec-platform-services/shared-libraries/Sentritec.Platform.Infrastructure/Services/Push/TemporaryKeyArrivalNotifier.cs:48, 118-121"
+      "source": "Code type: push and Notifications page access_event (TemporaryKeyArrivalNotifier.cs:125). sentritec-web/Sentritec-Platform/sentritec-platform-services/shared-libraries/Sentritec.Platform.Infrastructure/Services/Push/TemporaryKeyArrivalNotifier.cs:48, 118-121"
     },
     {
       "id": "NT-RC-02",
       "module": "Roll Call",
       "event": "A roll call starts, or a person enters the site after it has started.",
-      "recipient": "Every person on site (user or visitor) with an email address",
-      "channels": [
-        "Email"
+      "recipient": "People on site",
+      "by_channel": [
+        {
+          "channels": [
+            "Email"
+          ],
+          "title": "Emergency Roll Call at ${siteName}",
+          "message": "Emergency Roll Call … A roll call has started at ${siteName}. Please proceed to your designated muster point now. … Site, Started, Started by",
+          "mailer": null,
+          "recipient": "Every person on site (user or visitor) with an email address; a chosen admin gets NT-RC-01 instead when the template has Email on"
+        },
+        {
+          "channels": [
+            "App push"
+          ],
+          "title": "Roll call: ${siteName}",
+          "message": "Are you safe? Let's meet at the muster point.",
+          "recipient": "Every person on the roll call who uses Sentritec Pass, when the template asks for check-in"
+        }
       ],
-      "title": "Emergency Roll Call at ${siteName}",
-      "message": "Emergency Roll Call … A roll call has started at ${siteName}. Please proceed to your designated muster point now. … Site, Started, Started by",
-      "mailer": null,
       "status": "Built",
-      "source": "sentritec-web/Sentritec-Platform/sentritec-platform-services/services/Suite/Application/Email/Templates/RollCallOnSiteEmailTemplate.cs:16-24; services/Suite/Infrastructure/RollCalls/RollCallRepository.cs:33-60, 283, 409; sentritec-web/Sentritec-Platform/worker-services/Sentritec.Suite.Worker/RollCalls/RollCallNotificationProcessor.cs:179. No setting turns it off"
-    },
-    {
-      "id": "NT-RC-03",
-      "module": "Roll Call",
-      "event": "A roll call that asks for check-in starts, or a person enters the site after it has started.",
-      "recipient": "Every person on the roll call who uses Sentritec Pass",
-      "channels": [
-        "Sentritec Pass push"
-      ],
-      "title": "Roll call: ${siteName}",
-      "message": "Are you safe? Let's meet at the muster point.",
-      "mailer": null,
-      "status": "Built",
-      "source": "sentritec-web/Sentritec-Platform/sentritec-platform-services/services/Suite/Infrastructure/RollCalls/RollCallRepository.cs:277-282, 398-407; sentritec-web/Sentritec-Platform/worker-services/Sentritec.Suite.Worker/RollCalls/RollCallNotificationProcessor.cs:112-139 (one push per roll call)"
+      "source": "Code type: email roll_call_on_site (RollCallOnSiteEmailTemplate.cs:11). sentritec-web/Sentritec-Platform/sentritec-platform-services/services/Suite/Application/Email/Templates/RollCallOnSiteEmailTemplate.cs:16-24; services/Suite/Infrastructure/RollCalls/RollCallRepository.cs:33-60, 283, 409; sentritec-web/Sentritec-Platform/worker-services/Sentritec.Suite.Worker/RollCalls/RollCallNotificationProcessor.cs:179. No setting turns it off | Push: Code type: push roll_call_check_in, Notifications page roll_call (RollCallNotificationProcessor.cs:113, 135). sentritec-web/Sentritec-Platform/sentritec-platform-services/services/Suite/Infrastructure/RollCalls/RollCallRepository.cs:277-282, 398-407; sentritec-web/Sentritec-Platform/worker-services/Sentritec.Suite.Worker/RollCalls/RollCallNotificationProcessor.cs:112-139 (one push per roll call)"
     },
     {
       "id": "NT-DA-02",
@@ -399,7 +440,7 @@
       "event": "A door is forced open, tampered with or held open.",
       "recipient": "Admins viewing that door's page",
       "channels": [
-        "Banner in Sentritec One"
+        "Admin Banner"
       ],
       "title": "Alarm on this door",
       "message": "${Forced open | Tampered | Held open} · Since ${date, time}",
@@ -419,7 +460,7 @@
       "message": "Sign in to Sentritec Pass … Hi ${toName} — click the button below to sign in to Sentritec. … This link expires in 15 minutes and can only be used once. …",
       "mailer": null,
       "status": "Built",
-      "source": "sentritec-web/Sentritec-Platform/sentritec-platform-services/services/Authentication/Infrastructure/V2/Services/V2EmailService.cs:224-234; Application/V2/Emails/V2EmailBodies.cs:232-270; Application/V2/Services/LoginLinkService.cs:168 (platform app)"
+      "source": "Code type: none (sent without a type). sentritec-web/Sentritec-Platform/sentritec-platform-services/services/Authentication/Infrastructure/V2/Services/V2EmailService.cs:224-234; Application/V2/Emails/V2EmailBodies.cs:232-270; Application/V2/Services/LoginLinkService.cs:168 (platform app)"
     }
   ]
 }
