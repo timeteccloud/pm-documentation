@@ -142,9 +142,13 @@ Some people are admins in more than one organisation, with the same email. After
 1. Sign in with an [email link](#sign-in-with-an-email-link) or your [password](#sign-in-with-password).
    *The **Choose an account** page opens. Each card shows an organisation, your name in it and your role.* <!-- guide-style: ok -->
 2. Click the card of the organisation you want to open.
+
+   ![The page that lists your organisations as cards, the first marked](ui/sign-in-to-sentritec-one/02-choose-an-account.webp)
    *The selected organisation opens.*
 
 To change organisation once signed in, click the **Switch profile** icon at the top right, then the organisation in the **Switch Profile** dialog. The icon appears only if you hold more than one organisation or role.
+
+![The Switch Profile dialog with two profiles, the one to switch to marked](ui/sign-in-to-sentritec-one/03-switch-profile.webp)
 
 ## Reset your password
 
