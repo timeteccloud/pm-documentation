@@ -914,6 +914,15 @@
         <circle cx="22" cy="92" r="5" class="wa-soft"/><rect x="34" y="89" width="60" height="6" rx="3" class="wa-line"/>
         <circle cx="22" cy="110" r="5" class="wa-soft"/><rect x="34" y="107" width="52" height="6" rx="3" class="wa-line"/>
         <circle cx="22" cy="128" r="5" class="wa-soft"/><rect x="34" y="125" width="56" height="6" rx="3" class="wa-line"/>`,
+      // Changelog: a version tag, then changes each with its small tag: release notes.
+      release: `<rect width="112" height="150" rx="12" class="wa-paper"/>
+        <rect x="16" y="18" width="34" height="12" rx="6" class="wa-brand"/>
+        <rect x="56" y="21" width="36" height="6" rx="3" class="wa-ink"/>
+        <rect x="16" y="48" width="20" height="9" rx="4.5" class="wa-soft"/><rect x="42" y="49.5" width="54" height="6" rx="3" class="wa-line"/>
+        <rect x="16" y="68" width="20" height="9" rx="4.5" class="wa-soft"/><rect x="42" y="69.5" width="46" height="6" rx="3" class="wa-line"/>
+        <rect x="16" y="88" width="20" height="9" rx="4.5" class="wa-soft"/><rect x="42" y="89.5" width="50" height="6" rx="3" class="wa-line"/>
+        <rect x="16" y="116" width="34" height="12" rx="6" class="wa-soft"/>
+        <rect x="56" y="119" width="30" height="6" rx="3" class="wa-line"/>`,
       // Generic page with a link: references, and any type without a drawing.
       page: `<rect width="112" height="150" rx="12" class="wa-paper"/>
         <rect x="16" y="18" width="40" height="9" rx="4.5" class="wa-ink"/>
@@ -988,6 +997,16 @@
           + [0, 1, 2, 3].map((i) => `<rect x="${100 + i * 30}" y="50" width="22" height="22" rx="5" class="${['wf-ink', 'wf-soft', 'wf-bar', 'wf-box'][i]} wf-move wf-hop d${Math.min(i, 2)}"/>`).join('')
           + '<text x="100" y="104" class="wf-aa">Aa</text>' + bar(132, 92, 72, 'wf-ink') + bar(132, 104, 52)
           + '<rect x="100" y="120" width="52" height="14" rx="7" class="wf-ink wf-cta-kit"/><rect x="160" y="120" width="52" height="14" rx="7" class="wf-box"/>',
+        // A changelog: releases on a timeline, newest first and open, each with its version tag.
+        release: '<path d="M104 44v100" class="wf-line" style="stroke:#e1e3e8"/>'
+          + '<rect x="90" y="31" width="146" height="30" rx="6" class="wf-soft"/>'
+          + [0, 1, 2].map((i) => {
+            const y = 46 + i * 44, on = i === 0;
+            return `<g class="wf-move wf-hop d${i}"><circle cx="104" cy="${y}" r="${on ? 6 : 5}" class="${on ? 'wf-ink' : 'wf-box'}"${on ? '' : ' style="fill:#fff"'}/></g>`
+              + `<rect x="118" y="${y - 6}" width="34" height="12" rx="6" class="${on ? 'wf-ink' : 'wf-soft'}"/>`
+              + bar(160, y - 3, on ? 64 : [0, 52, 44][i], on ? 'wf-ink' : 'wf-bar')
+              + (on ? '' : bar(118, y + 12, [0, 86, 70][i]));
+          }).join(''),
         // Reference links, the first one open.
         page: [0, 1, 2].map((i) => {
           const y = 34 + i * 40, on = i === 0;
