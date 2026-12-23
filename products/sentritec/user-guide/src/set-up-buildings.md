@@ -26,13 +26,12 @@ Add a building for each structure at a site. Sentritec One creates the building'
       - To use your organisation's default, shown in the box, leave it empty.
       - To use another distance, enter it, for example `150`.
    5. In **Number of floors**, enter how many floors the building has, up to 200, for example `12`. It starts at 1.
-   6. (Optional) Click **Wi-Fi restriction** and check each network a phone must be on to unlock the building's doors from the Sentritec Pass app. These networks make up the building's Wi-Fi allow-list. Leave it as **No restriction — any network allowed** to allow any network.
+   6. (Optional) **Wi-Fi restriction** is the networks a phone must be on to use **Remote Unlock** on the building's doors. To set them, click it and select the checkbox beside each network.
 
    ![The Add Building dialog filled in for Tower A, with the address taken from its site](ui/manage-sites-buildings-and-floors/add-a-building/03-add-building-dialog.webp)
 4. Click **Create**.
-   *The building's floors are named Level 1 to Level 12.*
 
-> **Note:** The building's geofence and Wi-Fi allow-list limit only the Sentritec Pass app. They apply while **Geofencing** and **WiFi Networks** are turned on in **Settings › Mobile Restriction**. See [Restrict unlocking to a geofence](restrict-unlocking-to-a-geofence.html#restrict-unlocking-to-a-geofence) and [Restrict unlocking to Wi-Fi networks](restrict-unlocking-to-wi-fi-networks.html#restrict-unlocking-to-wi-fi-networks). A keycard, PIN or face at the reader is never checked against them.
+> **Note:** The geofence and Wi-Fi allow-list limit only **Remote Unlock**. **Bluetooth Unlock**, and a keycard, PIN or face at the reader, are not checked against them. They work only while **Geofencing** and **WiFi Networks** are turned on in **Settings › Mobile Restriction**. See [Restrict unlocking to a geofence](restrict-unlocking-to-a-geofence.html#restrict-unlocking-to-a-geofence) and [Restrict unlocking to Wi-Fi networks](restrict-unlocking-to-wi-fi-networks.html#restrict-unlocking-to-wi-fi-networks).
 
 **Next:** rename the floors, or upload their floor plans. See [Manage the floors of a building](set-up-floors-and-floor-plans.html#manage-the-floors-of-a-building).
 
@@ -53,6 +52,8 @@ Edit a building when its name, address, geofence or Wi-Fi allow-list changes.
 1. Go to **Sites**, then select the building in the site list.
 2. Click the **More actions** icon (the three dots), at the top right of the building, then click **Edit building**.
 
+   ![Selecting Tower A in the site list, then clicking the More actions icon at the top right and Edit building in its menu](ui/manage-sites-buildings-and-floors/edit-a-building/02-open-edit-building.gif)
+
 > **Warning:** A smaller **Geofence radius**, or a network you remove from **Wi-Fi restriction**, can stop people unlocking the building's doors from the Sentritec Pass app.
 
 3. In the **Edit Building** dialog, change the fields you need. They are the same as in [Add a building](#add-a-building), without **Number of floors**. **Wi-Fi restriction** holds the building's Wi-Fi allow-list.
@@ -60,7 +61,7 @@ Edit a building when its name, address, geofence or Wi-Fi allow-list changes.
 
 ## Add a Wi-Fi network to a building
 
-Add a Wi-Fi network when people unlock a building's doors from the Sentritec Pass app on that network. The building's Wi-Fi allow-list names the networks a phone must be on to do so. With no network in the list, the building's doors are not checked against Wi-Fi.
+Add a Wi-Fi network so that the building's doors can be unlocked from the Sentritec Pass app only on that network. Until you add one, any network works.
 
 > **Important:** Prerequisites:
 > - **WiFi Networks** must be turned on in **Settings › Mobile Restriction**, and the network must be registered there. Otherwise the Wi-Fi allow-list does not appear. See [Add a Wi-Fi network](restrict-unlocking-to-wi-fi-networks.html#add-a-wi-fi-network) and [Restrict unlocking to Wi-Fi networks](restrict-unlocking-to-wi-fi-networks.html#restrict-unlocking-to-wi-fi-networks).
@@ -68,7 +69,7 @@ Add a Wi-Fi network when people unlock a building's doors from the Sentritec Pas
 
 1. Go to **Sites**, then select the building in the site list.
 2. In the building's **Details** panel, beside **Wi-Fi allow-list**, click **Add**.
-3. In the **Add Wi-Fi** dialog, check each network to add. To find one, enter its name in **Search SSID or BSSID**. To check every network in the list, check the box above it.
+3. In the **Add Wi-Fi** dialog, select the checkbox beside each network to add. To find one, enter its name in **Search SSID or BSSID**. To select every network in the list, select the checkbox above it.
 4. Click **Create**.
 
 > **Warning:** Removing a network stops people on that network unlocking the building's doors from the Sentritec Pass app. It is removed at once, without a dialog.

@@ -91,7 +91,7 @@ Import staff from Microsoft Entra ID when you add them as users, rather than one
 
 1. Go to **Settings › Authentication**, then click **Sync from Microsoft** on the **Directory Sync** card.
    *The Sync from Microsoft Azure AD dialog opens. **New in Azure AD** lists the staff on your SSO **Email Domains** who cannot sign in to Sentritec One or Sentritec Pass yet. To bring in people who already sign in, use SCIM.*
-2. Under **New in Azure AD**, check each person to import, for example **Ali Rahman**. To find someone, enter part of their name or email in **Search by name or email…**. To check everyone, click **Select all**.
+2. Under **New in Azure AD**, select the checkbox beside each person to import, for example **Ali Rahman**. To find someone, enter part of their name or email in **Search by name or email…**. To select everyone, click **Select all**.
 3. Click **Import Selected**, for example **Import 3 Selected**.
    *A message says how many people were imported, and how many failed.*
 

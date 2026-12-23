@@ -58,7 +58,7 @@ Turn a method off when your organisation does not use it. Sites, doors and users
 
 ## Give new users Bluetooth Unlock
 
-Check **Auto-enable Bluetooth for new users** when most people you add unlock doors with their phone over Bluetooth. Users you already have keep their own setting. To change one person's setting, see [Turn an unlock method on or off](sentritec-pass-app.html#turn-an-unlock-method-on-or-off).
+Select **Auto-enable Bluetooth for new users** when most people you add unlock doors with their phone over Bluetooth. Users you already have keep their own setting. To change one person's setting, see [Turn an unlock method on or off](sentritec-pass-app.html#turn-an-unlock-method-on-or-off).
 
 1. Go to **Settings › Mobile Restriction**, then click **Edit**.
-2. Under **Access Methods**, check or uncheck **Auto-enable Bluetooth for new users**.
+2. Under **Access Methods**, select or clear **Auto-enable Bluetooth for new users**.

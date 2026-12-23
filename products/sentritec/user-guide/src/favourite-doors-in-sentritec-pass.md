@@ -1,9 +1,8 @@
 ---
 title: Add Favourite Doors
 portal: Sentritec Pass
-section: Users and credentials
-parent: use-the-sentritec-pass-app
-order: 4
+section: Unlock doors
+order: 3
 summary: Keep the doors you use most at the top of the door list in Sentritec Pass.
 checked: live
 ---

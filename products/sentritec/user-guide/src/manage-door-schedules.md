@@ -32,9 +32,9 @@ Create a door schedule to set how one or more doors behave each day of the week,
    5. (Optional) To set exact times on a time block:
       1. Beside **Access Mode**, click **Edit**, then click the time block.
       2. In **Edit Time Block**, change **Mode**, **From** or **To**. Click **Office Hours (8-5)** to set 8:00 AM to 5:00 PM, or **All Day** to set the whole day. To put the hours back to **Access Controlled**, click **Remove** instead.
-      3. (Optional) Under **Repeat on these days**, check each other day that gets the same time block.
+      3. (Optional) Under **Repeat on these days**, select each other day that gets the same time block.
       4. Click **Apply**.
-   6. Click **Assign Doors**, then check each door that follows the schedule. Check a site, building or floor to check every door in it. To find a door, enter its name in **Search doors…**. You can also assign doors later.
+   6. Click **Assign Doors**, then select the checkbox beside each door that follows the schedule. Select a site, building or floor to select every door in it. To find a door, enter its name in **Search doors…**. You can also assign doors later.
 
    ![The New Door Schedule dialog: Card + PIN from 7 PM to 11:59 PM, Monday to Friday, assigned to Finance & Legal Entrance](ui/manage-schedules/create-a-door-schedule/04-new-door-schedule.webp)
 3. Click **Create**.
@@ -46,13 +46,13 @@ Create a door schedule to set how one or more doors behave each day of the week,
 - **Solution:** Enter a name in **Schedule Name**, then click **Create** again.
 
 **A door is greyed out under Assign Doors, with No PIN keypad**
-- **Cause:** The schedule uses **Card + PIN** or **PIN + Card**, and the door's reader has no PIN keypad, for example an **Access Core**. Once such a door is checked, **Card + PIN** and **PIN + Card** are greyed out.
+- **Cause:** The schedule uses **Card + PIN** or **PIN + Card**, and the door's reader has no PIN keypad, for example an **Access Core**. Once such a door is selected, **Card + PIN** and **PIN + Card** are greyed out.
 - **Solution:** Change the schedule's **Card + PIN** and **PIN + Card** time blocks to another access mode, or give the door another schedule.
 
 **I click Create and a red message appears at the bottom of the dialog**
-- **Cause:** A door you checked already follows another schedule with a time block at the same time on the same day. The message names the schedule and the time.
+- **Cause:** A door you selected already follows another schedule with a time block at the same time on the same day. The message names the schedule and the time.
 - **Solution:**
-  1. Change the time blocks so they do not overlap, or uncheck the door.
+  1. Change the time blocks so they do not overlap, or clear the door's checkbox.
   2. Click **Create** again.
 
 ## Edit a door schedule
@@ -91,7 +91,7 @@ Set a door's schedules when its access mode changes through the week, for exampl
 1. Go to **Doors / Access Levels › Doors**, then click the door's name.
 2. Click the **Schedule** tab.
 3. On the **Door Schedule** card, click the **Edit schedule** icon (the pencil).
-4. In the **Edit Door Schedule** dialog, check each schedule the door follows, and uncheck each one it no longer follows. To find a schedule, enter its name in **Search schedules…**. To keep the door **Access Controlled**, uncheck every schedule.
+4. In the **Edit Door Schedule** dialog, select the checkbox beside each schedule the door follows, and clear each one it no longer follows. To find a schedule, enter its name in **Search schedules…**. To keep the door **Access Controlled**, clear every schedule.
 5. Click **Save**.
    ***Calendar View** shows the door's new week.*
 
@@ -104,7 +104,7 @@ The **Door Exceptions** card lists the door exceptions that apply to the door. T
 - **Solution:** Give the door a schedule that uses neither, or change the schedule. See [Edit a door schedule](#edit-a-door-schedule).
 
 **I click Save and a red message appears in the dialog**
-- **Cause:** Two of the checked schedules have time blocks at the same time on the same day, or another schedule on the same reader does. The message names what to change.
+- **Cause:** Two of the selected schedules have time blocks at the same time on the same day, or another schedule on the same reader does. The message names what to change.
 - **Solution:**
-  1. Uncheck one of the schedules the message names, or change its time blocks. See [Edit a door schedule](#edit-a-door-schedule).
+  1. Clear one of the schedules the message names, or change its time blocks. See [Edit a door schedule](#edit-a-door-schedule).
   2. Click **Save** again.

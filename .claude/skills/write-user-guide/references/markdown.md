@@ -25,8 +25,8 @@ summary: Add people to Sentritec One and organise them into user groups.
 | Key | Required | What it does |
 | --- | --- | --- |
 | `title` | Yes | The page's heading and its name in the left list |
-| `portal` | Yes | The middle crumb above the title |
-| `section` | Yes | The left list's group. Must be one of `user_guide_sections:` in `product.yml`, or the build stops |
+| `portal` | Yes | The middle crumb above the title. When `product.yml` has `user_guide_lists:`, it also picks the guide's list: the one whose `portal:` matches |
+| `section` | Yes | The left list's group. Must be one of `user_guide_sections:` in `product.yml`, or of the `sections:` of the guide's list, or the build stops |
 | `summary` | Yes | Starts with a verb: `Add people one at a time, or many at once from a CSV file.` Under the title the build shows it as "Learn how to add people…"; the cards and the hub show it as written. A concept page starts with `Learn` (`Learn who can open which door…`), and the build leaves it as it is |
 | `order` | No | The guide's place within its section |
 | `permission` | No | The module a reader's role needs, as the role editor spells it (`Doors / Access Levels`). Shown under the summary as `You need <top admin role>, or a role that includes permission on <module>.` For several, write them in bold in quotes: `"**Users** and **Schedules**"` |

@@ -38,24 +38,24 @@ Create a role when none of the roles fits a job. For example, a facilities team 
 > **Important:** You can give a role only the permissions your own role has. The others are greyed out. A Full Access Admin can give every permission.
 
 1. Go to **Settings › Admins & Roles › Roles & Permissions**, then click **New Role**.
-   *The New Role dialog opens with every permission checked.*
+   *The New Role dialog opens with every permission selected.*
 2. In the **New Role** dialog:
    1. In **Role Name**, enter a name for the job, for example `Facilities Manager`.
    2. Under **Modules**, turn off each module the role does not need, for example **Users**.
-   3. For each module left on, click the arrow at the end of its row. Then uncheck each **View** or **Edit** the role does not need, for example **Edit** on **Doors**. See [What each checkbox allows](#what-each-checkbox-allows).
-   4. Click **Privacy & Personal Info**, then uncheck each detail the role must not see or change.
+   3. For each module left on, click the arrow at the end of its row. Then clear each **View** or **Edit** checkbox the role does not need, for example **Edit** on **Doors**. See [What each checkbox allows](#what-each-checkbox-allows).
+   4. Click **Privacy & Personal Info**, then clear the checkbox beside each detail the role must not see or change.
 
    ![The New Role dialog for Facilities Manager, with Devices turned on and expanded at 6 of 6 permissions, and Organization and Users turned off](ui/manage-admins-and-roles/create-a-role/02-new-role-dialog.webp)
 
 3. Click **Create**.
 
-When the role needs only a few permissions, click **Disable All** first. Every permission is unchecked, under **Privacy & Personal Info** too. Then turn on each module the role needs, open it and check its permissions. A module you turn on after **Disable All** starts with none checked.
+When the role needs only a few permissions, click **Disable All** first. Every permission is cleared, under **Privacy & Personal Info** too. Then turn on each module the role needs, open it and select its permissions. A module you turn on after **Disable All** starts with none selected.
 
 #### What each checkbox allows
 
-- **View** opens the page and shows what is on it. **Edit** adds, changes and deletes there. Checking **Edit** also checks **View**.
+- **View** opens the page and shows what is on it. **Edit** adds, changes and deletes there. Selecting **Edit** also selects **View**.
 - A permission with only an **Edit** box is an action, such as **Reboot Device**. One with only a **View** box can only be read, such as **Audit Trail**.
-- Unchecking the last permission of a module turns the module off. **Modules** counts only the modules that grant something.
+- Clearing the last permission of a module turns the module off. **Modules** counts only the modules that grant something.
 - Some permissions need another one first, such as **Remote Unlock (Web Portal)**, which needs **View** on **Doors**. Until the role has it, their boxes are greyed out. See [Troubleshooting](#troubleshooting).
 - An amber triangle marks a high-impact permission, such as **Remote Unlock (Web Portal)**. Give it only to roles that need it.
 
@@ -96,7 +96,7 @@ Edit a role when the job it is for changes. The change applies to every admin wh
 
 Change who holds a role from the role itself when several people move at once. This is also how a Full Access Admin gives someone **Full Access Admin**. Each person you add or remove is notified by email, in the Sentritec Pass app and in Sentritec One.
 
-> **Warning:** Unchecking a person removes their admin access. They can no longer sign in to Sentritec One. They stay a user, with their door access and credentials.
+> **Warning:** Clearing a person's checkbox removes their admin access. They can no longer sign in to Sentritec One. They stay a user, with their door access and credentials.
 
 1. Go to **Settings › Admins & Roles › Roles & Permissions**.
 2. On the role's row, do one of the following:
@@ -105,7 +105,7 @@ Change who holds a role from the role itself when several people move at once. T
 
    *The View Role dialog opens on **Assigned Admin**, listing the admins who hold the role.*
 3. To give the role to someone, enter at least three letters of their name or email in **Search user to add as admin…**. Then click the person. An admin who holds another role moves to this one. A user who is not an admin yet becomes one.
-4. To take the role from an admin, uncheck their row.
+4. To take the role from an admin, clear the checkbox on their row.
 5. Click **Save**.
 
 **Next:** a person who was not an admin before activates their account from the invitation email. See [Activate your admin account](sign-in-to-sentritec-one.html#activate-your-admin-account).

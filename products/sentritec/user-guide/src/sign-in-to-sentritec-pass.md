@@ -1,9 +1,8 @@
 ---
 title: Sign In to Sentritec Pass
 portal: Sentritec Pass
-section: Users and credentials
-parent: use-the-sentritec-pass-app
-order: 1
+section: Getting started
+order: 2
 summary: Install the Sentritec Pass app from your invitation, sign in, keep the app up to date and sign out.
 ---
 

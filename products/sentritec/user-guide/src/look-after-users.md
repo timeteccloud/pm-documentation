@@ -69,7 +69,7 @@ Send an invitation when a person needs the Sentritec Pass app. The email allows 
    3. Click **Send invitation**.
 
    ### Option B: Invite several people at once
-   1. Check the box at the start of each person's row.
+   1. Select the checkbox at the start of each person's row.
       *A bar appears above the list, showing how many rows are selected.*
    2. In the bar, click the **Send invitation** icon.
       *People who already use the Sentritec Pass app are skipped.*
@@ -105,15 +105,15 @@ Edit a user when a person's details change, when they move to another team, or w
    ### Option A: Change details, groups or validity
    1. Click the person's name, then click the **Edit** icon (the pencil) on the **User Details** card.
 
-   > **Warning:** Unchecking **Assign as admin** for an admin removes their admin role. The person can no longer sign in to Sentritec One.
+   > **Warning:** Clearing **Assign as admin** for an admin removes their admin role. The person can no longer sign in to Sentritec One.
 
    2. In the **Edit User** dialog:
       1. Change **First Name**, **Last Name** or **Email** as needed.
       2. (Optional) In **User Groups**, select each group to add the person to. To take the person out of a group, click the **x** on the group's name. To add several users to a group at once, see [Add users to a group](manage-user-groups.html#add-users-to-a-group).
-      3. (Optional) To end the person's access on a set day, check **Set validity period**, then enter the last day in **End date**. To change an existing validity period, change **Start date** or **End date**. To remove it, uncheck **Set validity period**.
-      4. (Optional) To make the person an admin, check **Assign as admin** and select their role in **Role**. To change an admin's role, select another role.
-      5. (Optional) If the person has no Sentritec Pass app login yet, check **Enable mobile app login**. The person can then sign in to the Sentritec Pass app. See [Sign In to Sentritec Pass](sign-in-to-sentritec-pass.html).
-   3. Click **Save**. If you unchecked **Assign as admin** for an admin, click **Remove** in the Remove admin? dialog.
+      3. (Optional) To end the person's access on a set day, select **Set validity period**, then enter the last day in **End date**. To change an existing validity period, change **Start date** or **End date**. To remove it, clear **Set validity period**.
+      4. (Optional) To make the person an admin, select the **Assign as admin** checkbox and select their role in **Role**. To change an admin's role, select another role.
+      5. (Optional) If the person has no Sentritec Pass app login yet, select **Enable mobile app login**. The person can then sign in to the Sentritec Pass app. See [Sign In to Sentritec Pass](sign-in-to-sentritec-pass.html).
+   3. Click **Save**. If you cleared **Assign as admin** for an admin, click **Remove** in the Remove admin? dialog.
 
    ### Option B: Turn one person's door access off or on
 
@@ -126,7 +126,7 @@ Edit a user when a person's details change, when they move to another team, or w
    To restore door access, turn on **Door Access**. It takes effect at once, and the person does not need a new invitation.
 
    ### Option C: Turn door access off or on for several people
-   1. Check the box at the start of each person's row.
+   1. Select the checkbox at the start of each person's row.
       *A bar appears above the list, showing how many rows are selected.*
    2. In the bar, click the **Change access status** icon, then click **Enable** or **Disable**.
    3. If you clicked **Disable**, click the button that gives the number of people, for example **Disable 3**.
@@ -152,7 +152,7 @@ Edit a user when a person's details change, when they move to another team, or w
 
 Export users when you need a list of people outside Sentritec One, for example for a report. The file holds only the rows you select.
 
-1. Go to **Users › User**, then check the box at the start of each person's row. To select every row on the page, check the box in the column heading.
+1. Go to **Users › User**, then select the checkbox at the start of each person's row. To select every row on the page, select the checkbox in the column heading.
    *A bar appears above the list, showing how many rows are selected.*
 2. In the bar, click the **Export CSV** icon.
    *The file users.csv downloads, with each person's **Name**, **Email**, **Unit**, **Role**, **Door Access**, **App Access**, **Status** and **Phone**.*
@@ -174,7 +174,7 @@ Delete a user when a person leaves your organisation and will not come back. You
    3. In the Delete user? dialog, check the person's name, then click **Delete**.
 
    ### Option B: Delete several people at once
-   1. Check the box at the start of each person's row.
+   1. Select the checkbox at the start of each person's row.
       *A bar appears above the list, showing how many rows are selected.*
    2. In the bar, click the **Delete users** icon (the bin).
    3. Click the button that gives the number of people, for example **Delete 3**.

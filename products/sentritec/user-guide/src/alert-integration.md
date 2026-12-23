@@ -82,12 +82,12 @@ Create a rule to decide which events go to a channel. Each rule sends to one cha
 > - At least one channel must be connected. Until then, **Add Rule** does not appear. See [Connect a channel](#connect-a-channel).
 
 1. Go to **Alert Integration**, then click **Add Rule**.
-   *The Create alert rule dialog opens. **Device offline** and **Device recovered** are checked.*
+   *The Create alert rule dialog opens. **Device offline** and **Device recovered** are selected.*
 2. In the **Create alert rule** dialog:
    1. In **Rule name**, enter a name that says what the rule is for, for example `Security incidents`.
    2. In **Destination**, select the channel. The first channel is selected.
    3. In **Minimum severity**, select **Info and above**, **Warning and above** or **Critical only**. The rule sends only the events at that severity or higher.
-   4. Under **Event types**, check each event the rule sends, and uncheck the others.
+   4. Under **Event types**, select the checkbox beside each event the rule sends, and clear the others.
 3. Click **Create rule**.
 
 The events, and the severity each is sent at:
@@ -112,7 +112,7 @@ To change an alert rule later, click the **Edit rule** icon (the pencil) on its 
 
 ### Queue a test event
 
-Queue a test event to check that your rules send alerts to their channels. Sentritec One raises a test **Device offline** event at Critical severity. Each turned-on rule with **Device offline** checked sends it to its channel.
+Queue a test event to check that your rules send alerts to their channels. Sentritec One raises a test **Device offline** event at Critical severity. Each turned-on rule with **Device offline** selected sends it to its channel.
 
 1. Go to **Alert Integration**, then under **Alert rules**, click **Queue test event**.
    *After a moment, a **Test security event** row appears under **Recent deliveries** for each rule that sent it.*
@@ -122,7 +122,7 @@ Queue a test event to check that your rules send alerts to their channels. Sentr
 #### Troubleshooting
 
 **I queue a test event and no Test security event row appears**
-- **Cause:** No turned-on rule has **Device offline** checked, or its channel shows **ERROR**. A rule also sends the same event only once a minute, so a second test within a minute sends nothing.
+- **Cause:** No turned-on rule has **Device offline** selected, or its channel shows **ERROR**. A rule also sends the same event only once a minute, so a second test within a minute sends nothing.
 - **Solution:** Check the rule's switch and its **Event types**, wait a minute, then click **Queue test event** again.
 
 ### Turn an alert rule on or off

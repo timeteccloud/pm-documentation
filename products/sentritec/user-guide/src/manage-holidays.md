@@ -29,7 +29,7 @@ A holiday calendar is a named list of holidays for one place, such as one office
 
    4. (Optional) Change the list before you create it:
       - Change a holiday's name or date in its row. A row left with an empty name or date is outlined in red and is not created.
-      - Check **Repeat** for a holiday on the same date every year. It is already checked for holidays such as New Year's Day, and unchecked for holidays whose date moves.
+      - Select **Repeat** for a holiday on the same date every year. It is already selected for holidays such as New Year's Day, and cleared for holidays whose date moves.
       - Turn off **Status** for a holiday your organisation works on, so that no door exception runs on it.
       - Click the **x** at the end of a row to leave that holiday out.
 3. Click **Create**. The button shows how many holidays it creates, for example **Create (18)**.

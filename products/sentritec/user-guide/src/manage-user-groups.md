@@ -21,10 +21,10 @@ Create a user group when several people need access to the same doors. A user gr
 1. Go to **Users › Group**, then click **New Group**.
 2. In the **New Group** dialog:
    1. In **Name**, enter a name for the group, for example `Finance`.
-   2. Under **Users**, check each person you want in the group. To find someone, enter their name or email in **Search by name or email...**. To add every person in the list, check **Select all**.
-   3. (Optional) Under **Assign Access Levels**, check each access level the group needs. Click the arrow beside an access level to see its doors. To make a new access level, click **Add**. Until it has an access level, the group opens no doors.
+   2. Under **Users**, select the checkbox beside each person you want in the group. To find someone, enter their name or email in **Search by name or email...**. To add every person in the list, select the **Select all** checkbox.
+   3. (Optional) Under **Assign Access Levels**, select the checkbox beside each access level the group needs. Click the arrow beside an access level to see its doors. To make a new access level, click **Add**. Until it has an access level, the group opens no doors.
 
-   ![The New Group dialog for Finance, with Mei Ling Tan and Priya Nair checked](ui/manage-users-and-user-groups/create-a-user-group/02-new-group-dialog.webp)
+   ![The New Group dialog for Finance, with Mei Ling Tan and Priya Nair selected](ui/manage-users-and-user-groups/create-a-user-group/02-new-group-dialog.webp)
 3. Click **Create**.
 
 ## Add users to a group
@@ -39,12 +39,12 @@ Add users to a group when people who already exist in Sentritec One need the doo
 2. Do one of the following:
 
    ### Option A: Add several users at once
-   1. Check the box at the start of each person's row.
+   1. Select the checkbox at the start of each person's row.
       *A bar appears above the list, showing how many rows are selected.*
    2. In the bar, click the **Assign to group** icon.
-   3. In the **Assign to group** dialog, check each group to add the people to, for example **Finance**. To find a group, enter its name in **Search groups…**.
+   3. In the **Assign to group** dialog, select the checkbox beside each group to add the people to, for example **Finance**. To find a group, enter its name in **Search groups…**.
 
-      ![The Assign to group dialog for 2 users, with Finance checked](ui/manage-users-and-user-groups/add-users-to-a-group/03-assign-to-group-dialog.webp)
+      ![The Assign to group dialog for 2 users, with Finance selected](ui/manage-users-and-user-groups/add-users-to-a-group/03-assign-to-group-dialog.webp)
 
    4. Click **Create**.
 
@@ -70,14 +70,14 @@ Edit a user group when people join or leave a team, or when the team needs diffe
 > - The group must already exist. See [Create a user group](#create-a-user-group).
 
 1. Go to **Users › Group**, then click the **Edit group** icon (the pencil) on the group's row.
-   *The Edit Group dialog opens, with the group's members and access levels checked.*
+   *The Edit Group dialog opens, with the group's members and access levels selected.*
 
 > **Warning:** A person you remove from the group loses the doors it gave them, unless another of their groups opens them too.
 
 2. In the **Edit Group** dialog:
    1. (Optional) In **Name**, enter the new name.
-   2. (Optional) Under **Users**, check each person to add, and uncheck each person to remove. To find someone, enter their name or email in **Search by name or email...**.
-   3. (Optional) Under **Assign Access Levels**, check each access level the group needs, and uncheck each one it no longer needs.
+   2. (Optional) Under **Users**, select the checkbox beside each person to add, and clear it beside each person to remove. To find someone, enter their name or email in **Search by name or email...**.
+   3. (Optional) Under **Assign Access Levels**, select the checkbox beside each access level the group needs, and clear each one it no longer needs.
 3. Click **Save**.
 
 ## Add SCIM groups
@@ -89,8 +89,8 @@ Add a group from SCIM when your organisation already keeps the team in its ident
 
 1. Go to **Users › Group**, then click the arrow beside **New Group** and click **Add SCIM Group**.
 2. In the **Add SCIM group** dialog:
-   1. Under **Discovered SCIM Groups**, check each group to add, for example **KL HQ Staff**. Each group shows its number of members. To find a group, enter its name in **Search by name...**. To add every group, check **Select all**.
-   2. (Optional) Under **Assign Access Levels**, check each access level the groups need, for example **Finance & Legal Floor**. Every group you add gets them; to give groups different access levels, edit each group afterwards. To make a new access level, click **Add** beside **Assign Access Levels**.
+   1. Under **Discovered SCIM Groups**, select the checkbox beside each group to add, for example **KL HQ Staff**. Each group shows its number of members. To find a group, enter its name in **Search by name...**. To add every group, select the **Select all** checkbox.
+   2. (Optional) Under **Assign Access Levels**, select the checkbox beside each access level the groups need, for example **Finance & Legal Floor**. Every group you add gets them; to give groups different access levels, edit each group afterwards. To make a new access level, click **Add** beside **Assign Access Levels**.
 3. Click **Create**.
 
 ### Troubleshooting
@@ -116,7 +116,7 @@ Delete a user group when the team it stands for no longer exists, for example a 
    2. Click **Delete** in the Delete group? dialog.
 
    ### Option B: Delete several groups at once
-   1. Check the box at the start of each group's row.
+   1. Select the checkbox at the start of each group's row.
       *A bar appears above the list, showing how many rows are selected.*
    2. In the bar, click the **Delete groups** icon (the bin).
    3. Click **Delete**.
@@ -131,7 +131,7 @@ Delete a user group when the team it stands for no longer exists, for example a 
 
 Export user groups when you need a list of the groups outside Sentritec One, for example to check access with a team lead. The file holds only the rows you select.
 
-1. Go to **Users › Group**, then check the box at the start of each group's row.
+1. Go to **Users › Group**, then select the checkbox at the start of each group's row.
    *A bar appears above the list, showing how many rows are selected.*
 2. In the bar, click the **Export CSV** icon.
    *The file groups.csv downloads, with each group's **Name**, **Members**, **Source**, **Access Levels** and **Last Modified**.*

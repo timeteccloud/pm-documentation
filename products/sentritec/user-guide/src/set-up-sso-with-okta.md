@@ -40,7 +40,7 @@ Okta needs two apps for Sentritec One: a **Web Application** for Sentritec One a
    3. Under **Sign-in redirect URIs**, replace the example address with `com.timetec.sentritec://auth/callback`.
    4. Under **Controlled access**, select the same people as for the Web Application.
    5. Click **Save**.
-9. Under **Client Credentials**, check that **Client authentication** is **None** and **Require PKCE as additional verification** is checked. Then copy the **Client ID**.
+9. Under **Client Credentials**, check that **Client authentication** is **None** and **Require PKCE as additional verification** is selected. Then copy the **Client ID**.
    The Native Application has no client secret.
 10. Click your name at the top right of the Admin Console, then copy your Okta domain, for example `yourcompany.okta.com`.
     Do not copy the Admin Console's address, which ends in `-admin.okta.com`. The Okta domain must be the domain of the default Org Authorization Server. Custom authorization servers are not supported.

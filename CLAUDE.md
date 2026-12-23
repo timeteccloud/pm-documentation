@@ -177,7 +177,10 @@ built into `products/<product>/public/` by `python toolkit/user-guide/build_publ
 products/<product>`, which `build_guides.py` runs after every guide build, so commit
 `public/` with the guides. It publishes only the guides checked in the live app
 (`guide_list: checked`), has no tabs row and no "Not checked" labels, and shows the Ask
-button only with `ask: otus`. It deploys through its own workflow
+button only with `ask: otus`. A product with more than one guide list (`user_guide_lists:`, one
+per portal, such as Sentritec One and Sentritec Pass) publishes each list in its own folder
+(help.sentritec.io/one/, /pass/), and the site's front page links to each; in the docs hub, a
+switch above the left list moves between them. It deploys through its own workflow
 (`deploy-<product>-help.yml`) to its own server folder; the internal deploy leaves
 `public/` out.
 

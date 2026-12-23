@@ -56,7 +56,7 @@ Give a guest a temporary key when they are invited to a meeting but are not a us
    *The Attendees dialog opens, with each attendee's name, email and status.*
 2. On the guest's row, click **Add as Temp Key**.
    *The Add Temp Key dialog opens. The guest's name and email, the purpose `Meeting:` with the subject, and the meeting's times are filled in.*
-3. Under **Assign Access Level**, check each access level whose doors the guest needs. The key does not follow the doors linked to the room. The list shows only the access levels allowed for temporary keys.
+3. Under **Assign Access Level**, select the checkbox beside each access level whose doors the guest needs. The key does not follow the doors linked to the room. The list shows only the access levels allowed for temporary keys.
 4. Click **Create**.
    *The Temporary Key dialog opens with the key's QR code and PIN.*
 5. (Optional) To email the key to the guest, click **Share**.
