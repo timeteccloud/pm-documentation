@@ -214,7 +214,7 @@ try{{if(window.self!==window.top)document.documentElement.classList.add('embedde
 {frame if (root / m['file']).exists() else SOON}
 </main>
 </div>
-<script>var GUIDES={search};var MAIL={mail};{bg.SEARCH_JS}{PAGE_JS}</script>
+{bg.NOTICE}<script>var GUIDES={search};var MAIL={mail};{bg.SEARCH_JS}{PAGE_JS}</script>
 {bg.LIGHTBOX}{bg.OTUS}</body>
 </html>
 """

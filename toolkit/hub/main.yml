@@ -7,6 +7,22 @@
 # links here; while it is empty, the tab links to hub/index.html in this repo.
 url:
 
+# Where Contact Support goes: an email address or a link. While it is empty,
+# the button is left out.
+support: support@timeteccloud.com
+
+# The website the timeTec logo opens. While it is empty, the logo opens this hub.
+home: https://www.timeteccloud.com/
+
+# ask: otus puts an Ask button beside the search that opens the Otus panel
+# (toolkit/assistant/; the interface only, not connected to the agent yet).
+# The panel suggests the questions under otus_suggestions:.
+ask: otus
+otus_suggestions:
+  - Which products have a user guide?
+  - Where do I find a product's SRS?
+  - How do I add a user and give them a keycard in Sentritec?
+
 # Products whose documents are not in this repo yet. Each gets a greyed-out
 # card until it has a url: (its hub's published address).
 products:

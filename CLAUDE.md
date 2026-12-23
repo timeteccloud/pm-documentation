@@ -160,8 +160,8 @@ The **main hub** (`hub/index.html`) has a card per product, a filter by category
 search across every product's documents; a card opens the product's hub, and the product
 hub's **All products** tab comes back. Build it with `python toolkit/hub/build_main_hub.py`
 after any product hub changes. Each card comes from the product's `product.yml` (`hub:`
-`name`, `summary`, `category`, `url`); the main hub's own address and the products not in
-this repo yet are in `toolkit/hub/main.yml`. While an address is empty, the links are paths
+`name`, `summary`, `category`, `url`); the main hub's own address, its Contact Support address,
+the website its logo opens, its Ask button and the products not in this repo yet are in `toolkit/hub/main.yml`. While an address is empty, the links are paths
 inside this repo. How to publish it: `hub/README.md`.
 
 **When migrating a product, ask its owner first: use the shared hub style, or keep
@@ -176,7 +176,8 @@ guides only, set under `public:` in `product.yml` (for Sentritec, help.sentritec
 built into `products/<product>/public/` by `python toolkit/user-guide/build_public.py
 products/<product>`, which `build_guides.py` runs after every guide build, so commit
 `public/` with the guides. It publishes only the guides checked in the live app
-(`guide_list: checked`), has no tabs row and no "Not checked" labels, and shows the Ask
+(`guide_list: checked`), has no tabs row, no "Not checked" labels and no internal-use footer
+(`toolkit/internal_notice.py`, on every internal page), and shows the Ask
 button only with `ask: otus`. A product with more than one guide list (`user_guide_lists:`, one
 per portal, such as Sentritec One and Sentritec Pass) publishes each list in its own folder
 (help.sentritec.io/one/, /pass/), and the site's front page links to each; in the docs hub, a

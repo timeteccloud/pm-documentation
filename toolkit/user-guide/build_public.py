@@ -54,6 +54,7 @@ def run(product_dir):
 
     bg.configure(product_dir / 'user-guide')
     bg.TABS = ''
+    bg.NOTICE = ''              # the internal-use footer is for the docs hub only
     bg.MARK_UNCHECKED = False
     bg.CHECKED_ONLY = product.setting('public', 'guide_list') != 'all'
     if product.setting('public', 'ask') != 'otus':

@@ -18,7 +18,8 @@ Each product in products/ gives its card from its product.yml:
   hub: icon / logo     the card's icon
   theme: brand         the card's colour
 Its counts and search entries come from its index.html (TEMPLATES and
-DOC_TYPES). Products not in this repo yet, and the main hub's own address,
+DOC_TYPES). Products not in this repo yet, the main hub's own address, its
+Contact Support address, the website its logo opens and its Ask button (Otus)
 are in toolkit/hub/main.yml.
 """
 import html
@@ -29,6 +30,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from product import REPO, Product  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'assistant'))
+import otus_panel  # noqa: E402
+import internal_notice  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 SHELL = HERE / 'main.html'
@@ -42,8 +47,9 @@ def tint(hex_colour, white):
 
 
 def main_settings():
-    """main.yml: the main hub's url, and the products not in this repo."""
-    url, products, current = '', [], None
+    """main.yml: the main hub's url, support address, Ask setting and suggested
+    questions, and the products not in this repo."""
+    url, support, home, ask, questions, products, current, block = '', '', '', '', [], [], None, None
     for line in (HERE / 'main.yml').read_text(encoding='utf-8').splitlines():
         text = re.sub(r'\s+#.*$', '', line).rstrip()
         if not text.strip() or text.lstrip().startswith('#'):
@@ -51,14 +57,24 @@ def main_settings():
         indent = len(text) - len(text.lstrip())
         key, _, value = text.strip().partition(':')
         key, value = key.strip(), value.strip().strip('"\'')
-        if indent == 0 and key == 'url':
+        if indent == 0:
+            block = key
+        if block == 'otus_suggestions' and text.strip().startswith('- '):
+            questions.append(text.strip()[2:].strip().strip('"\''))
+        elif indent == 0 and key == 'home':
+            home = value
+        elif indent == 0 and key == 'ask':
+            ask = value
+        elif indent == 0 and key == 'url':
             url = value
-        elif indent == 2:
+        elif indent == 0 and key == 'support':
+            support = value
+        elif indent == 2 and block == 'products':
             current = {'name': key}
             products.append(current)
         elif indent == 4 and current is not None:
             current[key] = value
-    return url, products
+    return url, support, home, ask, questions, products
 
 
 def value(entry, key):
@@ -103,14 +119,21 @@ def product_card(folder):
 
 
 def build():
-    _, external = main_settings()
+    _, support, home, ask, questions, external = main_settings()
     cards = [product_card(f) for f in sorted((REPO / 'products').iterdir()) if (f / 'product.yml').exists()]
     for e in external:
         cards.append({'name': e['name'], 'category': e.get('category', ''), 'summary': e.get('summary', ''),
                       'url': e.get('url', ''), 'icon': '', 'colour': '#737985', 'soft': '#f1f2f4',
                       'counts': [], 'docs': []})
     data = json.dumps(cards, ensure_ascii=False, indent=2).replace('</', '<\\/')
-    page = SHELL.read_text(encoding='utf-8').replace('{{PRODUCTS}}', data)
+    href = support if re.match(r'[a-z]+:', support) else f'mailto:{support}'
+    button = f'<a class="btn support" href="{html.escape(href)}">Contact Support</a>' if support else ''
+    otus = ask == 'otus'
+    page = (SHELL.read_text(encoding='utf-8').replace('{{PRODUCTS}}', data).replace('{{SUPPORT}}', button)
+            .replace('{{NOTICE}}', internal_notice.footer())
+            .replace('{{HOME}}', html.escape(home or './'))
+            .replace('{{ASK}}', otus_panel.ask_button() if otus else '')
+            .replace('{{OTUS}}', otus_panel.panel(questions) if otus else ''))
     if '{{' in page:
         sys.exit('main.html has a placeholder build_main_hub.py does not fill: '
                  + re.search(r'\{\{\w+\}\}', page).group(0))

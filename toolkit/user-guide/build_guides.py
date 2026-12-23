@@ -39,6 +39,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from product import Product  # noqa: E402  the shared product.yml reader
 from lucide import icon  # noqa: E402  the Lucide icons the live app uses
 from lightbox import LIGHTBOX  # noqa: E402  click a picture to see it big
+import internal_notice  # noqa: E402  the internal-use footer
 
 RULES_DIR = Path(__file__).resolve().parents[2] / '.claude' / 'skills' / 'write-user-guide' / 'references'
 
@@ -52,6 +53,7 @@ TOP_ROLE = ''     # the role with every permission (top_admin_role: in product.y
 ICON = ''         # the browser tab's icon, a <link> tag (hub: icon or logo in product.yml)
 TABS = ''         # the docs hub's tabs row, so a guide looks the same in the hub and on its own
 OTUS = ''         # the Otus panel the Ask button opens (user_guide_header: ask: otus)
+NOTICE = internal_notice.footer()  # the internal-use footer; the public build sets it to ''
 CHECKED_ONLY = False  # list only guides whose front matter has checked: (user_guide_list: checked)
 MARK_UNCHECKED = False  # list every guide, labelling those without checked: (user_guide_list: mark)
 HEADER = {}           # the top bar: logo, name, login, ask and support links (user_guide_header: in product.yml)
@@ -1405,7 +1407,7 @@ try{{if(window.self!==window.top)document.documentElement.classList.add('embedde
 <aside class="rail"><nav class="toc" aria-label="On this page"><p><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2 4h1M2 8h1M2 12h1M6 4h8M6 8h8M6 12h8"/></svg>On this page</p><ul>{toc}</ul></nav>
 <section class="feedback" aria-label="Feedback"><p>Was this helpful?</p><div class="faces"><button type="button" data-v="yes" aria-label="Yes" title="Yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".14"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/><path d="M8.5 14.5c1 1.3 2.2 2 3.5 2s2.5-.7 3.5-2"/></svg></button><button type="button" data-v="meh" aria-label="Somewhat" title="Somewhat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".14"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/><path d="M9 15h6"/></svg></button><button type="button" data-v="no" aria-label="No" title="No"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".14"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/><path d="M8.5 16.5c1-1.3 2.2-2 3.5-2s2.5.7 3.5 2"/></svg></button></div><form class="comment"><textarea aria-label="Anything you'd like to add?" placeholder="Anything you'd like to add?"></textarea><button type="submit" disabled>Submit</button></form><p class="thanks">Thanks for your feedback.</p></section></aside>
 </div>
-<script>var GUIDES={SEARCH[list_of(meta) and list_of(meta)['id']]};{SEARCH_JS}{TOC_JS}</script>
+{NOTICE}<script>var GUIDES={SEARCH[list_of(meta) and list_of(meta)['id']]};{SEARCH_JS}{TOC_JS}</script>
 {LIGHTBOX}{OTUS}</body>
 </html>
 """
