@@ -27,15 +27,17 @@ Connect SCIM so your identity provider adds, changes and removes users in Sentri
 
 > **Important:** The token is shown only once, and Sentritec One does not keep it. If you lose it, see [Refresh the SCIM token](#refresh-the-scim-token).
 
-Where your IT team pastes the two values, as **Where to configure this in your IdP** on the tab says:
+Where your IT team pastes the two values:
 
 | Identity provider | Where | The address | The token |
 | --- | --- | --- | --- |
 | Microsoft Entra ID | **Enterprise Applications ›** the app **› Provisioning**, with the mode set to **Automatic** | **Tenant URL** | **Secret Token** |
-| Okta | **Applications ›** the app **› General › App Settings**: turn on SCIM provisioning. Then the **Provisioning** tab | **SCIM connector base URL** | **HTTP Header Authentication** |
+| Okta | A **SCIM 2.0 Test App (Header Auth)**, added from **Applications › Browse App Catalog**. Then its **Provisioning** tab, **Configure API Integration** | **Base URL** | **API Token**, entered as `Bearer`, a space, then the token |
 | Other SCIM 2.0 identity providers | The SCIM settings | The base URL | The bearer token |
 
-> **Note:** In Microsoft Entra ID, use a separate non-gallery Enterprise Application for SCIM. The app used for OIDC sign-in can show automatic provisioning as not supported. In Okta, use the **Web Application**, not the Native Application.
+> **Note:** In Microsoft Entra ID, use a separate non-gallery Enterprise Application for SCIM. The app used for OIDC sign-in can show automatic provisioning as not supported.
+
+> **Note:** In Okta, SCIM needs its own app: the **Web Application** used for OIDC sign-in can have no **Provisioning** tab. In the SCIM app, set **Application username format** to **Email**. Under **Provisioning › To App**, turn on **Create Users**, **Update User Attributes** and **Deactivate Users**. Then assign people to the app, and push their groups from its **Push Groups** tab.
 
 **Next:** give the teams from your identity provider their door access. See [Add SCIM groups](manage-user-groups.html#add-scim-groups).
 
@@ -45,6 +47,14 @@ Where your IT team pastes the two values, as **Where to configure this in your I
 
 - **Cause:** Your admin role includes neither **Edit** on **SCIM Provisioning** nor **Refresh SCIM Token**, under **Settings**.
 - **Solution:** Ask a Full Access Admin to give your role the permission you need.
+
+**Okta shows Error authenticating: Unauthorized. Errors reported by remote server: Invalid or missing SCIM bearer token**
+
+- **Cause:** **API Token** in Okta is missing `Bearer` in front of the token, or holds an older token. Each new token stops the one before it working.
+- **Solution:**
+  1. In Okta, in **API Token**, enter `Bearer`, a space, then the newest token.
+  2. Click **Test API Credentials**.
+  3. If the test still fails, refresh the token and enter the new one. See [Refresh the SCIM token](#refresh-the-scim-token).
 
 ## Limit SCIM to your email domains
 

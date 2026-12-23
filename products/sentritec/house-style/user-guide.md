@@ -110,9 +110,9 @@ The sections, in reading order (`sections:` under `pass:` in
 
 | Section | Guides about |
 | --- | --- |
-| Getting started | What the app is, finding your way round it, signing in |
-| Unlock doors | Opening doors with the phone and giving guests temporary keys: Remote Unlock, Bluetooth Unlock, favourite doors, temporary keys |
-| Your account | The reader's own profile, password, passkey and the app's settings |
+| Getting started | Installing the app, signing in, keeping the app up to date and signing out |
+| Access control | Opening doors with the phone and giving guests temporary keys: Remote Unlock, Bluetooth Unlock, favourite doors, temporary keys |
+| Account and settings | The reader's own profile, password, passkey and the app's settings |
 
 ## Banned words
 

@@ -1,7 +1,7 @@
 ---
 title: Unlock a Door with Bluetooth
 portal: Sentritec Pass
-section: Unlock doors
+section: Access control
 order: 2
 summary: Unlock a door by reaching its reader with your phone, and turn Bluetooth Unlock off when you do not want it.
 hatnote: Want to unlock a door from wherever you are? See [Unlock a Door Remotely](remote-unlock-with-sentritec-pass.html).
@@ -21,6 +21,8 @@ Use Bluetooth Unlock when you are at the door. Each door's reader is set to be t
 
 1. Tap the house icon at the bottom of the screen.
 2. On the door's row, tap the information icon (i), at the start of the row.
+
+   ![The dialog for a door set to Bring phone to reader, with a picture of a phone held near the reader](ui/bluetooth-unlock-with-sentritec-pass/unlock-a-door-with-bluetooth-unlock/02-how-to-trigger-the-reader.webp)
    *A dialog shows how to trigger this door's reader:*
    - **Bring phone to reader**: hold your phone a few inches from the reader. On an iPhone, holding it too close may open Apple Wallet.
    - **Approach and wave**: walk up to the reader and wave your hand near it.
