@@ -1,0 +1,90 @@
+{
+  "version": "26.12.13.1",
+  "from": "26.12.11.2",
+  "date": "2026-12-23",
+  "count": 3,
+  "client": 0,
+  "reviewed": false,
+  "items": [
+    {
+      "id": "TKT-174",
+      "kind": "new",
+      "title": "Add people who badge in after a roll call starts",
+      "summary": "A running roll call adds people who badge in at an entrance after it started.",
+      "prs": [
+        {
+          "number": 654,
+          "url": "https://github.com/timeteccloud/sentritec/pull/654",
+          "title": "Add people who badge in after a roll call starts",
+          "branch": "feat/tkt-174-roll-call-late-entrants",
+          "author": "timetectty",
+          "ticket": "TKT-174",
+          "kind": "new",
+          "summary": "A running roll call adds people who badge in at an entrance after it started.",
+          "pic": "Teo Tuan Yee",
+          "migration": true,
+          "risk": "medium",
+          "beforeAfter": [],
+          "smokeTest": []
+        }
+      ]
+    },
+    {
+      "id": "TKT-182",
+      "kind": "fix",
+      "title": "show Unknown User",
+      "summary": "The Access Events and Denied Access reports, their exports and the Dashboard's Live Events show Unknown User for a card or PIN that belongs to no user, not the card number or PIN.",
+      "prs": [
+        {
+          "number": 671,
+          "url": "https://github.com/timeteccloud/sentritec/pull/671",
+          "title": "[TKT-182] bug(reports): show Unknown User",
+          "branch": "bug/tkt-182-show-unknown-user-not-raw-credential",
+          "author": "timetectty",
+          "ticket": "TKT-182",
+          "kind": "fix",
+          "summary": "The Access Events and Denied Access reports, their exports and the Dashboard's Live Events show Unknown User for a card or PIN that belongs to no user, not the card number or PIN.",
+          "pic": "Teo Tuan Yee",
+          "migration": false,
+          "risk": "low",
+          "beforeAfter": [
+            {
+              "before": "The Person column shows the card number or PIN the reader sent.",
+              "after": "It shows Unknown User. A visitor, or the user behind a remote or Bluetooth unlock, shows by name."
+            }
+          ],
+          "smokeTest": [
+            "Badge in with a card that is not given to any user.",
+            "As an org admin, open the Access Events report. Expect: the Person column shows Unknown User, not the card number.",
+            "Open the Dashboard. Expect: the event in Live Events shows Unknown User."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PR #669",
+      "kind": "internal",
+      "title": "Merge tech-debt updates, add Multica handoff doc",
+      "summary": "No change for users. Adds 49 items from a security scan to the tech-debt register, and a handoff document for a follow-up scan of the Mobile API.",
+      "prs": [
+        {
+          "number": 669,
+          "url": "https://github.com/timeteccloud/sentritec/pull/669",
+          "title": "Merge tech-debt updates, add Multica handoff doc",
+          "branch": "update-document",
+          "author": "timetectty",
+          "ticket": "PR #669",
+          "kind": "internal",
+          "summary": "No change for users. Adds 49 items from a security scan to the tech-debt register, and a handoff document for a follow-up scan of the Mobile API.",
+          "pic": "Teo Tuan Yee",
+          "migration": false,
+          "risk": "low",
+          "beforeAfter": [],
+          "smokeTest": [
+            "None needed: documents only."
+          ]
+        }
+      ]
+    }
+  ]
+}

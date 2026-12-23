@@ -1,0 +1,43 @@
+<!-- The frame of every release notes page. Filled by toolkit/release-notes/build_release_notes.py. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{{title}}</title>
+<script>(function(){var r=document.documentElement;try{if(window.self!==window.top){r.classList.add('in-hub');r.setAttribute('data-theme','light');return;}}catch(e){r.classList.add('in-hub');r.setAttribute('data-theme','light');return;}try{var t=localStorage.getItem('rn-theme');if(t==='dark'||t==='light')r.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="release-notes.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in"><a class="brand" href="index.html" aria-label="{{product}} release notes">{{logo}}<span class="brand-label">Release notes</span></a><button class="btn" id="theme" type="button" aria-label="Switch light or dark theme">Theme</button></div></header>
+<main>
+{{main}}
+</main>
+<script>
+(function () {
+  var root = document.documentElement, btn = document.getElementById('theme');
+  function system() { return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+  function current() { return root.getAttribute('data-theme') || system(); }
+  function label() { btn.textContent = current() === 'dark' ? 'Light mode' : 'Dark mode'; }
+  btn.addEventListener('click', function () {
+    var next = current() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('rn-theme', next); } catch (e) {}
+    label();
+  });
+  label();
+  document.querySelectorAll('[data-copy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var text = document.getElementById(b.getAttribute('data-copy')).textContent;
+      navigator.clipboard.writeText(text).then(function () { var o = b.innerHTML; b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'; b.classList.add('done'); setTimeout(function () { b.innerHTML = o; b.classList.remove('done'); }, 1500); });
+    });
+  });
+})();
+</script>
+<script>if(document.documentElement.classList.contains('in-hub'))document.addEventListener('click',function(e){var a=e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');if(!/^[\w.-]+\.html$/.test(h))return;e.preventDefault();try{parent.location.href=new URL(h,parent.location.href).href;}catch(x){location.href=h;}});</script>
+{{scripts}}</body>
+</html>

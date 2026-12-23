@@ -450,6 +450,7 @@
       flex: 1;
       min-height: 0;
       overflow: auto;
+      scrollbar-gutter: stable both-edges;
       background: var(--bg);
     }
     .preview iframe {
@@ -731,6 +732,7 @@
         </div>
       </main>
     </div>
+    {{NOTICE}}
   </div>
 
   <dialog class="deprecated-dialog" id="deprecated-dialog" aria-labelledby="deprecated-title">
@@ -765,6 +767,10 @@
     //   - category:    grouping header in the sidebar (optional)
     //   - parent:      the file of the document this is a sub-page of; it is
     //                  listed, indented, under that document (optional)
+    //   - group:       the heading a sub-page sits under in its parent's list,
+    //                  such as a release notes build's month (optional)
+    //   - heading:     true = in its tab's left list the entry is its category's
+    //                  name, which opens it (optional)
     //   - description: small caption under the file name (optional)
     //   - example:    Optional companion file with placeholders already
     //                 substituted. By convention name it `<base>.example.html`
@@ -1002,6 +1008,7 @@
       notifications: pageIn('notification-pages'),
       others: pageIn('other-pages'),
       handbook: pageIn('handbook-pages'),
+      'release-notes': pageIn('release-notes-pages'),
       // An SRS built in the page layout says so (page: true); the others open here.
       srs: (t) => (t.page ? t.file : null),
     };

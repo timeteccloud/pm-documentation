@@ -25,6 +25,7 @@ pm-documentation/
 │   ├── hub/                 the product hubs' shell (hub.html, build_hub.py), the pages its
 │   │                        tabs open (build_pages.py) and the main hub's (main.html,
 │   │                        main.yml, build_main_hub.py)
+│   ├── release-notes/       Release Notes tab builder, its page frame and look, example data
 │   ├── screenshots/         shared screenshot engine (capture.py)
 │   ├── srs/                 SRS diagram engine, page shell, style gate, skill zip builder
 │   └── user-guide/          shared guide builder, look (user-guide.css) and CSV template copier
@@ -150,18 +151,25 @@ per kind of document in `DOC_TYPES` that has a document), and under it the kind'
 the left with the open document beside them. The User Guide tab opens the guide pages
 themselves: each guide page carries the same top bar and tabs row (built from the hub's
 `DOC_TYPES`), so a guide looks the same opened from the hub or on its own. The Mailer Templates,
-Notifications, UI/UX Handbook and Others tabs work the same way: each document has a page
+Notifications, UI/UX Handbook, Release Notes and Others tabs work the same way: each document has a page
 in the guides' style (`mailer-templates/`, `notification-pages/`, `handbook-pages/`,
-`other-pages/`; a page whose document is not written yet says Coming soon), built by
+`release-notes-pages/`, `other-pages/`; a page whose document is not written yet says Coming soon), built by
 `python toolkit/hub/build_pages.py products/<product>` from the document and its
 `TEMPLATES` entry; run it after either changes, and after the notification list is rebuilt.
+
+The Release Notes tab is built from the developers' release notes data (its format:
+`products/<product>/release-notes/data-format.md`) by `python
+toolkit/release-notes/build_release_notes.py products/<product>`, which also writes the tab's
+`TEMPLATES` entries (between their markers) and runs `build_pages.py`. The client email of a
+LIVE release is ours: `release-notes/client/<version>.json`. Run it after new builds or
+releases, and after a client file changes.
 
 The **main hub** (`hub/index.html`) has a card per product, a filter by category and a
 search across every product's documents; a card opens the product's hub, and the product
 hub's **All products** tab comes back. Build it with `python toolkit/hub/build_main_hub.py`
 after any product hub changes. Each card comes from the product's `product.yml` (`hub:`
-`name`, `summary`, `category`, `url`); the main hub's own address and the products not in
-this repo yet are in `toolkit/hub/main.yml`. While an address is empty, the links are paths
+`name`, `summary`, `category`, `url`); the main hub's own address, its Contact Support address,
+the website its logo opens, its Ask button and the products not in this repo yet are in `toolkit/hub/main.yml`. While an address is empty, the links are paths
 inside this repo. How to publish it: `hub/README.md`.
 
 **When migrating a product, ask its owner first: use the shared hub style, or keep
@@ -176,7 +184,8 @@ guides only, set under `public:` in `product.yml` (for Sentritec, help.sentritec
 built into `products/<product>/public/` by `python toolkit/user-guide/build_public.py
 products/<product>`, which `build_guides.py` runs after every guide build, so commit
 `public/` with the guides. It publishes only the guides checked in the live app
-(`guide_list: checked`), has no tabs row and no "Not checked" labels, and shows the Ask
+(`guide_list: checked`), has no tabs row, no "Not checked" labels and no internal-use footer
+(`toolkit/internal_notice.py`, on every internal page), and shows the Ask
 button only with `ask: otus`. A product with more than one guide list (`user_guide_lists:`, one
 per portal, such as Sentritec One and Sentritec Pass) publishes each list in its own folder
 (help.sentritec.io/one/, /pass/), and the site's front page links to each; in the docs hub, a

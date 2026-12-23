@@ -47,6 +47,7 @@ from build_guides import link_colour  # noqa: E402
 from lucide import icon  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'assistant'))
 import otus_panel  # noqa: E402
+import internal_notice  # noqa: E402
 
 SHELL = Path(__file__).with_name('hub.html')
 BLOCKS = ('    const TEMPLATES = [', '    const DOC_TYPES = [')
@@ -81,6 +82,7 @@ def settings(product):
         '{{BRAND_LABEL}}': 'Website' if product.setting('user_guide_header', 'home') else 'Docs home',
         '{{TOPBAR_ASK}}': otus_panel.ask_button() if otus else '',
         '{{OTUS}}': otus_panel.panel(otus_panel.suggestions(product)) if otus else '',
+        '{{NOTICE}}': internal_notice.footer(),
         '{{PRODUCT_NAME}}': name,
         '{{HUB_NAME}}': hub.get('name', name),
         '{{LOGO}}': hub['logo'],
