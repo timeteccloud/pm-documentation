@@ -13,7 +13,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TimeTec Knowledge Hub</title>
+  <title>TimeTec Internal Docs</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
@@ -44,7 +44,9 @@
       align-items: center; height: 64px; padding: 0 var(--g);
       background: var(--soft); border-bottom: 1px solid var(--line);
     }
-    .topbar .brand { color: var(--ink); font-weight: 700; font-size: 17px; text-decoration: none; white-space: nowrap; }
+    .topbar .brand { display: flex; align-items: center; gap: 12px; color: var(--ink); font-weight: 600; font-size: 17px; text-decoration: none; white-space: nowrap; }
+    .topbar .brand img { height: 22px; width: auto; display: block; }
+    .topbar .brand .sep { width: 1px; height: 22px; background: var(--line); }
     .topbar .search {
       position: relative; width: 100%; max-width: 440px;
       display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 8px 0 10px;
@@ -121,7 +123,7 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="./">TimeTec Knowledge Hub</a>
+    <a class="brand" href="./"><img src="_assets/timetec-logo.png" alt="timeTec"><span class="sep" aria-hidden="true"></span><span>Internal Docs</span></a>
     <div class="search" role="search">
       <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13.5 13.5 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
       <input type="search" id="q" placeholder="Search every product…" aria-label="Search every product's documents" autocomplete="off" spellcheck="false">

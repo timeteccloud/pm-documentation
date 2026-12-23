@@ -59,6 +59,7 @@ SEARCH = {}           # each list's guides' titles, summaries and headings, for 
 OUT = None            # where the pages are written: HERE, or the public site's user-guide/ (build_public.py)
 PUBLISHED = None      # in the public build, the guides it publishes; a link to any other is plain text
 LIST_DIRS = False     # in the public build, each list is written to its own folder, named by its id
+LIST_SWITCH = True    # the switch between the lists above the left list; the public build leaves it out
 # The banned words come from the shared style guide and the product's house style.
 GATE_FILES = []
 
@@ -88,9 +89,9 @@ def configure(guide_dir):
                              opens the Otus panel, toolkit/assistant/)
     """
     global HERE, SRC, SECTIONS, LISTS, CSS, GATE_FILES, BRAND, TOP_ROLE, ICON, TABS, OTUS, CHECKED_ONLY, MARK_UNCHECKED, HEADER
-    global OUT, PUBLISHED, LIST_DIRS
+    global OUT, PUBLISHED, LIST_DIRS, LIST_SWITCH
     HERE = Path(guide_dir).resolve()
-    OUT, PUBLISHED, LIST_DIRS = HERE, None, False
+    OUT, PUBLISHED, LIST_DIRS, LIST_SWITCH = HERE, None, False, True
     SRC = HERE / 'src'
     GATE_FILES = [RULES_DIR / 'writing-rules.md']
     if (HERE.parent / 'house-style' / 'user-guide.md').exists():
@@ -1181,7 +1182,7 @@ def topbar_html(source=''):
 def list_switch(guides, current):
     """Above the left list, when there is more than one: a link to each list's
     first guide, with the current page's list marked."""
-    if len(LISTS) < 2:
+    if len(LISTS) < 2 or not LIST_SWITCH:
         return ''
     page = next(g for g in guides if g['slug'] == current)
     shown = listed(guides)

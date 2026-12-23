@@ -6,6 +6,7 @@ parent: roll-call
 order: 1
 summary: Prepare a template for each site that says which door readers count people in and mark them safe, and who is notified.
 permission: "**Roll Call**, under **Reports**"
+beta: yes
 checked: live
 ---
 

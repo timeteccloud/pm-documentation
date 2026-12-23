@@ -4,6 +4,7 @@ portal: Sentritec Pass
 section: Getting started
 order: 2
 summary: Install the Sentritec Pass app from your invitation, sign in, keep the app up to date and sign out.
+checked: live
 ---
 
 There are four ways to sign in to the Sentritec Pass app:
@@ -21,6 +22,8 @@ Install the Sentritec Pass app when your organisation invites you. The invitatio
 > - The organisation must have invited you. The invitation is the email **You're invited to join Sentritec Pass**. If it is missing, check the spam folder, then ask your admin to send it again.
 
 1. On your phone, open the email **You're invited to join Sentritec Pass**.
+
+   ![The You're invited to join Sentritec Pass email, with the address to sign in with above the Download App box](ui/sign-in-to-sentritec-pass/01-invitation-email.webp)
    *Under **Sign in with**, the email shows the address you sign in with.*
 2. Under **Download App**, tap the Google Play or App Store badge, then install Sentritec Pass. If you are reading the email on a computer, scan its QR code with your phone instead.
 3. Open Sentritec Pass.
@@ -30,6 +33,7 @@ Install the Sentritec Pass app when your organisation invites you. The invitatio
    - **Enable Bluetooth**: Bluetooth is needed to unlock doors as you reach them.
    - **Enable Notifications**: notifications alert you, for example when a guest uses your temporary key.
 
+   ![The Enable Location page, the first of the three, with Continue at the bottom](ui/sign-in-to-sentritec-pass/04-enable-location.webp)
    *The **Let's get you in** page opens.*
 
 **Next:** sign in. If you have no password yet, sign in with an email link. See [Sign in with an email link](#sign-in-with-an-email-link).
@@ -39,10 +43,16 @@ Install the Sentritec Pass app when your organisation invites you. The invitatio
 You can opt out of typing a password and use a sign-in link sent to your email instead. Use the link within 15 minutes.
 
 1. Open Sentritec Pass.
+
+   ![The Let's get you in page, with the Email Address field and Continue](ui/sign-in-to-sentritec-pass/01-lets-get-you-in.webp)
    *The **Let's get you in** page opens.*
 2. In **Email Address**, enter your email, then tap **Continue**.
+
+   ![The How would you like to sign in ? page, with Send me a link, then Password and the organisation's SSO button](ui/sign-in-to-sentritec-pass/02-how-would-you-like-to-sign-in.webp)
    *The **How would you like to sign in ?** page opens. If a link is your account's only way to sign in, the **Check your inbox** page opens instead and the link is emailed to you.*
 3. Tap **Send me a link**.
+
+   ![The Check your inbox page, with the time left on the link and the resend countdown](ui/sign-in-to-sentritec-pass/03-check-your-inbox.webp)
    *The **Check your inbox** page opens. **Link expires in** counts down the time left.*
 4. On the same phone, open the email **Sentritec Pass — Your sign-in link**, then tap the link in it.
    *Sentritec Pass opens and signs you in. The doors you can access appear.*
@@ -77,13 +87,15 @@ You can opt out of typing a password and use a sign-in link sent to your email i
 
 ## Sign in with your password
 
-**Password** appears only if your account has a password. To set one, see [Change or set your password](sentritec-pass-profile-and-settings.html#change-or-set-your-password).
+**Password** appears only if your account has a password. To set one, see [Change or Set Your Password](change-or-set-your-password.html).
 
 1. Open Sentritec Pass.
    *The **Let's get you in** page opens.*
 2. In **Email Address**, enter your email, then tap **Continue**.
    *The **How would you like to sign in ?** page opens.*
 3. Tap **Password**.
+
+   ![The Enter your password page, with Sign In, Forgot Password ? and Use a different method](ui/sign-in-to-sentritec-pass/03-enter-your-password.webp)
    *The **Enter your password** page opens.*
 4. In **Password**, enter your password.
 5. Tap **Sign In**.
@@ -101,7 +113,7 @@ You can opt out of typing a password and use a sign-in link sent to your email i
 
 ## Reset your password
 
-Reset your password when you cannot remember it. Sentritec emails a link to set a new one. Use the link once, within 15 minutes.
+Reset the password when it is forgotten. Sentritec emails a link to set a new one, which works once, within 15 minutes. To change a password you know, use **Edit Profile** instead: see [Change or Set Your Password](change-or-set-your-password.html).
 
 1. Open Sentritec Pass, enter your email in **Email Address**, then tap **Continue**.
 2. Tap **Password**, then tap **Forgot Password ?**.
@@ -119,7 +131,7 @@ Reset your password when you cannot remember it. Sentritec emails a link to set 
 
 ## Sign in with a passkey
 
-Use this way to sign in with your face, fingerprint or phone's screen lock. **Passkey** appears only once you have set one up in Sentritec Pass. See [Set up a passkey](sentritec-pass-profile-and-settings.html#set-up-a-passkey).
+Use this way to sign in with your face, fingerprint or phone's screen lock. **Passkey** appears only once you have set one up in Sentritec Pass. See [Set Up a Passkey](set-up-a-passkey.html).
 
 1. Open Sentritec Pass.
    *The **Let's get you in** page opens.*
@@ -133,7 +145,7 @@ Use this way to sign in with your face, fingerprint or phone's screen lock. **Pa
 
 **The page shows No passkey for this account on this device.**
 - **Cause:** Your passkey was set up on another phone, and this phone cannot use it.
-- **Solution:** Sign in another way. Then remove the passkey and set it up again on this phone. See [Set up a passkey](sentritec-pass-profile-and-settings.html#set-up-a-passkey).
+- **Solution:** Sign in another way. Then remove the passkey and set it up again on this phone. See [Set Up a Passkey](set-up-a-passkey.html).
 
 **The page shows This passkey no longer works**
 - **Cause:** A new passkey was set up for your account on another phone. Each account has one passkey.
@@ -160,7 +172,7 @@ Some people belong to more than one organisation with the same email. After you 
    *The **Choose an account** panel opens. Each card shows an organisation, your role and your name in it.* <!-- guide-style: ok -->
 2. Tap the card of the organisation you want to open.
 
-To change organisation later, see [Switch to another account](sentritec-pass-profile-and-settings.html#switch-to-another-account).
+To change organisation later, see [Switch to Another Account](switch-to-another-account.html).
 
 ### Troubleshooting
 
@@ -173,6 +185,8 @@ To change organisation later, see [Switch to another account](sentritec-pass-pro
 Sentritec Pass works on one phone at a time. When you sign in on a new phone, Sentritec Pass offers to sign your other phone out.
 
 1. Sign in on the new phone.
+
+   ![The Sign in on this phone? page, naming the phone signed in and when, with Proceed and Cancel](ui/sign-in-to-sentritec-pass/01-sign-in-on-this-phone.webp)
    *The **Sign in on this phone?** page opens. It names the phone you are signed in on and when you last signed in there.*
 2. Tap **Proceed**.
    *Your other phone is signed out of Sentritec Pass, and you are signed in on this one.*
@@ -191,7 +205,7 @@ Sentritec Pass tells you when a new version is out. Update it from Google Play o
 Sign out before you give your phone to someone else. The phone stops opening doors until the next sign-in.
 
 1. Tap the grid icon at the bottom right of the screen.
-2. Tap **Log Out**, then tap **Log Out** in the dialog.
+2. At the bottom of the page, under **Others**, tap **Log Out**. Then tap **Log Out** in the dialog.
    *The **Let's get you in** page opens.*
 
 ### Troubleshooting

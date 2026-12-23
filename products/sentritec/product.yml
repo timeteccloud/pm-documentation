@@ -64,7 +64,7 @@ user_guide_lists:
     name: Sentritec Pass
     portal: Sentritec Pass
     summary: The mobile app, for everyone with access. Unlock doors with your phone and give guests temporary keys.
-    sections: Getting started, Unlock doors, Your account
+    sections: Getting started, Access control, Account and settings
 
 # The left list: checked lists only the guides checked in the live app (front
 # matter checked: live); mark lists every guide and labels the others

@@ -1,7 +1,7 @@
 ---
 title: Unlock a Door Remotely
 portal: Sentritec Pass
-section: Unlock doors
+section: Access control
 order: 1
 summary: Unlock a door from wherever you are by tapping its padlock.
 hatnote: Want your phone to unlock a door as you reach it? See [Unlock a Door with Bluetooth](bluetooth-unlock-with-sentritec-pass.html).
@@ -30,24 +30,24 @@ Unlock a door remotely when you are not at it, for example to let a guest in. Th
 
 ### Troubleshooting
 
-**The Access Restricted dialog appears**
-- **Cause:** Sentritec One refused the unlock. The dialog gives the reason, for example:
+**Access Restricted: no access to the door**
+- **Cause:** Sentritec One refused the unlock. The message is one of these:
   - **Remote unlock is not enabled for this door.**
   - **You do not have access to this door.**
   - **Your door access is not active.**
 - **Solution:** Ask your admin to check your access to the door. Until then, use a keycard, PIN or face at the reader.
 
-**The Access Restricted dialog says how near the building I must be, or asks for location**
+**Access Restricted: too far from the building, or location is off**
 - **Cause:** Your organisation allows you to unlock the building's doors only near the building. The message is one of these:
   - **You must be within 50 m of the building to unlock doors.** The number is the distance allowed.
   - **Location access is required to unlock doors.**
 - **Solution:** Move closer to the building. If the message asks for location, turn on your phone's location and allow Sentritec Pass to use it, then tap the padlock again.
 
-**The Access Restricted dialog says You are not on an authorized WiFi network.**
+**Access Restricted: You are not on an authorized WiFi network.**
 - **Cause:** Your organisation allows you to unlock the building's doors only on the building's own Wi-Fi.
 - **Solution:** Join the building's Wi-Fi, and allow Sentritec Pass to use your phone's location, then tap the padlock again. Your phone shares the Wi-Fi's name only with location allowed.
 
-**The Access Restricted dialog says Remote unlock is not possible during a lockdown or a locked period.**
+**Access Restricted: Remote unlock is not possible during a lockdown or a locked period.**
 - **Cause:** The building is in a lockdown, or the door is locked by its schedule at this time.
 - **Solution:** Use your keycard, face or PIN at the door.
 

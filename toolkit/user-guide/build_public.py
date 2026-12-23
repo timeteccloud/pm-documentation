@@ -21,7 +21,8 @@ publish keeps its words and loses the link.
 With one left list, the guides are in user-guide/ and the front page opens the
 first. With user_guide_lists: (one list per portal), each list is in its own
 folder, named by its id (help.sentritec.io/one/, /pass/), a link to another
-list's guide goes to its folder, and the front page has a card for each list. The site holds only the files its
+list's guide goes to its folder, and the front page has a card for each list.
+The switch between the lists, above the left list in the docs hub, is left out. The site holds only the files its
 pages use, and the build stops if a page links to anything outside it.
 """
 import html
@@ -60,6 +61,7 @@ def run(product_dir):
         bg.OTUS = ''
     # One list: the guides are in user-guide/. More (user_guide_lists:): each in its own folder.
     bg.LIST_DIRS = bool(bg.LISTS)
+    bg.LIST_SWITCH = False                  # each list has its own address; the front page links to both
     bg.OUT = site if bg.LISTS else site / 'user-guide'
     folders = [site / lst['id'] for lst in bg.LISTS] or [bg.OUT]
     for folder in folders:
