@@ -1,0 +1,170 @@
+/* Release notes demo: the look of releases.sentritec.io. Every page in this folder uses this file. */
+:root {
+  --bg: #ffffff; --soft: #f6f7f9; --surface: #ffffff; --fg: #1d2330; --muted: #5d6472; --faint: #9aa0ab; --line: #e6e8ec;
+  --brand: #616794; --link: #524aa5; --brand-soft: #ECEDF4; --brand-line: #d6d8e8;
+  --ok: #1a7a44; --ok-soft: #e3f4ea; --warn: #8a5a00; --warn-soft: #fbf1dc;
+  --info: #524aa5; --info-soft: #ECEDF4; --bad: #b42318; --bad-soft: #fdf0ef; --chip: #f0f1f4; color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12141c; --soft: #191c26; --surface: #1a1d28; --fg: #e6e8ef; --muted: #a2a7b5; --faint: #707686; --line: #2a2e3b;
+  --brand: #9fa5d4; --link: #aea6f2; --brand-soft: #262a3d; --brand-line: #363b55;
+  --ok: #74d39c; --ok-soft: #173326; --warn: #f0c063; --warn-soft: #3a2d13; --info: #aea6f2; --info-soft: #262a3d;
+  --bad: #f4978e; --bad-soft: #3d1d1a; --chip: #232633; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #12141c; --soft: #191c26; --surface: #1a1d28; --fg: #e6e8ef; --muted: #a2a7b5; --faint: #707686; --line: #2a2e3b;
+  --brand: #9fa5d4; --link: #aea6f2; --brand-soft: #262a3d; --brand-line: #363b55;
+  --ok: #74d39c; --ok-soft: #173326; --warn: #f0c063; --warn-soft: #3a2d13; --info: #aea6f2; --info-soft: #262a3d;
+  --bad: #f4978e; --bad-soft: #3d1d1a; --chip: #232633; color-scheme: dark; }
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15.5px/1.65 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: var(--link); text-decoration: none; } a:hover { text-decoration: underline; }
+
+/* Top bar: the guides' logo and a quiet label. */
+.topbar { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.topbar-in { max-width: 1040px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 14px; color: var(--fg); }
+.brand:hover { text-decoration: none; }
+.logo { height: 22px; width: auto; display: block; }
+.brand-label { padding-left: 14px; border-left: 1px solid var(--line); color: var(--muted); font-size: 14px; font-weight: 500; }
+.in-hub .topbar { display: none; }
+
+main { max-width: 1040px; margin: 0 auto; padding: 28px 24px 80px; }
+.in-hub main { padding-top: 24px; }
+nav.crumbs { font-size: 13px; color: var(--muted); margin: 0 0 18px; }
+nav.crumbs a { color: var(--muted); } nav.crumbs a:hover { color: var(--link); }
+nav.crumbs > span:last-child { color: var(--link); font-weight: 500; }
+.sep { margin: 0 8px; color: var(--faint); }
+
+h1 { font-size: 32px; line-height: 1.2; letter-spacing: -.01em; margin: 0 0 10px; }
+h2 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin: 36px 0 12px; }
+.lead { color: var(--muted); font-size: 16.5px; margin: 0 0 16px; max-width: 720px; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 20px; }
+.chip { display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; line-height: 1.6; background: var(--chip); color: var(--muted); white-space: nowrap; }
+.chip.ok { background: var(--ok-soft); color: var(--ok); } .chip.info { background: var(--info-soft); color: var(--info); }
+.chip.warn { background: var(--warn-soft); color: var(--warn); } .chip.bad { background: var(--bad-soft); color: var(--bad); }
+
+/* Cards: white on white, a thin line, as in the guides. The left edge takes the kind's colour. */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.list { display: flex; flex-direction: column; gap: 12px; }
+.card { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; transition: border-color .15s, transform .15s; }
+.list .card { border-left: 3px solid var(--line); }
+.list .card:has(> .chips .chip.ok:first-child) { border-left-color: var(--ok); }
+.list .card:has(> .chips .chip.info:first-child) { border-left-color: var(--brand); }
+.list .card:has(> .chips .chip.warn:first-child) { border-left-color: var(--warn); }
+a.card { color: inherit; text-decoration: none; display: block; }
+a.card:hover, .grid .card:hover { border-color: var(--brand-line); transform: translateY(-1px); }
+.card .chips { margin: 0 0 8px; }
+.card h3 { font-size: 16px; line-height: 1.4; margin: 0 0 4px; }
+a.card h3 { color: var(--fg); }
+.card p { margin: 4px 0; color: var(--muted); font-size: 14.5px; }
+.card .meta { font-size: 13px; color: var(--faint); margin-top: 8px; }
+.card .meta a { color: var(--link); font-weight: 600; }
+
+.banner { border: 1px solid color-mix(in srgb, var(--warn) 25%, transparent); border-radius: 10px; padding: 12px 16px; margin: 16px 0; background: var(--warn-soft); color: var(--warn); font-size: 14.5px; }
+.btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 8px; padding: 7px 14px; cursor: pointer; font: inherit; font-size: 13.5px; font-weight: 500; }
+.btn:hover { border-color: var(--brand-line); background: var(--soft); text-decoration: none; }
+a.btn { color: var(--fg); }
+.empty { color: var(--muted); padding: 28px; text-align: center; border: 1px dashed var(--line); border-radius: 12px; }
+@media (max-width: 640px) { .topbar-in, main { padding-left: 16px; padding-right: 16px; } h1 { font-size: 26px; } .brand-label { display: none; } }
+
+/* Inside the docs hub the hub page shows the title and summary: the page drops its own. */
+.in-hub nav.crumbs, .in-hub main > h1, .in-hub main > h1 + .lead { display: none; }
+.in-hub main { padding: 0 0 24px; max-width: none; }
+
+/* SIT build: one row per change; a row opens to show its In short, Before and After, and smoke test. */
+.rn-table { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); }
+.rn-head, .rn-row > summary { display: grid; grid-template-columns: 96px 92px minmax(0, 1fr) 130px 76px 92px 64px 24px; gap: 12px; align-items: center; padding: 10px 16px; }
+.rn-head { background: var(--soft); border-bottom: 1px solid var(--line); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.rn-row + .rn-row { border-top: 1px solid var(--line); }
+.rn-row > summary { list-style: none; cursor: pointer; font-size: 14.5px; }
+.rn-row > summary::-webkit-details-marker { display: none; }
+.rn-row > summary:hover { background: var(--soft); }
+.rn-row[open] > summary { background: var(--brand-soft); }
+.c-ticket { font-weight: 600; white-space: nowrap; }
+.c-change { font-weight: 500; }
+.c-pic { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.c-pr a { font-weight: 600; }
+.c-open::before { content: ''; display: block; width: 7px; height: 7px; margin: auto; border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted); transform: rotate(-45deg); transition: transform .15s; }
+.rn-row[open] .c-open::before { transform: rotate(45deg); }
+.risk { display: inline-block; padding: 1px 8px; border-radius: 6px; font-size: 12.5px; font-weight: 600; }
+.risk.low { background: var(--ok-soft); color: var(--ok); }
+.risk.medium { background: var(--warn-soft); color: var(--warn); }
+.risk.high, .c-mig.yes { background: var(--bad-soft); color: var(--bad); }
+.c-mig.yes { justify-self: start; padding: 1px 8px; border-radius: 6px; font-size: 12.5px; font-weight: 600; }
+.rn-detail { padding: 16px 20px 18px 124px; border-top: 1px dashed var(--line); font-size: 14.5px; }
+.rn-detail p { margin: 0 0 10px; }
+.rn-detail h4 { margin: 16px 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.rn-detail ol { margin: 0 0 10px; padding-left: 20px; }
+.rn-detail li { margin: 4px 0; }
+.rn-detail .expect { display: block; color: var(--muted); }
+.rn-detail .meta { margin: 14px 0 0; font-size: 13px; color: var(--faint); }
+table.ba { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin: 6px 0 4px; font-size: 14px; }
+table.ba th { text-align: left; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding: 6px 12px; background: var(--soft); }
+table.ba td { vertical-align: top; padding: 8px 12px; border-top: 1px solid var(--line); }
+table.ba td + td, table.ba th + th { border-left: 1px solid var(--line); }
+
+/* SIT builds: one row per build, the whole row opens it. */
+table.rn-builds { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); font-size: 14.5px; }
+table.rn-builds th { text-align: left; padding: 10px 16px; background: var(--soft); border-bottom: 1px solid var(--line); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+table.rn-builds td { padding: 12px 16px; border-top: 1px solid var(--line); }
+table.rn-builds tbody tr:first-child td { border-top: 0; }
+table.rn-builds tr { position: relative; }
+table.rn-builds tbody tr:hover { background: var(--soft); }
+table.rn-builds td:first-child a { font-weight: 600; }
+table.rn-builds td:first-child a::after { content: ''; position: absolute; inset: 0; }
+
+/* Phone: each change stacks; the builds table scrolls sideways inside its box. */
+@media (max-width: 720px) {
+  .rn-head { display: none; }
+  .rn-row > summary { grid-template-columns: auto auto 1fr auto; grid-template-areas: "ticket kind . open" "change change change change" "pic pic pic pic" "risk mig pr ."; row-gap: 6px; }
+  .c-ticket { grid-area: ticket; } .c-kind { grid-area: kind; } .c-change { grid-area: change; } .c-risk { grid-area: risk; } .c-pic { grid-area: pic; }
+  .c-mig { grid-area: mig; } .c-mig::before { content: 'Migration: '; color: var(--muted); font-weight: 400; } .c-pr { grid-area: pr; } .c-open { grid-area: open; }
+  .rn-detail { padding: 14px 16px; }
+  table.rn-builds { display: block; overflow-x: auto; }
+}
+
+/* A build's facts: one small card each, its label above its value. */
+.rn-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 8px 0 0; }
+.in-hub .rn-stats { margin-top: 0; }
+.rn-stats + h2 { margin-top: 28px; }
+.stat { display: flex; flex-direction: column; gap: 1px; padding: 10px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.stat-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.stat-value { font-size: 16px; font-weight: 600; line-height: 1.3; color: var(--fg); }
+.stat-note { font-size: 12.5px; color: var(--muted); }
+.stat.alert { background: var(--bad-soft); border-color: color-mix(in srgb, var(--bad) 25%, transparent); }
+.stat.alert .stat-value { color: var(--bad); }
+
+/* A LIVE release: one page, Internal or Client version. */
+.rn-views { display: inline-flex; gap: 2px; padding: 3px; margin: 0 0 20px; border: 1px solid var(--line); border-radius: 9px; background: var(--soft); }
+.rn-views button { height: 32px; padding: 0 16px; border: 1px solid transparent; border-radius: 6px; background: none; font: inherit; font-size: 13.5px; font-weight: 500; color: var(--muted); cursor: pointer; }
+.rn-views button:hover { color: var(--fg); }
+.rn-views button[aria-selected="true"] { background: var(--surface); color: var(--fg); border-color: var(--line); }
+
+/* The client version: the text to paste into an email, as it will read. */
+.rn-email { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow: hidden; }
+.rn-email-row { display: flex; align-items: center; gap: 14px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+.rn-email-head { background: var(--soft); }
+.rn-email-label { flex: none; width: 56px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.rn-email-subject { flex: 1; font-weight: 600; }
+.rn-email-head .btn, .rn-email-row .btn { margin-left: auto; padding: 4px 12px; }
+.rn-email-body { margin: 0; padding: 18px 20px 20px; white-space: pre-wrap; font: inherit; font-size: 15px; line-height: 1.65; color: var(--fg); background: none; }
+
+/* A LIVE release's changes: the SIT table, with For clients in place of Risk and Migration. */
+.rn-live .rn-head, .rn-live .rn-row > summary { grid-template-columns: 96px 92px minmax(0, 1fr) 130px 96px 64px 24px; }
+.c-no { color: var(--faint); }
+@media (max-width: 720px) {
+  .rn-live .rn-row > summary { grid-template-areas: "ticket kind . open" "change change change change" "pic pic pic pic" "client pr . ."; }
+  .c-client { grid-area: client; } .c-client::before { content: 'For clients: '; color: var(--muted); }
+}
+
+/* An icon-only button (Copy): a tick shows for a moment once copied. */
+.btn.icon { width: 32px; height: 32px; padding: 0 !important; justify-content: center; color: var(--muted); border-color: transparent; background: none; }
+.btn.icon:hover { color: var(--fg); background: var(--chip); border-color: transparent; }
+.btn.icon svg { width: 16px; height: 16px; }
+.btn.icon.done { color: var(--ok); }
+
+/* A LIVE release: its cards, then the Internal / Client switch, then the view. */
+.rn-stats + .rn-views { margin-top: 24px; }
+.rn-view > h2:first-child { margin-top: 0; }

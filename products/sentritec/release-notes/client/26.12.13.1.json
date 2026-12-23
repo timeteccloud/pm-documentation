@@ -1,0 +1,6 @@
+{
+  "items": {
+    "TKT-174": "A running roll call now adds people who badge in at an entrance after it has started.",
+    "TKT-182": "The Access Events and Denied Access reports, and Live Events on the Dashboard, now show \"Unknown User\" for a card or PIN that belongs to no user, instead of the card number or PIN."
+  }
+}

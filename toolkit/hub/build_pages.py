@@ -2,7 +2,8 @@
 """
 Build a page in the user guides' style for every mailer, notification page
 and other page the docs hub lists, so the hub's Mailer Templates,
-Notifications, UI/UX Handbook and Others tabs work as its User Guide tab does.
+Notifications, UI/UX Handbook, Release Notes and Others tabs work as its User
+Guide tab does.
 
     python toolkit/hub/build_pages.py products/sentritec
 
@@ -30,7 +31,7 @@ from build_main_hub import value  # noqa: E402
 # The kinds of document that get pages: the hub's folder id -> the folder the
 # pages are written to. The hub's PAGE_OF (hub.html) points at the same folders.
 KINDS = {'mailers': 'mailer-templates', 'notifications': 'notification-pages', 'others': 'other-pages',
-         'handbook': 'handbook-pages'}
+         'handbook': 'handbook-pages', 'release-notes': 'release-notes-pages'}
 
 # A document's own title block, hidden in its frame: the page above shows the
 # title. Notification pages (crumbs, h1), Empty States (kicker, h1, lede), Links (page-head).
@@ -65,6 +66,12 @@ def documents(index_html, kind):
             'description': value(entry, 'description') or '',
             'deprecated': bool(re.search(r'\bdeprecated:\s*true', entry)),
             'page': bool(re.search(r'\bpage:\s*true', entry)),
+            # A sub-page (parent: its document's file) is listed under it, behind an arrow;
+            # group: names the heading it sits under there (a release notes build's month).
+            'parent': value(entry, 'parent') or '',
+            'group': value(entry, 'group') or '',
+            # heading: true = the entry is its section's heading: the section name opens it.
+            'heading': bool(re.search(r'\bheading:\s*true', entry)),
         })
     return out
 
@@ -80,14 +87,60 @@ def split_cta(description):
 def nav(items, current):
     out, cat = [], None
     live = [m for m in items if not m['deprecated']]
-    for m in live + [m for m in items if m['deprecated']]:
+    ordered = live + [m for m in items if m['deprecated']]
+
+    def link(m, name=None):
+        on = ' class="on" aria-current="page"' if m['slug'] == current else ''
+        name = name or re.sub(r'\s*\(Deprecated\)$', '', m['label'])
+        return f'<a href="{m["slug"]}.html"{on}>{html.escape(name)}</a>'
+    for m in ordered:
+        if m['parent']:
+            continue
         group = 'Deprecated' if m['deprecated'] else m['category']
+        heading = m['heading'] and not m['deprecated']
         if group != cat:
             cat = group
-            out.append(f'<p class="nav-section">{html.escape(group)}</p>')
-        on = ' class="on" aria-current="page"' if m['slug'] == current else ''
-        name = re.sub(r'\s*\(Deprecated\)$', '', m['label'])
-        out.append(f'<a href="{m["slug"]}.html"{on}>{html.escape(name)}</a>')
+            if not heading:
+                out.append(f'<p class="nav-section">{html.escape(group)}</p>')
+        kids = [k for k in ordered if k['parent'] == m['file']]
+        if not kids and not heading:
+            out.append(link(m))
+            continue
+        # The name opens the document; the arrow opens or closes its sub-pages, as in the guides.
+        # A heading entry is shown as its section's name, with no arrow: its sub-pages always show.
+        is_open = heading or m['slug'] == current or any(k['slug'] == current for k in kids)
+        toggle = (f'<button type="button" class="nav-toggle" aria-expanded="{str(is_open).lower()}" '
+                  f'aria-label="Show or hide its pages"></button>') if kids and not heading else ''
+        if heading:
+            out.append(f'<div class="nav-parent nav-head{" open" if is_open else ""}">'
+                       f'{link(m, group)}{toggle}</div>')
+            if not kids:
+                continue
+        else:
+            out.append(f'<div class="nav-parent{" open" if is_open else ""}">{link(m)}{toggle}</div>')
+        out.append(f'<div class="nav-kids"{"" if is_open else " hidden"}>')
+        # Sub-pages with a group: each group folds on its own. The one holding the open
+        # page is open, else the first (a release notes build's latest month).
+        groups = []
+        for k in kids:
+            if groups and groups[-1][0] == k['group']:
+                groups[-1][1].append(k)
+            else:
+                groups.append((k['group'], [k]))
+        here = next((i for i, (_, ks) in enumerate(groups) if any(k['slug'] == current for k in ks)), 0)
+        for i, (name, ks) in enumerate(groups):
+            if not name:
+                out.extend(link(k) for k in ks)
+                continue
+            shut = '' if i == here else ' hidden'
+            out.append(f'<button type="button" class="nav-group" aria-expanded="{str(i == here).lower()}">'
+                       f'{html.escape(name)}</button><div class="nav-group-kids"{shut}>')
+            # Under a heading the list leaves out its name: "SIT 26.12.12.4" under SIT is "26.12.12.4".
+            prefix = group + ' ' if heading else None
+            out.extend(link(k, k['label'][len(prefix):] if prefix and k['label'].startswith(prefix) else None)
+                       for k in ks)
+            out.append('</div>')
+        out.append('</div>')
     return ''.join(out)
 
 
@@ -109,6 +162,19 @@ PAGE_CSS = """
 .soon{margin-top:8px;padding:48px 24px;border:1px dashed var(--line);border-radius:12px;text-align:center;color:var(--muted)}
 .soon p{margin:0}
 .soon-tag{display:inline-block;margin:0 0 10px!important;padding:3px 10px;border-radius:999px;background:var(--brand-soft);color:var(--link);font-size:12.5px;font-weight:600}
+/* An entry shown as its section's heading (heading: true): the section name opens it. */
+.side .nav-head{margin:12px 0 0}
+.side .nav-head:first-child{margin-top:0}
+.side .nav-head a{padding:6px 0;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--ink)}
+.side .nav-head a:hover{color:var(--link)}
+.side .nav-head a.on{color:var(--link)}
+/* A sub-page list's heading (a release notes build's month). */
+.side .nav-kids .nav-group{display:flex;align-items:center;justify-content:space-between;width:100%;margin:6px 0 0;padding:4px 0;border:0;background:none;cursor:pointer;font:inherit;font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#9aa0ab;text-align:left}
+.side .nav-kids .nav-group:first-child{margin-top:0}
+.side .nav-kids .nav-group:hover{color:var(--ink)}
+.side .nav-kids .nav-group::after{content:'';width:5px;height:5px;margin-right:9px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+.side .nav-kids .nav-group[aria-expanded="true"]::after{transform:rotate(45deg)}
+.side .nav-group-kids a{padding-left:8px}
 /* No right-hand column: the email takes its room. */
 @media (min-width:1201px){.layout>main{grid-column:2 / 4}}
 """
@@ -118,6 +184,15 @@ SOON = ('<div class="soon"><p class="soon-tag">Coming soon</p><p>This page is be
         'Check back soon.</p></div>')
 
 PAGE_JS = """
+// The arrow beside a document in the left list opens or closes its sub-pages.
+document.addEventListener('click',function(e){
+  // A month (a group of sub-pages) opens or closes on its own.
+  var g=e.target.closest('.nav-group');
+  if(g){var list=g.nextElementSibling,show=list.hidden;list.hidden=!show;g.setAttribute('aria-expanded',String(show));return;}
+  var b=e.target.closest('.nav-toggle');if(!b)return;
+  var row=b.closest('.nav-parent'),kids=row.nextElementSibling,open=kids.hidden;
+  kids.hidden=!open;row.classList.toggle('open',open);b.setAttribute('aria-expanded',String(open));
+});
 (function(){
   var frame=document.querySelector('.mail-frame iframe'),views=document.querySelector('.mp-views');
   if(!frame||!views)return;
@@ -127,6 +202,8 @@ PAGE_JS = """
   frame.addEventListener('load',function(){
     fit();setTimeout(fit,300);
     try{[].forEach.call(frame.contentDocument.images,function(i){i.addEventListener('load',fit);});}catch(e){}
+    // The document grows after load too (a release notes row opens): fit again.
+    try{new ResizeObserver(fit).observe(frame.contentDocument.body);}catch(e){}
   });
   addEventListener('resize',fit);
   var key='mailer-view';

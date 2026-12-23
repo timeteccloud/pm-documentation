@@ -783,6 +783,10 @@
     //   - category:    grouping header in the sidebar (optional)
     //   - parent:      the file of the document this is a sub-page of; it is
     //                  listed, indented, under that document (optional)
+    //   - group:       the heading a sub-page sits under in its parent's list,
+    //                  such as a release notes build's month (optional)
+    //   - heading:     true = in its tab's left list the entry is its category's
+    //                  name, which opens it (optional)
     //   - description: small caption under the file name (optional)
     //   - example:    Optional companion file with placeholders already
     //                 substituted. By convention name it `<base>.example.html`
@@ -1773,6 +1777,43 @@
         description: "1 notification · Email",
       },
 
+      // --- Release Notes (built by toolkit/release-notes/build_release_notes.py; do not edit by hand) ---
+      {
+        folder: 'release-notes',
+        category: 'SIT',
+        file: 'release-notes/sit.html',
+        heading: true,
+        label: 'SIT builds',
+        description: 'One page per SIT build.',
+      },
+      {
+        folder: 'release-notes',
+        category: 'SIT',
+        file: 'release-notes/sit-26.12.12.4.html',
+        parent: 'release-notes/sit.html',
+        group: 'December 2026',
+        label: 'SIT 26.12.12.4',
+        description: 'Pull requests merged since SIT 26.12.12.3.',
+      },
+      {
+        folder: 'release-notes',
+        category: 'LIVE',
+        file: 'release-notes/live.html',
+        heading: true,
+        label: 'LIVE releases',
+        description: 'One entry per version that went LIVE, each with an internal and a client version.',
+      },
+      {
+        folder: 'release-notes',
+        category: 'LIVE',
+        file: 'release-notes/live-26.12.13.1.html',
+        parent: 'release-notes/live.html',
+        group: 'December 2026',
+        label: 'LIVE 26.12.13.1',
+        description: 'Everything that changed since LIVE 26.12.11.2, and the version for clients.',
+      },
+      // --- end Release Notes ---
+
       // --- Others (folder: standalone pages and reference material, not mailers) ---
       {
         folder: 'others',
@@ -1892,6 +1933,15 @@
     //   art     drawing key in ART
     // =====================================================================
     const DOC_TYPES = [
+      {
+        id: 'release-notes', name: 'Release Notes', art: 'page',
+        desc: 'What each SIT build and LIVE release changed',
+        empty: {
+          title: 'Release notes',
+          sub: 'What each SIT build added and what each LIVE release changed, with a client version to share.',
+          tip: 'Pick a release from the sidebar',
+        },
+      },
       {
         id: 'srs', name: 'SRS', menu: 'SRS (Software Requirement)', art: 'spec',
         desc: 'Software requirement specifications',
@@ -2090,6 +2140,7 @@
       notifications: pageIn('notification-pages'),
       others: pageIn('other-pages'),
       handbook: pageIn('handbook-pages'),
+      'release-notes': pageIn('release-notes-pages'),
       // An SRS built in the page layout says so (page: true); the others open here.
       srs: (t) => (t.page ? t.file : null),
     };

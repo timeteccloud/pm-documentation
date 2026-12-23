@@ -1,0 +1,50 @@
+{
+  "version": "26.12.12.4",
+  "date": "2026-12-22",
+  "count": 2,
+  "from": "26.12.12.3",
+  "services": [],
+  "prs": [
+    {
+      "number": 669,
+      "url": "https://github.com/timeteccloud/sentritec/pull/669",
+      "title": "Merge tech-debt updates, add Multica handoff doc",
+      "branch": "update-document",
+      "author": "timetectty",
+      "ticket": "PR #669",
+      "kind": "internal",
+      "summary": "No change for users. Adds 49 items from a security scan to the tech-debt register, and a handoff document for a follow-up scan of the Mobile API.",
+      "pic": "Teo Tuan Yee",
+      "migration": false,
+      "risk": "low",
+      "beforeAfter": [],
+      "smokeTest": [
+        "None needed: documents only."
+      ]
+    },
+    {
+      "number": 671,
+      "url": "https://github.com/timeteccloud/sentritec/pull/671",
+      "title": "[TKT-182] bug(reports): show Unknown User",
+      "branch": "bug/tkt-182-show-unknown-user-not-raw-credential",
+      "author": "timetectty",
+      "ticket": "TKT-182",
+      "kind": "fix",
+      "summary": "The Access Events and Denied Access reports, their exports and the Dashboard's Live Events show Unknown User for a card or PIN that belongs to no user, not the card number or PIN.",
+      "pic": "Teo Tuan Yee",
+      "migration": false,
+      "risk": "low",
+      "beforeAfter": [
+        {
+          "before": "The Person column shows the card number or PIN the reader sent.",
+          "after": "It shows Unknown User. A visitor, or the user behind a remote or Bluetooth unlock, shows by name."
+        }
+      ],
+      "smokeTest": [
+        "Badge in with a card that is not given to any user.",
+        "As an org admin, open the Access Events report. Expect: the Person column shows Unknown User, not the card number.",
+        "Open the Dashboard. Expect: the event in Live Events shows Unknown User."
+      ]
+    }
+  ]
+}

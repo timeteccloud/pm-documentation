@@ -82,6 +82,14 @@ user_guide_header:
   support: support@sentritec.io      # Contact Support: an email address, or a web address
   ask: otus
 
+# The docs hub's Release Notes tab, built by
+#   python toolkit/release-notes/build_release_notes.py products/sentritec
+# from the developers' release notes data (its format: release-notes/data-format.md).
+# The client email for a LIVE release is ours: release-notes/client/<version>.json.
+release_notes:
+  data: https://releases.sentritec.io/   # an address or a folder
+  sign_off: The Sentritec team           # the last line of the client email
+
 # The public help site for customers: the user guides only, built into public/ by
 #   python toolkit/user-guide/build_public.py products/sentritec
 # (build_guides.py runs it too) and deployed to help.sentritec.io by
