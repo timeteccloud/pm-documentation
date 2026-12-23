@@ -64,15 +64,29 @@ an email, lands on that link's page. End a sign-in task at the step that signs i
 
 ## Guide sections
 
-The left list's sections, in reading order (`user_guide_sections:` in
-`product.yml` lists the same names). Grouped by what the reader is trying to
-do, not by module name.
+Sentritec has two left lists, each with its own address on the help site
+(`user_guide_lists:` in `product.yml`). A guide's `portal:` puts it in one:
+
+- `portal: User Admin Portal`: the **Sentritec One** list (help.sentritec.io/one/),
+  for admins. Every task done in the web portal goes here, including those that
+  set up the app for others: giving app access, the geofence and Wi-Fi limits,
+  temporary key rules.
+- `portal: Sentritec Pass`: the **Sentritec Pass** list (help.sentritec.io/pass/),
+  for the people who use the app. Only tasks done in the app go here.
+
+A task that has steps in both goes in each list for its own part, and each
+links to the other.
+
+### Sentritec One
+
+The sections, in reading order (`user_guide_sections:` in `product.yml` lists
+the same names). Grouped by what the reader is trying to do, not by module name.
 
 | Section | Guides about |
 | --- | --- |
 | Getting started | Signing in, finding your way round, the first setup tasks in order, your own profile |
 | Configuration | Making Sentritec One match the building, set up once and changed only when the building or its hardware changes: sites, buildings and floors; devices and what is wired to them; doors; and how doors can be unlocked, including the limits on phone unlocking |
-| Users and credentials | Who the people are and what they open doors with: users, user groups, credentials; and, for the people who hold it, the Sentritec Pass app |
+| Users and credentials | Who the people are and what they open doors with: users, user groups, credentials, and giving people the Sentritec Pass app |
 | Access control | Which doors people can open, and when: access levels, door schedules and exceptions, holidays, temporary keys, unlocking a door from Sentritec One |
 | Emergency response | What to do when something goes wrong: lockdowns, roll calls, door alarms |
 | Monitoring and reports | What happened: event log, reports and audit trail |
@@ -88,6 +102,17 @@ how doors unlock, so it belongs in Configuration.
 
 A page that could sit in two sections goes where most readers would look first,
 and the other section links to it.
+
+### Sentritec Pass
+
+The sections, in reading order (`sections:` under `pass:` in
+`user_guide_lists:`).
+
+| Section | Guides about |
+| --- | --- |
+| Getting started | What the app is, finding your way round it, signing in |
+| Unlock doors | Opening doors with the phone and giving guests temporary keys: Remote Unlock, Bluetooth Unlock, favourite doors, temporary keys |
+| Your account | The reader's own profile, password, passkey and the app's settings |
 
 ## Banned words
 

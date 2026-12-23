@@ -52,6 +52,20 @@ user_guide_sections:
   - Account and settings
   - Security
 
+# Two left lists, one per portal (a guide's `portal:`), with a switch between them.
+# The id is the guide's folder on the public site (help.sentritec.io/one/,
+# /pass/). sections: comma-separated; user_guide_sections when not set.
+user_guide_lists:
+  one:
+    name: Sentritec One
+    portal: User Admin Portal
+    summary: The web portal, for admins. Set up sites, doors and devices, add users and give them access.
+  pass:
+    name: Sentritec Pass
+    portal: Sentritec Pass
+    summary: The mobile app, for everyone with access. Unlock doors with your phone and give guests temporary keys.
+    sections: Getting started, Unlock doors, Your account
+
 # The left list: checked lists only the guides checked in the live app (front
 # matter checked: live); mark lists every guide and labels the others
 # "Not checked"; leave it out to list every guide with no label.

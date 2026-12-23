@@ -45,6 +45,8 @@ RULES_DIR = Path(__file__).resolve().parents[2] / '.claude' / 'skills' / 'write-
 # Set by configure() for the product being built.
 HERE = SRC = None
 SECTIONS = []
+LISTS = []        # the left lists (user_guide_lists: in product.yml), each {id, name, portal, summary,
+                  # sections}; empty: every guide is in one list
 BRAND = ''        # the product's theme colour, #rrggbb
 TOP_ROLE = ''     # the role with every permission (top_admin_role: in product.yml)
 ICON = ''         # the browser tab's icon, a <link> tag (hub: icon or logo in product.yml)
@@ -53,9 +55,10 @@ OTUS = ''         # the Otus panel the Ask button opens (user_guide_header: ask:
 CHECKED_ONLY = False  # list only guides whose front matter has checked: (user_guide_list: checked)
 MARK_UNCHECKED = False  # list every guide, labelling those without checked: (user_guide_list: mark)
 HEADER = {}           # the top bar: logo, name, login, ask and support links (user_guide_header: in product.yml)
-SEARCH_JSON = '[]'    # every listed guide's title, summary and headings, for the top bar's search
+SEARCH = {}           # each list's guides' titles, summaries and headings, for the top bar's search, by list id
 OUT = None            # where the pages are written: HERE, or the public site's user-guide/ (build_public.py)
 PUBLISHED = None      # in the public build, the guides it publishes; a link to any other is plain text
+LIST_DIRS = False     # in the public build, each list is written to its own folder, named by its id
 # The banned words come from the shared style guide and the product's house style.
 GATE_FILES = []
 
@@ -67,6 +70,9 @@ def configure(guide_dir):
     holds house-style/user-guide.md (its own banned words, added to the shared
     ones in the skill's writing-rules.md) and product.yml, which gives:
       user_guide_sections:   the left list's sections, in reading order
+      user_guide_lists:      more than one left list, one per portal (front
+                             matter portal:); each its own address on the
+                             public site; leave it out for one list
       theme: brand:          the product's theme colour (required)
       theme: link:           links and the current page in the lists; worked
                              out from brand when not set
@@ -81,10 +87,10 @@ def configure(guide_dir):
                              (links; a button shows only when set; ask: otus
                              opens the Otus panel, toolkit/assistant/)
     """
-    global HERE, SRC, SECTIONS, CSS, GATE_FILES, BRAND, TOP_ROLE, ICON, TABS, OTUS, CHECKED_ONLY, MARK_UNCHECKED, HEADER
-    global OUT, PUBLISHED
+    global HERE, SRC, SECTIONS, LISTS, CSS, GATE_FILES, BRAND, TOP_ROLE, ICON, TABS, OTUS, CHECKED_ONLY, MARK_UNCHECKED, HEADER
+    global OUT, PUBLISHED, LIST_DIRS
     HERE = Path(guide_dir).resolve()
-    OUT, PUBLISHED = HERE, None
+    OUT, PUBLISHED, LIST_DIRS = HERE, None, False
     SRC = HERE / 'src'
     GATE_FILES = [RULES_DIR / 'writing-rules.md']
     if (HERE.parent / 'house-style' / 'user-guide.md').exists():
@@ -103,6 +109,23 @@ def configure(guide_dir):
                 if l.strip().startswith('- ')]
     if not SECTIONS:
         sys.exit(f'{yml_path}: add a user_guide_sections: list')
+    # Each list: its id (the public site's folder), then name, portal, summary and
+    # sections (comma-separated; user_guide_sections when not set) under it.
+    LISTS = []
+    lines = product.block('user_guide_lists')
+    top = min((len(l) - len(l.lstrip()) for l in lines), default=0)
+    for line in lines:
+        key, _, value = clean(line).partition(':')
+        key, value = key.strip(), value.strip().strip('"').strip("'")
+        if len(line) - len(line.lstrip()) == top:
+            LISTS.append({'id': key, 'name': key, 'portal': '', 'summary': '', 'sections': SECTIONS})
+        elif key == 'sections':
+            LISTS[-1]['sections'] = [s.strip() for s in value.split(',') if s.strip()]
+        else:
+            LISTS[-1][key] = value
+    for lst in LISTS:
+        if not lst['portal']:
+            sys.exit(f'{yml_path}: user_guide_lists: {lst["id"]} needs a portal: (the guides\' front matter portal:)')
     theme = {}
     for line in _yml_block(yml, 'theme'):
         key, _, value = clean(line).partition(':')
@@ -1026,11 +1049,35 @@ def read_meta(path):
     for key in ('title', 'portal', 'section', 'summary'):
         if not meta.get(key):
             sys.exit(f'{path.name}: front matter is missing "{key}"')
-    if meta['section'] not in SECTIONS:
+    lst = list_of(meta)
+    if LISTS and not lst:
+        sys.exit(f'{path.name}: portal "{meta["portal"]}" is not one of user_guide_lists: '
+                 + ', '.join(l['portal'] for l in LISTS))
+    sections = lst['sections'] if lst else SECTIONS
+    if meta['section'] not in sections:
         sys.exit(f'{path.name}: section "{meta["section"]}" is not one of: '
-                 + ', '.join(SECTIONS))
+                 + ', '.join(sections))
     meta['slug'] = path.stem
     return meta, body_start, lines
+
+
+def list_of(g):
+    """The left list a guide is in (user_guide_lists:, by its portal), or None."""
+    return next((l for l in LISTS if l['portal'] == g.get('portal')), None)
+
+
+def same_list(guides, g):
+    """The guides in g's left list: all of them when there is one list."""
+    lst = list_of(g)
+    return [k for k in guides if list_of(k) is lst]
+
+
+def href(g, page):
+    """A link from the guide `page` to the guide g. In the public build each list
+    is in its own folder, so a link to another list goes up and into its folder."""
+    if LIST_DIRS and list_of(g) is not list_of(page):
+        return f'../{list_of(g)["id"]}/{g["slug"]}.html'
+    return f'{g["slug"]}.html'
 
 
 def nav_tags(g):
@@ -1131,14 +1178,32 @@ def topbar_html(source=''):
     return f'<header class="topbar">{brand}{search}<div class="acts">{ask}{login}{support}</div></header>'
 
 
+def list_switch(guides, current):
+    """Above the left list, when there is more than one: a link to each list's
+    first guide, with the current page's list marked."""
+    if len(LISTS) < 2:
+        return ''
+    page = next(g for g in guides if g['slug'] == current)
+    shown = listed(guides)
+    items = []
+    for lst in LISTS:
+        first = next((g for g in shown if list_of(g) is lst and not g.get('parent')), None)
+        if list_of(page) is lst:
+            items.append(f'<a class="on" aria-current="true">{html.escape(lst["name"])}</a>')
+        elif first:
+            items.append(f'<a href="{href(first, page)}">{html.escape(lst["name"])}</a>')
+    return f'<div class="nav-lists" aria-label="Guides for">{"".join(items)}</div>'
+
+
 def nav_html(guides, current):
-    """The left list: every guide, under its section, in SECTIONS order. A
-    guide split into sub-pages (theirs say `parent:`) shows them indented
-    under it while the reader is on the guide or one of its sub-pages. With
-    `user_guide_list: checked`, only checked guides are listed, and a parent
-    that has a checked sub-page."""
-    guides = listed(guides)
-    out, section = [], None
+    """The left list: every guide in the current page's list, under its section,
+    in its sections' order. A guide split into sub-pages (theirs say `parent:`)
+    shows them indented under it while the reader is on the guide or one of its
+    sub-pages. With `user_guide_list: checked`, only checked guides are listed,
+    and a parent that has a checked sub-page."""
+    switch = list_switch(guides, current)
+    guides = listed(same_list(guides, next(g for g in guides if g['slug'] == current)))
+    out, section = [switch], None
     for g in guides:
         if g.get('parent'):
             continue
@@ -1209,7 +1274,7 @@ def parent_crumb(meta, guides):
 
 def check_links(built):
     """Warn about a link to a guide page or a heading that does not exist."""
-    pages = {p.stem: p for p in OUT.glob('*.html')}
+    pages = {p.stem: p for p in OUT.glob('*/*.html' if LIST_DIRS else '*.html')}
     ids = {}
     for name, page in pages.items():
         ids[name] = set(re.findall(r'\bid="([^"]+)"', page.read_text(encoding='utf-8')))
@@ -1221,6 +1286,7 @@ def check_links(built):
             if re.match(r'[a-z]+:|files/|ui/', href):
                 continue
             target, _, anchor = href.partition('#')
+            target = re.sub(r'^\.\./[a-z0-9-]+/', '', target)      # a guide in another list
             target = target[:-5] if target.endswith('.html') else (target or name)
             if target not in pages:
                 problems.append(f'{name}.html: link to a missing page: {href}')
@@ -1338,13 +1404,13 @@ try{{if(window.self!==window.top)document.documentElement.classList.add('embedde
 <aside class="rail"><nav class="toc" aria-label="On this page"><p><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2 4h1M2 8h1M2 12h1M6 4h8M6 8h8M6 12h8"/></svg>On this page</p><ul>{toc}</ul></nav>
 <section class="feedback" aria-label="Feedback"><p>Was this helpful?</p><div class="faces"><button type="button" data-v="yes" aria-label="Yes" title="Yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".14"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/><path d="M8.5 14.5c1 1.3 2.2 2 3.5 2s2.5-.7 3.5-2"/></svg></button><button type="button" data-v="meh" aria-label="Somewhat" title="Somewhat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".14"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/><path d="M9 15h6"/></svg></button><button type="button" data-v="no" aria-label="No" title="No"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".14"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/><path d="M8.5 16.5c1-1.3 2.2-2 3.5-2s2.5.7 3.5 2"/></svg></button></div><form class="comment"><textarea aria-label="Anything you'd like to add?" placeholder="Anything you'd like to add?"></textarea><button type="submit" disabled>Submit</button></form><p class="thanks">Thanks for your feedback.</p></section></aside>
 </div>
-<script>var GUIDES={SEARCH_JSON};{SEARCH_JS}{TOC_JS}</script>
+<script>var GUIDES={SEARCH[list_of(meta) and list_of(meta)['id']]};{SEARCH_JS}{TOC_JS}</script>
 {LIGHTBOX}{OTUS}</body>
 </html>
 """
     if PUBLISHED is not None:
-        page = unlink_unpublished(page)
-    out = OUT / (path.stem + '.html')
+        page = unlink_unpublished(page, meta, guides)
+    out = (OUT / list_of(meta)['id'] if LIST_DIRS else OUT) / (path.stem + '.html')
     out.write_text(page, encoding='utf-8', newline='\n')
     print(f'  wrote {os.path.relpath(out, HERE.parents[2])}')
     for w in warnings:
@@ -1352,19 +1418,25 @@ try{{if(window.self!==window.top)document.documentElement.classList.add('embedde
     return True
 
 
-def unlink_unpublished(page):
+def unlink_unpublished(page, meta, guides):
     """In the public build, a link to a guide it does not publish keeps its
-    words and loses the link."""
+    words and loses the link. A link to a guide in another list goes to its folder."""
+    by_slug = {g['slug']: g for g in guides}
+
     def plain(m):
-        return m.group(0) if m.group(1) in PUBLISHED else m.group(2)
-    return re.sub(r'<a href="([a-z0-9-]+)\.html(?:#[^"]*)?"[^>]*>(.*?)</a>', plain, page, flags=re.S)
+        if m.group(1) not in PUBLISHED:
+            return m.group(3)
+        return m.group(0).replace(f'"{m.group(1)}.html', f'"{href(by_slug[m.group(1)], meta)}', 1)
+    return re.sub(r'<a href="([a-z0-9-]+)\.html(#[^"]*)?"[^>]*>(.*?)</a>', plain, page, flags=re.S)
 
 
 def guide_list():
-    """Every guide's front matter, in the left list's order."""
-    return sorted((read_meta(f)[0] for f in sorted(SRC.glob('*.md'))),
-                  key=lambda g: (SECTIONS.index(g['section']),
-                                 int(g.get('order', 999)), g['title']))
+    """Every guide's front matter, in the left lists' order."""
+    def key(g):
+        lst = list_of(g)
+        return (LISTS.index(lst) if lst else 0, (lst['sections'] if lst else SECTIONS).index(g['section']),
+                int(g.get('order', 999)), g['title'])
+    return sorted((read_meta(f)[0] for f in sorted(SRC.glob('*.md'))), key=key)
 
 
 def build_all(only=None):
@@ -1380,10 +1452,11 @@ def build_all(only=None):
     if not files:
         print('No guides in src/ yet.')
         return True
-    # Every page lists every guide, so the list is read from all of them.
+    # Every page lists every guide in its list, so the list is read from all of them.
     guides = guide_list()
-    global SEARCH_JSON
-    SEARCH_JSON = search_index(guides)
+    SEARCH.clear()
+    for lst in LISTS or [None]:
+        SEARCH[lst and lst['id']] = search_index([g for g in guides if list_of(g) is lst])
     built = [f for f in files if build(f, guides)]
     # A page the style check stopped was not written, so it has no links to check.
     check_links([f.stem for f in built])

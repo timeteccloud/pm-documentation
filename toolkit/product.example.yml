@@ -45,6 +45,21 @@ user_guide_sections:
   - Getting started
   - <Section>
 
+# Optional. More than one left list, one per portal (a guide's front matter portal:),
+# with a switch between them. The id is the list's folder on the public site
+# (help.<product>/<id>/). sections: comma-separated; user_guide_sections when not
+# set. summary: the list's card on the public site's front page.
+# user_guide_lists:
+#   one:
+#     name: <Web portal's name>
+#     portal: User Admin Portal
+#     summary: The web portal, for admins.
+#   app:
+#     name: <App's name>
+#     portal: <App's name>
+#     summary: The mobile app, for everyone with access.
+#     sections: Getting started, <Section>
+
 # Optional. The left list: checked lists only guides checked in the live app
 # (front matter checked: live); mark lists every guide and labels the others
 # "Not checked". Leave it out to list every guide with no label.

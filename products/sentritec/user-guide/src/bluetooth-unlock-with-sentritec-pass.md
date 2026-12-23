@@ -1,9 +1,8 @@
 ---
 title: Unlock a Door with Bluetooth
 portal: Sentritec Pass
-section: Users and credentials
-parent: use-the-sentritec-pass-app
-order: 3
+section: Unlock doors
+order: 2
 summary: Unlock a door by reaching its reader with your phone, and turn Bluetooth Unlock off when you do not want it.
 hatnote: Want to unlock a door from wherever you are? See [Unlock a Door Remotely](remote-unlock-with-sentritec-pass.html).
 checked: live

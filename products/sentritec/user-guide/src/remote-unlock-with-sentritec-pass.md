@@ -1,9 +1,8 @@
 ---
 title: Unlock a Door Remotely
 portal: Sentritec Pass
-section: Users and credentials
-parent: use-the-sentritec-pass-app
-order: 2
+section: Unlock doors
+order: 1
 summary: Unlock a door from wherever you are by tapping its padlock.
 hatnote: Want your phone to unlock a door as you reach it? See [Unlock a Door with Bluetooth](bluetooth-unlock-with-sentritec-pass.html).
 checked: live
